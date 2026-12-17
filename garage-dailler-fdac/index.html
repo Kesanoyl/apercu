@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Dailler — Mécanique & entretien auto près d'Angers | Devis express</title>
+<meta name="description" content="Garage Dailler à Rives-du-Loir-en-Anjou (Angers) : entretien, freinage, pneus, diagnostic. Estimez votre réparation en 30 secondes.">
+<style>
+:root{--bg:#0f1720;--bg2:#16212d;--card:#1c2a38;--line:#2b3c4e;--txt:#e9eef3;--mut:#9fb0c0;--acc:#f2a71b;--acc2:#e0861a;--ok:#2fbf71;--red:#e5484d;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau démo */
+#demo{background:linear-gradient(90deg,#f2a71b,#ffcf5c);color:#1a1205;font-size:13.5px;position:relative}
+#demo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 44px 9px 18px}
+#demo b{font-weight:800}
+#demo .chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+#demo .chips span:before{content:"✓ ";font-weight:800}
+#demo .go{background:#1a1205;color:#ffd77a;border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#demo .rep{font-size:12.5px;text-decoration:underline;opacity:.8}
+#demo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:22px;cursor:pointer;color:#1a1205;width:32px;height:32px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:18px;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase}
+.hcall{background:var(--acc);color:#1a1205;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:30px;font-size:14px;white-space:nowrap}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#24384c,#0f1720 70%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:56px 18px 48px}
+.tag{display:inline-block;background:rgba(242,167,27,.15);color:var(--acc);border:1px solid rgba(242,167,27,.4);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:14px 0 12px;max-width:720px}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:#c9d5e0;max-width:600px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.p{background:var(--acc);color:#1a1205}
+.btn.s{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;color:var(--mut);font-size:14px}
+.trust span:before{content:"● ";color:var(--ok)}
+section{padding:54px 0}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.15;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .ic{font-size:28px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:14.5px}
+/* calculateur */
+#devis{background:var(--bg2)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step{font-size:12px;color:var(--acc);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.opts.t3{grid-template-columns:repeat(3,1fr)}}
+.opt{background:#13202c;border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;color:var(--txt);cursor:pointer;font-size:14px;text-align:center;font-weight:600}
+.opt small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.opt.on{border-color:var(--acc);background:rgba(242,167,27,.12)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#13202c;border:1.5px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{background:linear-gradient(135deg,#223548,#1a2836);border:1.5px solid var(--acc);border-radius:var(--r);padding:18px;text-align:center;margin:18px 0}
+.est .lbl{font-size:13px;color:var(--mut)}
+.est .val{font-size:34px;font-weight:900;color:var(--acc);margin:2px 0}
+.est .note{font-size:12px;color:var(--mut)}
+.err{color:#ff8a8d;font-size:13px;min-height:18px;margin-top:6px}
+/* aperçu gérant */
+.mgr h3{font-size:16px;margin-bottom:4px}
+.mgr .hint{font-size:13px;color:var(--mut);margin-bottom:14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;border:6px solid #263544;max-width:380px;margin:0 auto}
+.phone .top{display:flex;align-items:center;gap:8px;color:#d1d7db;font-size:13px;padding-bottom:10px;border-bottom:1px solid #1f2c34;margin-bottom:10px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.msg{background:#005c4b;color:#e9edef;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;line-height:1.45;white-space:pre-line}
+.msg .time{display:block;text-align:right;font-size:11px;color:#9fd8c9;margin-top:4px}
+.empty{color:#8696a0;text-align:center;font-size:13.5px;padding:30px 10px}
+.mail{margin-top:12px;background:#fff;color:#222;border-radius:10px;padding:10px 12px;font-size:12.5px}
+.mail b{color:#000}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px}
+.confirm{width:100%;margin-top:12px;background:var(--ok);color:#06210f}
+.confirmed{background:rgba(47,191,113,.12);border:1px solid var(--ok);color:#8ff0bb;border-radius:10px;padding:10px;font-size:13.5px;margin-top:10px;display:none}
+.connect{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+.connect b{color:var(--acc)}
+/* ROI */
+.roi .card{border-top:3px solid var(--acc)}
+.roi .big{font-size:30px;font-weight:900;color:var(--acc)}
+.guar{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.guar .card{display:flex;gap:12px;align-items:flex-start}
+/* contact */
+.contact{background:var(--bg2)}
+.cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cline{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;word-break:break-word}
+.cline:last-child{border:0}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:240px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:240px;border:0;display:block}
+footer{padding:24px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+/* barre mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px;background:rgba(15,23,32,.96);border-top:1px solid var(--line)}
+.sticky a{flex:1;padding:13px 8px;font-size:15px}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="demo">
+  <div class="wrap">
+    <span><b>Aperçu personnalisé conçu pour Garage Dailler</b> —</span>
+    <span class="chips"><span>Devis déjà qualifiés avant de rappeler</span><span>Gain de temps énorme au téléphone à l'atelier</span><span>Clients locaux captés 24h/24 sur mobile</span></span>
+    <button class="go" onclick="go()">Tester le calculateur ↓</button>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Garage%20Dailler">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#e0861a"/></linearGradient></defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#16212d" stroke="url(#g)" stroke-width="2.5"/>
+        <g fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round">
+          <circle cx="24" cy="24" r="12" stroke-dasharray="4.2 2.1"/>
+        </g>
+        <text x="24" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#fff">GD</text>
+      </svg>
+      <span><strong>GARAGE DAILLER</strong><small>Mécanique · Entretien auto</small></span>
+    </a>
+    <a class="hcall" href="tel:+33241767078">📞 02 41 76 70 78</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Rives-du-Loir-en-Anjou · secteur Angers</span>
+    <h1>Votre garage de confiance,<br><em>devis estimé en 30 secondes.</em></h1>
+    <p>Entretien, freins, pneus, diagnostic, embrayage… Décrivez votre besoin, obtenez une fourchette de prix immédiate et le garage vous rappelle avec toutes les infos en main.</p>
+    <div class="btns">
+      <button class="btn p" onclick="go()">🔧 Estimer ma réparation</button>
+      <a class="btn red" href="tel:+33241767078">🚨 Panne ? Appeler le garage</a>
+    </div>
+    <div class="trust"><span>Garage indépendant local</span><span>Toutes marques</span><span>Devis gratuit avant intervention</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Le quotidien de l'atelier, pour particuliers et professionnels du secteur.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🛢️</div><h3>Vidange & révision</h3><p>Entretien courant, filtres, niveaux, carnet d'entretien.</p></div>
+      <div class="card"><div class="ic">🛞</div><h3>Freins & pneus</h3><p>Plaquettes, disques, montage, équilibrage, géométrie.</p></div>
+      <div class="card"><div class="ic">💻</div><h3>Diagnostic électronique</h3><p>Voyant allumé, lecture des codes défauts, recherche de panne.</p></div>
+      <div class="card"><div class="ic">⚙️</div><h3>Mécanique générale</h3><p>Embrayage, distribution, échappement, préparation contrôle technique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express : estimez votre intervention</h2>
+    <p class="sub">3 choix rapides → fourchette indicative immédiate → le garage reçoit votre demande complète.</p>
+    <div class="calc">
+      <div class="panel">
+        <div class="step">1 · Type d'intervention</div>
+        <div class="opts t3" id="o-type">
+          <button class="opt on" data-v="vidange">Vidange + filtres<small>entretien</small></button>
+          <button class="opt" data-v="revision">Révision complète<small>constructeur</small></button>
+          <button class="opt" data-v="freins">Freins avant<small>plaquettes ± disques</small></button>
+          <button class="opt" data-v="pneus">Pneus<small>montage + équilibrage</small></button>
+          <button class="opt" data-v="diag">Diagnostic<small>voyant / panne</small></button>
+          <button class="opt" data-v="distri">Courroie distri.<small>kit + pompe</small></button>
+          <button class="opt" data-v="embr">Embrayage<small>kit complet</small></button>
+          <button class="opt" data-v="clim">Recharge clim<small>contrôle étanchéité</small></button>
+          <button class="opt" data-v="ct">Pré-contrôle technique<small>+ remise en état</small></button>
+        </div>
+
+        <div class="step">2 · Votre véhicule</div>
+        <div class="opts t3" id="o-cat">
+          <button class="opt on" data-v="citadine">Citadine<small>Clio, 208…</small></button>
+          <button class="opt" data-v="berline">Berline / SUV<small>308, Qashqai…</small></button>
+          <button class="opt" data-v="util">Utilitaire<small>Kangoo, Trafic…</small></button>
+        </div>
+        <div id="qtyBox" style="display:none">
+          <label for="qty">Nombre de pneus</label>
+          <select id="qty"><option value="2">2 pneus</option><option value="4">4 pneus</option></select>
+        </div>
+
+        <div class="step">3 · Urgence</div>
+        <div class="opts t3" id="o-urg">
+          <button class="opt on" data-v="normal">Pas pressé<small>sous 1-2 semaines</small></button>
+          <button class="opt" data-v="semaine">Cette semaine<small>dès que possible</small></button>
+          <button class="opt" data-v="urgent">Urgent<small>véhicule immobilisé</small></button>
+        </div>
+
+        <div class="est" aria-live="polite">
+          <div class="lbl">Estimation indicative pièces + main-d'œuvre</div>
+          <div class="val" id="price">—</div>
+          <div class="note">Fourchette moyenne constatée, confirmée par le garage après examen du véhicule.</div>
+        </div>
+
+        <div class="step">4 · Être rappelé avec un devis précis</div>
+        <form id="f" novalidate>
+          <div class="row2">
+            <div><label for="nom">Prénom / Nom *</label><input id="nom" autocomplete="name" placeholder="Ex. Julie Martin"></div>
+            <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+          </div>
+          <div class="row2">
+            <div><label for="veh">Modèle & année</label><input id="veh" placeholder="Ex. Peugeot 208 2017"></div>
+            <div><label for="km">Kilométrage</label><input id="km" inputmode="numeric" placeholder="Ex. 95 000"></div>
+          </div>
+          <label for="msg">Précisions (bruit, voyant…)</label>
+          <textarea id="msg" rows="2" placeholder="Ex. bruit de frottement au freinage depuis 1 semaine"></textarea>
+          <div class="err" id="err"></div>
+          <button class="btn p" style="width:100%;margin-top:6px" type="submit">Envoyer ma demande au garage →</button>
+        </form>
+      </div>
+
+      <div class="panel mgr" id="mgr">
+        <h3>👁️ Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Remplissez le formulaire à gauche : la fiche client qualifiée s'affiche ici, comme sur le téléphone du garage.</p>
+        <div class="phone">
+          <div class="top"><i>GD</i><div><b>Garage Dailler · Demandes</b><br><span style="font-size:11px;color:#8696a0">Notification pro</span></div></div>
+          <div id="feed"><div class="empty">📭 En attente d'une demande…<br>Testez le calculateur pour voir la fiche arriver.</div></div>
+        </div>
+        <div class="mail" id="mail" style="display:none"></div>
+        <button class="btn confirm" id="cbtn" style="display:none" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>
+        <div class="confirmed" id="cok"></div>
+        <p class="connect">Copie envoyée par email à <b>garage.dailler49140@orange.fr</b> · <b>Connectable à votre WhatsApp pro en 2 min</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage Dailler</h2>
+    <p class="sub">Moins d'appels interrompus à l'atelier, plus de demandes prêtes à chiffrer.</p>
+    <div class="grid">
+      <div class="card"><div class="big">⏱️ −5 min</div><h3>par appel de devis</h3><p>Modèle, kilométrage, intervention et urgence sont déjà renseignés : vous rappelez avec un prix, sans poser 10 questions les mains dans le moteur.</p></div>
+      <div class="card"><div class="big">🌙 24h/24</div><h3>clients captés le soir & week-end</h3><p>Le conducteur qui cherche « garage près d'Angers » sur son mobile à 21h laisse sa demande au lieu d'appeler le concurrent le lendemain.</p></div>
+      <div class="card"><div class="big">0 €</div><h3>d'abonnement ni de commission</h3><p>Pas de plateforme intermédiaire qui prend une part sur vos réparations : les demandes arrivent directement chez vous.</p></div>
+    </div>
+    <div class="guar">
+      <div class="card"><div class="ic">🛡️</div><div><h3>Devis gratuit & transparent</h3><p>Prix validé avec vous avant toute intervention, aucune mauvaise surprise.</p></div></div>
+      <div class="card"><div class="ic">📍</div><div><h3>Zone d'intervention</h3><p>Rives-du-Loir-en-Anjou, Villevêque, Soucelles, Pellouailles-les-Vignes, Écouflant, Angers et alentours.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <p class="sub">Un bruit suspect, un voyant, une panne ? Appelez directement l'atelier.</p>
+    <div class="cgrid">
+      <div class="panel">
+        <a class="cline" href="tel:+33241767078">📞 <span><b>02 41 76 70 78</b><br><small style="color:var(--mut)">Appel direct atelier</small></span></a>
+        <a class="cline" href="mailto:garage.dailler49140@orange.fr?subject=Demande%20de%20devis">✉️ <span>garage.dailler49140@orange.fr</span></a>
+        <a class="cline" target="_blank" rel="noopener" href="https://www.openstreetmap.org/node/4085027889">📍 <span>6 Rue du Soleil Levant<br>49140 Rives-du-Loir-en-Anjou</span></a>
+        <div class="btns"><a class="btn red" style="flex:1" href="tel:+33241767078">🚨 Appel d'urgence</a><button class="btn s" style="flex:1" onclick="go()">Devis express</button></div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Plan d'accès Garage Dailler" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.48%2C47.50%2C-0.40%2C47.55&amp;layer=mapnik&amp;marker=47.525%2C-0.44"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Garage Dailler · 6 Rue du Soleil Levant, 49140 Rives-du-Loir-en-Anjou · <a href="tel:+33241767078">02 41 76 70 78</a></footer>
+
+<div class="sticky">
+  <a class="btn red" href="tel:+33241767078">📞 Appeler</a>
+  <a class="btn p" href="#devis">🔧 Devis 30 s</a>
+</div>
+
+<script>
+const P={vidange:[90,160,"Vidange + filtres"],revision:[180,320,"Révision complète"],freins:[140,320,"Freins avant"],pneus:[65,120,"Pneus (prix / pneu)"],diag:[50,90,"Diagnostic électronique"],distri:[450,850,"Courroie de distribution"],embr:[550,1100,"Embrayage"],clim:[70,130,"Recharge clim"],ct:[60,250,"Pré-contrôle technique"]};
+const CAT={citadine:[1,"Citadine"],berline:[1.2,"Berline / SUV"],util:[1.3,"Utilitaire"]};
+const URG={normal:["Pas pressé (1-2 sem.)",""],semaine:["Cette semaine",""],urgent:["URGENT – véhicule immobilisé","🔴"]};
+const S={type:"vidange",cat:"citadine",urg:"normal"};let last=null;
+function go(){document.getElementById("devis").scrollIntoView({behavior:"smooth"})}
+function bind(id,key){document.querySelectorAll("#"+id+" .opt").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();document.querySelectorAll("#"+id+" .opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");S[key]=b.dataset.v;calc()}))}
+bind("o-type","type");bind("o-cat","cat");bind("o-urg","urg");
+document.getElementById("qty").addEventListener("change",calc);
+const r10=n=>Math.round(n/10)*10, eur=n=>n.toLocaleString("fr-FR")+" €";
+function range(){const p=P[S.type],m=CAT[S.cat][0];let q=S.type==="pneus"?+document.getElementById("qty").value:1;return[r10(p[0]*m*q),r10(p[1]*m*q)]}
+function calc(){document.getElementById("qtyBox").style.display=S.type==="pneus"?"block":"none";const[a,b]=range();document.getElementById("price").textContent=eur(a)+" – "+eur(b)}
+calc();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const nom=v("nom"),tel=v("tel"),err=document.getElementById("err");
+  if(nom.length<2){err.textContent="Indiquez votre nom pour être rappelé.";return}
+  if(tel.replace(/\D/g,"").length<10){err.textContent="Indiquez un numéro de téléphone valide (10 chiffres).";return}
+  err.textContent="";
+  const[a,b]=range(),t=P[S.type][2]+(S.type==="pneus"?" ×"+document.getElementById("qty").value:""),u=URG[S.urg];
+  const now=new Date(),h=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  last={nom,tel,t};
+  document.getElementById("feed").innerHTML='<div class="msg">'+
+   (u[1]?'<b>'+u[1]+' DEMANDE URGENTE</b>\n':'')+
+   '<b>🔧 Nouvelle demande de devis</b>\n'+
+   '👤 '+esc(nom)+'\n📱 '+esc(tel)+'\n'+
+   '🚗 '+esc(v("veh")||"Modèle non précisé")+' · '+esc(CAT[S.cat][1])+(v("km")?' · '+esc(v("km"))+' km':'')+'\n'+
+   '🛠️ '+esc(t)+'\n⏰ '+esc(u[0])+'\n'+
+   '💶 Estimation affichée : '+eur(a)+' – '+eur(b)+
+   (v("msg")?'\n📝 « '+esc(v("msg"))+' »':'')+
+   '\n\n✅ Client qualifié — prêt à être rappelé<span class="time">'+h+' ✓✓</span></div>';
+  const m=document.getElementById("mail");m.style.display="block";
+  m.innerHTML='📧 <b>Email reçu</b> — De : site Garage Dailler<br><b>Objet :</b> Devis '+esc(t)+' – '+esc(nom)+(S.urg==="urgent"?'<span class="badge">URGENT</span>':'');
+  document.getElementById("cbtn").style.display="flex";document.getElementById("cok").style.display="none";
+  if(window.innerWidth<900)document.getElementById("mgr").scrollIntoView({behavior:"smooth",block:"start"});
+});
+function confirmRdv(){
+  if(!last)return;
+  document.getElementById("cbtn").style.display="none";
+  const c=document.getElementById("cok");c.style.display="block";
+  c.innerHTML='✅ <b>Demande confirmée.</b> '+esc(last.nom)+' reçoit automatiquement : « Bonjour, le Garage Dailler a bien reçu votre demande ('+esc(last.t)+'). Nous vous rappelons très vite au '+esc(last.tel)+' pour fixer le rendez-vous. »<br><small style="opacity:.8">+ relance automatique si le devis reste sans réponse sous 48 h.</small>';
+}
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
