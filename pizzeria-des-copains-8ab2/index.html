@@ -2,290 +2,488 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pizzeria des Copains — Gradignan | Commande & réservation en ligne</title>
-<meta name="description" content="Pizzeria des Copains à Gradignan : pizzas faites maison, produits frais. Commandez à emporter, en livraison ou demandez un devis pizza party, sans commission.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzeria des Copains — Click & Collect Gradignan</title>
+<meta name="description" content="Commandez vos pizzas faites maison en Click & Collect à la Pizzeria des Copains, Route de Léognan, Gradignan. Retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#0b9444">
 <style>
-:root{--or:#e8ae68;--vert:#0b9444;--vert2:#00d084;--fonce:#1d1b18;--creme:#fbf6ef;--gris:#6b6359;--ligne:#e9dfd1;--r:14px}
+:root{--or:#e8ae68;--vert:#0b9444;--vert2:#00d084;--bleu:#0693e3;--rouge:#d9412b;--ink:#1f1a17;--muted:#6f655d;--bg:#fffaf3;--card:#fff;--line:#efe4d6;--r:16px;--sh:0 8px 28px rgba(60,35,10,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--fonce);line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-header{background:#fff;border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#123d26,#0b9444);color:#fff;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 44px 10px 16px}
+#promo b{color:var(--or)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.12);padding:2px 9px;border-radius:99px}
+#promo .acts{display:flex;gap:10px;align-items:center}
+#promo .go{background:var(--or);color:#2a1a08;font-weight:700;padding:5px 12px;border-radius:99px}
+#promo a.reply{opacity:.85;text-decoration:underline;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:#fff;opacity:.8}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,250,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{width:44px;height:44px;flex:none}
-.brand b{font-size:1.05rem;line-height:1.1;display:block}
-.brand small{color:var(--gris);font-size:.75rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;font-family:inherit}
-.btn-v{background:var(--vert);color:#fff}.btn-v:hover{background:#087a38}
-.btn-o{background:var(--or);color:var(--fonce)}
-.btn-l{background:#fff;border:2px solid var(--ligne);color:var(--fonce)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{background:linear-gradient(135deg,#1d1b18 0%,#3a2a1a 100%);color:#fff;padding:42px 0 36px}
-.hero .wrap{display:grid;gap:24px;align-items:center}
-.hero h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1}
-.hero h1 span{color:var(--or)}
-.hero p{opacity:.85;margin:12px 0 20px;max-width:520px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#2b2118;display:flex;align-items:center;justify-content:center}
-.hero-img img{width:100%;height:100%;object-fit:contain}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:.8rem}
-section{padding:44px 0}
-h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
-.sub{color:var(--gris);margin-bottom:22px}
-.grid{display:grid;gap:14px}
-.card{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:18px}
-.form-card{padding:0;overflow:hidden}
-.offre{display:flex;gap:14px;align-items:flex-start}
-.offre .ico{font-size:1.8rem;flex:none}
-.offre h3{font-size:1.05rem}
-.offre p{color:var(--gris);font-size:.9rem}
-.prix{color:var(--vert);font-weight:800;margin-top:4px;font-size:.95rem}
-.note{font-size:.78rem;color:var(--gris);margin-top:12px}
-/* Module */
-.steps{display:flex;border-bottom:1px solid var(--ligne)}
-.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.78rem;font-weight:700;color:var(--gris);border-bottom:3px solid transparent}
-.steps div.on{color:var(--vert);border-color:var(--vert)}
-.steps div.done{color:var(--fonce)}
-.pane{padding:20px;display:none}.pane.on{display:block}
-.pane h3{margin-bottom:12px;font-size:1.1rem}
-.choix{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.opt{border:2px solid var(--ligne);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;background:#fff;font-family:inherit;font-size:.9rem;color:var(--fonce)}
-.opt b{display:block;font-size:1.6rem;margin-bottom:4px}
-.opt.sel{border-color:var(--vert);background:#eefaf3}
-label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:13px 12px;border:1.5px solid var(--ligne);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.brand .logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.brand strong{font-size:17px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:12px}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-v{background:var(--vert);color:#fff;box-shadow:0 6px 16px rgba(11,148,68,.3)}
+.btn-o{background:var(--or);color:#2a1a08}
+.btn-l{background:#fff;border:1px solid var(--line)}
+.kbtn{position:relative}
+.kbtn .cnt{position:absolute;top:-6px;right:-6px;background:var(--rouge);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:#2a1a08}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding:54px 16px 46px}
+.hero .tag{display:inline-block;background:var(--vert);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,7vw,48px);line-height:1.08;letter-spacing:-1px;max-width:620px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{margin:12px 0 20px;max-width:540px;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);padding:5px 11px;border-radius:99px;font-size:13px}
+section{padding:40px 0}
+h2{font-size:clamp(22px,5vw,32px);letter-spacing:-.6px;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:64px;background:var(--bg);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:8px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:84px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item h3{font-size:16px}
+.item .pr{font-weight:800;color:var(--vert);white-space:nowrap}
+.item p{font-size:13px;color:var(--muted);flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.badge{font-size:11px;background:#fdf0de;color:#8a5a1c;padding:2px 8px;border-radius:99px}
+.add{background:var(--vert);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px}
+.qty{display:inline-flex;align-items:center;gap:4px;background:#eef8f1;border-radius:10px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:8px;background:#fff;font-weight:800;font-size:17px;color:var(--vert)}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+/* Cart */
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.box h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:260px;overflow:auto;margin-bottom:12px}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.cl li .n{flex:1}
+.empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed var(--line);padding-top:10px;margin-bottom:6px}
+.fid{font-size:12px;color:#8a5a1c;background:#fdf0de;border-radius:10px;padding:7px 10px;margin-bottom:12px}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e3d6c5;border-radius:10px;background:#fffdf9;font-size:16px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--vert2);border-color:transparent}
-.cnt{display:flex;align-items:center;gap:10px}
-.cnt button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ligne);background:#fff;font-size:1.3rem;cursor:pointer}
-.cnt output{font-size:1.4rem;font-weight:800;min-width:48px;text-align:center}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.slot{padding:10px 0;border:1.5px solid var(--ligne);border-radius:9px;background:#fff;cursor:pointer;font-weight:600;font-family:inherit;font-size:.9rem}
-.slot.sel{background:var(--vert);color:#fff;border-color:var(--vert)}
-.err{color:#c0392b;font-size:.82rem;margin-top:8px;min-height:1em}
-.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.nav-btns .btn{flex:1}
-.recap{background:var(--creme);border:1px dashed var(--or);border-radius:12px;padding:14px;font-size:.92rem}
-.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--ligne)}
-.recap div:last-child{border:0}
-.recap span{color:var(--gris)}
-.recap strong{text-align:right}
-.ok{text-align:center;padding:10px 0}
-.ok .big{font-size:3rem}
-.send{display:grid;gap:10px;margin-top:16px}
-.btn-wa{background:#25d366;color:#fff}
-.infos li{list-style:none;padding:8px 0;border-bottom:1px solid var(--ligne);display:flex;gap:10px}
-.infos li:last-child{border:0}
-footer{background:var(--fonce);color:#cfc6ba;padding:26px 0 90px;font-size:.85rem;text-align:center}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--ligne);display:grid;grid-template-columns:repeat(3,1fr);z-index:30}
-.bar a{padding:10px 0;text-align:center;text-decoration:none;font-size:.78rem;font-weight:700}
-.bar a b{display:block;font-size:1.2rem}
-@media(min-width:780px){
- .hero .wrap{grid-template-columns:1.1fr .9fr}
- .grid.g3{grid-template-columns:repeat(3,1fr)}
- .grid.g2{grid-template-columns:1.3fr 1fr}
- .choix{grid-template-columns:repeat(4,1fr)}
- .bar{display:none}footer{padding-bottom:26px}
-}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label.s{margin:0;border:1.5px solid #e3d6c5;border-radius:10px;padding:10px;font-weight:600;font-size:13px;cursor:pointer;text-align:center}
+.slots input{display:none}
+.slots label.s.on{border-color:var(--vert);background:#eef8f1;color:var(--vert)}
+.pay{font-size:12px;color:var(--muted);margin:10px 0}
+.err{color:var(--rouge);font-size:13px;min-height:18px}
+.full{width:100%;margin-top:6px;padding:14px}
+/* Mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirm + gérant */
+#conf{display:none;margin-top:22px}
+#conf.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.ok{background:#eef8f1;border:1px solid #bfe6cd;border-radius:18px;padding:16px;margin-bottom:14px}
+.ok h3{color:var(--vert)}
+.mgr{background:#0f1a14;color:#e8f3ec;border-radius:20px;padding:16px}
+.mgr h4{font-size:15px;margin-bottom:4px}
+.mgr .note{font-size:12px;opacity:.7;margin-bottom:12px}
+.wa{background:#e5ddd5;border-radius:14px;padding:12px;color:#111}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wa .hd i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff}
+.bub{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:13px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#888;font-size:11px}
+.mail{background:#fff;color:#111;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px}
+.mgr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.done{background:#25d366!important;color:#06230f!important}
+/* Kitchen */
+#kitchen{background:#141210;color:#f4ede4}
+#kitchen h2{color:#fff}
+#kitchen .sub{color:#b9aea2}
+.kstats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.kstats div{background:#221e1a;border:1px solid #3a332c;border-radius:12px;padding:10px 14px;font-size:13px}
+.kstats b{font-size:20px;display:block;color:var(--or)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--vert2)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vert2);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.tk{background:#fffdf7;color:#1f1a17;border-radius:14px;padding:14px;border-top:6px solid var(--or);animation:pop .35s}
+.tk.prep{border-top-color:var(--bleu)}
+.tk.ready{border-top-color:var(--vert2);opacity:.85}
+.tk .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tk .h b{font-size:17px}
+.st{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#fdf0de;color:#8a5a1c}
+.prep .st{background:#e2f2fc;color:#04609a}
+.ready .st{background:#dcfae9;color:#05703a}
+.tk ul{list-style:none;font-size:14px;margin:8px 0;border-top:1px dashed #ddd;border-bottom:1px dashed #ddd;padding:6px 0}
+.tk .meta{font-size:12px;color:#6f655d}
+.tk .rm{font-size:12px;background:#fff6d8;padding:5px 8px;border-radius:8px;margin-top:6px}
+.tk .b{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tk .b button,.tk .b a{font-size:12px;font-weight:700;padding:8px 10px;border-radius:9px;background:#f1ebe3;text-decoration:none}
+.tk .b .a1{background:var(--vert);color:#fff}
+.tk .b .a2{background:var(--rouge);color:#fff}
+.kempty{border:1px dashed #4a4038;border-radius:14px;padding:26px;text-align:center;color:#b9aea2}
+.prod{margin-top:16px;font-size:13px;background:#221e1a;border-left:3px solid var(--vert2);padding:10px 12px;border-radius:8px;color:#d6cbbf}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .ic{font-size:28px}
+.roi h3{font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--muted)}
+.roi strong{color:var(--vert)}
+/* Contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact .box p{margin:6px 0;font-size:15px}
+.contact .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer{background:#1f1a17;color:#b9aea2;font-size:13px;text-align:center;padding:24px 16px 30px}
+footer a{color:var(--or)}
+/* Bot */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-radius:99px;padding:12px 14px;font-weight:700;font-size:14px}
+#bot{position:fixed;right:14px;bottom:72px;z-index:61;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#bot.show{display:flex;animation:pop .25s}
+#bot .bh{background:var(--vert);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh small{display:block;font-weight:400;opacity:.85;font-size:11px}
+#bot .msgs{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:14px;flex:1}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:#f3ede5;align-self:flex-start}
+.m.u{background:var(--vert);color:#fff;align-self:flex-end}
+#bot .qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+#bot .qs button{font-size:12px;border:1px solid var(--vert);color:var(--vert);padding:6px 10px;border-radius:99px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:99;transition:transform .3s;font-size:14px;font-weight:600}
+#toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
- <a class="brand" href="#">
-  <svg viewBox="0 0 64 64" aria-label="Logo Pizzeria des Copains"><circle cx="32" cy="32" r="30" fill="#0b9444"/><path d="M32 10 L54 46 Q32 56 10 46 Z" fill="#e8ae68"/><path d="M32 16 L49 44 Q32 51 15 44 Z" fill="#d9442e"/><circle cx="28" cy="34" r="3.2" fill="#fbf6ef"/><circle cx="37" cy="40" r="3.2" fill="#fbf6ef"/><circle cx="32" cy="26" r="2.6" fill="#fbf6ef"/><circle cx="24" cy="42" r="2" fill="#0b9444"/><circle cx="40" cy="31" r="2" fill="#0b9444"/></svg>
-  <span><b>Pizzeria des Copains</b><small>Fait maison · Gradignan</small></span>
- </a>
- <a class="btn btn-v" href="#commande">Commander</a>
-</div></header>
 
-<div class="hero"><div class="wrap">
- <div>
-  <h1>Vos pizzas <span>faites maison</span>, réservées en 1 minute.</h1>
-  <p>Produits frais et savoir-faire à Gradignan, Léognan, Canéjan, Talence et alentours. À emporter, en livraison ou pour vos événements : commandez en direct, <b>sans commission de plateforme</b>.</p>
-  <div class="cta">
-   <a class="btn btn-o" href="#commande">🍕 Commander / Réserver</a>
-   <a class="btn btn-l" href="tel:+33556331311">📞 05 56 33 13 11</a>
+<div id="promo">
+  <div class="wrap">
+    <span>✨ <b>Aperçu Click & Collect personnalisé conçu pour Pizzeria des Copains</b></span>
+    <span class="chips"><span>0 % commission UberEats/Deliveroo</span><span>Vraie carte + panier mobile en 30 s</span><span>Commandes en direct écran cuisine / WhatsApp</span></span>
+    <span class="acts"><a href="#carte" class="go">Tester la commande ↓</a><a class="reply" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20-%20Pizzeria%20des%20Copains">Me répondre →</a></span>
+    <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
   </div>
-  <div class="badges"><span>⭐ 4,7/5 avis clients</span><span>🥬 Produits frais</span><span>🏪 Distributeurs 24/7</span></div>
- </div>
- <div class="hero-img"><img src="https://pizzeriadescopains.fr/wp-content/uploads/2019/11/it2.png" alt="Pizza faite maison de la Pizzeria des Copains" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22><rect width=%22200%22 height=%22150%22 fill=%22%232b2118%22/><circle cx=%22100%22 cy=%2275%22 r=%2255%22 fill=%22%23e8ae68%22/><circle cx=%22100%22 cy=%2275%22 r=%2246%22 fill=%22%23d9442e%22/><circle cx=%2285%22 cy=%2265%22 r=%227%22 fill=%22%23fbf6ef%22/><circle cx=%22115%22 cy=%2285%22 r=%227%22 fill=%22%23fbf6ef%22/><circle cx=%22110%22 cy=%2258%22 r=%225%22 fill=%22%230b9444%22/><circle cx=%2288%22 cy=%2292%22 r=%225%22 fill=%22%230b9444%22/></svg>'"></div>
-</div></div>
+</div>
 
-<section id="formules"><div class="wrap">
- <h2>Nos formules</h2>
- <p class="sub">Pizzas, boissons et desserts — choisissez comment vous voulez en profiter.</p>
- <div class="grid g3">
-  <div class="card offre"><div class="ico">🥡</div><div><h3>À emporter</h3><p>Commandez, choisissez votre créneau, récupérez votre pizza chaude au comptoir.</p><div class="prix">Pizzas dès ~10 € *</div></div></div>
-  <div class="card offre"><div class="ico">🛵</div><div><h3>Livraison</h3><p>Gradignan, Léognan, Canéjan, Talence et alentours. Directement chez vous.</p><div class="prix">Selon zone *</div></div></div>
-  <div class="card offre"><div class="ico">🎉</div><div><h3>Pizza party / Traiteur</h3><p>Anniversaires, comités d'entreprise, fêtes d'école, mariages : pizzas à volonté pour vos invités.</p><div class="prix">Sur devis</div></div></div>
- </div>
- <p class="note">* Tarifs indicatifs pour la démo — à confirmer avec la carte officielle de la pizzeria.</p>
-</div></section>
-
-<section id="commande" style="background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)"><div class="wrap">
- <h2>Commander ou demander un devis</h2>
- <p class="sub">4 étapes, moins d'une minute. Votre demande arrive directement à la pizzeria.</p>
- <div class="grid g2">
- <div class="card form-card">
-  <div class="steps"><div class="on">1. Formule</div><div>2. Date</div><div>3. Contact</div><div>4. Envoi</div></div>
-
-  <div class="pane on" data-p="0">
-   <h3>Que souhaitez-vous ?</h3>
-   <div class="choix" id="formule">
-    <button type="button" class="opt" data-v="À emporter"><b>🥡</b>À emporter</button>
-    <button type="button" class="opt" data-v="Livraison"><b>🛵</b>Livraison</button>
-    <button type="button" class="opt" data-v="Pizza party / Traiteur"><b>🎉</b>Pizza party</button>
-    <button type="button" class="opt" data-v="Commande groupe / Entreprise"><b>🏢</b>Groupe / CE</button>
-   </div>
-   <label>Nombre de personnes</label>
-   <div class="cnt"><button type="button" id="moins" aria-label="Moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Plus">+</button></div>
-   <div class="err" id="e0"></div>
-   <div class="nav-btns"><button class="btn btn-v" data-next="0">Continuer →</button></div>
-  </div>
-
-  <div class="pane" data-p="1">
-   <h3>Pour quand ?</h3>
-   <label for="date">Date</label>
-   <input type="date" id="date">
-   <label>Créneau</label>
-   <div class="slots" id="slots"></div>
-   <p class="note">Créneaux indicatifs pour la démo, adaptés aux horaires réels de la pizzeria.</p>
-   <div class="err" id="e1"></div>
-   <div class="nav-btns"><button class="btn btn-l" data-prev>← Retour</button><button class="btn btn-v" data-next="1">Continuer →</button></div>
-  </div>
-
-  <div class="pane" data-p="2">
-   <h3>Vos coordonnées</h3>
-   <label for="nom">Nom et prénom *</label><input id="nom" autocomplete="name" placeholder="Ex : Julie Martin">
-   <label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
-   <div id="adrBox" style="display:none"><label for="adr">Adresse de livraison / événement *</label><input id="adr" autocomplete="street-address" placeholder="N°, rue, commune"></div>
-   <label for="msg">Votre commande / précisions</label><textarea id="msg" rows="3" placeholder="Ex : 2 Reines, 1 Margherita, sans olives…"></textarea>
-   <div class="err" id="e2"></div>
-   <div class="nav-btns"><button class="btn btn-l" data-prev>← Retour</button><button class="btn btn-v" data-next="2">Voir le récapitulatif →</button></div>
-  </div>
-
-  <div class="pane" data-p="3">
-   <div id="final">
-    <h3>Récapitulatif</h3>
-    <div class="recap" id="recap"></div>
-    <div class="send">
-     <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">💬 Envoyer par WhatsApp</a>
-     <a class="btn btn-o" id="mailBtn">✉️ Envoyer par email</a>
-     <button class="btn btn-l" data-prev>← Modifier</button>
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img class="logo" src="https://pizzeriadescopains.fr/wp-content/uploads/2019/11/logo_default-2.jpg" alt="Logo Pizzeria des Copains" onerror="this.replaceWith(document.getElementById('svgLogo').content.cloneNode(true))">
+      <span><strong>Pizzeria des Copains</strong><small>Gradignan · Fait maison</small></span>
+    </a>
+    <div class="hbtn">
+      <a href="#kitchen" class="btn btn-l kbtn" title="Voir l’écran Cuisine">📟<span class="cnt" id="kCnt">0</span></a>
+      <a href="#carte" class="btn btn-v">Commander</a>
     </div>
-   </div>
-   <div class="ok" id="okBox" style="display:none">
-    <div class="big">✅</div><h3>Demande prête à l'envoi !</h3>
-    <p class="sub">Validez l'envoi dans WhatsApp ou votre messagerie. La pizzeria vous confirme rapidement. En cas d'urgence : <a href="tel:+33556331311"><b>05 56 33 13 11</b></a>.</p>
-    <button class="btn btn-v" id="newBtn">Nouvelle demande</button>
-   </div>
   </div>
- </div>
+</header>
+<template id="svgLogo"><svg class="logo" viewBox="0 0 44 44" aria-label="Logo Pizzeria des Copains"><circle cx="22" cy="22" r="22" fill="#0b9444"/><circle cx="22" cy="22" r="15" fill="#e8ae68"/><circle cx="22" cy="22" r="12" fill="#d9412b"/><circle cx="17" cy="18" r="2.4" fill="#fff8e6"/><circle cx="26" cy="17" r="2" fill="#fff8e6"/><circle cx="24" cy="26" r="2.4" fill="#fff8e6"/><circle cx="16" cy="26" r="1.6" fill="#1f1a17"/><text x="22" y="41" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fff" font-family="sans-serif">COPAINS</text></svg></template>
 
- <div class="card">
-  <h3 style="margin-bottom:8px">Infos pratiques</h3>
-  <ul class="infos">
-   <li>📍<span>Route de Léognan<br>33170 Gradignan (Bordeaux)</span></li>
-   <li>📞<a href="tel:+33556331311">05 56 33 13 11</a></li>
-   <li>✉️<a href="mailto:pizzeriadescopains@gmail.com">pizzeriadescopains@gmail.com</a></li>
-   <li>🕒<span>Horaires : midi &amp; soir — à confirmer par téléphone</span></li>
-   <li>🏪<span>Distributeurs 24/7 : Cavignac, Saint-Médard-d'Eyrans, Saint-Vincent-de-Paul</span></li>
-   <li>👍<a href="https://www.facebook.com/Pizzeria-des-copains-617032188759788" target="_blank" rel="noopener">Facebook</a></li>
-  </ul>
-  <div class="send">
-   <a class="btn btn-v" href="tel:+33556331311">📞 Appeler</a>
-   <a class="btn btn-wa" href="tel:+33556331311" target="_blank" rel="noopener">💬 WhatsApp</a>
-   <a class="btn btn-l" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+des+Copains+Route+de+L%C3%A9ognan+33170+Gradignan" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="Pizza faite maison" onerror="this.style.display='none'">
+  <div class="wrap">
+    <span class="tag">🟢 Click & Collect direct — sans commission</span>
+    <h1>Vos pizzas <em>faites maison</em>, commandées en 30 secondes.</h1>
+    <p>Choisissez sur la carte, indiquez votre heure de retrait, payez au comptoir. Route de Léognan, Gradignan — prête en 15-20 min.</p>
+    <div class="ctas">
+      <a href="#carte" class="btn btn-o">🍕 Voir la carte & commander</a>
+      <a href="tel:+33556331311" class="btn btn-l" style="color:var(--ink)">📞 05 56 33 13 11</a>
+    </div>
+    <div class="pills"><span>⏱ Retrait 15-20 min</span><span>🍅 Produits frais</span><span>⭐ 4,7/5 avis</span><span>🎁 11ᵉ pizza offerte</span></div>
   </div>
- </div>
- </div>
-</div></section>
+</section>
 
-<footer><div class="wrap">
- <p><b style="color:#fff">Pizzeria des Copains</b> · Route de Léognan, 33170 Gradignan · 05 56 33 13 11</p>
- <p style="margin-top:6px;opacity:.7">Pizzas faites maison à emporter, en livraison & distributeurs · Commande directe sans commission</p>
-</div></footer>
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="sub">Pizzas maison (prix réels du site, version cuite). Ajoutez, ajustez, validez — c’est tout.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div id="menu"></div>
+      <aside id="cartBox">
+        <div class="box">
+          <h3>🛒 Mon panier <span id="cN" style="color:var(--muted);font-size:14px">0 article</span></h3>
+          <ul class="cl" id="cl"></ul>
+          <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+          <div class="fid">🎁 Offre fidélité : votre <b>11ᵉ pizza offerte</b> (non cumulable)</div>
+          <form id="f" novalidate>
+            <label>Retrait</label>
+            <div class="slots">
+              <label class="s on"><input type="radio" name="slot" value="asap" checked>⚡ Dès que possible<br><small>15-20 min</small></label>
+              <label class="s"><input type="radio" name="slot" value="time">🕒 Heure précise<br><small>créneau</small></label>
+            </div>
+            <select id="hour" style="display:none;margin-top:8px"></select>
+            <label for="nm">Nom</label>
+            <input id="nm" autocomplete="name" placeholder="Ex : Julien">
+            <label for="tl">Téléphone</label>
+            <input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+            <label for="rq">Remarque (optionnel)</label>
+            <textarea id="rq" rows="2" placeholder="Sans olives, bien cuite, allergie…"></textarea>
+            <p class="pay">💳 Paiement au comptoir au retrait (CB, espèces, tickets resto).</p>
+            <p class="err" id="err"></p>
+            <button class="btn btn-v full" type="submit" id="sb">Valider ma commande · <span id="tot2">0,00 €</span></button>
+          </form>
+        </div>
+      </aside>
+    </div>
 
-<nav class="bar">
- <a href="tel:+33556331311" style="color:var(--vert)"><b>📞</b>Appeler</a>
- <a href="tel:+33556331311" target="_blank" rel="noopener" style="color:#1a9e4a"><b>💬</b>WhatsApp</a>
- <a href="#commande" style="color:#b8742a"><b>🍕</b>Commander</a>
-</nav>
+    <div id="conf">
+      <div class="ok"><h3 id="okT">✅ Commande envoyée !</h3><p id="okP"></p></div>
+      <div class="mgr">
+        <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+        <p class="note">Connectable à votre WhatsApp pro en 2 min · Copie par email + écran cuisine</p>
+        <div class="wa">
+          <div class="hd"><i>✓</i> Commandes — Pizzeria des Copains <span style="font-weight:400;color:#555;margin-left:auto" id="waH"></span></div>
+          <div class="bub" id="waB"></div>
+        </div>
+        <div class="mail" id="mail"></div>
+        <div class="acts">
+          <button class="btn btn-o" id="cBtn">✅ Confirmer en 1 clic</button>
+          <a href="#kitchen" class="btn btn-l" style="color:var(--ink)">📟 Voir l’écran Cuisine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2>📟 Écran Cuisine / Commandes reçues</h2>
+    <p class="sub"><span class="live">En direct</span> — chaque commande passée sur le site apparaît ici à la seconde (posez une tablette en cuisine).</p>
+    <div class="kstats">
+      <div><b id="sW">0</b>En attente</div>
+      <div><b id="sP">0</b>En préparation</div>
+      <div><b id="sR">0</b>Prêtes</div>
+      <div><b id="sCA">0 €</b>CA du jour sans commission</div>
+    </div>
+    <div class="kgrid" id="kg"></div>
+    <p class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec un SMS automatique au client quand vous cliquez « Prête ».</p>
+    <p style="margin-top:12px"><button class="btn btn-l" style="color:var(--ink)" onclick="resetK()">↺ Vider la démo</button></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Pizzeria des Copains</h2>
+    <p class="sub">Sur la base d’une pizza moyenne autour de 12 €.</p>
+    <div class="roi">
+      <div><span class="ic">💸</span><h3>0 % commission</h3><p>Sur UberEats/Deliveroo, ~3,50 € partent par pizza. Ici <strong>vous gardez 100 %</strong> — ni abonnement à la commande, ni commission.</p></div>
+      <div><span class="ic">📵</span><h3>Moins d’appels pendant le rush</h3><p>Entre 18h30 et 21h45, la commande arrive <strong>écrite, sans erreur</strong> : plus besoin de décrocher la main pleine de farine.</p></div>
+      <div><span class="ic">📈</span><h3>Panier moyen en hausse</h3><p>Clients captés même quand c’est fermé (ils programment le retrait), et une suggestion boisson/dessert qui ajoute <strong>+2 à 4 € par commande</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap contact">
+    <div class="box">
+      <h3>📍 Nous trouver</h3>
+      <p><b>Pizzeria des Copains</b><br>Route de Léognan, 33170 Gradignan</p>
+      <p>🕒 Du mardi au samedi<br>11h30 – 13h30 · 18h30 – 21h45</p>
+      <div class="acts">
+        <a class="btn btn-v" href="tel:+33556331311">📞 05 56 33 13 11</a>
+        <a class="btn btn-l" href="mailto:pizzeriadescopains@gmail.com">✉️ Email</a>
+        <a class="btn btn-l" href="https://www.facebook.com/Pizzeria-des-copains-617032188759788" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn btn-l" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+des+Copains+Route+de+L%C3%A9ognan+33170+Gradignan" target="_blank" rel="noopener">🗺 Itinéraire</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Vous aimez cet aperçu ?</h3>
+      <p>Il peut remplacer le bouton « Commander » de pizzeriadescopains.fr, avec votre vraie carte, vos horaires et vos notifications WhatsApp.</p>
+      <div class="acts"><a class="btn btn-o" href="mailto:yliesmess@gmail.com?subject=Pizzeria%20des%20Copains%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Pizzeria des Copains · Gradignan · Démo Click & Collect — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a><br><small>Boissons & desserts : prix indicatifs pour la démo.</small></footer>
+
+<div id="bar" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})"><span id="bN">0 article</span><span>Voir le panier · <span id="bT">0,00 €</span> →</span></div>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>🍕 Assistant des Copains<small>Répond 24h/24, même pendant le rush</small></span><button onclick="toggleBot()" style="color:#fff;font-size:22px" aria-label="Fermer">×</button></div>
+  <div class="msgs" id="msgs"><div class="m b">Bonjour 👋 Une question avant de commander ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
 
 <script>
-(function(){
- var PHONE='33556331311', EMAIL='pizzeriadescopains@gmail.com';
- var S={formule:'',nb:2,date:'',slot:'',nom:'',tel:'',adr:'',msg:''}, step=0;
- var $=function(id){return document.getElementById(id)};
- var panes=document.querySelectorAll('.pane'), tabs=document.querySelectorAll('.steps div');
- var SLOTS=['11:45','12:00','12:15','12:30','12:45','13:00','13:30','18:30','19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30'];
+const MENU={
+ "🍅 Base tomate":[
+  ["reine","Reine","Base tomate, origan, olives, champignons, jambon, mozzarella",11.5,"Classique"],
+  ["chorizo","Chorizo","Base tomate, origan, olives, champignons, chorizo, mozzarella",11.5],
+  ["4fro","4 Fromages","Base tomate, origan, olives, chèvre, roquefort, camembert, mozzarella",11.9],
+  ["chevre","Chèvre","Base tomate, origan, olives, chèvre, miel, crème fraîche, mozzarella",11.5],
+  ["camembert","Camembert","Base tomate, origan, camembert, pomme, crème fraîche, mozzarella",11.5],
+  ["copains","Copains","Base tomate, viande hachée, merguez, olives, crème fraîche, champignons, poivron, chorizo, mozzarella",11.9,"⭐ Signature"],
+  ["kebab","Kebab","Base tomate, kebab, olives, origan, crème fraîche, oignon, mozzarella",11.9],
+  ["bolo","Bolo","Base tomate, viande hachée, olives, origan, crème fraîche, persillade, mozzarella",11.9]],
+ "🥛 Base crème":[
+  ["jambon","Jambon","Base crème, olives, origan, jambon, crème fraîche, mozzarella",11.2],
+  ["tartif","Tartiflette","Base crème, olives, reblochon, oignon, lardons, patate, crème fraîche, mozzarella",11.9,"Hiver"],
+  ["raclette","Raclette","Base crème, olives, jambon, bacon, fromage à raclette, patate, crème fraîche, mozzarella",11.9]],
+ "🥤 Boissons":[
+  ["coca","Coca-Cola 33 cl","Bien frais",2.0],["eau","Eau minérale 50 cl","Plate",1.5],["ice","Ice Tea 33 cl","Pêche",2.0]],
+ "🍨 Desserts":[
+  ["glace","Glace artisanale","Pot individuel, parfum du moment",3.5,"Artisanal"],["tiram","Tiramisu maison","Recette de la maison",3.5]]
+};
+const ITEMS={};Object.values(MENU).flat().forEach(i=>ITEMS[i[0]]={id:i[0],n:i[1],p:i[3]});
+const €=v=>v.toFixed(2).replace('.',',')+' €';
+let cart={};
+const $=id=>document.getElementById(id);
 
- function go(n){step=n;panes.forEach(function(p,i){p.classList.toggle('on',i===n)});
-  tabs.forEach(function(t,i){t.className=i===n?'on':(i<n?'done':'')});
-  $('commande').scrollIntoView({behavior:'smooth',block:'start'});}
-
- // Étape 1
- document.querySelectorAll('#formule .opt').forEach(function(b){b.onclick=function(){
-  document.querySelectorAll('#formule .opt').forEach(function(x){x.classList.remove('sel')});
-  b.classList.add('sel');S.formule=b.dataset.v;$('e0').textContent='';
-  var big=/party|Groupe/.test(S.formule); if(big&&S.nb<10){S.nb=10;$('nb').textContent=10;}
-  $('adrBox').style.display=(S.formule==='À emporter')?'none':'block';
- }});
- $('moins').onclick=function(){if(S.nb>1){S.nb--;$('nb').textContent=S.nb}};
- $('plus').onclick=function(){if(S.nb<300){S.nb++;$('nb').textContent=S.nb}};
-
- // Étape 2
- var d=$('date'), today=new Date(); function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
- d.min=iso(today); var mx=new Date(); mx.setDate(mx.getDate()+90); d.max=iso(mx); d.value=iso(today);
- function renderSlots(){var box=$('slots');box.innerHTML='';var now=new Date(),isToday=d.value===iso(now),n=0;
-  SLOTS.forEach(function(t){var h=t.split(':');var past=isToday&&(+h[0]*60+ +h[1])<(now.getHours()*60+now.getMinutes()+30);
-   if(past)return;n++;var b=document.createElement('button');b.type='button';b.className='slot'+(S.slot===t?' sel':'');b.textContent=t;
-   b.onclick=function(){S.slot=t;$('e1').textContent='';renderSlots()};box.appendChild(b)});
-  if(!n)box.innerHTML='<p class="note" style="grid-column:1/-1">Plus de créneau aujourd\'hui — choisissez une autre date.</p>';}
- d.onchange=function(){S.slot='';renderSlots()}; renderSlots();
-
- function validate(n){
-  if(n===0){if(!S.formule){$('e0').textContent='Choisissez une formule.';return false}return true}
-  if(n===1){S.date=d.value;if(!S.date||S.date<d.min||S.date>d.max){$('e1').textContent='Choisissez une date valide (dans les 90 jours).';return false}
-   if(!S.slot){$('e1').textContent='Choisissez un créneau.';return false}return true}
-  if(n===2){S.nom=$('nom').value.trim();S.tel=$('tel').value.trim();S.adr=$('adr').value.trim();S.msg=$('msg').value.trim();
-   if(S.nom.length<2){$('e2').textContent='Indiquez votre nom.';return false}
-   var t=S.tel.replace(/[\s.\-()]/g,'');if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)){$('e2').textContent='Numéro de téléphone invalide (ex : 06 12 34 56 78).';return false}
-   if(S.formule!=='À emporter'&&S.adr.length<5){$('e2').textContent='Indiquez l\'adresse de livraison / de l\'événement.';return false}
-   $('e2').textContent='';return true}
-  return true}
-
- function fdate(v){var p=v.split('-');var x=new Date(+p[0],+p[1]-1,+p[2]);return x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
- function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
- function buildRecap(){
-  var devis=/party|Groupe/.test(S.formule);
-  var rows=[['Formule',S.formule],['Personnes',S.nb],['Date',fdate(S.date)],['Créneau',S.slot],['Nom',S.nom],['Téléphone',S.tel]];
-  if(S.formule!=='À emporter')rows.push(['Adresse',S.adr]);
-  if(S.msg)rows.push(['Précisions',S.msg]);
-  rows.push(['Type',devis?'Demande de devis':'Commande / réservation']);
-  $('recap').innerHTML=rows.map(function(r){return'<div><span>'+r[0]+'</span><strong>'+esc(String(r[1]))+'</strong></div>'}).join('');
-  var txt=(devis?'Bonjour, je souhaite un DEVIS':'Bonjour, je souhaite passer une COMMANDE')+' :\n'+rows.map(function(r){return'• '+r[0]+' : '+r[1]}).join('\n')+'\nMerci !';
-  $('waBtn').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
-  $('mailBtn').href='mailto:'+EMAIL+'?subject='+encodeURIComponent((devis?'Demande de devis':'Commande')+' – '+S.nom+' – '+fdate(S.date)+' '+S.slot)+'&body='+encodeURIComponent(txt);
-  $('final').style.display='block';$('okBox').style.display='none';
- }
- document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){var n=+b.dataset.next;if(!validate(n))return;if(n===2)buildRecap();go(n+1)}});
- document.querySelectorAll('[data-prev]').forEach(function(b){b.onclick=function(){go(step-1)}});
- function done(){setTimeout(function(){$('final').style.display='none';$('okBox').style.display='block'},400)}
- $('waBtn').addEventListener('click',done);$('mailBtn').addEventListener('click',done);
- $('newBtn').onclick=function(){S={formule:'',nb:2,date:'',slot:'',nom:'',tel:'',adr:'',msg:''};
-  ['nom','tel','adr','msg'].forEach(function(i){$(i).value=''});$('nb').textContent=2;d.value=iso(new Date());
-  document.querySelectorAll('#formule .opt').forEach(function(x){x.classList.remove('sel')});$('adrBox').style.display='none';renderSlots();go(0)};
-})();
+function renderMenu(){
+  let h='',c='';
+  Object.entries(MENU).forEach(([cat,list],k)=>{
+    const sid='cat'+k;
+    c+=`<button data-t="${sid}" class="${k?'':'on'}">${cat}</button>`;
+    h+=`<h3 id="${sid}" style="margin:${k?22:0}px 0 10px;font-size:18px;scroll-margin-top:130px">${cat}</h3><div class="grid">`;
+    list.forEach(([id,n,d,p,b])=>{
+      h+=`<div class="item"><div class="top"><h3>${n}</h3><span class="pr">${€(p)}</span></div><p>${d}</p><div class="row">${b?`<span class="badge">${b}</span>`:'<span></span>'}<span id="ctl-${id}"></span></div></div>`;
+    });
+    h+='</div>';
+  });
+  $('menu').innerHTML=h;$('cats').innerHTML=c;
+  $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    $('cats').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    $(b.dataset.t).scrollIntoView({behavior:'smooth'});
+  });
+  Object.keys(ITEMS).forEach(renderCtl);
+}
+function renderCtl(id){
+  const q=cart[id]||0,el=$('ctl-'+id);
+  el.innerHTML=q?`<span class="qty"><button onclick="chg('${id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${id}',1)" aria-label="Ajouter">+</button></span>`
+    :`<button class="add" onclick="chg('${id}',1)">+ Ajouter</button>`;
+}
+function chg(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
+  renderCtl(id);renderCart();
+  if(d>0)toast('✓ '+ITEMS[id].n+' ajoutée au panier');
+}
+function totals(){let n=0,t=0;for(const id in cart){n+=cart[id];t+=cart[id]*ITEMS[id].p}return{n,t}}
+function renderCart(){
+  const {n,t}=totals(),ids=Object.keys(cart);
+  $('cl').innerHTML=ids.length?ids.map(id=>`<li><span class="n">${ITEMS[id].n}<br><small style="color:var(--muted)">${€(ITEMS[id].p)}</small></span><span class="qty"><button onclick="chg('${id}',-1)">−</button><span>${cart[id]}</span><button onclick="chg('${id}',1)">+</button></span><b style="min-width:64px;text-align:right">${€(cart[id]*ITEMS[id].p)}</b></li>`).join('')
+    :'<li class="empty">Votre panier est vide — ajoutez une pizza 🍕</li>';
+  const lab=n+' article'+(n>1?'s':'');
+  $('cN').textContent=lab;$('bN').textContent=lab;
+  $('tot').textContent=$('tot2').textContent=$('bT').textContent=€(t);
+  $('bar').classList.toggle('show',n>0);
+}
+// créneaux
+function fillHours(){
+  const s=$('hour'),now=new Date();let o='';
+  const ranges=[[11*60+45,13*60+30],[18*60+45,21*60+45]];
+  const min=now.getHours()*60+now.getMinutes()+20;
+  ranges.forEach(([a,b])=>{for(let m=a;m<=b;m+=15){if(m<min&&now.getHours()<22)continue;const hh=String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');o+=`<option>${hh}</option>`}});
+  if(!o)ranges.forEach(([a,b])=>{for(let m=a;m<=b;m+=15){o+=`<option>Demain ${String(Math.floor(m/60)).padStart(2,'0')}h${String(m%60).padStart(2,'0')}</option>`}});
+  s.innerHTML=o;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{
+  document.querySelectorAll('.slots label.s').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+  $('hour').style.display=r.value==='time'&&r.checked?'block':'none';
+});
+// commandes
+const KEY='copains_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function pickupTime(slot){
+  if(slot==='asap'){const d=new Date(Date.now()+18*60000);return 'Dès que possible (~'+d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')+')'}
+  return $('hour').value;
+}
+let last=null;
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const {n,t}=totals(),nm=$('nm').value.trim(),tl=$('tl').value.trim();
+  if(!n)return $('err').textContent='Ajoutez au moins un article à votre panier.';
+  if(nm.length<2)return $('err').textContent='Indiquez votre nom pour le retrait.';
+  if(tl.replace(/\D/g,'').length<10)return $('err').textContent='Numéro de téléphone invalide (10 chiffres).';
+  $('err').textContent='';
+  const slot=document.querySelector('input[name=slot]:checked').value;
+  const o={num:nextNum(),items:Object.keys(cart).map(id=>({n:ITEMS[id].n,q:cart[id],p:ITEMS[id].p})),total:t,name:nm,tel:tl,rq:$('rq').value.trim(),pick:pickupTime(slot),at:Date.now(),st:'wait'};
+  orders.unshift(o);save();last=o;
+  cart={};Object.keys(ITEMS).forEach(renderCtl);renderCart();$('rq').value='';
+  showConf(o);renderK();toast('🔔 #CMD-'+o.num+' reçue en cuisine');
+};
+function recap(o){return `🍕 NOUVELLE COMMANDE #CMD-${o.num}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${€(o.total)} (paiement au comptoir)\n🕒 Retrait : ${o.pick}\n👤 ${o.name} · ${o.tel}${o.rq?'\n📝 '+o.rq:''}`}
+function hm(ts){const d=new Date(ts);return d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')}
+function showConf(o){
+  $('okT').textContent='✅ Commande #CMD-'+o.num+' envoyée !';
+  $('okP').innerHTML=`Merci ${esc(o.name)} ! Retrait : <b>${esc(o.pick)}</b> · Route de Léognan, Gradignan. Total ${€(o.total)} à régler au comptoir. Vous recevrez un SMS dès qu’elle est prête.`;
+  $('waH').textContent=hm(o.at);
+  $('waB').innerHTML=esc(recap(o))+`<small>${hm(o.at)} ✓✓</small>`;
+  $('mail').innerHTML=`<b>✉️ pizzeriadescopains@gmail.com</b> — Objet : Nouvelle commande Click & Collect #CMD-${o.num} (${€(o.total)})`;
+  const b=$('cBtn');b.classList.remove('done');b.textContent='✅ Confirmer en 1 clic';
+  $('conf').classList.add('show');
+  setTimeout(()=>$('conf').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+$('cBtn').onclick=()=>{
+  if(!last)return;setSt(last.num,'prep');
+  $('cBtn').classList.add('done');$('cBtn').textContent='✔ Confirmée — SMS « prête dans 15 min » envoyé au client';
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const ST={wait:'En attente',prep:'En préparation',ready:'Prête ✓'};
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(o){o.st=st;if(st==='prep')o.eta=Date.now()+15*60000;save();renderK();toast('#CMD-'+num+' → '+ST[st])}}
+function delO(num){orders=orders.filter(x=>x.num!==num);save();renderK()}
+function resetK(){if(confirm('Vider toutes les commandes de démo ?')){orders=[];save();renderK()}}
+function renderK(){
+  const c={wait:0,prep:0,ready:0};let ca=0;
+  orders.forEach(o=>{c[o.st]++;ca+=o.total});
+  $('sW').textContent=c.wait;$('sP').textContent=c.prep;$('sR').textContent=c.ready;$('sCA').textContent=€(ca);
+  $('kCnt').textContent=c.wait+c.prep;
+  $('kg').innerHTML=orders.length?orders.map(o=>{
+    const cls=o.st==='prep'?'prep':o.st==='ready'?'ready':'';
+    const wa='https://wa.me/'+o.tel.replace(/\D/g,'').replace(/^0/,'33')+'?text='+encodeURIComponent(`Bonjour ${o.name}, votre commande #CMD-${o.num} (${€(o.total)}) ${o.st==='ready'?'est prête ! À tout de suite 🍕':'est bien reçue par la Pizzeria des Copains. Retrait : '+o.pick}`);
+    return `<div class="tk ${cls}"><div class="h"><b>#CMD-${o.num}</b><span class="st">${ST[o.st]}</span></div>
+    <div class="meta">Reçue à ${hm(o.at)} · 🕒 ${esc(o.pick)}${o.eta&&o.st==='prep'?' · prête vers '+hm(o.eta):''}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+    <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · <b>${€(o.total)}</b> au comptoir</div>
+    ${o.rq?`<div class="rm">📝 ${esc(o.rq)}</div>`:''}
+    <div class="b">${o.st==='wait'?`<button class="a1" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>`:''}
+    ${o.st!=='ready'?`<button class="a2" onclick="setSt(${o.num},'ready')">🔥 Prête</button>`:`<button onclick="delO(${o.num})">📦 Retirée</button>`}
+    <a href="${wa}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join('')
+   :'<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test sur la carte ci-dessus 👆 — elle s’affichera ici instantanément.</div>';
+}
+window.addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderK()}});
+// bot
+const QA=[
+ ["🕒 Horaires & adresse","Nous sommes Route de Léognan, 33170 Gradignan. Ouvert du mardi au samedi, 11h30–13h30 et 18h30–21h45. 📞 05 56 33 13 11"],
+ ["🍕 Carte & allergènes","Toutes nos pizzas sont faites maison avec des produits frais (base tomate ou crème). Pour une allergie (gluten, lactose, fruits à coque…), indiquez-la dans « Remarque » : le pizzaïolo la verra en cuisine."],
+ ["⏱ Délai de retrait","En « Dès que possible », comptez 15-20 min (un peu plus le vendredi/samedi soir). Vous pouvez aussi choisir une heure précise, même en commandant à l’avance."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Appelez le <a href='tel:+33556331311'><b>05 56 33 13 11</b></a> ou écrivez à <a href='mailto:pizzeriadescopains@gmail.com'>pizzeriadescopains@gmail.com</a>."]
+];
+$('qs').innerHTML=QA.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join('');
+function ask(i){
+  const m=$('msgs');m.insertAdjacentHTML('beforeend',`<div class="m u">${QA[i][0]}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${QA[i][1]}</div>`);m.scrollTop=m.scrollHeight},400);
+  m.scrollTop=m.scrollHeight;
+}
+function toggleBot(){$('bot').classList.toggle('show')}
+let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+renderMenu();renderCart();fillHours();renderK();
 </script>
-
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(pizzeria-des-copains-8ab2)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
-</div>
 </body>
 </html>
