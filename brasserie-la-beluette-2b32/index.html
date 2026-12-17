@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie La Beluette — Réservez votre table | La Chapelle-sur-Erdre</title>
+<meta name="description" content="Brasserie La Beluette, 5ter Rue François Clouet, La Chapelle-sur-Erdre. Réservation de table directe en ligne, 24h/24.">
+<style>
+:root{--bg:#faf6ef;--ink:#1f1a17;--muted:#6b625a;--brand:#7a2e1f;--brand2:#b8862f;--card:#fff;--line:#e8dfd2;--ok:#1f8a4c;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--brand);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.gold{background:var(--brand2)}.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.btn.ok{background:var(--ok)}
+/* top banner */
+#topbar{background:#1f1a17;color:#f3e9da;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#e6c27a}#topbar a{color:#e6c27a;font-weight:600}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 8px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Georgia,serif;font-size:19px;color:var(--brand);line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+nav a{margin-left:18px;text-decoration:none;font-size:14px;color:var(--muted)}
+nav a.btn{color:#fff;padding:9px 16px;margin-left:14px}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#3b1810,#7a2e1f 60%,#b8862f)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,6,.35),rgba(20,10,6,.78))}
+.hero .wrap{position:relative;z-index:1;padding:60px 18px}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.05;margin:10px 0 14px}
+.hero p{max-width:560px;font-size:17px;opacity:.92}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.pills span{background:rgba(255,255,255,.95);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:64px 0}
+.kicker{color:var(--brand2);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h2{font-size:clamp(26px,4.5vw,38px);margin:6px 0 10px;color:var(--brand)}
+.sub{color:var(--muted);max-width:640px}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:26px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.mcard h3{color:var(--brand);margin-bottom:10px;font-size:20px}
+.dish{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.dish:last-child{border:0}.dish i{color:var(--muted);font-size:13px;display:block;font-style:normal}
+.note{font-size:13px;color:var(--muted);margin-top:14px;background:#f3ead9;padding:10px 14px;border-radius:10px}
+/* booking */
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:24px}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
+form{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slots button{border:1.5px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.seg button.on,.slots button.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cov{display:flex;align-items:center;gap:10px}
+.cov button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.cov output{font-size:22px;font-weight:700;min-width:30px;text-align:center}
+.err{color:#b3261e;font-size:13px;margin-top:10px;min-height:18px}
+/* manager preview */
+.side h3{font-size:18px;margin-bottom:10px}
+.notif{background:#0b141a;color:#e9edef;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.notif .hd{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.8;margin-bottom:10px}
+.notif .hd i{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:12px;font-size:14px;white-space:pre-line}
+.mail{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;margin-top:10px}
+.placeholder{border:2px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted)}
+.badge{display:inline-block;background:#e6f4ea;color:var(--ok);font-weight:700;padding:6px 12px;border-radius:999px;font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+/* dashboard */
+.dash{margin-top:30px;background:#1f1a17;color:#f3e9da;border-radius:var(--r);padding:18px}
+.dash .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.dash table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.dash th,.dash td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.dash th{font-size:12px;text-transform:uppercase;opacity:.6}
+.dash .st{font-size:12px;padding:4px 9px;border-radius:999px;background:#5a4a1d;color:#ffd77a;white-space:nowrap}
+.dash .st.c{background:#1c4a2e;color:#8ff0b1}
+.dash .sm{padding:7px 12px;font-size:13px}
+.dash .clear{background:none;border:1px solid rgba(255,255,255,.3);color:#f3e9da;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12px}
+@media(max-width:640px){.dash thead{display:none}.dash tr{display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}.dash td{display:block;border:0;padding:3px 0}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.gal div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#7a2e1f,#b8862f)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.gal{grid-template-columns:1fr 1fr}.gal div:last-child{grid-column:span 2}}
+/* roi */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.roi b{font-size:30px;color:var(--brand);font-family:Georgia,serif;display:block}
+/* contact */
+footer{background:#1f1a17;color:#d9cfc2;padding:48px 0 90px}
+footer h2{color:#e6c27a}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.cgrid div{background:rgba(255,255,255,.05);border-radius:12px;padding:18px}
+footer a{color:#e6c27a}
+/* chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:14px}
+#chat{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.open{display:block}
+#chat .h{background:var(--brand);color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between}
+#chat .h button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#chat .b{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.msg{background:#f3ead9;padding:9px 12px;border-radius:12px;margin-bottom:8px}
+.msg.me{background:var(--brand);color:#fff;margin-left:30px}
+#chat .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#chat .q button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:13px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 18px;border-radius:999px;z-index:60;font-weight:600;display:none}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Brasserie La Beluette</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  &nbsp;<a href="#reserver">Tester la réservation ↓</a> &nbsp;·&nbsp; <a href="mailto:yliesmess@gmail.com?subject=Démo%20Brasserie%20La%20Beluette">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="logo" aria-label="Brasserie La Beluette">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#7a2e1f"/><circle cx="32" cy="32" r="26" fill="none" stroke="#e6c27a" stroke-width="1.5"/>
+      <path d="M22 20h16v22a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#e6c27a"/>
+      <path d="M38 25h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#e6c27a" stroke-width="2.5"/>
+      <path d="M22 20c0-4 4-5 6-3 1-3 6-3 7 0 2-1 4 0 3 3z" fill="#fff"/>
+      <text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#7a2e1f">LB</text>
+    </svg>
+    <span><b>La Beluette</b><small>Brasserie · La Chapelle-sur-Erdre</small></span>
+  </a>
+  <nav><a href="#carte">La carte</a><a href="#contact">Accès</a><a href="#reserver" class="btn">Réserver</a></nav>
+</div></header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=70" alt="Salle de brasserie chaleureuse" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 5ter Rue François Clouet · La Chapelle-sur-Erdre</span>
+    <h1>Brasserie<br>La Beluette</h1>
+    <p>Une brasserie conviviale aux portes de Nantes. Réservez votre table en 30 secondes, midi ou soir, en salle ou en terrasse — directement auprès de l’équipe.</p>
+    <div class="pills"><span>✅ 0 % commission</span><span>🕐 Réservation 24h/24</span><span>⚡ Reçue instantanément en salle</span></div>
+    <div class="cta"><a href="#reserver" class="btn gold">📅 Réserver une table</a><a href="#carte" class="btn ghost">Voir la carte</a></div>
+  </div>
+</section>
+
+<section id="carte"><div class="wrap">
+  <div class="kicker">La carte</div>
+  <h2>Cuisine de brasserie, fait maison</h2>
+  <p class="sub">Exemple de mise en page de la carte, lisible sur mobile et via QR code sur les tables.</p>
+  <div class="menu">
+    <div class="mcard"><h3>Entrées</h3>
+      <div class="dish"><span>Œuf parfait, crème de champignons<i>Entrée du moment</i></span><b>—</b></div>
+      <div class="dish"><span>Terrine maison, pickles<i>Pain de campagne</i></span><b>—</b></div>
+      <div class="dish"><span>Salade de saison<i>Option végétarienne</i></span><b>—</b></div>
+    </div>
+    <div class="mcard"><h3>Plats</h3>
+      <div class="dish"><span>Pièce du boucher, frites maison<i>Sauce au choix</i></span><b>—</b></div>
+      <div class="dish"><span>Poisson du marché<i>Beurre blanc nantais</i></span><b>—</b></div>
+      <div class="dish"><span>Plat du jour<i>Selon l’ardoise</i></span><b>—</b></div>
+    </div>
+    <div class="mcard"><h3>Desserts & bière</h3>
+      <div class="dish"><span>Café gourmand</span><b>—</b></div>
+      <div class="dish"><span>Dessert maison du jour</span><b>—</b></div>
+      <div class="dish"><span>Bières pression & sélection locale</span><b>—</b></div>
+    </div>
+  </div>
+  <p class="note">ℹ️ Carte d’illustration : vos vrais plats, prix et allergènes sont intégrés à la mise en ligne (modifiables en 1 minute, aucun réimpression).</p>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=60" alt="Plat de brasserie" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=60" alt="Bière pression" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=60" alt="Salle de restaurant" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <div class="kicker">Réservation directe</div>
+  <h2>Réservez votre table</h2>
+  <p class="sub">Testez-le comme un client : la demande arrive instantanément chez l’équipe, sans plateforme ni commission.</p>
+  <div class="bgrid">
+    <form id="f" novalidate>
+      <div class="row">
+        <div><label for="date">Date</label><input type="date" id="date" required></div>
+        <div><label>Couverts</label><div class="cov"><button type="button" data-d="-1" aria-label="Moins">−</button><output id="cov">2</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
+      </div>
+      <label>Service</label>
+      <div class="seg" id="svc"><button type="button" class="on" data-v="Midi">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+      <label>Créneau horaire</label>
+      <div class="slots" id="slots"></div>
+      <label>Préférence</label>
+      <div class="seg" id="zone"><button type="button" class="on" data-v="Salle">🍽️ Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Peu importe">Peu importe</button></div>
+      <div class="row">
+        <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Martin" required></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+      </div>
+      <label for="mail">Email (confirmation)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr">
+      <label for="msg">Remarque (allergie, anniversaire, chaise bébé…)</label><textarea id="msg" rows="2"></textarea>
+      <div class="err" id="err"></div>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:6px">📅 Envoyer ma demande de réservation</button>
+    </form>
+
+    <div class="side">
+      <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <div id="prev" class="placeholder">Remplissez le formulaire et envoyez :<br>la notification reçue par la salle s’affichera ici en direct.</div>
+      <p class="hint">Notification WhatsApp + email simulées — connectable à votre WhatsApp pro en 2 min.</p>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="top"><b>📟 Gestion réservations côté salle</b><span><span id="cnt"></span> <button class="clear" id="clr">Vider la démo</button></span></div>
+    <table><thead><tr><th>Date / heure</th><th>Client</th><th>Couverts</th><th>Zone</th><th>Statut</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Concrètement</div>
+  <h2>Ce que ça change concrètement pour Brasserie La Beluette</h2>
+  <div class="roi">
+    <div><b>⏱️ −1 h/jour</b>Moins d’appels pendant le coup de feu : les réservations arrivent déjà complètes (date, heure, couverts, zone, téléphone).</div>
+    <div><b>🌙 24h/24</b>Les clients qui cherchent « brasserie La Chapelle-sur-Erdre » le soir ou le week-end réservent tout de suite, au lieu d’aller ailleurs.</div>
+    <div><b>0 %</b>Aucune commission par couvert, aucun abonnement plateforme : chaque table réservée vous revient à 100 %.</div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="cgrid">
+    <div><b>📍 Adresse</b><br>5ter Rue François Clouet<br>44240 La Chapelle-sur-Erdre<br><a href="https://www.openstreetmap.org/node/13474471734" target="_blank" rel="noopener">Voir sur la carte →</a></div>
+    <div><b>✉️ Email</b><br><a href="mailto:bonjour@lesbrasseursenerdre.fr">bonjour@lesbrasseursenerdre.fr</a><br><span style="font-size:13px;opacity:.7">Téléphone : à ajouter à la mise en ligne</span></div>
+    <div><b>📅 Réserver</b><br>En ligne 24h/24, confirmation par l’équipe.<br><a href="#reserver">Réserver une table →</a></div>
+  </div>
+  <p style="margin-top:28px;font-size:12px;opacity:.6">© Brasserie La Beluette · Démo réalisée pour présentation — <a href="mailto:yliesmess@gmail.com">contact concepteur</a></p>
+</div></footer>
+
+<button id="chatBtn">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="h">💬 Assistant La Beluette <button id="chatX" aria-label="Fermer">×</button></div>
+  <div class="b" id="cb"><div class="msg">Bonjour 👋 Comment puis-je vous aider ?</div></div>
+  <div class="q" id="cq">
+    <button data-k="h">🕐 Horaires & adresse</button>
+    <button data-k="c">📋 Carte & allergies</button>
+    <button data-k="r">📅 Réserver une table</button>
+    <button data-k="g">👤 Parler au gérant</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='beluette_resas';
+const SLOTS={Midi:['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45'],Soir:['19:00','19:15','19:30','19:45','20:00','20:15','20:30','21:00','21:30']};
+let st={svc:'Midi',zone:'Salle',slot:null,cov:2};
+const d=$('#date'),today=new Date();
+const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+d.min=iso(today);d.value=iso(today);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(v){return new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';
+  const now=new Date(),isToday=d.value===iso(now);
+  SLOTS[st.svc].forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;
+    const [h,m]=t.split(':').map(Number);
+    if(isToday&&(h*60+m)<=now.getHours()*60+now.getMinutes()+30)b.disabled=true;
+    if(st.slot===t&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{st.slot=t;renderSlots()};
+    box.appendChild(b);
+  });
+  if(st.slot&&!SLOTS[st.svc].includes(st.slot))st.slot=null;
+  if(!box.querySelector('button:not(:disabled)'))box.insertAdjacentHTML('beforeend','<p class="hint" style="grid-column:1/-1">Plus de créneau pour ce service aujourd’hui — choisissez une autre date ou le soir.</p>');
+}
+function seg(id,k){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[k]=b.dataset.v;if(k==='svc'){st.slot=null;renderSlots()}})}
+seg('svc','svc');seg('zone','zone');
+d.onchange=()=>{st.slot=null;renderSlots()};
+$$('.cov button').forEach(b=>b.onclick=()=>{st.cov=Math.min(20,Math.max(1,st.cov+ +b.dataset.d));$('#cov').textContent=st.cov});
+renderSlots();
+
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+
+$('#f').onsubmit=e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),mail=$('#mail').value.trim(),msg=$('#msg').value.trim();
+  if(!d.value||d.value<d.min)return err.textContent='Choisissez une date valide.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  if(mail&&!/^\S+@\S+\.\S+$/.test(mail))return err.textContent='Email invalide.';
+  const r={id:Date.now(),date:d.value,svc:st.svc,slot:st.slot,cov:st.cov,zone:st.zone,nom,tel,mail,msg,ok:false};
+  const a=load();a.unshift(r);save(a);
+  showPreview(r);renderDash();
+  toast('✅ Demande envoyée à la brasserie !');
+  $('#prev').scrollIntoView({behavior:'smooth',block:'center'});
+  e.target.reset();st.slot=null;renderSlots();d.value=r.date;
+};
+
+function showPreview(r){
+  $('#prev').className='';
+  $('#prev').innerHTML=`
+  <div class="notif">
+    <div class="hd"><i>💬</i><span><b>WhatsApp · Réservations La Beluette</b><br>à l’instant</span></div>
+    <div class="bubble">🍽️ <b>Nouvelle réservation</b>
+📅 ${esc(fmtDate(r.date))} — ${esc(r.svc)} ${esc(r.slot)}
+👥 ${r.cov} couvert${r.cov>1?'s':''} · ${esc(r.zone)}
+👤 ${esc(r.nom)} · 📞 ${esc(r.tel)}${r.msg?'\n📝 '+esc(r.msg):''}</div>
+  </div>
+  <div class="mail">✉️ <b>À :</b> bonjour@lesbrasseursenerdre.fr<br><b>Objet :</b> Réservation ${esc(fmtDate(r.date))} ${esc(r.slot)} — ${r.cov} pers. (${esc(r.nom)})</div>
+  <div style="margin-top:12px" id="pa"></div>`;
+  paintPA(r.id);
+}
+function paintPA(id){
+  const pa=$('#pa');if(!pa)return;const r=load().find(x=>x.id===id);if(!r)return;
+  pa.innerHTML=r.ok?`<span class="badge">✅ Confirmée — SMS/email de confirmation envoyé au client</span>`:`<button class="btn ok" onclick="confirmR(${id})">✅ Confirmer en 1 clic</button>`;
+  pa.dataset.id=id;
+}
+window.confirmR=id=>{const a=load();const r=a.find(x=>x.id===id);if(r){r.ok=true;save(a)}renderDash();const pa=$('#pa');if(pa&&+pa.dataset.id===id)paintPA(id);toast('✅ Réservation confirmée');};
+
+function renderDash(){
+  const a=load(),tb=$('#tb');
+  $('#cnt').textContent=a.length?`${a.length} demande${a.length>1?'s':''} · ${a.filter(x=>!x.ok).length} à confirmer`:'';
+  if(!a.length){tb.innerHTML='<tr><td colspan="6" style="opacity:.6">Aucune réservation pour l’instant — testez le formulaire ci-dessus.</td></tr>';return}
+  tb.innerHTML=a.map(r=>`<tr>
+    <td><b>${esc(fmtDate(r.date))}</b> · ${esc(r.slot)} <span style="opacity:.6">(${esc(r.svc)})</span></td>
+    <td>${esc(r.nom)}<br><a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}" style="color:#e6c27a;font-size:13px">${esc(r.tel)}</a></td>
+    <td>👥 ${r.cov}</td><td>${esc(r.zone)}</td>
+    <td><span class="st ${r.ok?'c':''}">${r.ok?'Confirmée':'En attente'}</span></td>
+    <td>${r.ok?'':`<button class="btn ok sm" onclick="confirmR(${r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('');
+}
+$('#clr').onclick=()=>{save([]);renderDash();$('#prev').className='placeholder';$('#prev').innerHTML='Remplissez le formulaire et envoyez :<br>la notification reçue par la salle s’affichera ici en direct.'};
+renderDash();
+
+/* Chat */
+const chat=$('#chat');
+$('#chatBtn').onclick=()=>chat.classList.toggle('open');$('#chatX').onclick=()=>chat.classList.remove('open');
+const A={
+  h:'📍 5ter Rue François Clouet, 44240 La Chapelle-sur-Erdre. <a href="https://www.openstreetmap.org/node/13474471734" target="_blank" rel="noopener">Itinéraire →</a><br>🕐 Service du midi et du soir — les horaires détaillés seront affichés ici.',
+  c:'📋 La carte est consultable <a href="#carte">ici</a>. Allergie ou régime particulier ? Indiquez-le dans la remarque de votre réservation, l’équipe en cuisine en tient compte.',
+  r:'📅 En 30 secondes : date, midi/soir, créneau, couverts, salle ou terrasse. <a href="#reserver">Réserver maintenant →</a>',
+  g:'👤 Écrivez directement à l’équipe : <a href="mailto:bonjour@lesbrasseursenerdre.fr">bonjour@lesbrasseursenerdre.fr</a>'
+};
+$$('#cq button').forEach(b=>b.onclick=()=>{
+  const cb=$('#cb');cb.insertAdjacentHTML('beforeend',`<div class="msg me">${b.textContent}</div><div class="msg">${A[b.dataset.k]}</div>`);
+  cb.scrollTop=cb.scrollHeight;
+  cb.querySelectorAll('a[href^="#"]').forEach(x=>x.onclick=()=>chat.classList.remove('open'));
+});
+</script>
+</body>
+</html>
