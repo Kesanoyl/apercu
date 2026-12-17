@@ -2,245 +2,453 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La Minitalie — Foodtruck pizzas napolitaines à Lille depuis 1987</title>
-<meta name="description" content="Pizzas napolitaines, charcuterie fine et fromages : le foodtruck italien La Minitalie sillonne Lille depuis 1987. Commande à emporter et devis foodtruck pour vos événements.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Minitalie — Pizzas napolitaines à Lille · Click & Collect</title>
+<meta name="description" content="Commandez vos pizzas La Minitalie en Click & Collect : retrait express 15-20 min, paiement au comptoir, 0 % commission.">
+<meta name="theme-color" content="#0f5132">
 <style>
-:root{--red:#c8102e;--green:#0b7a43;--cream:#fbf6ee;--ink:#2a1f1a;--mut:#6d625a;--line:#e9dfd2;--r:14px}
+:root{--g:#0f5132;--g2:#178a52;--r:#c8102e;--r2:#e63946;--cream:#fbf6ec;--ink:#1d1d1b;--mut:#6b6457;--card:#fff;--line:#ece3d2;--sh:0 8px 28px rgba(30,20,0,.09);--rad:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px rgba(23,138,82,.15)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,#14231a,#203a2a);color:#f3ecd9;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chip{background:rgba(255,255,255,.1);border-radius:99px;padding:3px 10px;white-space:nowrap}
+#promo .act{display:flex;gap:10px;align-items:center}
+#promo .go{background:#fff;color:var(--g);font-weight:700;border-radius:99px;padding:5px 12px;font-size:12.5px}
+#promo .rep{font-size:12.5px;opacity:.85;text-decoration:underline}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:#fff;opacity:.7}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,236,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:42px;width:auto}
-.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--red)}
-.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
-.b-red{background:var(--red);color:#fff}.b-green{background:#25d366;color:#fff}.b-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{position:relative;color:#fff;background:#2a1f1a url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=70') center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.55),rgba(20,10,5,.8))}
-.hero .wrap{position:relative;padding:64px 18px 56px}
-.flag{display:flex;height:5px;width:72px;margin-bottom:16px}.flag i{flex:1}
-.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-bottom:12px}
-.hero p{max-width:560px;opacity:.92;margin-bottom:22px}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-section{padding:52px 0}
-h2{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:6px}
-.sub{color:var(--mut);margin-bottom:24px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.card img{width:100%;height:150px;object-fit:cover;display:block;background:#eadfce}
-.card div{padding:14px}
-.card h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
-.card h3 span{color:var(--red);white-space:nowrap}
-.card p{color:var(--mut);font-size:.9rem}
-.note{font-size:.8rem;color:var(--mut);margin-top:12px}
-#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
-.tab{padding:14px;border-radius:var(--r);border:2px solid var(--line);background:var(--cream);font-weight:700;cursor:pointer;text-align:left;font-size:.95rem}
-.tab small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
-.tab.on{border-color:var(--red);background:#fff4f4}
-.form{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:860px){.form{grid-template-columns:1.4fr 1fr}}
-fieldset{border:0;display:grid;gap:14px}
-label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
-input,select,textarea{font:inherit;padding:12px;border:1px solid #d8ccbd;border-radius:10px;background:#fff;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 13px;border:1px solid #d8ccbd;border-radius:999px;background:#fff;cursor:pointer;font-size:.9rem}
-.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
-.stepper{display:flex;align-items:center;gap:0;border:1px solid #d8ccbd;border-radius:10px;overflow:hidden;width:max-content;background:#fff}
-.stepper button{width:46px;height:46px;border:0;background:var(--cream);font-size:1.3rem;cursor:pointer}
-.stepper input{width:70px;border:0;text-align:center;border-radius:0}
-.err{color:var(--red);font-size:.8rem;font-weight:500;min-height:1em}
-.recap{background:var(--cream);border:1px dashed #cdbca7;border-radius:var(--r);padding:18px;align-self:start;position:sticky;top:76px}
-.recap h3{font-family:Georgia,serif;margin-bottom:10px}
-.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;margin-bottom:14px}
-.recap dt{color:var(--mut)}.recap dd{font-weight:600;text-align:right}
-.total{border-top:1px solid var(--line);padding-top:10px;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:700}
-.recap .btn{width:100%;margin-top:8px}
-.ok{display:none;background:#e8f6ee;border:1px solid #9fd5b6;color:#0b5a32;padding:12px;border-radius:10px;font-size:.9rem;margin-top:10px}
-.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.info .card{padding:18px}
-.info h3{margin-bottom:6px}
-footer{background:var(--ink);color:#d9cfc4;padding:30px 0 90px;font-size:.88rem}
-footer a{color:#fff}
-.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);z-index:30}
-.bar a{padding:12px 4px;text-align:center;text-decoration:none;font-weight:700;font-size:.85rem}
-.bar a:nth-child(2){color:#128c4a}.bar a:nth-child(3){background:var(--red);color:#fff}
-@media(min-width:860px){.bar{display:none}footer{padding-bottom:30px}}
-@media(max-width:520px){header .hide-m{display:none}}
+.brand img{height:44px;width:auto}
+.brand .nm{font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1.05}
+.brand .nm small{display:block;font-family:system-ui;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.kbtn .bd{background:var(--r2);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.kbtn .lbl2{display:none}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--g);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1400&q=70") center/cover;opacity:.32}
+.hero .flag{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#008c45 33%,#f4f5f0 33% 66%,var(--r) 66%)}
+.hero .wrap{position:relative;padding:46px 18px 52px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 12px;font-size:12.5px;margin-bottom:14px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(30px,7.5vw,54px);line-height:1.06;margin-bottom:12px;max-width:720px}
+.hero h1 em{color:#ffd166;font-style:italic}
+.hero p{max-width:560px;opacity:.93;font-size:16px;margin-bottom:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-r{background:var(--r);color:#fff;box-shadow:0 6px 18px rgba(200,16,46,.35)}
+.btn-w{background:#fff;color:var(--g)}
+.btn-g{background:var(--g2);color:#fff}
+.btn-o{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13.5px;opacity:.92}
+/* Menu */
+section{padding:44px 0}
+.h2{font-family:Georgia,serif;font-size:clamp(25px,5.5vw,34px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:64px;background:var(--cream);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.cat.on{background:var(--g);border-color:var(--g);color:#fff}
+.layout{display:grid;gap:22px}
+.grid{display:grid;gap:12px}
+.item{background:var(--card);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-family:Georgia,serif;font-size:18.5px}
+.item .from{font-size:13px;color:var(--mut);white-space:nowrap}
+.item .from b{color:var(--r);font-size:15px}
+.item .desc{color:var(--mut);font-size:14px;line-height:1.4}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sz{border:1.5px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;font-size:12.5px;line-height:1.2;background:#fffdf8}
+.sz b{display:block;font-size:14.5px}
+.sz.on{border-color:var(--g2);background:#eaf6ef;color:var(--g)}
+.add{background:var(--g);color:#fff;border-radius:11px;padding:11px;font-weight:700;font-size:15px;transition:background .2s}
+.add.ok{background:var(--g2)}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#fff1d6;color:#8a5a00;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;font-family:system-ui}
+/* Cart */
+#cart{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px;scroll-margin-top:80px}
+#cart h3{font-family:Georgia,serif;font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.empty{color:var(--mut);text-align:center;padding:22px 6px;font-size:14.5px}
+.line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.line .n{flex:1;font-size:14.5px;line-height:1.3}
+.line .n small{color:var(--mut);display:block}
+.qty{display:flex;align-items:center;gap:2px;background:var(--cream);border-radius:99px;padding:2px}
+.qty button{width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:700;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.line .p{min-width:62px;text-align:right;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:14px 0 4px}
+.tot small{display:block;font-size:12px;font-weight:500;color:var(--g2)}
+form{display:grid;gap:11px;margin-top:12px}
+.lb{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:-6px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:13.5px;line-height:1.3;background:#fff}
+.slot b{display:block;font-size:14.5px}
+.slot.on{border-color:var(--g2);background:#eaf6ef}
+.pay{background:#fff7e8;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b4a00}
+.submit{background:var(--r);color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(200,16,46,.3)}
+.submit:disabled{opacity:.45;box-shadow:none}
+/* Confirmation */
+#done{display:none;margin-top:16px}
+.okbox{background:#eaf6ef;border:1.5px solid #bfe3cf;border-radius:16px;padding:16px;text-align:center}
+.okbox .num{font-size:26px;font-weight:900;color:var(--g);letter-spacing:.02em}
+.mgr{margin-top:14px;border-radius:18px;background:#0b141a;color:#e9edef;padding:14px;box-shadow:var(--sh)}
+.mgr .ttl{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:#ffd166;font-weight:800;margin-bottom:10px}
+.wa-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #22303a;margin-bottom:10px}
+.wa-h .av{width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:800;color:#0b141a}
+.wa-h small{display:block;color:#8696a0;font-size:12px}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.bub .t{text-align:right;font-size:11px;color:#a7d3c8;margin-top:4px}
+.mgr .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mgr .acts button,.mgr .acts a{border-radius:10px;padding:11px;font-weight:700;font-size:14px;text-align:center;text-decoration:none}
+.c1{background:#25d366;color:#0b141a}
+.c2{background:#22303a;color:#e9edef}
+.confirmed{background:#1f3b2c!important;color:#7ee2a8!important}
+.mgr .note{font-size:12px;color:#8696a0;margin-top:9px;text-align:center}
+/* Sticky bar mobile */
+#bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--g);color:#fff;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(15,81,50,.4);transform:translateY(130%);transition:transform .3s}
+#bar.show{transform:none}
+#bar .c{background:#fff;color:var(--g);border-radius:99px;padding:2px 9px;margin-right:8px;font-size:13px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border-radius:var(--rad);padding:18px;border:1px solid var(--line);box-shadow:var(--sh)}
+.roi .ic{font-size:26px}
+.roi h3{font-size:17px;margin:6px 0 4px}
+.roi p{color:var(--mut);font-size:14.5px}
+.roi strong{color:var(--r)}
+/* Contact */
+.contact{background:var(--g);color:#fff;border-radius:22px;padding:24px;display:grid;gap:16px}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px}
+.contact p{opacity:.92}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:22px 0 34px}
+footer a{color:var(--g)}
+/* Kitchen panel */
+#kitchen{position:fixed;inset:0;z-index:60;display:none;background:rgba(10,14,12,.55)}
+#kitchen.open{display:block}
+.kp{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:#14171a;color:#eef0f2;display:flex;flex-direction:column;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.kp-h{padding:16px 18px;border-bottom:1px solid #2a2f35;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.kp-h h3{font-size:19px}
+.kp-h small{color:#9aa3ab;font-size:12.5px;display:block}
+.kp-h .x{font-size:26px;line-height:1;color:#fff;width:36px;height:36px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px}
+.stats div{background:#1d2126;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:#9aa3ab}
+.stats b{display:block;font-size:22px;color:#fff}
+.kl{flex:1;overflow:auto;padding:4px 18px 18px;display:grid;gap:12px;align-content:start}
+.ord{background:#1d2126;border-radius:14px;padding:14px;border-left:5px solid #f4a261;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+.ord.prep{border-left-color:#4ea8de}
+.ord.ready{border-left-color:#2dc653;opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ord .oh b{font-size:17px}
+.st{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 9px;text-transform:uppercase;letter-spacing:.04em}
+.st.wait{background:#4a3218;color:#f4a261}.st.prep{background:#183447;color:#7cc3f0}.st.ready{background:#173d22;color:#6ee28a}
+.ord ul{list-style:none;font-size:14.5px;margin:6px 0}
+.ord li{padding:2px 0}
+.ord .meta{font-size:13px;color:#9aa3ab}
+.ord .rm{background:#2b2418;color:#ffd166;border-radius:8px;padding:6px 9px;font-size:13px;margin-top:6px}
+.ord .ob{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ord .ob button,.ord .ob a{border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:700;background:#2a2f35;color:#fff;text-align:center;text-decoration:none}
+.ord .ob .a1{background:#1d5d8c}.ord .ob .a2{background:#9c3d10}.ord .ob .a3{background:#1b7a43}
+.ord .ob button:disabled{opacity:.35}
+.kp-f{padding:12px 18px;border-top:1px solid #2a2f35;font-size:12.5px;color:#9aa3ab;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.kp-f button{color:#ff8a8a;font-size:12.5px;text-decoration:underline;flex:none}
+.kempty{text-align:center;color:#9aa3ab;padding:40px 10px}
+/* Assistant */
+#bot-b{position:fixed;right:14px;bottom:84px;z-index:50;background:var(--ink);color:#fff;border-radius:99px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#bot{position:fixed;right:12px;bottom:140px;z-index:55;width:min(350px,calc(100% - 24px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#bot.open{display:flex}
+#bot .bh{background:var(--g);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh small{display:block;opacity:.8;font-size:12px}
+#bot .bb{padding:12px;overflow:auto;display:grid;gap:8px;font-size:14px;background:var(--cream)}
+.m{border-radius:14px;padding:9px 12px;max-width:88%;line-height:1.4}
+.m.b{background:#fff;border:1px solid var(--line)}
+.m.u{background:var(--g);color:#fff;justify-self:end}
+#bot .qs{padding:10px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line)}
+#bot .qs button{border:1.5px solid var(--g2);color:var(--g);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}
+@media(min-width:720px){
+  .grid{grid-template-columns:1fr 1fr}
+  .roi{grid-template-columns:repeat(3,1fr)}
+  .kbtn .lbl2{display:inline}.kbtn .lbl1{display:none}
+  .contact{grid-template-columns:1.3fr 1fr;align-items:center}
+}
+@media(min-width:1000px){
+  body{padding-bottom:0}
+  .layout{grid-template-columns:1fr 370px;align-items:start}
+  #cart{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+  #bar{display:none}
+  #bot-b{bottom:20px}#bot{bottom:76px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#">
-    <img src="https://www.minitalie.fr/wp-content/themes/minitalie/images/logo-minitalie.png" alt="Logo La Minitalie" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
-    <span><b>La Minitalie</b><small>Foodtruck italien · Lille</small></span>
-  </a>
-  <a class="btn b-red hide-m" href="#reserver">Commander / Devis</a>
-</div></header>
-<template id="svglogo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="La Minitalie"><circle cx="24" cy="24" r="22" fill="#f6d9a8" stroke="#c8102e" stroke-width="3"/><circle cx="24" cy="24" r="16" fill="#c8102e"/><circle cx="18" cy="19" r="3" fill="#fff"/><circle cx="29" cy="21" r="3" fill="#fff"/><circle cx="23" cy="30" r="3" fill="#fff"/><path d="M14 27l3-2M31 30l3 1M27 14l2 2" stroke="#0b7a43" stroke-width="2.5" stroke-linecap="round"/></svg></template>
 
-<section class="hero" style="padding:0"><div class="wrap">
-  <div class="flag"><i style="background:#0b7a43"></i><i style="background:#fff"></i><i style="background:#c8102e"></i></div>
-  <h1>La vraie pizza napolitaine,<br>à Lille depuis 1987</h1>
-  <p>Pizzas napolitaines, charcuterie fine et fromages : Nicola, pizzaiolo venu d'Italie, sillonne Lille et ses environs avec son foodtruck. Plus de 27 pizzas, une pâte faite selon la tradition.</p>
-  <div class="cta">
-    <a class="btn b-red" href="#reserver">🍕 Commander à emporter</a>
-    <a class="btn b-ghost" href="#reserver" onclick="setMode('event')">🎉 Devis foodtruck événement</a>
+<div id="promo">
+  <div class="wrap">
+    <span>Aperçu Click & Collect personnalisé conçu pour <b>La Minitalie</b> —</span>
+    <span class="chips"><span class="chip">✅ 0 % commission UberEats/Deliveroo</span><span class="chip">📱 Carte + panier mobile en 30 s</span><span class="chip">📟 Commandes en direct cuisine / WhatsApp</span></span>
+    <span class="act"><a href="#carte" class="go">Tester la commande ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20La%20Minitalie">Me répondre →</a></span>
   </div>
-</div></section>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
 
-<section id="carte"><div class="wrap">
-  <h2>Nos spécialités</h2>
-  <p class="sub">Ingrédients choisis avec soin, cuisson minute.</p>
-  <div class="grid">
-    <div class="card"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=70" alt="Pizza Margherita" loading="lazy" onerror="this.style.display='none'"><div><h3>Margherita <span>dès 9 €</span></h3><p>Tomate, mozzarella, basilic frais, huile d'olive.</p></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=70" alt="Pizza Regina" loading="lazy" onerror="this.style.display='none'"><div><h3>Regina <span>dès 11 €</span></h3><p>Tomate, mozzarella, jambon italien, champignons.</p></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=70" alt="Pizza Diavola" loading="lazy" onerror="this.style.display='none'"><div><h3>Diavola <span>dès 11 €</span></h3><p>Tomate, mozzarella, salame piccante, origan.</p></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?w=600&q=70" alt="Charcuterie et fromages italiens" loading="lazy" onerror="this.style.display='none'"><div><h3>Planche italienne <span>sur devis</span></h3><p>Charcuterie fine et fromages, idéale pour vos apéritifs et événements.</p></div></div>
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="La Minitalie">
+      <img src="https://www.minitalie.fr/wp-content/themes/minitalie/images/logo-minitalie.png" alt="Logo La Minitalie" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span class="nm">La Minitalie<small>Foodtruck italien · Lille</small></span>
+    </a>
+    <button class="kbtn" onclick="openK()">📟 <span class="lbl1">Cuisine</span><span class="lbl2">Voir l’écran Cuisine</span> <span class="bd" id="kCount">0</span></button>
   </div>
-  <p class="note">* Tarifs indicatifs (démo) — à ajuster selon la carte réelle de La Minitalie.</p>
-</div></section>
+</header>
+<template id="logoSvg"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0f5132"/><path d="M24 9 L39 35 H9 Z" fill="#f6c453"/><path d="M24 9 L39 35 H9 Z" fill="none" stroke="#c8102e" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="25" r="2.6" fill="#c8102e"/><circle cx="28" cy="29" r="2.6" fill="#c8102e"/><circle cx="24" cy="18" r="2" fill="#178a52"/><text x="24" y="44" text-anchor="middle" font-family="Georgia" font-size="7" font-weight="700" fill="#fff">M</text></svg></template>
 
-<section id="reserver"><div class="wrap">
-  <h2>Commander ou demander un devis</h2>
-  <p class="sub">En 1 minute, sans commission de plateforme : votre demande arrive directement chez Nicola sur WhatsApp.</p>
-  <div class="tabs">
-    <button class="tab on" data-m="order" onclick="setMode('order')">🍕 À emporter<small>Retrait au foodtruck</small></button>
-    <button class="tab" data-m="event" onclick="setMode('event')">🎉 Foodtruck événement<small>Mariage, entreprise, anniversaire</small></button>
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">🇮🇹 Depuis 1987 · Pizzas napolitaines de Nicola</span>
+    <h1>La vraie pizza italienne, <em>prête quand vous arrivez.</em></h1>
+    <p>Choisissez parmi nos pizzas, commandez en 30 secondes et récupérez-la chaude au foodtruck. Paiement au comptoir, sans attente.</p>
+    <div class="ctas">
+      <a href="#carte" class="btn btn-r">🍕 Commander en Click & Collect</a>
+      <a href="https://wa.me/33609815636" class="btn btn-o" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="trust"><span>⏱ Retrait express 15-20 min</span><span>💳 Paiement sur place</span><span>📍 Place J.-B. Hennion, Lille</span></div>
   </div>
-  <form class="form" id="f" novalidate onsubmit="return false">
-    <fieldset>
-      <label>Formule
-        <select id="formule"></select>
-      </label>
-      <div class="row">
-        <label>Date<input type="date" id="date"><span class="err" id="e-date"></span></label>
-        <label id="lieuL" style="display:none">Ville de l'événement<input id="lieu" placeholder="ex : Villeneuve-d'Ascq"><span class="err" id="e-lieu"></span></label>
-      </div>
+  <div class="flag"></div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2 class="h2">Notre carte</h2>
+    <p class="sub">Pâte maison selon la tradition des pizzaioli · 3 tailles : petite, moyenne, géante.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div class="grid" id="grid"></div>
+      <aside id="cart">
+        <h3>🧺 Votre commande <span id="cartN" style="font-size:14px;color:var(--mut);font-family:system-ui"></span></h3>
+        <div id="lines"></div>
+        <div id="checkout" style="display:none">
+          <div class="tot"><span>Total<small>✓ Payé au comptoir · 0 € de frais</small></span><span id="total">0,00 €</span></div>
+          <form id="f" novalidate>
+            <div class="lb">Heure de retrait</div>
+            <div class="slots">
+              <button type="button" class="slot on" data-s="asap"><b>⚡ Dès que possible</b>15-20 min</button>
+              <button type="button" class="slot" data-s="time"><b>🕒 Horaire précis</b>Choisir un créneau</button>
+            </div>
+            <select id="time" style="display:none" aria-label="Créneau"></select>
+            <div class="lb">Vos coordonnées</div>
+            <input id="name" placeholder="Votre prénom *" autocomplete="given-name" required>
+            <input id="tel" type="tel" placeholder="Téléphone (06…) *" autocomplete="tel" inputmode="tel" required>
+            <textarea id="rem" rows="2" placeholder="Remarque : supplément olives, bien cuite, sans oignons…"></textarea>
+            <div class="pay">💳 Paiement au retrait (CB / espèces). Aucune carte bancaire demandée en ligne.</div>
+            <div id="err" style="color:var(--r);font-size:13.5px;display:none"></div>
+            <button class="submit" id="sub" type="submit">Valider ma commande · <span id="total2">0,00 €</span></button>
+          </form>
+        </div>
+        <div id="done"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="h2">Ce que ça change concrètement pour La Minitalie</h2>
+    <p class="sub">Un outil simple, à votre nom, qui travaille pendant que vous enfournez.</p>
+    <div class="roi">
+      <div><span class="ic">💶</span><h3>0 % commission, zéro abonnement</h3><p>Sur une géante à 20,50 €, une plateforme garde jusqu’à <strong>~6 €</strong>. Ici, <strong>100 % reste à vous</strong>, et le client vous appartient.</p></div>
+      <div><span class="ic">📵</span><h3>Moins d’appels pendant le rush</h3><p>Les commandes arrivent écrites, sans erreur, avec l’heure de retrait. Nicola reste au four, <strong>pas au téléphone</strong>.</p></div>
+      <div><span class="ic">📈</span><h3>Clients du soir & week-end captés</h3><p>Commande possible 24/7, même foodtruck fermé, et le panier en ligne pousse la géante et les suppléments : <strong>panier moyen en hausse</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="contact">
       <div>
-        <label style="margin-bottom:6px"><span id="qtyLbl">Nombre de pizzas</span></label>
-        <div class="stepper"><button type="button" onclick="step(-1)">−</button><input id="qty" type="number" inputmode="numeric" value="2"><button type="button" onclick="step(1)">+</button></div>
-        <span class="err" id="e-qty"></span>
-      </div>
-      <div>
-        <label style="margin-bottom:6px">Créneau</label>
-        <div class="chips" id="slots"></div>
-        <span class="err" id="e-slot"></span>
+        <h2 class="h2" style="color:#fff">Une question ? Une grosse commande ?</h2>
+        <p>📍 Place Jean-Baptiste Hennion, 59211 Lille<br>Le foodtruck sillonne Lille et ses environs : retrouvez où nous trouver aujourd’hui sur <a href="https://www.minitalie.fr/" target="_blank" rel="noopener" style="text-decoration:underline">minitalie.fr</a>.</p>
       </div>
       <div class="row">
-        <label>Nom<input id="nom" autocomplete="name" placeholder="Votre nom"><span class="err" id="e-nom"></span></label>
-        <label>Téléphone<input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="err" id="e-tel"></span></label>
+        <a class="btn btn-w" href="https://wa.me/33609815636?text=Bonjour%20La%20Minitalie%20%F0%9F%8D%95" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-o" href="tel:+33609815636">📞 06 09 81 56 36</a>
+        <a class="btn btn-o" href="mailto:contact@minitalie.fr">✉️ contact@minitalie.fr</a>
+        <a class="btn btn-o" href="https://www.instagram.com/laminitalie" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-o" href="https://facebook.com/laminitalie" target="_blank" rel="noopener">Facebook</a>
       </div>
-      <label>Email (optionnel)<input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><span class="err" id="e-mail"></span></label>
-      <label>Précisions (optionnel)<textarea id="msg" rows="3" placeholder="Choix des pizzas, allergies, accès au lieu…"></textarea></label>
-    </fieldset>
-    <aside class="recap">
-      <h3>Récapitulatif</h3>
-      <dl id="rc"></dl>
-      <div class="total"><span>Estimation</span><span id="tot">—</span></div>
-      <button type="button" class="btn b-green" id="wa" onclick="send('wa')">Envoyer sur WhatsApp</button>
-      <button type="button" class="btn b-ghost" onclick="send('mail')">Envoyer par email</button>
-      <div class="ok" id="ok"></div>
-    </aside>
-  </form>
-</div></section>
-
-<section id="infos"><div class="wrap">
-  <h2>Trouver La Minitalie</h2>
-  <p class="sub">Le foodtruck se déplace à Lille et partout autour.</p>
-  <div class="info">
-    <div class="card"><h3>📍 Adresse</h3><p>Place Jean-Baptiste Hennion<br>59211 Lille</p><p style="margin-top:8px"><a href="https://www.openstreetmap.org/node/11703621269" target="_blank" rel="noopener">Voir sur la carte →</a></p></div>
-    <div class="card"><h3>🕒 Horaires</h3><p>Emplacements et horaires variables selon les jours de tournée.<br>Appelez-nous pour connaître l'emplacement du jour.</p></div>
-    <div class="card"><h3>📞 Contact</h3><p><a href="tel:+33609815636">06 09 81 56 36</a><br><a href="mailto:contact@minitalie.fr">contact@minitalie.fr</a></p><p style="margin-top:8px"><a href="https://www.instagram.com/laminitalie" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/laminitalie" target="_blank" rel="noopener">Facebook</a></p></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<footer><div class="wrap">
-  <p><b style="color:#fff">La Minitalie</b> — Foodtruck italien, Place Jean-Baptiste Hennion, 59211 Lille · <a href="tel:+33609815636">06 09 81 56 36</a></p>
-  <p style="margin-top:6px;opacity:.7">Maquette de démonstration — photos d'illustration Unsplash.</p>
-</div></footer>
+<footer>© La Minitalie — Foodtruck italien à Lille depuis 1987 · Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Une question sur cette démo ?</a></footer>
 
-<nav class="bar">
-  <a href="tel:+33609815636">📞 Appeler</a>
-  <a href="https://wa.me/33609815636" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a href="#reserver">🍕 Commander</a>
-</nav>
+<button id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span><span class="c" id="barN">0</span>Voir ma commande</span><span id="barT">0,00 €</span></button>
+
+<button id="bot-b" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><div><b>Assistant La Minitalie</b><small>Répond instantanément, 24h/24</small></div><button onclick="toggleBot()" style="font-size:22px;color:#fff">×</button></div>
+  <div class="bb" id="bb"><div class="m b">Ciao ! 👋 Je réponds à vos questions sur la carte, le retrait et le foodtruck. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<div id="kitchen" onclick="if(event.target===this)closeK()">
+  <div class="kp">
+    <div class="kp-h"><div><h3>📟 Espace Cuisine — Commandes reçues</h3><small>En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine.</small></div><button class="x" onclick="closeK()" aria-label="Fermer">×</button></div>
+    <div class="stats"><div><b id="sW">0</b>En attente</div><div><b id="sP">0</b>En préparation</div><div><b id="sR">0</b>Prêtes</div></div>
+    <div class="kl" id="kl"></div>
+    <div class="kp-f"><span>🔒 Données de démo stockées sur cet appareil</span><button onclick="resetK()">Vider la démo</button></div>
+  </div>
+</div>
 
 <script>
-const PHONE='33609815636', EMAIL='contact@minitalie.fr';
-const F={
-  order:{qty:'Nombre de pizzas',min:1,max:30,def:2,
-    list:[['Pizzas classiques (≈10 €/pizza)',10],['Pizzas spéciales (≈12 €/pizza)',12],['Menu pizza + boisson (≈13 €)',13]],
-    slots:['11h45','12h00','12h15','12h30','12h45','18h30','19h00','19h30','20h00','20h30']},
-  event:{qty:'Nombre de convives',min:15,max:500,def:40,
-    list:[['Formule Pizza à volonté (≈15 €/pers.)',15],['Pizza + planche italienne (≈20 €/pers.)',20],['Formule sur mesure (sur devis)',0]],
-    slots:['Midi','Après-midi','Soirée']}
-};
-let mode='order',slot='';
+const S=["Petite","Moyenne","Géante"];
+const MENU=[
+ {id:"marinara",n:"Marinara",d:"Sauce tomate, ail, parmesan, origan séché",p:[5.00,8.00,15.80],c:"Classiques"},
+ {id:"margherita",n:"Margherita",d:"Sauce tomate, mozzarella, basilic",p:[5.30,8.30,16.40],c:"Classiques",t:"Best-seller"},
+ {id:"champignon",n:"Champignon",d:"Sauce tomate, mozzarella, champignons frais",p:[5.80,8.80,17.50],c:"Classiques"},
+ {id:"jambon",n:"Jambon",d:"Sauce tomate, mozzarella, jambon cuit tranché finement",p:[6.00,9.20,18.50],c:"Classiques"},
+ {id:"romaine",n:"Romaine",d:"Sauce tomate, mozzarella, anchois, olives, câpres",p:[6.10,9.40,19.00],c:"De la mer"},
+ {id:"mario",n:"Mario",d:"Sauce tomate, mozzarella, thon, olives, câpres",p:[6.40,10.10,20.50],c:"De la mer"},
+ {id:"sicilienne",n:"Sicilienne",d:"Sauce tomate, mozzarella, chorizo",p:[6.20,9.70,19.10],c:"Spécialités"},
+ {id:"speciale",n:"Spéciale",d:"Sauce tomate, mozzarella, jambon cuit, champignons",p:[6.40,10.10,20.50],c:"Spécialités",t:"Maison"},
+ {id:"calzone",n:"Calzone",d:"Mozzarella, champignons, jambon — le « chausson » fermé ! ;)",p:[6.40,10.10,20.50],c:"Spécialités"},
+ {id:"capri",n:"Capri",d:"Sauce tomate, mozzarella, jambon cuit, petits artichauts italiens à l'huile, olives",p:[6.40,10.10,20.50],c:"Spécialités"},
+ {id:"montagnarde",n:"Montagnarde",d:"Sauce tomate, mozzarella, champignons, lardons fumés",p:[6.40,10.10,20.50],c:"Spécialités"}
+];
 const $=id=>document.getElementById(id);
-const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-const iso=d=>d.toISOString().slice(0,10);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},sel={},cat="Toutes",slot="asap";
+try{cart=JSON.parse(localStorage.getItem("mini_cart"))||{}}catch(e){cart={}}
 
-function setMode(m){
-  mode=m;slot='';const c=F[m];
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));
-  $('formule').innerHTML=c.list.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
-  $('qtyLbl').textContent=c.qty;$('qty').value=c.def;$('qty').min=c.min;$('qty').max=c.max;
-  $('lieuL').style.display=m==='event'?'grid':'none';
-  const min=new Date(today);if(m==='event')min.setDate(min.getDate()+7);
-  $('date').min=iso(min);if(!$('date').value||$('date').value<iso(min))$('date').value=iso(min);
-  $('slots').innerHTML=c.slots.map(s=>`<button type="button" class="chip" data-s="${s}">${s}</button>`).join('');
-  $('ok').style.display='none';clearErr();upd();
+/* Carte */
+function renderCats(){
+  const cs=["Toutes",...new Set(MENU.map(m=>m.c))];
+  $("cats").innerHTML=cs.map(c=>`<button class="cat${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("");
 }
-$('slots').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;slot=b.dataset.s;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));$('e-slot').textContent='';upd();});
-function step(d){const c=F[mode];let v=(parseInt($('qty').value)||c.min)+d;$('qty').value=Math.min(c.max,Math.max(c.min,v));upd();}
-document.querySelectorAll('#f input,#f select,#f textarea').forEach(el=>el.addEventListener('input',upd));
-function clearErr(){document.querySelectorAll('.err').forEach(e=>e.textContent='');}
-const fmtDate=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'—';
-function data(){const c=F[mode],f=c.list[$('formule').value]||c.list[0],q=parseInt($('qty').value)||0;
-  return{type:mode==='order'?'Commande à emporter':'Devis foodtruck événement',formule:f[0].replace(/ \(.*\)/,''),
-  prix:f[1],q,date:$('date').value,slot,lieu:$('lieu').value.trim(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),
-  mail:$('mail').value.trim(),msg:$('msg').value.trim()};}
-function upd(){const d=data();
-  const rows=[['Type',d.type],['Formule',d.formule],[F[mode].qty,d.q||'—'],['Date',fmtDate(d.date)],['Créneau',d.slot||'—']];
-  if(mode==='event')rows.push(['Lieu',d.lieu||'—']);rows.push(['Nom',d.nom||'—'],['Tél.',d.tel||'—']);
-  $('rc').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${String(r[1]).replace(/</g,'&lt;')}</dd>`).join('');
-  $('tot').textContent=d.prix&&d.q?'≈ '+(d.prix*d.q).toLocaleString('fr-FR')+' €':'Sur devis';}
-function validate(){clearErr();const d=data(),c=F[mode];let ok=true;const e=(k,m)=>{$('e-'+k).textContent=m;ok=false;};
-  if(!d.date)e('date','Choisissez une date.');else if(d.date<$('date').min)e('date',mode==='event'?'Minimum 7 jours à l\'avance.':'Date passée.');
-  else if(mode==='order'&&d.date===iso(today)&&d.slot){const [h,mn]=d.slot.split('h').map(Number),n=new Date();if(h*60+mn<n.getHours()*60+n.getMinutes()+20)e('slot','Créneau trop proche, choisissez plus tard.');}
-  if(!d.q||d.q<c.min||d.q>c.max)e('qty',`Entre ${c.min} et ${c.max}.`);
-  if(!d.slot)e('slot','Choisissez un créneau.');
-  if(mode==='event'&&d.lieu.length<2)e('lieu','Indiquez la ville.');
-  if(d.nom.length<2)e('nom','Indiquez votre nom.');
-  if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(d.tel.replace(/[.\-]/g,' ').replace(/\s+/g,' ').replace(/^(\+33)\s/,'$1')))e('tel','Numéro invalide (ex : 06 12 34 56 78).');
-  if(d.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail))e('mail','Email invalide.');
-  if(!ok){const f=[...document.querySelectorAll('.err')].find(x=>x.textContent);f&&f.parentElement.scrollIntoView({behavior:'smooth',block:'center'});}
-  return ok&&d;}
-function text(d){return[`Bonjour La Minitalie, ${mode==='order'?'je souhaite passer une commande à emporter':'je souhaite un devis pour le foodtruck'} :`,
-  `• Formule : ${d.formule}`,`• ${F[mode].qty} : ${d.q}`,`• Date : ${fmtDate(d.date)} — ${d.slot}`,
-  mode==='event'?`• Lieu : ${d.lieu}`:'',`• Estimation : ${$('tot').textContent}`,`• Nom : ${d.nom}`,`• Tél : ${d.tel}`,
-  d.mail?`• Email : ${d.mail}`:'',d.msg?`• Précisions : ${d.msg}`:'','Merci de me confirmer !'].filter(Boolean).join('\n');}
-function send(ch){const d=validate();if(!d)return;const t=text(d);
-  if(ch==='wa')window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank');
-  else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(d.type+' — '+d.nom)+'&body='+encodeURIComponent(t);
-  $('ok').innerHTML=`✅ Merci ${d.nom.replace(/</g,'&lt;')} ! Votre demande est prête à l'envoi. Nicola vous confirme rapidement au ${d.tel.replace(/</g,'&lt;')}.`;
-  $('ok').style.display='block';}
-setMode('order');
-</script>
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;renderCats();renderMenu()};
+function renderMenu(){
+  $("grid").innerHTML=MENU.filter(m=>cat==="Toutes"||m.c===cat).map(m=>{
+    const s=sel[m.id]??1;
+    return `<article class="item"><div class="top"><h3>${m.n}${m.t?`<span class="pill">${m.t}</span>`:""}</h3><span class="from">dès <b>${eur(m.p[0])}</b></span></div>
+    <p class="desc">${m.d}</p>
+    <div class="sizes">${m.p.map((p,i)=>`<button class="sz${i===s?" on":""}" data-id="${m.id}" data-i="${i}">${S[i]}<b>${eur(p)}</b></button>`).join("")}</div>
+    <button class="add" data-add="${m.id}">+ Ajouter · ${eur(m.p[s])}</button></article>`}).join("");
+}
+$("grid").onclick=e=>{
+  const z=e.target.closest(".sz");
+  if(z){sel[z.dataset.id]=+z.dataset.i;renderMenu();return}
+  const a=e.target.closest("[data-add]");
+  if(a){const id=a.dataset.add,i=sel[id]??1,k=id+"|"+i;cart[k]=(cart[k]||0)+1;renderCart();
+    const nb=document.querySelector(`[data-add="${id}"]`);nb.classList.add("ok");nb.textContent="✓ Ajoutée !";
+    setTimeout(()=>{renderMenu()},900)}
+};
 
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(pizzeria-la-minitalie-e9ab)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
-</div>
+/* Panier */
+function cartLines(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const[id,i]=k.split("|");const m=MENU.find(x=>x.id===id);return m?{k,q,m,i:+i,price:m.p[+i]*q}:null}).filter(Boolean)}
+function renderCart(){
+  localStorage.setItem("mini_cart",JSON.stringify(cart));
+  const L=cartLines(),n=L.reduce((a,l)=>a+l.q,0),t=L.reduce((a,l)=>a+l.price,0);
+  $("lines").innerHTML=L.length?L.map(l=>`<div class="line"><div class="n"><b>${l.m.n}</b><small>${S[l.i]} · ${eur(l.m.p[l.i])}</small></div><div class="qty"><button data-k="${l.k}" data-d="-1" aria-label="Moins">−</button><span>${l.q}</span><button data-k="${l.k}" data-d="1" aria-label="Plus">+</button></div><div class="p">${eur(l.price)}</div></div>`).join("")
+    :`<div class="empty">🍕 Votre panier est vide.<br>Choisissez une taille puis « + Ajouter ».</div>`;
+  $("checkout").style.display=L.length?"block":"none";
+  if(L.length)$("done").style.display="none";
+  $("total").textContent=$("total2").textContent=$("barT").textContent=eur(t);
+  $("barN").textContent=n;$("cartN").textContent=n?n+" article"+(n>1?"s":""):"";
+  $("bar").classList.toggle("show",n>0);
+}
+$("lines").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);if(!cart[b.dataset.k])delete cart[b.dataset.k];renderCart()};
+
+/* Créneaux */
+function buildSlots(){
+  const now=new Date(),d=new Date(now.getTime()+30*60000);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);
+  const o=[];for(let i=0;i<16;i++){const x=new Date(d.getTime()+i*15*60000);o.push(x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}
+  $("time").innerHTML=o.map(h=>`<option>${h}</option>`).join("");
+}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("time").style.display=slot==="time"?"block":"none"});
+
+/* Commandes (localStorage) */
+const getO=()=>{try{return JSON.parse(localStorage.getItem("mini_orders"))||[]}catch(e){return[]}};
+const setO=o=>{localStorage.setItem("mini_orders",JSON.stringify(o));renderK()};
+function nextNum(){const n=+(localStorage.getItem("mini_seq")||100)+1;localStorage.setItem("mini_seq",n);return"#CMD-"+n}
+function waNum(t){let d=t.replace(/\D/g,"");if(d.startsWith("0"))d="33"+d.slice(1);return d.length>=11?d:"33609815636"}
+function recap(o){return `🍕 La Minitalie — Commande ${o.num}\n${o.items.map(i=>`• ${i.q}× ${i.n} (${i.s})`).join("\n")}\nTotal : ${eur(o.total)} (à régler au comptoir)\n⏰ Retrait : ${o.pickup}\n${o.status==="ready"?"✅ Votre commande est PRÊTE, à tout de suite !":"👨‍🍳 Bien reçue, on s’en occupe !"}`}
+
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(),tel=$("tel").value.trim(),err=$("err");
+  if(!name||tel.replace(/\D/g,"").length<10){err.textContent="Merci d’indiquer votre prénom et un numéro de téléphone valide (10 chiffres).";err.style.display="block";return}
+  err.style.display="none";
+  const L=cartLines(),now=new Date();
+  const asap=new Date(now.getTime()+20*60000).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  const o={num:nextNum(),name,tel,rem:$("rem").value.trim(),pickup:slot==="asap"?`Dès que possible (~${asap})`:$("time").value,
+    items:L.map(l=>({n:l.m.n,s:S[l.i],q:l.q})),total:L.reduce((a,l)=>a+l.price,0),
+    at:now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),status:"wait"};
+  const all=getO();all.unshift(o);setO(all);
+  cart={};renderCart();$("f").reset();
+  showDone(o);
+};
+function showDone(o){
+  const msg=`🔔 NOUVELLE COMMANDE ${o.num}\n👤 ${o.name} · ${o.tel}\n${o.items.map(i=>`• ${i.q}× ${i.n} (${i.s})`).join("\n")}\n💶 ${eur(o.total)} — paiement au comptoir\n⏰ ${o.pickup}${o.rem?`\n📝 ${o.rem}`:""}`;
+  $("done").innerHTML=`<div class="okbox">✅ Commande envoyée au foodtruck !<div class="num">${o.num}</div><div style="font-size:14px;color:var(--mut)">Retrait : <b>${esc(o.pickup)}</b> · ${eur(o.total)} à régler sur place.<br>Vous recevrez un SMS/WhatsApp quand elle est prête.</div></div>
+  <div class="mgr"><div class="ttl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+    <div class="wa-h"><div class="av">M</div><div><b>Click & Collect · La Minitalie</b><small>WhatsApp pro · 06 09 81 56 36 · maintenant</small></div></div>
+    <div class="bub">${esc(msg)}<div class="t">${o.at} ✓✓</div></div>
+    <div class="acts"><button class="c1" id="conf">✅ Confirmer en 1 clic</button><button class="c2" onclick="openK()">📟 Écran cuisine</button></div>
+    <div class="note">Le client reçoit automatiquement « Commande confirmée, prête vers ${esc(o.pickup.replace(/.*~|\)/g,""))} ». Aussi par email : contact@minitalie.fr</div></div>`;
+  $("done").style.display="block";
+  $("conf").onclick=function(){setStatus(o.num,"prep");this.textContent="✓ Confirmée · client prévenu";this.classList.add("confirmed");this.disabled=true};
+  $("done").scrollIntoView({behavior:"smooth",block:"start"});
+  const b=$("kCount");b.animate([{transform:"scale(1)"},{transform:"scale(1.5)"},{transform:"scale(1)"}],{duration:500});
+}
+function setStatus(num,st){const all=getO();const o=all.find(x=>x.num===num);if(o){o.status=st;setO(all)}}
+
+/* Écran cuisine */
+function renderK(){
+  const all=getO(),c=s=>all.filter(o=>o.status===s).length;
+  $("kCount").textContent=c("wait")+c("prep");$("sW").textContent=c("wait");$("sP").textContent=c("prep");$("sR").textContent=c("ready");
+  const lab={wait:"En attente",prep:"En préparation",ready:"Prête"};
+  $("kl").innerHTML=all.length?all.map(o=>`<div class="ord ${o.status}"><div class="oh"><b>${o.num}</b><span class="st ${o.status}">${lab[o.status]}</span></div>
+    <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · reçue à ${o.at}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)} <span style="color:#9aa3ab">(${i.s})</span></li>`).join("")}</ul>
+    <div class="meta">⏰ <b style="color:#fff">${esc(o.pickup)}</b> · 💶 ${eur(o.total)} au comptoir</div>
+    ${o.rem?`<div class="rm">📝 ${esc(o.rem)}</div>`:""}
+    <div class="ob"><button class="a1" data-a="prep" data-n="${o.num}" ${o.status!=="wait"?"disabled":""}>✅ Accepter 15 min</button><button class="a2" data-a="ready" data-n="${o.num}" ${o.status==="ready"?"disabled":""}>🔥 Prête</button><a class="a3" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.tel)}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join("")
+   :`<div class="kempty">📭 Aucune commande pour l’instant.<br>Passez une commande test depuis la carte : elle apparaîtra ici en direct.</div>`;
+}
+$("kl").onclick=e=>{const b=e.target.closest("[data-a]");if(b)setStatus(b.dataset.n,b.dataset.a)};
+function openK(){renderK();$("kitchen").classList.add("open");document.body.style.overflow="hidden"}
+function closeK(){$("kitchen").classList.remove("open");document.body.style.overflow=""}
+function resetK(){if(confirm("Vider les commandes de démo ?")){localStorage.removeItem("mini_orders");localStorage.removeItem("mini_seq");renderK()}}
+window.addEventListener("storage",e=>{if(e.key==="mini_orders")renderK()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeK();$("bot").classList.remove("open")}});
+
+/* Assistant */
+const FAQ=[
+ ["📍 Horaires & adresse","Notre adresse : Place Jean-Baptiste Hennion, 59211 Lille. Le foodtruck sillonne Lille et ses environs : l’emplacement du jour est indiqué sur minitalie.fr (« Où nous trouver aujourd’hui ? »). Un doute ? Écrivez-nous sur WhatsApp."],
+ ["🍕 Carte & allergènes","11 pizzas en 3 tailles (petite dès 5,00 €, moyenne, géante). Allergènes principaux : gluten (pâte), lait (mozzarella, parmesan), poisson (anchois, thon sur Romaine & Mario). Précisez toute allergie dans la remarque, Nicola adapte si possible."],
+ ["⏱ Délai de retrait","En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir un horaire précis. Vous êtes prévenu dès que c’est prêt, paiement au comptoir."],
+ ["👨‍🍳 Parler au gérant",`Bien sûr ! <a href="https://wa.me/33609815636" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">💬 WhatsApp</a> · <a href="tel:+33609815636" style="color:var(--g);font-weight:700">📞 06 09 81 56 36</a> · <a href="mailto:contact@minitalie.fr" style="color:var(--g);font-weight:700">✉️ Email</a>`]
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join("");
+$("qs").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const f=FAQ[b.dataset.q],bb=$("bb");
+  bb.insertAdjacentHTML("beforeend",`<div class="m u">${f[0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="m b">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight};
+function toggleBot(){$("bot").classList.toggle("open")}
+
+renderCats();renderMenu();renderCart();buildSlots();renderK();
+</script>
 </body>
 </html>
