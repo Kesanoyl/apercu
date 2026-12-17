@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Petites Cantines Grenoble — Réservez votre place à table</title>
+<meta name="description" content="Les Petites Cantines Grenoble, rue Marius Gontard : réservez votre place en direct, 24h/24, sans plateforme.">
+<style>
+:root{--terra:#c8553d;--terra-d:#a3402c;--green:#2f6f4f;--cream:#fbf6ee;--ink:#2a2420;--muted:#6f655c;--line:#eadfce;--card:#fff;--ok:#1f8f55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--ink);color:#f6efe4;font-size:13.5px;padding:10px 44px 10px 14px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+#promo b{color:#ffcf9e}
+#promo .ben{opacity:.92}
+#promo .go{background:var(--terra);color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:600;white-space:nowrap}
+#promo .rep{color:#cfc4b6;font-size:12.5px;white-space:nowrap}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:32px;height:32px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;line-height:1.1;display:block}
+.brand small{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{text-decoration:none;font-weight:600;font-size:14px;margin-left:16px;color:var(--muted)}
+nav .cta{background:var(--terra);color:#fff;padding:9px 14px;border-radius:999px}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;background:#5b3a2e linear-gradient(135deg,#7a3b2a,#2f6f4f)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(20,12,8,.78))}
+.hero .wrap{position:relative;z-index:1;padding-top:60px;padding-bottom:44px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin-bottom:12px;font-family:Georgia,serif}
+.hero p{max-width:560px;font-size:17px;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px 20px;border-radius:12px;text-decoration:none}
+.btn-p{background:var(--terra);color:#fff}.btn-p:hover{background:var(--terra-d)}
+.btn-g{background:#fff;color:var(--ink)}
+.btn-w{background:#25d366;color:#fff}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;max-width:640px}
+.pills div{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;font-size:13px;text-align:center}
+.pills b{display:block;font-size:18px}
+@media(max-width:520px){.pills{grid-template-columns:1fr}}
+section{padding:56px 0}
+h2{font-family:Georgia,serif;font-size:clamp(24px,4.5vw,34px);margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:26px;max-width:640px}
+/* concept */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ico{font-size:28px;margin-bottom:6px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--muted);font-size:14.5px}
+.photo{border-radius:16px;overflow:hidden;height:220px;background:linear-gradient(135deg,#e9c9a8,#c8553d);margin-top:18px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* reservation */
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.resa{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:860px){.resa{grid-template-columns:1fr}}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:480px){form .row{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra);background:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:88px;font:inherit;font-weight:600;padding:11px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);cursor:pointer}
+.seg button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots button{font:inherit;font-weight:600;padding:10px 4px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.slots button.on{background:var(--green);border-color:var(--green);color:#fff}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.field{margin-bottom:14px}
+.err{color:var(--terra-d);font-size:14px;margin-top:6px;min-height:20px;font-weight:600}
+.side{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:80px}
+.side h3{font-size:16px;margin-bottom:10px}
+.sum div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14.5px}
+.sum span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+/* aperçu gérant */
+#preview{display:none;margin-top:24px;border:2px dashed var(--green);border-radius:18px;padding:18px;background:#f2f8f4}
+#preview h3{color:var(--green);font-size:17px;margin-bottom:4px}
+#preview .sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.notifs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.notifs{grid-template-columns:1fr}}
+.wa{background:#e5ddd5;border-radius:14px;overflow:hidden;font-size:14px}
+.wa .top{background:#075e54;color:#fff;padding:10px 12px;font-weight:600;display:flex;gap:8px;align-items:center}
+.wa .bubble{background:#fff;margin:12px;border-radius:0 10px 10px 10px;padding:10px 12px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa .time{text-align:right;font-size:11px;color:#888;margin-top:4px}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.mail .h{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.mail .body{white-space:pre-line}
+.confirm-zone{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-ok{background:var(--ok);color:#fff}
+.done{background:#dff3e7;color:var(--ok);font-weight:700;padding:10px 14px;border-radius:10px;display:none}
+/* gestion salle */
+#salle{background:#221c18;color:#f3ece2}
+#salle .lead{color:#bfb3a4}
+.tbl-wrap{overflow-x:auto;background:#2d2520;border-radius:16px;border:1px solid #3d332c}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #3d332c}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#bfb3a4}
+.st{padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.st.w{background:#5a4320;color:#ffd38a}.st.c{background:#1d4a33;color:#8fe3b5}
+td button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;background:var(--ok);color:#fff}
+td .del{background:transparent;color:#bfb3a4;padding:7px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stats div{background:#2d2520;border:1px solid #3d332c;border-radius:12px;padding:10px 14px;font-size:13px}
+.stats b{font-size:20px;display:block;color:#ffcf9e}
+.empty{padding:22px;text-align:center;color:#bfb3a4}
+/* ROI */
+.roi .card b{font-size:26px;color:var(--terra);display:block;font-family:Georgia,serif}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.contact .card a{display:block;margin:6px 0;font-weight:600;text-decoration:none}
+footer{background:var(--ink);color:#cfc4b6;font-size:13px;padding:22px 0 90px;text-align:center}
+/* assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:76px;z-index:50;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;overflow:hidden;border:1px solid var(--line)}
+#bot .bh{background:var(--green);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#msgs{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:var(--cream);align-self:flex-start}
+.m.u{background:var(--terra);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;display:none}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>✨ Aperçu personnalisé conçu pour <b>Les Petites Cantines Grenoble</b> —</span>
+    <span class="ben">0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle</span>
+    <a class="go" href="#reserver">Tester la réservation ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Les%20Petites%20Cantines%20Grenoble">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Les Petites Cantines Grenoble">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#c8553d"/>
+        <path d="M14 33h36a18 18 0 0 1-36 0z" fill="#fbf6ee"/>
+        <rect x="12" y="31" width="40" height="3.5" rx="1.7" fill="#2f6f4f"/>
+        <path d="M25 26c-2-3 2-5 0-8M32 26c-2-3 2-5 0-8M39 26c-2-3 2-5 0-8" stroke="#fbf6ee" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#c8553d">PC</text>
+      </svg>
+      <span><strong>Les Petites Cantines</strong><small>Grenoble</small></span>
+    </a>
+    <nav>
+      <a href="#concept">La cantine</a>
+      <a href="#salle">Côté salle</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=70" alt="Table partagée et repas convivial" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Rue Marius Gontard · Grenoble</span>
+    <h1>Une grande table,<br>des voisins, un bon repas.</h1>
+    <p>Bienvenue aux Petites Cantines Grenoble : on cuisine ensemble, on mange ensemble. Réservez votre place en 30 secondes, à toute heure — sans passer par une plateforme.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="#reserver">🍽️ Réserver ma place</a>
+      <a class="btn btn-w" href="https://wa.me/33783697497?text=Bonjour%20Les%20Petites%20Cantines%20!%20J%27aimerais%20r%C3%A9server%20une%20place." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills">
+      <div><b>0 %</b>commission plateforme</div>
+      <div><b>24h/24</b>réservation en ligne</div>
+      <div><b>Instantané</b>notification côté salle</div>
+    </div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap">
+    <h2>La cantine de quartier</h2>
+    <p class="lead">Un lieu où l'on partage bien plus qu'un repas : une cuisine faite ensemble, une table commune, et des rencontres entre voisins.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">🥕</div><h3>Cuisine du jour</h3><p>Un menu préparé avec les convives, à partir de produits de saison.</p></div>
+      <div class="card"><div class="ico">🪑</div><h3>Table partagée</h3><p>On s'installe ensemble : idéal seul, en famille ou entre collègues.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Esprit voisinage</h3><p>Un lieu ouvert à toutes et tous, pour créer du lien dans le quartier.</p></div>
+    </div>
+    <div class="photo"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=70" alt="Cuisine partagée" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <h2>Réserver ma place à table</h2>
+    <p class="lead">Choisissez votre date, le service et votre créneau. Votre demande arrive immédiatement à l'équipe, même en plein service.</p>
+    <div class="resa">
+      <form id="f" novalidate>
+        <div class="row">
+          <div><label for="date">Date</label><input type="date" id="date" required></div>
+          <div><label for="cov">Nombre de couverts</label>
+            <select id="cov"></select></div>
+        </div>
+        <div class="field"><label>Service</label>
+          <div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+        </div>
+        <div class="field"><label>Créneau horaire</label><div class="slots" id="slots"></div></div>
+        <div class="field"><label>Préférence</label>
+          <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤷 Indifférent</button></div>
+        </div>
+        <div class="row">
+          <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Camille Martin" required></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+        </div>
+        <div class="field"><label for="mail">Email (facultatif)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"></div>
+        <div class="field"><label for="msg">Allergies / remarque (facultatif)</label><textarea id="msg" rows="2" placeholder="Ex : végétarien, poussette, anniversaire…"></textarea></div>
+        <button class="btn btn-p" type="submit" style="width:100%;justify-content:center">✅ Envoyer ma réservation</button>
+        <div class="err" id="err"></div>
+      </form>
+      <aside class="side">
+        <h3>🧾 Récapitulatif</h3>
+        <div class="sum" id="sum"></div>
+        <p class="note">Aucun paiement, aucune commission : la demande va directement à l'équipe des Petites Cantines.</p>
+      </aside>
+    </div>
+
+    <div id="preview" aria-live="polite">
+      <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Dès qu'un client réserve — même à 23h ou pendant le coup de feu — voici ce qui arrive sur votre téléphone :</p>
+      <div class="notifs">
+        <div class="wa"><div class="top">🟢 WhatsApp · Réservations Petites Cantines</div><div class="bubble" id="waTxt"></div></div>
+        <div class="mail"><div class="h">De : reservations@site · À : grenoble@lespetitescantines.org<br><b id="mailSubj"></b></div><div class="body" id="mailTxt"></div></div>
+      </div>
+      <div class="confirm-zone">
+        <button class="btn btn-ok" id="pvConfirm">✅ Confirmer en 1 clic</button>
+        <a class="btn btn-g" id="pvWa" target="_blank" rel="noopener">💬 Envoyer aussi par WhatsApp</a>
+        <span class="done" id="pvDone">✔ Réservation confirmée — le client reçoit son SMS/WhatsApp de confirmation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="wrap">
+    <h2>📟 Gestion réservations côté salle</h2>
+    <p class="lead">Votre tableau de bord : toutes les demandes reçues, confirmées en 1 clic depuis votre téléphone. (Démo : données enregistrées dans ce navigateur.)</p>
+    <div class="stats"><div><b id="sT">0</b>demandes</div><div><b id="sW">0</b>à confirmer</div><div><b id="sC">0</b>couverts confirmés</div></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Date</th><th>Service</th><th>Couverts</th><th>Client</th><th>Zone</th><th>Statut</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Les Petites Cantines Grenoble</h2>
+    <p class="lead">Moins de téléphone qui sonne pendant le service, plus de convives à table.</p>
+    <div class="grid3">
+      <div class="card"><b>≈ 3 h / sem.</b><h3>de temps gagné</h3><p>Fini les appels à prendre en cuisine : les réservations arrivent toutes seules, complètes et lisibles.</p></div>
+      <div class="card"><b>+ soirs & week-ends</b><h3>clients captés</h3><p>Les gens réservent quand ils y pensent — souvent le soir tard. Votre site prend la demande à votre place.</p></div>
+      <div class="card"><b>0 € · 0 %</b><h3>zéro commission</h3><p>Pas de plateforme intermédiaire, pas d'abonnement par couvert : vos convives restent les vôtres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <div class="card">
+        <h3>📍 Les Petites Cantines Grenoble</h3>
+        <p>Rue Marius Gontard, 38000 Grenoble</p>
+        <a href="https://www.openstreetmap.org/node/2351087944" target="_blank" rel="noopener">🗺️ Voir sur la carte →</a>
+      </div>
+      <div class="card">
+        <h3>📞 Contact direct</h3>
+        <a href="tel:+33783697497">📞 07 83 69 74 97</a>
+        <a href="https://wa.me/33783697497" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="mailto:grenoble@lespetitescantines.org">✉️ grenoble@lespetitescantines.org</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© Les Petites Cantines Grenoble · Rue Marius Gontard, Grenoble · Démo de refonte mobile + réservation directe</footer>
+
+<div class="toast" id="toast"></div>
+
+<button id="bot-btn" aria-expanded="false">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">💬 Assistant Petites Cantines <button aria-label="Fermer" onclick="toggleBot(false)">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds tout de suite, même quand l'équipe est en cuisine. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button data-q="h">🕒 Horaires & adresse</button>
+    <button data-q="c">🥗 Carte & allergies</button>
+    <button data-q="r">🍽️ Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='lpc_grenoble_resas';
+const SLOTS={Midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:30'],Soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00']};
+const st={svc:'Midi',zone:'Salle',slot:null};
+let lastId=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{if(!d)return'—';const x=new Date(d+'T12:00');return x.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+
+// init
+const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('date').min=iso(today);$('date').value=iso(new Date(today.getTime()+864e5));
+for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i>1?' couverts':' couvert');if(i===2)o.selected=true;$('cov').appendChild(o)}
+
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';
+  const isToday=$('date').value===iso(new Date());const now=new Date();
+  SLOTS[st.svc].forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;
+    const [h,m]=t.split(':').map(Number);
+    if(isToday&&(h*60+m)<=now.getHours()*60+now.getMinutes()+30)b.disabled=true;
+    if(st.slot===t&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{st.slot=t;renderSlots();sum()};
+    box.appendChild(b);
+  });
+  if(st.slot&&!SLOTS[st.svc].includes(st.slot))st.slot=null;
+}
+function seg(id,key){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;
+  if(key==='svc'){st.slot=null;renderSlots()}sum()})}
+seg('svc','svc');seg('zone','zone');
+function sum(){
+  const rows=[['Date',fmtD($('date').value)],['Service',st.svc],['Créneau',st.slot||'à choisir'],['Couverts',$('cov').value],['Préférence',st.zone],['Nom',$('nom').value||'—']];
+  $('sum').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
+}
+['date','cov','nom'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='date'){renderSlots()}sum()}));
+renderSlots();sum();
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();$('err').textContent='';
+  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),date=$('date').value;
+  if(!date)return $('err').textContent='Merci de choisir une date.';
+  if(date<iso(new Date()))return $('err').textContent='La date est déjà passée.';
+  if(!st.slot)return $('err').textContent='Merci de cliquer sur un créneau horaire.';
+  if(nom.length<2)return $('err').textContent='Merci d\'indiquer votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return $('err').textContent='Merci d\'indiquer un numéro de téléphone valide.';
+  const r={id:Date.now(),date,svc:st.svc,slot:st.slot,cov:+$('cov').value,zone:st.zone,nom,tel,mail:$('mail').value.trim(),msg:$('msg').value.trim(),status:'w',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+  const a=load();a.unshift(r);save(a);lastId=r.id;
+  showPreview(r);renderTable();toast('✅ Réservation envoyée à l\'équipe !');
+});
+
+function showPreview(r){
+  const txt=`🍽️ NOUVELLE RÉSERVATION\n📅 ${fmtD(r.date)} · ${r.svc} · ${r.slot}\n👥 ${r.cov} couvert${r.cov>1?'s':''} · ${r.zone}\n👤 ${r.nom}\n📞 ${r.tel}${r.msg?'\n📝 '+r.msg:''}`;
+  $('waTxt').innerHTML=esc(txt)+`<div class="time">${r.at} ✓✓</div>`;
+  $('mailSubj').textContent=`Réservation ${r.cov} pers. — ${fmtD(r.date)} ${r.slot}`;
+  $('mailTxt').textContent=`Bonjour l'équipe,\n\n${r.nom} souhaite réserver ${r.cov} place${r.cov>1?'s':''} le ${fmtD(r.date)} (${r.svc}, ${r.slot}), préférence : ${r.zone}.\nTél : ${r.tel}${r.mail?'\nEmail : '+r.mail:''}${r.msg?'\nRemarque : '+r.msg:''}\n\n→ Confirmez en 1 clic depuis votre tableau de bord.`;
+  $('pvWa').href='https://wa.me/33783697497?text='+encodeURIComponent('Bonjour, je souhaite réserver :\n'+txt.replace('🍽️ NOUVELLE RÉSERVATION\n',''));
+  $('pvDone').style.display='none';$('pvConfirm').style.display='inline-flex';
+  $('preview').style.display='block';$('preview').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('pvConfirm').onclick=()=>{confirmR(lastId);$('pvConfirm').style.display='none';$('pvDone').style.display='inline-block'};
+
+function confirmR(id){const a=load();const r=a.find(x=>x.id===id);if(r){r.status='c';save(a);renderTable();toast('✔ Réservation de '+r.nom+' confirmée')}}
+function delR(id){save(load().filter(x=>x.id!==id));renderTable()}
+function renderTable(){
+  const a=load();const tb=$('tb');
+  $('sT').textContent=a.length;$('sW').textContent=a.filter(x=>x.status==='w').length;
+  $('sC').textContent=a.filter(x=>x.status==='c').reduce((s,x)=>s+x.cov,0);
+  if(!a.length){tb.innerHTML='<tr><td colspan="7" class="empty">Aucune réservation pour l\'instant — testez le formulaire ci-dessus 👆</td></tr>';return}
+  tb.innerHTML=a.map(r=>`<tr><td>${fmtD(r.date)}</td><td>${r.svc} · ${r.slot}</td><td>${r.cov}</td><td><b>${esc(r.nom)}</b><br><a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}" style="color:#ffcf9e">${esc(r.tel)}</a>${r.msg?'<br><small>📝 '+esc(r.msg)+'</small>':''}</td><td>${r.zone}</td><td><span class="st ${r.status}">${r.status==='c'?'Confirmée':'À confirmer'}</span></td><td style="white-space:nowrap">${r.status==='w'?`<button onclick="confirmR(${r.id})">✅ Confirmer en 1 clic</button>`:''}<button class="del" title="Supprimer" onclick="delR(${r.id})">🗑</button></td></tr>`).join('');
+}
+renderTable();
+
+// assistant
+function toggleBot(open){$('bot').style.display=open?'block':'none';$('bot-btn').setAttribute('aria-expanded',open)}
+$('bot-btn').onclick=()=>toggleBot($('bot').style.display!=='block');
+const A={
+  h:['🕒 Horaires & adresse','📍 Rue Marius Gontard, 38000 Grenoble.<br>Les repas ont lieu le midi et le soir selon le planning de la semaine — le module de réservation affiche les créneaux disponibles. <a href="https://www.openstreetmap.org/node/2351087944" target="_blank" rel="noopener">Voir la carte →</a>'],
+  c:['🥗 Carte & allergies','Le menu change selon les produits du jour. Une allergie ou un régime (végétarien, sans gluten…) ? Indiquez-le dans le champ « Allergies / remarque » de la réservation : l\'équipe est prévenue avant votre arrivée.'],
+  r:['🍽️ Réserver une table','Parfait ! Je vous emmène au formulaire : date, midi/soir, créneau, et c\'est envoyé en 30 secondes 👇'],
+  g:['👤 Parler au gérant','Bien sûr : <a href="https://wa.me/33783697497" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="tel:+33783697497">📞 07 83 69 74 97</a> · <a href="mailto:grenoble@lespetitescantines.org">✉️ Email</a>']
+};
+document.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{
+  const [q,ans]=A[b.dataset.q];const m=$('msgs');
+  m.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${ans}</div>`);m.scrollTop=m.scrollHeight;
+    if(b.dataset.q==='r')setTimeout(()=>{toggleBot(false);location.hash='';$('reserver').scrollIntoView({behavior:'smooth'})},900)},350);
+  m.scrollTop=m.scrollHeight;
+});
+</script>
+</body>
+</html>
