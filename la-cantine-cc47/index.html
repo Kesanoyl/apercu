@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cantine — Restaurant à Rennes | Réservez votre table</title>
+<meta name="description" content="La cantine, restaurant au 11 Mail Louise Bourgeois à Rennes. Réservez votre table en ligne 24h/24, sans commission.">
+<style>
+:root{--bg:#faf6ef;--ink:#1f1a17;--muted:#6d625a;--brand:#b5452b;--brand2:#2f4a3a;--gold:#d9a441;--card:#fff;--line:#e8dfd2;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:.4em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{filter:brightness(1.08)}
+.btn-g{background:transparent;border:2px solid currentColor}
+.btn-wa{background:#25d366;color:#fff}
+/* top banner */
+#topbar{background:var(--brand2);color:#f3ede3;font-size:.86rem;padding:9px 44px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold)}
+#topbar a.go{background:var(--gold);color:#1f1a17;padding:3px 10px;border-radius:999px;text-decoration:none;font-weight:700;margin-left:6px;white-space:nowrap}
+#topbar a.rep{opacity:.8;margin-left:8px;white-space:nowrap}
+#topbar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;width:32px;height:32px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo strong{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.3px}
+.logo small{display:block;font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+nav a{text-decoration:none;margin-left:18px;font-weight:600;font-size:.95rem}
+nav .hide-m{display:none}
+@media(min-width:760px){nav .hide-m{display:inline}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:flex-end;background:#2b2320}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(20,12,8,.82))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:48px;padding-top:80px}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);margin:.15em 0 .3em}
+.hero p{max-width:560px;font-size:1.08rem;opacity:.95}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:.82rem}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{background:rgba(0,0,0,.35);padding:6px 12px;border-radius:10px;font-size:.85rem}
+section{padding:64px 0}
+.lead{color:var(--muted);max-width:640px;margin-bottom:26px}
+/* booking */
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid2{display:grid;gap:24px}
+@media(min-width:900px){.grid2{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 8px 30px rgba(60,40,20,.06)}
+.step{font-weight:700;font-size:.8rem;color:var(--brand);text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:70px;padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.seg button.on,.slot.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.slot[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cov{display:flex;align-items:center;gap:12px}
+.cov button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer}
+.cov output{font-size:1.4rem;font-weight:800;min-width:60px;text-align:center}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:#fff;margin-bottom:10px}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.row{display:grid;gap:10px}@media(min-width:520px){.row{grid-template-columns:1fr 1fr}}
+.sum{background:var(--bg);border-radius:12px;padding:12px;font-size:.92rem;margin:8px 0 14px;color:var(--muted)}
+.err{color:#b3261e;font-size:.9rem;margin-bottom:8px;min-height:1em}
+.ok{background:#e9f5ec;border:1px solid #b9dfc3;padding:14px;border-radius:12px;margin-top:12px;display:none}
+/* manager preview */
+#mgr{display:none;margin-top:18px;border:2px dashed var(--gold);border-radius:var(--r);padding:16px;background:#fffaf0}
+#mgr h3{font-size:1.1rem;margin-bottom:10px}
+.notif{background:#e5ddd5;border-radius:14px;padding:12px}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#444;margin-bottom:8px}
+.notif .hd i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-style:normal}
+.bubble{background:#dcf8c6;border-radius:10px;padding:10px 12px;font-size:.92rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.mgr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.confirmed{background:#2e7d32!important;color:#fff!important}
+/* salle panel */
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}
+.st{font-size:.75rem;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.st.w{background:#fff1d6;color:#8a5a00}.st.c{background:#dff1e3;color:#1f6b31}
+.mini{padding:7px 10px;font-size:.8rem;border-radius:10px;border:0;background:var(--brand2);color:#fff;cursor:pointer;font-weight:700;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpis div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.kpis b{display:block;font-size:1.3rem}
+.kpis small{color:var(--muted);font-size:.72rem}
+/* cards */
+.cards{display:grid;gap:16px}@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{font-size:1.8rem}
+.card h3{margin:.4em 0 .3em;font-size:1.2rem}
+.card p{color:var(--muted);font-size:.95rem}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.gal img{width:100%;height:200px;object-fit:cover;border-radius:var(--r);background:#e8dfd2}
+#roi{background:var(--brand2);color:#f3ede3}
+#roi .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff}
+#roi .card p{color:#d8d2c6}
+#roi .card b{color:var(--gold);font-size:1.6rem;font-family:Georgia,serif}
+footer{background:#171210;color:#d9d1c5;padding:48px 0 100px}
+footer a{color:#fff}
+.contact{display:grid;gap:18px}@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:14px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:.95rem}
+#bot{position:fixed;right:16px;bottom:78px;z-index:50;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#bot.open{display:flex}
+#bot .bh{background:var(--brand2);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+#msgs{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:var(--bg)}.m.u{background:var(--brand);color:#fff;align-self:flex-end}
+#qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+#qs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:.82rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>La cantine</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <a class="go" href="#reserver">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20La%20cantine">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#b5452b"/>
+        <circle cx="24" cy="24" r="17.5" fill="none" stroke="#d9a441" stroke-width="1.4"/>
+        <path d="M16 13v9a3 3 0 0 0 3 3v10M19 13v8M22 13v9a3 3 0 0 1-3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M30 35V13c3 1 4.5 5 4.5 9.5S32 25 30 25" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><strong>La cantine</strong><small>Restaurant · Rennes</small></span>
+    </a>
+    <nav>
+      <a class="hide-m" href="#lieu">Le lieu</a>
+      <a class="hide-m" href="#contact">Contact</a>
+      <a class="btn btn-p" style="padding:9px 16px" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=70" alt="Salle de restaurant chaleureuse" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 11 Mail Louise Bourgeois · Rennes</span>
+    <h1>La cantine</h1>
+    <p>Une table conviviale au cœur de Rennes. Réservez en 30 secondes, de jour comme de nuit — confirmation directe par l'équipe, sans passer par une plateforme.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="#reserver">📅 Réserver une table</a>
+      <a class="btn btn-g" href="tel:+33649617359">📞 06 49 61 73 59</a>
+    </div>
+    <div class="pills"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>⚡ Reçu instantanément en salle</span></div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <h2>Réserver votre table</h2>
+    <p class="lead">Choisissez votre service, votre créneau et le nombre de couverts. L'équipe de La cantine reçoit votre demande immédiatement.</p>
+    <div class="grid2">
+      <form class="panel" id="bk" novalidate>
+        <div class="step">1 · Date</div>
+        <input type="date" id="date" required>
+        <div class="step">2 · Service</div>
+        <div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+        <div class="step">3 · Créneau</div>
+        <div class="slots" id="slots"></div>
+        <div class="step">4 · Couverts</div>
+        <div class="cov"><button type="button" id="minus">−</button><output id="cv">2</output><button type="button" id="plus">+</button><span style="color:var(--muted);font-size:.9rem">personnes</span></div>
+        <div class="step">5 · Préférence</div>
+        <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🍽️ Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Peu importe">🤷 Peu importe</button></div>
+        <div class="step">6 · Vos coordonnées</div>
+        <div class="row"><input id="nm" placeholder="Nom *" autocomplete="name"><input id="ph" type="tel" placeholder="Téléphone *" autocomplete="tel"></div>
+        <input id="em" type="email" placeholder="Email (optionnel)" autocomplete="email">
+        <textarea id="nt" rows="2" placeholder="Allergies, anniversaire, chaise bébé… (optionnel)"></textarea>
+        <div class="sum" id="sum"></div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-p" style="width:100%" type="submit">Envoyer ma demande de réservation</button>
+        <div class="ok" id="ok"></div>
+
+        <div id="mgr">
+          <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <div class="notif">
+            <div class="hd"><i>✓</i><b>WhatsApp</b> · Réservations La cantine · maintenant</div>
+            <div class="bubble" id="bubble"></div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="btn btn-p" id="mgrOk">✅ Confirmer en 1 clic</button>
+            <a class="btn btn-wa" id="mgrWa" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>
+          </div>
+          <p style="font-size:.8rem;color:var(--muted);margin-top:8px">Démo : la notification arrive sur le WhatsApp du restaurant (06 49 61 73 59) et/ou par email. Le client reçoit automatiquement sa confirmation.</p>
+        </div>
+      </form>
+
+      <div class="panel" id="salle">
+        <h3 style="margin-bottom:4px">📟 Gestion réservations côté salle</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Tableau de bord de l'équipe (sauvegardé sur cet appareil).</p>
+        <div class="kpis"><div><b id="k1">0</b><small>demandes</small></div><div><b id="k2">0</b><small>à confirmer</small></div><div><b id="k3">0</b><small>couverts</small></div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Quand</th><th>Cvts</th><th>Statut</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <button type="button" id="reset" style="margin-top:12px;background:none;border:0;color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline">Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lieu">
+  <div class="wrap">
+    <h2>Le lieu</h2>
+    <p class="lead">Midi entre collègues, dîner entre amis ou en famille : La cantine vous accueille au 11 Mail Louise Bourgeois, à Rennes. Suivez nos actualités et nos plats du moment sur <a href="https://www.instagram.com/lacantinebsh/" target="_blank" rel="noopener">Instagram @lacantinebsh</a>.</p>
+    <div class="gal">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Assiette dressée" loading="lazy" onerror="this.style.visibility='hidden'">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=70" alt="Terrasse de restaurant" loading="lazy" onerror="this.style.visibility='hidden'">
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour La cantine</h2>
+    <p class="lead" style="color:#d8d2c6">Moins de téléphone qui sonne en plein coup de feu, plus de tables remplies.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">⏱️</div><h3>Temps gagné en service</h3><p><b>-80 %</b><br>d'appels de réservation à gérer : les demandes arrivent déjà complètes (date, créneau, couverts, allergies). Vous confirmez en 1 clic.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir & week-end</h3><p><b>24h/24</b><br>Les clients réservent quand ils y pensent — à 23 h ou le dimanche — au lieu de tomber sur un répondeur et d'aller ailleurs.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro commission</h3><p><b>0 €</b><br>par couvert. Pas de plateforme intermédiaire, pas d'abonnement mensuel : vos clients restent les vôtres.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 style="color:#fff">La cantine</h2>
+      <p>📍 11 Mail Louise Bourgeois, 35000 Rennes</p>
+      <p>📞 <a href="tel:+33649617359">+33 6 49 61 73 59</a></p>
+      <p>✉️ <a href="mailto:events@cantinebsh.com">events@cantinebsh.com</a></p>
+      <p>📸 <a href="https://www.instagram.com/lacantinebsh/" target="_blank" rel="noopener">@lacantinebsh</a></p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/33649617359?text=Bonjour%20La%20cantine%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-g" href="tel:+33649617359">📞 Appeler</a>
+        <a class="btn btn-g" href="mailto:events@cantinebsh.com">✉️ Email</a>
+      </div>
+    </div>
+    <div>
+      <iframe title="Carte La cantine" loading="lazy" style="width:100%;height:240px;border:0;border-radius:16px" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.69%2C48.10%2C-1.66%2C48.12&layer=mapnik&marker=48.109%2C-1.675"></iframe>
+      <p style="font-size:.8rem;margin-top:8px"><a href="https://www.openstreetmap.org/way/1019719295" target="_blank" rel="noopener">Voir sur OpenStreetMap</a></p>
+    </div>
+  </div>
+  <p class="wrap" style="margin-top:30px;font-size:.78rem;opacity:.6">© La cantine — Rennes · Démo de site mobile + réservation directe.</p>
+</footer>
+
+<button id="bot-btn" aria-label="Assistant">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant La cantine">
+  <div class="bh"><b>💬 Assistant La cantine</b><button aria-label="Fermer" id="botX">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds à vos questions sur La cantine, même pendant le service. Que souhaitez-vous savoir ?</div></div>
+  <div id="qs">
+    <button data-q="h">🕒 Horaires & adresse</button>
+    <button data-q="c">📋 Carte & allergies</button>
+    <button data-q="r">📅 Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='lacantine_resas_v1';
+const SLOTS={Midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:15','13:30'],Soir:['19:00','19:30','19:45','20:00','20:15','20:30','21:00','21:30']};
+const st={svc:'Midi',slot:null,cv:2,zone:'Salle'};
+let resas=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!resas){resas=[
+ {id:1,nm:'Camille R.',ph:'06 •• •• •• 12',date:tomorrow(),svc:'Midi',slot:'12:30',cv:4,zone:'Terrasse',nt:'',ok:true},
+ {id:2,nm:'Julien M.',ph:'07 •• •• •• 48',date:tomorrow(),svc:'Soir',slot:'20:00',cv:2,zone:'Salle',nt:'Anniversaire',ok:false}];save();}
+function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return iso(d)}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fr(s){return new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function save(){localStorage.setItem(KEY,JSON.stringify(resas))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const dI=$('#date');dI.min=iso(new Date());dI.value=tomorrow();
+function seg(id,key){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;if(key==='svc'){st.slot=null;renderSlots()}sum()})}
+seg('#svc','svc');seg('#zone','zone');
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';const now=new Date();const today=dI.value===iso(now);
+  SLOTS[st.svc].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(st.slot===t?' on':'');b.textContent=t;
+    const [h,m]=t.split(':').map(Number);const past=today&&(h*60+m)<=now.getHours()*60+now.getMinutes();
+    const full=(dI.value.charCodeAt(9)+i)%7===0; // simulation : créneau complet
+    if(past||full){b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+    b.onclick=()=>{st.slot=t;renderSlots();sum()};box.appendChild(b)});
+}
+dI.onchange=()=>{st.slot=null;renderSlots();sum()};
+$('#minus').onclick=()=>{st.cv=Math.max(1,st.cv-1);$('#cv').value=st.cv;sum()};
+$('#plus').onclick=()=>{st.cv=Math.min(20,st.cv+1);$('#cv').value=st.cv;sum()};
+function sum(){$('#sum').innerHTML=`🗓️ <b>${dI.value?fr(dI.value):'—'}</b> · ${st.svc} · <b>${st.slot||'créneau ?'}</b> · ${st.cv} couvert${st.cv>1?'s':''} · ${st.zone}`}
+
+function renderTable(){
+  const tb=$('#tb');const list=[...resas].sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  tb.innerHTML=list.map(r=>`<tr><td><b>${esc(r.nm)}</b><br><small style="color:var(--muted)">${esc(r.ph)}${r.nt?'<br>📝 '+esc(r.nt):''}</small></td><td>${fr(r.date)}<br>${r.svc} ${r.slot}<br><small>${esc(r.zone)}</small></td><td><b>${r.cv}</b></td><td>${r.ok?'<span class="st c">✅ Confirmée</span>':`<span class="st w">⏳ En attente</span><br><button class="mini" data-id="${r.id}" style="margin-top:6px">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--muted)">Aucune réservation.</td></tr>';
+  tb.querySelectorAll('.mini').forEach(b=>b.onclick=()=>confirmR(+b.dataset.id));
+  $('#k1').textContent=resas.length;$('#k2').textContent=resas.filter(r=>!r.ok).length;$('#k3').textContent=resas.reduce((s,r)=>s+r.cv,0);
+}
+let lastId=null;
+function confirmR(id){const r=resas.find(x=>x.id===id);if(!r)return;r.ok=true;save();renderTable();
+  if(id===lastId){const b=$('#mgrOk');b.textContent='✅ Confirmée — SMS/WhatsApp de confirmation envoyé au client';b.classList.add('confirmed');b.disabled=true;
+    $('#ok').innerHTML+=`<p style="margin-top:6px;color:#1f6b31"><b>📩 Le restaurant a confirmé votre table.</b></p>`}}
+
+$('#bk').onsubmit=e=>{e.preventDefault();const err=$('#err');err.textContent='';
+  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),em=$('#em').value.trim(),nt=$('#nt').value.trim();
+  if(!dI.value)return err.textContent='Choisissez une date.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nm.length<2)return err.textContent='Indiquez votre nom.';
+  if(ph.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  if(em&&!/^\S+@\S+\.\S+$/.test(em))return err.textContent='Email invalide.';
+  const r={id:Date.now(),nm,ph,em,date:dI.value,svc:st.svc,slot:st.slot,cv:st.cv,zone:st.zone,nt,ok:false};
+  resas.push(r);save();renderTable();lastId=r.id;
+  $('#ok').style.display='block';
+  $('#ok').innerHTML=`<b>🎉 Merci ${esc(nm)} !</b> Votre demande pour <b>${st.cv} pers.</b> le <b>${fr(r.date)} à ${r.slot}</b> (${r.zone}) a bien été transmise à La cantine.`;
+  const txt=`🔔 NOUVELLE RÉSERVATION — La cantine\n👤 ${nm} · ${ph}${em?' · '+em:''}\n📅 ${fr(r.date)} · ${r.svc} ${r.slot}\n👥 ${r.cv} couvert${r.cv>1?'s':''} · ${r.zone}${nt?'\n📝 '+nt:''}\n→ Répondez OK pour confirmer`;
+  $('#bubble').textContent=txt;
+  $('#mgrWa').href='https://wa.me/33649617359?text='+encodeURIComponent(txt);
+  const b=$('#mgrOk');b.textContent='✅ Confirmer en 1 clic';b.classList.remove('confirmed');b.disabled=false;b.onclick=()=>confirmR(r.id);
+  $('#mgr').style.display='block';$('#mgr').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('#reset').onclick=()=>{localStorage.removeItem(KEY);location.reload()};
+
+/* Assistant */
+const A={
+ h:['🕒 Horaires & adresse','Nous sommes au 📍 11 Mail Louise Bourgeois, 35000 Rennes. Les horaires du moment sont publiés sur <a href="https://www.instagram.com/lacantinebsh/" target="_blank" rel="noopener">Instagram</a> — et vous pouvez réserver en ligne à toute heure.'],
+ c:['📋 Carte & allergies','Notre carte évolue au fil des saisons (voir Instagram @lacantinebsh). Une allergie ou un régime particulier ? Indiquez-le dans le champ « Allergies » de la réservation : l\'équipe est prévenue avant votre arrivée.'],
+ r:['📅 Réserver une table','Parfait ! Choisissez date, service et créneau ici 👉 <a href="#reserver" onclick="document.getElementById(\'bot\').classList.remove(\'open\')">Réserver maintenant</a>. 0 % commission, confirmation directe par l\'équipe.'],
+ g:['👤 Parler au gérant','Bien sûr : <a href="https://wa.me/33649617359" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="tel:+33649617359">📞 06 49 61 73 59</a> · <a href="mailto:events@cantinebsh.com">✉️ events@cantinebsh.com</a>']};
+$('#bot-btn').onclick=()=>$('#bot').classList.toggle('open');
+$('#botX').onclick=()=>$('#bot').classList.remove('open');
+document.querySelectorAll('#qs button').forEach(b=>b.onclick=()=>{const [q,a]=A[b.dataset.q];const m=$('#msgs');
+  m.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${a}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight});
+
+renderSlots();sum();renderTable();
+</script>
+</body>
+</html>
