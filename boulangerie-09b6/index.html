@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie - Pâtisserie O. Cortin · Assistant WhatsApp 24/7 (démo)</title>
+<meta name="description" content="Démo : assistant WhatsApp/IA 24/7, Click & Collect express et relance avis Google pour la Boulangerie - Pâtisserie O. Cortin à La Reid (Theux).">
+<style>
+:root{--brown:#5a3416;--brown2:#7a4a22;--gold:#d9a441;--cream:#fbf5ec;--paper:#fff;--ink:#2b1d12;--muted:#7c6a5a;--wa:#25d366;--line:#ecdfcc;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-family:Georgia,serif;font-size:1.05rem;color:var(--brown);line-height:1.1}
+.brand small{color:var(--muted);font-size:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-br{background:var(--brown);color:#fff}
+.btn-ghost{background:transparent;border:2px solid var(--brown);color:var(--brown)}
+.btn-sm{padding:8px 14px;font-size:.85rem}
+.hero{position:relative;color:#fff;background:#3b220e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:56px 18px 64px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+h1{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:14px 0 10px}
+.hero p{max-width:560px;opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+section{padding:44px 0}
+h2{font-family:Georgia,serif;color:var(--brown);font-size:clamp(1.4rem,4.5vw,1.9rem);margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:1.02rem;margin-bottom:4px;color:var(--brown)}
+.big{font-size:2rem;font-weight:800;color:var(--brown2);font-family:Georgia,serif}
+.muted{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase}
+td:last-child,th:last-child{text-align:right;font-weight:700;color:var(--brown2)}
+.total td{border:0;font-size:1.05rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.err{color:#b3261e;font-size:.8rem;min-height:1em;margin-top:3px}
+.invalid{border-color:#b3261e!important}
+.qty{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+.qty span{font-size:.95rem}
+.qty .ctrl{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brown);background:#fff;color:var(--brown);font-size:1.1rem;font-weight:700;cursor:pointer}
+.qty output{min-width:22px;text-align:center;font-weight:700}
+.recap{background:#fff8ea;border:1.5px dashed var(--gold);border-radius:var(--r);padding:16px;margin-top:16px;display:none;white-space:pre-line;font-size:.92rem}
+.recap.show{display:block}
+.stars{font-size:2rem;letter-spacing:4px;cursor:pointer;user-select:none}
+.stars span{color:#d8cbb8}.stars span.on{color:var(--gold)}
+footer{background:var(--brown);color:#f3e6d4;padding:30px 0 100px;font-size:.9rem}
+footer a{color:#fff}
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+#fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;background:#e53935;border:2px solid #fff;border-radius:50%}
+#chat{position:fixed;z-index:60;right:16px;bottom:90px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));background:#efe7dc;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex}
+@media(max-width:520px){#chat{right:0;left:0;bottom:0;width:100%;height:100dvh;border-radius:0}}
+.ch-h{background:#075e54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ch-h .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ch-h b{display:block;font-size:.95rem;line-height:1.2}.ch-h small{opacity:.85;font-size:.75rem}
+.ch-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 11px;border-radius:10px;font-size:.92rem;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.m a{color:#075e54;font-weight:700}
+.typing{font-style:italic;color:var(--muted)}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f7f2ea;border-top:1px solid #e2d6c4;max-height:132px;overflow-y:auto}
+#chips button{border:1.5px solid #075e54;color:#075e54;background:#fff;border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:600;cursor:pointer}
+.ch-in{display:flex;gap:6px;padding:8px;background:#f0f0f0}
+.ch-in input{border-radius:999px;padding:10px 14px}
+.ch-in button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#075e54;color:#fff;font-size:1.1rem;cursor:pointer}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Boulangerie - Pâtisserie O. Cortin">
+    <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#5a3416"/><circle cx="32" cy="32" r="26" fill="none" stroke="#d9a441" stroke-width="1.5"/>
+      <g transform="translate(32 27) rotate(-25)"><ellipse rx="16" ry="7.5" fill="#d9a441"/>
+      <path d="M-9-4q2 4 0 8M-3-6q2 6 0 12M3-6q2 6 0 12M9-4q2 4 0 8" stroke="#5a3416" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+      <text x="32" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#fbf5ec">O.C</text>
+    </svg>
+    <span><b>O. Cortin</b><small>Boulangerie · Pâtisserie</small></span>
+  </a>
+  <button class="btn btn-wa btn-sm" onclick="openChat()">💬 Assistant</button>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Démo personnalisée · La Reid / Theux</span>
+    <h1>Boulangerie - Pâtisserie O. Cortin<br>répond à vos clients 24h/24</h1>
+    <p>Un assistant WhatsApp qui répond aux questions qui reviennent tout le temps, prend les commandes à retirer et relance les avis Google. Il se greffe sur votre page actuelle, sans rien changer à votre façon de travailler.</p>
+    <div class="cta">
+      <button class="btn btn-wa" onclick="openChat()">▶ Tester l'assistant</button>
+      <a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="#commande">Commande express</a>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Le temps que vous récupérez</h2>
+  <p class="lead">Estimation pour une boulangerie de village. Remplacez par vos chiffres réels, le calcul se met à jour.</p>
+  <div class="grid g2">
+    <div class="card">
+      <label for="calls">Appels / messages « simples » par jour (horaires, commandes, gâteaux…)</label>
+      <input id="calls" type="number" min="0" max="200" value="15" inputmode="numeric">
+      <label for="mins">Minutes moyennes par réponse</label>
+      <input id="mins" type="number" min="1" max="30" value="3" inputmode="numeric">
+      <label for="days">Jours d'ouverture par semaine</label>
+      <input id="days" type="number" min="1" max="7" value="6" inputmode="numeric">
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Tâche</th><th>Gain</th></tr>
+        <tr><td>Réponses automatiques (≈ 70 % des demandes)</td><td id="t1">–</td></tr>
+        <tr><td>Commandes reçues déjà complètes et écrites</td><td id="t2">–</td></tr>
+        <tr><td>Relance des avis Google, sans y penser</td><td id="t3">–</td></tr>
+        <tr class="total"><td><b>Temps récupéré par mois</b></td><td><span class="big" id="tot">–</span></td></tr>
+      </table>
+      <p class="note">Hypothèses : 70 % des questions traitées seules, 1 min économisée par commande, 15 min/semaine de relance d'avis.</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Ce que fait l'automatisation</h2>
+  <p class="lead">Trois modules, réglés une fois avec vos vraies infos.</p>
+  <div class="grid g3">
+    <div class="card"><h3>💬 Assistant FAQ 24/7</h3><p class="muted">Horaires, adresse, gâteaux sur commande, pains spéciaux… L'assistant répond tout de suite, même pendant la fournée de 4 h du matin.</p></div>
+    <div class="card"><h3>🥐 Click &amp; Collect express</h3><p class="muted">Le client choisit, indique son heure de retrait, et la commande arrive chez vous sur WhatsApp, déjà rédigée. Plus de notes griffonnées au téléphone.</p></div>
+    <div class="card"><h3>⭐ Booster avis Google</h3><p class="muted">Après un retrait, un message de remerciement part avec le lien d'avis Google. Vous recevez aussi les remarques en direct, ce qui vous permet de répondre vite.</p></div>
+  </div>
+</div></section>
+
+<section id="commande"><div class="wrap">
+  <h2>Commande express à retirer (démo)</h2>
+  <p class="lead">Le client remplit le formulaire en 30 secondes. Vous recevez un message WhatsApp clair. <em>Produits donnés à titre d'exemple, à remplacer par votre gamme.</em></p>
+  <div class="grid g2">
+    <form class="card" id="orderForm" novalidate>
+      <div id="items"></div>
+      <div class="err" id="e-items"></div>
+      <label for="o-name">Votre nom *</label>
+      <input id="o-name" autocomplete="name" placeholder="Ex : Marie Lambert">
+      <div class="err" id="e-name"></div>
+      <label for="o-tel">Votre téléphone *</label>
+      <input id="o-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex : 0470 12 34 56">
+      <div class="err" id="e-tel"></div>
+      <label for="o-date">Date de retrait *</label>
+      <input id="o-date" type="date">
+      <div class="err" id="e-date"></div>
+      <label for="o-slot">Créneau *</label>
+      <select id="o-slot"><option value="">Choisir…</option><option>Matin (tôt)</option><option>Fin de matinée</option><option>Après-midi</option></select>
+      <div class="err" id="e-slot"></div>
+      <label for="o-note">Précision (gâteau d'anniversaire, tranché…)</label>
+      <textarea id="o-note" rows="2" maxlength="300"></textarea>
+      <button class="btn btn-br" style="width:100%;margin-top:16px" type="submit">Vérifier ma commande</button>
+    </form>
+    <div>
+      <div class="card">
+        <h3>Comment ça se passe</h3>
+        <ol class="muted" style="padding-left:18px">
+          <li>Le formulaire vérifie que tout est rempli.</li>
+          <li>Un récapitulatif s'affiche pour validation.</li>
+          <li>Un clic, et la commande vous arrive sur WhatsApp au <b>+32 87 37 60 48</b>.</li>
+          <li>Option : confirmation automatique au client, puis demande d'avis Google après le retrait.</li>
+        </ol>
+      </div>
+      <div class="recap" id="recap"></div>
+      <div id="recapBtns" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn btn-wa" id="sendWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+        <button class="btn btn-ghost" type="button" onclick="editOrder()">Modifier</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Relance d'avis : ce que voit votre client</h2>
+  <p class="lead">Message envoyé automatiquement après le retrait de la commande.</p>
+  <div class="card" style="max-width:460px">
+    <p>Merci pour votre visite chez <b>O. Cortin</b> ! 🥖 Comment avez-vous trouvé votre commande ?</p>
+    <div class="stars" id="stars" role="radiogroup" aria-label="Note"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div>
+    <p class="muted" id="starMsg">Touchez une étoile pour tester.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="font-family:Georgia,serif;font-size:1.1rem">Boulangerie - Pâtisserie O. Cortin</b></p>
+  <p>📍 Route de Hautregard, 4910 Theux (La Reid), Belgique</p>
+  <p>📞 <a href="tel:+3287376048">+32 87 37 60 48</a> · ✉️ <a href="mailto:boulangerie.cortin@skynet.be">boulangerie.cortin@skynet.be</a></p>
+  <p>📘 <a href="https://www.facebook.com/boulangerie.cortin" target="_blank" rel="noopener">facebook.com/boulangerie.cortin</a></p>
+  <p class="note" style="color:#e6d3bb">Démo d'automatisation préparée pour la boulangerie. Les réponses de l'assistant sont des exemples, à valider avec vos vraies infos (horaires, produits, prix) avant mise en ligne.</p>
+</div></footer>
+
+<button id="fab" onclick="toggleChat()" aria-label="Ouvrir l'assistant WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  <span class="dot"></span>
+</button>
+
+<div id="chat" role="dialog" aria-label="Assistant O. Cortin">
+  <div class="ch-h">
+    <div class="av"><svg width="30" height="30" viewBox="0 0 64 64"><g transform="translate(32 32) rotate(-25)"><ellipse rx="22" ry="10" fill="#d9a441"/><path d="M-12-5q3 5 0 10M-4-8q3 8 0 16M4-8q3 8 0 16M12-5q3 5 0 10" stroke="#5a3416" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div>
+    <div><b>O. Cortin · Assistant</b><small>● En ligne 24/7, répond tout de suite</small></div>
+    <button onclick="toggleChat()" aria-label="Fermer">×</button>
+  </div>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="chips"></div>
+  <form class="ch-in" id="chatForm"><input id="chatIn" placeholder="Écrivez votre question…" autocomplete="off" aria-label="Message"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='3287376048', PHONE_TXT='+32 87 37 60 48', EMAIL='boulangerie.cortin@skynet.be', FB='https://www.facebook.com/boulangerie.cortin';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const $=id=>document.getElementById(id);
+
+/* ---------- Time-savings calculator ---------- */
+function calc(){
+  const c=Math.max(0,+$('calls').value||0), m=Math.max(1,+$('mins').value||1), d=Math.min(7,Math.max(1,+$('days').value||1));
+  const weeks=4.33;
+  const faq=c*0.7*m*d*weeks, ord=c*0.3*1*d*weeks, rev=15*weeks;
+  const f=x=>x>=60?Math.floor(x/60)+' h '+String(Math.round(x%60)).padStart(2,'0'):Math.round(x)+' min';
+  $('t1').textContent=f(faq);$('t2').textContent=f(ord);$('t3').textContent=f(rev);$('tot').textContent=f(faq+ord+rev);
+}
+['calls','mins','days'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* ---------- Chat assistant ---------- */
+const FAQ={
+  hours:{q:'🕐 Horaires',a:'Nos horaires sont mis à jour sur notre page Facebook. Pour être sûr que nous sommes ouverts aujourd\'hui, je peux transmettre votre question à l\'équipe sur WhatsApp.\n\n(En production, vos vrais horaires s\'afficheront ici, y compris les jours fériés.)',k:['horaire','heure','ouvert','ferm','dimanche','lundi','quand']},
+  addr:{q:'📍 Adresse',a:'Vous nous trouvez Route de Hautregard, 4910 Theux (La Reid).\n<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Boulangerie Cortin Route de Hautregard 4910 Theux')+'" target="_blank" rel="noopener">📍 Ouvrir l\'itinéraire</a>',k:['adresse','où','ou est','trouver','itin','parking','venir']},
+  cake:{q:'🎂 Gâteau sur commande',a:'Oui, nous faisons des gâteaux sur commande (anniversaire, communion, fête…). Dites-moi la date, le nombre de parts et vos envies, et je prépare la demande pour l\'équipe.',k:['gâteau','gateau','anniv','communion','mariage','pièce','tarte','pâtisserie','patisserie']},
+  order:{q:'🥐 Commander à retirer',a:'Parfait ! Le plus simple, c\'est notre formulaire express : 30 secondes et votre commande arrive directement chez nous.',k:['commande','command','réserv','reserv','retirer','click','collect','pain'],act:'form'},
+  contact:{q:'📞 Contact',a:'📞 <a href="tel:+'+PHONE+'">'+PHONE_TXT+'</a>\n✉️ <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>\n📘 <a href="'+FB+'" target="_blank" rel="noopener">Notre page Facebook</a>',k:['contact','tél','tel','appeler','mail','email','numéro','numero']},
+  allerg:{q:'🌾 Allergènes',a:'La liste des allergènes est disponible pour chaque produit. Pour une allergie précise, l\'équipe vous répond personnellement : cliquez ci-dessous pour lui écrire.',k:['allerg','gluten','lactose','noix','sans sucre','vegan']},
+  human:{q:'💬 Parler à l\'équipe',a:'Bien sûr ! Je vous mets en contact avec l\'équipe sur WhatsApp, avec votre question déjà écrite.',act:'wa',k:['humain','personne','parler','équipe','equipe','whatsapp','quelqu']}
+};
+let lastQ='';
+function addMsg(html,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chips(keys){const c=$('chips');c.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=FAQ[k].q;b.onclick=()=>ask(k,FAQ[k].q);c.appendChild(b)})}
+function botSay(html,after){const t=addMsg('<span class="typing">écrit…</span>','bot');setTimeout(()=>{t.innerHTML=html;$('msgs').scrollTop=1e6;after&&after()},550)}
+function waBtn(text){return '\n<a href="'+wa(text)+'" target="_blank" rel="noopener">➡️ Continuer sur WhatsApp</a>'}
+function ask(key,label){
+  addMsg(esc(label),'me');const f=FAQ[key];let html=f.a;
+  if(f.act==='wa'||key==='allerg'||key==='hours') html+=waBtn('Bonjour ! '+(lastQ?'Ma question : '+lastQ:'J\'ai une question :')+' ');
+  if(key==='cake') html+=waBtn('Bonjour ! Je souhaite commander un gâteau pour le … (date), pour … personnes. Mes envies : ');
+  if(f.act==='form') html+='\n<a href="#commande" onclick="toggleChat(false)">🧾 Ouvrir le formulaire</a>'+waBtn('Bonjour ! Je voudrais commander à retirer : ');
+  botSay(html,()=>chips(Object.keys(FAQ).filter(k=>k!==key).slice(0,6)));
+}
+function welcome(){addMsg('Bonjour 👋 Je suis l\'assistant de la <b>Boulangerie - Pâtisserie O. Cortin</b>. Comment puis-je vous aider ?','bot');chips(Object.keys(FAQ))}
+$('chatForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';lastQ=v;
+  const low=v.toLowerCase();const key=Object.keys(FAQ).find(k=>FAQ[k].k.some(w=>low.includes(w)));
+  addMsg(esc(v),'me');
+  if(key){const f=FAQ[key];let h=f.a;
+    if(f.act==='form')h+='\n<a href="#commande" onclick="toggleChat(false)">🧾 Ouvrir le formulaire</a>';
+    h+=waBtn('Bonjour ! '+v);botSay(h,()=>chips(Object.keys(FAQ).filter(k=>k!==key).slice(0,6)));}
+  else botSay('Bonne question ! Je transmets directement à l\'équipe, qui vous répondra dès que possible.'+waBtn('Bonjour ! '+v),()=>chips(Object.keys(FAQ)));
+});
+let started=false;
+function toggleChat(force){const c=$('chat');const open=typeof force==='boolean'?force:!c.classList.contains('open');c.classList.toggle('open',open);document.querySelector('#fab .dot').style.display='none';if(open&&!started){started=true;welcome()}if(open&&innerWidth>520)$('chatIn').focus()}
+function openChat(){toggleChat(true)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleChat(false)});
+
+/* ---------- Click & Collect form ---------- */
+const PRODUCTS=[['Pain blanc',0],['Pain gris / complet',0],['Baguette',0],['Croissants',0],['Pistolets',0],['Tarte (à préciser)',0]];
+const itemsEl=$('items');
+itemsEl.innerHTML='<label style="margin-top:0">Votre commande * <span class="muted">(exemples)</span></label>'+PRODUCTS.map((p,i)=>'<div class="qty"><span>'+p[0]+'</span><div class="ctrl"><button type="button" aria-label="Moins" data-i="'+i+'" data-d="-1">−</button><output id="q'+i+'">0</output><button type="button" aria-label="Plus" data-i="'+i+'" data-d="1">+</button></div></div>').join('');
+itemsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;PRODUCTS[i][1]=Math.max(0,Math.min(50,PRODUCTS[i][1]+ +b.dataset.d));$('q'+i).textContent=PRODUCTS[i][1];$('e-items').textContent=''});
+const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('o-date').min=iso(today);const mx=new Date(today);mx.setDate(mx.getDate()+30);$('o-date').max=iso(mx);
+function setErr(id,msg){$('e-'+id).textContent=msg;const inp=$('o-'+id);if(inp)inp.classList.toggle('invalid',!!msg);return !msg}
+$('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const sel=PRODUCTS.filter(p=>p[1]>0), name=$('o-name').value.trim(), tel=$('o-tel').value.trim(), date=$('o-date').value, slot=$('o-slot').value, note=$('o-note').value.trim();
+  const digits=tel.replace(/\D/g,'');
+  let ok=true;
+  ok&=setErr('items',sel.length?'':'Ajoutez au moins un produit.');
+  ok&=setErr('name',name.length>=2?'':'Indiquez votre nom.');
+  ok&=setErr('tel',digits.length>=9&&digits.length<=15?'':'Numéro invalide (9 à 15 chiffres).');
+  ok&=setErr('date',!date?'Choisissez une date.':(date<$('o-date').min||date>$('o-date').max)?'Date entre aujourd\'hui et J+30.':'');
+  ok&=setErr('slot',slot?'':'Choisissez un créneau.');
+  if(!ok){const f=document.querySelector('.err:not(:empty)');f&&f.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const dTxt=new Date(date+'T12:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+  const txt='🥖 NOUVELLE COMMANDE À RETIRER\n\n'+sel.map(p=>'• '+p[1]+' × '+p[0]).join('\n')+'\n\n👤 '+name+'\n📞 '+tel+'\n📅 '+dTxt+' · '+slot+(note?'\n📝 '+note:'')+'\n\nMerci de me confirmer la commande !';
+  $('recap').textContent=txt;$('recap').classList.add('show');
+  $('sendWa').href=wa(txt);$('recapBtns').style.display='flex';
+  $('recap').scrollIntoView({behavior:'smooth',block:'center'});
+});
+function editOrder(){$('recap').classList.remove('show');$('recapBtns').style.display='none';$('orderForm').scrollIntoView({behavior:'smooth'})}
+
+/* ---------- Review booster demo ---------- */
+const stars=[...document.querySelectorAll('#stars span')];
+stars.forEach(s=>s.addEventListener('click',()=>{const v=+s.dataset.v;stars.forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));
+  $('starMsg').innerHTML=v>=4?'Merci ! 🙏 → Le client arrive sur votre <b>page d\'avis Google</b> en 1 clic.':'Merci pour votre retour. → Le client peut <b>vous écrire directement</b> sur WhatsApp, et le lien d\'avis Google reste proposé à tous (conforme aux règles Google).'}));
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(boulangerie-09b6)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

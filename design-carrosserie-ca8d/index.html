@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Carrosserie — Devis carrosserie express | Montreuil-le-Gast / Rennes</title>
+<meta name="description" content="Design Carrosserie, carrosserie Top Garage à Montreuil-le-Gast près de Rennes. Estimation de devis instantanée et envoi direct sur WhatsApp.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#24364a;--txt:#e8eef5;--mut:#9fb0c3;--acc:#e63946;--acc2:#ff6b6b;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.05rem;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:.72rem;font-weight:500}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.b-red{background:var(--acc);color:#fff}.b-wa{background:var(--ok);color:#06210f}.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn svg{width:18px;height:18px;flex:none}
+.hbtn .lbl{display:none}@media(min-width:640px){.hbtn .lbl{display:inline}}
+.hero{position:relative;padding:38px 0 30px;background:linear-gradient(160deg,#1b2a3a 0%,#0f1720 70%);overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(230,57,70,.25),transparent 70%)}
+.tag{display:inline-block;background:rgba(230,57,70,.15);color:var(--acc2);border:1px solid rgba(230,57,70,.4);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.15;margin:12px 0 10px}
+h1 span{color:var(--acc2)}
+.lead{color:var(--mut);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+.cta .btn{flex:1 1 200px;padding:14px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:.85rem}
+.trust i{font-style:normal;color:var(--ok);margin-right:4px}
+section{padding:36px 0}
+h2{font-size:1.45rem;margin-bottom:6px}.sub{color:var(--mut);margin-bottom:18px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* calculator */
+#devis .card{padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps div{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps .on{background:var(--acc)}
+.q{font-weight:700;margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:700px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{background:#0f1a25;border:2px solid var(--line);border-radius:12px;padding:12px 10px;text-align:left;color:var(--txt);cursor:pointer;font:inherit;font-size:.9rem}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--mut)}
+.opt.sel{border-color:var(--acc);background:rgba(230,57,70,.1)}
+.row{display:grid;gap:12px;margin-top:14px}@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
+label{font-size:.85rem;color:var(--mut);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;background:#0f1a25;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.err{color:var(--acc2);font-size:.82rem;min-height:1.1em;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.nav .btn{flex:1}
+.res{text-align:center;padding:10px 0}
+.price{font-size:clamp(2rem,9vw,2.8rem);font-weight:800;color:#fff;margin:6px 0}
+.price small{font-size:1rem;color:var(--mut);font-weight:500}
+.recap{text-align:left;background:#0f1a25;border:1px dashed var(--line);border-radius:12px;padding:14px;margin:14px 0;font-size:.9rem}
+.recap li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid #1d2b3a}
+.recap li:last-child{border:0}.recap span{color:var(--mut)}
+.note{color:var(--mut);font-size:.78rem}
+.hide{display:none!important}
+/* grids */
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:960px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.svc h3{font-size:1.02rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}.svc p{color:var(--mut);font-size:.88rem}
+.ico{width:34px;height:34px;border-radius:9px;background:rgba(230,57,70,.15);display:grid;place-items:center;color:var(--acc2);font-size:1.1rem;flex:none}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.zones{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.zones span{background:#0f1a25;border:1px solid var(--line);padding:5px 11px;border-radius:99px;font-size:.84rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:.85rem}
+footer a{color:var(--txt)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.sticky .btn{flex:1;padding:13px}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></symbol>
+</svg>
+
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Design Carrosserie">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e63946"/><path d="M8 29l4-8c.8-1.5 2-2.3 3.7-2.3h16.6c1.7 0 2.9.8 3.7 2.3l4 8v6H8z" fill="#fff"/><path d="M14 21.5l2-3.3h16l2 3.3z" fill="#e63946" opacity=".35"/><circle cx="15" cy="35" r="3.6" fill="#0f1720" stroke="#fff" stroke-width="2"/><circle cx="33" cy="35" r="3.6" fill="#0f1720" stroke="#fff" stroke-width="2"/><text x="24" y="31.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#e63946">DC</text></svg>
+    <div><b>DESIGN CARROSSERIE</b><small>Top Carrosserie · Rennes nord</small></div>
+  </a>
+  <div class="hbtn">
+    <a class="btn b-red" href="tel:+33761063587" aria-label="Appeler"><svg><use href="#i-tel"/></svg><span class="lbl">07 61 06 35 87</span></a>
+    <a class="btn b-wa" href="https://wa.me/33761063587" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span class="lbl">WhatsApp</span></a>
+  </div>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap" style="position:relative;z-index:1">
+  <span class="tag">⚡ Estimation gratuite en 30 secondes</span>
+  <h1>Votre carrosserie réparée,<br><span>votre prix estimé tout de suite.</span></h1>
+  <p class="lead">Rayure, bosse, choc, pare-chocs, peinture ou vitrage : Design Carrosserie, carrossier du réseau Top Garage à Montreuil-le-Gast (Rennes nord), vous donne une fourchette de prix immédiate, sans engagement.</p>
+  <div class="cta">
+    <a class="btn b-red" href="#devis">🧮 Estimer mon devis</a>
+    <a class="btn b-wa" href="https://wa.me/33761063587?text=Bonjour%20Design%20Carrosserie%2C%20j%27aimerais%20un%20devis%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Envoyer des photos</a>
+  </div>
+  <div class="trust"><span><i>✔</i>Réseau Top Carrosserie</span><span><i>✔</i>Devis gratuit</span><span><i>✔</i>Toutes marques</span><span><i>✔</i>Réponse rapide</span></div>
+</div></div>
+
+<section id="devis"><div class="wrap">
+  <h2>Calculateur de devis express</h2>
+  <p class="sub">3 étapes, une fourchette de prix instantanée, puis envoi direct à l'atelier.</p>
+  <div class="card">
+    <div class="steps"><div id="s1" class="on"></div><div id="s2"></div><div id="s3"></div><div id="s4"></div></div>
+
+    <div id="st1">
+      <p class="q">1. Quel type d'intervention ?</p>
+      <div class="opts" id="types"></div>
+      <div class="err" id="e1"></div>
+    </div>
+
+    <div id="st2" class="hide">
+      <p class="q">2. Étendue & véhicule</p>
+      <div class="opts" id="sizes"></div>
+      <div class="row">
+        <div><label for="qty">Nombre d'éléments / zones touchées</label><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric"></div>
+        <div><label for="veh">Catégorie de véhicule</label><select id="veh"><option value="1">Citadine / compacte</option><option value="1.15">Berline / break</option><option value="1.3">SUV / 4x4</option><option value="1.35">Utilitaire</option><option value="1.45">Premium / haut de gamme</option></select></div>
+      </div>
+      <div class="err" id="e2"></div>
+    </div>
+
+    <div id="st3" class="hide">
+      <p class="q">3. Délai souhaité</p>
+      <div class="opts" id="urg"></div>
+      <div class="row">
+        <div><label for="nom">Votre prénom / nom *</label><input id="nom" autocomplete="name" placeholder="Ex : Julie Martin"></div>
+        <div><label for="tel">Votre téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="mod">Marque / modèle (facultatif)</label><input id="mod" placeholder="Ex : Peugeot 308"></div>
+        <div><label for="ass">Prise en charge assurance ?</label><select id="ass"><option>Non / je ne sais pas</option><option>Oui, sinistre déclaré</option></select></div>
+      </div>
+      <div style="margin-top:12px"><label for="msg">Détails (facultatif)</label><textarea id="msg" rows="2" placeholder="Ex : rayure portière avant gauche, environ 20 cm"></textarea></div>
+      <div class="err" id="e3"></div>
+    </div>
+
+    <div id="st4" class="hide res">
+      <p class="note">Estimation indicative TTC</p>
+      <div class="price" id="price">—</div>
+      <ul class="recap" id="recap"></ul>
+      <div class="cta" style="margin:10px 0">
+        <a class="btn b-wa" id="sendWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</a>
+        <a class="btn b-red" href="tel:+33761063587"><svg><use href="#i-tel"/></svg>Appeler l'atelier</a>
+        <a class="btn b-ghost" id="sendMail">✉️ Par email</a>
+      </div>
+      <p class="note">Ajoutez vos photos dans la conversation WhatsApp pour un devis ferme. Prix définitif confirmé après examen du véhicule à l'atelier.</p>
+    </div>
+
+    <div class="nav">
+      <button class="btn b-ghost hide" id="prev">← Retour</button>
+      <button class="btn b-red" id="next">Continuer →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="services" style="background:#121c27"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Carrosserie, peinture et prestations du réseau Top Garage, toutes marques.</p>
+  <div class="grid g3">
+    <div class="card svc"><h3><span class="ico">🔨</span>Débosselage & chocs</h3><p>Réparation de bosses, impacts de grêle, chocs de parking et redressage d'éléments.</p></div>
+    <div class="card svc"><h3><span class="ico">🎨</span>Peinture & rayures</h3><p>Retouche, raccord teinte ou peinture complète d'élément, finition vernis.</p></div>
+    <div class="card svc"><h3><span class="ico">🚘</span>Pare-chocs & éléments</h3><p>Réparation ou remplacement de pare-chocs, ailes, portières, rétroviseurs.</p></div>
+    <div class="card svc"><h3><span class="ico">🪟</span>Vitrage</h3><p>Réparation d'impact et remplacement de pare-brise (réseau Top Glass).</p></div>
+    <div class="card svc"><h3><span class="ico">🛡️</span>Sinistres assurance</h3><p>Accompagnement dans vos démarches et gestion du dossier avec l'expert.</p></div>
+    <div class="card svc"><h3><span class="ico">🔧</span>Entretien & mécanique</h3><p>Entretien, révision, freinage, pneumatiques, diagnostic, électrique & hybride.</p></div>
+  </div>
+  <div class="gal">
+    <img src="https://garage.top-garage.fr/api/v1/medias/one?mediaid=edcf529a-2864-4feb-a1ea-9ad2ca604bd3" alt="Atelier Design Carrosserie" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=70';this.onerror=function(){this.style.display='none'}">
+    <img src="https://garage.top-garage.fr/api/v1/medias/one?mediaid=cb294435-687c-40f3-9192-a5fcc3f15abf" alt="Réparation carrosserie" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=800&q=70';this.onerror=function(){this.style.display='none'}">
+  </div>
+</div></section>
+
+<section id="engagements"><div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">Un carrossier de proximité qui vous rassure du devis à la restitution.</p>
+  <div class="grid">
+    <div class="card svc"><h3><span class="ico">✅</span>Devis gratuit & transparent</h3><p>Estimation en ligne immédiate, devis ferme détaillé avant tout travail.</p></div>
+    <div class="card svc"><h3><span class="ico">🏅</span>Qualité réseau Top Carrosserie</h3><p>Garage membre du réseau Top Garage / Top Carrosserie, méthodes et standards du réseau.</p></div>
+    <div class="card svc"><h3><span class="ico">⏱️</span>Réponse rapide</h3><p>Demande WhatsApp traitée sur les horaires d'ouverture, rappel sous 24 h ouvrées.</p></div>
+    <div class="card svc"><h3><span class="ico">🚗</span>Toutes marques</h3><p>Citadines, SUV, utilitaires et véhicules premium, particuliers comme professionnels.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="background:#121c27"><div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>Zone desservie</h2>
+      <p class="sub" style="margin:0">Atelier au 4 Rue des Artisans, 35520 Montreuil-le-Gast, à quelques minutes au nord de Rennes.</p>
+      <div class="zones"><span>Montreuil-le-Gast</span><span>Rennes</span><span>Melesse</span><span>La Mézière</span><span>Saint-Grégoire</span><span>Betton</span><span>Chevaigné</span><span>Saint-Médard-sur-Ille</span><span>Nord Ille-et-Vilaine</span></div>
+      <div class="cta"><a class="btn b-ghost" href="https://www.google.com/maps/search/?api=1&query=4+Rue+des+Artisans+35520+Montreuil-le-Gast" target="_blank" rel="noopener">📍 Itinéraire</a></div>
+    </div>
+    <div class="card">
+      <h2>Horaires</h2>
+      <table>
+        <tr><td>Lundi</td><td>09:00–12:30 · 14:00–18:00</td></tr>
+        <tr><td>Mardi</td><td>09:00–12:30 · 14:00–18:00</td></tr>
+        <tr><td>Mercredi</td><td>09:00–12:30 · 14:00–18:00</td></tr>
+        <tr><td>Jeudi</td><td>09:00–12:30 · 14:00–18:00</td></tr>
+        <tr><td>Vendredi / samedi</td><td>Nous consulter</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px">Hors horaires : envoyez votre demande WhatsApp, elle est traitée dès l'ouverture.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--txt)">DESIGN CARROSSERIE</b> — Top Garage · 4 Rue des Artisans, 35520 Montreuil-le-Gast (Rennes)</p>
+  <p>📞 <a href="tel:+33761063587">+33 7 61 06 35 87</a> · ✉️ <a href="mailto:designcarrosserie@hotmail.fr">designcarrosserie@hotmail.fr</a></p>
+  <p><a href="https://www.instagram.com/topgarageclassic" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/TopGarage.TopCarrosserie" target="_blank" rel="noopener">Facebook</a> · <a href="https://garage.top-garage.fr/fr/france-FR/CUST-003910/design-carrosserie/details" target="_blank" rel="noopener">Fiche Top Garage</a></p>
+  <p class="note" style="margin-top:8px">Les prix affichés par le calculateur sont des estimations indicatives, non contractuelles.</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn b-red" href="tel:+33761063587"><svg><use href="#i-tel"/></svg>Appeler</a>
+  <a class="btn b-wa" href="https://wa.me/33761063587" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn b-ghost" href="#devis">🧮 Devis</a>
+</div>
+
+<script>
+const TYPES=[
+ {id:'ray',n:'Rayure',d:'retouche / peinture',min:90,max:250},
+ {id:'bos',n:'Bosse / choc',d:'débosselage',min:120,max:400},
+ {id:'pc',n:'Pare-chocs',d:'réparation ou remplacement',min:180,max:650},
+ {id:'pei',n:'Peinture élément',d:'aile, porte, capot',min:250,max:550},
+ {id:'vit',n:'Vitrage',d:'impact ou pare-brise',min:70,max:450},
+ {id:'sin',n:'Sinistre / accident',d:'plusieurs éléments',min:600,max:2500}
+];
+const SIZES=[{id:'s',n:'Léger',d:'< 10 cm, superficiel',k:.75},{id:'m',n:'Moyen',d:'10 à 30 cm',k:1},{id:'l',n:'Important',d:'> 30 cm / déformé',k:1.5}];
+const URG=[{id:'n',n:'Standard',d:'sous 1 à 2 semaines',k:1},{id:'r',n:'Rapide',d:'sous quelques jours',k:1.1},{id:'u',n:'Urgent',d:'au plus vite',k:1.2}];
+const S={type:null,size:null,urg:'n',step:1};
+const $=id=>document.getElementById(id);
+function opts(el,arr,key){
+ $(el).innerHTML=arr.map(o=>`<button type="button" class="opt" data-v="${o.id}"><b>${o.n}</b><small>${o.d}</small></button>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.v;mark(el,key)};
+}
+function mark(el,key){[...$(el).children].forEach(c=>c.classList.toggle('sel',c.dataset.v===S[key]))}
+opts('types',TYPES,'type');opts('sizes',SIZES,'size');opts('urg',URG,'urg');mark('urg','urg');
+function show(n){
+ S.step=n;[1,2,3,4].forEach(i=>{$('st'+i).classList.toggle('hide',i!==n);$('s'+i).classList.toggle('on',i<=n)});
+ $('prev').classList.toggle('hide',n===1);
+ $('next').classList.toggle('hide',n===4);
+ $('next').textContent=n===3?'Voir mon estimation →':'Continuer →';
+ if(n===4)$('prev').textContent='← Modifier';else $('prev').textContent='← Retour';
+ $('devis').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function validate(n){
+ ['e1','e2','e3'].forEach(e=>$(e).textContent='');
+ if(n===1&&!S.type){$('e1').textContent='Choisissez un type d\'intervention.';return false}
+ if(n===2){
+  if(!S.size){$('e2').textContent='Indiquez l\'étendue des dégâts.';return false}
+  const q=parseInt($('qty').value,10);
+  if(!(q>=1&&q<=10)){$('e2').textContent='Nombre d\'éléments entre 1 et 10.';return false}
+ }
+ if(n===3){
+  if($('nom').value.trim().length<2){$('e3').textContent='Indiquez votre nom.';$('nom').focus();return false}
+  const t=$('tel').value.replace(/[\s.\-()]/g,'');
+  if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)){$('e3').textContent='Numéro de téléphone invalide (ex : 06 12 34 56 78).';$('tel').focus();return false}
+ }
+ return true;
+}
+const eur=v=>Math.round(v/10)*10;
+function compute(){
+ const t=TYPES.find(x=>x.id===S.type),s=SIZES.find(x=>x.id===S.size),u=URG.find(x=>x.id===S.urg);
+ const q=parseInt($('qty').value,10),v=parseFloat($('veh').value);
+ const qk=1+(q-1)*0.75;
+ const min=eur(t.min*s.k*v*qk*u.k),max=eur(t.max*s.k*v*qk*u.k);
+ $('price').innerHTML=`${min} € – ${max} € <small>TTC</small>`;
+ const veh=$('veh').selectedOptions[0].text;
+ const rows=[['Intervention',t.n],['Étendue',s.n+' ('+s.d+')'],['Éléments',q],['Véhicule',veh+($('mod').value.trim()?' – '+$('mod').value.trim():'')],['Délai',u.n],['Assurance',$('ass').value],['Nom',$('nom').value.trim()],['Téléphone',$('tel').value.trim()]];
+ if($('msg').value.trim())rows.push(['Détails',$('msg').value.trim()]);
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ $('recap').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${esc(r[1])}</b></li>`).join('');
+ const txt='Bonjour Design Carrosserie, je souhaite un devis :\n'+rows.map(r=>'• '+r[0]+' : '+r[1]).join('\n')+`\n\nEstimation en ligne : ${min} € – ${max} € TTC.\nJe vous envoie mes photos ci-dessous.`;
+ $('sendWa').href='https://wa.me/33761063587?text='+encodeURIComponent(txt);
+ $('sendMail').href='mailto:designcarrosserie@hotmail.fr?subject='+encodeURIComponent('Demande de devis – '+t.n)+'&body='+encodeURIComponent(txt);
+}
+$('next').onclick=()=>{if(!validate(S.step))return;if(S.step===3)compute();show(S.step+1)};
+$('prev').onclick=()=>show(S.step-1);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(design-carrosserie-ca8d)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

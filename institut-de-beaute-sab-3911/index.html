@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut de beauté Sabrina — Toulouse | Réservation en ligne</title>
+<meta name="description" content="Institut de beauté Sabrina, Rue du Taur à Toulouse. Réservez votre soin en ligne 24/7.">
+<style>
+:root{--rose:#c98a8a;--rose-d:#a8696b;--cream:#fbf6f2;--ink:#2e2424;--mut:#7a6a68;--line:#ecdfd8;--ok:#25a35a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand b{font-family:Georgia,serif;font-size:1.15rem;font-weight:500;display:block;line-height:1.1}
+.brand small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--rose-d);color:#fff;transition:.2s}
+.btn:hover{background:#8f5658}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--ok)}
+.hero{position:relative;color:#fff;min-height:430px;display:flex;align-items:flex-end;background:#6d4b4b url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=70') center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,36,36,.15),rgba(46,36,36,.8))}
+.hero .wrap{position:relative;padding-bottom:44px;padding-top:60px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:8px 0 12px}
+.hero p{max-width:520px;opacity:.92}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-26px auto 0;position:relative}
+.trust div{background:#fff;border-radius:var(--r);padding:14px 10px;text-align:center;font-size:.82rem;box-shadow:0 6px 20px rgba(80,50,50,.08)}
+.trust b{display:block;font-size:1.05rem;color:var(--rose-d)}
+section{padding:56px 0}
+.h2{text-align:center;margin-bottom:26px}.h2 h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}.h2 p{color:var(--mut)}
+.menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cat h3{font-size:1.2rem;margin-bottom:8px;color:var(--rose-d)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.93rem}
+.row span:last-child{white-space:nowrap;font-weight:600}.row em{color:var(--mut);font-style:normal;font-size:.8rem;display:block}
+.note{font-size:.78rem;color:var(--mut);text-align:center;margin-top:14px}
+#rdv{background:#fff}
+.bk{max-width:640px;margin:auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--cream)}
+.steps{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.72rem;color:var(--mut);border-bottom:3px solid transparent}
+.steps div.on{color:var(--rose-d);border-color:var(--rose-d);font-weight:700}
+.steps div.done{color:var(--ink)}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{font-size:1.25rem;margin-bottom:14px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;font:inherit;color:inherit}
+.svc small{color:var(--mut);display:block}.svc b{color:var(--rose-d);white-space:nowrap}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--rose-d);background:#f7e9e6}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dh{font-size:.7rem;text-align:center;color:var(--mut);text-transform:uppercase}
+.day{aspect-ratio:1;border:2px solid var(--line);background:#fff;border-radius:10px;font:600 .95rem inherit;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day small{font-size:.6rem;font-weight:400;color:var(--mut)}
+.day:disabled{opacity:.35;cursor:not-allowed;background:transparent;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slot{padding:11px 0;border:2px solid var(--line);background:#fff;border-radius:10px;font:600 .92rem inherit;cursor:pointer;color:var(--ink)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.legend{font-size:.78rem;color:var(--mut);margin:10px 0 0}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;font:16px inherit;background:#fff}
+input:focus,textarea:focus{outline:0;border-color:var(--rose)}
+.err{color:#c0392b;font-size:.78rem;min-height:1em;margin-top:3px}
+input.bad{border-color:#c0392b}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem}.chk input{width:auto;margin-top:4px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--line);font-size:.93rem}
+.recap div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.recap div:last-child{border:0}
+.okicon{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 10px}
+.chat{background:#e5ddd5;border-radius:12px;padding:12px;margin:14px 0}
+.chat p.t{font-size:.7rem;text-align:center;color:#666;margin:6px 0}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:.85rem;max-width:90%;margin-left:auto;margin-bottom:8px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub.in{background:#fff;border-radius:10px 10px 10px 2px;margin-left:0}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin-bottom:10px;color:var(--rose-d)}.card p{margin:6px 0}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r)}
+footer{background:var(--ink);color:#d8c8c4;text-align:center;padding:26px 18px 90px;font-size:.82rem}
+.fab{position:fixed;bottom:14px;left:14px;right:14px;z-index:30;display:flex;gap:8px}
+.fab .btn{flex:1;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+@media(min-width:760px){.fab{left:auto;width:340px}footer{padding-bottom:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" id="top">
+<img src="https://static.wixstatic.com/media/18e4d0_f404e8f196f349edadaf9de84e4bd9ba%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/18e4d0_f404e8f196f349edadaf9de84e4bd9ba%7Emv2.png" alt="Logo Institut Sabrina" onerror="this.outerHTML=document.getElementById('lg').innerHTML">
+<span><b>Institut Sabrina</b><small>Beauté · Toulouse</small></span></a>
+<a class="btn" href="#rdv">Réserver</a>
+</div></header>
+<template id="lg"><svg viewBox="0 0 48 48" aria-label="Logo Institut Sabrina"><circle cx="24" cy="24" r="24" fill="#a8696b"/><path d="M24 9c4 5 4 10 0 14-4-4-4-9 0-14zM12 20c6 0 10 3 12 9-6 0-10-3-12-9zm24 0c-6 0-10 3-12 9 6 0 10-3 12-9z" fill="#fbf6f2" opacity=".9"/><text x="24" y="42" text-anchor="middle" font-family="Georgia" font-size="11" fill="#fbf6f2">S</text></svg></template>
+
+<div class="hero"><div class="wrap">
+<span class="tag">Rue du Taur · Toulouse</span>
+<h1>Institut de beauté Sabrina</h1>
+<p>Soins du visage, épilations, beauté des mains et des pieds. Réservez votre moment de bien-être en ligne, 24h/24 — confirmation immédiate et rappel WhatsApp.</p>
+<div class="cta"><a class="btn" href="#rdv">📅 Prendre RDV en 1 minute</a><a class="btn ghost" href="tel:+33561234206">📞 05 61 23 42 06</a></div>
+</div></div>
+<div class="wrap trust"><div><b>24/7</b>Réservation en ligne</div><div><b>✓</b>Confirmation immédiate</div><div><b>🔔</b>Rappel la veille</div></div>
+
+<section id="carte"><div class="wrap">
+<div class="h2"><h2>Carte des prestations</h2><p>Durées et tarifs affichés pour réserver en toute transparence</p></div>
+<div class="menu" id="menu"></div>
+<p class="note">Démo : liste et tarifs indicatifs, à remplacer par la carte officielle de l'institut.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+<div class="h2"><h2>Réserver en ligne</h2><p>4 étapes simples, même à 23h depuis votre canapé</p></div>
+<div class="bk">
+<div class="steps" id="steps"><div>1. Soin</div><div>2. Date</div><div>3. Heure</div><div>4. Infos</div><div>✓</div></div>
+
+<div class="pane" data-p="0"><h3>Choisissez votre prestation</h3><div id="svcList"></div>
+<div class="nav2"><span></span><button class="btn" id="n0" disabled>Continuer →</button></div></div>
+
+<div class="pane" data-p="1"><h3>Choisissez une date</h3><div class="days" id="days"></div>
+<p class="legend">Dimanche & lundi : fermé (horaires de démo, à ajuster).</p>
+<div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n1" disabled>Continuer →</button></div></div>
+
+<div class="pane" data-p="2"><h3>Choisissez un horaire</h3><p class="legend" id="slotInfo" style="margin:0 0 12px"></p><div class="slots" id="slots"></div>
+<p class="legend">Créneaux barrés : déjà réservés.</p>
+<div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n2" disabled>Continuer →</button></div></div>
+
+<div class="pane" data-p="3"><h3>Vos coordonnées</h3>
+<form id="f" novalidate>
+<label for="nm">Prénom et nom *</label><input id="nm" autocomplete="name" placeholder="Ex : Julie Martin"><div class="err" id="e-nm"></div>
+<label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-ph"></div>
+<label for="ms">Remarque (allergie, 1ère visite…)</label><textarea id="ms" rows="2"></textarea>
+<label class="chk"><input type="checkbox" id="rm" checked> Recevoir un rappel WhatsApp la veille du rendez-vous</label>
+<div class="recap" id="recap1" style="margin-top:14px"></div>
+<div class="nav2"><button type="button" class="btn ghost" data-back>← Retour</button><button class="btn" type="submit">Confirmer le RDV</button></div>
+</form></div>
+
+<div class="pane" data-p="4" style="text-align:center">
+<div class="okicon">✓</div><h3>Rendez-vous confirmé !</h3><p class="legend" style="margin:0 0 12px">Référence <b id="ref"></b></p>
+<div class="recap" id="recap2" style="text-align:left"></div>
+<div class="chat" style="text-align:left"><p class="t">Aperçu WhatsApp automatique (simulation)</p>
+<div class="bub in" id="w1"></div><p class="t" id="wt"></p><div class="bub in" id="w2"></div><div class="bub">OUI ✅</div><div class="bub in">Parfait, à demain ! 🌸</div></div>
+<a class="btn wa" id="waBtn" target="_blank" rel="noopener" style="width:100%">💬 Envoyer la confirmation sur WhatsApp</a>
+<a class="btn ghost" id="icsBtn" style="width:100%;margin-top:8px" download="rdv-institut-sabrina.ics">📅 Ajouter à mon agenda</a>
+<button class="btn ghost" id="again" style="width:100%;margin-top:8px">Nouvelle réservation</button>
+</div>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<div class="h2"><h2>Nous trouver</h2></div>
+<div class="info">
+<div class="card"><h3>Institut de beauté Sabrina</h3>
+<p>📍 Rue du Taur, 31000 Toulouse</p>
+<p>📞 <a href="tel:+33561234206">+33 5 61 23 42 06</a></p>
+<p>💬 <a href="tel:+33561234206" target="_blank" rel="noopener">WhatsApp</a></p>
+<p>✉️ <a href="mailto:contact@institut-sabrina.com">contact@institut-sabrina.com</a></p>
+<p>🌐 <a href="https://www.institut-sabrina.com/" target="_blank" rel="noopener">institut-sabrina.com</a></p>
+<p style="color:var(--mut);font-size:.85rem;margin-top:10px">🕒 Horaires : à confirmer avec l'institut (la démo utilise mar.–sam. 9h–19h).</p></div>
+<iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=1.4400%2C43.6040%2C1.4460%2C43.6080&layer=mapnik&marker=43.6060%2C1.4430"></iframe>
+</div></div></section>
+
+<footer>© <span id="yr"></span> Institut de beauté Sabrina · Rue du Taur, 31000 Toulouse<br>Démo de site avec réservation automatisée.</footer>
+<div class="fab"><a class="btn" href="#rdv">📅 Réserver</a><a class="btn wa" href="tel:+33561234206" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+
+<script>
+const S=[
+ {c:"Soins du visage",i:[["Soin éclat express",30,35],["Soin hydratant complet",60,60],["Soin anti-âge",75,75]]},
+ {c:"Épilations",i:[["Sourcils",15,12],["Aisselles",15,12],["Demi-jambes",30,22],["Jambes complètes",45,32],["Maillot intégral",30,30]]},
+ {c:"Mains & pieds",i:[["Manucure",30,25],["Pose vernis semi-permanent",45,35],["Beauté des pieds",45,35]]},
+ {c:"Regard & bien-être",i:[["Teinture cils",20,18],["Rehaussement de cils",60,55],["Modelage relaxant",60,60]]}
+];
+const svcs=[];S.forEach(g=>g.i.forEach(x=>svcs.push({c:g.c,n:x[0],d:x[1],p:x[2]})));
+const $=id=>document.getElementById(id), dur=m=>m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min";
+const st={s:null,d:null,t:null}, J=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"], M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+$("yr").textContent=new Date().getFullYear();
+// Carte
+$("menu").innerHTML=S.map(g=>`<div class="cat"><h3>${g.c}</h3>${g.i.map(x=>`<div class="row"><span>${x[0]}<em>${dur(x[1])}</em></span><span>${x[2]} €</span></div>`).join("")}</div>`).join("");
+// Step 1
+$("svcList").innerHTML=svcs.map((s,k)=>`<button type="button" class="svc" data-k="${k}"><span>${s.n}<small>${s.c} · ${dur(s.d)}</small></span><b>${s.p} €</b></button>`).join("");
+$("svcList").onclick=e=>{const b=e.target.closest(".svc");if(!b)return;document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.s=svcs[b.dataset.k];st.t=null;$("n0").disabled=false};
+// Navigation
+let cur=0;
+function go(n){cur=n;document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.p===n));
+ [...$("steps").children].forEach((d,i)=>{d.className=i===n?"on":i<n?"done":""});
+ if(n===1)renderDays(); if(n===2)renderSlots(); if(n===3)$("recap1").innerHTML=recap();
+ document.querySelector(".bk").scrollIntoView({behavior:"smooth",block:"start"});}
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(cur-1));
+$("n0").onclick=()=>go(1);$("n1").onclick=()=>go(2);$("n2").onclick=()=>go(3);
+// Step 2: 21 jours
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function renderDays(){const t=new Date();t.setHours(0,0,0,0);let h=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(x=>`<div class="dh">${x}</div>`).join("");
+ const off=(t.getDay()+6)%7;for(let i=0;i<off;i++)h+="<div></div>";
+ for(let i=0;i<21;i++){const d=new Date(t);d.setDate(t.getDate()+i);const closed=d.getDay()===0||d.getDay()===1||(i===0&&new Date().getHours()>=18);
+  h+=`<button type="button" class="day${st.d&&key(st.d)===key(d)?" sel":""}" data-i="${i}" ${closed?"disabled":""}>${d.getDate()}<small>${M[d.getMonth()]}</small></button>`;}
+ $("days").innerHTML=h;$("n1").disabled=!st.d;
+ $("days").onclick=e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;const d=new Date(t);d.setDate(t.getDate()+ +b.dataset.i);st.d=d;st.t=null;renderDays();$("n1").disabled=false};}
+// Step 3: créneaux
+const booked=()=>JSON.parse(localStorage.getItem("sab_bk")||"[]");
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function busy(k,m,len){ // occupé si chevauche une résa locale ou pseudo-aléatoire
+ const b=booked().filter(x=>x.k===k).some(x=>m<x.m+x.l&&x.m<m+len);
+ let r=false;for(let x=m;x<m+len;x+=30)if(seed(k+x)%4===0)r=true;return b||r;}
+function renderSlots(){const k=key(st.d),now=new Date(),len=st.s.d;let h="",n=0;
+ $("slotInfo").textContent=`${st.s.n} (${dur(len)}) · ${J[st.d.getDay()]} ${st.d.getDate()} ${M[st.d.getMonth()]}`;
+ for(let m=540;m+len<=1140;m+=30){if(m>=720&&m<810&&m+len>720&&false);const past=k===key(now)&&m<=now.getHours()*60+now.getMinutes()+60;
+  const dis=past||busy(k,m,len);if(!dis)n++;const lab=Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
+  h+=`<button type="button" class="slot${st.t===m?" sel":""}" data-m="${m}" ${dis?"disabled":""}>${lab}</button>`;}
+ $("slots").innerHTML=n?h:`<p class="legend">Plus de créneau ce jour-là, choisissez une autre date.</p>`;$("n2").disabled=st.t===null;
+ $("slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;st.t=+b.dataset.m;renderSlots()};}
+const hm=m=>Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
+const dateTxt=()=>`${J[st.d.getDay()]}. ${st.d.getDate()} ${M[st.d.getMonth()]} ${st.d.getFullYear()}`;
+function recap(){return `<div><span>Prestation</span><b>${st.s.n}</b></div><div><span>Date</span><b>${dateTxt()}</b></div><div><span>Heure</span><b>${hm(st.t)} – ${hm(st.t+st.s.d)}</b></div><div><span>Tarif</span><b>${st.s.p} €</b></div><div><span>Lieu</span><b>Rue du Taur, Toulouse</b></div>`}
+// Step 4: validation
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function val(){let ok=true;const nm=$("nm").value.trim(),ph=$("ph").value.replace(/[\s.\-()]/g,"");
+ const e1=nm.length<2?"Merci d'indiquer votre nom.":"";const e2=!/^(\+33|0033|0)[67]\d{8}$/.test(ph)&&!/^\+\d{9,15}$/.test(ph)?"Numéro mobile invalide (ex : 06 12 34 56 78).":"";
+ $("e-nm").textContent=e1;$("e-ph").textContent=e2;$("nm").classList.toggle("bad",!!e1);$("ph").classList.toggle("bad",!!e2);return !e1&&!e2;}
+["nm","ph"].forEach(i=>$(i).addEventListener("input",()=>{if($(i).classList.contains("bad"))val()}));
+$("f").onsubmit=e=>{e.preventDefault();if(!val())return;
+ const k=key(st.d);if(busy(k,st.t,st.s.d)){alert("Ce créneau vient d'être pris, merci d'en choisir un autre.");go(2);return}
+ const b=booked();b.push({k,m:st.t,l:st.s.d});localStorage.setItem("sab_bk",JSON.stringify(b));
+ const nm=esc($("nm").value.trim()),first=nm.split(" ")[0],ref="SAB-"+Date.now().toString(36).toUpperCase().slice(-6),ms=$("ms").value.trim();
+ $("ref").textContent=ref;$("recap2").innerHTML=recap()+`<div><span>Client</span><b>${nm}</b></div>`;
+ $("w1").textContent=`Bonjour ${first} 🌸\nVotre RDV « ${st.s.n} » est confirmé le ${dateTxt()} à ${hm(st.t)}.\n📍 Institut Sabrina, Rue du Taur, Toulouse\nRéf. ${ref}`;
+ const v=new Date(st.d);v.setDate(v.getDate()-1);
+ $("wt").textContent=$("rm").checked?`Rappel automatique · ${J[v.getDay()]} ${v.getDate()} ${M[v.getMonth()]} à 10h00`:"Rappel désactivé";
+ $("w2").textContent=`⏰ Rappel : demain à ${hm(st.t)}, « ${st.s.n} ».\nRépondez OUI pour confirmer ou appelez le 05 61 23 42 06 pour décaler.`;
+ [$("w2"),$("w2").nextElementSibling,$("w2").nextElementSibling.nextElementSibling].forEach(x=>x.style.display=$("rm").checked?"":"none");
+ const txt=`Bonjour Institut Sabrina, je confirme ma réservation :\n• ${st.s.n} (${dur(st.s.d)} – ${st.s.p} €)\n• ${dateTxt()} à ${hm(st.t)}\n• Nom : ${$("nm").value.trim()}\n• Tél : ${$("ph").value.trim()}${ms?"\n• Remarque : "+ms:""}\nRéf. ${ref}`;
+ $("waBtn").href="tel:+33561234206"+encodeURIComponent(txt);
+ const p=n=>String(n).padStart(2,"0"),dt=m=>`${st.d.getFullYear()}${p(st.d.getMonth()+1)}${p(st.d.getDate())}T${p(Math.floor(m/60))}${p(m%60)}00`;
+ const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Institut Sabrina//FR\r\nBEGIN:VEVENT\r\nUID:${ref}@institut-sabrina\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").split(".")[0]}Z\r\nDTSTART:${dt(st.t)}\r\nDTEND:${dt(st.t+st.s.d)}\r\nSUMMARY:${st.s.n} – Institut Sabrina\r\nLOCATION:Rue du Taur\\, 31000 Toulouse\r\nBEGIN:VALARM\r\nTRIGGER:-PT24H\r\nACTION:DISPLAY\r\nDESCRIPTION:Rappel RDV\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+ $("icsBtn").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+ go(4);};
+$("again").onclick=()=>{st.s=st.d=st.t=null;$("f").reset();$("rm").checked=true;document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel"));$("n0").disabled=true;go(0)};
+// init sans scroll
+document.querySelector('.pane[data-p="0"]').classList.add("on");$("steps").children[0].className="on";
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(institut-de-beaute-sab-3911)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

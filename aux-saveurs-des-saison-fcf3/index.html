@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aux Saveurs des Saisons — Boulangerie & Pâtisserie bio · Aix-en-Provence</title>
+<meta name="description" content="Boulangerie bio & pâtisserie artisanale au cœur d'Aix-en-Provence. Pains au levain, gâteaux de saison, salé et fêtes de Noël par Lionel, chef-pâtissier depuis 27 ans.">
+<meta name="theme-color" content="#2f3a2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0e4;--flour:#fbf8f2;--crust:#7a4a2a;--crust-d:#4e2e19;--terra:#c8643b;--terra-l:#e08a5e;
+  --sage:#6b7b5a;--forest:#2f3a2a;--ink:#221a14;--muted:#6f6357;--gold:#c9a25f;--line:rgba(34,26,20,.12);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+  --radius:22px;--shadow:0 30px 60px -30px rgba(78,46,25,.45);--ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--flour);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--terra);display:inline-flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,5.4vw,4rem);margin:.9rem 0 1.2rem}
+h2 em,h1 em{font-style:italic;color:var(--terra)}
+.lead{color:var(--muted);font-size:1.06rem;max-width:56ch}
+section{padding:clamp(80px,12vw,140px) 0;position:relative}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:100px;font-weight:600;font-size:.92rem;letter-spacing:.02em;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s,color .3s;cursor:pointer;border:0;position:relative;overflow:hidden}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--terra);color:#fff;box-shadow:0 14px 30px -12px rgba(200,100,59,.7)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 40px -14px rgba(200,100,59,.85);background:#b8572f}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:#fff;color:var(--ink);transform:translateY(-3px)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-3px)}
+.btn-dark{background:var(--forest);color:#fff}
+.btn-dark:hover{background:var(--ink);transform:translateY(-3px)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:18px 0;transition:all .5s var(--ease)}
+.nav.scrolled{padding:10px 0;background:rgba(251,248,242,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;transition:color .4s}
+.nav.scrolled .brand{color:var(--ink)}
+.brand svg{width:46px;height:46px;flex:none}
+.brand-txt{font-family:var(--serif);line-height:1}
+.brand-txt b{display:block;font-size:1.28rem;font-weight:600}
+.brand-txt small{font-family:var(--sans);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.menu{display:flex;gap:2rem;list-style:none}
+.menu a{color:rgba(255,255,255,.88);font-size:.88rem;font-weight:500;position:relative;padding:.3rem 0}
+.nav.scrolled .menu a{color:var(--ink)}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:.7rem 1.2rem;font-size:.82rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;cursor:pointer;position:relative}
+.nav.scrolled .burger{border-color:var(--line)}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:#fff;transition:.4s var(--ease)}
+.nav.scrolled .burger span{background:var(--ink)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
+.nav.open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(60px,9vw,110px);color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:heroZoom 14s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,15,10,.55) 0%,rgba(20,15,10,.15) 35%,rgba(30,22,14,.88) 100%),radial-gradient(ellipse at 20% 80%,rgba(200,100,59,.35),transparent 60%)}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1rem .5rem .6rem;border-radius:100px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);font-size:.78rem;letter-spacing:.06em;margin-bottom:1.6rem}
+.hero-badge i{width:26px;height:26px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.hero h1{font-size:clamp(3.2rem,11vw,9rem);font-weight:400;line-height:.9;letter-spacing:-.03em}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(110%);animation:rise 1.3s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.15s}
+.hero h1 .l:nth-child(3) span{animation-delay:.3s}
+@keyframes rise{to{transform:none}}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;margin-top:2.2rem;opacity:0;animation:fade 1.2s .7s var(--ease) forwards}
+.hero-sub p{max-width:44ch;color:rgba(255,255,255,.85);font-size:1.05rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;right:4%;top:50%;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:1rem}
+.scroll-hint::after{content:"";width:1px;height:70px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:drip 2.4s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Marquee */
+.marquee{background:var(--forest);color:var(--cream);padding:1.1rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:3rem;animation:mq 38s linear infinite;font-family:var(--serif);font-size:1.5rem;font-style:italic}
+.marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+.marquee-track span::after{content:"✦";font-style:normal;color:var(--gold);font-size:.9rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Story */
+.story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.story-visual{position:relative}
+.story-visual .main{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.story-visual .main img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.story-visual:hover .main img{transform:scale(1.05)}
+.story-visual .float{position:absolute;right:-8%;bottom:-8%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--flour);box-shadow:var(--shadow)}
+.story-visual .float img{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;left:-30px;top:30px;width:120px;height:120px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:2rem}
+.stats b{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:500;color:var(--crust);display:block;line-height:1}
+.stats small{font-size:.8rem;color:var(--muted)}
+.quote-chef{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--crust);margin:1.6rem 0;padding-left:1.2rem;border-left:2px solid var(--terra)}
+
+/* Products */
+.products{background:var(--cream)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3.5rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.card{background:var(--flour);border-radius:var(--radius);overflow:hidden;position:relative;transition:transform .6s var(--ease),box-shadow .6s var(--ease);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.card-img{aspect-ratio:4/5;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .card-img img{transform:scale(1.08)}
+.card-tag{position:absolute;top:14px;left:14px;background:rgba(251,248,242,.92);backdrop-filter:blur(6px);padding:.35rem .8rem;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+.card-tag.hot{background:var(--terra);color:#fff}
+.card-body{padding:1.4rem 1.4rem 1.6rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.7rem;margin-bottom:.5rem}
+.card p{font-size:.9rem;color:var(--muted);flex:1}
+.card-link{margin-top:1.2rem;font-size:.82rem;font-weight:700;color:var(--terra);display:inline-flex;align-items:center;gap:.4rem}
+.card-link::after{content:"→";transition:transform .4s var(--ease)}
+.card:hover .card-link::after{transform:translateX(6px)}
+
+/* Seasons */
+.seasons{background:var(--forest);color:var(--cream);overflow:hidden}
+.seasons .lead{color:rgba(247,240,228,.7)}
+.season-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin:2rem 0 2.5rem}
+.season-tabs button{background:transparent;color:var(--cream);border:1px solid rgba(247,240,228,.3);padding:.7rem 1.3rem;border-radius:100px;font:600 .85rem var(--sans);cursor:pointer;transition:.4s var(--ease)}
+.season-tabs button.active,.season-tabs button:hover{background:var(--cream);color:var(--forest)}
+.season-panel{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.season-panel h3{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--gold);font-style:italic}
+.season-panel ul{list-style:none;margin-top:1.4rem;display:grid;gap:.8rem}
+.season-panel li{display:flex;gap:.8rem;align-items:center;padding-bottom:.8rem;border-bottom:1px solid rgba(247,240,228,.12)}
+.season-panel li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terra);flex:none}
+.season-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4}
+.season-img img{width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1s var(--ease)}
+.fade-swap{animation:swap .7s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem}
+.g-item{border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--cream)}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g-item:nth-child(4){grid-row:span 2}
+.g-item:nth-child(6){grid-column:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,15,10,.65));opacity:0;transition:opacity .5s}
+.g-item span{position:absolute;left:18px;bottom:16px;color:#fff;font-family:var(--serif);font-size:1.3rem;font-style:italic;z-index:2;transform:translateY(12px);opacity:0;transition:.5s var(--ease)}
+.g-item:hover img{transform:scale(1.07)}
+.g-item:hover::after,.g-item:hover span{opacity:1}
+.g-item:hover span{transform:none}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(18,13,9,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s var(--ease);padding:5vw}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox figure{max-width:min(1100px,100%);text-align:center;transform:scale(.94);transition:transform .5s var(--ease)}
+.lightbox.open figure{transform:none}
+.lightbox img{max-height:78vh;width:auto;margin:auto;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.lightbox figcaption{color:var(--cream);font-family:var(--serif);font-style:italic;font-size:1.4rem;margin-top:1rem}
+.lb-btn{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:1.4rem;cursor:pointer;transition:.3s;display:grid;place-items:center}
+.lb-btn:hover{background:var(--terra);border-color:var(--terra)}
+.lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%;transform:translateY(-50%)}.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+
+/* Reviews */
+.reviews{background:var(--cream)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rev{background:var(--flour);border-radius:var(--radius);padding:2rem;transition:transform .5s var(--ease),box-shadow .5s;border:1px solid var(--line)}
+.rev:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stars{color:var(--gold);letter-spacing:.2em;font-size:1rem}
+.rev p{font-family:var(--serif);font-size:1.3rem;line-height:1.4;margin:1rem 0 1.5rem}
+.rev-author{display:flex;align-items:center;gap:.8rem;font-size:.85rem}
+.rev-author i{width:42px;height:42px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.rev-author small{display:block;color:var(--muted)}
+.rev-note{margin-top:2rem;font-size:.8rem;color:var(--muted);text-align:center}
+.google-score{display:flex;align-items:center;gap:1rem;background:var(--flour);border-radius:100px;padding:.7rem 1.4rem .7rem .7rem;border:1px solid var(--line)}
+.google-score b{font-family:var(--serif);font-size:2rem;line-height:1}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem}
+.contact-card{background:var(--forest);color:var(--cream);border-radius:28px;padding:clamp(2rem,5vw,3.5rem);position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(var(--terra),transparent 70%);opacity:.35;right:-120px;top:-120px}
+.contact-card h2{color:var(--cream)}
+.info-list{list-style:none;display:grid;gap:1.3rem;margin:2rem 0;position:relative}
+.info-list li{display:flex;gap:1rem;align-items:flex-start}
+.info-list svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:3px}
+.info-list small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.info-list a:hover{color:var(--gold)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.7rem;position:relative}
+.map{border-radius:28px;overflow:hidden;min-height:420px;box-shadow:var(--shadow);background:var(--cream)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.85)}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(247,240,228,.7);padding:80px 0 30px}
+.foot-big{font-family:var(--serif);font-size:clamp(2.6rem,9vw,7rem);color:var(--cream);line-height:.95;letter-spacing:-.02em;margin-bottom:3rem}
+.foot-big em{color:var(--terra)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;padding-bottom:3rem;border-bottom:1px solid rgba(247,240,228,.12)}
+.foot-grid h4{color:var(--cream);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1rem}
+.foot-grid a{display:block;padding:.25rem 0;transition:color .3s}
+.foot-grid a:hover{color:var(--gold)}
+.socials{display:flex;gap:.6rem;margin-top:1.2rem}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(247,240,228,.2);display:grid;place-items:center;transition:.4s var(--ease)}
+.socials a:hover{background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-3px)}
+.socials svg{width:18px;height:18px}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.6rem;font-size:.78rem}
+
+/* WhatsApp assistant */
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);transition:transform .4s var(--ease)}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:30px;height:30px}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:0}}
+.wa-dot{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--terra);border:2px solid #fff;font-size:.6rem;display:grid;place-items:center;font-weight:700}
+.wa-panel{position:fixed;right:20px;bottom:96px;z-index:60;width:min(360px,calc(100vw - 40px));background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.4);transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.45s var(--ease);transform-origin:bottom right}
+.wa-panel.open{transform:none;opacity:1;pointer-events:auto}
+.wa-head{background:var(--forest);color:#fff;padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+.wa-head .av{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.wa-head .av svg{width:30px;height:30px}
+.wa-head b{display:block;font-size:.95rem}.wa-head small{font-size:.75rem;opacity:.75}
+.wa-head small::before{content:"●";color:#25d366;margin-right:.3rem}
+.wa-body{padding:1rem;background:#efe7dc;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:85%;padding:.65rem .9rem;border-radius:14px;font-size:.88rem;line-height:1.45;animation:fade .4s var(--ease)}
+.msg.bot{background:#fff;border-top-left-radius:4px}
+.msg.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:4px}
+.wa-quick{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 1rem;border-top:1px solid #eee}
+.wa-quick button{border:1px solid var(--sage);color:var(--forest);background:#fff;border-radius:100px;padding:.45rem .8rem;font:600 .75rem var(--sans);cursor:pointer;transition:.3s}
+.wa-quick button:hover{background:var(--forest);color:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* Responsive */
+@media (max-width:1024px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .menu,.nav .btn-nav{display:none}
+  .burger{display:block}
+  .nav.open{background:rgba(251,248,242,.97);backdrop-filter:blur(18px)}
+  .nav.open .brand{color:var(--ink)}.nav.open .burger span{background:var(--ink)}
+  .nav.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(251,248,242,.98);padding:1.5rem 4% 2rem;gap:1.1rem;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
+  .nav.open .menu a{color:var(--ink);font-family:var(--serif);font-size:1.7rem}
+  .story-grid,.season-panel,.contact-grid{grid-template-columns:1fr}
+  .story-visual{margin:0 8% 12% 0}
+  .stamp{left:-14px;top:-20px;width:96px;height:96px}
+  .rev-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .g-item:nth-child(6){grid-column:span 2}
+  .g-item span{opacity:1;transform:none;font-size:1.05rem}
+  .g-item::after{opacity:1}
+  .scroll-hint{display:none}
+}
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .card-img{aspect-ratio:16/11}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .foot-grid{grid-template-columns:1fr}
+  .lb-prev,.lb-next{top:auto;bottom:24px;transform:none}
+  .brand-txt b{font-size:1.08rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero-sub{opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- Logo symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="32" cy="32" r="25.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
+    <path d="M32 50V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <g fill="#c8643b">
+      <ellipse cx="27.6" cy="22" rx="2.6" ry="5" transform="rotate(-28 27.6 22)"/><ellipse cx="36.4" cy="22" rx="2.6" ry="5" transform="rotate(28 36.4 22)"/>
+      <ellipse cx="27.2" cy="30" rx="2.6" ry="5" transform="rotate(-28 27.2 30)"/><ellipse cx="36.8" cy="30" rx="2.6" ry="5" transform="rotate(28 36.8 30)"/>
+      <ellipse cx="27.2" cy="38" rx="2.6" ry="5" transform="rotate(-28 27.2 38)"/><ellipse cx="36.8" cy="38" rx="2.6" ry="5" transform="rotate(28 36.8 38)"/>
+      <ellipse cx="32" cy="15" rx="2.2" ry="4.4"/>
+    </g>
+    <path d="M18 44c4-1 7 1 9 4M46 44c-4-1-7 1-9 4" stroke="#6b7b5a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></g></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="brand" aria-label="Aux Saveurs des Saisons — accueil">
+      <svg><use href="#logo"/></svg>
+      <span class="brand-txt"><b>Aux Saveurs des Saisons</b><small>Boulangerie · Pâtisserie bio</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#histoire">Histoire</a></li>
+      <li><a href="#produits">Nos créations</a></li>
+      <li><a href="#saisons">Saisons</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#contact">Nous trouver</a></li>
+    </ul>
+    <a href="tel:+33442285232" class="btn btn-primary btn-nav"><svg><use href="#phone"/></svg>04 42 28 52 32</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/09/boulangerie-bio-aix.png" data-fb="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2000&q=80" alt="Boulangerie bio Aux Saveurs des Saisons à Aix-en-Provence"></div>
+  <div class="container">
+    <div class="hero-badge"><i>✿</i>Boulangerie bio · 4 rue Nazareth, Aix-en-Provence</div>
+    <h1><span class="l"><span>Aux Saveurs</span></span><span class="l"><span><em>des</em> Saisons</span></span></h1>
+    <div class="hero-sub">
+      <p>Pains au levain, farines bio sélectionnées et pâtisseries qui suivent le rythme des saisons — signées Lionel, chef-pâtissier depuis 27 ans.</p>
+      <div class="hero-cta">
+        <a href="#produits" class="btn btn-primary">Découvrir nos créations</a>
+        <a href="tel:+33442285232" class="btn btn-ghost" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Commander</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Défiler</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Pains au levain naturel</span><span>Farines bio sélectionnées</span><span>Pâtisserie de saison</span><span>Bûches de Noël</span><span>Salé fait maison</span><span>Cœur d'Aix-en-Provence</span>
+  <span>Pains au levain naturel</span><span>Farines bio sélectionnées</span><span>Pâtisserie de saison</span><span>Bûches de Noël</span><span>Salé fait maison</span><span>Cœur d'Aix-en-Provence</span>
+</div></div>
+
+<section id="histoire">
+  <div class="container story-grid">
+    <div class="story-visual reveal">
+      <div class="main"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/09/saveurs-des-saisons-aix.png" data-fb="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1100&q=80" alt="Le savoir-faire de la maison" loading="lazy"></div>
+      <div class="float"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/farine-bio-e1634227833974.png" data-fb="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80" alt="Farine bio" loading="lazy"></div>
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="#c8643b"/>
+        <text fill="#fbf8f2" font-family="Manrope" font-size="10.5" font-weight="700" letter-spacing="3.2"><textPath href="#circ">ARTISAN · BIO · LEVAIN · AIX ·</textPath></text>
+        <text x="60" y="68" text-anchor="middle" fill="#fbf8f2" font-family="Cormorant Garamond" font-size="26" font-style="italic">27 ans</text>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Notre histoire</span>
+      <h2 class="reveal d1">Un savoir-faire <em>artisanal</em>, tiré d'une longue expérience</h2>
+      <p class="lead reveal d2">Chef-pâtissier depuis 27 ans, Lionel a travaillé dans des boutiques haut de gamme et des restaurants gastronomiques avant d'ouvrir son restaurant « La Table des Saisons ». Aujourd'hui, il revient à ses premières amours : le pain et la pâtisserie.</p>
+      <p class="quote-chef reveal d2">« Nous sélectionnons nos farines et fabriquons notre levain pour réaliser les meilleurs pains. »</p>
+      <p class="lead reveal d3">Une équipe portée par un entrepreneur dans l'âme, qui travaille les saveurs au fil des saisons avec les bons produits du moment.</p>
+      <div class="stats reveal d3">
+        <div><b data-count="27">0</b><small>ans de métier</small></div>
+        <div><b>100%</b><small>farines bio</small></div>
+        <div><b data-count="4">0</b><small>saisons, 4 cartes</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="produits">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow reveal">Nos créations</span><h2 class="reveal d1">Du fournil à <em>votre table</em></h2></div>
+      <p class="lead reveal d2">Quatre univers, un même soin : des matières premières choisies et un geste artisanal, chaque jour.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-img"><span class="card-tag">Bio</span><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/pain-bio-e1634227927597.png" data-fb="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=800&q=80" alt="Pains bio au levain" loading="lazy"></div>
+        <div class="card-body"><h3>Boulangerie bio</h3><p>Farines sélectionnées et levain maison pour des pains à la croûte dorée et à la mie généreuse.</p><a href="#contact" class="card-link">Réserver mon pain</a></div>
+      </article>
+      <article class="card reveal d1">
+        <div class="card-img"><span class="card-tag">Signature</span><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/patisserie-e1634227966909.png" data-fb="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" alt="Pâtisserie artisanale" loading="lazy"></div>
+        <div class="card-body"><h3>Pâtisserie</h3><p>Le regard d'un chef-pâtissier de gastronomie : des gâteaux qui changent avec les fruits de la saison.</p><a href="#contact" class="card-link">Commander un gâteau</a></div>
+      </article>
+      <article class="card reveal d2">
+        <div class="card-img"><span class="card-tag">Midi</span><img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=800&q=80" data-fb="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80" alt="Salé fait maison" loading="lazy"></div>
+        <div class="card-body"><h3>Salé</h3><p>Une offre salée préparée sur place, idéale pour une pause déjeuner au cœur d'Aix-en-Provence.</p><a href="#contact" class="card-link">Voir l'offre du jour</a></div>
+      </article>
+      <article class="card reveal d3">
+        <div class="card-img"><span class="card-tag hot">Noël 2026</span><img src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=800&q=80" data-fb="https://images.unsplash.com/photo-1512223792601-592a9809eed4?auto=format&fit=crop&w=800&q=80" alt="Créations des fêtes de Noël" loading="lazy"></div>
+        <div class="card-body"><h3>Fêtes de Noël</h3><p>Bûches et douceurs de fêtes : réservez dès maintenant pour vos tables de réveillon.</p><a href="tel:+33442285232" target="_blank" rel="noopener" class="card-link">Réserver pour Noël</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seasons" id="saisons">
+  <div class="container">
+    <span class="eyebrow reveal">Au fil des saisons</span>
+    <h2 class="reveal d1" style="color:var(--cream)">Une carte qui <em>respire</em> avec la nature</h2>
+    <p class="lead reveal d2">Nous travaillons les saveurs au fil des saisons. Choisissez la vôtre.</p>
+    <div class="season-tabs reveal d2" id="tabs">
+      <button data-s="0">Hiver</button><button data-s="1">Printemps</button><button data-s="2">Été</button><button data-s="3">Automne</button>
+    </div>
+    <div class="season-panel" id="panel">
+      <div><h3 id="sTitle"></h3><p id="sText" style="color:rgba(247,240,228,.75);margin-top:.8rem"></p><ul id="sList"></ul></div>
+      <div class="season-img"><img id="sImg" src="" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow reveal">Galerie</span><h2 class="reveal d1">Le fournil en <em>images</em></h2></div>
+      <p class="lead reveal d2">Touchez une photo pour l'agrandir.</p>
+    </div>
+    <div class="gallery-grid" id="gallery">
+      <div class="g-item reveal"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/09/boulangerie-bio-aix.png" data-fb="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1400&q=80" alt="La boulangerie" loading="lazy"><span>La boutique</span></div>
+      <div class="g-item reveal d1"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/pain-bio-e1634227927597.png" data-fb="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Pains bio" loading="lazy"><span>Pains au levain</span></div>
+      <div class="g-item reveal d2"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/patisserie-e1634227966909.png" data-fb="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80" alt="Pâtisseries" loading="lazy"><span>Pâtisseries</span></div>
+      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" data-fb="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=900&q=80" alt="Viennoiseries" loading="lazy"><span>Viennoiseries</span></div>
+      <div class="g-item reveal d1"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/10/farine-bio-e1634227833974.png" data-fb="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=900&q=80" alt="Farine bio" loading="lazy"><span>Farines bio</span></div>
+      <div class="g-item reveal d2"><img src="https://www.saveursdessaisons.fr/wp-content/uploads/2021/09/saveurs-des-saisons-aix.png" data-fb="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1400&q=80" alt="Saveurs des Saisons Aix" loading="lazy"><span>Le savoir-faire</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avis">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow reveal">Ils en parlent</span><h2 class="reveal d1">La parole à nos <em>clients</em></h2></div>
+      <div class="google-score reveal d2"><svg width="40" height="40" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg><div><span class="stars">★★★★★</span><br><small style="color:var(--muted)">Avis Google</small></div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><span class="stars">★★★★★</span><p>« Un pain au levain comme on n'en trouve plus. La croûte, le goût… on sent le vrai travail d'artisan. »</p><div class="rev-author"><i>C</i><div><b>Camille</b><small>Cliente du quartier</small></div></div></div>
+      <div class="rev reveal d1"><span class="stars">★★★★★</span><p>« Des pâtisseries dignes d'un restaurant gastronomique, et qui changent avec les saisons. Notre adresse à Aix. »</p><div class="rev-author"><i>J</i><div><b>Julien</b><small>Habitué</small></div></div></div>
+      <div class="rev reveal d2"><span class="stars">★★★★★</span><p>« Accueil chaleureux, produits bio et délicieux. La bûche de Noël a fait l'unanimité à table ! »</p><div class="rev-author"><i>S</i><div><b>Sophie</b><small>Commande des fêtes</small></div></div></div>
+    </div>
+    <p class="rev-note">Avis présentés à titre d'exemple — dans la version finale, vos vrais avis Google s'affichent et se collectent automatiquement.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-card reveal">
+      <span class="eyebrow" style="color:var(--gold)">Nous rendre visite</span>
+      <h2>Au cœur <em>d'Aix</em></h2>
+      <ul class="info-list">
+        <li><svg><use href="#pin"/></svg><div><small>Adresse</small><a href="https://www.google.com/maps/search/?api=1&query=4+Rue+Nazareth+13100+Aix-en-Provence" target="_blank" rel="noopener">4 Rue Nazareth, 13100 Aix-en-Provence</a></div></li>
+        <li><svg><use href="#phone"/></svg><div><small>Téléphone / WhatsApp</small><a href="tel:+33442285232">+33 4 42 28 52 32</a></div></li>
+        <li><svg><use href="#mail"/></svg><div><small>Email</small><a href="mailto:contact@saveursdessaisons.fr">contact@saveursdessaisons.fr</a></div></li>
+        <li><svg><use href="#clock"/></svg><div><small>Horaires</small><span>Horaires du moment : appelez-nous ou écrivez-nous sur WhatsApp</span></div></li>
+      </ul>
+      <div class="contact-actions">
+        <a href="tel:+33442285232" target="_blank" rel="noopener" class="btn btn-wa"><svg><use href="#wa"/></svg>WhatsApp</a>
+        <a href="tel:+33442285232" class="btn btn-primary"><svg><use href="#phone"/></svg>Appeler</a>
+        <a href="mailto:contact@saveursdessaisons.fr" class="btn btn-ghost"><svg><use href="#mail"/></svg>Email</a>
+      </div>
+    </div>
+    <div class="map reveal d1">
+      <iframe title="Plan d'accès — 4 Rue Nazareth, Aix-en-Provence" loading="lazy" src="https://www.google.com/maps?q=4+Rue+Nazareth,+13100+Aix-en-Provence&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-big">Le goût vrai,<br><em>saison après saison.</em></div>
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand" style="color:var(--cream)"><svg><use href="#logo"/></svg><span class="brand-txt"><b>Aux Saveurs des Saisons</b><small>Boulangerie & Pâtisserie</small></span></a>
+        <p style="margin-top:1rem;max-width:34ch;font-size:.9rem">Boulangerie bio & pâtisserie artisanale aux bons produits du moment, au cœur d'Aix-en-Provence.</p>
+        <div class="socials">
+          <a href="https://instagram.com/saveurs_des_saisons_aix" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+          <a href="https://www.facebook.com/saveursdessaisons" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#fb"/></svg></a>
+          <a href="tel:+33442285232" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>La maison</h4><a href="#histoire">Histoire</a><a href="#saisons">Saisons</a><a href="#galerie">Galerie</a><a href="#avis">Avis</a></div>
+      <div><h4>Nos créations</h4><a href="#produits">Boulangerie bio</a><a href="#produits">Pâtisserie</a><a href="#produits">Salé</a><a href="#produits">Fêtes de Noël</a></div>
+      <div><h4>Contact</h4><a href="tel:+33442285232">04 42 28 52 32</a><a href="mailto:contact@saveursdessaisons.fr">Écrire un email</a><a href="https://www.google.com/maps/search/?api=1&query=4+Rue+Nazareth+13100+Aix-en-Provence" target="_blank" rel="noopener">4 Rue Nazareth, Aix</a></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> Aux Saveurs des Saisons — Aix-en-Provence</span><span>Fait avec soin, au levain.</span></div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Galerie">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Précédente">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Suivante">›</button>
+</div>
+
+<!-- Assistant WhatsApp 24/7 -->
+<div class="wa-panel" id="waPanel" aria-live="polite">
+  <div class="wa-head"><div class="av"><svg style="color:var(--forest)"><use href="#logo"/></svg></div><div><b>Aux Saveurs des Saisons</b><small>Assistant en ligne 24h/24</small></div></div>
+  <div class="wa-body" id="waBody"></div>
+  <div class="wa-quick" id="waQuick">
+    <button data-q="noel">🎄 Réserver pour Noël</button><button data-q="cmd">🥖 Click & Collect</button><button data-q="adr">📍 Adresse</button><button data-q="hum">💬 Parler à l'équipe</button>
+  </div>
+</div>
+<button class="wa-fab" id="waFab" aria-label="Ouvrir l'assistant WhatsApp"><svg><use href="#wa"/></svg><span class="wa-dot">1</span></button>
+
+<script>
+(function(){
+  // Fallback image chain : photo réelle → photo HD du métier → visuel SVG élégant (zéro image cassée)
+  var SVG_FB='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d9c0"/><stop offset="1" stop-color="#c8a27a"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><g transform="translate(400 400)" fill="none" stroke="#7a4a2a" stroke-width="4" opacity=".55"><circle r="150"/><path d="M0 110V-110"/><g fill="#c8643b" stroke="none"><ellipse cx="-22" cy="-70" rx="13" ry="25" transform="rotate(-28 -22 -70)"/><ellipse cx="22" cy="-70" rx="13" ry="25" transform="rotate(28 22 -70)"/><ellipse cx="-24" cy="-20" rx="13" ry="25" transform="rotate(-28 -24 -20)"/><ellipse cx="24" cy="-20" rx="13" ry="25" transform="rotate(28 24 -20)"/><ellipse cx="-24" cy="30" rx="13" ry="25" transform="rotate(-28 -24 30)"/><ellipse cx="24" cy="30" rx="13" ry="25" transform="rotate(28 24 30)"/></g></g></svg>');
+  function fix(img){
+    img.addEventListener('error',function h(){
+      var fb=img.getAttribute('data-fb');
+      if(fb){img.removeAttribute('data-fb');img.src=fb;}
+      else{img.removeEventListener('error',h);img.src=SVG_FB;}
+    });
+    if(img.complete && img.naturalWidth===0 && img.getAttribute('src')) img.dispatchEvent(new Event('error'));
+  }
+  document.querySelectorAll('img').forEach(fix);
+
+  // Nav
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>40)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('burger').addEventListener('click',function(){nav.classList.toggle('open')});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+
+  // Reveal + compteurs
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function(el){
+        var end=+el.dataset.count,t0=null;
+        (function step(t){t0=t0||t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());
+      });
+      io.unobserve(e.target);
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // Saisons
+  var S=[
+    {t:'Hiver',d:'Saison des fêtes : chaleur, épices et gourmandise.',l:['Bûches de Noël de la maison','Pains aux fruits secs & noix','Douceurs épicées de l\'Avent','Chocolat & agrumes d\'hiver'],i:'https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=1100&q=80'},
+    {t:'Printemps',d:'Le retour de la fraîcheur et des premiers fruits.',l:['Tartes aux premières fraises','Pains aux graines','Entremets légers & fleuris','Salé aux légumes nouveaux'],i:'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=1100&q=80'},
+    {t:'Été',d:'Le soleil de Provence dans chaque bouchée.',l:['Tartes aux fruits d\'été','Fougasses & pains d\'été','Pâtisseries fraîches','Salé pour les pique-niques'],i:'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=1100&q=80'},
+    {t:'Automne',d:'Récoltes, châtaignes et saveurs boisées.',l:['Gâteaux aux pommes & poires','Pains de campagne au levain','Notes de noisette & châtaigne','Brioches gourmandes'],i:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=80'}
+  ];
+  var tabs=document.querySelectorAll('#tabs button'),panel=document.getElementById('panel'),sImg=document.getElementById('sImg');
+  sImg.setAttribute('data-fb','https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1100&q=80');
+  function setS(n){
+    var s=S[n];tabs.forEach(function(b,i){b.classList.toggle('active',i===n)});
+    document.getElementById('sTitle').textContent=s.t;document.getElementById('sText').textContent=s.d;
+    document.getElementById('sList').innerHTML=s.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    sImg.setAttribute('data-fb','https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1100&q=80');
+    sImg.src=s.i;sImg.alt=s.t+' — Aux Saveurs des Saisons';
+    panel.classList.remove('fade-swap');void panel.offsetWidth;panel.classList.add('fade-swap');
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){setS(+b.dataset.s)})});
+  setS(0); // Décembre : l'hiver et Noël en vedette
+
+  // Lightbox
+  var items=[].slice.call(document.querySelectorAll('#gallery .g-item')),lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),cur=0;
+  function show(i){cur=(i+items.length)%items.length;var im=items[cur].querySelector('img');lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt;lbCap.textContent=items[cur].querySelector('span').textContent}
+  items.forEach(function(it,i){it.addEventListener('click',function(){show(i);lb.classList.add('open');document.body.style.overflow='hidden'})});
+  function close(){lb.classList.remove('open');document.body.style.overflow=''}
+  document.getElementById('lbClose').onclick=close;
+  document.getElementById('lbPrev').onclick=function(e){e.stopPropagation();show(cur-1)};
+  document.getElementById('lbNext').onclick=function(e){e.stopPropagation();show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+
+  // Assistant WhatsApp 24/7
+  var WA='tel:+33442285232',fab=document.getElementById('waFab'),wp=document.getElementById('waPanel'),body=document.getElementById('waBody'),started=false;
+  function say(txt,who){var m=document.createElement('div');m.className='msg '+(who||'bot');m.innerHTML=txt;body.appendChild(m);body.scrollTop=body.scrollHeight}
+  var R={
+    noel:['Je veux réserver pour Noël','Avec plaisir ! 🎄 Nos créations des fêtes partent vite. Indiquez-nous la date et le nombre de parts : <br><a style="color:#1a8f4a;font-weight:700" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Bonjour, je souhaite réserver une bûche de Noël pour le ... (nombre de parts : ...)')+'">→ Réserver sur WhatsApp</a>'],
+    cmd:['Je veux commander en Click & Collect','Parfait 🥖 Dites-nous ce que vous souhaitez et l\'heure de passage, on vous le prépare : <br><a style="color:#1a8f4a;font-weight:700" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Bonjour, je souhaite commander en Click & Collect : ...')+'">→ Envoyer ma commande</a>'],
+    adr:['Où êtes-vous ?','📍 4 Rue Nazareth, 13100 Aix-en-Provence. <br><a style="color:#1a8f4a;font-weight:700" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=4+Rue+Nazareth+13100+Aix-en-Provence">→ Itinéraire</a>'],
+    hum:['Je voudrais parler à l\'équipe','Bien sûr ! L\'équipe vous répond directement sur WhatsApp ou au 04 42 28 52 32. <br><a style="color:#1a8f4a;font-weight:700" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Bonjour Aux Saveurs des Saisons !')+'">→ Ouvrir WhatsApp</a>']
+  };
+  fab.addEventListener('click',function(){
+    wp.classList.toggle('open');var d=fab.querySelector('.wa-dot');if(d)d.remove();
+    if(!started){started=true;say('Bonjour 👋 Bienvenue chez <b>Aux Saveurs des Saisons</b> !');setTimeout(function(){say('Je réponds 24h/24. Que puis-je faire pour vous ?')},600)}
+  });
+  document.querySelectorAll('#waQuick button').forEach(function(b){b.addEventListener('click',function(){var r=R[b.dataset.q];say(r[0],'me');setTimeout(function(){say(r[1])},700)})});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(aux-saveurs-des-saison-fcf3)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

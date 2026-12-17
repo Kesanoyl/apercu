@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coiffeur Barbier d'Ainay — Lyon 2e · Réservation en ligne 24/7</title>
+<meta name="description" content="Coiffeur Barbier d'Ainay, Rue Guynemer 69002 Lyon. Réservez votre coupe ou taille de barbe en ligne 24h/24 avec confirmation WhatsApp.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--gold:#c9a45c;--gold2:#e4c88a;--txt:#eceae6;--mut:#9aa0ab;--ok:#3fb27f;--err:#e06a5a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.brand b{font-family:Georgia,serif;font-size:17px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px/1 inherit;padding:14px 20px;border-radius:999px;background:var(--gold);color:#16130c;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--gold2)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.wa{background:#25d366;color:#08250f}
+.btn.sm{padding:10px 14px;font-size:14px}
+.hero{position:relative;padding:56px 0 48px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,50px);line-height:1.1;margin-bottom:14px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--mut);font-size:17px;max-width:560px;margin-bottom:24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--mut);font-size:14px}
+.trust span:before{content:"✓ ";color:var(--ok);font-weight:700}
+section{padding:44px 0}
+h2{font-family:Georgia,serif;font-size:28px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px;font-size:15px}
+.menu{display:grid;gap:10px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.svc h3{font-size:16px}.svc p{color:var(--mut);font-size:13px}
+.price{text-align:right;white-space:nowrap}.price b{color:var(--gold);font-size:18px;display:block}.price small{color:var(--mut);font-size:12px}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* booking */
+.book{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--gold)}
+.stepl{font-size:12px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.pane{display:none}.pane.on{display:block}
+.pane h3{font-size:20px;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#1d212a;border:1.5px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;cursor:pointer;font:inherit}
+.opt.sel{border-color:var(--gold);background:#272318}
+.opt span small{display:block;color:var(--mut);font-size:13px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 66px;scroll-snap-align:start;background:#1d212a;border:1.5px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;font:inherit}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}.day b{font-size:20px;display:block}
+.day.sel{border-color:var(--gold);background:#272318}.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:12px}
+.slot{background:#1d212a;border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 0;cursor:pointer;font:600 15px inherit}
+.slot.sel{background:var(--gold);color:#16130c;border-color:var(--gold)}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.empty{color:var(--mut);font-size:14px;padding:14px 0}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+input,textarea{width:100%;background:#1d212a;border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:13px;font:16px inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input.bad{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--mut)}.chk input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--gold)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.recap{background:#1d212a;border-radius:12px;padding:14px;margin:12px 0;font-size:15px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.recap div:last-child{border:0}
+.recap span{color:var(--mut)}
+.okico{width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-size:30px;margin:0 auto 12px;color:#fff}
+.center{text-align:center}
+.wabox{background:#0b141a;border-radius:12px;padding:12px;margin-top:14px}
+.wabox .h{font-size:12px;color:#8696a0;margin-bottom:8px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:14px;margin-bottom:8px;max-width:92%;white-space:pre-line}
+.bub small{display:block;text-align:right;color:#a7c4bd;font-size:11px;margin-top:3px}
+.actions{display:grid;gap:8px;margin-top:16px}
+/* infos */
+.grid{display:grid;gap:12px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.info h3{font-size:13px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.info a{text-decoration:none;border-bottom:1px solid var(--gold)}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.sticky .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.menu{grid-template-columns:1fr 1fr}.sticky{display:none}footer{padding-bottom:24px}.book{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand">
+    <img src="https://static.wixstatic.com/media/6d1a5f_df840af6a4dd4219a82d1629af71eafd%7Emv2.jpg/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/6d1a5f_df840af6a4dd4219a82d1629af71eafd%7Emv2.jpg" alt="Logo Coiffeur Barbier d'Ainay" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+    <span><b>Barbier d'Ainay</b><small>Coiffeur · Lyon 2e</small></span>
+  </a>
+  <a href="#rdv" class="btn sm">Réserver</a>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 64 64" aria-label="Logo Barbier d'Ainay"><circle cx="32" cy="32" r="31" fill="#171a21" stroke="#c9a45c" stroke-width="2"/><text x="32" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#c9a45c">BA</text><g stroke="#c9a45c" stroke-width="2" fill="none"><circle cx="24" cy="44" r="4"/><circle cx="40" cy="44" r="4"/><path d="M27 41l13-9M37 41L24 32"/></g></svg></template>
+
+<div class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Ainay · Lyon 2e</span>
+    <h1>Coiffeur Barbier d'Ainay<br><em>Réservez en 30 secondes, 24h/24.</em></h1>
+    <p class="lead">Coupe, barbe, rasage : choisissez votre prestation, votre créneau, et recevez votre confirmation + rappel sur WhatsApp. Fini l'attente au téléphone.</p>
+    <div class="cta"><a href="#rdv" class="btn">📅 Prendre rendez-vous</a><a href="tel:+33437573143" class="btn ghost">📞 04 37 57 31 43</a></div>
+    <div class="trust"><span>Confirmation immédiate</span><span>Rappel la veille</span><span>Sans création de compte</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2><p class="sub">Prestations, durées et tarifs — cliquez pour réserver directement.</p>
+  <div class="menu" id="menu"></div>
+  <p class="note">* Tarifs et durées indicatifs pour la démo — à remplacer par la grille officielle du salon.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Réserver un rendez-vous</h2><p class="sub">Disponible 24h/24 · 7j/7 · confirmation instantanée</p>
+  <div class="book">
+    <div class="steps"><i></i><i></i><i></i><i></i></div>
+    <div class="pane" data-s="1"><div class="stepl">Étape 1/4</div><h3>Quelle prestation ?</h3><div class="opts" id="opts"></div>
+      <div class="nav2"><span></span><button class="btn" id="n1" disabled>Continuer →</button></div></div>
+    <div class="pane" data-s="2"><div class="stepl">Étape 2/4</div><h3>Quel jour et à quelle heure ?</h3>
+      <div class="days" id="days"></div><div class="slots" id="slots"></div>
+      <div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n2" disabled>Continuer →</button></div></div>
+    <div class="pane" data-s="3"><div class="stepl">Étape 3/4</div><h3>Vos coordonnées</h3>
+      <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Thomas Martin"><div class="err" id="efn"></div>
+      <label for="ph">Mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="eph"></div>
+      <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Ex : dégradé bas, barbe courte…"></textarea>
+      <label class="chk"><input type="checkbox" id="rm" checked> Recevoir la confirmation et un rappel WhatsApp la veille du RDV</label>
+      <div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n3">Vérifier →</button></div></div>
+    <div class="pane" data-s="4"><div class="stepl">Étape 4/4</div><h3>Récapitulatif</h3><div class="recap" id="recap"></div>
+      <div class="nav2"><button class="btn ghost" data-back>← Modifier</button><button class="btn" id="n4">✓ Confirmer le RDV</button></div></div>
+    <div class="pane" data-s="5"><div class="center"><div class="okico">✓</div><h3>Rendez-vous confirmé !</h3><p class="sub" id="okt"></p></div>
+      <div class="recap" id="recap2"></div>
+      <div class="wabox" id="wab"><div class="h">💬 Aperçu WhatsApp automatique (simulation)</div><div id="bubs"></div></div>
+      <div class="actions"><a class="btn wa" id="wa" target="_blank" rel="noopener">Envoyer la demande au salon sur WhatsApp</a><a class="btn ghost" id="ics" download="rdv-barbier-ainay.ics">📅 Ajouter à mon agenda</a><button class="btn ghost" id="again">Nouveau rendez-vous</button></div></div>
+  </div>
+  <p class="note">Démo : créneaux simulés sur un planning type (mar.–sam.). Le planning réel du salon sera synchronisé.</p>
+</div></section>
+
+<section id="infos"><div class="wrap">
+  <h2>Nous trouver</h2><p class="sub">Au cœur du quartier d'Ainay, Lyon 2e.</p>
+  <div class="grid">
+    <div class="info"><h3>Adresse</h3><p>Coiffeur Barbier d'Ainay<br>Rue Guynemer<br>69002 Lyon</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Coiffeur+Barbier+d'Ainay+Rue+Guynemer+69002+Lyon" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+    <div class="info"><h3>Contact</h3><p><a href="tel:+33437573143">+33 4 37 57 31 43</a></p><p><a href="mailto:contact@robertostari.fr">contact@robertostari.fr</a></p><p><a href="https://www.facebook.com/coiffeur.barbier.ainay.lyon/" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div class="info"><h3>Horaires</h3><p>Horaires d'ouverture à confirmer auprès du salon.</p><p style="color:var(--mut);font-size:13px;margin-top:6px">Réservation en ligne : 24h/24, 7j/7.</p></div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Coiffeur Barbier d'Ainay · Rue Guynemer, 69002 Lyon · Maquette de démonstration</footer>
+<div class="sticky"><a href="tel:+33437573143" class="btn ghost" style="background:var(--card)">📞 Appeler</a><a href="#rdv" class="btn">📅 Réserver</a></div>
+
+<script>
+const SALON_WA="33437573143";
+const SVC=[
+ {id:"coupe",n:"Coupe homme",d:"Shampoing, coupe, coiffage",t:30,p:25},
+ {id:"degrade",n:"Coupe dégradé",d:"Dégradé américain / à blanc",t:45,p:30},
+ {id:"barbe",n:"Taille de barbe",d:"Tracé, taille, soin",t:20,p:15},
+ {id:"combo",n:"Coupe + barbe",d:"La formule complète",t:60,p:38},
+ {id:"rasage",n:"Rasage traditionnel",d:"Serviette chaude, coupe-chou",t:30,p:25},
+ {id:"enfant",n:"Coupe enfant (-12 ans)",d:"Coupe et coiffage",t:30,p:18}
+];
+const OPEN={2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,18]}; // planning type démo
+const S={step:1,svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const fmtD=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+"h"+String(m%60).padStart(2,"0");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("yr").textContent=new Date().getFullYear();
+
+$("menu").innerHTML=SVC.map(s=>`<div class="svc"><div><h3>${s.n}</h3><p>${s.d} · ${s.t} min</p></div><div class="price"><b>${s.p} €*</b><a href="#rdv" class="btn sm" data-pick="${s.id}" style="margin-top:6px">Réserver</a></div></div>`).join("");
+$("opts").innerHTML=SVC.map(s=>`<button class="opt" data-id="${s.id}"><span><b>${s.n}</b><small>⏱ ${s.t} min · ${s.d}</small></span><b style="color:var(--gold)">${s.p} €</b></button>`).join("");
+
+function go(n){S.step=n;document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.s===n));
+ document.querySelectorAll(".steps i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(n,4)));
+ if(n>1)$("rdv").scrollIntoView({behavior:"smooth",block:"start"});}
+function pickSvc(id){S.svc=SVC.find(s=>s.id===id);S.slot=null;
+ document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o.dataset.id===id));$("n1").disabled=false;if(S.day)renderSlots();}
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)pickSvc(b.dataset.id)};
+$("menu").onclick=e=>{const b=e.target.closest("[data-pick]");if(b){e.preventDefault();pickSvc(b.dataset.pick);go(2);}};
+$("n1").onclick=()=>go(2);
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(S.step-1));
+
+// jours
+const days=[];const t0=new Date();t0.setHours(0,0,0,0);
+for(let i=0;i<21;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);days.push(d);}
+$("days").innerHTML=days.map((d,i)=>{const o=OPEN[d.getDay()];const label=i===0?"Auj.":d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
+ return `<button class="day" data-i="${i}" ${o?"":"disabled title='Fermé'"}><small>${label}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}</small></button>`}).join("");
+$("days").onclick=e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;S.day=days[+b.dataset.i];S.slot=null;
+ document.querySelectorAll(".day").forEach(x=>x.classList.toggle("sel",x===b));renderSlots();};
+
+function taken(d,m){const x=(d.getDate()*31+d.getMonth()*7+m*13)%11;return x<3;} // occupation simulée stable
+function renderSlots(){$("n2").disabled=true;if(!S.day){$("slots").innerHTML="";return;}
+ const [o,c]=OPEN[S.day.getDay()];const now=new Date();const isToday=S.day.getTime()===t0.getTime();const nowM=now.getHours()*60+now.getMinutes()+30;
+ let h="",free=0;
+ for(let m=o*60;m+S.svc.t<=c*60;m+=15){if(m>=12*60+30&&m<13*60+30)continue;
+  const busy=taken(S.day,m)||(isToday&&m<nowM);if(!busy)free++;
+  h+=`<button class="slot${S.slot===m?" sel":""}" data-m="${m}" ${busy?"disabled":""}>${hm(m)}</button>`;}
+ $("slots").innerHTML=free?h:`<p class="empty" style="grid-column:1/-1">Plus de créneau disponible ce jour — choisissez une autre date.</p>`;
+ if(S.slot!==null)$("n2").disabled=false;}
+$("slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;S.slot=+b.dataset.m;
+ document.querySelectorAll(".slot").forEach(x=>x.classList.toggle("sel",x===b));$("n2").disabled=false;};
+$("n2").onclick=()=>go(3);
+
+function normPhone(v){let p=v.replace(/[\s.\-()]/g,"");if(p.startsWith("00"))p="+"+p.slice(2);if(/^0[67]\d{8}$/.test(p))p="+33"+p.slice(1);return p;}
+function valid(){let ok=true;const fn=$("fn"),ph=$("ph");
+ if(fn.value.trim().length<2){$("efn").textContent="Merci d'indiquer votre nom.";fn.classList.add("bad");ok=false}else{$("efn").textContent="";fn.classList.remove("bad")}
+ const p=normPhone(ph.value);if(!/^\+\d{10,15}$/.test(p)){$("eph").textContent="Numéro invalide (ex : 06 12 34 56 78).";ph.classList.add("bad");ok=false}else{$("eph").textContent="";ph.classList.remove("bad")}
+ return ok;}
+["fn","ph"].forEach(id=>$(id).addEventListener("input",()=>{if($(id).classList.contains("bad"))valid()}));
+function recapHTML(){const end=S.slot+S.svc.t;return `<div><span>Prestation</span><b>${S.svc.n}</b></div><div><span>Date</span><b style="text-transform:capitalize">${fmtD(S.day)}</b></div><div><span>Horaire</span><b>${hm(S.slot)} – ${hm(end)}</b></div><div><span>Durée</span><b>${S.svc.t} min</b></div><div><span>Tarif</span><b style="color:var(--gold)">${S.svc.p} €</b></div><div><span>Client</span><b>${esc($("fn").value.trim())}</b></div><div><span>Mobile</span><b>${esc($("ph").value.trim())}</b></div><div><span>Lieu</span><b>Rue Guynemer, 69002 Lyon</b></div>`;}
+$("n3").onclick=()=>{if(!valid())return;$("recap").innerHTML=recapHTML();go(4);};
+$("n4").onclick=()=>{
+ const name=$("fn").value.trim(),first=name.split(" ")[0],date=fmtD(S.day),h=hm(S.slot),note=$("nt").value.trim();
+ const ref="BA-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ $("recap2").innerHTML=`<div><span>Référence</span><b>${ref}</b></div>`+recapHTML();
+ $("okt").textContent=`Merci ${first}, votre créneau est réservé. Rendez-vous ${date} à ${h}.`;
+ const prev=new Date(S.day);prev.setDate(prev.getDate()-1);
+ if($("rm").checked){$("wab").style.display="";$("bubs").innerHTML=
+  `<div class="bub">✅ Bonjour ${esc(first)}, votre RDV chez Coiffeur Barbier d'Ainay est confirmé :\n${S.svc.n} — ${date} à ${h}.\n📍 Rue Guynemer, 69002 Lyon\nRéf. ${ref}<small>maintenant ✓✓</small></div>`+
+  `<div class="bub">⏰ Rappel : demain à ${h}, ${S.svc.n}. Répondez 1 pour confirmer, 2 pour décaler.<small>${fmtD(prev)} · 18h00</small></div>`;}
+ else $("wab").style.display="none";
+ const msg=`Bonjour, je souhaite confirmer mon rendez-vous :\n• ${S.svc.n} (${S.svc.t} min – ${S.svc.p} €)\n• ${date} à ${h}\n• Nom : ${name}\n• Mobile : ${$("ph").value.trim()}${note?"\n• Note : "+note:""}\nRéf. ${ref}`;
+ $("wa").href=`https://wa.me/${SALON_WA}?text=${encodeURIComponent(msg)}`;
+ const st=new Date(S.day);st.setMinutes(S.slot);const en=new Date(st.getTime()+S.svc.t*6e4);
+ const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+"00";
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Barbier Ainay//FR","BEGIN:VEVENT","UID:"+ref+"@barbier-ainay","DTSTAMP:"+f(new Date()),"DTSTART:"+f(st),"DTEND:"+f(en),"SUMMARY:"+S.svc.n+" - Coiffeur Barbier d'Ainay","LOCATION:Rue Guynemer\\, 69002 Lyon","BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Rappel RDV","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ $("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+ go(5);};
+$("again").onclick=()=>{S.svc=S.day=S.slot=null;document.querySelectorAll(".opt,.day").forEach(x=>x.classList.remove("sel"));$("slots").innerHTML="";$("n1").disabled=true;$("n2").disabled=true;["fn","ph","nt"].forEach(i=>$(i).value="");go(1);};
+go(1);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(coiffeur-barbier-d-ain-daa4)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

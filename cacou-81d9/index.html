@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cacou Café — Assistant WhatsApp & IA 24/7 (démo)</title>
+<style>
+:root{--ink:#37474f;--accent:#c50;--blue:#178fe5;--sky:#3af;--cream:#fbf6f0;--line:#e8ded3;--ok:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.brand b{font-size:1.25rem;letter-spacing:.5px}.brand small{display:block;font-size:.72rem;color:#78909c;margin-top:-3px}
+.tag{font-size:.72rem;background:var(--accent);color:#fff;padding:4px 9px;border-radius:20px;font-weight:600}
+.hero{padding:34px 0 20px}
+.hero .wrap{display:grid;gap:22px}
+.hero h1{font-size:1.7rem;line-height:1.2}
+.hero h1 span{color:var(--accent)}
+.hero p{margin-top:10px;color:#546e7a}
+.hero-img{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#e9dfd4}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-p{background:var(--accent);color:#fff}.btn-g{background:var(--ok);color:#fff}.btn-o{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section{padding:28px 0}
+h2{font-size:1.35rem;margin-bottom:6px}.sub{color:#607d8b;margin-bottom:18px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:1.6rem;color:var(--accent);display:block}.stat span{font-size:.86rem;color:#607d8b}
+.calc{background:var(--ink);color:#fff;border-radius:16px;padding:18px;margin-top:14px}
+.calc label{font-size:.9rem;display:block;margin-top:10px}
+.calc input[type=range]{width:100%;accent-color:var(--sky)}
+.calc .res{font-size:1.15rem;margin-top:12px;font-weight:700}.calc .res em{color:#ffb380;font-style:normal}
+.grid2{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+/* chat */
+.chat{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;height:540px;box-shadow:0 10px 30px rgba(55,71,79,.08)}
+.chat-h{background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.chat-h img,.chat-h svg{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff}
+.chat-h b{display:block;font-size:.98rem}.chat-h small{font-size:.75rem;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:14px;background:#ece5dd;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.92rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.m a{color:var(--blue);font-weight:600}
+.typing{font-style:italic;color:#78909c;font-size:.85rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-top:1px solid var(--line);background:#fafafa;max-height:128px;overflow-y:auto}
+.chip{border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:20px;padding:6px 11px;font-size:.82rem;cursor:pointer;font-weight:600}
+.chip:hover{background:var(--accent);color:#fff}
+.inbar{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.inbar input{flex:1;border:1px solid var(--line);border-radius:20px;padding:10px 14px;font:inherit;font-size:.92rem}
+.inbar button{background:#075e54;color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:1.1rem}
+/* form */
+.f label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+.f input,.f select,.f textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.f input.err,.f select.err{border-color:#d32f2f}
+.e{color:#d32f2f;font-size:.78rem;min-height:1em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:10px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:.86rem;cursor:pointer}
+.seg button.on{border-color:var(--accent);background:#fff3ea;color:var(--accent);font-weight:700}
+.recap{background:#fff3ea;border:1.5px dashed var(--accent);border-radius:12px;padding:14px;margin-top:14px;display:none;white-space:pre-line;font-size:.92rem}
+.note{font-size:.78rem;color:#78909c;margin-top:8px}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 48px;position:relative;font-size:.92rem}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.stars{font-size:1.8rem;letter-spacing:4px;cursor:pointer;user-select:none}
+.stars span{color:#cfd8dc}.stars span.on{color:#ffb300}
+.revout{margin-top:10px;font-size:.92rem}
+footer{background:var(--ink);color:#cfd8dc;padding:26px 0;font-size:.88rem;margin-top:20px}
+footer a{color:#fff}
+.offer{background:linear-gradient(135deg,var(--ink),#263238);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.offer b.p{font-size:2.2rem;color:#ffb380;display:block}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}.hero h1{font-size:2.3rem}.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://cdn.website.dish.co/media/c3/76/8767518/Cacou-Cafe-11FB2CC6-E4A6-4826-AEF8-399A1228E637-1-201-a-jpeg.jpg" alt="Logo Cacou Café" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+    <div><b>Cacou Café</b><small>Coffee shop gourmand · Toulouse</small></div>
+  </a>
+  <span class="tag">Démo assistant 24/7</span>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Cacou Café"><circle cx="24" cy="24" r="24" fill="#37474f"/><path d="M13 20h18v7a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#fbf6f0"/><path d="M31 22h2a3.5 3.5 0 0 1 0 7h-2" stroke="#fbf6f0" stroke-width="2" fill="none"/><path d="M18 11c-2 2 2 3 0 6M23 10c-2 2 2 3 0 6M28 11c-2 2 2 3 0 6" stroke="#c50" stroke-width="2" fill="none" stroke-linecap="round"/><text x="22" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#c50">CC</text></svg></template>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Cacou Café répond à vos clients <span>24h/24</span>, même quand la cuisine tourne à plein.</h1>
+    <p>Petit déjeuner, plat du jour fait maison par la Cheffe Isabelle, brunch le week-end… Les questions reviennent sans cesse. Cet assistant WhatsApp/IA y répond instantanément, prend les réservations & commandes à emporter, et relance les avis Google — sans toucher à votre site actuel.</p>
+    <div class="btns"><a class="btn btn-p" href="#assistant">💬 Tester l'assistant</a><a class="btn btn-o" href="#resa">📅 Réservation express</a></div>
+  </div>
+  <div class="hero-img"><img src="https://cdn.website.dish.co/media/da/a3/8714821/Cacou-Cafe-AA73850D-FAB6-436D-9556-E402EEF7C2C2-1-201-a-jpeg.jpg" alt="Cacou Café Toulouse" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=75';this.onerror=function(){this.remove()}"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>⏱ Le temps que vous récupérez</h2>
+  <p class="sub">Estimation pour un coffee shop ouvert 6 jours/7.</p>
+  <div class="stats">
+    <div class="stat"><b>~80 %</b><span>des questions (horaires, brunch, adresse, végé…) traitées sans vous</span></div>
+    <div class="stat"><b>24/7</b><span>réponses instantanées, même le soir et le mardi (jour de fermeture)</span></div>
+    <div class="stat"><b>0</b><span>appel à prendre pendant le rush du midi ou du brunch</span></div>
+    <div class="stat"><b>×3</b><span>d'avis Google grâce à la relance automatique après visite</span></div>
+  </div>
+  <div class="calc">
+    <b>Calculez votre gain</b>
+    <label>Messages / appels répétitifs par jour : <strong id="vq">15</strong></label>
+    <input type="range" id="q" min="3" max="60" value="15">
+    <label>Minutes perdues par message : <strong id="vm">3</strong></label>
+    <input type="range" id="mn" min="1" max="8" value="3">
+    <div class="res" id="res"></div>
+  </div>
+</div></section>
+
+<section id="assistant"><div class="wrap grid2">
+  <div>
+    <h2>💬 L'assistant Cacou (démo live)</h2>
+    <p class="sub">Cliquez une question fréquente ou écrivez librement (ex : « brunch dimanche ? », « emporter », « avis »). Chaque conversation peut basculer vers WhatsApp ou une réservation.</p>
+    <ol class="steps">
+      <li>Le client pose sa question sur le site, Instagram ou WhatsApp.</li>
+      <li>L'assistant répond avec <b>vos</b> infos (horaires, carte, adresse).</li>
+      <li>S'il veut réserver/commander : récap pré-rempli envoyé directement au gérant.</li>
+      <li>Après la visite : message de remerciement + lien d'avis Google.</li>
+    </ol>
+  </div>
+  <div class="chat">
+    <div class="chat-h"><img src="https://cdn.website.dish.co/media/c3/76/8767518/Cacou-Cafe-11FB2CC6-E4A6-4826-AEF8-399A1228E637-1-201-a-jpeg.jpg" alt="" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML"><div><b>Cacou Café</b><small>● en ligne · répond en quelques secondes</small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips"></div>
+    <form class="inbar" id="inbar"><input id="inp" placeholder="Écrire un message…" autocomplete="off" maxlength="200"><button aria-label="Envoyer">➤</button></form>
+  </div>
+</div></section>
+
+<section id="resa"><div class="wrap grid2">
+  <div class="card f">
+    <h2>📅 Réservation / Click & Collect express</h2>
+    <p class="sub">Le client choisit, l'assistant prépare un récapitulatif propre à valider.</p>
+    <div class="seg" id="type"><button type="button" class="on" data-v="Réservation sur place">🍽 Sur place</button><button type="button" data-v="Click & Collect (à emporter)">🥡 À emporter</button><button type="button" data-v="Privatisation / groupe">🎉 Groupe</button></div>
+    <form id="rf" novalidate>
+      <label for="nom">Nom *</label><input id="nom" autocomplete="name"><div class="e" id="e-nom"></div>
+      <label for="tel">Téléphone *</label><input id="tel" type="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="e" id="e-tel"></div>
+      <div class="row">
+        <div><label for="date">Date *</label><input id="date" type="date"><div class="e" id="e-date"></div></div>
+        <div><label for="heure">Heure *</label><select id="heure"></select><div class="e" id="e-heure"></div></div>
+      </div>
+      <label for="pers" id="lp">Nombre de personnes *</label>
+      <select id="pers"></select><div class="e" id="e-pers"></div>
+      <label for="msg">Précisions (allergies, commande, poussette…)</label><textarea id="msg" rows="2" maxlength="300"></textarea>
+      <div class="btns"><button class="btn btn-p" type="submit">Voir le récapitulatif</button></div>
+    </form>
+    <div class="recap" id="recap"></div>
+    <div class="btns" id="sendBtns" style="display:none">
+      <a class="btn btn-g" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-o" id="mailBtn">✉️ Envoyer par email</a>
+    </div>
+    <p class="note" id="waNote">Numéro WhatsApp Business de Cacou à connecter lors de l'installation — en démo, le bouton ouvre WhatsApp avec le message pré-rempli ; l'email part vers cacoucafe@gmail.com.</p>
+  </div>
+  <div class="card">
+    <h2>⭐ Booster d'avis Google</h2>
+    <p class="sub">Aperçu du message envoyé automatiquement 2h après la visite :</p>
+    <div class="m bot" style="max-width:100%;border:1px solid var(--line)">Merci pour votre visite au Cacou Café ☕ ! Comment s'est passé votre moment chez nous ?</div>
+    <div class="stars" id="stars" role="radiogroup" aria-label="Note"><span data-n="1">★</span><span data-n="2">★</span><span data-n="3">★</span><span data-n="4">★</span><span data-n="5">★</span></div>
+    <div class="revout" id="revout">Touchez une note pour voir le scénario.</div>
+    <p class="note">Les clients satisfaits (4–5★) sont guidés vers Google ; les retours négatifs arrivent en privé au gérant pour être traités avant de devenir publics.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <h2 style="font-size:1.1rem">🎁 Carte fidélité WhatsApp</h2>
+    <p class="sub" style="margin:0">« Votre 10ᵉ café est offert ! » — tampons digitaux et promos (brunch, nouvelles pâtisseries) envoyés aux clients inscrits.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="offer">
+  <div>Pack Automatisation IA / WhatsApp + Booster avis Google</div>
+  <b class="p">280 €</b>
+  <div style="opacity:.85;font-size:.9rem">Assistant FAQ 24/7 · Réservations & Click & Collect · Relance d'avis · Carte fidélité — greffé sur votre site actuel cacoucafe.eatbu.com</div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff">Cacou Café</b> — 20 rue Maury, Place de Damloup, 31000 Toulouse<br>
+  Ouvert du mercredi au lundi · 10h00 – 17h00 · Brunch samedi & dimanche<br>
+  ✉️ <a href="mailto:cacoucafe@gmail.com">cacoucafe@gmail.com</a> · <a href="https://instagram.com/cacoutoulouse" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/cacoucafe" target="_blank" rel="noopener">Facebook</a> · <a href="https://cacoucafe.eatbu.com/?lang=en" target="_blank" rel="noopener">Site actuel</a>
+  <p class="note" style="color:#90a4ae">Maquette de démonstration — contenus repris du site public de Cacou Café.</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id), EMAIL='cacoucafe@gmail.com', WA_NUM='';
+const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Cacou Café 20 rue Maury 31000 Toulouse');
+const waLink=t=>'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Gain de temps */
+function calc(){const q=+$('q').value,m=+$('mn').value;$('vq').textContent=q;$('vm').textContent=m;
+ const h=Math.round(q*m*0.8*26/60);$('res').innerHTML=`≈ <em>${h} h</em> récupérées par mois (soit ~${Math.round(h/7.5)} journées de travail).`}
+$('q').oninput=$('mn').oninput=calc;calc();
+
+/* Assistant */
+const FAQ={
+ horaires:{q:'🕙 Horaires ?',a:'Nous sommes ouverts du mercredi au lundi, de 10h00 à 17h00 ☕\nFermé le mardi.',k:['horaire','heure','ouvert','ferm','quand','mardi']},
+ adresse:{q:'📍 Où êtes-vous ?',a:`20 rue Maury, Place de Damloup — 31000 Toulouse (quartier Saint-Aubin).\n<a href="${MAPS}" target="_blank" rel="noopener">Ouvrir l'itinéraire Google Maps</a>`,k:['adresse','où','ou est','venir','itin','plan','saint']},
+ brunch:{q:'🥞 Brunch ?',a:'Le brunch, c\'est le samedi et le dimanche ! Fait maison et produits de saison par la Cheffe Isabelle.\nLe week-end, mieux vaut réserver 😉',k:['brunch','week','samedi','dimanche']},
+ menu:{q:'🍳 Que mange-t-on ?',a:'En semaine : petit déjeuner ou plat du jour selon l\'heure. Boissons chaudes & fraîches et pâtisseries maison à toute heure.\nTout est fait maison avec des produits de saison.',k:['menu','carte','plat','manger','déj','dej','pâtiss','patiss','gâteau','café','boisson','prix']},
+ allergies:{q:'🌱 Végé / allergies ?',a:'Signalez vos allergies ou régimes lors de la réservation : la Cheffe adapte autant que possible. Je transmets votre demande à l\'équipe 👇',k:['végé','vege','vegan','allerg','gluten','lactose']},
+ emporter:{q:'🥡 À emporter ?',a:'Oui ! Commandez en Click & Collect : choisissez l\'heure de retrait, on prépare tout.',k:['emporter','collect','commande','retrait']},
+ resa:{q:'📅 Réserver une table',a:'Avec plaisir ! Remplissez la réservation express (10 secondes), je transmets directement à l\'équipe.',k:['réserv','reserv','table','place','groupe','anniv']},
+ avis:{q:'⭐ Laisser un avis',a:'Merci 🙏 ! Votre avis aide beaucoup notre petit café. Notez votre visite juste en dessous ⭐',k:['avis','note','google','merci']},
+ humain:{q:'👤 Parler à l\'équipe',a:'Je vous mets en relation avec l\'équipe de Cacou Café :',k:['humain','personne','parler','contact','téléphone','tel','mail','whatsapp']}
+};
+function add(html,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+function actions(key){
+ const t='Bonjour Cacou Café, je viens de votre site : ';
+ if(key==='resa'||key==='emporter'||key==='allergies')return `\n<a href="#resa" onclick="pickType('${key==='emporter'?1:0}')">→ Ouvrir la réservation express</a>`;
+ if(key==='avis')return `\n<a href="#stars">→ Noter ma visite</a>`;
+ if(key==='humain')return `\n<a href="${waLink(t+"j'ai une question.")}" target="_blank" rel="noopener">→ Écrire sur WhatsApp</a>\n<a href="mailto:${EMAIL}?subject=${encodeURIComponent('Question depuis le site')}">→ ${EMAIL}</a>\n<a href="https://instagram.com/cacoutoulouse" target="_blank" rel="noopener">→ Instagram @cacoutoulouse</a>`;
+ return '';
+}
+let busy=false;
+function reply(key,userText){
+ if(busy)return;busy=true;add(esc(userText),'me');
+ const ty=add('Cacou écrit…','bot typing');
+ setTimeout(()=>{ty.remove();
+  if(key){add(FAQ[key].a+actions(key),'bot')}
+  else add('Je n\'ai pas toutes les infos pour ça 🤔 Je peux vous transférer à l\'équipe ou vous aider avec une question fréquente :'+actions('humain'),'bot');
+  busy=false},650);
+}
+function match(t){t=t.toLowerCase();for(const k in FAQ)if(FAQ[k].k.some(w=>t.includes(w)))return k;return null}
+for(const k in FAQ){const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=FAQ[k].q;b.onclick=()=>reply(k,FAQ[k].q);$('chips').appendChild(b)}
+$('inbar').onsubmit=e=>{e.preventDefault();const v=$('inp').value.trim();if(!v||busy)return;$('inp').value='';reply(match(v),v)};
+add('Bonjour 👋 Bienvenue au Cacou Café, votre coffee shop gourmand à Toulouse !\nJe réponds à vos questions 24h/24. Que puis-je faire pour vous ?','bot');
+
+/* Réservation */
+let type='Réservation sur place';
+const segBtns=[...document.querySelectorAll('#type button')];
+segBtns.forEach(b=>b.onclick=()=>{segBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');type=b.dataset.v;
+ $('lp').textContent=type.startsWith('Click')?'Nombre de parts / personnes *':'Nombre de personnes *';fillPers();hideRecap()});
+window.pickType=i=>segBtns[+i].click();
+function fillPers(){const max=type.startsWith('Privat')?30:10,min=type.startsWith('Privat')?6:1;$('pers').innerHTML='<option value="">—</option>'+Array.from({length:max-min+1},(_,i)=>`<option>${i+min}</option>`).join('')}
+fillPers();
+function fillHours(){const h=['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'];$('heure').innerHTML='<option value="">—</option>'+h.map(x=>`<option>${x}</option>`).join('')}
+fillHours();
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=new Date();$('date').min=iso(today);const mx=new Date();mx.setDate(mx.getDate()+60);$('date').max=iso(mx);
+function hideRecap(){$('recap').style.display='none';$('sendBtns').style.display='none'}
+['nom','tel','date','heure','pers','msg'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('err');const e=$('e-'+id);if(e)e.textContent='';hideRecap()}));
+function err(id,m){$(id).classList.add('err');$('e-'+id).textContent=m;return false}
+$('rf').onsubmit=e=>{e.preventDefault();let ok=true;
+ const nom=$('nom').value.trim(),tel=$('tel').value.replace(/[\s.\-]/g,''),date=$('date').value,heure=$('heure').value,pers=$('pers').value,msg=$('msg').value.trim();
+ if(nom.length<2)ok=err('nom','Indiquez votre nom.');
+ if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel))ok=err('tel','Numéro français invalide (ex : 06 12 34 56 78).');
+ if(!date)ok=err('date','Choisissez une date.');
+ else{const d=new Date(date+'T12:00');
+  if(date<iso(today)||date>$('date').max)ok=err('date','Date hors période (60 jours max).');
+  else if(d.getDay()===2)ok=err('date','Fermé le mardi — choisissez un autre jour.');
+  else if(date===iso(today)&&heure){const [H,M]=heure.split(':').map(Number);if(H*60+M<=today.getHours()*60+today.getMinutes()+30)ok=err('heure','Créneau trop proche ou passé.')}}
+ if(!heure)ok=err('heure','Choisissez une heure.');
+ if(!pers)ok=err('pers','Précisez le nombre.');
+ if(!ok){document.querySelector('.f .err')?.focus();return}
+ const dTxt=new Date(date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const wk=[0,6].includes(new Date(date+'T12:00').getDay());
+ const txt=`Bonjour Cacou Café ☕\nNouvelle demande : ${type}\n• Nom : ${nom}\n• Tél : ${$('tel').value.trim()}\n• Date : ${dTxt} à ${heure}${wk&&!type.startsWith('Click')?' (brunch)':''}\n• Personnes : ${pers}`+(msg?`\n• Précisions : ${msg}`:'')+`\nMerci de me confirmer !`;
+ $('recap').innerHTML='<b>✅ Récapitulatif prêt</b>\n'+esc(txt);$('recap').style.display='block';
+ $('waBtn').href=waLink(txt);$('waBtn').textContent='📲 Envoyer sur WhatsApp';
+ $('mailBtn').href=`mailto:${EMAIL}?subject=${encodeURIComponent(type+' – '+nom+' – '+dTxt)}&body=${encodeURIComponent(txt)}`;
+ $('sendBtns').style.display='flex';$('recap').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+/* Avis */
+const stars=[...document.querySelectorAll('#stars span')];
+stars.forEach(s=>s.onclick=()=>{const n=+s.dataset.n;stars.forEach(x=>x.classList.toggle('on',+x.dataset.n<=n));
+ $('revout').innerHTML=n>=4?`🎉 Merci ! Un petit avis Google nous aide énormément : <a href="${MAPS}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Laisser mon avis sur Google →</a><br><span class="note">→ Client redirigé vers la fiche Google de Cacou Café.</span>`
+ :`😔 Désolé ! Dites-nous ce qui n'a pas été : <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Retour sur ma visite ('+n+'/5)')}" style="color:var(--blue);font-weight:600">Écrire à l'équipe →</a><br><span class="note">→ Retour privé envoyé au gérant, pas publié sur Google.</span>`});
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(cacou-81d9)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace Fluidité – Réservation en ligne 24/7 | Reims</title>
+<meta name="description" content="Réservez votre séance Pilâtes, Yoga aérien, HIIT, Trail, Nutrition, Piscine chez Espace Fluidité à Reims, 24h/24.">
+<style>
+:root{--p:#0f766e;--p2:#14b8a6;--d:#0f2a2e;--l:#f0fdfa;--g:#64748b;--b:#e2e8f0;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--d);background:#f8fafc;line-height:1.5}
+a{color:inherit}
+header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:10}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.15rem;letter-spacing:.3px}.brand small{display:block;font-size:.7rem;color:var(--g);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;background:var(--p);color:#fff;transition:.2s}
+.btn:hover{background:#115e59}.btn:disabled{background:#cbd5e1;cursor:not-allowed}
+.btn.o{background:#fff;color:var(--p);border:2px solid var(--p)}.btn.wa{background:var(--wa)}.btn.sm{padding:8px 14px;font-size:.85rem}
+.hero{background:linear-gradient(135deg,rgba(15,42,46,.88),rgba(15,118,110,.8)),url(https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1400&q=70) center/cover,#0f2a2e;color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15;margin-bottom:12px}
+.hero p{opacity:.92;max-width:560px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.tags span{background:rgba(255,255,255,.15);padding:5px 12px;border-radius:999px;font-size:.82rem}
+section{padding:44px 0}h2{font-size:1.5rem;margin-bottom:6px}.sub{color:var(--g);margin-bottom:22px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:#fff;border:1px solid var(--b);border-radius:var(--r);padding:16px}
+.svc{display:flex;gap:12px;align-items:flex-start}.svc .ic{font-size:1.6rem;width:46px;height:46px;flex:none;border-radius:12px;background:var(--l);display:grid;place-items:center}
+.svc h3{font-size:1rem}.svc p{font-size:.85rem;color:var(--g)}.meta{display:flex;gap:10px;margin-top:6px;font-size:.85rem;font-weight:700;color:var(--p)}
+.note{font-size:.78rem;color:var(--g);margin-top:12px}
+#booking{background:var(--l)}
+.box{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,42,46,.08);overflow:hidden;max-width:720px;margin:0 auto}
+.steps{display:flex;border-bottom:1px solid var(--b)}.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.75rem;font-weight:700;color:var(--g);border-bottom:3px solid transparent}
+.steps div.on{color:var(--p);border-color:var(--p)}.steps div.ok{color:var(--p2)}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{margin-bottom:14px;font-size:1.1rem}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--b);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--p2)}.opt.sel{border-color:var(--p);background:var(--l)}
+.opt small{color:var(--g);display:block}.opt .pr{font-weight:800;color:var(--p);white-space:nowrap;margin-left:8px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-h b{text-transform:capitalize}
+.cal-h button{background:var(--l);border:0;border-radius:8px;width:38px;height:38px;font-size:1.1rem;cursor:pointer;color:var(--p)}
+.cal-h button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dn{font-size:.72rem;color:var(--g);font-weight:700;padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--l);font:inherit;font-weight:600;cursor:pointer;color:var(--d)}
+.cal button:disabled{background:transparent;color:#cbd5e1;cursor:default}.cal button.sel{background:var(--p);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{padding:11px 0;border:2px solid var(--b);border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.slots button.sel{border-color:var(--p);background:var(--p);color:#fff}.slots button:disabled{text-decoration:line-through;color:#cbd5e1;cursor:not-allowed;background:#f8fafc}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;padding:12px;border:2px solid var(--b);border-radius:10px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:0;border-color:var(--p2)}
+.err{color:#dc2626;font-size:.8rem;min-height:1em;margin-top:2px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:14px}.chk input{width:auto;margin-top:4px}
+.act{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--b);background:#fafafa}
+.sum{background:var(--l);border-radius:12px;padding:14px;margin:12px 0;font-size:.92rem}.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sum div span:first-child{color:var(--g)}
+.wa-sim{background:#e5ddd5;border-radius:12px;padding:12px;margin-top:14px}
+.bub{background:#dcf8c6;border-radius:10px;padding:9px 11px;font-size:.85rem;margin-bottom:8px;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub time{display:block;text-align:right;font-size:.68rem;color:var(--g)}
+.okic{width:64px;height:64px;border-radius:50%;background:var(--p2);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 10px}
+.info{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.info .card b{display:block;margin-bottom:4px;color:var(--p)}
+footer{background:var(--d);color:#cbd5e1;padding:26px 0;font-size:.85rem;text-align:center}
+footer a{color:#fff}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media(max-width:520px){.nav .btn.o{display:none}.steps div{font-size:.68rem}.act .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-label="Logo Espace Fluidité"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M9 30c5-7 10-7 15 0s10 7 15 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 21c5-7 10-7 15 0s10 7 15 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="12" r="3.2" fill="#fff"/></svg>
+    <span><b>Espace Fluidité</b><small>Salle de sport & remise en forme · Reims</small></span>
+  </a>
+  <div style="display:flex;gap:8px"><a class="btn o sm" href="tel:+33699261010">📞 06 99 26 10 10</a><a class="btn sm" href="#booking">Réserver</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Réservez votre séance en 1 minute, 24h/24</h1>
+  <p>Pilâtes, yoga aérien, coaching HIIT, renfo trail, piscine ou nutrition : choisissez votre activité, votre créneau, et recevez votre confirmation + rappel sur WhatsApp.</p>
+  <div class="tags"><span>✅ Confirmation immédiate</span><span>🔔 Rappel WhatsApp la veille</span><span>📍 2 Rue du Vieux Four, Reims</span></div>
+  <a class="btn" href="#booking" style="background:#fff;color:var(--p)">📅 Prendre rendez-vous</a>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>Nos activités & tarifs</h2>
+  <p class="sub">Une équipe de professionnels : Hervé (diététicien & ultra-traileur), Céline (kinésithérapeute), Jordy (éducateur sportif).</p>
+  <div class="grid" id="svcGrid"></div>
+  <p class="note">* Durées et tarifs affichés à titre de démonstration — à remplacer par la grille officielle « Tarifs et conditions » d'Espace Fluidité.</p>
+</div></section>
+
+<section id="booking"><div class="wrap">
+  <h2 style="text-align:center">Prise de rendez-vous en ligne</h2>
+  <p class="sub" style="text-align:center">Disponible 24h/24 · 7j/7 — sans appel</p>
+  <div class="box">
+    <div class="steps" id="steps"><div>1. Activité</div><div>2. Date</div><div>3. Heure</div><div>4. Coordonnées</div><div>5. Confirmé</div></div>
+    <div class="pane" data-s="0"><h3>Quelle activité souhaitez-vous ?</h3><div id="optList"></div></div>
+    <div class="pane" data-s="1"><h3>Choisissez une date</h3>
+      <div class="cal-h"><button id="prevM" aria-label="Mois précédent">‹</button><b id="mLabel"></b><button id="nextM" aria-label="Mois suivant">›</button></div>
+      <div class="cal" id="cal"></div><p class="note">Fermé le dimanche (démo). Réservation jusqu'à 60 jours à l'avance.</p></div>
+    <div class="pane" data-s="2"><h3 id="slotTitle">Choisissez un créneau</h3><div class="slots" id="slots"></div><p class="note">Créneaux barrés = déjà réservés.</p></div>
+    <div class="pane" data-s="3"><h3>Vos coordonnées</h3>
+      <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Marie Dupont"><div class="err" id="e-fn"></div>
+      <label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="e-ph"></div>
+      <label for="em">Email (facultatif)</label><input id="em" type="email" autocomplete="email" placeholder="vous@email.fr"><div class="err" id="e-em"></div>
+      <label for="ms">Message (niveau, objectif, blessure…)</label><textarea id="ms" rows="2"></textarea>
+      <label class="chk"><input type="checkbox" id="rm" checked> Je souhaite recevoir un rappel WhatsApp la veille de ma séance</label>
+      <div class="sum" id="sum1"></div></div>
+    <div class="pane" data-s="4" style="text-align:center"><div class="okic">✓</div><h3>Rendez-vous confirmé !</h3><p class="sub" style="margin:0" id="okTxt"></p>
+      <div class="sum" id="sum2" style="text-align:left"></div>
+      <div class="wa-sim" style="text-align:left"><b style="font-size:.8rem">💬 Aperçu des messages WhatsApp automatiques</b><div id="waMsgs" style="margin-top:8px"></div></div>
+      <div style="display:grid;gap:8px;margin-top:14px"><a class="btn wa" id="waBtn" target="_blank" rel="noopener">Envoyer ma réservation sur WhatsApp</a><a class="btn o" id="icsBtn" download="rdv-espace-fluidite.ics">📅 Ajouter à mon agenda</a><button class="btn o" id="again">Nouvelle réservation</button></div></div>
+    <div class="act" id="act"><button class="btn o" id="back">← Retour</button><button class="btn" id="next" disabled>Continuer →</button></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver & nous contacter</h2><p class="sub">Espace Fluidité — salle de sport et de remise en forme</p>
+  <div class="info">
+    <div class="card"><b>📍 Adresse</b>2 Rue du Vieux Four<br>51370 Reims<br><a href="https://www.openstreetmap.org/node/11074614371" target="_blank" rel="noopener">Voir sur la carte →</a></div>
+    <div class="card"><b>📞 Téléphone</b><a href="tel:+33699261010">06 99 26 10 10</a><br><b style="margin-top:8px">✉️ Email</b><a href="mailto:herve.lucak@espacefluidite.fr">herve.lucak@espacefluidite.fr</a></div>
+    <div class="card"><b>🕒 Horaires</b>Selon le planning saison (salle & piscine) et le planning vacances.<br><a href="https://www.espacefluidite.fr/sport_en_salle_1/" target="_blank" rel="noopener">Site officiel →</a></div>
+    <div class="card"><b>📱 Réseaux</b><a href="https://www.instagram.com/espace_fluidite" target="_blank" rel="noopener">Instagram @espace_fluidite</a><br><a href="https://www.facebook.com/EspaceFluidite" target="_blank" rel="noopener">Facebook /EspaceFluidite</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr"></span> Espace Fluidité · 2 Rue du Vieux Four, 51370 Reims · <a href="tel:+33699261010">06 99 26 10 10</a><br><small>Démo module de réservation 24/7 + rappels WhatsApp</small></div></footer>
+<a class="btn wa fab" href="https://wa.me/33699261010?text=Bonjour%20Espace%20Fluidit%C3%A9%2C%20je%20souhaite%20un%20renseignement." target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>
+
+<script>
+const SV=[
+ {id:'pil',ic:'🧘',n:'Pilâtes',w:'Renforcement profond, posture, souplesse',d:60,p:15},
+ {id:'yog',ic:'🤸',n:'Yoga aérien & remise en forme',w:'Avec Céline, kinésithérapeute',d:60,p:18},
+ {id:'hiit',ic:'🔥',n:'Coaching HIIT / Circuit Training',w:'Avec Jordy, éducateur sportif',d:45,p:15},
+ {id:'coach',ic:'💪',n:'Coaching individuel',w:'Programme personnalisé avec Jordy',d:60,p:45},
+ {id:'trail',ic:'⛰️',n:'École de Trail – Renfo Trail',w:'Renforcement spécifique trail running',d:75,p:15},
+ {id:'nut',ic:'🥗',n:'Consultation nutrition',w:'Avec Hervé, diététicien & ultra-traileur',d:45,p:50},
+ {id:'pisc',ic:'🏊',n:'Séance piscine',w:'Activités aquatiques encadrées',d:45,p:12}];
+const $=s=>document.querySelector(s),eur=n=>n+' €*';
+const st={s:0,svc:null,date:null,time:null};
+const today=new Date();today.setHours(0,0,0,0);
+const maxD=new Date(today);maxD.setDate(maxD.getDate()+60);
+let vm=new Date(today.getFullYear(),today.getMonth(),1);
+$('#yr').textContent=today.getFullYear();
+$('#svcGrid').innerHTML=SV.map(s=>`<div class="card svc"><div class="ic">${s.ic}</div><div><h3>${s.n}</h3><p>${s.w}</p><div class="meta"><span>⏱ ${s.d} min</span><span>${eur(s.p)}</span></div><button class="btn sm" style="margin-top:10px" onclick="pick('${s.id}',1)">Réserver</button></div></div>`).join('');
+function renderOpts(){$('#optList').innerHTML=SV.map(s=>`<button class="opt${st.svc&&st.svc.id===s.id?' sel':''}" onclick="pick('${s.id}')"><span>${s.ic} <b>${s.n}</b><small>⏱ ${s.d} min · ${s.w}</small></span><span class="pr">${eur(s.p)}</span></button>`).join('')}
+function pick(id,jump){const s=SV.find(x=>x.id===id);if(!st.svc||st.svc.id!==id){st.svc=s;st.time=null}renderOpts();
+ if(jump){go(st.date?2:1);$('#booking').scrollIntoView({behavior:'smooth'})}else upd()}
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function renderCal(){
+ $('#mLabel').textContent=vm.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ $('#prevM').disabled=vm<=new Date(today.getFullYear(),today.getMonth(),1);
+ $('#nextM').disabled=new Date(vm.getFullYear(),vm.getMonth()+1,1)>maxD;
+ let h=['L','M','M','J','V','S','D'].map(x=>`<div class="dn">${x}</div>`).join('');
+ const off=(vm.getDay()+6)%7,dim=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();
+ for(let i=0;i<off;i++)h+='<span></span>';
+ for(let i=1;i<=dim;i++){const d=new Date(vm.getFullYear(),vm.getMonth(),i);
+  const dis=d<today||d>maxD||d.getDay()===0||(d.getTime()===today.getTime()&&getSlots(d).every(s=>s.busy));
+  h+=`<button ${dis?'disabled':''} class="${st.date&&key(st.date)===key(d)?'sel':''}" onclick="pickDate(${d.getTime()})">${i}</button>`}
+ $('#cal').innerHTML=h}
+$('#prevM').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);renderCal()};
+$('#nextM').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);renderCal()};
+function pickDate(t){st.date=new Date(t);st.time=null;renderCal();upd()}
+function getSlots(d){
+ const sat=d.getDay()===6,base=sat?['09:00','10:00','11:00']:['07:00','09:00','10:30','12:15','14:00','17:00','18:15','19:30'];
+ const seed=d.getDate()*7+d.getMonth()*3+(st.svc?st.svc.d:0);const now=new Date();
+ return base.map((t,i)=>{const[hh,mm]=t.split(':');const dt=new Date(d);dt.setHours(hh,mm);
+  return{t,busy:(seed+i*5)%4===0||dt<new Date(now.getTime()+3600e3)}})}
+function renderSlots(){const s=getSlots(st.date);
+ $('#slotTitle').textContent='Créneaux du '+fmtD(st.date);
+ $('#slots').innerHTML=s.map(x=>`<button ${x.busy?'disabled':''} class="${st.time===x.t?'sel':''}" onclick="pickTime('${x.t}')">${x.t}</button>`).join('')}
+function pickTime(t){st.time=t;renderSlots();upd()}
+function endT(){const[h,m]=st.time.split(':').map(Number),e=h*60+m+st.svc.d;return String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0')}
+function sumHTML(){return`<div><span>Activité</span><b>${st.svc.ic} ${st.svc.n}</b></div><div><span>Date</span><b style="text-transform:capitalize">${fmtD(st.date)}</b></div><div><span>Horaire</span><b>${st.time} – ${endT()} (${st.svc.d} min)</b></div><div><span>Tarif</span><b>${eur(st.svc.p)}</b></div><div><span>Lieu</span><b>2 Rue du Vieux Four, Reims</b></div>`}
+const normPh=v=>v.replace(/[\s.\-()]/g,'');
+function validPh(v){return/^(?:\+33|0033|0)[67]\d{8}$/.test(normPh(v))||/^\+\d{9,15}$/.test(normPh(v))}
+function validate(show){const fn=$('#fn').value.trim(),ph=$('#ph').value,em=$('#em').value.trim();
+ const e={fn:fn.length<3?'Indiquez votre prénom et nom.':'',ph:!validPh(ph)?'Numéro mobile invalide (ex : 06 12 34 56 78).':'',em:em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Email invalide.':''};
+ if(show)for(const k in e)$('#e-'+k).textContent=e[k];return!e.fn&&!e.ph&&!e.em}
+['fn','ph','em'].forEach(i=>$('#'+i).addEventListener('input',()=>{$('#e-'+i).textContent&&validate(true);upd()}));
+function upd(){const ok=[!!st.svc,!!st.date,!!st.time,validate(false)][st.s];$('#next').disabled=!ok;
+ $('#next').textContent=st.s===3?'✓ Confirmer le RDV':'Continuer →'}
+function go(n){st.s=n;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.s===n));
+ document.querySelectorAll('#steps div').forEach((d,i)=>{d.className=i===n?'on':i<n?'ok':''});
+ $('#act').style.display=n===4?'none':'flex';$('#back').style.visibility=n===0?'hidden':'visible';
+ if(n===0)renderOpts();if(n===1){if(st.date)vm=new Date(st.date.getFullYear(),st.date.getMonth(),1);renderCal()}
+ if(n===2)renderSlots();if(n===3)$('#sum1').innerHTML=sumHTML();if(n===4)confirmRDV();upd()}
+$('#next').onclick=()=>{if(st.s===3&&!validate(true))return;go(st.s+1)};
+$('#back').onclick=()=>go(Math.max(0,st.s-1));
+function confirmRDV(){const fn=$('#fn').value.trim(),first=fn.split(' ')[0],ref='EF-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ const dTxt=fmtD(st.date),rem=$('#rm').checked;
+ $('#okTxt').textContent=`Merci ${first}, votre séance est réservée. Référence : ${ref}`;
+ $('#sum2').innerHTML=sumHTML()+`<div><span>Référence</span><b>${ref}</b></div>`;
+ const n=new Date(),hm=n.toTimeString().slice(0,5);
+ let m=`<div class="bub">✅ Bonjour ${first}, votre RDV chez *Espace Fluidité* est confirmé :\n${st.svc.n}\n📅 ${dTxt} à ${st.time}\n📍 2 Rue du Vieux Four, Reims\nRéf. ${ref}<time>${hm} ✓✓</time></div>`;
+ if(rem)m+=`<div class="bub">🔔 Rappel : demain à ${st.time}, ${st.svc.n}. Répondez 1 pour confirmer, 2 pour déplacer.<time>Veille de la séance</time></div>`;
+ m+=`<div class="bub">🙏 Merci pour votre venue ! Un petit avis Google nous aiderait beaucoup ⭐<time>Après la séance</time></div>`;
+ $('#waMsgs').innerHTML=m;
+ const txt=`Bonjour Espace Fluidité, je confirme ma réservation :\n• ${st.svc.n} (${st.svc.d} min)\n• ${dTxt} à ${st.time}\n• Nom : ${fn}\n• Tél : ${$('#ph').value.trim()}${$('#em').value.trim()?'\n• Email : '+$('#em').value.trim():''}${$('#ms').value.trim()?'\n• Message : '+$('#ms').value.trim():''}\nRéf. ${ref}`;
+ $('#waBtn').href='https://wa.me/33699261010?text='+encodeURIComponent(txt);
+ const p=x=>String(x).padStart(2,'0'),[h,mi]=st.time.split(':'),d=st.date,[eh,em]=endT().split(':');
+ const ds=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Espace Fluidite//RDV//FR','BEGIN:VEVENT','UID:'+ref+'@espacefluidite.fr',`DTSTART:${ds}T${h}${mi}00`,`DTEND:${ds}T${eh}${em}00`,'SUMMARY:'+st.svc.n+' – Espace Fluidité','LOCATION:2 Rue du Vieux Four\\, 51370 Reims','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Rappel séance','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ $('#icsBtn').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}
+$('#again').onclick=()=>{st.svc=null;st.date=null;st.time=null;['fn','ph','em','ms'].forEach(i=>$('#'+i).value='');go(0)};
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(espace-fluidite-b19d)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

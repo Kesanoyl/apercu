@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boulangerie & Pâtisserie Liemans — Assistant WhatsApp 24/7 (démo)</title>
+<meta name="description" content="Démo : assistant WhatsApp/IA 24/7, Click & Collect express et relance d'avis Google pour la Boulangerie & Pâtisserie Liemans.">
+<style>
+:root{--brown:#4a2c1a;--brown2:#6b4226;--gold:#c8913a;--cream:#fbf6ee;--cream2:#f3e9d9;--ink:#2b1d14;--muted:#7a6a5d;--wa:#25d366;--ok:#2e7d4f;--err:#c0392b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--brown)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--cream2);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto;max-width:150px;object-fit:contain}
+.brand svg{height:44px;width:44px}
+.brand b{font-family:Georgia,serif;color:var(--brown);font-size:1.05rem;line-height:1.1}
+.brand small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn-p{background:var(--brown);color:#fff}.btn-g{background:var(--gold);color:#fff}.btn-wa{background:var(--wa);color:#fff}
+.btn-o{background:#fff;color:var(--brown);border:1.5px solid var(--brown)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-tag{background:var(--gold);color:#fff;text-align:center;font-size:.8rem;padding:6px 10px}
+.hero{display:grid;gap:22px;padding:34px 0}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15}
+.hero p{color:var(--muted);margin:12px 0 18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--cream2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:56px 0}}
+section{padding:34px 0}
+.sec-t{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:6px}
+.sec-s{color:var(--muted);margin-bottom:20px}
+.grid3{display:grid;gap:14px}
+@media(min-width:720px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(74,44,26,.07)}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.93rem}
+.big{font-size:2rem;font-weight:800;color:var(--gold);font-family:Georgia,serif}
+.calc{background:var(--brown);color:#fff;border-radius:var(--r);padding:20px;margin-top:16px}
+.calc h3{color:#fff}
+.calc label{display:block;font-size:.9rem;margin:12px 0 4px}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.calc .res div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px;text-align:center}
+.calc .res b{display:block;font-size:1.5rem;color:var(--gold)}
+/* Assistant */
+.chat{background:#fff;border-radius:18px;box-shadow:0 6px 26px rgba(74,44,26,.15);overflow:hidden;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+.chat-h{background:#075e54;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.chat-h .av{width:38px;height:38px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex-shrink:0}
+.chat-h b{display:block;font-size:.95rem}.chat-h small{opacity:.85;font-size:.75rem}
+.chat-b{background:#ece5dd;padding:14px;height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.92rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#f7f3ee;border-top:1px solid #e6ddd0}
+.chip{background:#fff;border:1.5px solid var(--gold);color:var(--brown);border-radius:999px;padding:7px 12px;font-size:.84rem;cursor:pointer;font-weight:600}
+.chip:hover{background:var(--gold);color:#fff}
+.typing{font-style:italic;color:var(--muted)}
+/* form */
+form.cc{display:grid;gap:10px;padding:12px;background:#f7f3ee;border-top:1px solid #e6ddd0}
+form.cc label{font-size:.82rem;font-weight:600;color:var(--brown)}
+form.cc input,form.cc select,form.cc textarea{width:100%;padding:10px;border:1.5px solid #d9cbb6;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+form.cc .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--err);font-size:.78rem;min-height:1em}
+.inv{border-color:var(--err)!important}
+.prods{display:grid;gap:6px}
+.prod{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:10px;padding:6px 10px;font-size:.9rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--brown);font-weight:700;cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.recap{background:#fff;border-left:4px solid var(--ok);border-radius:10px;padding:12px;font-size:.9rem;white-space:pre-line}
+.stars{display:flex;gap:4px;font-size:1.8rem;cursor:pointer;color:#d9cbb6}
+.stars span.on{color:var(--gold)}
+.review{max-width:520px;margin:0 auto}
+footer{background:var(--brown);color:#f3e9d9;padding:28px 0 90px;font-size:.92rem}
+footer a{color:#fff}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="demo-tag">Démo personnalisée — module prêt à greffer sur liemans.eu</div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" id="top">
+    <img src="https://www.liemans.eu/web/image/website/1/logo/Boulangerie%20Liemans?unique=a073277" alt="Boulangerie Liemans" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+    <span><b>Boulangerie & Pâtisserie Liemans</b><small>Fait maison · Amay</small></span>
+  </a>
+  <a class="btn btn-p" href="#assistant" style="padding:9px 14px;font-size:.85rem">Essayer</a>
+</div></header>
+<template id="logoTpl"><svg viewBox="0 0 48 48" aria-label="Liemans"><circle cx="24" cy="24" r="23" fill="#4a2c1a"/><path d="M11 28c0-7 6-12 13-12s13 5 13 12c0 2-2 3-4 3H15c-2 0-4-1-4-3z" fill="#c8913a"/><path d="M18 20l3 8M24 18v10M30 20l-3 8" stroke="#4a2c1a" stroke-width="2" stroke-linecap="round"/><text x="24" y="42" text-anchor="middle" font-family="Georgia" font-size="9" fill="#fbf6ee">L</text></svg></template>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>Vos clients ont des questions à 22h&nbsp;? Votre assistant y répond pour vous.</h1>
+    <p>Pour <b>La Boulangerie & Pâtisserie Liemans</b> : un assistant WhatsApp/IA disponible 24/7 qui répond aux questions fréquentes, prend les <b>commandes Click & Collect</b> et <b>relance automatiquement les avis Google</b>. Pendant ce temps, vous restez au fournil.</p>
+    <div class="cta"><a class="btn btn-g" href="#assistant">▶ Tester l'assistant</a><a class="btn btn-o" href="#gain">Voir le temps gagné</a></div>
+  </div>
+  <div class="hero-img"><img src="https://www.liemans.eu/web/image/8668-a0403136/Design%20sans%20titre%20%2873%29.webp" alt="Pâtisseries Liemans" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=80';"></div>
+</section>
+
+<section id="gain">
+  <h2 class="sec-t">Le temps que vous récupérez</h2>
+  <p class="sec-s">Moins de téléphone qui sonne pendant le coup de feu, plus de commandes et d'avis.</p>
+  <div class="grid3">
+    <div class="card"><div class="big">24/7</div><h3>Questions répétitives</h3><p>Horaires, commande de gâteaux, allergènes, sandwichs : l'assistant répond tout seul, même boutique fermée.</p></div>
+    <div class="card"><div class="big">0 appel</div><h3>Click & Collect</h3><p>Le client choisit ses produits et son créneau, vous recevez un récapitulatif clair sur WhatsApp.</p></div>
+    <div class="card"><div class="big">+ avis</div><h3>Avis Google relancés</h3><p>Après le retrait, un message demande un avis. Les clients satisfaits vont sur Google, les autres vous écrivent d'abord.</p></div>
+  </div>
+  <div class="calc">
+    <h3>Calculez votre gain</h3>
+    <label for="calls">Appels / messages « simples » par jour : <b id="callsV">15</b></label>
+    <input type="range" id="calls" min="3" max="60" value="15">
+    <label for="mins">Minutes par appel : <b id="minsV">3</b></label>
+    <input type="range" id="mins" min="1" max="8" value="3">
+    <div class="res"><div><b id="hWeek">0 h</b>gagnées / semaine</div><div><b id="hMonth">0 h</b>gagnées / mois</div></div>
+    <p style="font-size:.78rem;opacity:.8;margin-top:10px">Estimation sur 6 jours d'ouverture, avec environ 70 % des demandes traitées automatiquement.</p>
+  </div>
+</section>
+
+<section id="assistant">
+  <h2 class="sec-t">Démo : l'assistant Liemans</h2>
+  <p class="sec-s">Cliquez sur une question, comme le ferait un client depuis votre site ou WhatsApp.</p>
+  <div class="chat">
+    <div class="chat-h"><div class="av"><svg viewBox="0 0 48 48" width="30" height="30"><path d="M8 30c0-8 7-14 16-14s16 6 16 14c0 2-2 3-4 3H12c-2 0-4-1-4-3z" fill="#c8913a"/><path d="M17 21l3 9M24 19v11M31 21l-3 9" stroke="#4a2c1a" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>Liemans · Assistant</b><small>● en ligne 24h/24</small></div></div>
+    <div class="chat-b" id="chatB" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="cc" id="ccForm" hidden novalidate>
+      <b style="color:var(--brown)">🛍️ Click & Collect express</b>
+      <div class="prods" id="prods"></div><div class="err" id="eProds"></div>
+      <div><label for="fName">Nom *</label><input id="fName" autocomplete="name"><div class="err" id="eName"></div></div>
+      <div><label for="fTel">Téléphone *</label><input id="fTel" type="tel" inputmode="tel" placeholder="+32 4xx xx xx xx" autocomplete="tel"><div class="err" id="eTel"></div></div>
+      <div class="row">
+        <div><label for="fDate">Date de retrait *</label><input id="fDate" type="date"><div class="err" id="eDate"></div></div>
+        <div><label for="fTime">Créneau *</label><select id="fTime"><option value="">Choisir</option></select><div class="err" id="eTime"></div></div>
+      </div>
+      <div><label for="fNote">Précisions (allergies, texte sur gâteau…)</label><textarea id="fNote" rows="2"></textarea></div>
+      <div class="row"><button type="button" class="btn btn-o" id="ccCancel">Annuler</button><button class="btn btn-p" type="submit">Valider</button></div>
+    </form>
+  </div>
+  <p class="note">Les réponses sont des exemples : elles seront rédigées avec vous (horaires, tarifs, délais réels).</p>
+</section>
+
+<section id="avis">
+  <h2 class="sec-t">Relance automatique des avis Google</h2>
+  <p class="sec-s">Ce message part automatiquement après un retrait Click & Collect. Testez :</p>
+  <div class="card review">
+    <p style="margin-bottom:8px">« Merci pour votre commande chez Liemans 🥐 ! Comment s'est passée votre expérience ? »</p>
+    <div class="stars" id="stars" role="radiogroup" aria-label="Note"></div>
+    <div id="revOut" style="margin-top:12px"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="color:#fff;margin-bottom:8px">Boulangerie & Pâtisserie Liemans</h3>
+  <p>Pains, viennoiseries pur beurre, pâtisseries fines, sandwichs. Tout est fait maison.</p>
+  <p style="margin-top:10px">📍 208 Chaussée de Tongres, 4540 Amay<br>📞 <a href="tel:+3285842521">+32 85 84 25 21</a><br>✉️ <a href="mailto:info@liemans.eu">info@liemans.eu</a><br>🌐 <a href="https://www.liemans.eu/" target="_blank" rel="noopener">liemans.eu</a></p>
+</div></footer>
+<a class="btn btn-wa fab" href="#assistant" aria-label="Ouvrir l'assistant">💬 Assistant</a>
+
+<script>
+const WA='3285842521', SITE='https://www.liemans.eu/';
+const $=id=>document.getElementById(id);
+// Gain calculator
+function calc(){const c=+$('calls').value,m=+$('mins').value;$('callsV').textContent=c;$('minsV').textContent=m;
+ const w=c*m*6*0.7/60;$('hWeek').textContent=w.toFixed(1).replace('.',',')+' h';$('hMonth').textContent=Math.round(w*4.3)+' h';}
+['calls','mins'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+// Chat
+const chatB=$('chatB'),chips=$('chips');
+const FAQ={
+ h:{q:'🕒 Vos horaires ?',a:"Nos horaires d'ouverture sont mis à jour sur liemans.eu (le gérant les renseigne ici une fois pour toutes).\nVous voulez commander pour éviter la file ?",next:['cc','wa','menu']},
+ g:{q:'🎂 Gâteau sur commande',a:"Oui ! Nos pâtisseries sont faites maison, à commander à l'avance pour les anniversaires, communions et fêtes.\nIndiquez le nombre de parts et le texte souhaité dans le Click & Collect.",next:['cc','wa','menu']},
+ p:{q:'🥖 Vos produits ?',a:"Tout est fait maison, selon des recettes d'antan :\n• pains rustiques & baguettes croustillantes\n• viennoiseries pur beurre\n• pâtisseries fines\n• sandwichs préparés chaque jour",next:['cc','shop','menu']},
+ a:{q:'🌾 Allergènes / sans gluten',a:"La liste des allergènes est disponible en boutique pour chaque produit. Pour une question précise, écrivez-nous directement : un membre de l'équipe vous répond.",next:['wa','menu']},
+ l:{q:'📍 Adresse',a:"208 Chaussée de Tongres, 4540 Amay.\nTél. : +32 85 84 25 21",next:['map','cc','menu']}
+};
+const ACT={
+ cc:{q:'🛍️ Commander (Click & Collect)',fn:openCC},
+ wa:{q:'💬 Parler à l\'équipe (WhatsApp)',fn:()=>{say('me',"Je voudrais parler à quelqu'un");bot("Je vous transfère vers l'équipe Liemans sur WhatsApp 👇",[],waBtn("Bonjour Liemans, j'ai une question : "));}},
+ shop:{q:'🛒 Boutique en ligne',fn:()=>{say('me','Boutique en ligne');bot('Notre boutique en ligne : liemans.eu',[],linkBtn(SITE,'Ouvrir la boutique','btn-g'));}},
+ map:{q:'🗺️ Itinéraire',fn:()=>{say('me','Itinéraire');bot('Voici l\'itinéraire :',[],linkBtn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('208 Chaussée de Tongres 4540 Amay'),'Ouvrir Google Maps','btn-p'));}},
+ menu:{q:'↩️ Autre question',fn:()=>{say('me','Autre question');bot('Que puis-je faire pour vous ?',MAIN);}}
+};
+const MAIN=['h','g','p','a','l','cc','wa'];
+function say(who,t){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chatB.appendChild(d);chatB.scrollTop=chatB.scrollHeight;return d;}
+function setChips(list){chips.innerHTML='';list.forEach(k=>{const it=FAQ[k]||ACT[k];const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=it.q;b.onclick=()=>pick(k);chips.appendChild(b);});chips.hidden=!list.length;}
+function bot(t,next=[],extra){setChips([]);const ty=say('bot','…');ty.classList.add('typing');
+ setTimeout(()=>{ty.classList.remove('typing');ty.textContent=t;if(extra)ty.appendChild(extra);chatB.scrollTop=chatB.scrollHeight;setChips(next.length?next:(extra?['menu']:[]));},550);}
+function pick(k){if(FAQ[k]){say('me',FAQ[k].q);bot(FAQ[k].a,FAQ[k].next);}else ACT[k].fn();}
+function linkBtn(href,label,cls){const w=document.createElement('div');w.style.marginTop='8px';const a=document.createElement('a');a.className='btn '+cls;a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;a.style.padding='9px 14px';w.appendChild(a);return w;}
+function waBtn(text){return linkBtn('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'💬 Ouvrir WhatsApp','btn-wa');}
+
+// Click & Collect
+const PRODS=[['Baguette croustillante','🥖'],['Pain rustique','🍞'],['Croissant pur beurre','🥐'],['Pain au chocolat','🍫'],['Sandwich du jour','🥪'],['Pâtisserie fine','🍰'],['Gâteau sur commande','🎂']];
+const qty={};
+function renderProds(){$('prods').innerHTML='';PRODS.forEach(([n,e])=>{qty[n]=qty[n]||0;const r=document.createElement('div');r.className='prod';
+ r.innerHTML=`<span>${e} ${n}</span><span class="qty"><button type="button" aria-label="Moins">−</button><span>${qty[n]}</span><button type="button" aria-label="Plus">+</button></span>`;
+ const [m,p]=r.querySelectorAll('button');m.onclick=()=>{qty[n]=Math.max(0,qty[n]-1);renderProds();};p.onclick=()=>{qty[n]=Math.min(50,qty[n]+1);renderProds();$('eProds').textContent='';};
+ $('prods').appendChild(r);});}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fillSlots(){const s=$('fTime'),v=$('fDate').value,now=new Date();s.innerHTML='<option value="">Choisir</option>';
+ for(let h=7;h<18;h++)for(const m of[0,30]){const t=String(h).padStart(2,'0')+':'+(m?'30':'00');
+  if(v===iso(now)){const sl=new Date(now);sl.setHours(h,m,0,0);if(sl-now<2*3600e3)continue;}
+  s.add(new Option(t,t));}
+ if(s.options.length===1&&v)s.options[0].text='Plus de créneau ce jour';}
+function openCC(){say('me','Je veux commander en Click & Collect');bot('Parfait ! Choisissez vos produits et votre créneau de retrait 👇');
+ setTimeout(()=>{chips.hidden=true;$('ccForm').hidden=false;renderProds();const d=new Date();$('fDate').min=iso(d);const mx=new Date();mx.setDate(mx.getDate()+30);$('fDate').max=iso(mx);
+  if(!$('fDate').value){const tm=new Date();tm.setDate(tm.getDate()+1);$('fDate').value=iso(tm);}fillSlots();$('ccForm').scrollIntoView({behavior:'smooth',block:'nearest'});},600);}
+$('fDate').addEventListener('change',fillSlots);
+$('ccCancel').onclick=()=>{$('ccForm').hidden=true;bot('Pas de souci. Autre chose ?',MAIN);};
+function err(id,inp,msg){$(id).textContent=msg;if(inp)inp.classList.toggle('inv',!!msg);return !msg;}
+$('ccForm').addEventListener('submit',e=>{e.preventDefault();
+ const items=PRODS.filter(([n])=>qty[n]>0).map(([n])=>qty[n]+' × '+n);
+ const name=$('fName').value.trim(),tel=$('fTel').value.trim(),date=$('fDate').value,time=$('fTime').value,note=$('fNote').value.trim();
+ const telOk=/^\+?[0-9][0-9 .\/-]{7,17}$/.test(tel)&&tel.replace(/\D/g,'').length>=9;
+ let ok=true;
+ ok&=err('eProds',null,items.length?'':'Ajoutez au moins un produit.');
+ ok&=err('eName',$('fName'),name.length>=2?'':'Indiquez votre nom.');
+ ok&=err('eTel',$('fTel'),telOk?'':'Numéro invalide (ex : +32 470 12 34 56).');
+ ok&=err('eDate',$('fDate'),date&&date>=$('fDate').min&&date<=$('fDate').max?'':'Choisissez une date (30 jours max).');
+ ok&=err('eTime',$('fTime'),time?'':'Choisissez un créneau.');
+ if(!ok)return;
+ const dTxt=new Date(date+'T12:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+ const recap=`Commande Click & Collect\n${items.join('\n')}\n\nRetrait : ${dTxt} à ${time}\nNom : ${name}\nTél : ${tel}${note?'\nNote : '+note:''}`;
+ $('ccForm').hidden=true;say('me','✅ Valider ma commande');
+ const box=document.createElement('div');box.className='recap';box.textContent=recap;
+ const wrap=document.createElement('div');wrap.appendChild(box);
+ wrap.appendChild(waBtn('Bonjour Liemans 👋\n'+recap+'\n\nMerci de confirmer !'));
+ bot('Merci '+name+' ! Voici votre récapitulatif. Envoyez-le en un clic, l\'équipe confirme sur WhatsApp :',['menu'],wrap);
+ PRODS.forEach(([n])=>qty[n]=0);$('fNote').value='';
+});
+
+// Avis Google
+const stars=$('stars');let rating=0;
+for(let i=1;i<=5;i++){const s=document.createElement('span');s.textContent='★';s.setAttribute('role','radio');s.setAttribute('aria-label',i+' étoile'+(i>1?'s':''));s.tabIndex=0;
+ s.onclick=()=>rate(i);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rate(i);}};stars.appendChild(s);}
+function rate(n){rating=n;[...stars.children].forEach((s,i)=>s.classList.toggle('on',i<n));const o=$('revOut');o.innerHTML='';
+ const p=document.createElement('p');
+ if(n>=4){p.textContent='🙏 Merci ! Un petit avis Google aide énormément une boulangerie artisanale.';o.append(p,linkBtn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Boulangerie Liemans 208 Chaussée de Tongres Amay'),'⭐ Laisser un avis Google','btn-g'));}
+ else{p.textContent='Merci pour votre franchise. Dites-nous ce qui n\'a pas été, le gérant vous répond personnellement (cet avis ne part pas sur Google).';o.append(p,waBtn('Bonjour Liemans, retour sur ma commande ('+n+'/5) : '));}}
+
+// Start
+say('bot',"Bonjour 👋 Bienvenue à la Boulangerie & Pâtisserie Liemans !\nJe réponds 24h/24. Que souhaitez-vous ?");setChips(MAIN);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(boulangerie-patisserie-ef57)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

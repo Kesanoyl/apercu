@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House of 3 Brothers Pâtisserie — Pâtisserie allemande, 25 rue de Lancry, Paris 10e</title>
+<meta name="description" content="House of 3 Brothers Pâtisserie : pâtisserie allemande artisanale près du Canal Saint-Martin. Käsekuchen, Lebkuchen et gâteaux faits maison, 25 rue de Lancry, 75010 Paris.">
+<meta name="theme-color" content="#2b1a12">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7efe3;--cream-2:#efe2cf;--choco:#2b1a12;--choco-2:#43291c;--ochre:#c8893a;--ochre-2:#e0a85a;
+  --berry:#8c2f2b;--ink:#1d120c;--muted:#7a6352;--line:rgba(43,26,18,.12);
+  --serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ochre);font-weight:700;display:inline-flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);margin:.8rem 0 1.2rem}
+h2 em{font-style:italic;color:var(--ochre)}
+section{padding:clamp(80px,11vw,140px) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px}
+.btn-gold{background:linear-gradient(135deg,var(--ochre-2),var(--ochre));color:var(--choco);box-shadow:0 10px 30px -10px rgba(200,137,58,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(200,137,58,.85)}
+.btn-ghost{border:1px solid rgba(247,239,227,.45);color:var(--cream);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(247,239,227,.12);transform:translateY(-3px)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:18px 0}
+.nav.scrolled{background:rgba(43,26,18,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 10px 30px -20px rgba(0,0,0,.6);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;color:var(--cream)}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{font-family:var(--serif);font-weight:500;font-size:1.12rem;line-height:1;display:block}
+.brand small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ochre-2)}
+.links{display:flex;gap:2rem;align-items:center}
+.links a{color:rgba(247,239,227,.85);font-size:.9rem;font-weight:500;position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--ochre-2);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.links .btn{padding:.7rem 1.2rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--cream);transition:.4s var(--ease)}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--cream);padding:120px 0 90px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;z-index:-2;background:var(--choco)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 18s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(43,26,18,.35),rgba(29,18,12,.88) 70%),linear-gradient(180deg,rgba(29,18,12,.5),rgba(29,18,12,.2) 40%,rgba(29,18,12,.95))}
+.hero-logo{width:clamp(92px,14vw,132px);height:clamp(92px,14vw,132px);margin:0 auto 1.6rem;display:block;animation:rise 1.2s var(--ease) both}
+.hero h1{font-size:clamp(3rem,11vw,8.4rem);font-weight:300;letter-spacing:-.03em;line-height:.92;animation:rise 1.2s .15s var(--ease) both}
+.hero h1 i{font-style:italic;color:var(--ochre-2);font-weight:400}
+.hero h1 .sub{display:block;font-size:.26em;letter-spacing:.55em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-top:1.4rem;color:var(--cream-2);padding-left:.55em}
+.hero p{max-width:560px;margin:1.8rem auto 2.4rem;font-size:clamp(1rem,2.2vw,1.15rem);color:rgba(247,239,227,.82);animation:rise 1.2s .3s var(--ease) both}
+.hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:rise 1.2s .45s var(--ease) both}
+.hero .meta{margin-top:3rem;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,239,227,.6);animation:rise 1.2s .6s var(--ease) both}
+.hero .meta span{display:flex;align-items:center;gap:.5rem}
+.hero .meta span::before{content:"✦";color:var(--ochre-2)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1px solid rgba(247,239,227,.4);border-radius:20px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;background:var(--ochre-2);border-radius:3px;animation:cue 2s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.marquee{background:var(--choco);color:var(--cream-2);padding:1.1rem 0;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(224,168,90,.25)}
+.marquee div{display:inline-flex;gap:3rem;animation:mq 30s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.35rem}
+.marquee span::after{content:"✦";margin-left:3rem;color:var(--ochre);font-style:normal;font-size:.9rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* STORY */
+.story .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.story-img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 80px -40px rgba(43,26,18,.55)}
+.story-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.story-img:hover img{transform:scale(1.05)}
+.badge{position:absolute;right:-18px;bottom:40px;background:var(--cream);border-radius:50%;width:130px;height:130px;display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px -15px rgba(43,26,18,.5);font-family:var(--serif);color:var(--choco)}
+.badge b{font-size:2.2rem;display:block;line-height:1;color:var(--ochre)}
+.badge small{font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+.story-wrap{position:relative}
+.story p{color:var(--muted);margin-bottom:1.1rem;font-size:1.04rem}
+.story p strong{color:var(--choco)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.pillar{border-top:1px solid var(--line);padding-top:1rem}
+.pillar b{font-family:var(--serif);font-size:1.15rem;display:block;color:var(--choco)}
+.pillar span{font-size:.85rem;color:var(--muted)}
+
+/* SPECIALITES */
+.specs{background:var(--cream-2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.head p{max-width:420px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:var(--cream);border-radius:var(--r);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease);position:relative}
+.card:hover{transform:translateY(-10px);box-shadow:0 40px 60px -35px rgba(43,26,18,.55)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .ph img{transform:scale(1.08)}
+.tag{position:absolute;top:14px;left:14px;background:var(--choco);color:var(--ochre-2);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px}
+.card .bd{padding:1.6rem 1.6rem 1.8rem}
+.card h3{font-size:1.6rem;margin-bottom:.2rem}
+.card .de{font-family:var(--serif);font-style:italic;color:var(--ochre);font-size:.95rem;margin-bottom:.8rem}
+.card p{color:var(--muted);font-size:.94rem}
+.card .pr{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;color:var(--choco)}
+.note{margin-top:2rem;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* GALLERY */
+.gallery{background:var(--choco);color:var(--cream)}
+.gallery h2{color:var(--cream)}
+.gallery .head p{color:rgba(247,239,227,.65)}
+.masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.masonry button{border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--choco-2)}
+.masonry button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.masonry button:nth-child(4){grid-row:span 2}
+.masonry button:nth-child(6){grid-column:span 2}
+.masonry img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.masonry button::after{content:attr(data-cap);position:absolute;inset:auto 0 0;padding:2.5rem 1.2rem 1rem;text-align:left;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--cream);background:linear-gradient(transparent,rgba(29,18,12,.85));opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.masonry button:hover img{transform:scale(1.07);filter:brightness(.85)}
+.masonry button:hover::after,.masonry button:focus-visible::after{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(18,10,6,.94);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb figure{max-width:min(1100px,92vw);text-align:center;transform:scale(.94);transition:transform .5s var(--ease)}
+.lb.on figure{transform:none}
+.lb img{max-height:78vh;width:auto;margin:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb figcaption{color:var(--cream-2);font-family:var(--serif);font-style:italic;margin-top:1rem;font-size:1.1rem}
+.lb .x,.lb .pv,.lb .nx{position:absolute;background:rgba(247,239,227,.1);border:1px solid rgba(247,239,227,.25);color:var(--cream);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:grid;place-items:center;transition:background .3s}
+.lb button:hover{background:var(--ochre);color:var(--choco)}
+.lb .x{top:22px;right:22px}.lb .pv{left:22px;top:50%;transform:translateY(-50%)}.lb .nx{right:22px;top:50%;transform:translateY(-50%)}
+
+/* REVIEWS */
+.reviews .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.rev{background:#fff8ee;border:1px solid var(--line);border-radius:var(--r);padding:2rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.rev:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(43,26,18,.4)}
+.stars{color:var(--ochre);letter-spacing:.2em;font-size:1rem}
+.rev blockquote{font-family:var(--serif);font-size:1.18rem;line-height:1.5;margin:1rem 0 1.4rem;color:var(--choco)}
+.rev .who{display:flex;align-items:center;gap:.8rem;font-size:.88rem}
+.rev .av{width:40px;height:40px;border-radius:50%;background:var(--choco);color:var(--ochre-2);display:grid;place-items:center;font-family:var(--serif);font-weight:700}
+.rev .who small{display:block;color:var(--muted);font-size:.78rem}
+.press{margin-top:3.5rem;display:flex;align-items:center;justify-content:center;gap:clamp(1.2rem,4vw,3.5rem);flex-wrap:wrap;font-family:var(--serif);font-size:1.3rem;color:var(--muted)}
+.press small{font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ochre)}
+.press span{opacity:.75;transition:opacity .3s}.press span:hover{opacity:1}
+
+/* INFOS */
+.infos{background:var(--cream-2)}
+.infos .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:stretch}
+.panel{background:var(--choco);color:var(--cream);border-radius:var(--r);padding:clamp(1.8rem,4vw,3rem);position:relative;overflow:hidden}
+.panel::before{content:"3";position:absolute;right:-20px;bottom:-90px;font-family:var(--serif);font-size:22rem;line-height:1;color:rgba(224,168,90,.07);font-weight:700}
+.panel h3{font-size:1.9rem;margin-bottom:1.4rem}
+.row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(247,239,227,.12);position:relative}
+.row svg{width:22px;height:22px;flex:none;color:var(--ochre-2);margin-top:3px}
+.row small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,239,227,.55)}
+.row a{word-break:break-word}
+.row a:hover{color:var(--ochre-2)}
+.hours{width:100%;font-size:.93rem;border-collapse:collapse;margin-top:.3rem}
+.hours td{padding:.18rem 0}.hours td:last-child{text-align:right;color:var(--cream-2)}
+.hours tr.today td{color:var(--ochre-2);font-weight:700}
+.hint{font-size:.76rem;color:rgba(247,239,227,.5);margin-top:.5rem;font-style:italic}
+.panel .ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;position:relative}
+.soon{opacity:.75;border:1px dashed rgba(224,168,90,.6);color:var(--ochre-2);font-size:.85rem;padding:.8rem 1.2rem;border-radius:999px;display:inline-flex;align-items:center;gap:.5rem}
+.map{border-radius:var(--r);overflow:hidden;min-height:420px;box-shadow:0 30px 60px -35px rgba(43,26,18,.5);background:var(--cream)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.9)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(247,239,227,.7);padding:70px 0 110px;font-size:.9rem}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+footer h4{font-family:var(--serif);font-weight:500;color:var(--cream);font-size:1.1rem;margin-bottom:1rem}
+footer li{list-style:none;margin:.4rem 0}
+footer a:hover{color:var(--ochre-2)}
+footer .legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(247,239,227,.1);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:rgba(247,239,227,.45)}
+
+/* MOBILE BAR */
+.mbar{display:none}
+
+/* REVEAL */
+.js .reveal{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.12s}.js .reveal.d2{transition-delay:.24s}.js .reveal.d3{transition-delay:.36s}
+
+@media (max-width:980px){
+  .story .grid,.infos .grid{grid-template-columns:1fr}
+  .cards,.reviews .grid{grid-template-columns:1fr 1fr}
+  .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .masonry button:nth-child(6){grid-column:span 2}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .badge{right:12px}
+}
+@media (max-width:760px){
+  .links{position:fixed;inset:0;height:100vh;background:rgba(29,18,12,.97);flex-direction:column;justify-content:center;gap:1.8rem;opacity:0;pointer-events:none;transition:opacity .4s}
+  .links a{font-size:1.4rem;font-family:var(--serif)}
+  .nav.open .links{opacity:1;pointer-events:auto}
+  .burger{display:block;z-index:2}
+  .brand b{font-size:1rem}
+  .cards,.reviews .grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .hero .meta{gap:.8rem 1.4rem}
+  .masonry{grid-auto-rows:150px;gap:10px}
+  footer .grid{grid-template-columns:1fr}
+  .lb .pv,.lb .nx{top:auto;bottom:24px;transform:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem;border-radius:16px;font-weight:700;font-size:.92rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .mbar a:first-child{background:var(--ochre-2);color:var(--choco)}
+  .mbar a:last-child{background:var(--choco);color:var(--cream);border:1px solid rgba(224,168,90,.35)}
+  .mbar svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG SYMBOLS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#e0a85a" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#e0a85a" stroke-width=".6" stroke-dasharray="2 3"/>
+      <path d="M38 42 L60 28 L82 42" fill="none" stroke="#e0a85a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 42v-4M60 34v-4M76 42v-4" stroke="#e0a85a" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="60" y="80" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="44" font-style="italic" fill="#f7efe3">3</text>
+      <path d="M36 88h48" stroke="#e0a85a" stroke-width="1.2"/>
+      <path d="M48 93 q12 6 24 0" fill="none" stroke="#e0a85a" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="30" cy="60" r="1.8" fill="#e0a85a"/><circle cx="90" cy="60" r="1.8" fill="#e0a85a"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.300-.1-2.500-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V22H14v-9.9h2.8l.4-3.6H14z"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 16V8l4 5 4-5v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="House of 3 Brothers Pâtisserie — accueil">
+      <svg viewBox="0 0 120 120"><use href="#logo"/></svg>
+      <span><b>House of 3 Brothers</b><small>Pâtisserie · Paris 10e</small></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#maison">La Maison</a>
+      <a href="#specialites">Spécialités</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#avis">Avis</a>
+      <a href="#infos" class="btn btn-gold">Nous rendre visite</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=2000&q=80" alt="Vitrine de pâtisseries artisanales" data-fb="Pâtisserie allemande"></div>
+    <div class="wrap">
+      <svg class="hero-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+      <h1>House <i>of</i> 3 Brothers<span class="sub">Pâtisserie allemande</span></h1>
+      <p>Käsekuchen aérien, Lebkuchen épicé et gâteaux de famille faits maison — la douceur allemande, à deux pas du Canal Saint-Martin.</p>
+      <div class="ctas">
+        <a href="#specialites" class="btn btn-gold">Découvrir nos gâteaux <svg><use href="#i-arrow"/></svg></a>
+        <a href="tel:+33180061411" class="btn btn-ghost"><svg><use href="#i-phone"/></svg> 01 80 06 14 11</a>
+      </div>
+      <div class="meta"><span>25 rue de Lancry</span><span>Métro Jacques Bonsergent</span><span>Fait maison</span></div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Käsekuchen</span><span>Lebkuchen</span><span>Apfelstrudel</span><span>Streuselkuchen</span><span>Fait maison à Paris</span><span>Canal Saint-Martin</span>
+    <span>Käsekuchen</span><span>Lebkuchen</span><span>Apfelstrudel</span><span>Streuselkuchen</span><span>Fait maison à Paris</span><span>Canal Saint-Martin</span>
+  </div></div>
+
+  <section class="story" id="maison">
+    <div class="wrap grid">
+      <div class="story-wrap reveal">
+        <div class="story-img"><img loading="lazy" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1100&q=80" alt="Pâtissier au travail dans l'atelier" data-fb="L'atelier"></div>
+        <div class="badge"><div><b>100%</b><small>Fait<br>maison</small></div></div>
+      </div>
+      <div>
+        <span class="eyebrow reveal">Notre histoire</span>
+        <h2 class="reveal d1">Le temple de la <em>douceur allemande</em> à Paris</h2>
+        <p class="reveal d1">Derrière un nom aux accents anglais se cache une vraie maison de <strong>pâtisserie allemande</strong>. Fondée par le chef pâtissier <strong>Mirko Schmitt</strong>, d'origine allemande, House of 3 Brothers fait revivre rue de Lancry les gâteaux de famille qu'on partage le dimanche outre-Rhin.</p>
+        <p class="reveal d2">Ici, pas de vitrine figée : des recettes transmises, des pâtes travaillées sur place et des gâteaux généreux, moins sucrés, à déguster à la part ou entiers. La maison s'est même agrandie avec <strong>Brothers Eat</strong>, sa cantine voisine au 23 rue de Lancry.</p>
+        <div class="pillars reveal d3">
+          <div class="pillar"><b>Recettes de famille</b><span>Tradition allemande authentique</span></div>
+          <div class="pillar"><b>Fait sur place</b><span>En petites séries, avec soin</span></div>
+          <div class="pillar"><b>Paris 10e</b><span>Entre République et le Canal</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs" id="specialites">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow reveal">Spécialités</span><h2 class="reveal d1">Nos gâteaux <em>signature</em></h2></div>
+        <p class="reveal d2">À la part pour une pause gourmande, ou entier pour vos tablées, anniversaires et fêtes de fin d'année.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80" alt="Part de Käsekuchen" data-fb="Käsekuchen"><span class="tag">Signature</span></div>
+          <div class="bd"><h3>Käsekuchen</h3><div class="de">Le cheesecake allemand</div>
+            <p>Plus léger et plus aérien que son cousin new-yorkais, au fromage frais façon quark, sur un fond sablé doré.</p>
+            <div class="pr"><span>La part ≈ 4 €</span><span>Entier ≈ 28 €</span></div></div>
+        </article>
+        <article class="card reveal d1">
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=900&q=80" alt="Lebkuchen, pain d'épices allemand" data-fb="Lebkuchen"><span class="tag">Coup de cœur</span></div>
+          <div class="bd"><h3>Lebkuchen</h3><div class="de">Le pain d'épices de Noël</div>
+            <p>Moelleux, généreusement épicé, au miel et aux fruits secs — salué comme l'un des meilleurs pains d'épices de Paris.</p>
+            <div class="pr"><span>Idéal pour les fêtes</span><span>À offrir</span></div></div>
+        </article>
+        <article class="card reveal d2">
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=900&q=80" alt="Gâteau aux pommes et streusel" data-fb="Gâteaux de famille"><span class="tag">Tradition</span></div>
+          <div class="bd"><h3>Gâteaux de famille</h3><div class="de">Kuchen du moment</div>
+            <p>Gâteaux aux fruits de saison, streusel croustillant, strudel aux pommes… une sélection qui change au fil des semaines.</p>
+            <div class="pr"><span>Selon la saison</span><span>Sur commande</span></div></div>
+        </article>
+      </div>
+      <p class="note">Prix indicatifs — la sélection du jour est à découvrir en boutique.</p>
+    </div>
+  </section>
+
+  <section class="gallery" id="galerie">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow reveal">Galerie</span><h2 class="reveal d1">Un avant-goût de <em>la vitrine</em></h2></div>
+        <p class="reveal d2">Touchez une photo pour l'agrandir.</p>
+      </div>
+      <div class="masonry reveal" id="masonry">
+        <button data-cap="Käsekuchen, la signature de la maison"><img loading="lazy" src="https://images.unsplash.com/photo-1567171466295-4afa63d45416?auto=format&fit=crop&w=1400&q=80" alt="Käsekuchen" data-fb="Käsekuchen"></button>
+        <button data-cap="Épices, miel et Lebkuchen"><img loading="lazy" src="https://images.unsplash.com/photo-1481391032119-d89fee407e44?auto=format&fit=crop&w=1000&q=80" alt="Biscuits épicés de Noël" data-fb="Lebkuchen"></button>
+        <button data-cap="Strudel aux pommes"><img loading="lazy" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=1000&q=80" alt="Strudel aux pommes" data-fb="Apfelstrudel"></button>
+        <button data-cap="La pause café-gâteau"><img loading="lazy" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Café et pâtisserie" data-fb="Pause café"></button>
+        <button data-cap="Gâteaux du jour"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" alt="Gâteau au chocolat" data-fb="Gâteau du jour"></button>
+        <button data-cap="Fait maison, avec soin"><img loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80" alt="Préparation artisanale" data-fb="Fait maison"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="avis">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow reveal">Ils en parlent</span><h2 class="reveal d1">Le goût de <em>revenir</em></h2></div>
+        <p class="reveal d2">Habitués du quartier, voisins du Canal ou expatriés nostalgiques : chacun a sa part préférée.</p>
+      </div>
+      <div class="grid">
+        <div class="rev reveal"><div class="stars">★★★★★</div><blockquote>« Le Käsekuchen est d'une légèreté folle, rien à voir avec un cheesecake classique. Je repasse chaque semaine. »</blockquote><div class="who"><span class="av">C</span><div>Claire M.<small>Paris 10e</small></div></div></div>
+        <div class="rev reveal d1"><div class="stars">★★★★★</div><blockquote>« Un Lebkuchen comme chez ma grand-mère en Bavière. Enfin le vrai goût de Noël allemand à Paris ! »</blockquote><div class="who"><span class="av">J</span><div>Julia K.<small>Habituée</small></div></div></div>
+        <div class="rev reveal d2"><div class="stars">★★★★★</div><blockquote>« Gâteau entier commandé pour un anniversaire : généreux, pas trop sucré, et un accueil adorable. »</blockquote><div class="who"><span class="av">T</span><div>Thomas L.<small>Canal Saint-Martin</small></div></div></div>
+      </div>
+      <div class="press reveal"><small>Vu dans</small><span>Time Out Paris</span><span>Gault&amp;Millau</span><span>Paris Zigzag</span><span>Petit Futé</span></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow reveal">Infos pratiques</span><h2 class="reveal d1">Passez nous <em>voir</em></h2></div></div>
+      <div class="grid">
+        <div class="panel reveal">
+          <h3>House of 3 Brothers</h3>
+          <div class="row"><svg><use href="#i-pin"/></svg><div><small>Adresse</small><a href="https://www.google.com/maps/dir/?api=1&destination=25+rue+de+Lancry+75010+Paris" target="_blank" rel="noopener">25 rue de Lancry, 75010 Paris</a></div></div>
+          <div class="row"><svg><use href="#i-metro"/></svg><div><small>Accès</small>Métro Jacques Bonsergent (ligne 5) · Canal Saint-Martin</div></div>
+          <div class="row"><svg><use href="#i-phone"/></svg><div><small>Téléphone</small><a href="tel:+33180061411">+33 1 80 06 14 11</a></div></div>
+          <div class="row"><svg><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:cake@houseofthreebrothers.com">cake@houseofthreebrothers.com</a></div></div>
+          <div class="row"><svg><use href="#i-clock"/></svg><div style="flex:1"><small>Horaires</small>
+            <table class="hours" id="hours">
+              <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
+              <tr data-d="2"><td>Mardi</td><td>15h – 20h</td></tr>
+              <tr data-d="3"><td>Mercredi</td><td>11h – 14h · 16h – 20h</td></tr>
+              <tr data-d="4"><td>Jeudi</td><td>11h – 14h · 16h – 20h</td></tr>
+              <tr data-d="5"><td>Vendredi</td><td>11h – 14h · 16h – 20h</td></tr>
+              <tr data-d="6"><td>Samedi</td><td>10h – 20h</td></tr>
+              <tr data-d="0"><td>Dimanche</td><td>11h – 14h</td></tr>
+            </table>
+            <p class="hint">Horaires indicatifs, à confirmer par téléphone.</p></div></div>
+          <div class="ctas">
+            <a href="tel:+33180061411" class="btn btn-gold"><svg><use href="#i-phone"/></svg> Appeler</a>
+            <a href="mailto:cake@houseofthreebrothers.com?subject=Commande%20de%20g%C3%A2teau" class="btn btn-ghost"><svg><use href="#i-mail"/></svg> Commander par email</a>
+            <a href="https://facebook.com/houseof3brothers" target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-fb"/></svg> Facebook</a>
+            <span class="soon">💬 Commande WhatsApp &amp; Click &amp; Collect — bientôt</span>
+          </div>
+        </div>
+        <div class="map reveal d1">
+          <iframe title="Plan d'accès House of 3 Brothers" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=25+rue+de+Lancry+75010+Paris&z=16&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a href="#top" class="brand"><svg viewBox="0 0 120 120"><use href="#logo"/></svg><span><b>House of 3 Brothers</b><small>Pâtisserie · Paris 10e</small></span></a>
+        <p style="margin-top:1.2rem;max-width:340px">Pâtisserie allemande artisanale. Käsekuchen, Lebkuchen et gâteaux de famille, faits maison rue de Lancry.</p>
+      </div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:+33180061411">+33 1 80 06 14 11</a></li>
+        <li><a href="mailto:cake@houseofthreebrothers.com">cake@houseofthreebrothers.com</a></li>
+        <li><a href="https://facebook.com/houseof3brothers" target="_blank" rel="noopener">Facebook</a></li>
+      </ul></div>
+      <div><h4>Nous trouver</h4><ul>
+        <li>25 rue de Lancry</li><li>75010 Paris</li><li>Métro Jacques Bonsergent</li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> House of 3 Brothers Pâtisserie — Tous droits réservés</span><span>Fait avec amour, à Paris ✦</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="tel:+33180061411"><svg><use href="#i-phone"/></svg> Appeler</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=25+rue+de+Lancry+75010+Paris" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Itinéraire</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerie photo">
+  <button class="x" aria-label="Fermer">✕</button>
+  <button class="pv" aria-label="Photo précédente">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nx" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+(function(){
+  // Fallback image propre (zéro image cassée)
+  function fallback(label){
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43291c"/><stop offset="1" stop-color="#2b1a12"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="400" cy="270" r="90" fill="none" stroke="#e0a85a" stroke-width="2"/><circle cx="400" cy="270" r="78" fill="none" stroke="#e0a85a" stroke-width="1" stroke-dasharray="3 5"/><text x="400" y="300" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="96" fill="#f7efe3">3</text><text x="400" y="430" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#e0a85a">'+label+'</text><text x="400" y="475" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="6" font-size="14" fill="#efe2cf">HOUSE OF 3 BROTHERS</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  function guard(img){
+    var fix=function(){ if(img.dataset.failed) return; img.dataset.failed='1'; img.src=fallback(img.dataset.fb||'Pâtisserie'); };
+    img.addEventListener('error',fix);
+    if(img.complete && img.naturalWidth===0 && img.getAttribute('src')) fix();
+  }
+  document.querySelectorAll('img[data-fb]').forEach(guard);
+
+  // Nav
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger'),mbar=document.getElementById('mbar');
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled',y>40);
+    mbar.classList.toggle('show',y>window.innerHeight*.6);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  burger.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);
+    document.body.style.overflow=o?'hidden':'';
+  });
+  document.querySelectorAll('#links a').forEach(function(a){a.addEventListener('click',function(){
+    nav.classList.remove('open');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';
+  });});
+
+  // Reveal au scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });},{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else els.forEach(function(el){el.classList.add('in');});
+
+  // Parallax léger hero
+  var hb=document.querySelector('.hero-bg');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY; if(y<window.innerHeight) hb.style.transform='translate3d(0,'+(y*.25)+'px,0)';
+    },{passive:true});
+  }
+
+  // Jour courant dans les horaires
+  var row=document.querySelector('#hours tr[data-d="'+new Date().getDay()+'"]');
+  if(row) row.classList.add('today');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Lightbox
+  var items=[].slice.call(document.querySelectorAll('#masonry button')),lb=document.getElementById('lb'),
+      lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),cur=0,last=null;
+  lbImg.addEventListener('error',function(){ lbImg.src=fallback(items[cur].querySelector('img').dataset.fb||'Pâtisserie'); });
+  function show(i){
+    cur=(i+items.length)%items.length;
+    var im=items[cur].querySelector('img');
+    lbImg.src=im.dataset.failed?im.src:im.src.replace(/w=\d+/,'w=1800');
+    lbImg.alt=im.alt;lbCap.textContent=items[cur].dataset.cap;
+  }
+  function open(i){last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus();}
+  function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
+  items.forEach(function(b,i){b.addEventListener('click',function(){open(i);});});
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  lb.querySelector('.nx').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='ArrowRight')show(cur+1);
+  });
+  var sx=0;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50) show(cur+(dx<0?1:-1));
+  });
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(house-of-3-brothers-pa-a72b)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

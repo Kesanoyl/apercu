@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Traiteur des Halles — Traiteur à Lunel | Devis & Réservation</title>
+<meta name="description" content="Le Traiteur des Halles, 53 Rue de l'Artisanat 34400 Lunel. Buffets, cocktails, plateaux repas, mariages. Demande de devis en ligne sans commission.">
+<style>
+:root{--g:#1f3b2d;--g2:#2d5240;--o:#c8963e;--cr:#faf6ef;--t:#2a2a2a;--m:#6b6b6b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--cr);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--g);line-height:1.2}
+a{color:inherit}
+.w{max-width:1080px;margin:auto;padding:0 18px}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Georgia,serif;font-size:1.1rem;color:var(--g);display:block;line-height:1.1}
+.logo small{font-size:.68rem;letter-spacing:.18em;color:var(--o);text-transform:uppercase}
+nav a{margin-left:18px;text-decoration:none;font-size:.92rem;color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;background:var(--o);color:#fff}
+.btn.g{background:var(--g)}.btn.wa{background:#25d366}.btn.l{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--g),var(--g2))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,27,.55),rgba(20,35,27,.85))}
+.hero .w{position:relative;z-index:1;padding-top:50px;padding-bottom:50px}
+.hero h1{color:#fff;font-size:clamp(2rem,7vw,3.4rem);margin:10px 0 14px}
+.hero p{max-width:560px;font-size:1.08rem;opacity:.93}
+.tag{display:inline-block;background:rgba(200,150,62,.9);padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+section{padding:60px 0}
+.st{text-align:center;margin-bottom:30px}.st h2{font-size:clamp(1.6rem,5vw,2.2rem)}.st p{color:var(--m)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.card .im{height:150px;background:linear-gradient(135deg,var(--g2),var(--o))}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.15rem}.card p{color:var(--m);font-size:.92rem;margin:6px 0 12px;flex:1}
+.price{font-weight:700;color:var(--o)}
+.note{font-size:.78rem;color:var(--m);text-align:center;margin-top:14px}
+#devis{background:#fff}
+.box{max-width:680px;margin:auto;background:var(--cr);border-radius:18px;padding:22px;border:1px solid #eadfcd}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:3px;background:#e4dccd}.steps i.on{background:var(--o)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tabs button{padding:12px;border-radius:12px;border:1.5px solid var(--g);background:#fff;color:var(--g);font-weight:600;font-size:.95rem;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:var(--g)}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd2bf;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--o);border-color:var(--o)}
+.err{border-color:#c0392b!important}.em{color:#c0392b;font-size:.8rem;margin-top:4px;display:none}.em.on{display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #ddd2bf;border-radius:12px;padding:12px;cursor:pointer;font-weight:500;margin:0;color:var(--t)}
+.opt input{width:auto}.opt.on{border-color:var(--o);background:#fff8ec}
+.opt span{margin-left:auto;color:var(--o);font-weight:700;font-size:.85rem;white-space:nowrap}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{padding:10px 14px;border-radius:10px;border:1.5px solid #ddd2bf;background:#fff;cursor:pointer;font-size:.92rem}
+.slots button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.cnt{display:flex;align-items:center;gap:10px}.cnt button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--g);background:#fff;font-size:1.4rem;color:var(--g);cursor:pointer}
+.cnt input{text-align:center;max-width:110px;font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.rec{background:#fff;border-radius:12px;padding:16px;border:1px dashed var(--o)}
+.rec div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f0e9dc;font-size:.94rem}
+.rec div b{text-align:right}.rec .tot{font-size:1.05rem;color:var(--g);border:0}
+.send{display:grid;gap:10px;margin-top:16px}
+.ok{text-align:center;padding:20px 0}.ok h3{margin:10px 0}
+.hide{display:none!important}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.info .card{padding:20px}
+.info h3{margin-bottom:8px;font-size:1.1rem}
+footer{background:var(--g);color:#e7e1d4;padding:30px 0 90px;font-size:.88rem;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.1);z-index:30}
+.bar a{padding:11px 4px;text-align:center;text-decoration:none;font-size:.78rem;font-weight:600;color:var(--g)}
+.bar a:nth-child(2){color:#1a9e4b}.bar a:nth-child(3){background:var(--o);color:#fff}
+@media(max-width:720px){nav{display:none}}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top" aria-label="Le Traiteur des Halles">
+<svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f3b2d"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c8963e" stroke-width="1.5"/><path d="M16 38h32" stroke="#c8963e" stroke-width="2.5" stroke-linecap="round"/><path d="M19 37a13 13 0 0 1 26 0" fill="none" stroke="#faf6ef" stroke-width="2.5"/><circle cx="32" cy="22" r="2" fill="#faf6ef"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#c8963e" letter-spacing="1">TDH</text></svg>
+<span><b>Le Traiteur des Halles</b><small>Traiteur · Lunel</small></span></a>
+<nav><a href="#formules">Formules</a><a href="#devis">Devis & réservation</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+<img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="Buffet traiteur" onerror="this.remove()">
+<div class="w">
+<span class="tag">Traiteur à Lunel · près de Montpellier</span>
+<h1>Le goût des Halles,<br>servi à votre table.</h1>
+<p>Buffets, cocktails, plateaux repas, mariages et repas d'entreprise. Demandez votre devis en 1 minute — en direct, sans plateforme, sans commission.</p>
+<div class="cta"><a class="btn" href="#devis">Demander un devis</a><a class="btn l" href="tel:+33467713120">📞 04 67 71 31 20</a></div>
+</div></section>
+
+<section id="formules"><div class="w">
+<div class="st"><h2>Nos formules & prestations</h2><p>Des recettes généreuses, préparées avec des produits frais du marché.</p></div>
+<div class="grid" id="cards"></div>
+<p class="note">Tarifs indicatifs par personne, donnés à titre d'exemple — devis définitif confirmé par Le Traiteur des Halles.</p>
+</div></section>
+
+<section id="devis"><div class="w">
+<div class="st"><h2>Devis & réservation en ligne</h2><p>3 étapes, récapitulatif instantané, envoi direct par WhatsApp ou email.</p></div>
+<div class="box">
+<div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+<div data-s="1">
+<div class="tabs"><button type="button" data-m="traiteur" class="on">🍽️ Prestation traiteur</button><button type="button" data-m="emporter">🥡 Commande à emporter</button></div>
+<label>Choisissez votre formule</label>
+<div class="opts" id="opts"></div>
+<div class="em" id="e-f">Merci de choisir une formule.</div>
+</div>
+
+<div data-s="2" class="hide">
+<label for="date">Date souhaitée</label><input type="date" id="date"><div class="em" id="e-date">Choisissez une date à partir de demain.</div>
+<label>Nombre de convives</label>
+<div class="cnt"><button type="button" id="mn">−</button><input type="number" id="nb" value="20" min="1" max="1000" inputmode="numeric"><button type="button" id="pl">+</button></div>
+<div class="em" id="e-nb">Minimum requis pour cette formule : <span id="minv"></span> personnes.</div>
+<label>Créneau</label><div class="slots" id="slots"></div><div class="em" id="e-sl">Choisissez un créneau.</div>
+<label for="lieu" id="llieu">Lieu de la prestation (ville)</label><input id="lieu" placeholder="Ex : Lunel, Montpellier, Nîmes…">
+</div>
+
+<div data-s="3" class="hide">
+<label for="nom">Nom & prénom</label><input id="nom" autocomplete="name"><div class="em" id="e-nom">Indiquez votre nom.</div>
+<label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="em" id="e-tel">Numéro de téléphone invalide.</div>
+<label for="mail">Email (facultatif)</label><input id="mail" type="email" autocomplete="email"><div class="em" id="e-mail">Email invalide.</div>
+<label for="msg">Précisions (allergies, thème, budget…)</label><textarea id="msg" rows="3"></textarea>
+</div>
+
+<div data-s="4" class="hide">
+<h3 style="margin-bottom:10px">Votre récapitulatif</h3>
+<div class="rec" id="rec"></div>
+<div class="send">
+<a class="btn wa" id="swa" target="_blank" rel="noopener">💬 Envoyer par WhatsApp</a>
+<a class="btn g" id="sml">✉️ Envoyer par email</a>
+<a class="btn l" href="tel:+33467713120">📞 Appeler le traiteur</a>
+</div>
+<p class="note">Aucune commission, aucun intermédiaire : votre demande arrive directement chez Le Traiteur des Halles.</p>
+</div>
+
+<div class="ok hide" id="done"><div style="font-size:2.4rem">✅</div><h3>Demande prête à l'envoi !</h3><p>Validez l'envoi dans WhatsApp ou votre messagerie. Le traiteur vous recontacte pour confirmer.</p><button class="btn l" type="button" id="again" style="margin-top:14px">Nouvelle demande</button></div>
+
+<div class="nav" id="nv"><button class="btn l" type="button" id="prev" style="visibility:hidden">← Retour</button><button class="btn" type="button" id="next">Continuer →</button></div>
+</div></div></section>
+
+<section id="contact"><div class="w">
+<div class="st"><h2>Nous trouver</h2></div>
+<div class="info">
+<div class="card"><h3>📍 Adresse</h3><p>53 Rue de l'Artisanat<br>34400 Lunel</p><a class="btn l" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=53+Rue+de+l'Artisanat+34400+Lunel">Itinéraire</a></div>
+<div class="card"><h3>🕒 Horaires</h3><p>Prestations sur réservation.<br>Horaires d'accueil : merci de nous appeler pour confirmer.</p><p style="font-size:.85rem;color:var(--m);margin-top:8px">Demandes en ligne 24h/24, 7j/7.</p></div>
+<div class="card"><h3>📞 Contact</h3><p>Tél : <a href="tel:+33467713120">04 67 71 31 20</a><br>Email : <a href="mailto:traiteurhalles@aol.com">traiteurhalles@aol.com</a></p><div class="cta" style="margin-top:12px"><a class="btn g" href="tel:+33467713120">Appeler</a><a class="btn wa" target="_blank" rel="noopener" href="tel:+33467713120">WhatsApp</a></div></div>
+</div></div></section>
+
+<footer><div class="w"><b style="font-family:Georgia,serif;font-size:1.1rem;color:#fff">Le Traiteur des Halles</b><br>53 Rue de l'Artisanat, 34400 Lunel · 04 67 71 31 20 · traiteurhalles@aol.com<br><small style="opacity:.7">© 2026 Le Traiteur des Halles — Maquette de démonstration</small></div></footer>
+
+<div class="bar"><a href="tel:+33467713120">📞 Appeler</a><a href="tel:+33467713120" target="_blank" rel="noopener">💬 WhatsApp</a><a href="#devis">📝 Devis</a></div>
+
+<script>
+const TEL='33467713120',MAIL='traiteurhalles@aol.com';
+const F={traiteur:[
+{id:'buffet',n:'Buffet froid & chaud',d:'Entrées, plats mijotés, fromages, desserts. Idéal anniversaires et fêtes de famille.',p:'dès 22 €/pers.',v:22,min:15,img:'photo-1555244162-803834f70033'},
+{id:'cocktail',n:'Cocktail dînatoire',d:'Pièces salées et sucrées, verrines, mini-burgers — pour vos réceptions et inaugurations.',p:'dès 18 €/pers.',v:18,min:20,img:'photo-1530062845289-9109b2c9c868'},
+{id:'mariage',n:'Mariage & grande réception',d:'Menu sur mesure, service, vaisselle et dégustation préalable.',p:'Sur devis',v:0,min:40,img:'photo-1519225421980-715cb0215aed'},
+{id:'entreprise',n:'Repas d\'entreprise & séminaire',d:'Plateaux repas, buffets de travail, petits-déjeuners livrés.',p:'dès 15 €/pers.',v:15,min:8,img:'photo-1504674900247-0877df9cc836'}],
+emporter:[
+{id:'plat',n:'Plats cuisinés du jour',d:'À retirer en boutique, rue de l\'Artisanat.',p:'dès 9 €/pers.',v:9,min:1},
+{id:'plateau',n:'Plateaux apéritifs',d:'Charcuterie, fromages, toasts, feuilletés.',p:'dès 12 €/pers.',v:12,min:4},
+{id:'fete',n:'Menu de fêtes',d:'Menus festifs Noël & Nouvel An, en quantité limitée.',p:'dès 29 €/pers.',v:29,min:2}]};
+const SL={traiteur:['Midi (11h–14h)','Après-midi (15h–18h)','Soirée (19h–23h)'],emporter:['10h–12h','12h–14h','16h–18h','18h–19h30']};
+const $=s=>document.querySelector(s);
+let st={m:'traiteur',f:null,sl:null,step:1};
+
+$('#cards').innerHTML=F.traiteur.map(f=>`<div class="card"><div class="im"><img loading="lazy" src="https://images.unsplash.com/${f.img}?auto=format&fit=crop&w=600&q=60" alt="${f.n}" onerror="this.remove()"></div><div class="b"><h3>${f.n}</h3><p>${f.d}</p><div class="price">${f.p}</div><button class="btn g" style="margin-top:12px" onclick="pick('traiteur','${f.id}')">Choisir</button></div></div>`).join('');
+
+function cur(){return F[st.m].find(x=>x.id===st.f)}
+function renderOpts(){
+ $('#opts').innerHTML=F[st.m].map(f=>`<label class="opt${st.f===f.id?' on':''}"><input type="radio" name="f" value="${f.id}"${st.f===f.id?' checked':''}> ${f.n}<span>${f.p}</span></label>`).join('');
+ document.querySelectorAll('#opts input').forEach(i=>i.onchange=()=>{st.f=i.value;renderOpts();hideE('e-f')});
+ $('#slots').innerHTML=SL[st.m].map(s=>`<button type="button" class="${st.sl===s?'on':''}">${s}</button>`).join('');
+ document.querySelectorAll('#slots button').forEach(b=>b.onclick=()=>{st.sl=b.textContent;renderOpts();hideE('e-sl')});
+ $('#llieu').parentElement;
+ $('#lieu').closest('div').querySelector('#llieu').textContent=st.m==='emporter'?'Retrait / livraison (facultatif)':'Lieu de la prestation (ville)';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.m));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(st.m!==b.dataset.m){st.m=b.dataset.m;st.f=null;st.sl=null;$('#nb').value=st.m==='emporter'?4:20;renderOpts()}});
+function pick(m,id){st.m=m;st.f=id;st.sl=null;renderOpts();go(1);document.getElementById('devis').scrollIntoView({behavior:'smooth'})}
+
+const t=new Date();t.setDate(t.getDate()+1);const minD=t.toISOString().slice(0,10);$('#date').min=minD;
+$('#mn').onclick=()=>{$('#nb').value=Math.max(1,(+$('#nb').value||1)-1)};
+$('#pl').onclick=()=>{$('#nb').value=Math.min(1000,(+$('#nb').value||0)+1)};
+
+function showE(id,el){$('#'+id).classList.add('on');if(el)el.classList.add('err');return false}
+function hideE(id){$('#'+id).classList.remove('on')}
+document.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>i.classList.remove('err')));
+
+function valid(s){
+ document.querySelectorAll('.em').forEach(e=>e.classList.remove('on'));let ok=true;
+ if(s===1&&!st.f)ok=showE('e-f');
+ if(s===2){const d=$('#date').value,n=+$('#nb').value,f=cur();
+  if(!d||d<minD)ok=showE('e-date',$('#date'));
+  if(!n||n<f.min||n>1000){$('#minv').textContent=f.min;ok=showE('e-nb',$('#nb'))}
+  if(!st.sl)ok=showE('e-sl')}
+ if(s===3){const tel=$('#tel').value.replace(/[\s.\-()]/g,''),mail=$('#mail').value.trim();
+  if($('#nom').value.trim().length<2)ok=showE('e-nom',$('#nom'));
+  if(!/^(\+33|0033|0)[1-9]\d{8}$|^\+\d{8,15}$/.test(tel))ok=showE('e-tel',$('#tel'));
+  if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))ok=showE('e-mail',$('#mail'))}
+ return ok}
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function summary(){
+ const f=cur(),n=+$('#nb').value,d=new Date($('#date').value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const est=f.v?`≈ ${(f.v*n).toLocaleString('fr-FR')} € (indicatif)`:'Sur devis';
+ const rows=[['Type',st.m==='traiteur'?'Prestation traiteur':'Commande à emporter'],['Formule',f.n],['Date',d],['Créneau',st.sl],['Convives',n+' pers.'],['Lieu',$('#lieu').value.trim()||'—'],['Nom',$('#nom').value.trim()],['Téléphone',$('#tel').value.trim()],['Email',$('#mail').value.trim()||'—'],['Précisions',$('#msg').value.trim()||'—']];
+ $('#rec').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="tot"><span>Estimation</span><b>${est}</b></div>`;
+ const txt=`Bonjour Le Traiteur des Halles,\nJe souhaite une demande de ${st.m==='traiteur'?'devis traiteur':'commande à emporter'} :\n`+rows.map(r=>`• ${r[0]} : ${r[1]}`).join('\n')+`\n• Estimation : ${est}\nMerci de me recontacter pour confirmer.`;
+ $('#swa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
+ $('#sml').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis – '+f.n+' – '+$('#nom').value.trim())+'&body='+encodeURIComponent(txt);
+}
+function go(s){st.step=s;
+ document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('hide',+e.dataset.s!==s));
+ document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<s));
+ $('#prev').style.visibility=s>1?'visible':'hidden';$('#next').classList.toggle('hide',s===4);
+ $('#done').classList.add('hide');$('#nv').classList.remove('hide');
+ if(s===4)summary()}
+$('#next').onclick=()=>{if(valid(st.step)){go(st.step+1);$('#devis').scrollIntoView({behavior:'smooth'})}};
+$('#prev').onclick=()=>go(st.step-1);
+[$('#swa'),$('#sml')].forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{document.querySelector('[data-s="4"]').classList.add('hide');$('#nv').classList.add('hide');$('#done').classList.remove('hide')},400)));
+$('#again').onclick=()=>{st.f=null;st.sl=null;['date','lieu','nom','tel','mail','msg'].forEach(i=>$('#'+i).value='');renderOpts();go(1)};
+renderOpts();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(le-traiteur-des-halles-221e)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

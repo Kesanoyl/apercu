@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Mouch’ — Coiffeur flottant à Rennes | Réservation en ligne 24/7</title>
+<meta name="description" content="Salon Mouch’, salon de coiffure éco-responsable sur une péniche au cœur de Rennes. Réservez votre rendez-vous en ligne 24/7.">
+<style>
+:root{--rose:#f2dede;--rose2:#ebccd1;--red:#a94442;--green:#dff0d8;--ink:#2b2224;--muted:#7a6a6c;--bg:#fffaf9;--line:#eedcdc;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.3rem;color:var(--red);letter-spacing:.3px}
+.brand small{display:block;font-size:.7rem;color:var(--muted);margin-top:-3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--red);color:#fff}.btn-p:hover{background:#8f3533}
+.btn-o{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn-wa{background:#25D366;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#5a3a3b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(40,20,22,.78))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:48px;padding-top:80px}
+.tag{display:inline-block;background:var(--rose);color:var(--red);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin-bottom:12px}
+.hero p{max-width:560px;opacity:.95;margin-bottom:22px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,5vw,2.2rem);color:var(--red);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:-30px;position:relative;z-index:2}
+.perk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 6px 20px rgba(169,68,66,.07)}
+.perk b{display:block;color:var(--red)}
+.perk span{font-size:.9rem;color:var(--muted)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.svc{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.svc h3{font-size:1rem}.svc p{font-size:.85rem;color:var(--muted)}
+.price{font-weight:800;color:var(--red);white-space:nowrap;text-align:right}
+.price small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:12px;font-style:italic}
+#rdv{background:linear-gradient(180deg,var(--rose),var(--bg))}
+.booker{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(169,68,66,.13);overflow:hidden;max-width:720px;margin:0 auto}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.75rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+.steps div.on{color:var(--red);border-color:var(--red)}
+.steps div.done{color:#3c763d}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{font-size:1.1rem;margin-bottom:14px}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:inherit;color:inherit}
+.opt.sel{border-color:var(--red);background:#fff5f5;box-shadow:0 0 0 3px var(--rose)}
+.opt small{color:var(--muted)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h button{background:var(--rose);border:0;width:38px;height:38px;border-radius:50%;font-size:1.1rem;color:var(--red);cursor:pointer}
+.cal-h button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dn{font-size:.72rem;color:var(--muted);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1;border:0;border-radius:12px;background:var(--bg);font:600 .95rem inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.day:disabled{background:transparent;color:#cdbfc0;cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--red);color:#fff}
+.day.today{outline:1.5px solid var(--red)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slot{padding:11px 0;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 .95rem inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.slot.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.slot:disabled{background:#f6f1f1;color:#c9b9ba;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+input.err{border-color:#d9534f;background:#fff6f6}
+.errmsg{color:#c0392b;font-size:.8rem;min-height:1em;margin-top:3px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem}
+.chk input{width:auto;margin-top:3px}
+.nav-b{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:#fffafa}
+.recap{background:var(--bg);border:1px dashed var(--rose2);border-radius:14px;padding:14px;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;padding:4px 0;gap:10px}
+.recap div span:first-child{color:var(--muted)}
+.ok{text-align:center}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--green);color:#3c763d;display:grid;place-items:center;font-size:2rem;margin:0 auto 10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:14px;margin:16px 0;text-align:left}
+.wa .hd{font-size:.75rem;color:#555;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.bub{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:.88rem;margin-bottom:8px;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#777;font-size:.7rem}
+.bub.later{background:#fff}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{color:var(--red);margin-bottom:8px;font-size:1rem}
+.card p,.card a{font-size:.95rem}
+.card a{display:block;padding:3px 0;text-decoration:none}
+.card a:hover{color:var(--red)}
+.mapbox{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:14px}
+.mapbox iframe{width:100%;height:260px;border:0;display:block}
+footer{background:var(--ink);color:#d9cccd;text-align:center;padding:26px 18px;font-size:.85rem;padding-bottom:90px}
+.fab{position:fixed;bottom:14px;left:14px;right:14px;z-index:30;display:flex;gap:8px}
+.fab .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(min-width:760px){.fab{left:auto;width:340px}footer{padding-bottom:26px}.pane{padding:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Salon Mouch’">
+    <img src="https://www.salonmouch.com/wp-content/uploads/2021/12/Mini-logo-salon-mouch.png" alt="" width="40" height="40" style="object-fit:contain" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+    <span><b>Salon Mouch’</b><small>Coiffeur flottant · Rennes</small></span>
+  </a>
+  <a href="#rdv" class="btn btn-p" style="padding:10px 16px">Prendre RDV</a>
+</div></header>
+<template id="logoSvg"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2dede" stroke="#a94442" stroke-width="1.5"/><path d="M8 26h24l-3 4H11z" fill="#a94442"/><path d="M6 32c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5" stroke="#a94442" fill="none" stroke-width="1.4"/><circle cx="16" cy="13" r="3" fill="none" stroke="#a94442" stroke-width="1.6"/><circle cx="16" cy="21" r="3" fill="none" stroke="#a94442" stroke-width="1.6"/><path d="M18.5 14.5 28 21M18.5 19.5 28 13" stroke="#a94442" stroke-width="1.6" stroke-linecap="round"/></svg></template>
+
+<section class="hero" id="top" style="padding:0">
+  <img src="https://www.salonmouch.com/wp-content/uploads/2026/07/salon-mouch-coiffeur-original-peniche-rennes-1440x1000.webp" alt="La péniche du Salon Mouch’ à Rennes" onerror="this.onerror=null;this.src='https://www.salonmouch.com/wp-content/uploads/2021/12/salon-de-coiffure-tendance-rennes.png';this.addEventListener('error',()=>this.remove())">
+  <div class="wrap">
+    <span class="tag">🌿 Salon éco-responsable sur une péniche</span>
+    <h1>Votre bulle de déconnexion,<br>au cœur de Rennes</h1>
+    <p>Anaïs et son équipe vous proposent coupes, couleurs, balayages et soins personnalisés. Réservez maintenant, même à 23 h, en moins d’une minute.</p>
+    <div class="ctas"><a href="#rdv" class="btn btn-p">📅 Réserver en ligne 24/7</a><a href="#tarifs" class="btn btn-o">Voir les prestations</a></div>
+  </div>
+</section>
+
+<div class="wrap perks">
+  <div class="perk"><b>⏱ RDV 24/7</b><span>Plus besoin d’appeler pendant que l’équipe coiffe.</span></div>
+  <div class="perk"><b>✅ Confirmation immédiate</b><span>Récapitulatif instantané sur WhatsApp.</span></div>
+  <div class="perk"><b>🔔 Rappel la veille</b><span>Moins d’oublis, moins de créneaux perdus.</span></div>
+</div>
+
+<section id="tarifs"><div class="wrap">
+  <h2>Prestations</h2>
+  <p class="sub">Choisissez directement votre prestation pour réserver.</p>
+  <div class="svc-grid" id="svcGrid"></div>
+  <p class="note">* Durées et tarifs indicatifs pour la démonstration — à remplacer par la grille officielle du salon (page « Tarifs » du site actuel).</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 style="text-align:center">Prendre rendez-vous</h2>
+  <p class="sub" style="text-align:center">4 étapes · moins d’une minute · confirmation immédiate</p>
+  <div class="booker">
+    <div class="steps" id="steps"><div>1. Prestation</div><div>2. Date</div><div>3. Heure</div><div>4. Infos</div></div>
+    <div class="pane" data-p="0"><h3>Quelle prestation ?</h3><div id="svcList"></div></div>
+    <div class="pane" data-p="1">
+      <h3>Quel jour ?</h3>
+      <div class="cal-h"><button id="prev" aria-label="Mois précédent">‹</button><b id="mLabel"></b><button id="next" aria-label="Mois suivant">›</button></div>
+      <div class="cal" id="cal"></div>
+      <p class="note">Jours grisés : salon fermé (horaires de démo à ajuster).</p>
+    </div>
+    <div class="pane" data-p="2"><h3 id="slotTitle">Quelle heure ?</h3><div class="slots" id="slots"></div><p class="note" id="slotNote"></p></div>
+    <div class="pane" data-p="3">
+      <h3>Vos coordonnées</h3>
+      <div class="recap" id="recap"></div>
+      <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name"><div class="errmsg" id="e-fn"></div>
+      <label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="errmsg" id="e-ph"></div>
+      <label for="nt">Précisions (longueur, couleur actuelle…)</label><textarea id="nt" rows="2"></textarea>
+      <label class="chk"><input type="checkbox" id="rem" checked> Recevoir un rappel WhatsApp la veille de mon RDV</label>
+    </div>
+    <div class="pane" data-p="4"><div class="ok" id="done"></div></div>
+    <div class="nav-b" id="navb"><button class="btn btn-o" id="back">← Retour</button><button class="btn btn-p" id="go" disabled>Continuer →</button></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">Une péniche baignée de lumière, amarrée au cœur de Rennes.</p>
+  <div class="contact">
+    <div class="card"><h3>📍 Adresse</h3><p><b>Salon Mouch’</b><br>Place du Maréchal Foch<br>35000 Rennes</p><a href="https://www.openstreetmap.org/way/435930612" target="_blank" rel="noopener">→ Voir sur la carte</a></div>
+    <div class="card"><h3>📞 Contact</h3><a href="tel:+33663614353">+33 6 63 61 43 53</a><a href="https://wa.me/33663614353" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@salonmouch.com">hello@salonmouch.com</a></div>
+    <div class="card"><h3>🕘 Horaires</h3><p>Horaires à confirmer auprès du salon.<br><small style="color:var(--muted)">La démo utilise des créneaux d’exemple (mar.–sam.).</small></p></div>
+    <div class="card"><h3>📲 Réseaux</h3><a href="https://instagram.com/lesalonmouch" target="_blank" rel="noopener">Instagram · @lesalonmouch</a><a href="https://facebook.com/SalonMouch" target="_blank" rel="noopener">Facebook · SalonMouch</a><a href="https://www.salonmouch.com/" target="_blank" rel="noopener">salonmouch.com</a></div>
+  </div>
+  <div class="mapbox"><iframe loading="lazy" title="Carte Salon Mouch’" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.6855%2C48.1060%2C-1.6745%2C48.1110&layer=mapnik"></iframe></div>
+</div></section>
+
+<footer>© Salon Mouch’ · Coiffeur flottant à Rennes · Place du Maréchal Foch, 35000 Rennes<br><small>Démo de prise de RDV automatisée 24/7 avec confirmation & rappel WhatsApp</small></footer>
+<div class="fab"><a href="#rdv" class="btn btn-p">📅 Réserver</a><a href="https://wa.me/33663614353" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const SVC=[
+ {n:"Coupe femme",d:"Shampoing, coupe, coiffage",t:60,p:"dès 45 €"},
+ {n:"Coupe homme",d:"Shampoing, coupe, finitions",t:30,p:"dès 28 €"},
+ {n:"Coupe enfant",d:"Moins de 12 ans",t:30,p:"dès 20 €"},
+ {n:"Brushing",d:"Shampoing + mise en forme",t:45,p:"dès 32 €"},
+ {n:"Couleur",d:"Coloration + coupe & coiffage",t:120,p:"dès 75 €"},
+ {n:"Balayage",d:"Éclaircissement naturel + patine",t:150,p:"dès 95 €"},
+ {n:"Soin personnalisé",d:"Diagnostic + soin profond",t:30,p:"dès 25 €"}
+];
+const WA="33663614353",OPEN={2:[9.5,19],3:[9.5,19],4:[9.5,19],5:[9.5,19],6:[9,18]};// démo : mar–sam
+const $=id=>document.getElementById(id),fmtT=m=>`${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}`;
+const dur=t=>t<60?t+" min":(t/60|0)+" h"+(t%60?" "+t%60:"");
+const S={step:0,svc:null,date:null,slot:null};
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const maxDate=new Date(today);maxDate.setDate(maxDate.getDate()+60);
+
+$("svcGrid").innerHTML=SVC.map((s,i)=>`<div class="svc"><div><h3>${s.n}</h3><p>${s.d} · ${dur(s.t)}</p></div><div class="price">${s.p}*<small><a href="#rdv" onclick="pickSvc(${i},true)">Réserver →</a></small></div></div>`).join("");
+$("svcList").innerHTML=SVC.map((s,i)=>`<button class="opt" data-i="${i}" onclick="pickSvc(${i})"><span><b>${s.n}</b><br><small>${s.d} · ⏱ ${dur(s.t)}</small></span><span class="price">${s.p}</span></button>`).join("");
+
+function pickSvc(i,jump){S.svc=i;S.slot=null;document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",+o.dataset.i===i));if(jump){S.step=1;}render();}
+function isOpen(d){return d>=today&&d<=maxDate&&OPEN[d.getDay()];}
+function drawCal(){
+ const y=view.getFullYear(),m=view.getMonth();
+ $("mLabel").textContent=view.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ $("prev").disabled=y===today.getFullYear()&&m===today.getMonth();
+ $("next").disabled=new Date(y,m+1,1)>maxDate;
+ let h=["L","M","M","J","V","S","D"].map(x=>`<div class="dn">${x}</div>`).join("");
+ const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ h+="<div></div>".repeat(off);
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=dt.getTime();
+  h+=`<button class="day${S.date===k?" sel":""}${k===today.getTime()?" today":""}" ${isOpen(dt)&&slotsFor(dt).some(s=>!s.busy)?"":"disabled"} onclick="pickDate(${k})">${d}</button>`;}
+ $("cal").innerHTML=h;
+}
+function seed(n){let x=Math.sin(n)*10000;return x-Math.floor(x);}
+function slotsFor(dt){
+ const o=OPEN[dt.getDay()];if(!o||S.svc===null)return[];
+ const t=SVC[S.svc].t,out=[],now=new Date();
+ for(let m=o[0]*60;m+t<=o[1]*60;m+=30){
+  const st=new Date(dt);st.setMinutes(m);
+  const past=st<=new Date(now.getTime()+60*60000);
+  const busy=past||seed(dt.getTime()/864e5+m)<0.35;// occupation simulée
+  out.push({m,busy});}
+ return out;
+}
+function pickDate(k){S.date=k;S.slot=null;S.step=2;render();}
+function drawSlots(){
+ const dt=new Date(S.date),list=slotsFor(dt);
+ $("slotTitle").textContent="Créneaux du "+dt.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ $("slots").innerHTML=list.map(s=>`<button class="slot${S.slot===s.m?" sel":""}" ${s.busy?"disabled":""} onclick="pickSlot(${s.m})">${fmtT(s.m)}</button>`).join("");
+ const free=list.filter(s=>!s.busy).length;
+ $("slotNote").textContent=`${free} créneau${free>1?"x":""} disponible${free>1?"s":""} · fin estimée selon la durée (${dur(SVC[S.svc].t)}).`;
+}
+function pickSlot(m){S.slot=m;render();}
+function dateStr(){return new Date(S.date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function drawRecap(){const s=SVC[S.svc];
+ $("recap").innerHTML=`<div><span>Prestation</span><b>${s.n}</b></div><div><span>Date</span><b>${dateStr()}</b></div><div><span>Heure</span><b>${fmtT(S.slot)} → ${fmtT(S.slot+s.t)}</b></div><div><span>Tarif</span><b>${s.p}</b></div>`;}
+function normPhone(v){let d=v.replace(/[^\d+]/g,"");if(d.startsWith("+33"))d="0"+d.slice(3);else if(d.startsWith("0033"))d="0"+d.slice(4);return /^0[67]\d{8}$/.test(d)?d:null;}
+function validate(show){
+ const fn=$("fn").value.trim(),ph=normPhone($("ph").value);
+ const okN=fn.length>=2,okP=!!ph;
+ if(show){$("fn").classList.toggle("err",!okN);$("ph").classList.toggle("err",!okP);
+  $("e-fn").textContent=okN?"":"Merci d’indiquer votre nom.";
+  $("e-ph").textContent=okP?"":"Numéro mobile français attendu (06 / 07…).";}
+ return okN&&okP;
+}
+["fn","ph"].forEach(id=>$(id).addEventListener("input",()=>{if($(id).classList.contains("err"))validate(true);$("go").disabled=false;}));
+function esc(t){return t.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));}
+function confirmRdv(){
+ const s=SVC[S.svc],name=$("fn").value.trim(),first=name.split(" ")[0],ph=normPhone($("ph").value),nt=$("nt").value.trim(),rem=$("rem").checked;
+ const ref="MOU-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ const msg=`Bonjour Salon Mouch’, je souhaite confirmer mon RDV :\n• ${s.n} (${dur(s.t)}, ${s.p})\n• ${dateStr()} à ${fmtT(S.slot)}\n• Nom : ${name}\n• Tél : ${ph}${nt?"\n• Note : "+nt:""}\nRéf : ${ref}`;
+ const veille=new Date(S.date);veille.setDate(veille.getDate()-1);
+ $("done").innerHTML=`<div class="ic">✓</div><h3>RDV enregistré, ${esc(first)} !</h3><p style="color:var(--muted);font-size:.9rem">Réf. <b>${ref}</b> · ${s.n} · ${dateStr()} à ${fmtT(S.slot)}</p>
+ <div class="wa"><div class="hd">🟢 <b>Salon Mouch’</b> · aperçu des messages automatiques envoyés au ${esc(ph)}</div>
+ <div class="bub">Bonjour ${esc(first)} 👋 Votre RDV au Salon Mouch’ est confirmé :\n✂️ ${s.n}\n📅 ${dateStr()} à ${fmtT(S.slot)}\n📍 La péniche, Place du Maréchal Foch, Rennes\nRépondez ANNULER si besoin.<small>maintenant ✓✓</small></div>
+ ${rem?`<div class="bub later">🔔 Rappel : demain à ${fmtT(S.slot)}, on vous attend sur la péniche ! Répondez 1 pour confirmer, 2 pour décaler.<small>${veille.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} · 18h00</small></div>`:""}
+ <div class="bub later">Merci pour votre visite ${esc(first)} 💇 Un petit avis Google nous aiderait beaucoup ⭐<small>après la séance</small></div></div>
+ <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Envoyer ma confirmation sur WhatsApp</a>
+ <button class="btn btn-o" style="width:100%;margin-top:10px" onclick="resetB()">Prendre un autre RDV</button>`;
+ S.step=4;render();
+}
+function resetB(){Object.assign(S,{step:0,svc:null,date:null,slot:null});document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));["fn","ph","nt"].forEach(i=>{$(i).value="";$(i).classList.remove("err")});["e-fn","e-ph"].forEach(i=>$(i).textContent="");render();}
+function render(){
+ document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.p===S.step));
+ [...$("steps").children].forEach((d,i)=>{d.className=i===S.step?"on":i<S.step?"done":"";});
+ if(S.step===1)drawCal();if(S.step===2)drawSlots();if(S.step===3)drawRecap();
+ $("navb").style.display=S.step===4?"none":"flex";
+ $("back").style.visibility=S.step===0?"hidden":"visible";
+ const can=[S.svc!==null,S.date!==null,S.slot!==null,true][S.step];
+ $("go").disabled=!can;
+ $("go").textContent=S.step===3?"Confirmer le RDV ✓":"Continuer →";
+}
+$("go").onclick=()=>{
+ if(S.step===3){if(validate(true))confirmRdv();return;}
+ S.step++;render();$("rdv").scrollIntoView({behavior:"smooth"});
+};
+$("back").onclick=()=>{S.step--;render();};
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);drawCal();};
+$("next").onclick=()=>{view.setMonth(view.getMonth()+1);drawCal();};
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(salon-mouch-ee05)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

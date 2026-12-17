@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria du Grand Couvent — Nîmes | Réservation & Traiteur</title>
+<meta name="description" content="Pizzeria du Grand Couvent, 28 Rue du Grand Couvent à Nîmes. Réservez votre table ou demandez un devis traiteur pizza en 1 minute.">
+<style>
+:root{--red:#b3261e;--red2:#8e1c16;--cream:#fbf6ee;--ink:#2a1d17;--muted:#6f625a;--green:#2f6b3a;--gold:#d9a441;--line:#e8ddd0;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:70px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;line-height:1.1;display:block}
+.brand small{color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-wa{background:#25d366;color:#fff}.btn-out{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;font-size:.92rem}
+@media(max-width:720px){nav{display:none}}
+.hero{position:relative;color:#fff;background:#3a1a12}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding:70px 18px 60px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;max-width:640px}
+.hero p{margin:14px 0 24px;max-width:520px;font-size:1.05rem}
+.hero .tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;height:160px;object-fit:cover;display:block;background:linear-gradient(135deg,#e9b98c,#b3261e)}
+.card .in{padding:16px}
+.card h3{font-size:1.08rem;display:flex;justify-content:space-between;gap:8px}
+.price{color:var(--red);white-space:nowrap}
+.card p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--cream);padding:6px;border-radius:999px;max-width:460px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:11px;border-radius:999px;font-weight:700;font-family:inherit;font-size:.95rem;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--red);color:#fff}
+.bk{display:grid;gap:24px;grid-template-columns:1.3fr 1fr}
+@media(max-width:820px){.bk{grid-template-columns:1fr}}
+.f label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red)}
+.f .bad{border-color:var(--red);background:#fff5f4}
+.err{color:var(--red);font-size:.8rem;min-height:1em;margin-top:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink)}
+.chip.on{border-color:var(--red);background:#fdeceb;color:var(--red2)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
+.stepper input{text-align:center;width:90px}
+.recap{background:var(--cream);border:1.5px dashed var(--gold);border-radius:var(--r);padding:20px;align-self:start;position:sticky;top:80px}
+.recap h3{font-family:Georgia,serif;margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.93rem}
+.recap dt{color:var(--muted)}.recap dd{font-weight:600;text-align:right}
+.total{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem}
+.recap .btn{width:100%;margin-top:10px}
+.ok{display:none;background:#eaf5ec;border:1px solid #b6dbbd;color:var(--green);padding:14px;border-radius:10px;margin-top:12px;font-size:.92rem}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info .card{padding:20px}
+.info h3{margin-bottom:6px}
+.info a{color:var(--red);font-weight:700;word-break:break-all}
+footer{background:var(--ink);color:#d9cfc6;text-align:center;padding:26px 18px;font-size:.85rem}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line)}
+.bar a{padding:12px 4px;text-align:center;font-weight:700;font-size:.85rem;text-decoration:none}
+.bar a:nth-child(2){color:#128c4a}.bar a:nth-child(3){background:var(--red);color:#fff}
+@media(min-width:821px){.bar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Pizzeria du Grand Couvent">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#b3261e"/><circle cx="32" cy="32" r="25" fill="none" stroke="#d9a441" stroke-width="1.5"/>
+      <path d="M32 12 L50 44 Q32 52 14 44 Z" fill="#f4c46b" stroke="#fbf6ee" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M17 42 Q32 49 47 42" fill="none" stroke="#a8641f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="3" fill="#b3261e"/><circle cx="37" cy="36" r="3" fill="#b3261e"/><circle cx="26" cy="38" r="2.6" fill="#b3261e"/>
+      <path d="M34 22 q3 -2 4 1" stroke="#2f6b3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span><b>Pizzeria du Grand Couvent</b><small>Nîmes · Pizzas & Traiteur</small></span>
+  </a>
+  <nav><a href="#carte">La carte</a><a href="#reserver">Réserver</a><a href="#infos">Infos</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 28 Rue du Grand Couvent · Nîmes</span>
+    <h1>La pizza du cœur de Nîmes, à table ou chez vous.</h1>
+    <p>Réservez votre table ou demandez un devis traiteur pour vos événements en moins d'une minute — en direct, sans plateforme, sans commission.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#reserver" onclick="setMode('table')">Réserver une table</a>
+      <a class="btn btn-out" style="border-color:#fff;background:transparent;color:#fff" href="#reserver" onclick="setMode('traiteur')">Devis traiteur</a>
+    </div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>Nos spécialités</h2>
+  <p class="sub">Pizzas généreuses, pâte travaillée maison, produits frais.</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=70" alt="Pizza margherita" onerror="this.removeAttribute('src')"><div class="in"><h3>Les classiques <span class="price">dès 10 €</span></h3><p>Margherita, Reine, 4 fromages, Napolitaine…</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=70" alt="Pizza garnie" onerror="this.removeAttribute('src')"><div class="in"><h3>Les gourmandes <span class="price">dès 13 €</span></h3><p>Recettes généreuses du chef, crème ou tomate.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=70" alt="Salle du restaurant" onerror="this.removeAttribute('src')"><div class="in"><h3>Formule midi <span class="price">dès 14 €</span></h3><p>Pizza + boisson + dessert, idéale pour la pause déjeuner.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=700&q=70" alt="Pizzas à partager" onerror="this.removeAttribute('src')"><div class="in"><h3>Traiteur & événements <span class="price">sur devis</span></h3><p>Anniversaires, apéros, entreprises : pizzas à partager livrées ou à emporter.</p></div></div>
+  </div>
+  <p class="note">* Tarifs indicatifs donnés à titre de démonstration — à ajuster avec la carte réelle de la pizzeria.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Réservation & devis en ligne</h2>
+  <p class="sub">Remplissez, vérifiez le récapitulatif, envoyez directement par WhatsApp.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" id="tTable" class="on" onclick="setMode('table')">🍽️ Réserver une table</button>
+    <button type="button" id="tTrait" onclick="setMode('traiteur')">🎉 Devis traiteur</button>
+  </div>
+  <div class="bk">
+    <form class="f" id="form" novalidate onsubmit="return false">
+      <label>Formule / prestation</label>
+      <div class="chips" id="formules"></div>
+      <div class="err" id="e-formule"></div>
+
+      <div class="row">
+        <div><label for="date">Date</label><input type="date" id="date"><div class="err" id="e-date"></div></div>
+        <div><label for="pers">Nombre de convives</label>
+          <div class="stepper"><button type="button" onclick="step(-1)" aria-label="Moins">−</button><input type="number" id="pers" value="2" min="1" inputmode="numeric"><button type="button" onclick="step(1)" aria-label="Plus">+</button></div>
+          <div class="err" id="e-pers"></div></div>
+      </div>
+
+      <label id="lblSlot">Créneau</label>
+      <div class="chips" id="slots"></div>
+      <div class="err" id="e-slot"></div>
+
+      <div id="tOnly" style="display:none">
+        <label for="mode">Retrait ou livraison</label>
+        <select id="mode"><option>À emporter (retrait sur place)</option><option>Livraison sur Nîmes et alentours</option></select>
+        <label for="lieu">Adresse de l'événement (si livraison)</label>
+        <input id="lieu" placeholder="Adresse, ville">
+        <div class="err" id="e-lieu"></div>
+      </div>
+
+      <div class="row">
+        <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="err" id="e-nom"></div></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-tel"></div></div>
+      </div>
+      <label for="mail">Email (facultatif)</label>
+      <input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"><div class="err" id="e-mail"></div>
+      <label for="msg">Précisions (allergies, anniversaire, chaise bébé…)</label>
+      <textarea id="msg" rows="3" placeholder="Facultatif"></textarea>
+    </form>
+
+    <aside class="recap" aria-live="polite">
+      <h3 id="rTitle">Votre réservation</h3>
+      <dl id="rList"></dl>
+      <div class="total"><span id="rTotLbl">Estimation</span><span id="rTot">—</span></div>
+      <button type="button" class="btn btn-wa" id="sendWa" onclick="send('wa')">Envoyer sur WhatsApp</button>
+      <button type="button" class="btn btn-out" onclick="send('mail')">Envoyer par email</button>
+      <div class="ok" id="ok"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="infos"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">En plein centre de Nîmes.</p>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>28 Rue du Grand Couvent<br>30000 Nîmes</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=28+Rue+du+Grand+Couvent+30000+N%C3%AEmes" target="_blank" rel="noopener">Itinéraire Google Maps →</a></p></div>
+    <div class="card"><h3>🕐 Horaires</h3><p>Midi & soir — horaires détaillés à confirmer par téléphone.</p><p style="margin-top:8px"><a href="tel:+33626534605">Appeler pour vérifier →</a></p></div>
+    <div class="card"><h3>📞 Contact</h3><p><a href="tel:+33626534605">+33 6 26 53 46 05</a></p><p><a href="https://wa.me/33626534605" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="mailto:pizzeriadugrandcouvent@gmail.com">pizzeriadugrandcouvent@gmail.com</a></p></div>
+  </div>
+</div></section>
+
+<footer>© <span id="y"></span> Pizzeria du Grand Couvent · 28 Rue du Grand Couvent, 30000 Nîmes · <a href="tel:+33626534605">+33 6 26 53 46 05</a></footer>
+
+<div class="bar"><a href="tel:+33626534605">📞 Appeler</a><a href="https://wa.me/33626534605" target="_blank" rel="noopener">💬 WhatsApp</a><a href="#reserver">Réserver</a></div>
+
+<script>
+const WA='33626534605',EMAIL='pizzeriadugrandcouvent@gmail.com';
+const F={
+  table:[{id:'carte',n:'À la carte',p:null},{id:'midi',n:'Formule midi',p:14},{id:'groupe',n:'Menu groupe (8+)',p:22}],
+  traiteur:[{id:'apero',n:'Apéro pizzas à partager',p:9},{id:'buffet',n:'Buffet pizzas + salades',p:15},{id:'complet',n:'Formule complète + desserts',p:20}]
+};
+const S={
+  table:['12:00','12:30','13:00','13:30','19:00','19:30','20:00','20:30','21:00','21:30'],
+  traiteur:['11:00-12:00','12:00-13:00','18:00-19:00','19:00-20:00','20:00-21:00']
+};
+const st={mode:'table',formule:null,slot:null};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const isoDay=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=isoDay(new Date());
+$('date').min=today;$('date').value=today;$('y').textContent=new Date().getFullYear();
+
+function chips(box,items,key,label){
+  $(box).innerHTML='';
+  items.forEach(it=>{
+    const b=document.createElement('button');b.type='button';b.className='chip'+(st[key]===it.id?' on':'');
+    b.textContent=label(it);b.disabled=!!it.off;
+    b.onclick=()=>{st[key]=it.id;$('e-'+(key==='formule'?'formule':'slot')).textContent='';render();};
+    $(box).appendChild(b);
+  });
+}
+function slotList(){
+  const now=new Date(),isToday=$('date').value===today;
+  const lead=st.mode==='traiteur'?24*60:30; // délai mini en minutes
+  return S[st.mode].map(s=>{
+    const [h,m]=s.slice(0,5).split(':').map(Number);
+    let off=false;
+    if($('date').value){const d=new Date($('date').value+'T'+pad(h)+':'+pad(m));off=(d-now)/60000<lead;}
+    return {id:s,off};
+  });
+}
+function setMode(m){
+  st.mode=m;st.formule=null;st.slot=null;
+  $('tTable').classList.toggle('on',m==='table');$('tTrait').classList.toggle('on',m==='traiteur');
+  $('tOnly').style.display=m==='traiteur'?'block':'none';
+  $('lblSlot').textContent=m==='traiteur'?'Créneau de retrait / livraison':'Heure d\'arrivée';
+  if(m==='traiteur'&&+$('pers').value<10)$('pers').value=10;
+  if(m==='table'&&+$('pers').value>=10)$('pers').value=2;
+  document.querySelectorAll('.err').forEach(e=>e.textContent='');
+  $('ok').style.display='none';
+  render();
+}
+function step(d){const v=Math.max(1,(parseInt($('pers').value)||0)+d);$('pers').value=v;render();}
+function fmtDate(v){if(!v)return'—';const d=new Date(v+'T12:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
+function cur(){return F[st.mode].find(f=>f.id===st.formule);}
+function render(){
+  chips('formules',F[st.mode],'formule',f=>f.n+(f.p?' · '+f.p+' €/pers':''));
+  const sl=slotList();
+  if(st.slot&&sl.find(s=>s.id===st.slot).off)st.slot=null;
+  chips('slots',sl,'slot',s=>s.id);
+  if(sl.every(s=>s.off))$('e-slot').textContent=st.mode==='traiteur'?'Prévoir 24 h à l\'avance : choisissez une autre date.':'Plus de créneau aujourd\'hui : choisissez une autre date.';
+  const f=cur(),n=parseInt($('pers').value)||0;
+  const rows=[['Type',st.mode==='table'?'Table au restaurant':'Traiteur'],['Formule',f?f.n:'—'],['Date',fmtDate($('date').value)],['Créneau',st.slot||'—'],['Convives',n||'—']];
+  if(st.mode==='traiteur')rows.push(['Service',$('mode').value.split(' (')[0]]);
+  rows.push(['Nom',$('nom').value.trim()||'—'],['Tél.',$('tel').value.trim()||'—']);
+  $('rList').innerHTML=rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(String(r[1]))+'</dd>').join('');
+  $('rTitle').textContent=st.mode==='table'?'Votre réservation':'Votre demande de devis';
+  $('rTotLbl').textContent=st.mode==='table'?'Budget indicatif':'Estimation indicative';
+  $('rTot').textContent=f&&f.p&&n?(f.p*n)+' €':(f&&!f.p?'Selon commande':'—');
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function err(id,msg){$('e-'+id).textContent=msg||'';const el=$(id);if(el)el.classList.toggle('bad',!!msg);return !msg;}
+function validate(){
+  let ok=true;const n=parseInt($('pers').value)||0;
+  ok&=err('formule',st.formule?'':'Choisissez une formule.');
+  ok&=err('date',!$('date').value?'Choisissez une date.':($('date').value<today?'Date passée.':''));
+  ok&=err('slot',st.slot?'':'Choisissez un créneau.');
+  let pm='';if(n<1)pm='Au moins 1 personne.';else if(st.mode==='table'&&st.formule==='groupe'&&n<8)pm='Menu groupe : 8 personnes minimum.';else if(st.mode==='table'&&n>40)pm='Au-delà de 40, faites une demande traiteur/privatisation.';else if(st.mode==='traiteur'&&n<10)pm='Traiteur : 10 personnes minimum.';
+  ok&=err('pers',pm);
+  ok&=err('nom',$('nom').value.trim().length<2?'Indiquez votre nom.':'');
+  const t=$('tel').value.replace(/[\s.\-()]/g,'');
+  ok&=err('tel',/^(\+33|0033|0)[1-9]\d{8}$/.test(t)?'':'Numéro invalide (ex : 06 12 34 56 78).');
+  const m=$('mail').value.trim();
+  ok&=err('mail',m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Email invalide.':'');
+  if(st.mode==='traiteur')ok&=err('lieu',$('mode').value.startsWith('Livraison')&&$('lieu').value.trim().length<5?'Indiquez l\'adresse de livraison.':'');
+  else err('lieu','');
+  return !!ok;
+}
+function message(){
+  const f=cur(),n=parseInt($('pers').value);
+  const L=[st.mode==='table'?'🍕 *Réservation de table* — Pizzeria du Grand Couvent':'🎉 *Demande de devis traiteur* — Pizzeria du Grand Couvent','',
+  '• Formule : '+f.n,'• Date : '+fmtDate($('date').value),'• Créneau : '+st.slot,'• Convives : '+n];
+  if(st.mode==='traiteur'){L.push('• Service : '+$('mode').value);if($('lieu').value.trim())L.push('• Adresse : '+$('lieu').value.trim());}
+  if(f.p)L.push('• Estimation indicative : '+(f.p*n)+' €');
+  L.push('','• Nom : '+$('nom').value.trim(),'• Tél : '+$('tel').value.trim());
+  if($('mail').value.trim())L.push('• Email : '+$('mail').value.trim());
+  if($('msg').value.trim())L.push('• Précisions : '+$('msg').value.trim());
+  L.push('','Merci de me confirmer 🙏');
+  return L.join('\n');
+}
+function send(ch){
+  if(!validate()){const e=[...document.querySelectorAll('.err')].find(x=>x.textContent);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const txt=message();
+  if(ch==='wa')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');
+  else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(st.mode==='table'?'Réservation de table':'Demande de devis traiteur')+'&body='+encodeURIComponent(txt.replace(/\*/g,''));
+  $('ok').innerHTML='✅ Demande prête et transmise à '+(ch==='wa'?'WhatsApp':'votre messagerie')+'. La pizzeria vous confirme rapidement au <b>'+esc($('tel').value.trim())+'</b>.';
+  $('ok').style.display='block';
+}
+['date','pers','nom','tel','mail','lieu','msg','mode'].forEach(id=>{$(id).addEventListener('input',()=>{if($('e-'+id))err(id,'');render();});$(id).addEventListener('change',render);});
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(pizzeria-du-grand-couv-6aee)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

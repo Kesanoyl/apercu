@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coiffeur M Comme Marie — Salon de coiffure à Bordeaux | Réservation en ligne</title>
+<meta name="description" content="Coiffeur M Comme Marie, 1 Cours du Chapeau Rouge, 33000 Bordeaux. Réservez votre rendez-vous en ligne 24h/24.">
+<meta name="theme-color" content="#2b2024">
+<style>
+:root{--ink:#2b2024;--ink2:#5b4b50;--rose:#c98b8b;--rose-d:#a96a6c;--gold:#c9a96e;--cream:#faf6f2;--line:#eaded6;--ok:#2e7d5b;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-weight:400;font-size:1.15rem;line-height:1.1}
+.brand small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-d)}
+.navlinks{display:none;gap:22px;font-size:.92rem}
+.navlinks a{text-decoration:none;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s,opacity .2s}
+.btn:hover{background:#000}
+.btn.rose{background:var(--rose-d)}.btn.rose:hover{background:#8f5658}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.wa{background:var(--wa);color:#073b1f}
+.btn.sm{padding:10px 16px;font-size:.85rem}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a2a30,#6e4b52)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .in{position:relative;color:#fff;padding:70px 0 60px}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.08;margin-bottom:14px}
+.hero p{max-width:520px;opacity:.92;margin-bottom:26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px;max-width:560px}
+.perks div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:.78rem;text-align:center}
+.perks strong{display:block;font-size:1rem}
+section{padding:56px 0}
+.kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-d);font-weight:700}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);margin:6px 0 10px}
+.lead{color:var(--ink2);max-width:600px;margin-bottom:26px}
+.note{font-size:.78rem;color:var(--ink2);font-style:italic}
+.menu{display:grid;gap:14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cat h3{font-size:1.25rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.93rem}
+.row:first-of-type{border-top:0}
+.row span.d{color:var(--ink2);font-size:.8rem;white-space:nowrap}
+.row b{white-space:nowrap}
+/* Booking */
+#rdv{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{background:var(--cream);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:760px;margin:0 auto}
+.steps{display:flex;background:var(--ink);color:#fff}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.72rem;opacity:.5;border-bottom:3px solid transparent}
+.steps div i{display:block;font-style:normal;font-weight:700;font-size:.95rem}
+.steps div.on{opacity:1;border-color:var(--gold)}
+.steps div.done{opacity:.85}
+.pane{padding:20px 18px 22px;display:none}
+.pane.on{display:block}
+.pane h3{font-size:1.3rem;margin-bottom:12px}
+.svc{display:grid;gap:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--rose)}
+.opt.sel{border-color:var(--rose-d);background:#fbefee;box-shadow:0 0 0 3px rgba(169,106,108,.15)}
+.opt small{display:block;color:var(--ink2);font-size:.8rem}
+.opt b{white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 66px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day small{display:block;font-size:.7rem;text-transform:uppercase;color:var(--ink2)}
+.day b{display:block;font-size:1.3rem;font-family:Georgia,serif;font-weight:400}
+.day.sel{background:var(--ink);color:#fff;border-color:var(--ink)}.day.sel small{color:#e8d9d2}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 0;font:600 .92rem system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.slot.sel{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
+.slot:disabled{background:#f1ebe7;color:#b5a8a3;text-decoration:line-through;cursor:not-allowed}
+.empty{padding:16px;text-align:center;color:var(--ink2);background:#fff;border-radius:12px;margin-top:14px;font-size:.9rem}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--rose-d)}
+input.bad{border-color:#c0392b}
+.err{color:#c0392b;font-size:.78rem;min-height:1em;margin-top:3px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem;margin-top:14px}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--rose-d)}
+.recap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:.9rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.recap div span:first-child{color:var(--ink2)}
+.recap div span:last-child{font-weight:600;text-align:right}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.okbadge{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:2rem}
+.phone{background:#e5ddd5;border-radius:14px;padding:12px;margin-top:14px}
+.phone .hd{font-size:.75rem;font-weight:700;color:#075e54;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:.84rem;margin:6px 0 6px auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.in{background:#fff;border-radius:10px 10px 10px 2px;margin-left:0}
+.bub time{display:block;text-align:right;font-size:.66rem;color:#667}
+.acts{display:grid;gap:8px;margin-top:16px}
+/* Contact */
+.contact{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:var(--ink2)}
+.card a{color:var(--ink);font-weight:600}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gal div{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#e9d4cf,#c98b8b)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+footer{background:var(--ink);color:#d9cbc6;padding:30px 0 100px;font-size:.82rem;text-align:center}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;padding-bottom:env(safe-area-inset-bottom)}
+.fab .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(min-width:760px){
+ .navlinks{display:flex}.menu{grid-template-columns:1fr 1fr}.contact{grid-template-columns:repeat(3,1fr)}
+ .gal{grid-template-columns:repeat(3,1fr)}.fab{display:none}footer{padding-bottom:30px}.pane{padding:26px 30px 30px}
+ .hero .in{padding:110px 0 90px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Coiffeur M Comme Marie">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+   <circle cx="32" cy="32" r="30" fill="#2b2024"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="#c9a96e" stroke-width="1"/>
+   <path d="M17 44V21l15 16 15-16v23" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+   <g stroke="#c98b8b" stroke-width="1.6" fill="none"><circle cx="27" cy="51" r="2.4"/><circle cx="37" cy="51" r="2.4"/><path d="M28.8 49.4 36 43M35.2 49.4 28 43"/></g>
+  </svg>
+  <span><b>M Comme Marie</b><small>Coiffeur · Bordeaux</small></span>
+ </a>
+ <nav class="navlinks"><a href="#tarifs">Prestations</a><a href="#rdv">Rendez-vous</a><a href="#contact">Contact</a></nav>
+ <a href="#rdv" class="btn sm rose">Réserver</a>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap in">
+  <span class="tag">Salon de coiffure · Bordeaux centre</span>
+  <h1>Coiffeur<br>M Comme Marie</h1>
+  <p>Coupe, couleur, brushing et soins au 1 Cours du Chapeau Rouge. Réservez votre créneau en ligne en 1 minute, 24h/24 — confirmation immédiate et rappel WhatsApp la veille.</p>
+  <div class="cta"><a href="#rdv" class="btn rose">Prendre rendez-vous</a><a href="tel:+33556817298" class="btn ghost">05 56 81 72 98</a></div>
+  <div class="perks"><div><strong>24/7</strong>Réservation</div><div><strong>1 min</strong>Pour réserver</div><div><strong>Rappel</strong>WhatsApp J-1</div></div>
+ </div>
+</section>
+
+<section id="tarifs"><div class="wrap">
+ <span class="kicker">Carte du salon</span>
+ <h2>Prestations &amp; tarifs</h2>
+ <p class="lead">Durées et prix affichés clairement, pour choisir sereinement. <span class="note">Tarifs indicatifs de démonstration — à remplacer par la grille officielle du salon.</span></p>
+ <div class="menu" id="menu"></div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+ <div style="text-align:center"><span class="kicker">Réservation en ligne</span><h2>Votre rendez-vous en 4 étapes</h2><p class="lead" style="margin:0 auto 26px">Plus besoin d'appeler pendant que le salon est occupé : choisissez, réservez, c'est confirmé.</p></div>
+ <div class="bk">
+  <div class="steps" id="steps"><div class="on"><i>1</i>Prestation</div><div><i>2</i>Date</div><div><i>3</i>Créneau</div><div><i>4</i>Coordonnées</div></div>
+
+  <div class="pane on" data-p="1">
+   <h3>Choisissez votre prestation</h3>
+   <div class="svc" id="svcList"></div>
+   <div class="nav2"><span></span><button class="btn" id="n1" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="pane" data-p="2">
+   <h3>Choisissez une date</h3>
+   <div class="days" id="days"></div>
+   <p class="note" style="margin-top:6px">Jours de fermeture grisés (démo : dimanche &amp; lundi — à ajuster selon les horaires réels).</p>
+   <div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n2" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="pane" data-p="3">
+   <h3>Choisissez un horaire</h3>
+   <p id="dayLbl" style="color:var(--ink2);font-size:.9rem"></p>
+   <div class="slots" id="slots"></div>
+   <div class="nav2"><button class="btn ghost" data-back>← Retour</button><button class="btn" id="n3" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="pane" data-p="4">
+   <h3>Vos coordonnées</h3>
+   <div class="recap" id="recap1"></div>
+   <form id="form" novalidate>
+    <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" placeholder="Ex. Camille Martin"><div class="err" id="e-fn"></div>
+    <label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-ph"></div>
+    <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Longueur, couleur souhaitée…"></textarea>
+    <label class="chk"><input type="checkbox" id="cg" checked> Je souhaite recevoir la confirmation et un rappel WhatsApp la veille de mon rendez-vous.</label>
+    <div class="nav2"><button type="button" class="btn ghost" data-back>← Retour</button><button class="btn rose" type="submit">Confirmer le RDV</button></div>
+   </form>
+  </div>
+
+  <div class="pane" data-p="5">
+   <div class="okbadge">✓</div>
+   <h3 style="text-align:center">Rendez-vous confirmé !</h3>
+   <p style="text-align:center;color:var(--ink2);font-size:.9rem">Réf. <b id="ref"></b> — un créneau bloqué, zéro appel manqué.</p>
+   <div class="recap" id="recap2"></div>
+   <div class="phone"><div class="hd">● WhatsApp — M Comme Marie <span style="font-weight:400;color:#667">(aperçu simulé)</span></div><div id="msgs"></div></div>
+   <div class="acts">
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener">Envoyer la confirmation au salon sur WhatsApp</a>
+    <button class="btn ghost" id="icsBtn">Ajouter à mon agenda (.ics)</button>
+    <button class="btn" id="again" style="background:transparent;color:var(--ink2)">Prendre un autre rendez-vous</button>
+   </div>
+  </div>
+ </div>
+ <p class="note" style="text-align:center;margin-top:12px">Démo : disponibilités simulées. En production, l'agenda est synchronisé avec le salon et les rappels partent automatiquement.</p>
+</div></section>
+
+<section><div class="wrap">
+ <span class="kicker">L'univers du salon</span><h2>Une parenthèse beauté en plein Bordeaux</h2>
+ <div class="gal">
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=70" alt="Coiffure en salon" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=70" alt="Coloration" onerror="this.remove()"></div>
+  <div><img loading="lazy" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=70" alt="Brushing" onerror="this.remove()"></div>
+ </div>
+</div></section>
+
+<section id="contact" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+ <span class="kicker">Infos pratiques</span><h2>Nous trouver</h2>
+ <div class="contact">
+  <div class="card"><h3>Adresse</h3><p>Coiffeur M Comme Marie<br>1 Cours du Chapeau Rouge<br>33000 Bordeaux</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=1+Cours+du+Chapeau+Rouge+33000+Bordeaux" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+  <div class="card"><h3>Contact</h3><p>Tél. : <a href="tel:+33556817298">+33 5 56 81 72 98</a><br>WhatsApp : <a href="tel:+33556817298" target="_blank" rel="noopener">écrire au salon</a><br>Email : <a href="mailto:marie.beausse@gmail.com">marie.beausse@gmail.com</a></p></div>
+  <div class="card"><h3>Horaires</h3><p>Horaires d'ouverture à confirmer auprès du salon par téléphone.<br><span class="note">La réservation en ligne, elle, est ouverte 24h/24, 7j/7.</span></p></div>
+ </div>
+</div></section>
+
+<footer>
+ <p><b style="color:#fff">Coiffeur M Comme Marie</b> · 1 Cours du Chapeau Rouge, 33000 Bordeaux · <a href="tel:+33556817298">05 56 81 72 98</a></p>
+ <p style="margin-top:6px;opacity:.7">© <span id="yr"></span> M Comme Marie — Maquette de démonstration</p>
+</footer>
+
+<div class="fab"><a href="tel:+33556817298" class="btn ghost" style="background:#fff">Appeler</a><a href="#rdv" class="btn rose">Réserver en ligne</a></div>
+
+<script>
+const SALON_WA='33556817298';
+const SVC=[
+ {c:'Femme',i:'✂',items:[['Coupe + brushing',60,45],['Brushing',30,28],['Coupe enfant (-12 ans)',30,20]]},
+ {c:'Homme',i:'✂',items:[['Coupe homme',30,25],['Coupe + barbe',45,35]]},
+ {c:'Couleur',i:'✦',items:[['Couleur + brushing',90,65],['Balayage + brushing',150,110],['Mèches + brushing',120,90]]},
+ {c:'Soins & coiffage',i:'❀',items:[['Soin profond + brushing',45,40],['Chignon / coiffure événement',60,55]]}
+];
+const ALL=SVC.flatMap(c=>c.items.map(x=>({cat:c.c,n:x[0],d:x[1],p:x[2]})));
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const fmtD=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):''):m+' min';
+const fmtT=m=>pad(Math.floor(m/60))+'h'+pad(m%60);
+const DN=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const longDate=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+$('#yr').textContent=new Date().getFullYear();
+
+// Carte des prestations
+$('#menu').innerHTML=SVC.map(c=>`<div class="cat"><h3><span style="color:var(--rose-d)">${c.i}</span>${c.c}</h3>${c.items.map(x=>`<div class="row"><span>${x[0]} <span class="d">· ${fmtD(x[1])}</span></span><b>${x[2]} €</b></div>`).join('')}</div>`).join('');
+
+const S={svc:null,day:null,slot:null,step:1};
+function go(n){
+ S.step=n;
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));
+ document.querySelectorAll('#steps div').forEach((d,i)=>{d.classList.toggle('on',i+1===n);d.classList.toggle('done',i+1<n)});
+ const bk=$('.bk').getBoundingClientRect().top;if(bk<0||bk>innerHeight*.6)$('.bk').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(S.step-1));
+
+// Étape 1
+$('#svcList').innerHTML=ALL.map((s,i)=>`<button type="button" class="opt" data-i="${i}"><span><strong>${s.n}</strong><small>${s.cat} · ${fmtD(s.d)}</small></span><b>${s.p} €</b></button>`).join('');
+$('#svcList').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');
+ S.svc=ALL[+b.dataset.i];S.slot=null;$('#n1').disabled=false;};
+$('#n1').onclick=()=>{renderDays();go(2)};
+
+// Étape 2 — 21 prochains jours, fermé dim./lun. (démo)
+const CLOSED=[0,1],OPEN=9*60,CLOSE=19*60,STEP=30;
+function slotsFor(day){
+ const now=new Date(),isToday=day.toDateString()===now.toDateString(),nowMin=now.getHours()*60+now.getMinutes()+60;
+ const seed=day.getDate()*31+day.getMonth()*7,res=[];
+ for(let m=OPEN;m+S.svc.d<=CLOSE;m+=STEP){
+  if(m>=12*60+30&&m<13*60+30)continue; // pause déjeuner
+  const taken=((seed+m*13)%11)<4; // occupation simulée
+  res.push({m,ok:!taken&&!(isToday&&m<nowMin)&&!(m<13*60+30&&m+S.svc.d>12*60+30)});
+ }
+ return res;
+}
+function renderDays(){
+ const t=new Date();t.setHours(0,0,0,0);let h='';
+ for(let i=0;i<21;i++){const d=new Date(t);d.setDate(t.getDate()+i);
+  const closed=CLOSED.includes(d.getDay())||!slotsFor(d).some(s=>s.ok);
+  const sel=S.day&&d.getTime()===S.day.getTime();
+  h+=`<button type="button" class="day${sel?' sel':''}" data-t="${d.getTime()}" ${closed?'disabled':''}><small>${i===0?'auj.':DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`;}
+ $('#days').innerHTML=h;
+ if(S.day&&!document.querySelector('.day.sel')){S.day=null}
+ $('#n2').disabled=!S.day;
+}
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;
+ document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ S.day=new Date(+b.dataset.t);S.slot=null;$('#n2').disabled=false;};
+$('#n2').onclick=()=>{renderSlots();go(3)};
+
+// Étape 3
+function renderSlots(){
+ $('#dayLbl').textContent=`${longDate(S.day)} · ${S.svc.n} (${fmtD(S.svc.d)})`;
+ const sl=slotsFor(S.day);
+ $('#slots').innerHTML=sl.some(s=>s.ok)?sl.map(s=>`<button type="button" class="slot${S.slot===s.m?' sel':''}" data-m="${s.m}" ${s.ok?'':'disabled'}>${fmtT(s.m)}</button>`).join(''):'';
+ if(!sl.some(s=>s.ok))$('#slots').outerHTML;
+ $('#n3').disabled=S.slot==null;
+}
+$('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;
+ document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ S.slot=+b.dataset.m;$('#n3').disabled=false;};
+$('#n3').onclick=()=>{$('#recap1').innerHTML=recap();go(4)};
+
+function recap(extra){
+ const r=[['Prestation',S.svc.n],['Durée',fmtD(S.svc.d)],['Date',longDate(S.day)],['Heure',fmtT(S.slot)+' – '+fmtT(S.slot+S.svc.d)],['Tarif',S.svc.p+' €'],...(extra||[]),['Lieu','1 Cours du Chapeau Rouge, Bordeaux']];
+ return r.map(x=>`<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join('');
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Étape 4 — validation
+function normPhone(v){let d=v.replace(/[^\d+]/g,'');if(d.startsWith('+33'))d='0'+d.slice(3);else if(d.startsWith('0033'))d='0'+d.slice(4);return d}
+function validate(){
+ let ok=true;const fn=$('#fn'),ph=$('#ph');
+ const vn=fn.value.trim().length>=2;fn.classList.toggle('bad',!vn);$('#e-fn').textContent=vn?'':'Merci d\'indiquer votre nom.';
+ const p=normPhone(ph.value),vp=/^0[1-9]\d{8}$/.test(p);ph.classList.toggle('bad',!vp);$('#e-ph').textContent=vp?'':'Numéro invalide (10 chiffres, ex. 06 12 34 56 78).';
+ return vn&&vp;
+}
+['fn','ph'].forEach(id=>$('#'+id).addEventListener('input',()=>{if($('#'+id).classList.contains('bad'))validate()}));
+$('#form').onsubmit=e=>{e.preventDefault();if(!validate())return;
+ const name=$('#fn').value.trim(),p=normPhone($('#ph').value),pf=p.replace(/(\d{2})(?=\d)/g,'$1 '),note=$('#nt').value.trim();
+ const ref='MCM-'+Date.now().toString(36).slice(-5).toUpperCase();
+ $('#ref').textContent=ref;
+ $('#recap2').innerHTML=recap([['Client',name],['Mobile',pf]]);
+ const first=name.split(' ')[0],dl=longDate(S.day),h=fmtT(S.slot),wa=$('#cg').checked;
+ const veille=new Date(S.day);veille.setDate(veille.getDate()-1);
+ $('#msgs').innerHTML=wa?`<div class="bub in">Bonjour ${esc(first)} 👋 Votre RDV chez M Comme Marie est confirmé :\n✂ ${esc(S.svc.n)}\n📅 ${dl} à ${h}\n📍 1 Cours du Chapeau Rouge, Bordeaux\nRéf. ${ref}<time>maintenant</time></div><div class="bub in">⏰ Rappel : c'est demain à ${h} ! Répondez 1 pour confirmer, 2 pour déplacer votre RDV.<time>${longDate(veille)} · 18h00</time></div><div class="bub">1 ✅<time>${longDate(veille)} · 18h02</time></div>`:`<div class="bub in">Rappels WhatsApp désactivés à votre demande. Pensez à noter votre RDV : ${dl} à ${h}.<time>maintenant</time></div>`;
+ const msg=`Bonjour, je confirme mon rendez-vous chez M Comme Marie :\n- Prestation : ${S.svc.n} (${fmtD(S.svc.d)}, ${S.svc.p} €)\n- Date : ${dl} à ${h}\n- Nom : ${name}\n- Tél : ${pf}${note?'\n- Note : '+note:''}\nRéf. ${ref}`;
+ $('#waBtn').href='https://wa.me/'+SALON_WA+'?text='+encodeURIComponent(msg);
+ S.ics={name,ref,note};
+ go(5);
+};
+
+// .ics
+$('#icsBtn').onclick=()=>{
+ const st=new Date(S.day);st.setMinutes(S.slot);const en=new Date(st.getTime()+S.svc.d*60000);
+ const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MCommeMarie//RDV//FR','BEGIN:VEVENT','UID:'+S.ics.ref+'@mcommemarie','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),
+  'SUMMARY:'+S.svc.n+' - M Comme Marie','LOCATION:1 Cours du Chapeau Rouge\\, 33000 Bordeaux','DESCRIPTION:Réf. '+S.ics.ref+' - Tél. salon +33 5 56 81 72 98',
+  'BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Rappel RDV coiffeur','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rdv-m-comme-marie.ics';document.body.appendChild(a);a.click();a.remove();
+};
+
+$('#again').onclick=()=>{S.svc=S.day=S.slot=null;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));$('#n1').disabled=true;$('#form').reset();go(1)};
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(coiffeur-m-comme-marie-35be)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pâtisserie Francin · Assistant 24/7 & Click & Collect (démo)</title>
+<meta name="description" content="Démo : assistant WhatsApp/IA, commande express et relance d'avis Google pour la Pâtisserie Francin à Nîmes.">
+<style>
+:root{--co:#f2644f;--or:#ea9f28;--sa:#bdd1ba;--ta:#ada991;--ink:#2f2a26;--mu:#6f6860;--bg:#fbf8f3;--card:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee4d8}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.68rem;color:var(--mu);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn-co{background:var(--co);color:#fff}.btn-wa{background:#25d366;color:#fff}.btn-out{background:#fff;border:1.5px solid var(--co);color:var(--co)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;gap:22px;padding:28px 0 18px}
+.badge{display:inline-block;background:var(--sa);color:#2c4a2b;font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.5px}
+.hero h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:12px 0}
+.hero h1 em{color:var(--co);font-style:normal}
+.hero p{color:var(--mu)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--co),var(--or))}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:34px 0}
+.sec-t{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
+.sec-s{color:var(--mu);margin-bottom:20px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px rgba(60,40,20,.06);border:1px solid #f0e7dc}
+.stat b{font-size:2rem;color:var(--co);font-family:Georgia,serif;display:block}
+.stat span{color:var(--mu);font-size:.92rem}
+label{font-size:.85rem;font-weight:600;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #e4d9cc;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or)}
+.err{color:#c0392b;font-size:.8rem;min-height:1em;margin-top:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recap{background:#fff7ec;border:1.5px dashed var(--or);border-radius:12px;padding:16px;margin-top:16px;display:none}
+.recap.show{display:block}
+.recap ul{list-style:none;margin:8px 0 14px}.recap li{padding:3px 0;font-size:.93rem}
+.steps{display:flex;gap:6px;margin-bottom:6px}.steps i{flex:1;height:5px;border-radius:5px;background:#eadfd2}.steps i.on{background:var(--co)}
+.range-out{font-weight:700;color:var(--co)}
+.saving{background:linear-gradient(135deg,var(--co),var(--or));color:#fff;border-radius:var(--r);padding:20px;margin-top:14px}
+.saving b{font-size:2.2rem;font-family:Georgia,serif}
+.review-msg{background:#dcf8c6;border-radius:12px 12px 2px 12px;padding:12px 14px;font-size:.92rem;max-width:92%;margin-left:auto;white-space:pre-line}
+.stars{font-size:1.6rem;letter-spacing:4px;color:var(--or)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal div{aspect-ratio:1;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--sa),var(--ta))}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+footer{background:var(--ink);color:#e9e2d8;padding:30px 0 100px;font-size:.92rem}
+footer a{color:#fff}footer .grid>div{line-height:1.8}
+/* Chat widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--co);border:0;box-shadow:0 8px 24px rgba(242,100,79,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fab .dot{position:absolute;top:6px;right:6px;width:14px;height:14px;background:#25d366;border:2px solid #fff;border-radius:50%}
+#chat{position:fixed;z-index:60;inset:auto 0 0 0;height:88vh;background:#efe7dd;border-radius:18px 18px 0 0;display:none;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+#chat.open{display:flex}
+.ch-h{background:var(--co);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;border-radius:18px 18px 0 0}
+.ch-h .av{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ch-h b{display:block}.ch-h small{opacity:.9;font-size:.75rem}
+.ch-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.92rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m.bot{background:#fff;border-top-left-radius:2px}.m.me{background:#dcf8c6;margin-left:auto;border-top-right-radius:2px}
+.m a{color:var(--co);font-weight:600}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#f7f1ea;border-top:1px solid #e4d9cc}
+#chips button{flex:0 0 auto;border:1.5px solid var(--co);background:#fff;color:var(--co);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:600;cursor:pointer}
+.ch-f{display:flex;gap:8px;padding:10px;background:#f7f1ea}
+.ch-f input{border-radius:999px}
+.ch-f button{border:0;background:var(--co);color:#fff;border-radius:50%;width:46px;flex:0 0 46px;cursor:pointer;font-size:1.1rem}
+.demo-tag{background:var(--ink);color:#fff;text-align:center;font-size:.78rem;padding:6px 10px}
+@media(min-width:760px){
+ .hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:50px 0 30px}
+ .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+ #chat{inset:auto 20px 90px auto;width:380px;height:600px;border-radius:18px}
+}
+</style>
+</head>
+<body>
+<div class="demo-tag">Démo pour la Pâtisserie Francin : assistant et commande express à ajouter à votre site actuel</div>
+<header><div class="wrap nav">
+ <a class="brand" href="#top" aria-label="Pâtisserie Francin">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#f2644f" stroke-width="3"/><path d="M16 38h32l-3 12H19z" fill="#ea9f28"/><path d="M14 38c0-9 8-15 18-15s18 6 18 15z" fill="#f2644f"/><circle cx="32" cy="18" r="4" fill="#c0392b"/><path d="M32 14c1-3 4-4 6-3" stroke="#6a8f66" stroke-width="2" fill="none"/><text x="32" y="47" text-anchor="middle" font-family="Georgia" font-size="9" fill="#fff" font-weight="bold">F</text></svg>
+  <span><b>Francin</b><small>Pâtisserie · Nîmes</small></span>
+ </a>
+ <a class="btn btn-co" href="#commande" style="padding:10px 16px">Commander</a>
+</div></header>
+
+<main id="top" class="wrap">
+ <div class="hero">
+  <div>
+   <span class="badge">🤖 ASSISTANT 24/7 · WHATSAPP · AVIS GOOGLE</span>
+   <h1>Vos clients ont leur réponse <em>tout de suite</em>, même quand la boutique est fermée.</h1>
+   <p>Horaires, carte de Noël, pièces montées, commandes… L'assistant répond aux questions qui reviennent tout le temps, prend la commande et l'envoie sur votre WhatsApp. Vous ne répondez plus 20 fois par jour aux mêmes questions.</p>
+   <div class="cta">
+    <button class="btn btn-co" onclick="openChat()">💬 Tester l'assistant</button>
+    <a class="btn btn-out" href="#commande">Commande express</a>
+   </div>
+  </div>
+  <div class="hero-img"><img src="https://www.patisseriefrancin.fr/wp-content/themes/francin/images/produits/francin_patisserie_gateaux.jpg" alt="Gâteaux de la Pâtisserie Francin" onerror="this.remove()"></div>
+ </div>
+
+ <section id="gain">
+  <h2 class="sec-t">Le temps que vous gagnez</h2>
+  <p class="sec-s">Ce que l'automatisation vous enlève de la journée, à vous et à votre équipe.</p>
+  <div class="grid g3">
+   <div class="card stat"><b>-80 %</b><span>d'appels pour « vous êtes ouverts ? », « où êtes-vous ? », « c'est quoi la carte de Noël ? »</span></div>
+   <div class="card stat"><b>24h/24</b><span>pour prendre les commandes, même le lundi (jour de fermeture) et la nuit</span></div>
+   <div class="card stat"><b>×3</b><span>d'avis Google grâce à une relance WhatsApp automatique après chaque retrait</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Calculez votre gain</h3>
+   <label for="q">Appels / messages répétitifs par jour : <span class="range-out" id="qv">15</span></label>
+   <input type="range" id="q" min="3" max="60" value="15">
+   <label for="t">Minutes par réponse : <span class="range-out" id="tv">3</span></label>
+   <input type="range" id="t" min="1" max="8" value="3">
+   <div class="saving">Environ <b id="hrs">0</b> heures gagnées par mois<br><small id="hrs2"></small></div>
+  </div>
+ </section>
+
+ <section id="commande">
+  <h2 class="sec-t">Commande express · Click & Collect</h2>
+  <p class="sec-s">Le client choisit, le créneau est vérifié selon vos horaires, et la commande arrive sur votre WhatsApp, déjà rédigée.</p>
+  <form class="card" id="f" novalidate>
+   <div class="steps"><i class="on"></i><i id="s2"></i><i id="s3"></i></div>
+   <label for="prod">Produit</label>
+   <select id="prod">
+    <option value="">Choisir…</option>
+    <option>Bûche de Noël (carte de Noël)</option>
+    <option>Entremets / gâteau à partager</option>
+    <option>Assortiment de pâtisseries individuelles</option>
+    <option>Viennoiseries</option>
+    <option data-delay="15">Pièce montée en choux</option>
+    <option>Autre (préciser en remarque)</option>
+   </select><div class="err" id="e-prod"></div>
+   <div class="row">
+    <div><label for="qty">Parts / quantité</label><input id="qty" type="number" min="1" max="200" value="6" inputmode="numeric"><div class="err" id="e-qty"></div></div>
+    <div><label for="date">Date de retrait</label><input id="date" type="date"><div class="err" id="e-date"></div></div>
+   </div>
+   <label for="slot">Créneau de retrait</label>
+   <select id="slot" disabled><option value="">Choisissez d'abord une date</option></select><div class="err" id="e-slot"></div>
+   <div class="row">
+    <div><label for="name">Nom</label><input id="name" autocomplete="name" placeholder="Votre nom"><div class="err" id="e-name"></div></div>
+    <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="e-tel"></div></div>
+   </div>
+   <label for="note">Remarque (inscription, allergie…)</label>
+   <textarea id="note" rows="2" placeholder="Ex : « Joyeux anniversaire Léa »"></textarea>
+   <button class="btn btn-co" type="submit" style="width:100%;margin-top:16px">Voir le récapitulatif</button>
+   <div class="recap" id="recap">
+    <b>✅ Récapitulatif de la commande</b>
+    <ul id="rl"></ul>
+    <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" style="width:100%">Envoyer sur WhatsApp</a>
+    <a class="btn btn-out" href="tel:+33466760420" style="width:100%;margin-top:8px">📞 Ou appeler le 04 66 76 04 20</a>
+   </div>
+  </form>
+ </section>
+
+ <section id="avis">
+  <h2 class="sec-t">Relance automatique des avis Google</h2>
+  <p class="sec-s">2 heures après le retrait, le client reçoit ce message. Les clients contents laissent leur avis, et les remarques négatives vous arrivent en privé.</p>
+  <div class="grid g2">
+   <div class="card" style="background:#efe7dd">
+    <div class="review-msg" id="rmsg"></div>
+    <p style="font-size:.75rem;color:var(--mu);margin-top:8px;text-align:right">Envoyé automatiquement ✓✓</p>
+   </div>
+   <div class="card">
+    <h3>Ce que voit le client</h3>
+    <p style="color:var(--mu);font-size:.9rem;margin:6px 0 10px">Il touche une note (essayez) :</p>
+    <div class="stars" id="stars" role="group" aria-label="Note"></div>
+    <p id="rres" style="margin-top:10px;font-size:.92rem;min-height:3em"></p>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2 class="sec-t">Les gourmandises Francin</h2>
+  <div class="gal">
+   <div><img loading="lazy" src="https://www.patisseriefrancin.fr/wp-content/themes/francin/images/mobile-slider/mobile-slide-1.jpg" alt="Pâtisserie Francin" onerror="this.remove()"></div>
+   <div><img loading="lazy" src="https://www.patisseriefrancin.fr/wp-content/themes/francin/images/mobile-slider/mobile-slide-2.jpg" alt="Pâtisserie Francin" onerror="this.remove()"></div>
+   <div><img loading="lazy" src="https://www.patisseriefrancin.fr/wp-content/themes/francin/images/produits/gateaux_francin_patisserie.jpg" alt="Gâteaux Francin" onerror="this.remove()"></div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap grid g3">
+ <div><b style="font-family:Georgia;font-size:1.2rem">Pâtisserie Francin</b><br>Le spécialiste de la pâtisserie à Nîmes<br><img src="https://www.patisseriefrancin.fr/wp-content/themes/francin/images/logo-maitre-artisan.svg" alt="Maître Artisan" height="48" style="margin-top:8px;background:#fff;border-radius:8px;padding:4px" onerror="this.remove()"></div>
+ <div>📍 25 rue de la République, 30900 Nîmes<br>📞 <a href="tel:+33466760420">04 66 76 04 20</a><br>✉️ <a href="mailto:contact@patisseriefrancin.fr">contact@patisseriefrancin.fr</a></div>
+ <div>🕒 Mar.–sam. 7h30–12h30 / 15h–19h<br>Dim. 7h–13h · Fermé le lundi<br><a href="https://www.instagram.com/patisseriefrancin" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/patisseriefrancin" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.patisseriefrancin.fr/" target="_blank" rel="noopener">Site actuel</a></div>
+</div></footer>
+
+<button id="fab" onclick="openChat()" aria-label="Ouvrir l'assistant"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg><span class="dot"></span></button>
+
+<div id="chat" role="dialog" aria-label="Assistant Pâtisserie Francin">
+ <div class="ch-h"><div class="av"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M16 38h32l-3 12H19z" fill="#ea9f28"/><path d="M14 38c0-9 8-15 18-15s18 6 18 15z" fill="#f2644f"/><circle cx="32" cy="18" r="4" fill="#c0392b"/></svg></div><div><b>Assistant Francin</b><small id="stat">● répond en quelques secondes</small></div><button onclick="closeChat()" aria-label="Fermer">×</button></div>
+ <div id="msgs" aria-live="polite"></div>
+ <div id="chips"></div>
+ <form class="ch-f" id="cf"><input id="ci" placeholder="Posez votre question…" autocomplete="off" aria-label="Message"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='33466760420',WA=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),$=id=>document.getElementById(id);
+const HOURS={0:[[7,13]],2:[[7.5,12.5],[15,19]],3:[[7.5,12.5],[15,19]],4:[[7.5,12.5],[15,19]],5:[[7.5,12.5],[15,19]],6:[[7.5,12.5],[15,19]]};
+const fmtH=h=>Math.floor(h)+'h'+(h%1?'30':'');
+function isOpen(d=new Date()){const h=d.getHours()+d.getMinutes()/60;return (HOURS[d.getDay()]||[]).some(([a,b])=>h>=a&&h<b)}
+/* ---- Gain de temps ---- */
+function calc(){const q=+$('q').value,t=+$('t').value;$('qv').textContent=q;$('tv').textContent=t;const h=Math.round(q*t*26*.8/60);$('hrs').textContent=h;$('hrs2').textContent='soit environ '+Math.round(h/7)+' journée(s) de travail rendues chaque mois (26 jours d\'ouverture, 80 % des questions traitées par l\'assistant)'}
+$('q').oninput=$('t').oninput=calc;calc();
+/* ---- FAQ / Chat ---- */
+const FAQ={
+ 'Horaires':()=>`🕒 Nos horaires :\nMardi → samedi : 7h30–12h30 et 15h–19h\nDimanche : 7h–13h\nFermé le lundi.\n\n${isOpen()?'✅ Nous sommes ouverts en ce moment !':'🔒 Nous sommes fermés en ce moment, mais je peux prendre votre commande.'}`,
+ 'Adresse':()=>`📍 25 rue de la République, 30900 Nîmes.\n<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Pâtisserie Francin 25 rue de la République Nîmes')}" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>`,
+ 'Carte de Noël':()=>`🎄 Notre nouvelle carte de Noël est arrivée : bûches et douceurs de fêtes.\nPour être sûr d'avoir la vôtre, réservez-la dès maintenant 👉 <a href="#commande" onclick="closeChat()">commande express</a>`,
+ 'Pièce montée':()=>`🧁 Nous faisons des pièces montées en choux, sur commande au moins 15 jours à l'avance.\nIndiquez-moi la date et le nombre de parts via la <a href="#commande" onclick="pick('Pièce montée en choux')">commande express</a>, ou écrivez-nous directement sur WhatsApp.`,
+ 'Commander':()=>`🛍️ Vous pouvez réserver en 1 minute : produit, date, créneau, et c'est envoyé à la boutique.\n👉 <a href="#commande" onclick="closeChat()">Ouvrir la commande express</a>`,
+ 'Allergènes':()=>`🌾 Pour les allergènes et les besoins particuliers, le mieux est de demander directement à l'équipe : <a href="${WA('Bonjour, j\'ai une question sur les allergènes de vos pâtisseries :')}" target="_blank" rel="noopener">écrire sur WhatsApp</a> ou appeler le <a href="tel:+33466760420">04 66 76 04 20</a>.`,
+ 'Parler à l\'équipe':()=>`👩‍🍳 Je vous mets en relation :\n<a href="${WA('Bonjour la Pâtisserie Francin, ')}" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="tel:+33466760420">📞 04 66 76 04 20</a> · <a href="mailto:contact@patisseriefrancin.fr">✉️ Email</a>`
+};
+const KEYS=[[/horaire|ouvert|ferm|heure|dimanche|lundi/i,'Horaires'],[/adresse|où|ou est|situ|venir|parking|itin/i,'Adresse'],[/no[eë]l|b[uû]che|f[eê]te/i,'Carte de Noël'],[/pi[eè]ce|mont[ée]e|mariage|bapt|choux/i,'Pièce montée'],[/command|r[ée]serv|click|retrait|prendre/i,'Commander'],[/allerg|gluten|lactose|vegan/i,'Allergènes'],[/humain|parler|appel|t[ée]l|whatsapp|contact/i,'Parler à l\'équipe']];
+function add(html,who='bot'){const d=document.createElement('div');d.className='m '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
+function reply(k){$('stat').textContent='● écrit…';setTimeout(()=>{add(FAQ[k]());$('stat').textContent='● répond en quelques secondes'},450)}
+function ask(k){add(k,'me');reply(k)}
+Object.keys(FAQ).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>ask(k);$('chips').appendChild(b)});
+$('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;add(v,'me');$('ci').value='';const hit=KEYS.find(([r])=>r.test(v));
+ if(hit)reply(hit[1]);else setTimeout(()=>add(`Je transmets votre question à l'équipe pour une réponse personnalisée 👇\n<a href="${WA('Bonjour, '+v)}" target="_blank" rel="noopener">💬 Envoyer sur WhatsApp</a> · <a href="tel:+33466760420">📞 Appeler</a>`),450)};
+let greeted=false;
+function openChat(){$('chat').classList.add('open');if(!greeted){greeted=true;add('Bonjour 👋 Je suis l\'assistant de la Pâtisserie Francin, disponible 24h/24.\nTouchez une question ci-dessous ou écrivez-moi.')}setTimeout(()=>$('ci').focus(),100)}
+function closeChat(){$('chat').classList.remove('open')}
+function pick(p){closeChat();$('prod').value=p;onProd()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+/* ---- Commande express ---- */
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function minDays(){const o=$('prod').selectedOptions[0];return o&&o.dataset.delay?+o.dataset.delay:0}
+function setMin(){const d=new Date();d.setDate(d.getDate()+minDays());$('date').min=iso(d)}
+function onProd(){setMin();if($('date').value)checkDate();$('s2').classList.toggle('on',!!$('prod').value)}
+$('prod').onchange=onProd;setMin();
+function parseD(v){const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function checkDate(){const v=$('date').value,s=$('slot');s.innerHTML='';err('date','');
+ if(!v){s.disabled=true;s.innerHTML='<option value="">Choisissez d\'abord une date</option>';return false}
+ const d=parseD(v),today=new Date();today.setHours(0,0,0,0);const md=minDays(),lim=new Date(today);lim.setDate(lim.getDate()+md);
+ let msg='';if(d<today)msg='Cette date est passée.';else if(d<lim)msg='Les pièces montées se commandent au moins 15 jours à l\'avance.';else if(!HOURS[d.getDay()])msg='Fermé le lundi, choisissez un autre jour.';
+ if(msg){err('date',msg);s.disabled=true;s.innerHTML='<option value="">Date indisponible</option>';return false}
+ const now=new Date(),nowH=now.getHours()+now.getMinutes()/60,isToday=d.getTime()===today.getTime();let n=0;
+ s.innerHTML='<option value="">Choisir un créneau…</option>';
+ HOURS[d.getDay()].forEach(([a,b])=>{for(let h=a;h<b;h+=.5){if(isToday&&h<nowH+2)continue;s.add(new Option(fmtH(h)+' – '+fmtH(h+.5),fmtH(h)));n++}});
+ if(!n){err('date','Plus de créneau disponible ce jour (2h de préparation minimum).');s.disabled=true;return false}
+ s.disabled=false;return true}
+$('date').onchange=checkDate;
+function err(k,m){$('e-'+k).textContent=m;const el=$(k);if(el)el.style.borderColor=m?'#c0392b':''}
+$('f').onsubmit=e=>{e.preventDefault();let ok=true;
+ if(!$('prod').value){err('prod','Choisissez un produit.');ok=false}else err('prod','');
+ const q=+$('qty').value;if(!Number.isInteger(q)||q<1||q>200){err('qty','Entre 1 et 200.');ok=false}else err('qty','');
+ if(!checkDate()){if(!$('date').value)err('date','Choisissez une date.');ok=false}
+ else if(!$('slot').value){err('slot','Choisissez un créneau.');ok=false}else err('slot','');
+ const nm=$('name').value.trim();if(nm.length<2){err('name','Indiquez votre nom.');ok=false}else err('name','');
+ const tl=$('tel').value.replace(/[\s.\-]/g,'');if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tl)&&!/^\+\d{9,14}$/.test(tl)){err('tel','Numéro invalide.');ok=false}else err('tel','');
+ if(!ok){$('recap').classList.remove('show');$('s3').classList.remove('on');const f=document.querySelector('.err:not(:empty)');f&&f.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const dt=parseD($('date').value).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),note=$('note').value.trim();
+ const lines=[['🍰 Produit',$('prod').value],['🔢 Quantité',q],['📅 Retrait',dt+' à '+$('slot').value],['👤 Nom',nm],['📞 Tél.',$('tel').value.trim()]];if(note)lines.push(['📝 Remarque',note]);
+ $('rl').innerHTML='';lines.forEach(([a,b])=>{const li=document.createElement('li');li.textContent=a+' : '+b;$('rl').appendChild(li)});
+ $('wa').href=WA('Bonjour la Pâtisserie Francin 👋\nNouvelle commande Click & Collect :\n'+lines.map(([a,b])=>a+' : '+b).join('\n')+'\nMerci de me confirmer !');
+ $('recap').classList.add('show');$('s2').classList.add('on');$('s3').classList.add('on');$('recap').scrollIntoView({behavior:'smooth',block:'center'})};
+/* ---- Avis Google ---- */
+const GURL='https://www.google.com/search?q='+encodeURIComponent('Pâtisserie Francin Nîmes avis');
+$('rmsg').textContent='Bonjour Camille 😊\nMerci pour votre commande chez Francin ! Votre bûche vous a plu ?\nNotez-nous en 1 clic ⭐⭐⭐⭐⭐\n(lien personnalisé)';
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i+' étoile(s)');b.style.cssText='background:none;border:0;font-size:2rem;cursor:pointer;color:#ddd';
+ b.onclick=()=>{[...$('stars').children].forEach((s,j)=>s.style.color=j<i?'#ea9f28':'#ddd');
+  $('rres').innerHTML=i>=4?`🎉 Merci ! Le client est envoyé directement sur votre fiche Google. <a href="${GURL}" target="_blank" rel="noopener" style="color:var(--co);font-weight:600">Voir la fiche</a>`:`🙏 Le client peut laisser sa remarque en privé et le gérant est alerté sur WhatsApp. Pas d'avis négatif public sans vous avoir donné une chance de répondre.`};
+ $('stars').appendChild(b)}
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(patisserie-francin-f3c1)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

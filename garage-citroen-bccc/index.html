@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Citroën Dijon — Devis express entretien & réparation</title>
+<meta name="description" content="Garage Citroën, 10 Avenue Carnot 21120 Dijon. Estimation instantanée de votre entretien ou réparation, envoi direct par WhatsApp ou téléphone.">
+<style>
+:root{--bg:#0f1419;--card:#fff;--ink:#1b2430;--mut:#5d6b7a;--acc:#c8102e;--acc2:#e63946;--ok:#1f9d55;--wa:#25d366;--line:#e3e8ee;--soft:#f4f6f9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--bg);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0004}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.5px}
+.brand small{color:#aab4bf;font-size:.75rem}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.call{background:var(--acc);color:#fff}.call:hover{background:var(--acc2)}
+.wa{background:var(--wa);color:#05361a}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hbtn .btn span{display:none}
+@media(min-width:640px){.hbtn .btn span{display:inline}}
+.hero{position:relative;color:#fff;background:#1b2430 url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70") center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f1419e6,#0f1419b3)}
+.hero .wrap{position:relative;padding:42px 18px 48px}
+.tag{display:inline-block;background:#c8102e33;border:1px solid #c8102e;color:#ffd6db;font-size:.8rem;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.15;margin-bottom:12px}
+.hero p{color:#d3dae2;max-width:560px;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 200px;padding:15px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:.88rem;color:#c3ccd6}
+.trust span:before{content:"✔ ";color:var(--wa)}
+section{padding:42px 0}
+h2{font-size:clamp(1.35rem,4.5vw,1.9rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 6px 24px #0f141914;padding:20px}
+#devis{margin-top:-26px;padding-top:0}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.q{font-weight:700;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--mut)}
+.opt.sel{border-color:var(--acc);background:#fff4f5}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc)}
+.err{color:var(--acc);font-size:.82rem;min-height:1em;margin-top:3px}
+.inv{border-color:var(--acc)!important}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav .btn{flex:1}
+.price{background:var(--bg);color:#fff;border-radius:14px;padding:18px;text-align:center;margin:6px 0 14px}
+.price small{color:#aab4bf}
+.price strong{display:block;font-size:2rem;margin:4px 0}
+.recap{list-style:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:.92rem}
+.recap li:nth-child(odd){background:var(--soft)}
+.recap li span:first-child{color:var(--mut)}
+.recap li span:last-child{text-align:right;font-weight:600}
+.note{font-size:.8rem;color:var(--mut)}
+.stack{display:grid;gap:10px}
+.done{text-align:center;padding:10px}
+.done .ic{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:1.8rem}
+.hide{display:none!important}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.svc div{background:#fff;border-radius:14px;padding:16px;border-left:4px solid var(--acc)}
+.svc b{display:block}.svc small{color:var(--mut)}
+.two{display:grid;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.eng li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.eng li:before{content:"✔";color:var(--ok);font-weight:700;margin-right:8px}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zones span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.85rem}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#dde3ea}
+footer{background:var(--bg);color:#c3ccd6;padding:30px 0 90px;font-size:.9rem}
+footer b{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:#0f1419f2;z-index:30}
+.sticky .btn{flex:1;padding:13px}
+@media(min-width:900px){.sticky{display:none}footer{padding-bottom:30px}}
+.demo{background:#fff8e1;color:#6b5200;font-size:.78rem;text-align:center;padding:5px}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — tarifs indicatifs à valider par le garage</div>
+<header><div class="wrap bar">
+ <a class="brand" href="#top" aria-label="Garage Citroën Dijon">
+  <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+   <rect x="1" y="1" width="46" height="46" rx="12" fill="#c8102e"/>
+   <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 3"/>
+   <text x="24" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#fff">GC</text>
+   <path d="M33 33l7 7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+  <span><b>GARAGE CITROËN</b><small>Mécanique & entretien · Dijon</small></span>
+ </a>
+ <div class="hbtn">
+  <a class="btn call" href="tel:+33380950293"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>03 80 95 02 93</span></a>
+  <a class="btn wa" href="tel:+33380950293" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .5.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
+ </div>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <span class="tag">📍 10 Avenue Carnot · 21120 Dijon</span>
+ <h1>Votre prix d'entretien ou de réparation en 30 secondes.</h1>
+ <p>Choisissez l'intervention, obtenez une fourchette de prix tout de suite et envoyez votre demande au garage par WhatsApp. Pas besoin d'attendre qu'on vous rappelle.</p>
+ <div class="cta">
+  <a class="btn call" href="tel:+33380950293">📞 Appel urgent : 03 80 95 02 93</a>
+  <a class="btn wa" href="#devis">⚡ Estimer mon devis</a>
+ </div>
+ <div class="trust"><span>Devis gratuit</span><span>Aucun travaux sans votre accord</span><span>Toutes marques</span></div>
+</div></div>
+
+<section id="devis"><div class="wrap"><div class="card">
+ <h2>Devis express</h2>
+ <p class="sub" style="margin-bottom:12px">3 étapes · estimation immédiate · sans engagement</p>
+ <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+ <!-- Étape 1 -->
+ <div data-step="1">
+  <p class="q">1. Quelle intervention ?</p>
+  <div class="grid" id="types"></div>
+  <div class="err" id="e1"></div>
+  <div class="nav"><button class="btn call" id="n1">Continuer →</button></div>
+ </div>
+
+ <!-- Étape 2 -->
+ <div data-step="2" class="hide">
+  <p class="q">2. Votre véhicule & urgence</p>
+  <div class="row">
+   <div><label for="cat">Catégorie de véhicule</label>
+    <select id="cat"><option value="1">Citadine (C1, C3, 208…)</option><option value="1.15" selected>Compacte / berline (C4, C5…)</option><option value="1.3">SUV / monospace / utilitaire</option></select></div>
+   <div><label for="km">Kilométrage approximatif</label>
+    <select id="km"><option value="1">Moins de 80 000 km</option><option value="1.05" selected>80 000 – 150 000 km</option><option value="1.1">Plus de 150 000 km</option></select></div>
+  </div>
+  <label for="model">Modèle (facultatif)</label>
+  <input id="model" placeholder="ex : Citroën C3 1.2 PureTech 2019" maxlength="60">
+  <p class="q" style="margin-top:14px">Quand souhaitez-vous l'intervention ?</p>
+  <div class="grid" id="urg"></div>
+  <div class="nav"><button class="btn ghost" data-back="1">← Retour</button><button class="btn call" id="n2">Voir mon prix →</button></div>
+ </div>
+
+ <!-- Étape 3 -->
+ <div data-step="3" class="hide">
+  <div class="price"><small>Estimation indicative TTC (pièces + main d'œuvre)</small><strong id="range">—</strong><small id="dur"></small></div>
+  <ul class="recap" id="recap"></ul>
+  <p class="q">3. Vos coordonnées pour confirmer</p>
+  <div class="row">
+   <div><label for="nm">Nom *</label><input id="nm" autocomplete="name" maxlength="50"><div class="err" id="enm"></div></div>
+   <div><label for="ph">Téléphone *</label><input id="ph" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="20"><div class="err" id="eph"></div></div>
+  </div>
+  <label for="msg">Précisions (facultatif)</label>
+  <textarea id="msg" rows="2" maxlength="300" placeholder="Bruit, voyant allumé, disponibilités…"></textarea>
+  <div class="stack" style="margin-top:14px">
+   <button class="btn wa" id="sendWa">Envoyer ma demande sur WhatsApp</button>
+   <div class="row" style="gap:10px">
+    <a class="btn call" href="tel:+33380950293">📞 Appeler le garage</a>
+    <button class="btn ghost" id="sendMail">✉️ Envoyer par email</button>
+   </div>
+   <button class="btn ghost" data-back="2">← Modifier</button>
+  </div>
+  <p class="note" style="margin-top:10px">Fourchette indicative calculée à partir de tarifs moyens ; le prix définitif est confirmé par le garage après diagnostic, avant tout travaux.</p>
+ </div>
+
+ <!-- Confirmation -->
+ <div data-step="4" class="hide done">
+  <div class="ic">✓</div>
+  <h2>Demande prête !</h2>
+  <p class="sub">Votre message a été ouvert dans WhatsApp / votre messagerie. Il ne reste qu'à appuyer sur « Envoyer ». Le garage vous répond rapidement.</p>
+  <div class="stack"><a class="btn call" href="tel:+33380950293">📞 Ou appelez : 03 80 95 02 93</a><button class="btn ghost" id="restart">Faire une nouvelle estimation</button></div>
+ </div>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Entretien et réparation, Citroën et toutes marques.</p>
+ <div class="svc" id="svcList"></div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap two">
+ <div>
+  <img class="photo" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=70" alt="Mécanicien au travail dans l'atelier" loading="lazy" onerror="this.style.display='none'">
+  <h2>Nos engagements</h2>
+  <ul class="eng">
+   <li>Devis gratuit et clair avant toute intervention</li>
+   <li>Aucun travaux supplémentaire sans votre accord</li>
+   <li>Pièces d'origine ou qualité équivalente</li>
+   <li>Respect du carnet d'entretien constructeur</li>
+   <li>Réponse rapide sur WhatsApp ou par téléphone</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Zone desservie</h2>
+  <p class="sub">Au cœur de Dijon, facilement accessible depuis toute l'agglomération.</p>
+  <div class="zones"><span>Dijon</span><span>Chenôve</span><span>Talant</span><span>Fontaine-lès-Dijon</span><span>Quetigny</span><span>Chevigny-Saint-Sauveur</span><span>Longvic</span><span>Saint-Apollinaire</span><span>Marsannay-la-Côte</span></div>
+  <div class="card" style="margin-top:18px;box-shadow:none;border:1px solid var(--line)">
+   <b>Garage Citroën</b><br>10 Avenue Carnot, 21120 Dijon<br>
+   📞 <a href="tel:+33380950293">+33 3 80 95 02 93</a><br>
+   ✉️ <a href="mailto:garagemeyer285@orange.fr">garagemeyer285@orange.fr</a><br>
+   <a class="btn ghost" style="margin-top:12px;width:100%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=10+Avenue+Carnot+21120+Dijon">🗺️ Itinéraire</a>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <b>Garage Citroën</b> — 10 Avenue Carnot, 21120 Dijon · <a href="tel:+33380950293">+33 3 80 95 02 93</a> · <a href="mailto:garagemeyer285@orange.fr">garagemeyer285@orange.fr</a><br>
+ <small>Les estimations affichées sont indicatives et non contractuelles.</small>
+</div></footer>
+
+<div class="sticky">
+ <a class="btn call" href="tel:+33380950293">📞 Appeler</a>
+ <a class="btn wa" href="tel:+33380950293" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+const PHONE="33380950293",MAIL="garagemeyer285@orange.fr";
+const T=[
+ {id:"vid",n:"Vidange + filtres",d:"Huile, filtre à huile, contrôle",min:89,max:149,h:"1 h"},
+ {id:"rev",n:"Révision complète",d:"Selon carnet constructeur",min:159,max:289,h:"2 h"},
+ {id:"frein",n:"Freinage",d:"Plaquettes / disques",min:120,max:380,h:"1 – 2 h"},
+ {id:"distri",n:"Distribution",d:"Courroie + pompe à eau",min:450,max:890,h:"½ journée"},
+ {id:"embr",n:"Embrayage",d:"Kit complet",min:650,max:1200,h:"1 journée"},
+ {id:"clim",n:"Climatisation",d:"Recharge + contrôle",min:69,max:129,h:"1 h"},
+ {id:"diag",n:"Diagnostic / voyant",d:"Valise électronique",min:49,max:79,h:"30 – 45 min"},
+ {id:"pneu",n:"Pneus (x2)",d:"Montage + équilibrage",min:140,max:320,h:"45 min"},
+ {id:"ct",n:"Pré-contrôle technique",d:"Vérif. + remise en état",min:39,max:69,h:"45 min"},
+ {id:"autre",n:"Autre / panne",d:"Décrivez le problème",min:0,max:0,h:"Sur diagnostic"}
+];
+const U=[
+ {id:"norm",n:"Pas pressé",d:"Sous 1 à 2 semaines",k:1},
+ {id:"sem",n:"Cette semaine",d:"Créneau prioritaire",k:1},
+ {id:"urg",n:"Urgent",d:"Véhicule immobilisé",k:1.1}
+];
+const S={type:null,urg:"norm"};
+const $=id=>document.getElementById(id);
+function opts(el,list,key){
+ el.innerHTML=list.map(o=>`<button type="button" class="opt" data-v="${o.id}"><b>${o.n}</b><small>${o.d}</small></button>`).join("");
+ el.onclick=e=>{const b=e.target.closest(".opt");if(!b)return;S[key]=b.dataset.v;mark(el,b.dataset.v);if(key==="type")$("e1").textContent=""};
+}
+function mark(el,v){el.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x.dataset.v===v))}
+opts($("types"),T,"type");opts($("urg"),U,"urg");mark($("urg"),S.urg);
+$("svcList").innerHTML=T.filter(t=>t.id!=="autre").map(t=>`<div><b>${t.n}</b><small>${t.d} · dès ${t.min} €</small></div>`).join("");
+function go(n){
+ document.querySelectorAll("[data-step]").forEach(s=>s.classList.toggle("hide",+s.dataset.step!==n));
+ document.querySelectorAll(".steps i").forEach((b,i)=>b.classList.toggle("on",i<Math.min(n,3)));
+ $("devis").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(+b.dataset.back));
+$("n1").onclick=()=>{if(!S.type){$("e1").textContent="Sélectionnez une intervention pour continuer.";return}go(2)};
+const sel=id=>$(id).options[$(id).selectedIndex].text;
+const r10=x=>Math.round(x/10)*10;
+function calc(){
+ const t=T.find(x=>x.id===S.type),u=U.find(x=>x.id===S.urg);
+ const k=(+$("cat").value)*(+$("km").value)*u.k;
+ return {t,u,min:r10(t.min*k),max:r10(t.max*k)};
+}
+$("n2").onclick=()=>{
+ const c=calc();
+ $("range").textContent=c.t.max?`${c.min} € – ${c.max} €`:"Sur diagnostic";
+ $("dur").textContent="Durée estimée : "+c.t.h;
+ const rows=[["Intervention",c.t.n],["Véhicule",sel("cat")],["Kilométrage",sel("km")],["Modèle",$("model").value.trim()||"Non précisé"],["Délai",c.u.n+" ("+c.u.d+")"]];
+ $("recap").innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join("");
+ go(3);
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function valid(){
+ let ok=true;const nm=$("nm"),ph=$("ph");
+ const n=nm.value.trim(),p=ph.value.replace(/[\s.\-()]/g,"");
+ if(n.length<2){$("enm").textContent="Indiquez votre nom.";nm.classList.add("inv");ok=false}else{$("enm").textContent="";nm.classList.remove("inv")}
+ if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(p)){$("eph").textContent="Numéro invalide (ex : 06 12 34 56 78).";ph.classList.add("inv");ok=false}else{$("eph").textContent="";ph.classList.remove("inv")}
+ if(!ok)(n.length<2?nm:ph).focus();
+ return ok;
+}
+["nm","ph"].forEach(id=>$(id).addEventListener("input",()=>{$(id).classList.remove("inv");$("e"+id).textContent=""}));
+function message(){
+ const c=calc(),m=$("msg").value.trim();
+ return ["Bonjour Garage Citroën, demande de devis via le site :",
+ "",
+ "🔧 Intervention : "+c.t.n,
+ "🚗 Véhicule : "+sel("cat")+($("model").value.trim()?" – "+$("model").value.trim():""),
+ "📏 Kilométrage : "+sel("km"),
+ "⏱️ Délai : "+c.u.n,
+ "💶 Estimation affichée : "+(c.t.max?c.min+" – "+c.max+" € TTC":"sur diagnostic"),
+ m?"📝 Précisions : "+m:"",
+ "",
+ "👤 "+$("nm").value.trim()+" – 📞 "+$("ph").value.trim()].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");
+}
+$("sendWa").onclick=()=>{if(!valid())return;window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message()),"_blank","noopener");go(4)};
+$("sendMail").onclick=()=>{if(!valid())return;location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis – "+calc().t.n)+"&body="+encodeURIComponent(message());go(4)};
+$("restart").onclick=()=>{S.type=null;S.urg="norm";mark($("types"),null);mark($("urg"),"norm");["model","nm","ph","msg"].forEach(i=>$(i).value="");go(1)};
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-citroen-bccc)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

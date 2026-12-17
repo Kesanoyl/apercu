@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Carrosserie du 8ème — Carrosserie & peinture à Lyon 8e | Devis express</title>
+<meta name="description" content="Auto Carrosserie du 8ème, Rue Denis 69008 Lyon : carrosserie, peinture, débosselage, pare-chocs, rayures. Estimation de devis instantanée et envoi direct par WhatsApp ou téléphone.">
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#262d38;--txt:#e9edf2;--mut:#9aa4b2;--acc:#e63b2e;--acc2:#ff6a3d;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:15px;line-height:1.1;letter-spacing:.3px}
+.brand small{display:block;color:var(--mut);font-size:11px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn-call{background:var(--acc);color:#fff}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:9px 14px;font-size:14px}
+.hero{position:relative;overflow:hidden;padding:46px 0 40px;background:linear-gradient(135deg,#1a1f28,#0e1116 60%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(230,59,46,.15);color:#ff8a7f;border:1px solid rgba(230,59,46,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.1;margin:14px 0 12px}
+h1 span{color:var(--acc2)}
+.hero p{color:#c7cfd9;max-width:560px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 200px;padding:15px 18px;font-size:16px}
+.info{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:14px}
+section{padding:46px 0}
+h2{font-size:clamp(23px,5vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;margin:8px 0 4px}
+.card p{color:var(--mut);font-size:14px}
+.ico{width:38px;height:38px;border-radius:10px;background:rgba(230,59,46,.14);display:grid;place-items:center;font-size:20px}
+/* Calculator */
+#devis{background:#11151b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.calc{grid-template-columns:1.25fr 1fr}}
+.step{margin-bottom:18px}
+.step label.t{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+.step label.t i{font-style:normal;color:var(--acc2);margin-right:6px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;cursor:pointer;height:100%}
+.opt span small{display:block;color:var(--mut);font-size:12px}
+.opt input:checked+span{border-color:var(--acc);background:rgba(230,59,46,.12)}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+input[type=text],input[type=tel],select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input.err,textarea.err{border-color:#ff5c5c}
+.row{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;cursor:pointer}
+.qty output{min-width:40px;text-align:center;font-size:20px;font-weight:800}
+.res{background:linear-gradient(160deg,#1c222c,#151a21);border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:80px;align-self:start}
+.price{font-size:clamp(30px,8vw,42px);font-weight:800;color:#fff;margin:6px 0}
+.price.empty{font-size:18px;color:var(--mut);font-weight:600}
+.recap{list-style:none;font-size:14px;color:#c7cfd9;margin:12px 0;border-top:1px dashed var(--line);padding-top:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.recap li b{color:var(--txt);text-align:right}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.msg{font-size:13px;color:#ff8080;margin-top:8px;min-height:18px}
+.acts{display:grid;gap:8px;margin-top:12px}
+.ok-box{display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);color:#b9f5cf;padding:10px 12px;border-radius:12px;font-size:14px;margin-top:10px}
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ph{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#232a35,#161b22);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.zone{display:flex;flex-wrap:wrap;gap:8px}
+.zone span{background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer .grid{gap:18px}
+footer b{color:var(--txt)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(14,17,22,.97);border-top:1px solid var(--line)}
+.bar .btn{padding:13px 6px;font-size:14px;border-radius:12px}
+@media(min-width:860px){.bar{display:none}body{padding-bottom:0}}
+@media(max-width:420px){.nav .btn span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Auto Carrosserie du 8ème">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#c62a1f"/></linearGradient></defs>
+      <rect x="1" y="1" width="46" height="46" rx="12" fill="url(#g)"/>
+      <path d="M9 30l3-7c.6-1.4 1.8-2.3 3.3-2.5L22 20l5-4.5c.9-.8 2-1.2 3.2-1.2H35c1.6 0 3 1 3.5 2.5L40 21v9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="16" cy="31" r="3.4" fill="#fff"/><circle cx="33" cy="31" r="3.4" fill="#fff"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9" fill="#fff">AC8</text>
+    </svg>
+    <b>Auto Carrosserie<br>du 8ème<small>Carrosserie · Peinture · Lyon 8e</small></b>
+  </a>
+  <a class="btn btn-call" href="tel:+33478764143">📞 <span>04 78 76 41 43</span></a>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Rue Denis, 69008 Lyon</span>
+    <h1>Votre carrosserie réparée <span>proprement</span>, au cœur du 8e.</h1>
+    <p>Choc, rayure, pare-chocs, bosse, peinture : obtenez une estimation en 30 secondes puis envoyez votre demande directement par WhatsApp ou par téléphone.</p>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+33478764143">📞 Appel urgence — 04 78 76 41 43</a>
+      <a class="btn btn-wa" id="waTop" href="tel:+33478764143" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-ghost" href="#devis">🧮 Estimer mon devis</a>
+    </div>
+    <div class="info"><span>✔ Devis gratuit</span><span>✔ Réponse rapide</span><span>✔ Toutes marques</span><span>✉ contact@autocar8.com</span></div>
+  </div>
+</div>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express en 4 étapes</h2>
+  <p class="sub">Estimation indicative instantanée. Le prix définitif est confirmé gratuitement après examen du véhicule.</p>
+  <div class="calc">
+    <form id="f" novalidate>
+      <div class="step"><label class="t"><i>1.</i>Type d’intervention</label>
+        <div class="opts" id="types"></div></div>
+      <div class="step"><label class="t"><i>2.</i>Taille / étendue des dégâts</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="size" value="s"><span>Léger<small>rayure, petite bosse</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="m"><span>Moyen<small>élément marqué</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="l"><span>Important<small>choc, déformation</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="u"><span>Je ne sais pas<small>on regarde ensemble</small></span></label>
+        </div></div>
+      <div class="step"><label class="t"><i>3.</i>Nombre d’éléments concernés</label>
+        <div class="qty"><button type="button" id="minus" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="plus" aria-label="Plus">+</button><span style="color:var(--mut);font-size:14px">portière, aile, capot…</span></div></div>
+      <div class="step"><label class="t"><i>4.</i>Délai souhaité</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="urg" value="1" checked><span>Standard<small>dès que possible</small></span></label>
+          <label class="opt"><input type="radio" name="urg" value="1.15"><span>Urgent<small>prioritaire</small></span></label>
+        </div></div>
+      <div class="step"><label class="t">Vos coordonnées</label>
+        <div class="row"><input type="text" id="nom" placeholder="Nom *" autocomplete="name"><input type="tel" id="tel" placeholder="Téléphone *" autocomplete="tel"></div>
+        <div class="row" style="margin-top:8px"><input type="text" id="veh" placeholder="Véhicule (ex : Clio 4)"><select id="assu"><option value="Non précisé">Assurance ?</option><option>Prise en charge assurance</option><option>Paiement direct</option></select></div>
+        <textarea id="det" rows="2" style="margin-top:8px" placeholder="Détails (optionnel) : où est le dégât, depuis quand…"></textarea>
+      </div>
+    </form>
+    <aside class="res" aria-live="polite">
+      <div style="color:var(--mut);font-size:14px">Estimation indicative</div>
+      <div class="price empty" id="price">Choisissez une intervention et une taille</div>
+      <ul class="recap" id="recap"></ul>
+      <div class="acts">
+        <button class="btn btn-wa" id="sendWa" type="button">💬 Envoyer ma demande sur WhatsApp</button>
+        <a class="btn btn-call" href="tel:+33478764143">📞 Appeler le 04 78 76 41 43</a>
+        <button class="btn btn-ghost" id="sendMail" type="button">✉ Envoyer par email</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="ok-box" id="okb">✅ Demande préparée ! Vérifiez le message puis appuyez sur « Envoyer ». Conseil : joignez 2-3 photos du dégât.</div>
+      <p class="note">Fourchette basée sur des tarifs moyens de main-d’œuvre et peinture. Prix final après diagnostic sur place, sans engagement.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Carrosserie et peinture pour particuliers et professionnels, toutes marques.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="gallery">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=700&q=70" alt="Atelier de carrosserie" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=70" alt="Peinture automobile" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=70" alt="Réparation automobile" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section style="background:#11151b;border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">Ce que vous pouvez attendre de nous, à chaque réparation.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🧾</div><h3>Devis gratuit & clair</h3><p>Un prix détaillé avant toute intervention, sans engagement.</p></div>
+    <div class="card"><div class="ico">⚡</div><h3>Réponse rapide</h3><p>Envoyez vos photos sur WhatsApp : on vous rappelle pour fixer un rendez-vous.</p></div>
+    <div class="card"><div class="ico">🛡️</div><h3>Travail soigné</h3><p>Préparation, teinte et finition soignées pour un rendu fidèle à l’origine.</p></div>
+    <div class="card"><div class="ico">📑</div><h3>Accompagnement assurance</h3><p>On vous aide dans vos démarches en cas de sinistre.</p></div>
+  </div>
+  <h2 style="margin-top:34px">Zone desservie</h2>
+  <p class="sub">Garage situé Rue Denis, 69008 Lyon — facile d’accès depuis :</p>
+  <div class="zone"><span>Lyon 8e</span><span>Monplaisir</span><span>Mermoz</span><span>Bachut</span><span>États-Unis</span><span>Lyon 3e</span><span>Lyon 7e</span><span>Bron</span><span>Vénissieux</span><span>Saint-Fons</span></div>
+</div></section>
+
+<footer><div class="wrap grid">
+  <div><b>Auto Carrosserie du 8ème</b><br>Rue Denis<br>69008 Lyon</div>
+  <div><b>Contact</b><br><a href="tel:+33478764143">📞 +33 4 78 76 41 43</a><br><a href="mailto:contact@autocar8.com">✉ contact@autocar8.com</a></div>
+  <div><b>Itinéraire</b><br><a href="https://www.google.com/maps/search/?api=1&query=Rue+Denis+69008+Lyon" target="_blank" rel="noopener">📍 Ouvrir dans Google Maps</a><br><small>© <span id="y"></span> Auto Carrosserie du 8ème</small></div>
+</div></footer>
+
+<nav class="bar">
+  <a class="btn btn-call" href="tel:+33478764143">📞 Appeler</a>
+  <a class="btn btn-wa" href="tel:+33478764143" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost" href="#devis">🧮 Devis</a>
+</nav>
+
+<script>
+const PHONE='33478764143',MAIL='contact@autocar8.com';
+// [label, sous-titre, prix min, prix max par élément (taille moyenne), icône, description]
+const T={
+ rayure:['Rayures','retouche / lustrage',90,250,'✨','Rayures superficielles ou profondes, lustrage et retouche peinture.'],
+ bosse:['Débosselage','sans peinture si possible',120,350,'🔨','Débosselage de petites et moyennes bosses, grêle, coups de portière.'],
+ parechoc:['Pare-chocs','réparation / remplacement',200,550,'🚗','Réparation plastique, remplacement et mise en peinture de pare-chocs.'],
+ peinture:['Peinture élément','teinte d’origine',250,600,'🎨','Mise en peinture d’éléments avec respect de la teinte constructeur.'],
+ choc:['Choc / sinistre','tôlerie, redressage',450,1400,'🛠️','Réparation après accident : tôlerie, remplacement d’éléments, redressage.'],
+ optique:['Optiques / rétro','phare, rétroviseur',80,320,'💡','Remplacement de phares, feux et rétroviseurs endommagés.']
+};
+const SZ={s:[.6,'Léger'],m:[1,'Moyen'],l:[1.7,'Important'],u:[1,'À évaluer']};
+const $=id=>document.getElementById(id);
+let q=1;
+$('types').innerHTML=Object.entries(T).map(([k,v])=>`<label class="opt"><input type="radio" name="type" value="${k}"><span>${v[4]} ${v[0]}<small>${v[1]}</small></span></label>`).join('');
+$('svc').innerHTML=Object.values(T).map(v=>`<div class="card"><div class="ico">${v[4]}</div><h3>${v[0]}</h3><p>${v[5]}</p></div>`).join('')+'<div class="card"><div class="ico">📍</div><h3>Toutes marques</h3><p>Citadines, berlines, SUV et utilitaires légers.</p></div>';
+$('y').textContent=new Date().getFullYear();
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const r10=x=>Math.round(x/10)*10;
+const eur=x=>x.toLocaleString('fr-FR')+' €';
+function est(){
+  const t=val('type'),s=val('size');if(!t||!s)return null;
+  const u=+val('urg'),[,,a,b]=T[t],m=SZ[s][0],f=1+(q-1)*.8;
+  return [r10(a*m*f*u),r10(b*m*f*u)];
+}
+function render(){
+  $('q').textContent=q;
+  const e=est(),t=val('type'),s=val('size'),p=$('price');
+  if(e){p.className='price';p.textContent=eur(e[0])+' – '+eur(e[1]);}
+  else{p.className='price empty';p.textContent=!t?'Choisissez une intervention':'Choisissez la taille des dégâts';}
+  const rows=[['Intervention',t?T[t][0]:'—'],['Étendue',s?SZ[s][1]:'—'],['Éléments',q],['Délai',val('urg')==='1'?'Standard':'Urgent'],['Véhicule',$('veh').value.trim()||'—'],['Assurance',$('assu').value]];
+  $('recap').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${String(r[1]).replace(/</g,'&lt;')}</b></li>`).join('');
+  $('okb').style.display='none';
+}
+function check(){
+  const nom=$('nom'),tel=$('tel'),errs=[];
+  nom.classList.remove('err');tel.classList.remove('err');
+  if(!val('type'))errs.push('le type d’intervention');
+  if(!val('size'))errs.push('la taille des dégâts');
+  if(nom.value.trim().length<2){errs.push('votre nom');nom.classList.add('err');}
+  const d=tel.value.replace(/[^\d+]/g,'');
+  if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(d)&&!/^\+\d{9,15}$/.test(d)){errs.push('un téléphone valide');tel.classList.add('err');}
+  $('msg').textContent=errs.length?'Merci d’indiquer : '+errs.join(', ')+'.':'';
+  if(errs.length){(document.querySelector('.err')||$('types')).scrollIntoView({behavior:'smooth',block:'center'});}
+  return !errs.length;
+}
+function text(){
+  const e=est(),t=val('type'),s=val('size');
+  return `Bonjour Auto Carrosserie du 8ème, je souhaite un devis :
+• Intervention : ${T[t][0]}
+• Étendue : ${SZ[s][1]}
+• Nombre d’éléments : ${q}
+• Délai : ${val('urg')==='1'?'Standard':'Urgent'}
+• Véhicule : ${$('veh').value.trim()||'non précisé'}
+• Assurance : ${$('assu').value}
+• Estimation en ligne : ${eur(e[0])} – ${eur(e[1])}
+${$('det').value.trim()?'• Détails : '+$('det').value.trim()+'\n':''}
+Nom : ${$('nom').value.trim()}
+Tél : ${$('tel').value.trim()}
+(Je peux envoyer des photos du dégât.)`;
+}
+$('sendWa').onclick=()=>{if(!check())return;window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text()),'_blank');$('okb').style.display='block';};
+$('sendMail').onclick=()=>{if(!check())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis carrosserie – '+$('nom').value.trim())+'&body='+encodeURIComponent(text());$('okb').style.display='block';};
+$('minus').onclick=()=>{if(q>1){q--;render();}};
+$('plus').onclick=()=>{if(q<8){q++;render();}};
+$('f').addEventListener('input',render);$('f').addEventListener('change',render);
+['nom','tel'].forEach(i=>$(i).addEventListener('input',()=>{$(i).classList.remove('err');}));
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(auto-carrosserie-du-8e-50a8)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

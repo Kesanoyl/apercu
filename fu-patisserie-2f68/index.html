@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fu Pâtisserie — Assistant WhatsApp & Commande express (démo)</title>
+<style>
+:root{--cream:#fbf6ef;--choc:#3b2418;--caramel:#c8814a;--rose:#e9c2b4;--ink:#2a1d16;--muted:#7a6558;--ok:#2e7d4f;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eadfd2}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--caramel);background:#fff}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--choc)}
+.brand small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--choc);color:#fff}.btn-wa{background:var(--wa);color:#fff}.btn-ghost{background:#fff;color:var(--choc);border:1px solid #e0d2c4}
+.hero{padding:34px 0 26px;display:grid;gap:22px}
+.badge{display:inline-block;background:#fff;border:1px solid #ecd9c9;color:var(--caramel);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);color:var(--choc);line-height:1.15;margin:12px 0}
+.hero p{color:var(--muted);max-width:560px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--rose)}
+.gallery img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+.alert{background:#fff4e8;border-left:4px solid var(--caramel);padding:12px 14px;border-radius:10px;font-size:.92rem;margin:6px 0 0}
+section{padding:34px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--choc);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.grid3{display:grid;gap:12px}
+.card{background:#fff;border:1px solid #eee2d6;border-radius:var(--r);padding:18px}
+.card .n{font-size:2rem;font-weight:800;color:var(--caramel);font-family:Georgia,serif}
+.card h3{font-size:1.05rem;margin:4px 0;color:var(--choc)}
+.card p{font-size:.9rem;color:var(--muted)}
+form{display:grid;gap:12px}
+label{font-size:.85rem;font-weight:600;color:var(--choc)}
+input,select,textarea{width:100%;margin-top:4px;padding:12px;border:1px solid #dccbbb;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input.bad,select.bad{border-color:#c0392b;background:#fff6f5}
+.err{color:#c0392b;font-size:.78rem;min-height:1em}
+.row{display:grid;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 30%;padding:11px 8px;border-radius:12px;border:1px solid #dccbbb;background:#fff;font:inherit;font-size:.88rem;cursor:pointer}
+.seg button.on{background:var(--choc);color:#fff;border-color:var(--choc)}
+.recap{display:none;background:#f2faf5;border:1px solid #bfe3cd;border-radius:var(--r);padding:18px}
+.recap.show{display:block}
+.recap ul{list-style:none;margin:10px 0 14px;font-size:.93rem}
+.recap li{padding:4px 0;border-bottom:1px dashed #cfe6d8}
+.stars{font-size:2rem;letter-spacing:4px;cursor:pointer;color:#ddd;user-select:none}
+.stars span.on{color:#f4b400}
+footer{background:var(--choc);color:#f3e6da;padding:28px 0 100px;font-size:.9rem}
+footer a{color:#fff}
+/* Chat widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+#fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#e74c3c;border:2px solid #fff}
+#chat{position:fixed;inset:auto 0 0 0;z-index:60;background:#ece5dd;display:none;flex-direction:column;height:86vh;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+#chat.open{display:flex}
+.ch-h{background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ch-h img,.ch-h svg{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover}
+.ch-h small{display:block;opacity:.8;font-size:.75rem}
+.ch-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:10px;font-size:.92rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.m a{color:#075e54;font-weight:700}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#f7f3ee;border-top:1px solid #ddd}
+#chips button{flex:0 0 auto;border:1px solid #075e54;color:#075e54;background:#fff;border-radius:999px;padding:8px 12px;font-size:.84rem;cursor:pointer}
+.ch-in{display:flex;gap:6px;padding:8px;background:#f0f0f0}
+.ch-in input{margin:0;border-radius:999px}
+.ch-in button{border:0;background:#075e54;color:#fff;border-radius:50%;width:46px;flex:0 0 46px;cursor:pointer;font-size:1.1rem}
+@media(min-width:760px){
+ .hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:56px 0 40px}
+ .grid3{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ #chat{inset:auto 20px 90px auto;width:380px;height:600px;border-radius:18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#fbf6ef"/><path d="M16 38h32l-3 12H19z" fill="#c8814a"/><path d="M18 38c0-8 6-14 14-14s14 6 14 14" fill="#e9c2b4"/><circle cx="32" cy="20" r="4" fill="#b8332f"/><text x="32" y="47" text-anchor="middle" font-family="Georgia" font-size="9" fill="#fff" font-weight="700">FU</text></symbol></svg>
+
+<header><div class="wrap nav">
+ <a class="brand" href="#top"><img src="https://ugc.production.linktr.ee/11d87e4d-9d00-4792-a2b8-3718e37fe86c_Logo-JPG.jpeg?io=true&amp;size=avatar-v3_0" alt="Logo Fu Pâtisserie" onerror="this.outerHTML='<svg><use href=\'#logo\'/></svg>'"><span><b>Fu Pâtisserie</b><small>Paris 13e · Pâtisserie & café</small></span></a>
+ <button class="btn btn-wa" onclick="openChat()" style="padding:9px 14px">💬 Assistant</button>
+</div></header>
+
+<main id="top" class="wrap">
+ <div class="hero">
+  <div>
+   <span class="badge">✨ Démo : assistant WhatsApp/IA 24/7</span>
+   <h1>Vos clients ont leur réponse en 3 secondes. Vous gardez les mains dans la pâte.</h1>
+   <p>Pâtisserie & café de spécialité — petit-déjeuner gourmand, brunch et desserts d’exception au 101 Avenue de Choisy, Paris 13e. Cet assistant répond aux questions répétitives, prend les commandes de bûches et relance les avis Google, automatiquement.</p>
+   <div class="cta"><button class="btn btn-main" onclick="openChat()">Tester l’assistant</button><a class="btn btn-ghost" href="#commande">Commande express</a></div>
+   <p class="alert">🎄 <b>Bûches de Noël :</b> commandez avant le 20 décembre. Fermeture à partir du jeudi 24 déc. 17h — réouverture le mardi 5 janvier 8h30.</p>
+  </div>
+  <div class="gallery">
+   <img src="https://ugc.production.linktr.ee/0d2dfdbb-720b-43d8-9dba-c1a0758e1c96_IMG-5504.jpeg?io=true&amp;size=thumbnail-stack_v1_0" alt="Création Fu Pâtisserie" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=70'">
+   <img src="https://ugc.production.linktr.ee/adb00160-4cd0-4db7-9c5c-2930d96f0667_linktree-cropped-09F1EAA7-4AB6-4EDC-930B-8798B01D5016.jpeg?io=true&amp;size=thumbnail-stack_v1_0" alt="Pâtisserie" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=70'">
+   <img src="https://ugc.production.linktr.ee/188fed4c-f3b3-411f-824f-e7efe31718e3_9B4FCE75-AE08-40B3-AD32-950F0EBDECB2-1C705FA4-50EA-4F70-B075-DDFE961AA9E6.png?io=true&amp;size=thumbnail-stack_v1_0" alt="Dessert" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=70'">
+  </div>
+ </div>
+
+ <section>
+  <h2>Le temps que vous récupérez</h2>
+  <p class="sub">Estimation pour une pâtisserie de quartier en période de fêtes.</p>
+  <div class="grid3">
+   <div class="card"><div class="n">~1 h/jour</div><h3>Moins d’appels répétitifs</h3><p>Horaires, adresse, fermeture de Noël, délais de commande : l’assistant répond à votre place, même la nuit.</p></div>
+   <div class="card"><div class="n">0 oubli</div><h3>Commandes structurées</h3><p>Nom, téléphone, date, créneau, quantité : chaque commande arrive complète sur WhatsApp, prête à préparer.</p></div>
+   <div class="card"><div class="n">+ avis</div><h3>Avis Google relancés</h3><p>Après chaque retrait, un message demande un avis aux clients satisfaits. Les avis négatifs vous arrivent en privé.</p></div>
+  </div>
+ </section>
+
+ <section id="commande">
+  <h2>Commande express / Click & Collect</h2>
+  <p class="sub">Formulaire prêt à intégrer à votre Linktree ou site : la commande part directement sur votre WhatsApp.</p>
+  <div class="card">
+   <form id="f" novalidate>
+    <div><label>Type de demande</label>
+     <div class="seg" id="type"><button type="button" class="on" data-v="Bûche de Noël">🎄 Bûche</button><button type="button" data-v="Grand gâteau">🎂 Grand gâteau</button><button type="button" data-v="Brunch / table">☕ Brunch</button></div></div>
+    <div class="row">
+     <div><label>Nom *<input id="nom" autocomplete="name" placeholder="Votre nom"></label><div class="err" id="e-nom"></div></div>
+     <div><label>Téléphone *<input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label><div class="err" id="e-tel"></div></div>
+    </div>
+    <div class="row">
+     <div><label>Date de retrait / visite *<input id="date" type="date"></label><div class="err" id="e-date"></div></div>
+     <div><label>Créneau *<select id="slot"><option value="">Choisir…</option><option>Matin</option><option>Midi</option><option>Après-midi</option><option>Fin de journée</option></select></label><div class="err" id="e-slot"></div></div>
+    </div>
+    <div><label id="qlab">Nombre de parts / personnes *<input id="qte" type="number" min="1" max="50" value="6"></label><div class="err" id="e-qte"></div></div>
+    <div><label>Précisions (parfum, message, allergies…)<textarea id="msg" rows="2"></textarea></label></div>
+    <button class="btn btn-main" type="submit">Vérifier ma demande</button>
+   </form>
+   <div class="recap" id="recap">
+    <h3 class="serif">✅ Récapitulatif</h3>
+    <ul id="rl"></ul>
+    <div class="cta" style="display:flex;flex-wrap:wrap;gap:10px">
+     <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+     <a class="btn btn-ghost" id="mail">Par email</a>
+     <button class="btn btn-ghost" onclick="editForm()">Modifier</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Relance d’avis Google automatique</h2>
+  <p class="sub">Aperçu du message reçu par un client après son retrait :</p>
+  <div class="card" style="max-width:460px">
+   <p style="margin-bottom:8px">« Merci d’être passé chez <b>Fu Pâtisserie</b> 🧡 Comment était votre commande ? »</p>
+   <div class="stars" id="stars"><span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span></div>
+   <p id="rv" style="font-size:.92rem;color:var(--muted);margin-top:8px">Touchez une note pour simuler.</p>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <p class="serif" style="font-size:1.3rem;color:#fff">Fu Pâtisserie</p>
+ <p>101 Avenue de Choisy, 75013 Paris · <a href="tel:+33140210455">+33 1 40 21 04 55</a> · <a href="mailto:fupatisserie@gmail.com">fupatisserie@gmail.com</a></p>
+ <p><a href="https://www.instagram.com/fupatisserie" target="_blank" rel="noopener">Instagram</a> · <a href="https://linktr.ee/fupatisserie" target="_blank" rel="noopener">Linktree</a> · <a href="https://www.google.com/maps/search/?api=1&query=Fu+Patisserie+101+Avenue+de+Choisy+75013+Paris" target="_blank" rel="noopener">Google Maps</a></p>
+ <p style="opacity:.6;font-size:.8rem;margin-top:10px">Démo d’automatisation — maquette non officielle, données issues du Linktree public.</p>
+</div></footer>
+
+<button id="fab" onclick="openChat()" aria-label="Ouvrir l’assistant"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span class="dot"></span></button>
+
+<div id="chat" role="dialog" aria-label="Assistant Fu Pâtisserie">
+ <div class="ch-h"><svg><use href="#logo"/></svg><div><b>Fu Pâtisserie</b><small>Assistant 24/7 · répond instantanément</small></div><button onclick="closeChat()" aria-label="Fermer">×</button></div>
+ <div id="msgs"></div>
+ <div id="chips"></div>
+ <form class="ch-in" id="cf"><input id="ci" placeholder="Posez votre question…" autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='33140210455',EMAIL='fupatisserie@gmail.com';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const $=id=>document.getElementById(id);
+const MAPS='https://www.google.com/maps/search/?api=1&query=Fu+Patisserie+101+Avenue+de+Choisy+75013+Paris';
+const FAQ={
+ '📍 Adresse':{k:['adresse','où','ou ','venir','metro','métro','situé'],a:'Nous sommes au 101 Avenue de Choisy, 75013 Paris.\n<a href="'+MAPS+'" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>'},
+ '🎄 Bûches de Noël':{k:['bûche','buche','noël','noel'],a:'Nos bûches de Noël se commandent avant le 20 décembre 🧡\nJe peux préparer votre commande tout de suite.',go:'Bûche de Noël'},
+ '🎂 Grands gâteaux':{k:['gâteau','gateau','anniversaire','commande'],a:'Nous proposons une carte de grands gâteaux. Indiquez la date, le nombre de parts et vos envies : on vous recontacte pour confirmer.',go:'Grand gâteau'},
+ '☕ Brunch':{k:['brunch','petit','déjeuner','dejeuner','café','cafe','table','réserv','reserv'],a:'Pâtisserie & café de spécialité : petit-déjeuner gourmand, brunch et desserts tous les jours. Envoyez-nous votre demande de table en 30 secondes.',go:'Brunch / table'},
+ '🕗 Fermeture fêtes':{k:['horaire','ouvert','fermé','ferme','heure','janvier','vacances'],a:'Fermeture à partir du jeudi 24 décembre à 17h.\nRéouverture le mardi 5 janvier à 8h30.'},
+ '📞 Contact':{k:['contact','téléphone','telephone','appeler','mail','email','instagram'],a:'📞 <a href="tel:+33140210455">+33 1 40 21 04 55</a>\n✉️ <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>\n📸 <a href="https://www.instagram.com/fupatisserie" target="_blank" rel="noopener">@fupatisserie</a>'},
+ '💬 Parler à l’équipe':{k:['humain','personne','équipe','equipe','parler'],a:'Bien sûr ! <a href="'+wa('Bonjour Fu Pâtisserie, j’ai une question : ')+'" target="_blank" rel="noopener">Écrire à l’équipe sur WhatsApp →</a>'}
+};
+let started=false;
+function add(html,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chips(){$('chips').innerHTML='';Object.keys(FAQ).forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q);$('chips').appendChild(b)})}
+function reply(key){const f=FAQ[key];let h=f.a;if(f.go)h+='\n<a href="#commande" onclick="goForm(\''+f.go+'\')">📝 Remplir la commande express →</a>';setTimeout(()=>add(h,'bot'),450)}
+function ask(q){add(esc(q),'me');reply(q)}
+function openChat(){$('chat').classList.add('open');document.querySelector('#fab .dot').style.display='none';if(!started){started=true;add('Bonjour 👋 Bienvenue chez <b>Fu Pâtisserie</b> !\nJe réponds 24h/24. Que puis-je faire pour vous ?','bot');chips()}}
+function closeChat(){$('chat').classList.remove('open')}
+$('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;add(esc(v),'me');$('ci').value='';const l=v.toLowerCase();const key=Object.keys(FAQ).find(k=>FAQ[k].k.some(w=>l.includes(w)));if(key)reply(key);else setTimeout(()=>add('Je transmets votre question à l’équipe 🙂\n<a href="'+wa('Bonjour Fu Pâtisserie, '+v)+'" target="_blank" rel="noopener">Envoyer sur WhatsApp →</a> ou appelez le <a href="tel:+33140210455">01 40 21 04 55</a>.','bot'),450)};
+function goForm(t){closeChat();setType(t);setTimeout(()=>$('nom').focus(),300)}
+
+/* Formulaire */
+let type='Bûche de Noël';
+function setType(t){type=t;document.querySelectorAll('#type button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));$('qlab').firstChild.textContent=t==='Brunch / table'?'Nombre de personnes *':'Nombre de parts *';editForm()}
+document.querySelectorAll('#type button').forEach(b=>b.onclick=()=>setType(b.dataset.v));
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('date').min=iso(today);
+function err(id,m){$('e-'+id).textContent=m;$(id).classList.toggle('bad',!!m);return !m}
+$('f').onsubmit=e=>{e.preventDefault();
+ const nom=$('nom').value.trim(),tel=$('tel').value.replace(/[\s.\-()]/g,''),ds=$('date').value,slot=$('slot').value,q=+$('qte').value,msg=$('msg').value.trim();
+ let ok=err('nom',nom.length<2?'Indiquez votre nom.':'');
+ ok&=err('tel',/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)||/^\+\d{8,15}$/.test(tel)?'':'Numéro invalide (ex : 06 12 34 56 78).');
+ let dm='';if(!ds)dm='Choisissez une date.';else{const d=new Date(ds+'T00:00');const dec24=new Date(today.getFullYear(),11,24),jan5=new Date(today.getFullYear()+(today.getMonth()===11?1:0),0,5);
+  if(d<today)dm='Date passée.';else if(d>dec24&&d<jan5)dm='Fermé du 24 déc. (17h) au 5 janvier.';
+  else if(type==='Bûche de Noël'&&today>new Date(today.getFullYear(),11,20))dm='Commandes de bûches closes (avant le 20 déc.).';
+  else if(type==='Bûche de Noël'&&(d.getMonth()!==11||d.getDate()>24))dm='Retrait des bûches jusqu’au 24 déc. avant 17h.'}
+ ok&=err('date',dm);
+ ok&=err('slot',slot?'':'Choisissez un créneau.');
+ ok&=err('qte',q>=1&&q<=50?'':'Entre 1 et 50.');
+ if(!ok)return;
+ const dateFr=new Date(ds+'T00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const unit=type==='Brunch / table'?'personne(s)':'part(s)';
+ const lines=[['Demande',type],['Nom',nom],['Téléphone',$('tel').value.trim()],['Date',dateFr],['Créneau',slot],['Quantité',q+' '+unit]];if(msg)lines.push(['Précisions',msg]);
+ $('rl').innerHTML=lines.map(l=>'<li><b>'+l[0]+' :</b> '+esc(String(l[1]))+'</li>').join('');
+ const txt='Bonjour Fu Pâtisserie 🧡\nNouvelle demande :\n'+lines.map(l=>'• '+l[0]+' : '+l[1]).join('\n')+'\nMerci de me confirmer !';
+ $('wa').href=wa(txt);$('mail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Demande '+type+' – '+nom)+'&body='+encodeURIComponent(txt);
+ $('f').style.display='none';$('recap').classList.add('show');$('recap').scrollIntoView({behavior:'smooth',block:'center'})};
+function editForm(){$('f').style.display='';$('recap').classList.remove('show')}
+
+/* Avis */
+document.querySelectorAll('#stars span').forEach(s=>s.onclick=()=>{const n=+s.dataset.s;document.querySelectorAll('#stars span').forEach(x=>x.classList.toggle('on',+x.dataset.s<=n));
+ $('rv').innerHTML=n>=4?'🎉 Merci ! Le client est redirigé vers <a href="'+MAPS+'" target="_blank" rel="noopener"><b>votre fiche Google</b></a> pour publier son avis.':'🔒 Le retour est envoyé <b>en privé</b> au gérant pour réagir avant toute publication.'});
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(fu-patisserie-2f68)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

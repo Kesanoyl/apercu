@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Cousty – Devis express | Garage AD Expert, Dépannage & Remorquage – Nîmes</title>
+<meta name="description" content="Garage Cousty, 273 Route de Sauve 30900 Nîmes : entretien, réparation, carrosserie, dépannage et remorquage. Estimation de devis instantanée en ligne.">
+<style>
+:root{--red:#d0021b;--red2:#a30015;--ink:#14171f;--mut:#5b6270;--bg:#f4f5f7;--card:#fff;--line:#e3e6eb;--ok:#1a9e55;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.15rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{font-size:.7rem;color:#c9ced8;text-transform:uppercase;letter-spacing:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn-red{background:var(--red);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hcall{padding:9px 13px;font-size:.9rem}
+.hcall span{display:none}
+@media(min-width:640px){.hcall span{display:inline}}
+.hero{background:linear-gradient(120deg,rgba(20,23,31,.93),rgba(20,23,31,.7)),url("https://img.ad.fr/images/7/6/6/0/60667-1-fre-FR/24b0632bdce6-261206_AD_Decembre_Freinage_814x522.jpg") center/cover,#1d212b;color:#fff;padding:38px 0 46px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.7rem);line-height:1.15;margin:10px 0 12px}
+.hero h1 em{font-style:normal;color:#ff5a6a}
+.hero p{color:#dfe3ea;max-width:620px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border-radius:30px;padding:5px 12px;font-size:.85rem}
+.stars{color:#ffc531}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta .btn{flex:1 1 200px}
+.urg{margin-top:16px;font-size:.9rem;color:#ffd0d5}
+section{padding:40px 0}
+h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(20,23,31,.06)}
+/* calculateur */
+#devis{margin-top:-26px;padding-top:0}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--red)}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:1.1rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.opt b{display:block;font-size:.95rem}
+.opt small{color:var(--mut);font-size:.8rem}
+.opt.sel{border-color:var(--red);background:#fff4f5;box-shadow:0 0 0 3px rgba(208,2,27,.12)}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.err{color:var(--red);font-size:.83rem;min-height:1.1em;margin-top:3px}
+.inv{border-color:var(--red)!important}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.nav .btn{flex:1}
+.est{background:var(--ink);color:#fff;border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.est .p{font-size:2rem;font-weight:800;color:#ff5a6a}
+.est small{color:#b8bfcc}
+.recap{list-style:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.recap li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
+.recap li:last-child{border:0}
+.recap span{color:var(--mut)}
+.done{display:none;text-align:center;padding:10px 0}
+.done.on{display:block}
+.done .ic{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:1.8rem;margin:0 auto 10px}
+.acts{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.acts{grid-template-columns:1fr 1fr 1fr}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.svc div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+.svc div::before{content:"";flex:0 0 10px;height:10px;margin-top:7px;border-radius:50%;background:var(--red)}
+.two{display:grid;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.gar li{list-style:none;padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.gar li::before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:.75rem;display:grid;place-items:center}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone span{background:#fff4f5;color:var(--red2);border-radius:20px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pics img{width:100%;aspect-ratio:814/522;object-fit:cover;border-radius:12px;background:#dfe2e8;display:block}
+footer{background:var(--ink);color:#c9ced8;padding:30px 0;font-size:.9rem}
+footer b{color:#fff}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:30}
+.sticky .btn{flex:1;padding:12px 8px;font-size:.95rem}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+.demo{background:#fff8e1;color:#6b5400;font-size:.8rem;text-align:center;padding:6px 10px}
+</style>
+</head>
+<body>
+<div class="demo">Démo de proposition – estimations indicatives, à valider par le garage.</div>
+<header><div class="wrap top">
+  <a class="brand" href="#">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect width="44" height="44" rx="10" fill="#d0021b"/>
+      <path d="M8 27l3-8c.5-1.4 1.8-2.3 3.3-2.3h15.4c1.5 0 2.8.9 3.3 2.3l3 8v5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-1.5H12.5V32a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="#fff"/>
+      <circle cx="13.5" cy="26" r="2" fill="#d0021b"/><circle cx="30.5" cy="26" r="2" fill="#d0021b"/>
+      <path d="M13 22l1.8-3.6h14.4L31 22z" fill="#d0021b" opacity=".35"/>
+      <text x="22" y="13" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#fff">GC</text>
+    </svg>
+    <span><b>GARAGE COUSTY</b><small>AD Expert · Dépannage · Nîmes</small></span>
+  </a>
+  <a class="btn btn-red hcall" href="tel:+33466238393">📞 <span>04 66 23 83 93</span></a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="badge"><span class="stars">★★★★★</span> 4.90/5 sur 72 avis Goodays</span>
+  <h1>Votre devis auto <em>en 30 secondes</em>,<br>sans attendre au téléphone.</h1>
+  <p>Garage AD Expert Relais Ville Forêt – Exploitation Cousty : garage, carrosserie, dépannage et remorquage à Nîmes depuis 25 ans. Estimez votre intervention et envoyez votre demande directement au garage.</p>
+  <div class="cta">
+    <a class="btn btn-red" href="tel:+33466238393">🚨 Dépannage urgent : 04 66 23 83 93</a>
+    <a class="btn btn-wa" id="waTop" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn btn-ghost" href="#devis">⚡ Estimer mon devis</a>
+  </div>
+  <p class="urg">📍 273 Route de Sauve, 30900 Nîmes</p>
+</div></section>
+
+<section id="devis"><div class="wrap"><div class="card">
+  <h2>Devis express</h2>
+  <p class="sub" style="margin-bottom:14px">3 étapes · fourchette instantanée · envoi direct au garage</p>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+  <div class="step on" data-s="1">
+    <h3>1. Quelle intervention ?</h3>
+    <div class="grid" id="svcGrid"></div>
+    <div class="err" id="e1"></div>
+  </div>
+
+  <div class="step" data-s="2">
+    <h3>2. Votre véhicule &amp; délai</h3>
+    <label>Type de véhicule</label>
+    <div class="grid" id="vehGrid"></div>
+    <label>Délai souhaité</label>
+    <div class="grid" id="urgGrid"></div>
+    <div id="kmBox" style="display:none">
+      <label for="km">Distance du lieu de panne au garage (km)</label>
+      <input id="km" type="number" min="0" max="200" value="10" inputmode="numeric">
+    </div>
+    <div class="err" id="e2"></div>
+    <div class="est" id="est"><small>Estimation indicative TTC</small><div class="p" id="price">—</div><small id="estNote">Pièces + main d'œuvre, hors surprise au diagnostic</small></div>
+  </div>
+
+  <div class="step" data-s="3">
+    <h3>3. Vos coordonnées</h3>
+    <label for="nom">Nom *</label><input id="nom" autocomplete="name" placeholder="Ex : Martin Dupont"><div class="err" id="eNom"></div>
+    <label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel"></div>
+    <label for="modele">Marque / modèle (optionnel)</label><input id="modele" placeholder="Ex : Peugeot 208 1.2 PureTech 2019">
+    <label for="msg">Précisions (optionnel)</label><textarea id="msg" rows="2" placeholder="Bruit au freinage, voyant allumé, lieu de la panne…"></textarea>
+  </div>
+
+  <div class="step" data-s="4">
+    <div class="done on">
+      <div class="ic">✓</div>
+      <h3>Votre demande est prête</h3>
+      <p class="sub" style="margin:0">Envoyez-la au garage en 1 clic, il vous confirme le prix exact.</p>
+    </div>
+    <ul class="recap" id="recap"></ul>
+    <div class="acts">
+      <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener">💬 Envoyer sur WhatsApp</a>
+      <a class="btn btn-red" href="tel:+33466238393">📞 Appeler le garage</a>
+      <a class="btn btn-ghost" id="sendMail" href="#">✉️ Envoyer par email</a>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px" id="restart" type="button">↺ Nouveau devis</button>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="btn btn-ghost" id="prev" type="button" style="visibility:hidden">← Retour</button>
+    <button class="btn btn-red" id="next" type="button">Continuer →</button>
+  </div>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Garage et carrosserie : entretien &amp; réparation toutes marques.</p>
+  <div class="svc">
+    <div>Révision et vidange</div><div>Changement courroie de distribution</div><div>Changement amortisseurs</div>
+    <div>Disques et plaquettes de frein</div><div>Réglage parallélisme et géométrie</div><div>Changement d'embrayage</div>
+    <div>Purge liquide de refroidissement</div><div>Diagnostic électronique</div><div>Purge liquide de frein</div>
+    <div>Changement vanne EGR</div><div>Changement batterie</div><div>Changement bougies d'allumage</div>
+    <div>Pot d'échappement</div><div>Diagnostic sécurité</div><div>Carrosserie</div><div>Dépannage / remorquage</div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap two">
+  <div>
+    <h2>Nos engagements</h2>
+    <ul class="gar" style="margin-top:12px">
+      <li><b>Devis gratuit</b> et prix confirmé avant toute intervention</li>
+      <li><b>25 ans d'expérience</b> au service des automobilistes nîmois</li>
+      <li><b>Réseau AD Expert</b> : pièces de qualité d'origine ou équivalente</li>
+      <li><b>4.90/5</b> de satisfaction sur 72 avis Goodays</li>
+      <li><b>Dépannage &amp; remorquage</b> : on vient chercher votre véhicule</li>
+      <li>Entretien compatible avec la <b>garantie constructeur</b></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Zone desservie</h2>
+    <p class="sub" style="margin:0">Basés au 273 Route de Sauve, 30900 Nîmes, nous intervenons à Nîmes et ses environs :</p>
+    <div class="zone"><span>Nîmes</span><span>Ville Active / Route de Sauve</span><span>Caissargues</span><span>Milhaud</span><span>Caveirac</span><span>Marguerittes</span><span>Saint-Gilles</span><span>Agglo nîmoise</span></div>
+    <iframe title="Carte Garage Cousty" loading="lazy" style="width:100%;height:220px;border:0;border-radius:12px;margin-top:14px;background:#e9ecf0" src="https://www.openstreetmap.org/export/embed.html?bbox=4.30%2C43.82%2C4.38%2C43.86&amp;layer=mapnik"></iframe>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Offres du moment AD</h2>
+  <p class="sub">Freinage, disques &amp; plaquettes : demandez votre estimation ci-dessus.</p>
+  <div class="pics">
+    <img loading="lazy" alt="Offre AD freinage" src="https://img.ad.fr/images/7/6/6/0/60667-1-fre-FR/24b0632bdce6-261206_AD_Decembre_Freinage_814x522.jpg" onerror="this.onerror=null;this.src=fb('Freinage')">
+    <img loading="lazy" alt="Offre AD disques et plaquettes" src="https://img.ad.fr/images/6/5/1/1/61156-1-fre-FR/f158f82ca679-261126_AD_Janvier-Fevrier_Disques-Plaquettes_814x522.jpg" onerror="this.onerror=null;this.src=fb('Disques & plaquettes')">
+    <img loading="lazy" alt="Offre AD carburant" src="https://img.ad.fr/images/6/8/1/1/61186-1-fre-FR/49586a2f8b8e-261126_AD_Janvier-Fevrier_Carburant_814x522.jpg" onerror="this.onerror=null;this.src=fb('Entretien moteur')">
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>GARAGE COUSTY</b> – Garage AD Expert Relais Ville Forêt · Exploitation Cousty · Dépannage / Remorquage</p>
+  <p>📍 273 Route de Sauve, 30900 Nîmes · 📞 <a href="tel:+33466238393">+33 4 66 23 83 93</a> · ✉️ <a href="mailto:info@autodistribution.com">info@autodistribution.com</a></p>
+  <p>Facebook : <a href="https://www.facebook.com/ReseauAD" target="_blank" rel="noopener">facebook.com/ReseauAD</a></p>
+  <p style="margin-top:10px;font-size:.8rem">Tarifs affichés à titre indicatif, prix définitif confirmé par le garage après diagnostic.</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn btn-red" href="tel:+33466238393">📞 Appeler</a>
+  <a class="btn btn-wa" id="waSticky" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+function fb(t){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 522"><rect width="814" height="522" fill="#14171f"/><rect y="470" width="814" height="52" fill="#d0021b"/><text x="407" y="270" fill="#fff" font-family="Arial" font-size="48" font-weight="700" text-anchor="middle">'+t+'</text><text x="407" y="505" fill="#fff" font-family="Arial" font-size="24" text-anchor="middle">GARAGE COUSTY · NÎMES</text></svg>');}
+const WA="33466238393", MAIL="info@autodistribution.com";
+const SVC=[
+ {id:"vid",n:"Révision / vidange",d:"Huile + filtres",min:120,max:220},
+ {id:"frein",n:"Disques & plaquettes",d:"Par essieu",min:180,max:380},
+ {id:"plaq",n:"Plaquettes seules",d:"Par essieu",min:80,max:160},
+ {id:"distri",n:"Courroie distribution",d:"Kit + pompe à eau",min:450,max:900},
+ {id:"embr",n:"Embrayage",d:"Kit complet",min:600,max:1200},
+ {id:"amort",n:"Amortisseurs",d:"Paire",min:250,max:520},
+ {id:"bat",n:"Batterie",d:"Fournie + posée",min:110,max:250},
+ {id:"diag",n:"Diagnostic électronique",d:"Voyant, panne",min:45,max:90},
+ {id:"geo",n:"Parallélisme",d:"Géométrie",min:60,max:110},
+ {id:"egr",n:"Vanne EGR",d:"Remplacement",min:280,max:650},
+ {id:"echap",n:"Échappement",d:"Pot / silencieux",min:150,max:450},
+ {id:"carro",n:"Carrosserie",d:"Rayure, choc",min:200,max:900},
+ {id:"dep",n:"Dépannage / remorquage",d:"Véhicule immobilisé",min:90,max:160,tow:1}
+];
+const VEH=[{id:"cit",n:"Citadine",d:"Clio, 208…",k:1},{id:"ber",n:"Compacte / berline",d:"308, Golf…",k:1.15},{id:"suv",n:"SUV / 4x4",d:"3008, Duster…",k:1.3},{id:"util",n:"Utilitaire",d:"Kangoo, Trafic…",k:1.35}];
+const URG=[{id:"std",n:"Sous 1 semaine",d:"Tarif standard",k:1},{id:"48",n:"Sous 48 h",d:"Prioritaire",k:1.05},{id:"urg",n:"Urgent",d:"Aujourd'hui",k:1.15}];
+const st={step:1,svc:null,veh:null,urg:null};
+const $=id=>document.getElementById(id);
+function build(el,arr,key){
+  $(el).innerHTML=arr.map(o=>`<button type="button" class="opt" data-k="${key}" data-id="${o.id}"><b>${o.n}</b><small>${o.d}</small></button>`).join("");
+}
+build("svcGrid",SVC,"svc");build("vehGrid",VEH,"veh");build("urgGrid",URG,"urg");
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const k=b.dataset.k;st[k]=b.dataset.id;
+  document.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.classList.toggle("sel",x===b));
+  $("e1").textContent="";$("e2").textContent="";
+  if(k==="svc"){$("kmBox").style.display=cur().tow?"block":"none";go(2);}
+  calc();
+});
+$("km").addEventListener("input",calc);
+const cur=()=>SVC.find(s=>s.id===st.svc)||{};
+const fmt=n=>Math.round(n/5)*5;
+function range(){
+  const s=cur(),v=VEH.find(x=>x.id===st.veh),u=URG.find(x=>x.id===st.urg);
+  if(!s.id||!v||!u)return null;
+  let mn=s.min*v.k*u.k,mx=s.max*v.k*u.k;
+  if(s.tow){const km=Math.max(0,Math.min(200,+$("km").value||0));const ex=Math.max(0,km-10)*2;mn+=ex;mx+=ex*1.3;}
+  return [fmt(mn),fmt(mx)];
+}
+function calc(){
+  const r=range();
+  $("price").textContent=r?`${r[0]} € – ${r[1]} €`:"Choisissez véhicule et délai";
+  $("price").style.fontSize=r?"":"1.05rem";
+}
+function validTel(t){const d=t.replace(/[\s.\-()]/g,"");return /^(\+33|0033|0)[1-9]\d{8}$/.test(d)||/^\+\d{8,15}$/.test(d);}
+function check(){
+  if(st.step===1&&!st.svc){$("e1").textContent="Sélectionnez une intervention.";return false;}
+  if(st.step===2){
+    if(!st.veh||!st.urg){$("e2").textContent="Choisissez le type de véhicule et le délai.";return false;}
+    if(cur().tow){const k=$("km").value;if(k===""||+k<0||+k>200){$("e2").textContent="Distance entre 0 et 200 km.";return false;}}
+  }
+  if(st.step===3){
+    let ok=true;const n=$("nom").value.trim(),t=$("tel").value.trim();
+    $("eNom").textContent=n.length<2?"Indiquez votre nom.":"";$("nom").classList.toggle("inv",n.length<2);
+    const tv=validTel(t);$("eTel").textContent=tv?"":"Numéro invalide (ex : 06 12 34 56 78).";$("tel").classList.toggle("inv",!tv);
+    if(n.length<2||!tv)ok=false;
+    return ok;
+  }
+  return true;
+}
+function go(n){
+  st.step=n;
+  document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n));
+  document.querySelectorAll(".steps i").forEach((i,k)=>i.classList.toggle("on",k<Math.min(n,3)));
+  $("prev").style.visibility=n>1?"visible":"hidden";
+  $("nav").style.display=n===4?"none":"flex";
+  $("next").textContent=n===3?"Voir mon récapitulatif ✓":"Continuer →";
+  if(n===4)recap();
+  if(n>1)$("devis").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("next").onclick=()=>{if(check())go(st.step+1);};
+$("prev").onclick=()=>go(st.step-1);
+$("restart").onclick=()=>{
+  Object.assign(st,{svc:null,veh:null,urg:null});
+  document.querySelectorAll(".opt.sel").forEach(x=>x.classList.remove("sel"));
+  ["nom","tel","modele","msg"].forEach(i=>$(i).value="");$("km").value=10;$("kmBox").style.display="none";calc();go(1);
+};
+["nom","tel"].forEach(i=>$(i).addEventListener("input",()=>{$(i).classList.remove("inv");$("e"+(i==="nom"?"Nom":"Tel")).textContent="";}));
+function message(){
+  const s=cur(),v=VEH.find(x=>x.id===st.veh),u=URG.find(x=>x.id===st.urg),r=range();
+  const L=["Bonjour Garage Cousty, je souhaite un devis :",
+   "• Intervention : "+s.n,"• Véhicule : "+v.n+($("modele").value.trim()?" – "+$("modele").value.trim():""),
+   "• Délai : "+u.n+" ("+u.d+")"];
+  if(s.tow)L.push("• Distance remorquage : "+$("km").value+" km");
+  L.push("• Estimation en ligne : "+r[0]+" € – "+r[1]+" €");
+  if($("msg").value.trim())L.push("• Précisions : "+$("msg").value.trim());
+  L.push("","Nom : "+$("nom").value.trim(),"Tél : "+$("tel").value.trim());
+  return L.join("\n");
+}
+function recap(){
+  const s=cur(),v=VEH.find(x=>x.id===st.veh),u=URG.find(x=>x.id===st.urg),r=range();
+  const rows=[["Intervention",s.n],["Véhicule",v.n+($("modele").value.trim()?" · "+$("modele").value.trim():"")],["Délai",u.n]];
+  if(s.tow)rows.push(["Distance",$("km").value+" km"]);
+  rows.push(["Estimation",`<b style="color:var(--red)">${r[0]} € – ${r[1]} €</b>`],["Nom",esc($("nom").value.trim())],["Téléphone",esc($("tel").value.trim())]);
+  $("recap").innerHTML=rows.map(x=>`<li><span>${x[0]}</span><strong>${x[0]==="Véhicule"?esc(x[1]):x[1]}</strong></li>`).join("");
+  const m=message();
+  $("sendWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+  $("sendMail").href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis – "+s.n)+"&body="+encodeURIComponent(m);
+}
+function esc(t){return t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const waHello="https://wa.me/"+WA+"?text="+encodeURIComponent("Bonjour Garage Cousty, j'aimerais un renseignement / devis pour mon véhicule.");
+$("waTop").href=waHello;$("waSticky").href=waHello;
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-cousty-1d90)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

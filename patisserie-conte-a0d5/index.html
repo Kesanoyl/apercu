@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pâtisserie Conté — Assistant WhatsApp & Click & Collect (démo)</title>
+<meta name="description" content="Démo : assistant 24/7, commande express et relance d'avis Google pour la Pâtisserie Conté, Toulouse.">
+<style>
+:root{--bd:#8f2929;--rd:#b91c1c;--rs:#fecaca;--cr:#fffbeb;--ink:#2a1414;--mut:#7a5c5c;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cr);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--bd);line-height:1.2}
+a{color:var(--rd)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:3px solid var(--bd);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;max-width:160px}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--bd);letter-spacing:.5px}
+.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;background:var(--bd);color:#fff}
+.btn:hover{background:var(--rd)}
+.btn.wa{background:var(--wa);color:#063}
+.btn.ghost{background:#fff;color:var(--bd);border:2px solid var(--bd)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-tag{background:var(--rs);color:var(--bd);font-size:.75rem;font-weight:700;text-align:center;padding:6px}
+.hero{padding:34px 0 20px;display:grid;gap:24px}
+.hero h1{font-size:clamp(1.7rem,6vw,2.7rem)}
+.hero p{color:var(--mut);margin:12px 0 18px;font-size:1.05rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--rs)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2}
+section{padding:34px 0}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(143,41,41,.08);border:1px solid #f3dede}
+.grid{display:grid;gap:14px}
+.k{font-size:2rem;font-weight:800;color:var(--rd);font-family:Georgia,serif}
+.lead{color:var(--mut);margin:6px 0 18px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #e6caca;border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rs);border-color:var(--bd)}
+.err{color:var(--rd);font-size:.8rem;min-height:1em}
+.inv{border-color:var(--rd)!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recap{background:var(--cr);border:2px dashed var(--bd);border-radius:14px;padding:16px;margin-top:14px;white-space:pre-line;font-size:.92rem}
+.hide{display:none!important}
+input[type=range]{padding:0;accent-color:var(--bd)}
+.stars{font-size:1.6rem;letter-spacing:4px;color:#f5b301}
+.bubble{background:#dcf8c6;border-radius:12px 12px 12px 2px;padding:12px;font-size:.9rem;margin-top:10px}
+footer{background:var(--bd);color:#fff;padding:26px 0 90px;font-size:.9rem}
+footer a{color:var(--rs)}
+/* Chat widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;border:0;background:var(--bd);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+#fab .dot{position:absolute;top:6px;right:6px;width:14px;height:14px;background:var(--wa);border-radius:50%;border:2px solid #fff}
+#chat{position:fixed;right:16px;bottom:90px;z-index:50;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:#fff;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+#chat header{position:static;background:var(--bd);color:#fff;border:0;padding:12px 14px;display:flex;align-items:center;gap:10px}
+#chat header b{display:block}#chat header small{opacity:.85;font-size:.75rem}
+#chat header button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;background:#f7efe6;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:14px;font-size:.9rem;white-space:pre-line}
+.m.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:3px}
+.m.me{background:var(--rs);align-self:flex-end;border-bottom-right-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid #eee;max-height:132px;overflow-y:auto}
+.chip{border:1.5px solid var(--bd);background:#fff;color:var(--bd);border-radius:999px;padding:7px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.chip:hover{background:var(--bd);color:#fff}
+.chip.wa{border-color:var(--wa);color:#075e2c}
+#chatForm{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #eee}
+#chatForm input{padding:10px}
+#chatForm button{border:0;background:var(--bd);color:#fff;border-radius:10px;padding:0 14px;cursor:pointer}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:56px 0 30px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="demo-tag">Démo personnalisée — module prêt à greffer sur patisserieconte.com</div>
+<header><div class="wrap nav">
+  <a class="brand" href="#">
+    <img src="https://www.patisserieconte.com/assets/logos/logo-header-desktop-homepage.svg" alt="Pâtisserie Conté" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+  </a>
+  <a class="btn wa" href="#" onclick="openChat();return false">💬 Assistant</a>
+</div></header>
+<template id="logoSvg"><span style="display:flex;align-items:center;gap:10px"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#8f2929"/><path d="M16 40h32l-3 10H19z" fill="#fecaca"/><path d="M18 40c0-8 6-13 14-13s14 5 14 13" fill="#fffbeb"/><circle cx="32" cy="22" r="5" fill="#b91c1c"/><path d="M32 17c1-3 3-4 5-4" stroke="#fffbeb" stroke-width="2" fill="none"/></svg><span><b>Pâtisserie Conté</b><small>Toulouse · depuis 1938</small></span></span></template>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Vos clients ont des questions à 22h.<br>Votre assistant y répond pour vous.</h1>
+    <p>Pâtisserie Conté, artisan pâtissier et chocolatier à Toulouse depuis 1938 : un assistant WhatsApp 24/7 qui répond aux questions fréquentes, prend les commandes Click & Collect et relance automatiquement les avis Google.</p>
+    <div class="ctas">
+      <button class="btn" onclick="openChat()">Tester l'assistant</button>
+      <a class="btn ghost" href="#commande">Commande express</a>
+    </div>
+  </div>
+  <div class="gal">
+    <img src="https://www.patisserieconte.com/api/medias/opera-demi-gateau-patisserie-conte-640.webp" alt="Opéra demi-gâteau" onerror="fb(this)">
+    <img src="https://www.patisserieconte.com/api/medias/poirier-patisserie-individuelle-patisserie-conte-640.webp" alt="Poirier" onerror="fb(this)">
+    <img src="https://www.patisserieconte.com/api/medias/dsc09365-640.webp" alt="Pâtisseries Conté" onerror="fb(this)">
+    <img src="https://www.patisserieconte.com/api/medias/demi-sales-assortiment-640.webp" alt="Assortiment de demi-salés" onerror="fb(this)">
+    <img src="https://www.patisserieconte.com/api/medias/dsc09438-640.webp" alt="Vitrine Conté" onerror="fb(this)">
+  </div>
+</div>
+
+<section id="gain">
+  <h2>Le temps rendu au gérant</h2>
+  <p class="lead">Chaque appel « vous êtes ouverts ? », « il reste des macarons ? », « je peux commander un Saint-Honoré pour samedi ? » interrompt le laboratoire ou la vente. Calculez ce que l'assistant vous fait gagner :</p>
+  <div class="card">
+    <label for="q">Questions répétitives par jour (téléphone, Messenger, Instagram) : <b id="qv">15</b></label>
+    <input type="range" id="q" min="2" max="60" value="15">
+    <label for="t">Minutes perdues par question : <b id="tv">3</b> min</label>
+    <input type="range" id="t" min="1" max="8" value="3">
+    <div class="grid g3" style="margin-top:18px;text-align:center">
+      <div><div class="k" id="h">0 h</div><small>gagnées par mois</small></div>
+      <div><div class="k" id="pct">80 %</div><small>de questions traitées seules</small></div>
+      <div><div class="k">24/7</div><small>y compris boutique fermée</small></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>💬 FAQ automatique</h3><p>Adresse, commandes, tailles des entremets, carte cadeau, allergènes : réponse immédiate, sans décrocher.</p></div>
+    <div class="card"><h3>🧁 Click & Collect</h3><p>Commande pré-remplie envoyée sur votre WhatsApp : produit, nombre de parts, date et heure de retrait.</p></div>
+    <div class="card"><h3>⭐ Avis Google</h3><p>Le lendemain du retrait, un message aimable demande un avis. Plus d'étoiles, plus de visibilité locale.</p></div>
+  </div>
+</section>
+
+<section id="commande">
+  <h2>Commande express / Click & Collect</h2>
+  <p class="lead">Le client remplit en 30 secondes, vous recevez un message WhatsApp clair et complet.</p>
+  <div class="grid g2">
+  <form class="card" id="order" novalidate>
+    <label for="o_name">Nom *</label><input id="o_name" autocomplete="name"><div class="err"></div>
+    <label for="o_tel">Téléphone *</label><input id="o_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err"></div>
+    <label for="o_prod">Produit *</label>
+    <select id="o_prod">
+      <option value="">— Choisir —</option>
+      <option>Saint-Honoré (dès 16,00 €, 4 à 14 pers.)</option>
+      <option>Poirier (dès 16,00 €, 7 tailles)</option>
+      <option>Boîte de 14 Macarons (21,00 €)</option>
+      <option>Entremets / Demi-gâteau</option>
+      <option>Bûche</option>
+      <option>Galette des Rois</option>
+      <option>Pièce montée / Événement</option>
+      <option>Demi-salés</option>
+      <option>Chocolats</option>
+      <option>Autre (préciser)</option>
+    </select><div class="err"></div>
+    <div class="row">
+      <div><label for="o_qty">Nb de personnes / quantité *</label><input id="o_qty" type="number" min="1" max="200" value="6"><div class="err"></div></div>
+      <div><label for="o_date">Date de retrait *</label><input id="o_date" type="date"><div class="err"></div></div>
+    </div>
+    <label for="o_slot">Créneau souhaité *</label>
+    <select id="o_slot"><option value="">— Choisir —</option><option>Matin</option><option>Midi</option><option>Après-midi</option><option>Fin de journée</option></select><div class="err"></div>
+    <label for="o_note">Précisions (inscription, allergies…)</label><textarea id="o_note" rows="2" maxlength="300"></textarea>
+    <button class="btn" style="width:100%;margin-top:14px" type="submit">Vérifier ma commande</button>
+    <div id="recapBox" class="hide">
+      <div class="recap" id="recap"></div>
+      <a id="waLink" class="btn wa" style="width:100%;margin-top:10px" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+      <button type="button" class="btn ghost" style="width:100%;margin-top:8px" onclick="editOrder()">Modifier</button>
+      <p style="font-size:.78rem;color:var(--mut);margin-top:8px">Demande de commande — confirmée par la pâtisserie selon disponibilités.</p>
+    </div>
+  </form>
+  <div class="card">
+    <h3>⭐ Relance d'avis automatique</h3>
+    <p class="lead">Exemple de message envoyé le lendemain du retrait :</p>
+    <div class="bubble">Bonjour <b id="revName">Claire</b> 😊 Merci d'avoir choisi la Pâtisserie Conté ! Votre <b id="revProd">Saint-Honoré</b> vous a plu ? Un petit avis Google nous aiderait énormément 🙏 [lien avis]</div>
+    <div class="stars" style="margin-top:14px">★★★★★</div>
+    <p style="font-size:.9rem;color:var(--mut)">Avis 4–5★ → redirigés vers Google. Avis plus mitigés → message privé au gérant pour régler le souci avant publication.</p>
+    <h3 style="margin-top:18px">🎁 Fidélité WhatsApp</h3>
+    <p style="font-size:.9rem">Diffusion aux clients inscrits : Galettes des Rois, bûches de fin d'année, nouveautés, carte cadeau.</p>
+  </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <b style="font-family:Georgia,serif;font-size:1.2rem">Pâtisserie Conté</b><br>
+  Rue Croix-Baragnon, 31000 Toulouse<br>
+  ☎ <a href="tel:+33561520673">+33 5 61 52 06 73</a> · ✉ <a href="mailto:patisserie.conte@wanadoo.fr">patisserie.conte@wanadoo.fr</a><br>
+  <a href="https://www.patisserieconte.com/" target="_blank" rel="noopener">patisserieconte.com</a> · <a href="https://www.instagram.com/patisserie_conte/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/pg/patisserieconte/" target="_blank" rel="noopener">Facebook</a>
+  <p style="opacity:.75;margin-top:10px;font-size:.78rem">Maquette de démonstration — offre « Automatisation IA / WhatsApp + booster avis Google » : 280 €.</p>
+</div></footer>
+
+<button id="fab" aria-label="Ouvrir l'assistant" onclick="toggleChat()"><span class="dot"></span><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></button>
+<div id="chat" class="hide" role="dialog" aria-label="Assistant Pâtisserie Conté">
+  <header><svg width="34" height="34" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fecaca"/><path d="M16 40h32l-3 10H19z" fill="#8f2929"/><path d="M18 40c0-8 6-13 14-13s14 5 14 13" fill="#fff"/><circle cx="32" cy="22" r="5" fill="#b91c1c"/></svg>
+    <div><b>Assistant Conté</b><small>● En ligne 24/7 · répond en 1 s</small></div>
+    <button onclick="toggleChat()" aria-label="Fermer">×</button></header>
+  <div id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Posez votre question…" autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='33561520673',ADDR='Rue Croix-Baragnon, 31000 Toulouse';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+function fb(i){i.onerror=null;i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fecaca"/><circle cx="50" cy="46" r="18" fill="#8f2929"/><rect x="28" y="62" width="44" height="10" rx="3" fill="#b91c1c"/></svg>')}
+
+/* Calcul gain de temps */
+const q=document.getElementById('q'),t=document.getElementById('t');
+function calc(){document.getElementById('qv').textContent=q.value;document.getElementById('tv').textContent=t.value;
+  const h=q.value*t.value*26*0.8/60;document.getElementById('h').textContent=Math.round(h)+' h'}
+q.oninput=t.oninput=calc;calc();
+
+/* Assistant */
+const FAQ={
+ cmd:{l:'🎂 Commander un gâteau',a:'Avec plaisir ! Saint-Honoré (dès 16 €, de 4 à 14 personnes), Poirier (dès 16 €, 7 tailles), entremets, bûches, galettes…\nLe plus simple : remplissez la commande express, elle arrive directement sur notre WhatsApp.',go:'order'},
+ cc:{l:'🛍️ Click & Collect',a:'Vous choisissez votre produit, la date et le créneau, puis vous récupérez votre commande en boutique, '+ADDR+'.',go:'order'},
+ addr:{l:'📍 Adresse',a:'Nous sommes '+ADDR+'.\nItinéraire : https://maps.google.com/?q='+encodeURIComponent('Pâtisserie Conté '+ADDR)},
+ hours:{l:'🕐 Horaires',a:'Les horaires sont affichés sur patisserieconte.com. Pour un jour férié ou une veille de fête, demandez-nous directement sur WhatsApp 👇',wa:'Bonjour, quels sont vos horaires d\'ouverture cette semaine ?'},
+ mac:{l:'🍬 Macarons & chocolats',a:'Boîte de 14 macarons : 21,00 €. Chocolats maison disponibles en boutique et sur la boutique en ligne.'},
+ event:{l:'💍 Pièce montée / événement',a:'Mariage, baptême, anniversaire : nous réalisons pièces montées et grandes pièces. Indiquez le nombre de personnes et la date, nous revenons vers vous.',wa:'Bonjour, je souhaite un devis pour un événement (pièce montée). Date : … / Nombre de personnes : …'},
+ tea:{l:'☕ Salon de thé',a:'Oui ! La Pâtisserie Conté dispose d\'un salon de thé : sur place ou à emporter.'},
+ gift:{l:'🎁 Carte cadeau',a:'La carte cadeau est disponible sur notre boutique en ligne : https://www.patisserieconte.com/'},
+ allerg:{l:'⚠️ Allergènes',a:'Chaque recette a sa fiche allergènes. Pour une allergie précise, écrivez-nous : le pâtissier vous répond personnellement.',wa:'Bonjour, j\'ai une question sur les allergènes de : …'},
+ hist:{l:'📜 Votre histoire',a:'Chargée d\'histoire et de gourmandise depuis plus de 80 ans : la Pâtisserie Conté s\'est installée à Toulouse en 1938.'}
+};
+const msgs=document.getElementById('msgs'),chips=document.getElementById('chips'),chat=document.getElementById('chat');
+let started=false;
+function add(txt,who){const d=document.createElement('div');d.className='m '+who;
+  d.innerHTML=txt.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/(https?:\/\/\S+)/g,'<a href="$1" target="_blank" rel="noopener">lien</a>');
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function renderChips(extra){chips.innerHTML='';
+  (extra||[]).forEach(e=>chips.appendChild(e));
+  Object.entries(FAQ).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v.l;b.onclick=()=>ask(k);chips.appendChild(b)});
+  const w=document.createElement('a');w.className='chip wa';w.textContent='🟢 Parler à la pâtisserie';w.href=wa('Bonjour la Pâtisserie Conté, j\'ai une question :');w.target='_blank';w.rel='noopener';chips.appendChild(w)}
+function action(label,fn,href){const b=document.createElement(href?'a':'button');b.className='chip'+(href?' wa':'');b.textContent=label;
+  if(href){b.href=href;b.target='_blank';b.rel='noopener'}else b.onclick=fn;b.style.background=href?'#e9fbe9':'#fecaca';return b}
+function ask(k){const f=FAQ[k];add(f.l.replace(/^\S+\s/,''),'me');
+  setTimeout(()=>{add(f.a,'bot');const ex=[];
+    if(f.go)ex.push(action('➡️ Ouvrir la commande express',()=>{toggleChat();location.hash='';document.getElementById('commande').scrollIntoView({behavior:'smooth'})}));
+    if(f.wa)ex.push(action('🟢 Envoyer sur WhatsApp',null,wa(f.wa)));
+    renderChips(ex)},350)}
+function openChat(){chat.classList.remove('hide');if(!started){started=true;
+  add('Bonjour 👋 Je suis l\'assistant de la Pâtisserie Conté. Choisissez une question ci-dessous ou écrivez-moi.','bot');renderChips()}}
+function toggleChat(){chat.classList.contains('hide')?openChat():chat.classList.add('hide')}
+const KW=[[/horaire|ouvert|ferm|heure/i,'hours'],[/adresse|où|ou est|venir|parking|plan/i,'addr'],[/macaron|chocolat/i,'mac'],[/mariage|pi[eè]ce mont|bapt|[ée]v[ée]nement|devis/i,'event'],[/click|collect|retrait|emporter/i,'cc'],[/command|g[aâ]teau|saint|poirier|entremet|b[uû]che|galette|anniv/i,'cmd'],[/th[ée]|salon|caf[ée]/i,'tea'],[/cadeau/i,'gift'],[/allerg|gluten|lactose|noix|vegan/i,'allerg'],[/histoire|depuis|1938/i,'hist']];
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('chatIn'),v=i.value.trim();if(!v)return;i.value='';
+  const hit=KW.find(([r])=>r.test(v));
+  if(hit){const f=FAQ[hit[1]];add(v,'me');setTimeout(()=>{add(f.a,'bot');const ex=[];
+    if(f.go)ex.push(action('➡️ Ouvrir la commande express',()=>{toggleChat();document.getElementById('commande').scrollIntoView({behavior:'smooth'})}));
+    if(f.wa)ex.push(action('🟢 Envoyer sur WhatsApp',null,wa(f.wa)));renderChips(ex)},350)}
+  else{add(v,'me');setTimeout(()=>{add('Je transmets votre question à l\'équipe : un clic et elle part sur WhatsApp, avec votre message déjà écrit.','bot');
+    renderChips([action('🟢 Envoyer ma question',null,wa('Bonjour la Pâtisserie Conté, '+v))])},350)}};
+
+/* Commande express */
+const $=id=>document.getElementById(id),dIn=$('o_date');
+const tm=new Date();tm.setDate(tm.getDate()+1);const iso=d=>d.toISOString().slice(0,10);
+dIn.min=iso(tm);const mx=new Date();mx.setDate(mx.getDate()+90);dIn.max=iso(mx);
+function setErr(el,msg){el.classList.toggle('inv',!!msg);let e=el.nextElementSibling;if(e&&e.classList.contains('err'))e.textContent=msg||'';return !msg}
+function validate(){let ok=true;
+  ok&=setErr($('o_name'),$('o_name').value.trim().length<2?'Indiquez votre nom.':'');
+  const tel=$('o_tel').value.replace(/[\s.\-()]/g,'');
+  ok&=setErr($('o_tel'),/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)?'':'Numéro français invalide (ex : 06 12 34 56 78).');
+  ok&=setErr($('o_prod'),$('o_prod').value?'':'Choisissez un produit.');
+  const n=+$('o_qty').value;ok&=setErr($('o_qty'),n>=1&&n<=200&&Number.isInteger(n)?'':'Entre 1 et 200.');
+  const d=dIn.value;ok&=setErr(dIn,!d?'Choisissez une date.':(d<dIn.min||d>dIn.max)?'Date entre demain et J+90.':'');
+  ok&=setErr($('o_slot'),$('o_slot').value?'':'Choisissez un créneau.');
+  if($('o_prod').value.startsWith('Autre')&&!$('o_note').value.trim()){ok=false;alert('Précisez le produit souhaité dans « Précisions ».')}
+  return !!ok}
+$('order').onsubmit=e=>{e.preventDefault();if(!validate()){$('recapBox').classList.add('hide');return}
+  const d=new Date(dIn.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const note=$('o_note').value.trim();
+  const txt='Bonjour la Pâtisserie Conté, je souhaite passer commande (Click & Collect) :\n'+
+   '• Produit : '+$('o_prod').value+'\n• Personnes / quantité : '+$('o_qty').value+
+   '\n• Retrait : '+d+' — '+$('o_slot').value+(note?'\n• Précisions : '+note:'')+
+   '\n• Nom : '+$('o_name').value.trim()+'\n• Tél : '+$('o_tel').value.trim()+'\nMerci de me confirmer la disponibilité 🙏';
+  $('recap').textContent=txt;$('waLink').href=wa(txt);$('recapBox').classList.remove('hide');
+  $('revName').textContent=$('o_name').value.trim().split(' ')[0];$('revProd').textContent=$('o_prod').value.split(' (')[0];
+  $('recapBox').scrollIntoView({behavior:'smooth',block:'nearest'})};
+function editOrder(){$('recapBox').classList.add('hide');$('o_name').focus()}
+['o_name','o_tel','o_prod','o_qty','o_date','o_slot'].forEach(id=>$(id).addEventListener('input',()=>setErr($(id),'')));
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(patisserie-conte-a0d5)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

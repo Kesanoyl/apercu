@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Minitalie — Foodtruck pizzas napolitaines à Lille depuis 1987</title>
+<meta name="description" content="Pizzas napolitaines, charcuterie fine et fromages : le foodtruck italien La Minitalie sillonne Lille depuis 1987. Commande à emporter et devis foodtruck pour vos événements.">
+<style>
+:root{--red:#c8102e;--green:#0b7a43;--cream:#fbf6ee;--ink:#2a1f1a;--mut:#6d625a;--line:#e9dfd2;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--red)}
+.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
+.b-red{background:var(--red);color:#fff}.b-green{background:#25d366;color:#fff}.b-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;background:#2a1f1a url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=70') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.55),rgba(20,10,5,.8))}
+.hero .wrap{position:relative;padding:64px 18px 56px}
+.flag{display:flex;height:5px;width:72px;margin-bottom:16px}.flag i{flex:1}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-bottom:12px}
+.hero p{max-width:560px;opacity:.92;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:52px 0}
+h2{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover;display:block;background:#eadfce}
+.card div{padding:14px}
+.card h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.card h3 span{color:var(--red);white-space:nowrap}
+.card p{color:var(--mut);font-size:.9rem}
+.note{font-size:.8rem;color:var(--mut);margin-top:12px}
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tab{padding:14px;border-radius:var(--r);border:2px solid var(--line);background:var(--cream);font-weight:700;cursor:pointer;text-align:left;font-size:.95rem}
+.tab small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+.tab.on{border-color:var(--red);background:#fff4f4}
+.form{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:860px){.form{grid-template-columns:1.4fr 1fr}}
+fieldset{border:0;display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #d8ccbd;border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border:1px solid #d8ccbd;border-radius:999px;background:#fff;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid #d8ccbd;border-radius:10px;overflow:hidden;width:max-content;background:#fff}
+.stepper button{width:46px;height:46px;border:0;background:var(--cream);font-size:1.3rem;cursor:pointer}
+.stepper input{width:70px;border:0;text-align:center;border-radius:0}
+.err{color:var(--red);font-size:.8rem;font-weight:500;min-height:1em}
+.recap{background:var(--cream);border:1px dashed #cdbca7;border-radius:var(--r);padding:18px;align-self:start;position:sticky;top:76px}
+.recap h3{font-family:Georgia,serif;margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;margin-bottom:14px}
+.recap dt{color:var(--mut)}.recap dd{font-weight:600;text-align:right}
+.total{border-top:1px solid var(--line);padding-top:10px;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:700}
+.recap .btn{width:100%;margin-top:8px}
+.ok{display:none;background:#e8f6ee;border:1px solid #9fd5b6;color:#0b5a32;padding:12px;border-radius:10px;font-size:.9rem;margin-top:10px}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.info .card{padding:18px}
+.info h3{margin-bottom:6px}
+footer{background:var(--ink);color:#d9cfc4;padding:30px 0 90px;font-size:.88rem}
+footer a{color:#fff}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);z-index:30}
+.bar a{padding:12px 4px;text-align:center;text-decoration:none;font-weight:700;font-size:.85rem}
+.bar a:nth-child(2){color:#128c4a}.bar a:nth-child(3){background:var(--red);color:#fff}
+@media(min-width:860px){.bar{display:none}footer{padding-bottom:30px}}
+@media(max-width:520px){header .hide-m{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://www.minitalie.fr/wp-content/themes/minitalie/images/logo-minitalie.png" alt="Logo La Minitalie" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
+    <span><b>La Minitalie</b><small>Foodtruck italien · Lille</small></span>
+  </a>
+  <a class="btn b-red hide-m" href="#reserver">Commander / Devis</a>
+</div></header>
+<template id="svglogo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="La Minitalie"><circle cx="24" cy="24" r="22" fill="#f6d9a8" stroke="#c8102e" stroke-width="3"/><circle cx="24" cy="24" r="16" fill="#c8102e"/><circle cx="18" cy="19" r="3" fill="#fff"/><circle cx="29" cy="21" r="3" fill="#fff"/><circle cx="23" cy="30" r="3" fill="#fff"/><path d="M14 27l3-2M31 30l3 1M27 14l2 2" stroke="#0b7a43" stroke-width="2.5" stroke-linecap="round"/></svg></template>
+
+<section class="hero" style="padding:0"><div class="wrap">
+  <div class="flag"><i style="background:#0b7a43"></i><i style="background:#fff"></i><i style="background:#c8102e"></i></div>
+  <h1>La vraie pizza napolitaine,<br>à Lille depuis 1987</h1>
+  <p>Pizzas napolitaines, charcuterie fine et fromages : Nicola, pizzaiolo venu d'Italie, sillonne Lille et ses environs avec son foodtruck. Plus de 27 pizzas, une pâte faite selon la tradition.</p>
+  <div class="cta">
+    <a class="btn b-red" href="#reserver">🍕 Commander à emporter</a>
+    <a class="btn b-ghost" href="#reserver" onclick="setMode('event')">🎉 Devis foodtruck événement</a>
+  </div>
+</div></section>
+
+<section id="carte"><div class="wrap">
+  <h2>Nos spécialités</h2>
+  <p class="sub">Ingrédients choisis avec soin, cuisson minute.</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=70" alt="Pizza Margherita" loading="lazy" onerror="this.style.display='none'"><div><h3>Margherita <span>dès 9 €</span></h3><p>Tomate, mozzarella, basilic frais, huile d'olive.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=70" alt="Pizza Regina" loading="lazy" onerror="this.style.display='none'"><div><h3>Regina <span>dès 11 €</span></h3><p>Tomate, mozzarella, jambon italien, champignons.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=70" alt="Pizza Diavola" loading="lazy" onerror="this.style.display='none'"><div><h3>Diavola <span>dès 11 €</span></h3><p>Tomate, mozzarella, salame piccante, origan.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?w=600&q=70" alt="Charcuterie et fromages italiens" loading="lazy" onerror="this.style.display='none'"><div><h3>Planche italienne <span>sur devis</span></h3><p>Charcuterie fine et fromages, idéale pour vos apéritifs et événements.</p></div></div>
+  </div>
+  <p class="note">* Tarifs indicatifs (démo) — à ajuster selon la carte réelle de La Minitalie.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Commander ou demander un devis</h2>
+  <p class="sub">En 1 minute, sans commission de plateforme : votre demande arrive directement chez Nicola sur WhatsApp.</p>
+  <div class="tabs">
+    <button class="tab on" data-m="order" onclick="setMode('order')">🍕 À emporter<small>Retrait au foodtruck</small></button>
+    <button class="tab" data-m="event" onclick="setMode('event')">🎉 Foodtruck événement<small>Mariage, entreprise, anniversaire</small></button>
+  </div>
+  <form class="form" id="f" novalidate onsubmit="return false">
+    <fieldset>
+      <label>Formule
+        <select id="formule"></select>
+      </label>
+      <div class="row">
+        <label>Date<input type="date" id="date"><span class="err" id="e-date"></span></label>
+        <label id="lieuL" style="display:none">Ville de l'événement<input id="lieu" placeholder="ex : Villeneuve-d'Ascq"><span class="err" id="e-lieu"></span></label>
+      </div>
+      <div>
+        <label style="margin-bottom:6px"><span id="qtyLbl">Nombre de pizzas</span></label>
+        <div class="stepper"><button type="button" onclick="step(-1)">−</button><input id="qty" type="number" inputmode="numeric" value="2"><button type="button" onclick="step(1)">+</button></div>
+        <span class="err" id="e-qty"></span>
+      </div>
+      <div>
+        <label style="margin-bottom:6px">Créneau</label>
+        <div class="chips" id="slots"></div>
+        <span class="err" id="e-slot"></span>
+      </div>
+      <div class="row">
+        <label>Nom<input id="nom" autocomplete="name" placeholder="Votre nom"><span class="err" id="e-nom"></span></label>
+        <label>Téléphone<input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="err" id="e-tel"></span></label>
+      </div>
+      <label>Email (optionnel)<input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><span class="err" id="e-mail"></span></label>
+      <label>Précisions (optionnel)<textarea id="msg" rows="3" placeholder="Choix des pizzas, allergies, accès au lieu…"></textarea></label>
+    </fieldset>
+    <aside class="recap">
+      <h3>Récapitulatif</h3>
+      <dl id="rc"></dl>
+      <div class="total"><span>Estimation</span><span id="tot">—</span></div>
+      <button type="button" class="btn b-green" id="wa" onclick="send('wa')">Envoyer sur WhatsApp</button>
+      <button type="button" class="btn b-ghost" onclick="send('mail')">Envoyer par email</button>
+      <div class="ok" id="ok"></div>
+    </aside>
+  </form>
+</div></section>
+
+<section id="infos"><div class="wrap">
+  <h2>Trouver La Minitalie</h2>
+  <p class="sub">Le foodtruck se déplace à Lille et partout autour.</p>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>Place Jean-Baptiste Hennion<br>59211 Lille</p><p style="margin-top:8px"><a href="https://www.openstreetmap.org/node/11703621269" target="_blank" rel="noopener">Voir sur la carte →</a></p></div>
+    <div class="card"><h3>🕒 Horaires</h3><p>Emplacements et horaires variables selon les jours de tournée.<br>Appelez-nous pour connaître l'emplacement du jour.</p></div>
+    <div class="card"><h3>📞 Contact</h3><p><a href="tel:+33609815636">06 09 81 56 36</a><br><a href="mailto:contact@minitalie.fr">contact@minitalie.fr</a></p><p style="margin-top:8px"><a href="https://www.instagram.com/laminitalie" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/laminitalie" target="_blank" rel="noopener">Facebook</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:#fff">La Minitalie</b> — Foodtruck italien, Place Jean-Baptiste Hennion, 59211 Lille · <a href="tel:+33609815636">06 09 81 56 36</a></p>
+  <p style="margin-top:6px;opacity:.7">Maquette de démonstration — photos d'illustration Unsplash.</p>
+</div></footer>
+
+<nav class="bar">
+  <a href="tel:+33609815636">📞 Appeler</a>
+  <a href="https://wa.me/33609815636" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="#reserver">🍕 Commander</a>
+</nav>
+
+<script>
+const PHONE='33609815636', EMAIL='contact@minitalie.fr';
+const F={
+  order:{qty:'Nombre de pizzas',min:1,max:30,def:2,
+    list:[['Pizzas classiques (≈10 €/pizza)',10],['Pizzas spéciales (≈12 €/pizza)',12],['Menu pizza + boisson (≈13 €)',13]],
+    slots:['11h45','12h00','12h15','12h30','12h45','18h30','19h00','19h30','20h00','20h30']},
+  event:{qty:'Nombre de convives',min:15,max:500,def:40,
+    list:[['Formule Pizza à volonté (≈15 €/pers.)',15],['Pizza + planche italienne (≈20 €/pers.)',20],['Formule sur mesure (sur devis)',0]],
+    slots:['Midi','Après-midi','Soirée']}
+};
+let mode='order',slot='';
+const $=id=>document.getElementById(id);
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+const iso=d=>d.toISOString().slice(0,10);
+
+function setMode(m){
+  mode=m;slot='';const c=F[m];
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));
+  $('formule').innerHTML=c.list.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+  $('qtyLbl').textContent=c.qty;$('qty').value=c.def;$('qty').min=c.min;$('qty').max=c.max;
+  $('lieuL').style.display=m==='event'?'grid':'none';
+  const min=new Date(today);if(m==='event')min.setDate(min.getDate()+7);
+  $('date').min=iso(min);if(!$('date').value||$('date').value<iso(min))$('date').value=iso(min);
+  $('slots').innerHTML=c.slots.map(s=>`<button type="button" class="chip" data-s="${s}">${s}</button>`).join('');
+  $('ok').style.display='none';clearErr();upd();
+}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;slot=b.dataset.s;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));$('e-slot').textContent='';upd();});
+function step(d){const c=F[mode];let v=(parseInt($('qty').value)||c.min)+d;$('qty').value=Math.min(c.max,Math.max(c.min,v));upd();}
+document.querySelectorAll('#f input,#f select,#f textarea').forEach(el=>el.addEventListener('input',upd));
+function clearErr(){document.querySelectorAll('.err').forEach(e=>e.textContent='');}
+const fmtDate=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'—';
+function data(){const c=F[mode],f=c.list[$('formule').value]||c.list[0],q=parseInt($('qty').value)||0;
+  return{type:mode==='order'?'Commande à emporter':'Devis foodtruck événement',formule:f[0].replace(/ \(.*\)/,''),
+  prix:f[1],q,date:$('date').value,slot,lieu:$('lieu').value.trim(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),
+  mail:$('mail').value.trim(),msg:$('msg').value.trim()};}
+function upd(){const d=data();
+  const rows=[['Type',d.type],['Formule',d.formule],[F[mode].qty,d.q||'—'],['Date',fmtDate(d.date)],['Créneau',d.slot||'—']];
+  if(mode==='event')rows.push(['Lieu',d.lieu||'—']);rows.push(['Nom',d.nom||'—'],['Tél.',d.tel||'—']);
+  $('rc').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${String(r[1]).replace(/</g,'&lt;')}</dd>`).join('');
+  $('tot').textContent=d.prix&&d.q?'≈ '+(d.prix*d.q).toLocaleString('fr-FR')+' €':'Sur devis';}
+function validate(){clearErr();const d=data(),c=F[mode];let ok=true;const e=(k,m)=>{$('e-'+k).textContent=m;ok=false;};
+  if(!d.date)e('date','Choisissez une date.');else if(d.date<$('date').min)e('date',mode==='event'?'Minimum 7 jours à l\'avance.':'Date passée.');
+  else if(mode==='order'&&d.date===iso(today)&&d.slot){const [h,mn]=d.slot.split('h').map(Number),n=new Date();if(h*60+mn<n.getHours()*60+n.getMinutes()+20)e('slot','Créneau trop proche, choisissez plus tard.');}
+  if(!d.q||d.q<c.min||d.q>c.max)e('qty',`Entre ${c.min} et ${c.max}.`);
+  if(!d.slot)e('slot','Choisissez un créneau.');
+  if(mode==='event'&&d.lieu.length<2)e('lieu','Indiquez la ville.');
+  if(d.nom.length<2)e('nom','Indiquez votre nom.');
+  if(!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(d.tel.replace(/[.\-]/g,' ').replace(/\s+/g,' ').replace(/^(\+33)\s/,'$1')))e('tel','Numéro invalide (ex : 06 12 34 56 78).');
+  if(d.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail))e('mail','Email invalide.');
+  if(!ok){const f=[...document.querySelectorAll('.err')].find(x=>x.textContent);f&&f.parentElement.scrollIntoView({behavior:'smooth',block:'center'});}
+  return ok&&d;}
+function text(d){return[`Bonjour La Minitalie, ${mode==='order'?'je souhaite passer une commande à emporter':'je souhaite un devis pour le foodtruck'} :`,
+  `• Formule : ${d.formule}`,`• ${F[mode].qty} : ${d.q}`,`• Date : ${fmtDate(d.date)} — ${d.slot}`,
+  mode==='event'?`• Lieu : ${d.lieu}`:'',`• Estimation : ${$('tot').textContent}`,`• Nom : ${d.nom}`,`• Tél : ${d.tel}`,
+  d.mail?`• Email : ${d.mail}`:'',d.msg?`• Précisions : ${d.msg}`:'','Merci de me confirmer !'].filter(Boolean).join('\n');}
+function send(ch){const d=validate();if(!d)return;const t=text(d);
+  if(ch==='wa')window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank');
+  else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(d.type+' — '+d.nom)+'&body='+encodeURIComponent(t);
+  $('ok').innerHTML=`✅ Merci ${d.nom.replace(/</g,'&lt;')} ! Votre demande est prête à l'envoi. Nicola vous confirme rapidement au ${d.tel.replace(/</g,'&lt;')}.`;
+  $('ok').style.display='block';}
+setMode('order');
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(pizzeria-la-minitalie-e9ab)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

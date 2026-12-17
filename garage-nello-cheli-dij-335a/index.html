@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Nello Cheli Dijon — Entretien & réparation auto | Devis express</title>
+<meta name="description" content="Garage Nello Cheli Dijon, Rue des Ardennes 21000 Dijon. Entretien, révision, freinage, pneus, diagnostic. Devis express en ligne et sur WhatsApp.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b35;--txt:#e9ecf1;--mut:#9aa3b2;--acc:#e5372b;--acc2:#ff5a4e;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{display:block;font-size:15px;letter-spacing:.5px}
+.brand small{color:var(--mut);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn-red{background:var(--acc);color:#fff}.btn-red:hover{background:var(--acc2)}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav .btn{padding:9px 13px;font-size:14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b1f28,#0f1115)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:56px 18px 48px}
+.tag{display:inline-block;background:rgba(229,55,43,.15);color:var(--acc2);border:1px solid rgba(229,55,43,.4);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.1;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#c7cdd8;max-width:560px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 200px}
+.addr{margin-top:18px;color:var(--mut);font-size:14px}
+section{padding:48px 0}
+h2{font-size:clamp(22px,5vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+/* Devis */
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:18px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{background:#11141a;border:2px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;font-size:14px}
+.opt b{display:block;font-size:15px;margin-bottom:2px}
+.opt span{color:var(--mut);font-size:12px}
+.opt.sel{border-color:var(--acc);background:rgba(229,55,43,.08)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+input,select,textarea{width:100%;background:#11141a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.err{color:var(--acc2);font-size:13px;min-height:18px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.price{background:linear-gradient(135deg,#2a1210,#171a21);border:1px solid rgba(229,55,43,.4);border-radius:12px;padding:18px;text-align:center;margin:10px 0 14px}
+.price small{color:var(--mut)}
+.price strong{display:block;font-size:34px;color:#fff;margin:4px 0}
+.recap{font-size:14px;border-top:1px solid var(--line)}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.recap span:first-child{color:var(--mut)}
+.recap span:last-child{text-align:right}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.send{display:grid;gap:10px;margin-top:14px}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.svc h3{font-size:16px;margin:8px 0 4px}.svc p{color:var(--mut);font-size:14px}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(229,55,43,.12);display:grid;place-items:center;color:var(--acc)}
+.split{display:grid;gap:16px}
+@media(min-width:800px){.split{grid-template-columns:1fr 1fr}.hero .wrap{padding:90px 18px 80px}}
+ul.chk{list-style:none}ul.chk li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+ul.chk li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zones span{background:#11141a;border:1px solid var(--line);padding:6px 11px;border-radius:99px;font-size:13px}
+.photo{width:100%;height:220px;object-fit:cover;border-radius:var(--r);background:#1b1f28;display:block}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--txt)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px;background:rgba(15,17,21,.97);border-top:1px solid var(--line)}
+.sticky .btn{padding:12px 6px;font-size:14px}
+@media(min-width:800px){.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:420px){.nav .hide-s{display:none}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Garage Nello Cheli Dijon">
+  <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+   <rect width="48" height="48" rx="11" fill="#e5372b"/>
+   <path d="M10 29l3-8c.6-1.6 1.8-2.5 3.5-2.5h15c1.7 0 2.9.9 3.5 2.5l3 8v6h-4v-3H14v3h-4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+   <circle cx="16" cy="29" r="1.8" fill="#fff"/><circle cx="32" cy="29" r="1.8" fill="#fff"/>
+   <text x="24" y="15" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#fff" letter-spacing="1">NC</text>
+  </svg>
+  <span><b>GARAGE NELLO CHELI</b><small>Dijon</small></span>
+ </a>
+ <div style="display:flex;gap:8px">
+  <a class="btn btn-ghost hide-s" href="#devis">Devis</a>
+  <a class="btn btn-red" href="tel:+33380749292">📞 Appeler</a>
+ </div>
+</div></header>
+
+<div class="hero">
+ <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">Garage automobile · Dijon (21000)</span>
+  <h1>Votre voiture entre de <span>bonnes mains</span> à Dijon.</h1>
+  <p>Entretien, réparation, freinage, pneus, diagnostic : obtenez une estimation en 30 secondes et envoyez votre demande directement au garage.</p>
+  <div class="cta">
+   <a class="btn btn-red" href="#devis">⚡ Devis express gratuit</a>
+   <a class="btn btn-wa" id="waTop" href="tel:+33380749292" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn btn-ghost" href="tel:+33380749292">📞 03 80 74 92 92</a>
+  </div>
+  <p class="addr">📍 Rue des Ardennes, 21000 Dijon</p>
+ </div>
+</div>
+
+<section id="devis"><div class="wrap" style="max-width:720px">
+ <h2>Devis express en 3 étapes</h2>
+ <p class="sub">Fourchette indicative instantanée, puis envoi de votre demande au garage en un clic.</p>
+ <div class="card">
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+  <div class="step on" data-s="1">
+   <h3>1. Quelle intervention ?</h3>
+   <div class="opts" id="svcOpts"></div>
+   <div class="err" id="e1"></div>
+  </div>
+
+  <div class="step" data-s="2">
+   <h3>2. Votre véhicule</h3>
+   <div class="row">
+    <div><label for="cat">Catégorie</label>
+     <select id="cat"><option value="1">Citadine</option><option value="1.15" selected>Compacte / berline</option><option value="1.35">SUV / monospace</option><option value="1.5">Utilitaire</option></select></div>
+    <div><label for="qty" id="qtyLbl">Quantité</label><select id="qty"></select></div>
+   </div>
+   <label for="mod">Marque / modèle / année</label>
+   <input id="mod" placeholder="ex : Peugeot 308 – 2018" maxlength="60">
+   <label>Délai souhaité</label>
+   <div class="opts" id="urgOpts"></div>
+   <div class="err" id="e2"></div>
+  </div>
+
+  <div class="step" data-s="3">
+   <h3>3. Votre estimation</h3>
+   <div class="price"><small>Fourchette estimative TTC</small><strong id="pr">—</strong><small id="prSub"></small></div>
+   <div class="recap" id="recap"></div>
+   <div class="row" style="margin-top:6px">
+    <div><label for="nom">Votre nom *</label><input id="nom" autocomplete="name" maxlength="50"></div>
+    <div><label for="tel">Votre téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="20"></div>
+   </div>
+   <label for="msg">Précisions (facultatif)</label>
+   <textarea id="msg" rows="2" maxlength="300" placeholder="Bruit, voyant allumé, kilométrage…"></textarea>
+   <div class="err" id="e3"></div>
+   <div class="send">
+    <button class="btn btn-wa" id="sendWa">Envoyer ma demande sur WhatsApp</button>
+    <button class="btn btn-red" id="sendMail">Envoyer par email</button>
+    <a class="btn btn-ghost" href="tel:+33380749292">📞 Appeler le garage : 03 80 74 92 92</a>
+   </div>
+   <p class="note">Estimation indicative (pièces + main d’œuvre) non contractuelle. Le prix définitif est confirmé par le garage après contrôle du véhicule.</p>
+  </div>
+
+  <div class="nav-btns">
+   <button class="btn btn-ghost" id="prev" style="visibility:hidden">← Retour</button>
+   <button class="btn btn-red" id="next">Continuer →</button>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:#12151b"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Toutes marques, véhicules particuliers et utilitaires légers.</p>
+ <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section><div class="wrap split">
+ <div class="card">
+  <h2>Nos engagements</h2>
+  <ul class="chk" style="margin-top:10px">
+   <li>Devis gratuit et sans engagement</li>
+   <li>Aucun travail réalisé sans votre accord</li>
+   <li>Prix clairs, détaillés pièces et main d’œuvre</li>
+   <li>Pièces neuves de qualité d’origine ou équivalente</li>
+   <li>Réponse rapide par téléphone ou WhatsApp</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h2>Zone desservie</h2>
+  <p class="sub" style="margin:0">Garage situé Rue des Ardennes, 21000 Dijon. Nous accueillons les clients de Dijon et de l’agglomération :</p>
+  <div class="zones"><span>Dijon</span><span>Chenôve</span><span>Talant</span><span>Fontaine-lès-Dijon</span><span>Quetigny</span><span>Chevigny-Saint-Sauveur</span><span>Longvic</span><span>Saint-Apollinaire</span><span>Marsannay-la-Côte</span></div>
+  <img class="photo" style="margin-top:14px" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=70" alt="Mécanicien au travail" onerror="this.style.display='none'">
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <p><b style="color:var(--txt)">Garage Nello Cheli Dijon</b><br>
+ 📍 Rue des Ardennes, 21000 Dijon<br>
+ 📞 <a href="tel:+33380749292">+33 3 80 74 92 92</a><br>
+ ✉️ <a href="mailto:contactcommercialdijon@groupe-cheli.fr">contactcommercialdijon@groupe-cheli.fr</a></p>
+ <p style="margin-top:12px;font-size:12px">© Garage Nello Cheli Dijon — Les tarifs affichés par le calculateur sont indicatifs.</p>
+</div></footer>
+
+<div class="sticky">
+ <a class="btn btn-red" href="tel:+33380749292">📞 Appel</a>
+ <a class="btn btn-wa" href="tel:+33380749292" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn btn-ghost" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const PHONE="33380749292",MAIL="contactcommercialdijon@groupe-cheli.fr";
+const SVC=[
+ {id:"vid",n:"Vidange + filtres",d:"Huile, filtre à huile, contrôle niveaux",min:89,max:159,q:null,ic:"🛢️"},
+ {id:"rev",n:"Révision complète",d:"Selon préconisations constructeur",min:149,max:329,q:null,ic:"🔧"},
+ {id:"frein",n:"Freinage",d:"Plaquettes / disques",min:89,max:219,q:{l:"Essieux",o:["1 essieu","2 essieux"],m:[1,1.85]},ic:"🛑"},
+ {id:"pneu",n:"Pneumatiques",d:"Fourniture, montage, équilibrage",min:65,max:150,q:{l:"Nombre de pneus",o:["1","2","4"],m:[1,2,4]},ic:"🛞"},
+ {id:"diag",n:"Diagnostic électronique",d:"Voyant moteur, lecture des défauts",min:49,max:89,q:null,ic:"💻"},
+ {id:"clim",n:"Climatisation",d:"Recharge et contrôle d’étanchéité",min:69,max:129,q:null,ic:"❄️"},
+ {id:"distri",n:"Kit distribution",d:"Courroie, galets, pompe à eau",min:390,max:890,q:null,ic:"⚙️"},
+ {id:"embr",n:"Embrayage",d:"Kit embrayage complet",min:490,max:1190,q:null,ic:"🔩"},
+ {id:"ct",n:"Pré-contrôle technique",d:"Vérification avant CT + remise en état",min:39,max:69,q:null,ic:"📋"}
+];
+const URG=[
+ {id:"std",n:"Sans urgence",d:"Rendez-vous sous 1 semaine",k:1},
+ {id:"rap",n:"Rapide",d:"Sous 48 h",k:1.05},
+ {id:"urg",n:"Urgent",d:"Véhicule immobilisé",k:1.1}
+];
+const $=s=>document.querySelector(s);
+const st={step:1,svc:null,urg:"std"};
+const eur=n=>Math.round(n/5)*5+" €";
+
+$("#svcGrid").innerHTML=SVC.map(s=>`<div class="card svc"><div class="ico">${s.ic}</div><h3>${s.n}</h3><p>${s.d}</p></div>`).join("");
+$("#svcOpts").innerHTML=SVC.map(s=>`<button type="button" class="opt" data-v="${s.id}"><b>${s.ic} ${s.n}</b><span>${s.d}</span></button>`).join("");
+$("#urgOpts").innerHTML=URG.map(u=>`<button type="button" class="opt${u.id==="std"?" sel":""}" data-u="${u.id}"><b>${u.n}</b><span>${u.d}</span></button>`).join("");
+
+$("#svcOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+ st.svc=SVC.find(s=>s.id===b.dataset.v);
+ document.querySelectorAll("#svcOpts .opt").forEach(x=>x.classList.toggle("sel",x===b));
+ $("#e1").textContent="";setQty();go(2);});
+$("#urgOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+ st.urg=b.dataset.u;document.querySelectorAll("#urgOpts .opt").forEach(x=>x.classList.toggle("sel",x===b));});
+
+function setQty(){const q=st.svc.q,sel=$("#qty");
+ if(q){$("#qtyLbl").textContent=q.l;sel.innerHTML=q.o.map((o,i)=>`<option value="${i}"${st.svc.id==="pneu"&&i===2?" selected":""}>${o}</option>`).join("");sel.disabled=false;}
+ else{$("#qtyLbl").textContent="Quantité";sel.innerHTML='<option value="0">Forfait</option>';sel.disabled=true;}}
+
+function calc(){const s=st.svc,cat=+$("#cat").value,u=URG.find(x=>x.id===st.urg).k;
+ const qm=s.q?s.q.m[+$("#qty").value]:1;const f=cat*u*qm;
+ return [s.min*f,s.max*f];}
+
+function data(){const s=st.svc,u=URG.find(x=>x.id===st.urg);
+ return {"Intervention":s.n,"Véhicule":$("#cat").selectedOptions[0].text+" — "+$("#mod").value.trim(),
+  ...(s.q?{[s.q.l]:s.q.o[+$("#qty").value]}:{}),"Délai":u.n+" ("+u.d+")"};}
+
+function render(){const [a,b]=calc();$("#pr").textContent=eur(a)+" – "+eur(b);
+ $("#prSub").textContent="pièces + main d’œuvre, selon véhicule";
+ $("#recap").innerHTML=Object.entries(data()).map(([k,v])=>`<div><span>${k}</span><span>${esc(v)}</span></div>`).join("");}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function valid(n){
+ if(n===1&&!st.svc){$("#e1").textContent="Choisissez une intervention.";return false;}
+ if(n===2&&$("#mod").value.trim().length<2){$("#e2").textContent="Indiquez la marque et le modèle du véhicule.";$("#mod").focus();return false;}
+ $("#e"+n).textContent="";return true;}
+
+function go(n){st.step=n;
+ document.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));
+ document.querySelectorAll(".steps i").forEach((x,i)=>x.classList.toggle("on",i<n));
+ $("#prev").style.visibility=n>1?"visible":"hidden";
+ $("#next").style.display=n<3?"":"none";
+ if(n===3)render();
+ $("#devis").scrollIntoView({behavior:"smooth",block:"start"});}
+
+$("#next").onclick=()=>{if(valid(st.step))go(st.step+1);};
+$("#prev").onclick=()=>go(st.step-1);
+$("#mod").addEventListener("keydown",e=>{if(e.key==="Enter")$("#next").click();});
+
+function msg(){const [a,b]=calc(),d=data();
+ let t="Bonjour Garage Nello Cheli, je souhaite un devis :\n";
+ for(const k in d)t+=`• ${k} : ${d[k]}\n`;
+ t+=`• Estimation en ligne : ${eur(a)} – ${eur(b)}\n`;
+ if($("#msg").value.trim())t+=`• Précisions : ${$("#msg").value.trim()}\n`;
+ t+=`\nNom : ${$("#nom").value.trim()}\nTél : ${$("#tel").value.trim()}`;return t;}
+
+function checkContact(){const nom=$("#nom").value.trim(),tel=$("#tel").value.replace(/[\s.\-()]/g,"");
+ if(nom.length<2){$("#e3").textContent="Indiquez votre nom.";$("#nom").focus();return false;}
+ if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)){$("#e3").textContent="Numéro de téléphone invalide (ex : 06 12 34 56 78).";$("#tel").focus();return false;}
+ $("#e3").textContent="";return true;}
+
+$("#sendWa").onclick=()=>{if(!checkContact())return;window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg()),"_blank");};
+$("#sendMail").onclick=()=>{if(!checkContact())return;
+ location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis — "+st.svc.n)+"&body="+encodeURIComponent(msg());};
+
+const waTxt=encodeURIComponent("Bonjour Garage Nello Cheli, je souhaite prendre rendez-vous / obtenir un devis.");
+document.querySelectorAll('a[href="tel:+33380749292"]').forEach(a=>a.href+="?text="+waTxt);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-nello-cheli-dij-335a)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

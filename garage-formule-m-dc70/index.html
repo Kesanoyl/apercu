@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Formule M — Garage automobile à Montpellier | Devis express</title>
+<meta name="description" content="Garage Formule M, Rue de Font-Couverte à Montpellier : entretien, vidange, freins, pneus, diagnostic. Estimation de devis instantanée et envoi direct par WhatsApp ou téléphone.">
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--txt:#eef1f6;--mut:#9aa3b2;--acc:#e63329;--acc2:#ff5a4f;--ok:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:1rem;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn-red{background:var(--acc);color:#fff}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:9px 14px;font-size:.9rem}
+.hero{position:relative;padding:56px 0 46px;background:linear-gradient(180deg,rgba(15,17,21,.55),var(--bg)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70") center/cover,#14161c}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1;max-width:720px}
+.hero h1 span{color:var(--acc2)}
+.hero p{color:#c9cfd9;max-width:600px;margin:14px 0 22px;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 200px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badge{background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.85rem;color:#d6dbe4}
+section{padding:54px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:1.05rem;margin:8px 0 4px}
+.card p{color:var(--mut);font-size:.94rem}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(230,51,41,.14);display:grid;place-items:center;color:var(--acc2);font-size:1.3rem}
+/* Devis */
+#devis{background:#12151b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.calc{grid-template-columns:1.3fr 1fr}}
+.step{margin-bottom:20px}
+.step label.t{display:block;font-weight:700;margin-bottom:8px}
+.step label.t b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);font-size:.8rem;margin-right:6px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.93rem;height:100%}
+.opt span em{display:block;font-style:normal;color:var(--mut);font-size:.78rem}
+.opt input:checked+span{border-color:var(--acc);background:rgba(230,51,41,.12);box-shadow:0 0 0 1px var(--acc) inset}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1rem;font-family:inherit}
+.row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.err{color:var(--acc2);font-size:.85rem;margin-top:6px;min-height:1em}
+.invalid{border-color:var(--acc2)!important}
+.recap{position:sticky;top:80px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;align-self:start}
+.price{font-size:2.2rem;font-weight:800;color:#fff;margin:6px 0}
+.price small{font-size:1rem;color:var(--mut);font-weight:500}
+.recap ul{list-style:none;margin:12px 0;border-top:1px solid var(--line)}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.recap li span:first-child{color:var(--mut)}
+.recap .btn{width:100%;margin-top:8px}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+.ok{display:none;background:rgba(37,211,102,.12);border:1px solid var(--ok);border-radius:10px;padding:10px;margin-top:10px;font-size:.9rem}
+.zone{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:800px){.zone{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:280px;background:#1b1f27}
+.map iframe{width:100%;height:100%;min-height:280px;border:0;filter:grayscale(.3)}
+footer{padding:30px 0 100px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
+footer a{color:var(--txt)}
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(15,17,21,.96);border-top:1px solid var(--line)}
+.fab .btn{flex:1;padding:13px}
+@media(min-width:860px){.fab{display:none}footer{padding-bottom:30px}}
+@media(max-width:520px){.nav .hide-sm{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Garage Formule M">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4f"/><stop offset="1" stop-color="#b71f17"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
+        <path d="M14 46V20l18 16 18-16v26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fff" opacity=".9"><rect x="10" y="51" width="8" height="3" rx="1"/><rect x="22" y="51" width="8" height="3" rx="1"/><rect x="34" y="51" width="8" height="3" rx="1"/><rect x="46" y="51" width="8" height="3" rx="1"/></g>
+        <circle cx="32" cy="12" r="3" fill="#fff"/>
+      </svg>
+      <div>GARAGE FORMULE M<small>Montpellier · Mécanique auto</small></div>
+    </a>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-wa hide-sm" href="tel:+33467474907" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-red" href="tel:+33467474907">📞 Appeler</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Votre garage de confiance à <span>Montpellier</span>, devis en 30 secondes.</h1>
+    <p>Entretien, freinage, pneus, diagnostic, embrayage… Estimez le prix de votre intervention en ligne puis envoyez votre demande directement au Garage Formule M, Rue de Font-Couverte.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#devis">⚡ Estimer mon devis</a>
+      <a class="btn btn-ghost" href="tel:+33467474907">📞 Urgence : 04 67 47 49 07</a>
+    </div>
+    <div class="badges">
+      <span class="badge">✔ Devis clair avant travaux</span>
+      <span class="badge">✔ Toutes marques</span>
+      <span class="badge">📍 Rue de Font-Couverte, Montpellier</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Particuliers et professionnels, toutes marques — essence, diesel, hybride.</p>
+    <div class="grid" id="srvGrid"></div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express en ligne</h2>
+    <p class="sub">Choisissez votre intervention, obtenez une fourchette de prix immédiate, envoyez-la au garage en 1 clic.</p>
+    <form class="calc" id="calc" novalidate>
+      <div>
+        <div class="step">
+          <label class="t"><b>1</b>Type d'intervention</label>
+          <div class="opts" id="optSrv"></div>
+          <div class="err" id="eSrv"></div>
+        </div>
+        <div class="step">
+          <label class="t"><b>2</b>Type de véhicule</label>
+          <div class="opts" id="optVeh"></div>
+        </div>
+        <div class="step">
+          <label class="t"><b>3</b>Délai souhaité</label>
+          <div class="opts" id="optUrg"></div>
+        </div>
+        <div class="step">
+          <label class="t"><b>4</b>Votre véhicule &amp; vos coordonnées</label>
+          <div class="row2">
+            <input type="text" id="car" placeholder="Marque & modèle (ex : Clio 4)" autocomplete="off">
+            <input type="text" id="year" placeholder="Année / kilométrage (optionnel)" autocomplete="off">
+          </div>
+          <div class="row2" style="margin-top:10px">
+            <div><input type="text" id="name" placeholder="Votre prénom *" autocomplete="given-name"><div class="err" id="eName"></div></div>
+            <div><input type="tel" id="tel" placeholder="Votre téléphone *" autocomplete="tel" inputmode="tel"><div class="err" id="eTel"></div></div>
+          </div>
+          <textarea id="msg" rows="3" placeholder="Symptômes, bruit, voyant allumé… (optionnel)" style="margin-top:10px"></textarea>
+        </div>
+      </div>
+
+      <aside class="recap" aria-live="polite">
+        <div style="color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:1px">Estimation indicative</div>
+        <div class="price" id="price">— <small>choisissez une intervention</small></div>
+        <ul id="recap"></ul>
+        <button type="button" class="btn btn-wa" id="sendWa">💬 Envoyer sur WhatsApp</button>
+        <a class="btn btn-red" href="tel:+33467474907" id="callBtn">📞 Appeler le garage</a>
+        <button type="button" class="btn btn-ghost" id="sendMail">✉️ Envoyer par email</button>
+        <div class="ok" id="ok">✅ Votre demande est prête : il ne reste qu'à valider l'envoi dans l'application ouverte. Le garage vous recontacte pour confirmer le prix exact.</div>
+        <p class="note">Fourchette TTC indicative (pièces + main d'œuvre), confirmée par le garage après contrôle du véhicule. Aucun engagement.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<section id="garanties">
+  <div class="wrap">
+    <h2>Nos engagements</h2>
+    <p class="sub">Ce qui fait la différence chez Garage Formule M.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">📝</div><h3>Devis avant travaux</h3><p>Aucune intervention sans votre accord sur le prix. Pas de mauvaise surprise.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Pièces garanties</h3><p>Pièces de qualité d'origine ou équivalente, garanties.</p></div>
+      <div class="card"><div class="ico">📖</div><h3>Carnet d'entretien</h3><p>Entretien réalisé selon les préconisations constructeur.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Transparence</h3><p>Explication claire des travaux et des pièces remplacées.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zone" style="padding-top:10px">
+  <div class="wrap zone">
+    <div>
+      <h2>Zone desservie</h2>
+      <p class="sub" style="margin-bottom:10px">Garage situé <strong style="color:var(--txt)">Rue de Font-Couverte, 34071 Montpellier</strong>. Nous accueillons les automobilistes de Montpellier et de ses environs.</p>
+      <div class="chips">
+        <span class="badge">Montpellier</span><span class="badge">Lattes</span><span class="badge">Saint-Jean-de-Védas</span><span class="badge">Juvignac</span><span class="badge">Castelnau-le-Lez</span><span class="badge">Pérols</span><span class="badge">Grabels</span><span class="badge">Métropole de Montpellier</span>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <p style="color:var(--txt)"><strong>📞 Téléphone :</strong> <a href="tel:+33467474907">+33 4 67 47 49 07</a></p>
+        <p style="color:var(--txt);margin-top:6px"><strong>✉️ Email :</strong> <a href="mailto:garageformulem@gmail.com">garageformulem@gmail.com</a></p>
+        <p style="color:var(--txt);margin-top:6px"><strong>📍 Adresse :</strong> Rue de Font-Couverte, 34071 Montpellier</p>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Carte Garage Formule M" src="https://www.openstreetmap.org/export/embed.html?bbox=3.835%2C43.595%2C3.865%2C43.615&layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:var(--txt)">Garage Formule M</strong> — Rue de Font-Couverte, 34071 Montpellier · <a href="tel:+33467474907">+33 4 67 47 49 07</a> · <a href="mailto:garageformulem@gmail.com">garageformulem@gmail.com</a><br>
+    © <span id="y"></span> Garage Formule M. Les prix affichés sont des estimations indicatives.
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="btn btn-red" href="tel:+33467474907">📞 Appeler</a>
+  <a class="btn btn-wa" href="tel:+33467474907" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const PHONE="33467474907", EMAIL="garageformulem@gmail.com";
+const SRV=[
+ {id:"vidange",n:"Vidange + filtres",i:"🛢️",d:"Huile moteur, filtre à huile, contrôle des niveaux.",min:79,max:149},
+ {id:"revision",n:"Révision constructeur",i:"🔧",d:"Entretien complet selon carnet, sans perte de garantie.",min:149,max:299},
+ {id:"freins",n:"Plaquettes / disques",i:"🛑",d:"Remplacement plaquettes et disques, essieu avant ou arrière.",min:119,max:349},
+ {id:"pneus",n:"Pneus (x2)",i:"🛞",d:"Montage, équilibrage, géométrie sur demande.",min:120,max:320},
+ {id:"diag",n:"Diagnostic électronique",i:"💻",d:"Lecture valise, voyant moteur, défauts électroniques.",min:49,max:89},
+ {id:"distri",n:"Kit distribution",i:"⚙️",d:"Courroie, galets, pompe à eau selon modèle.",min:390,max:890},
+ {id:"embrayage",n:"Embrayage",i:"🔩",d:"Kit embrayage, butée, volant moteur si nécessaire.",min:590,max:1290},
+ {id:"clim",n:"Recharge climatisation",i:"❄️",d:"Contrôle étanchéité et recharge du circuit.",min:69,max:129},
+ {id:"batterie",n:"Batterie / démarrage",i:"🔋",d:"Test charge, remplacement batterie, alternateur.",min:110,max:260},
+ {id:"autre",n:"Autre / panne",i:"🚗",d:"Bruit, fuite, panne : décrivez le symptôme.",min:60,max:400}
+];
+const VEH=[{id:"cit",n:"Citadine",e:"Clio, 208, C3…",k:1},{id:"ber",n:"Berline / compacte",e:"Golf, 308, Mégane…",k:1.15},{id:"suv",n:"SUV / 4x4",e:"3008, Tiguan…",k:1.3},{id:"uti",n:"Utilitaire",e:"Kangoo, Trafic…",k:1.25},{id:"prem",n:"Premium",e:"BMW, Audi, Mercedes…",k:1.45}];
+const URG=[{id:"std",n:"Sous 1 semaine",e:"Tarif standard",k:1},{id:"rap",n:"Sous 48 h",e:"Prioritaire",k:1.08},{id:"urg",n:"Urgence / immobilisé",e:"Prise en charge rapide",k:1.15}];
+
+const $=s=>document.querySelector(s);
+$("#y").textContent=new Date().getFullYear();
+$("#srvGrid").innerHTML=SRV.map(s=>`<div class="card"><div class="ico">${s.i}</div><h3>${s.n}</h3><p>${s.d}</p><p style="margin-top:8px;color:#fff;font-weight:600">dès ${s.min} €</p></div>`).join("");
+const opts=(arr,name,def,sub)=>arr.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id===def?"checked":""}><span>${o.i?o.i+" ":""}${o.n}<em>${sub(o)}</em></span></label>`).join("");
+$("#optSrv").innerHTML=opts(SRV,"srv",null,o=>`${o.min}–${o.max} €`);
+$("#optVeh").innerHTML=opts(VEH,"veh","cit",o=>o.e);
+$("#optUrg").innerHTML=opts(URG,"urg","std",o=>o.e);
+
+const val=n=>{const c=document.querySelector(`input[name=${n}]:checked`);return c?c.value:null};
+const r5=x=>Math.round(x/5)*5;
+function state(){
+  const s=SRV.find(x=>x.id===val("srv")),v=VEH.find(x=>x.id===val("veh")),u=URG.find(x=>x.id===val("urg"));
+  return {s,v,u,min:s?r5(s.min*v.k*u.k):0,max:s?r5(s.max*v.k*u.k):0,
+    car:$("#car").value.trim(),year:$("#year").value.trim(),name:$("#name").value.trim(),tel:$("#tel").value.trim(),msg:$("#msg").value.trim()};
+}
+function render(){
+  const st=state();
+  $("#price").innerHTML=st.s?`${st.min} – ${st.max} € <small>TTC</small>`:`— <small>choisissez une intervention</small>`;
+  const rows=[["Intervention",st.s?st.s.n:"—"],["Véhicule",st.v.n+(st.car?" · "+st.car:"")],["Délai",st.u.n]];
+  if(st.year)rows.push(["Année / km",st.year]);
+  if(st.name)rows.push(["Client",st.name]);
+  if(st.tel)rows.push(["Téléphone",st.tel]);
+  $("#recap").innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join("");
+  if(st.s)$("#eSrv").textContent="";
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function validate(){
+  const st=state();let ok=true;
+  const set=(el,err,msg)=>{$(err).textContent=msg;$(el)&&$(el).classList.toggle("invalid",!!msg);if(msg)ok=false;};
+  set(null,"#eSrv",st.s?"":"Choisissez une intervention.");
+  set("#name","#eName",st.name.length>=2?"":"Indiquez votre prénom.");
+  const digits=st.tel.replace(/\D/g,"");
+  set("#tel","#eTel",/^(0\d{9}|33\d{9}|\d{10,15})$/.test(digits)?"":"Numéro invalide (ex : 06 12 34 56 78).");
+  if(!ok){const f=document.querySelector(".err:not(:empty)");f&&f.closest(".step").scrollIntoView({behavior:"smooth",block:"center"});}
+  return ok?st:null;
+}
+function message(st){
+  return `Bonjour Garage Formule M, je souhaite un devis :
+• Intervention : ${st.s.n}
+• Véhicule : ${st.v.n}${st.car?" – "+st.car:""}${st.year?" ("+st.year+")":""}
+• Délai : ${st.u.n}
+• Estimation en ligne : ${st.min} – ${st.max} € TTC
+${st.msg?"• Détails : "+st.msg+"\n":""}• Nom : ${st.name}
+• Téléphone : ${st.tel}
+Merci de me recontacter pour confirmer.`;
+}
+$("#calc").addEventListener("input",render);
+$("#calc").addEventListener("change",render);
+$("#sendWa").onclick=()=>{const st=validate();if(!st)return;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message(st))}`,"_blank","noopener");$("#ok").style.display="block";};
+$("#sendMail").onclick=()=>{const st=validate();if(!st)return;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Demande de devis – "+st.s.n)}&body=${encodeURIComponent(message(st))}`;$("#ok").style.display="block";};
+document.querySelectorAll("#srvGrid .card").forEach((c,i)=>{c.style.cursor="pointer";c.onclick=()=>{document.querySelector(`input[name=srv][value=${SRV[i].id}]`).checked=true;render();$("#devis").scrollIntoView({behavior:"smooth"});};});
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-formule-m-dc70)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

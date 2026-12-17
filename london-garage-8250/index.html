@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>London Garage — Spécialiste voitures anglaises & prestige à Dijon | Devis express</title>
+<meta name="description" content="London Garage, Dijon : spécialiste des voitures anglaises et de prestige depuis 1987. Estimation de devis instantanée, envoi direct sur WhatsApp.">
+<style>
+:root{--navy:#0d1b2e;--navy2:#16294a;--blue:#3b99fc;--yel:#ffe600;--grey:#b2bdcc;--bg:#f4f6f9;--txt:#1b2533;--ok:#1fa855;--err:#d93b3b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--blue)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;background:#fff;border-radius:8px;padding:3px}
+.brand b{font-size:1.15rem;letter-spacing:.5px;display:block}
+.brand small{font-size:.72rem;color:var(--grey)}
+.hcta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.b-call{background:var(--yel);color:#111}
+.b-wa{background:#25d366;color:#fff}
+.b-blue{background:var(--blue);color:#fff}
+.b-ghost{background:transparent;border:2px solid var(--grey);color:var(--txt)}
+.hcta .btn{padding:9px 12px;font-size:.85rem}
+.hcta .lbl{display:none}
+@media(min-width:640px){.hcta .lbl{display:inline}}
+.hero{background:linear-gradient(rgba(13,27,46,.86),rgba(13,27,46,.92)),url("https://www.london-garage.fr/uploads/vp4regAj/767x0_1169x0/LondonGarage-007.png") center/cover,var(--navy);color:#fff;padding:42px 0 54px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#dfe6ef;max-width:640px;margin-bottom:20px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:30px;font-size:.82rem}
+section{padding:46px 0}
+h2{font-size:clamp(1.35rem,4vw,1.9rem);margin-bottom:6px;color:var(--navy)}
+.sub{color:#5a6678;margin-bottom:24px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 4px 22px rgba(13,27,46,.08);padding:22px}
+#devis{background:#fff}
+.calc{display:grid;gap:22px}
+@media(min-width:900px){.calc{grid-template-columns:1.25fr 1fr}}
+.step{margin-bottom:20px}
+.step>label,.step>.t{display:block;font-weight:700;margin-bottom:8px;color:var(--navy)}
+.step>.t i{font-style:normal;background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:.8rem;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:2px solid #dbe2ec;border-radius:10px;padding:10px 12px;font-size:.9rem;cursor:pointer;background:#fafbfd;height:100%}
+.opt span small{display:block;color:#6b7686;font-size:.76rem}
+.opt input:checked+span{border-color:var(--blue);background:#eaf4ff;box-shadow:0 0 0 2px rgba(59,153,252,.2)}
+.opt input:focus-visible+span{outline:2px solid var(--navy)}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:2px solid #dbe2ec;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--blue)}
+.row2{display:grid;gap:10px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.invalid{border-color:var(--err)!important}
+.errmsg{color:var(--err);font-size:.82rem;margin-top:4px;display:none}
+.errmsg.on{display:block}
+.result{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;position:sticky;top:84px;align-self:start}
+.result h3{font-size:1rem;color:var(--grey);font-weight:600}
+.price{font-size:clamp(1.9rem,7vw,2.6rem);font-weight:800;color:var(--yel);margin:6px 0}
+.price.empty{color:var(--grey);font-size:1.1rem;font-weight:600}
+.recap{list-style:none;margin:14px 0;font-size:.9rem;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#dfe6ef}
+.recap li b{color:#fff;text-align:right}
+.note{font-size:.76rem;color:var(--grey);margin:10px 0 14px}
+.result .btn{width:100%;margin-top:8px}
+.result .btn[disabled]{opacity:.45;cursor:not-allowed}
+.okbox{display:none;background:var(--ok);color:#fff;padding:10px 12px;border-radius:10px;font-size:.88rem;margin-top:10px}
+.okbox.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.svc h3{font-size:1.02rem;color:var(--navy);margin:8px 0 4px}
+.svc p{font-size:.88rem;color:#5a6678}
+.svc .ic{width:42px;height:42px;border-radius:10px;background:#eaf4ff;display:grid;place-items:center;font-size:1.3rem}
+.svc .fr{font-size:.8rem;color:var(--blue);font-weight:700;margin-top:6px}
+.gar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gar div{background:#fff;border-left:4px solid var(--blue);border-radius:10px;padding:14px 16px}
+.gar b{display:block;color:var(--navy)}
+.gar span{font-size:.86rem;color:#5a6678}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:20px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#dde3ea}
+.zone{display:grid;gap:18px}
+@media(min-width:800px){.zone{grid-template-columns:1fr 1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{background:#eaf4ff;color:var(--navy2);padding:5px 11px;border-radius:20px;font-size:.82rem}
+.map{border:0;width:100%;height:280px;border-radius:var(--r)}
+footer{background:var(--navy);color:#cfd8e3;padding:30px 0;font-size:.88rem}
+footer a{color:#fff}
+.mbar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+.mbar a{padding:15px 4px;text-align:center;font-weight:700;font-size:.88rem;text-decoration:none}
+@media(min-width:900px){.mbar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hd">
+  <a class="brand" href="#top" id="top">
+   <img src="https://www.london-garage.fr/uploads/lEsJKDb8/613x0_554x0/Logo.png" alt="Logo London Garage" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+   <div><b>LONDON GARAGE</b><small>Voitures anglaises & prestige · Dijon</small></div>
+  </a>
+  <div class="hcta">
+   <a class="btn b-call" href="tel:+33380435889">📞 <span class="lbl">03 80 43 58 89</span></a>
+   <a class="btn b-wa" href="tel:+33380435889" target="_blank" rel="noopener">💬 <span class="lbl">WhatsApp</span></a>
+  </div>
+ </div>
+</header>
+<template id="logoSvg"><svg width="46" height="46" viewBox="0 0 46 46" aria-label="London Garage"><rect width="46" height="46" rx="10" fill="#fff"/><rect x="3" y="3" width="40" height="40" rx="8" fill="#0d1b2e"/><path d="M9 28l4-7c1-2 2-3 5-3h10c3 0 4 1 5 3l4 7v5H9z" fill="#3b99fc"/><circle cx="15" cy="33" r="3" fill="#ffe600"/><circle cx="31" cy="33" r="3" fill="#ffe600"/><text x="23" y="15" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">LG</text></svg></template>
+
+<section class="hero">
+ <div class="wrap">
+  <h1>Votre garage <span>spécialiste des voitures anglaises</span> &amp; de prestige à Dijon</h1>
+  <p>Entretien, réparation et rénovation de modèles anciens, de collection et de luxe. Passionnés depuis 1987 — obtenez une <b>estimation en 30 secondes</b> et envoyez-la directement au garage.</p>
+  <div class="ctas">
+   <a class="btn b-blue" href="#devis">⚡ Estimer mon devis</a>
+   <a class="btn b-call" href="tel:+33380435889">📞 Appel urgent</a>
+   <a class="btn b-wa" href="tel:+33380435889'aimerais%20un%20renseignement." target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+  <div class="badges"><span>🏁 Depuis 1987</span><span>🇬🇧 Expert marques anglaises</span><span>📍 Rue de Larrey, Dijon</span><span>✅ Devis gratuit</span></div>
+ </div>
+</section>
+
+<section id="devis">
+ <div class="wrap">
+  <h2>Devis express — estimation instantanée</h2>
+  <p class="sub">3 choix, vos coordonnées, et votre demande arrive au garage sur WhatsApp en 10 secondes.</p>
+  <div class="calc">
+   <form id="f" class="card" novalidate>
+    <div class="step"><span class="t"><i>1</i>Type d’intervention</span><div class="opts" id="svcOpts"></div><div class="errmsg" id="e-svc">Choisissez une intervention.</div></div>
+    <div class="step"><span class="t"><i>2</i>Votre véhicule</span><div class="opts" id="vehOpts"></div><div class="errmsg" id="e-veh">Choisissez un type de véhicule.</div></div>
+    <div class="step"><span class="t"><i>3</i>Délai souhaité</span><div class="opts" id="urgOpts"></div></div>
+    <div class="step"><span class="t"><i>4</i>Vos coordonnées</span>
+     <div class="row2">
+      <div><input type="text" id="name" placeholder="Votre nom *" autocomplete="name"><div class="errmsg" id="e-name">Indiquez votre nom.</div></div>
+      <div><input type="tel" id="tel" placeholder="Téléphone * (06 12 34 56 78)" autocomplete="tel" inputmode="tel"><div class="errmsg" id="e-tel">Numéro invalide (10 chiffres).</div></div>
+     </div>
+     <div style="margin-top:10px"><input type="text" id="model" placeholder="Modèle / année (ex : Jaguar XJ6 1985)"></div>
+     <div style="margin-top:10px"><textarea id="msg" rows="2" placeholder="Symptômes, précisions… (facultatif)"></textarea></div>
+    </div>
+   </form>
+   <aside class="result" aria-live="polite">
+    <h3>Estimation indicative</h3>
+    <div class="price empty" id="price">Sélectionnez une intervention et un véhicule</div>
+    <ul class="recap" id="recap"></ul>
+    <p class="note">Fourchette indicative TTC (pièces + main-d’œuvre), confirmée après diagnostic au garage. Devis définitif gratuit et sans engagement.</p>
+    <button class="btn b-wa" id="sendWa" type="button">💬 Envoyer ma demande sur WhatsApp</button>
+    <a class="btn b-call" href="tel:+33380435889">📞 Appeler le 03 80 43 58 89</a>
+    <button class="btn b-ghost" id="sendMail" type="button" style="color:#fff;border-color:#4a5b75">✉️ Envoyer par email</button>
+    <div class="okbox" id="ok">✅ Demande prête ! Validez l’envoi dans WhatsApp / votre messagerie. Le garage vous recontacte rapidement.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Spécialistes des voitures anglaises, de collection et de prestige — toutes marques bienvenues.</p>
+  <div class="grid" id="svcGrid"></div>
+ </div>
+</section>
+
+<section style="background:#e9eef4">
+ <div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">Plus de 30 ans de passion automobile au service de votre véhicule.</p>
+  <div class="gar">
+   <div><b>🛡️ Devis gratuit & transparent</b><span>Aucun travail sans votre accord écrit. Pas de mauvaise surprise.</span></div>
+   <div><b>🔧 Savoir-faire depuis 1987</b><span>Une équipe de passionnés, experte des mécaniques anglaises.</span></div>
+   <div><b>⚙️ Pièces adaptées</b><span>Pièces d’origine ou équivalentes de qualité, selon votre budget.</span></div>
+   <div><b>⏱️ Réponse rapide</b><span>Demande WhatsApp traitée rapidement, urgences prioritaires.</span></div>
+   <div><b>✅ Garantie travaux</b><span>Interventions garanties pièces et main-d’œuvre.</span></div>
+   <div><b>🏆 Collection respectée</b><span>Rénovation dans le respect de l’authenticité de votre modèle.</span></div>
+  </div>
+  <div class="gal">
+   <img src="https://www.london-garage.fr/uploads/0LAsqIaf/727x0_216x0/LondonGarage-051.png" alt="Atelier London Garage" loading="lazy" onerror="this.remove()">
+   <img src="https://www.london-garage.fr/uploads/90uJQOTf/727x0_216x0/LondonGarage-052.png" alt="Véhicule anglais London Garage" loading="lazy" onerror="this.remove()">
+   <img src="https://www.london-garage.fr/uploads/YF6gFl9Z/727x0_216x0/LondonGarage-053.png" alt="Voiture de collection London Garage" loading="lazy" onerror="this.remove()">
+   <img src="https://www.london-garage.fr/uploads/vp4regAj/767x0_1169x0/LondonGarage-007.png" alt="London Garage Dijon" loading="lazy" onerror="this.remove()">
+  </div>
+ </div>
+</section>
+
+<section id="zone">
+ <div class="wrap zone">
+  <div>
+   <h2>Zone desservie</h2>
+   <p class="sub">Garage situé <b>Rue de Larrey, 21000 Dijon</b>. Nous accueillons les clients de Dijon, de la métropole et de toute la Côte-d’Or — et les passionnés de toute la région pour les véhicules de collection.</p>
+   <div class="tags"><span>Dijon</span><span>Chenôve</span><span>Talant</span><span>Fontaine-lès-Dijon</span><span>Quetigny</span><span>Chevigny-St-Sauveur</span><span>Longvic</span><span>Talant</span><span>Côte-d’Or (21)</span><span>Bourgogne-Franche-Comté</span></div>
+   <p style="margin-top:18px"><b>📞</b> <a href="tel:+33380435889">03 80 43 58 89</a><br><b>✉️</b> <a href="mailto:london.garage@free.fr">london.garage@free.fr</a><br><b>👍</b> <a href="https://www.facebook.com/Londongarage21" target="_blank" rel="noopener">Facebook /Londongarage21</a></p>
+  </div>
+  <iframe class="map" loading="lazy" title="Carte London Garage Dijon" src="https://www.openstreetmap.org/export/embed.html?bbox=4.995%2C47.300%2C5.055%2C47.335&amp;layer=mapnik"></iframe>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <b style="color:#fff">LONDON GARAGE</b> — Garage spécialiste des voitures anglaises & de prestige · Rue de Larrey 21000 Dijon<br>
+  <a href="tel:+33380435889">03 80 43 58 89</a> · <a href="mailto:london.garage@free.fr">london.garage@free.fr</a> · <a href="https://www.facebook.com/Londongarage21" target="_blank" rel="noopener">Facebook</a><br>
+  <small>© London Garage — Depuis 1987. Estimations indicatives, non contractuelles.</small>
+ </div>
+</footer>
+
+<nav class="mbar">
+ <a href="tel:+33380435889" style="background:var(--yel);color:#111">📞 Appeler</a>
+ <a href="tel:+33380435889" target="_blank" rel="noopener" style="background:#25d366;color:#fff">💬 WhatsApp</a>
+ <a href="#devis" style="background:var(--blue);color:#fff">⚡ Devis</a>
+</nav>
+
+<script>
+const PHONE="33380435889", EMAIL="london.garage@free.fr";
+const SVC=[
+ {id:"rev",ic:"🛢️",n:"Vidange / Révision",d:"Entretien périodique, filtres, niveaux, contrôle complet.",min:120,max:280},
+ {id:"frein",ic:"🛑",n:"Freinage",d:"Plaquettes, disques, étriers, liquide de frein.",min:180,max:520},
+ {id:"diag",ic:"💻",n:"Diagnostic panne",d:"Recherche de panne électronique ou mécanique.",min:60,max:140},
+ {id:"embr",ic:"⚙️",n:"Embrayage / Boîte",d:"Remplacement kit embrayage, réglages, boîte de vitesses.",min:650,max:1600},
+ {id:"distri",ic:"🔗",n:"Distribution",d:"Courroie / chaîne de distribution, pompe à eau.",min:450,max:1200},
+ {id:"susp",ic:"🔩",n:"Suspension / Train",d:"Amortisseurs, silentblocs, géométrie.",min:250,max:900},
+ {id:"clim",ic:"❄️",n:"Climatisation",d:"Recharge, recherche de fuite, compresseur.",min:90,max:450},
+ {id:"resto",ic:"🏆",n:"Rénovation collection",d:"Restauration mécanique et remise en état de modèles anciens.",min:1500,max:8000}
+];
+const VEH=[
+ {id:"uk",n:"Anglaise moderne",s:"Jaguar, Land Rover, Mini…",k:1.15},
+ {id:"ukold",n:"Anglaise ancienne",s:"Triumph, MG, Austin…",k:1.3},
+ {id:"prest",n:"Prestige / luxe",s:"Bentley, Rolls, Aston…",k:1.7},
+ {id:"other",n:"Autre marque",s:"Citadine, berline…",k:1}
+];
+const URG=[
+ {id:"std",n:"Standard",s:"Sous 1 à 2 semaines",k:1},
+ {id:"fast",n:"Rapide",s:"Sous 48 h",k:1.1},
+ {id:"urg",n:"Urgence",s:"Véhicule immobilisé",k:1.2}
+];
+const $=id=>document.getElementById(id);
+function opts(el,list,name,checked){
+ $(el).innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}"${o.id===checked?" checked":""}><span>${o.ic?o.ic+" ":""}${o.n}<small>${o.s||""}</small></span></label>`).join("");
+}
+opts("svcOpts",SVC.map(s=>({...s,s:"dès "+s.min+" €"})),"svc");
+opts("vehOpts",VEH,"veh");
+opts("urgOpts",URG,"urg","std");
+$("svcGrid").innerHTML=SVC.map(s=>`<div class="card svc"><div class="ic">${s.ic}</div><h3>${s.n}</h3><p>${s.d}</p><div class="fr">Indicatif : ${s.min} – ${s.max} € TTC</div></div>`).join("");
+
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const fmt=n=>(Math.round(n/10)*10).toLocaleString("fr-FR");
+let est=null;
+function calc(){
+ const s=SVC.find(x=>x.id===val("svc")),v=VEH.find(x=>x.id===val("veh")),u=URG.find(x=>x.id===val("urg"));
+ const P=$("price"),R=$("recap");
+ if(!s||!v){P.className="price empty";P.textContent="Sélectionnez une intervention et un véhicule";R.innerHTML="";est=null;return}
+ const k=v.k*u.k;est={s,v,u,min:fmt(s.min*k),max:fmt(s.max*k)};
+ P.className="price";P.textContent=`${est.min} € – ${est.max} €`;
+ const rows=[["Intervention",s.n],["Véhicule",v.n],["Délai",u.n+" ("+u.s+")"]];
+ if($("model").value.trim())rows.push(["Modèle",$("model").value.trim()]);
+ R.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b></b></li>`).join("");
+ [...R.querySelectorAll("b")].forEach((b,i)=>b.textContent=rows[i][1]);
+}
+$("f").addEventListener("change",e=>{calc();if(e.target.name)$("e-"+e.target.name)?.classList.remove("on")});
+$("f").addEventListener("input",e=>{if(e.target.id==="model")calc();if(e.target.classList.contains("invalid"))check(true)});
+
+function check(silent){
+ let ok=true;
+ const set=(id,bad,field)=>{$("e-"+id).classList.toggle("on",bad&&!silent||(silent&&$("e-"+id).classList.contains("on")&&bad));if(field)$(field).classList.toggle("invalid",bad&&(!silent||$(field).classList.contains("invalid")));if(bad)ok=false};
+ set("svc",!val("svc"));set("veh",!val("veh"));
+ set("name",$("name").value.trim().length<2,"name");
+ const t=$("tel").value.replace(/[\s.\-()]/g,"");
+ set("tel",!/^(\+33|0033|0)[1-9]\d{8}$/.test(t),"tel");
+ return ok;
+}
+function message(){
+ return `Bonjour London Garage,\nJe souhaite un devis :\n• Intervention : ${est.s.n}\n• Véhicule : ${est.v.n}${$("model").value.trim()?" – "+$("model").value.trim():""}\n• Délai : ${est.u.n} (${est.u.s})\n• Estimation en ligne : ${est.min} € – ${est.max} €\n${$("msg").value.trim()?"• Précisions : "+$("msg").value.trim()+"\n":""}\nNom : ${$("name").value.trim()}\nTél : ${$("tel").value.trim()}`;
+}
+function send(kind){
+ calc();
+ if(!check(false)){const first=document.querySelector(".errmsg.on");first&&first.scrollIntoView({behavior:"smooth",block:"center"});return}
+ const m=message();
+ const url=kind==="wa"?`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`:`mailto:${EMAIL}?subject=${encodeURIComponent("Demande de devis – "+est.s.n)}&body=${encodeURIComponent(m)}`;
+ $("ok").classList.add("on");
+ if(kind==="wa")window.open(url,"_blank","noopener");else location.href=url;
+}
+$("sendWa").onclick=()=>send("wa");
+$("sendMail").onclick=()=>send("mail");
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(london-garage-8250)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

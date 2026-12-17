@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard Traiteur — Traiteur à Saint-Étienne | Devis & Réservation</title>
+<meta name="description" content="Richard Traiteur, traiteur à Saint-Étienne (Rue Jean Neyret). Demandez votre devis ou réservez en ligne en 1 minute.">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2a211b;--mut:#6f6259;--pri:#7a2e2a;--pri2:#5e211e;--gold:#c79a4b;--line:#e8ded2;--ok:#2f7d4f;--err:#b3261e;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:70px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,240,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--pri)}
+.brand small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri2)}
+.btn-o{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn-wa{background:#1fa855;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;min-height:460px;display:flex;align-items:flex-end;background:#3a2320}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,12,.25),rgba(30,15,12,.82))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:42px;padding-top:80px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:8px 0 12px}
+.hero p{max-width:560px;opacity:.95}
+.tag{display:inline-block;background:var(--gold);color:#2a211b;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.88rem;opacity:.95}
+section{padding:56px 0}
+.st{text-align:center;margin-bottom:28px}.st h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pri)}.st p{color:var(--mut)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.f img{width:100%;height:160px;object-fit:cover;background:#eadfce}
+.f div{padding:16px;flex:1;display:flex;flex-direction:column}
+.f h3{font-size:1.15rem;margin-bottom:4px}.f p{color:var(--mut);font-size:.92rem;flex:1}
+.price{font-weight:700;color:var(--pri);margin:10px 0}
+.note{font-size:.78rem;color:var(--mut);text-align:center;margin-top:14px}
+#devis{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.bk{grid-template-columns:1.4fr 1fr}.recap{position:sticky;top:84px;align-self:start}}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--pri)}
+.stp{display:none}.stp.on{display:block}
+.stp h3{font-size:1.2rem;margin-bottom:12px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--bg);text-align:left;font:inherit;color:inherit}
+.opt b{display:block}.opt small{color:var(--mut)}
+.opt.sel{border-color:var(--pri);background:#f7ebe7;box-shadow:0 0 0 2px rgba(122,46,42,.15)}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
+.inv{border-color:var(--err)!important}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em;margin-top:8px}
+.row{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pri);background:#fff;color:var(--pri);font-size:1.3rem;cursor:pointer}
+.cnt input{text-align:center;max-width:100px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots .opt{padding:9px 14px;text-align:center}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.recap{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.recap h3{color:var(--pri);margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+.recap dt{color:var(--mut)}.recap dd{font-weight:600;text-align:right}
+.tot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e3f3e9;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 10px}
+.done .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.box h3{color:var(--pri);margin-bottom:8px;font-size:1.1rem}
+.box a{color:var(--pri);font-weight:600}
+footer{background:#2a211b;color:#d9cfc4;padding:28px 0;font-size:.88rem;text-align:center}
+footer a{color:#fff}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line)}
+.bar a{padding:12px 4px;text-align:center;text-decoration:none;font-weight:600;font-size:.85rem;color:var(--pri)}
+.bar a.m{background:var(--pri);color:#fff}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:0}}
+.hide-sm{display:none}@media(min-width:700px){.hide-sm{display:inline-flex}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Richard Traiteur">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#7a2e2a"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c79a4b" stroke-width="1.5"/>
+      <path d="M16 40h32M18 40a14 14 0 0 1 28 0" fill="none" stroke="#c79a4b" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="32" cy="24" r="2" fill="#c79a4b"/>
+      <text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#fff" letter-spacing="1">RT</text>
+    </svg>
+    <span><b>Richard Traiteur</b><small>Saint-Étienne</small></span>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class="btn btn-o hide-sm" href="tel:+33477416774">📞 04 77 41 67 74</a>
+    <a class="btn btn-p" href="#devis">Devis</a>
+  </div>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=75" alt="Buffet traiteur" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Traiteur · Saint-Étienne</span>
+    <h1>Richard Traiteur,<br>la bonne cuisine pour vos événements</h1>
+    <p>Mariages, repas de famille, buffets d’entreprise, plateaux… Choisissez votre formule et recevez votre devis en ligne, sans intermédiaire et sans commission.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#devis">Demander un devis gratuit</a>
+      <a class="btn btn-wa" href="tel:+33477416774" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="trust"><span>✔ Réponse rapide</span><span>✔ Devis gratuit</span><span>✔ Commande directe 0 % commission</span></div>
+  </div>
+</div>
+
+<section id="formules"><div class="wrap">
+  <div class="st"><h2>Nos formules</h2><p>Des prestations adaptées à chaque occasion</p></div>
+  <div class="grid" id="fgrid"></div>
+  <p class="note">Tarifs indicatifs donnés à titre d’exemple (démo) — le prix final est confirmé sur devis selon le menu et le nombre de convives.</p>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <div class="st"><h2>Devis & réservation en ligne</h2><p>4 étapes, moins d’une minute</p></div>
+  <div class="bk">
+    <div>
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+      <form id="frm" novalidate>
+        <div class="stp on" data-s="1">
+          <h3>1. Quelle prestation ?</h3>
+          <div class="opts" id="optF"></div>
+          <label for="occ">Occasion</label>
+          <select id="occ"><option value="">— Choisir —</option><option>Mariage</option><option>Anniversaire</option><option>Repas de famille</option><option>Baptême / Communion</option><option>Événement d’entreprise</option><option>Séminaire</option><option>Funérailles</option><option>Autre</option></select>
+        </div>
+        <div class="stp" data-s="2">
+          <h3>2. Date & convives</h3>
+          <label for="date">Date de l’événement</label>
+          <input type="date" id="date">
+          <label for="nb">Nombre de convives</label>
+          <div class="cnt"><button type="button" data-d="-1" aria-label="Moins">−</button><input type="number" id="nb" min="1" max="1000" value="20" inputmode="numeric"><button type="button" data-d="1" aria-label="Plus">+</button></div>
+          <label>Service</label>
+          <div class="opts" id="optM">
+            <button type="button" class="opt sel" data-v="Livraison">Livraison<small><br>sur votre lieu</small></button>
+            <button type="button" class="opt" data-v="Retrait">Retrait<small><br>Rue Jean Neyret</small></button>
+            <button type="button" class="opt" data-v="Avec service">Avec service<small><br>personnel sur place</small></button>
+          </div>
+        </div>
+        <div class="stp" data-s="3">
+          <h3>3. Créneau</h3>
+          <div class="slots" id="optC"></div>
+          <label for="lieu">Lieu / commune de l’événement</label>
+          <input id="lieu" placeholder="Ex : Saint-Étienne, salle des fêtes…">
+          <label for="msg">Précisions (allergies, menu souhaité, budget…)</label>
+          <textarea id="msg" rows="3" placeholder="Facultatif"></textarea>
+        </div>
+        <div class="stp" data-s="4">
+          <h3>4. Vos coordonnées</h3>
+          <label for="nom">Nom & prénom *</label><input id="nom" autocomplete="name">
+          <div class="row">
+            <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+            <div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
+          </div>
+        </div>
+        <div class="stp" data-s="5">
+          <div class="done">
+            <div class="ic">✓</div>
+            <h3>Votre demande est prête !</h3>
+            <p style="color:var(--mut)">Envoyez-la directement à Richard Traiteur en un clic. Réponse avec devis personnalisé.</p>
+            <div class="btns">
+              <a class="btn btn-wa" id="sWa" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+              <a class="btn btn-p" id="sMail">Envoyer par email</a>
+              <a class="btn btn-o" href="tel:+33477416774">Appeler le 04 77 41 67 74</a>
+              <button type="button" class="btn" id="restart" style="background:none;color:var(--mut)">↺ Nouvelle demande</button>
+            </div>
+          </div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="nav2" id="nav2">
+          <button type="button" class="btn btn-o" id="prev" style="visibility:hidden">← Retour</button>
+          <button type="button" class="btn btn-p" id="next">Continuer →</button>
+        </div>
+      </form>
+    </div>
+    <aside class="recap">
+      <h3>Récapitulatif</h3>
+      <dl id="rc"></dl>
+      <div class="tot"><span>Estimation</span><span id="est">—</span></div>
+      <p class="note" style="text-align:left">Estimation indicative, confirmée par devis.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="st"><h2>Nous trouver</h2></div>
+  <div class="info">
+    <div class="box"><h3>📍 Adresse</h3><p>Rue Jean Neyret<br>42000 Saint-Étienne</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Richard+Traiteur+Rue+Jean+Neyret+42000+Saint-Etienne" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+    <div class="box"><h3>🕒 Horaires</h3><p>Commandes et devis sur rendez-vous.<br>Appelez-nous pour connaître nos horaires d’ouverture.</p><p style="margin-top:8px">Demandes en ligne : 24h/24, 7j/7</p></div>
+    <div class="box"><h3>📞 Contact</h3>
+      <p><a href="tel:+33477416774">04 77 41 67 74</a></p>
+      <p><a href="tel:+33477416774" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href="mailto:contact@richardtraiteur.fr">contact@richardtraiteur.fr</a></p>
+      <p style="margin-top:8px"><a href="https://instagram.com/richardtraiteur" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/richardtraiteur1" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© <span id="y"></span> Richard Traiteur — Rue Jean Neyret, 42000 Saint-Étienne · <a href="tel:+33477416774">04 77 41 67 74</a> · <a href="mailto:contact@richardtraiteur.fr">contact@richardtraiteur.fr</a></div></footer>
+
+<nav class="bar"><a href="tel:+33477416774">📞 Appeler</a><a href="tel:+33477416774" target="_blank" rel="noopener">💬 WhatsApp</a><a class="m" href="#devis">📝 Devis</a></nav>
+
+<script>
+const PHONE="33477416774",EMAIL="contact@richardtraiteur.fr";
+const F=[
+ {id:"buffet",n:"Buffet froid & chaud",d:"Entrées, plats, salades, fromages et desserts pour vos réceptions.",p:22,img:"photo-1555244162-803834f70033"},
+ {id:"cocktail",n:"Cocktail dînatoire",d:"Pièces salées et sucrées, verrines, mignardises.",p:18,img:"photo-1527529482837-4698179dc6ce"},
+ {id:"repas",n:"Repas servi à table",d:"Menu entrée-plat-dessert, idéal mariages et repas de famille.",p:35,img:"photo-1414235077428-338989a2e8c0"},
+ {id:"plateaux",n:"Plateaux repas",d:"Pour vos réunions et séminaires, livrés prêts à déguster.",p:15,img:"photo-1546069901-ba9599a7e63c"},
+ {id:"mesure",n:"Sur-mesure",d:"Un menu entièrement personnalisé selon vos envies et votre budget.",p:0,img:"photo-1504674900247-0877df9cc836"}
+];
+const SLOTS=["Matin (8h-11h)","Midi (11h-14h)","Après-midi (14h-18h)","Soir (18h-21h)","Soirée (après 21h)"];
+const st={f:null,occ:"",date:"",nb:20,mode:"Livraison",slot:"",lieu:"",msg:"",nom:"",tel:"",mail:""};
+let step=1;const $=id=>document.getElementById(id);
+const pr=f=>f.p?"dès "+f.p+" € / pers.":"Sur devis";
+const fb="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 2%22%3E%3Crect width=%224%22 height=%222%22 fill=%22%23eadfce%22/%3E%3C/svg%3E'";
+$("fgrid").innerHTML=F.map(f=>`<article class="f"><img loading="lazy" src="https://images.unsplash.com/${f.img}?auto=format&fit=crop&w=600&q=70" alt="${f.n}" onerror="${fb}"><div><h3>${f.n}</h3><p>${f.d}</p><div class="price">${pr(f)}</div><button class="btn btn-o" data-pick="${f.id}">Choisir cette formule</button></div></article>`).join("");
+$("optF").innerHTML=F.map(f=>`<button type="button" class="opt" data-v="${f.id}"><b>${f.n}</b><small>${pr(f)}</small></button>`).join("");
+$("optC").innerHTML=SLOTS.map(s=>`<button type="button" class="opt" data-v="${s}">${s}</button>`).join("");
+const d0=new Date();d0.setDate(d0.getDate()+2);const iso=d=>d.toISOString().slice(0,10);$("date").min=iso(d0);
+$("y").textContent=new Date().getFullYear();
+
+function group(id,key){$(id).addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+ $(id).querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));
+ st[key]=key==="f"?F.find(f=>f.id===b.dataset.v):b.dataset.v;$("err").textContent="";render();});}
+group("optF","f");group("optM","mode");group("optC","slot");
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const v=b.dataset.pick;st.f=F.find(f=>f.id===v);
+ $("optF").querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x.dataset.v===v));go(1);render();$("devis").scrollIntoView({behavior:"smooth"});});
+document.querySelectorAll(".cnt button").forEach(b=>b.onclick=()=>{let v=(parseInt($("nb").value)||0)+ +b.dataset.d*(st.nb>=50?5:1);$("nb").value=Math.min(1000,Math.max(1,v));sync();});
+["occ","date","nb","lieu","msg","nom","tel","mail"].forEach(k=>$(k).addEventListener("input",()=>{$(k).classList.remove("inv");sync();}));
+function sync(){["occ","date","lieu","msg","nom","tel","mail"].forEach(k=>st[k]=$(k).value.trim());st.nb=parseInt($("nb").value)||0;render();}
+const fd=s=>s?new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+
+function render(){
+ const rows=[["Formule",st.f&&st.f.n],["Occasion",st.occ],["Date",fd(st.date)],["Convives",st.nb?st.nb+" pers.":""],["Service",st.mode],["Créneau",st.slot],["Lieu",st.lieu],["Nom",st.nom],["Tél.",st.tel]];
+ $("rc").innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b?esc(b):"—"}</dd>`).join("");
+ $("est").textContent=st.f?(st.f.p&&st.nb?"≈ "+(st.f.p*st.nb).toLocaleString("fr-FR")+" €":"Sur devis"):"—";
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function bad(id,m){if(id)$(id).classList.add("inv");$("err").textContent=m;return false;}
+function valid(s){sync();$("err").textContent="";
+ if(s===1){if(!st.f)return bad(null,"Choisissez une formule.");if(!st.occ)return bad("occ","Indiquez l’occasion.");}
+ if(s===2){if(!st.date)return bad("date","Choisissez une date.");if(st.date<$("date").min)return bad("date","Merci de prévoir au moins 48 h à l’avance.");
+  if(!(st.nb>=1&&st.nb<=1000))return bad("nb","Nombre de convives entre 1 et 1000.");}
+ if(s===3){if(!st.slot)return bad(null,"Choisissez un créneau.");if(st.mode!=="Retrait"&&st.lieu.length<2)return bad("lieu","Indiquez le lieu de l’événement.");}
+ if(s===4){if(st.nom.length<2)return bad("nom","Indiquez votre nom.");
+  const t=st.tel.replace(/[\s.\-()]/g,"");if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{8,15}$/.test(t))return bad("tel","Numéro de téléphone invalide.");
+  if(st.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.mail))return bad("mail","Adresse email invalide.");}
+ return true;}
+
+function go(s){step=s;document.querySelectorAll(".stp").forEach(x=>x.classList.toggle("on",+x.dataset.s===s));
+ document.querySelectorAll(".steps span").forEach((x,i)=>x.classList.toggle("on",i<s));
+ $("prev").style.visibility=s>1&&s<5?"visible":"hidden";$("nav2").style.display=s===5?"none":"flex";
+ $("next").textContent=s===4?"Voir ma demande ✓":"Continuer →";$("err").textContent="";}
+$("next").onclick=()=>{if(!valid(step))return;if(step<4){go(step+1);return;}finish();};
+$("prev").onclick=()=>go(step-1);
+$("frm").addEventListener("submit",e=>{e.preventDefault();$("next").click();});
+
+function message(){const f=st.f;return["Bonjour Richard Traiteur, je souhaite un devis :","",
+ "• Formule : "+f.n+" ("+pr(f)+")","• Occasion : "+st.occ,"• Date : "+fd(st.date)+" — "+st.slot,"• Convives : "+st.nb,"• Service : "+st.mode,
+ st.lieu?"• Lieu : "+st.lieu:"",st.msg?"• Précisions : "+st.msg:"",$("est").textContent!=="—"?"• Estimation : "+$("est").textContent:"","",
+ "Nom : "+st.nom,"Tél : "+st.tel,st.mail?"Email : "+st.mail:"","","Merci !"].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n");}
+function finish(){const m=message();
+ $("sWa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
+ $("sMail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de devis – "+st.occ+" – "+fd(st.date))+"&body="+encodeURIComponent(m);
+ try{localStorage.setItem("rt_last",JSON.stringify(Object.assign({},st,{f:st.f.id})))}catch(e){}
+ go(5);$("devis").scrollIntoView({behavior:"smooth"});}
+$("restart").onclick=()=>{$("frm").reset();Object.assign(st,{f:null,occ:"",date:"",nb:20,mode:"Livraison",slot:"",lieu:"",msg:"",nom:"",tel:"",mail:""});
+ document.querySelectorAll("#optF .opt,#optC .opt").forEach(x=>x.classList.remove("sel"));
+ document.querySelectorAll("#optM .opt").forEach(x=>x.classList.toggle("sel",x.dataset.v==="Livraison"));$("nb").value=20;go(1);render();};
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(richard-traiteur-4530)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

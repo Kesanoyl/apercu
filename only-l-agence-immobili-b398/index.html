@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONLY l'Agence Immobilière – Vente, achat, location & estimation | Quincieux · Lyon Nord</title>
+<meta name="description" content="ONLY l'Agence Immobilière : 5 conseillers locaux entre Val de Saône, Vallée d'Azergues et Beaujolais. Estimation offerte et sans engagement.">
+<style>
+:root{--ink:#14213d;--ink2:#2b3a5c;--gold:#c8a24a;--gold2:#e9d6a3;--bg:#f7f5f0;--card:#fff;--line:#e4e0d6;--ok:#1f8a5b;--err:#c0392b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:38px;width:auto}
+.brand b{font-size:1.05rem;letter-spacing:.5px}.brand small{display:block;font-size:.7rem;color:var(--ink2);font-weight:500}
+.nav nav a{margin-left:18px;text-decoration:none;font-weight:600;font-size:.92rem}
+.nav nav a.hide-m{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:#b18c38}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-out{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:flex-end}
+.hero .bgimg{position:absolute;inset:0;background:var(--ink) center/cover no-repeat}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,.25),rgba(20,33,61,.9))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:42px;padding-top:80px}
+.tag{display:inline-block;background:var(--gold);color:#fff;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.4px}
+h1{font-size:2.1rem;line-height:1.15;margin-bottom:12px}
+.hero p{font-size:1.08rem;max-width:560px;opacity:.95;margin-bottom:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:56px 0}
+h2{font-size:1.65rem;margin-bottom:8px}
+.sub{color:var(--ink2);margin-bottom:28px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--gold2);display:grid;place-items:center;margin-bottom:12px;font-size:1.3rem}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.trust{background:var(--ink);color:#fff}
+.trust .sub{color:#c9d1e3}
+.stat{border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:20px}
+.stat b{display:block;font-size:1.6rem;color:var(--gold)}
+.photo{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--ink2)}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* Qualif */
+#qualif{background:#fff}
+.qbox{max-width:640px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:20%;background:var(--gold);transition:width .3s}
+.stepn{font-size:.82rem;color:var(--ink2);margin-bottom:16px;font-weight:600}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:1.2rem;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font-weight:600;font-size:.95rem;user-select:none}
+.opt span{display:block;font-size:1.5rem;margin-bottom:4px}
+.opt.sel{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px rgba(200,162,74,.18)}
+label.l{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.bad{border-color:var(--err)!important}
+.errm{color:var(--err);font-size:.85rem;margin-top:10px;min-height:1.2em;font-weight:600}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.qnav .btn{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;margin-top:12px;color:var(--ink2)}
+.chk input{width:auto;margin-top:3px}
+.recap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.recap div:last-child{border:0}.recap dt{color:var(--ink2)}.recap dd{font-weight:700;text-align:right}
+.score{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.82rem;color:#fff}
+.done{text-align:center}.done .big{font-size:3rem}
+.done .ctas{display:grid;gap:10px;margin-top:16px}
+.contact a{text-decoration:none}
+.crow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.crow b{display:block}
+footer{background:var(--ink);color:#c9d1e3;padding:26px 0 90px;font-size:.85rem;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.sticky .btn{flex:1;padding:12px 8px;font-size:.92rem}
+@media(min-width:760px){
+ h1{font-size:3rem}
+ .nav nav a.hide-m{display:inline}
+ .g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+ .opts.o4{grid-template-columns:repeat(4,1fr)}
+ .qbox{padding:32px}
+ .sticky{display:none}footer{padding-bottom:26px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#top" aria-label="ONLY l'Agence Immobilière">
+  <img src="https://www.only-immo.fr/img/icon/logo-only.svg" alt="Logo ONLY" onerror="this.replaceWith(document.getElementById('logoFb').content.cloneNode(true))">
+  <span><b>ONLY</b><small>l'Agence Immobilière</small></span>
+ </a>
+ <nav><a class="hide-m" href="#services">Services</a><a class="hide-m" href="#contact">Contact</a><a class="btn btn-gold btn-sm" href="#qualif">Estimation offerte</a></nav>
+</div></header>
+<template id="logoFb"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14213d"/><path d="M10 25 24 13l14 12" fill="none" stroke="#c8a24a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="30" r="7" fill="none" stroke="#fff" stroke-width="3"/></svg></template>
+
+<section class="hero" id="top" style="padding:0">
+ <div class="bgimg"><img src="https://www.only-immo.fr/img/agence-only-hp.jpg" alt="Maison – ONLY l'Agence Immobilière" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=75';this.addEventListener('error',()=>this.remove())"></div>
+ <div class="wrap">
+  <span class="tag">QUINCIEUX · VAL DE SAÔNE · LYON NORD</span>
+  <h1>Votre projet immobilier, entre de bonnes mains</h1>
+  <p>Une équipe locale de 5 conseillers entre Val de Saône, Vallée d'Azergues et Beaujolais. Estimation offerte et sans engagement.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#qualif">Démarrer mon projet (1 min)</a><a class="btn btn-out" style="border-color:#fff;color:#fff" href="tel:+33478230530">📞 04 78 23 05 30</a></div>
+ </div>
+</section>
+
+<section id="services"><div class="wrap">
+ <h2>Nos services</h2><p class="sub">Acheter, vendre, louer ou estimer : un conseiller dédié, qui connaît chaque commune du secteur.</p>
+ <div class="grid g4">
+  <div class="card"><div class="ic">🏡</div><h3>Vendre</h3><p>Estimation au juste prix, mise en valeur de votre bien, visites qualifiées et suivi jusqu'à l'acte.</p></div>
+  <div class="card"><div class="ic">🔑</div><h3>Acheter</h3><p>Maisons, maisons de village, appartements, duplex, terrains : alertes personnalisées selon vos critères.</p></div>
+  <div class="card"><div class="ic">📋</div><h3>Louer</h3><p>Recherche de locataire ou de logement, dossiers vérifiés pour sécuriser votre projet.</p></div>
+  <div class="card"><div class="ic">📐</div><h3>Estimer</h3><p>Avis de valeur offert et sans engagement, basé sur les ventes réelles du secteur.</p></div>
+ </div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+ <h2>Une agence ancrée localement</h2><p class="sub">Basée au cœur de Quincieux, au nord de Lyon.</p>
+ <div class="grid g2" style="align-items:center">
+  <div class="grid g2">
+   <div class="stat"><b>5</b>conseillers immobiliers locaux</div>
+   <div class="stat"><b>3</b>secteurs : Val de Saône, Azergues, Beaujolais</div>
+   <div class="stat"><b>0 €</b>estimation offerte, sans engagement</div>
+   <div class="stat"><b>⭐</b><a href="https://www.google.com/maps/search/?api=1&query=ONLY+l'Agence+Immobili%C3%A8re+Quincieux" target="_blank" rel="noopener" style="color:#fff">Voir nos avis Google →</a></div>
+  </div>
+  <div class="photo"><img src="https://www.only-immo.fr/img/agence-only-contact.jpg" alt="L'agence ONLY à Quincieux" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=75';this.addEventListener('error',()=>this.remove())"></div>
+ </div>
+</div></section>
+
+<section id="qualif"><div class="wrap">
+ <h2 style="text-align:center">Parlez-nous de votre projet</h2>
+ <p class="sub" style="text-align:center">5 questions, 1 minute. Un conseiller vous rappelle au créneau choisi, avec des réponses concrètes.</p>
+ <div class="qbox">
+  <div id="qhead"><div class="prog"><i id="bar"></i></div><div class="stepn" id="stepn">Étape 1 / 5</div></div>
+  <form id="qf" novalidate>
+   <div class="step on" data-s="1"><h3>Quel est votre projet ?</h3>
+    <div class="opts o4" data-name="projet">
+     <div class="opt" data-v="Vendre"><span>🏡</span>Vendre</div><div class="opt" data-v="Acheter"><span>🔑</span>Acheter</div>
+     <div class="opt" data-v="Louer (propriétaire)"><span>📋</span>Mettre en location</div><div class="opt" data-v="Louer (locataire)"><span>🧳</span>Trouver une location</div>
+    </div></div>
+   <div class="step" data-s="2"><h3>Le bien</h3>
+    <label class="l" for="type">Type de bien</label>
+    <select id="type"><option value="">Choisir…</option><option>Maison</option><option>Maison de village</option><option>Appartement</option><option>Duplex</option><option>Terrain</option><option>Commerce</option><option>Autre</option></select>
+    <label class="l" for="secteur">Commune / secteur</label>
+    <input id="secteur" list="communes" placeholder="Ex : Quincieux, Neuville-sur-Saône…">
+    <datalist id="communes"><option>Quincieux</option><option>Neuville-sur-Saône</option><option>Trévoux</option><option>Anse</option><option>Chasselay</option><option>Villefranche-sur-Saône</option><option>Les Chères</option><option>Saint-Germain-au-Mont-d'Or</option><option>Lyon</option></datalist>
+    <label class="l" for="surface">Surface approximative (m²) <small>(facultatif)</small></label>
+    <input id="surface" type="number" min="0" inputmode="numeric" placeholder="Ex : 120"></div>
+   <div class="step" data-s="3"><h3 id="budT">Budget</h3>
+    <div class="opts" data-name="budget" id="budOpts"></div>
+    <label class="l" for="delai">Délai du projet</label>
+    <select id="delai"><option value="">Choisir…</option><option>Immédiat (moins de 3 mois)</option><option>3 à 6 mois</option><option>6 à 12 mois</option><option>Je me renseigne</option></select>
+    <div id="finWrap"><label class="l" for="fin">Financement</label>
+    <select id="fin"><option value="">Choisir…</option><option>Accord bancaire obtenu</option><option>Apport / sans prêt</option><option>Prêt en cours d'étude</option><option>Pas encore vu ma banque</option></select></div></div>
+   <div class="step" data-s="4"><h3>Quand vous rappeler ?</h3>
+    <div class="opts" data-name="creneau">
+     <div class="opt" data-v="Matin (9h-12h)"><span>🌅</span>Matin<br><small>9h – 12h</small></div><div class="opt" data-v="Midi (12h-14h)"><span>🥪</span>Midi<br><small>12h – 14h</small></div>
+     <div class="opt" data-v="Après-midi (14h-18h)"><span>☀️</span>Après-midi<br><small>14h – 18h</small></div><div class="opt" data-v="Fin de journée (18h-19h)"><span>🌇</span>Fin de journée<br><small>18h – 19h</small></div>
+    </div>
+    <label class="l" for="jour">Jour souhaité</label><select id="jour"></select></div>
+   <div class="step" data-s="5"><h3>Vos coordonnées</h3>
+    <label class="l" for="nom">Nom et prénom</label><input id="nom" autocomplete="name" placeholder="Ex : Marie Dupont">
+    <label class="l" for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+    <label class="l" for="mail">Email <small>(facultatif)</small></label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+    <label class="l" for="msg">Précisions <small>(facultatif)</small></label><textarea id="msg" rows="2" placeholder="Ex : maison avec jardin, proche école…"></textarea>
+    <label class="chk"><input type="checkbox" id="rgpd"> J'accepte d'être recontacté(e) par ONLY l'Agence Immobilière au sujet de mon projet.</label></div>
+   <div class="step" data-s="6"><h3>Récapitulatif de votre demande</h3><dl class="recap" id="recap"></dl>
+    <p style="font-size:.88rem;color:var(--ink2)">Vérifiez vos informations puis envoyez : votre conseiller reçoit un dossier complet et vous rappelle au créneau choisi.</p></div>
+   <div class="errm" id="err" role="alert"></div>
+   <div class="qnav" id="qnav"><button type="button" class="btn btn-out" id="prev" style="display:none">← Retour</button><button type="button" class="btn btn-gold" id="next">Continuer →</button></div>
+  </form>
+  <div class="done" id="done" style="display:none"><div class="big">✅</div><h3>Merci <span id="dn"></span>, demande prête !</h3>
+   <p style="color:var(--ink2);margin-top:6px">Envoyez-la en un clic : votre conseiller la reçoit déjà qualifiée et vous rappelle <b id="dc"></b>.</p>
+   <div class="ctas"><a class="btn btn-wa" id="wa" target="_blank" rel="noopener">💬 Envoyer sur WhatsApp</a><a class="btn btn-ink" id="ml">✉️ Envoyer par email</a><a class="btn btn-out" href="tel:+33478230530">📞 Appeler l'agence</a><button type="button" class="btn btn-out" id="restart" style="border:0;text-decoration:underline">Nouvelle demande</button></div></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap grid g2">
+ <div><h2>Contact</h2><p class="sub">Passez nous voir ou contactez-nous directement.</p>
+  <div class="crow">📍<div><b>Adresse</b><a href="https://www.google.com/maps/search/?api=1&query=6+Rue+du+Commerce+69650+Quincieux" target="_blank" rel="noopener">6 Rue du Commerce, 69650 Quincieux</a></div></div>
+  <div class="crow">📞<div><b>Téléphone</b><a href="tel:+33478230530">04 78 23 05 30</a></div></div>
+  <div class="crow">✉️<div><b>Email</b><a href="mailto:contact@only-immo.fr">contact@only-immo.fr</a></div></div>
+  <div class="crow">📸<div><b>Instagram</b><a href="https://www.instagram.com/onlylagenceimmobiliere" target="_blank" rel="noopener">@onlylagenceimmobiliere</a></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-gold" href="#qualif">Estimer mon bien</a><a class="btn btn-ink" href="tel:+33478230530">Appeler</a></div></div>
+ <div class="photo" style="aspect-ratio:auto;min-height:280px"><iframe title="Carte ONLY l'Agence Immobilière" src="https://www.google.com/maps?q=6+Rue+du+Commerce+69650+Quincieux&output=embed" style="border:0;width:100%;height:100%;min-height:280px" loading="lazy"></iframe></div>
+</div></section>
+
+<footer>© <span id="yr"></span> ONLY l'Agence Immobilière · 6 Rue du Commerce, 69650 Quincieux · 04 78 23 05 30</footer>
+<div class="sticky"><a class="btn btn-ink" href="tel:+33478230530">📞 Appeler</a><a class="btn btn-gold" href="#qualif">Estimation offerte</a></div>
+
+<script>
+const $=id=>document.getElementById(id);$('yr').textContent=new Date().getFullYear();
+const AG_TEL='33478230530',AG_MAIL='contact@only-immo.fr';
+const D={};let s=1;const N=5;
+const BUD={achat:['< 200 000 €','200 – 350 000 €','350 – 500 000 €','> 500 000 €'],vente:['< 200 000 €','200 – 350 000 €','350 – 500 000 €','> 500 000 €','Je ne sais pas (estimation)'],loc:['< 700 €/mois','700 – 1 000 €/mois','1 000 – 1 500 €/mois','> 1 500 €/mois']};
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');D[g.dataset.name]=o.dataset.v;$('err').textContent='';if(g.dataset.name==='projet')setTimeout(()=>go(1),180)}));
+// jours ouvrés
+(()=>{const j=$('jour');const f=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});let d=new Date(),c=0;j.innerHTML='<option value="">Choisir…</option>';while(c<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const t=f.format(d);j.insertAdjacentHTML('beforeend',`<option>${t[0].toUpperCase()+t.slice(1)}</option>`);c++}})();
+function prepBudget(){const p=D.projet||'';const k=p.startsWith('Louer')?'loc':p==='Vendre'?'vente':'achat';
+ $('budT').textContent=p==='Vendre'?'Prix estimé de votre bien':p==='Louer (propriétaire)'?'Loyer envisagé':p==='Louer (locataire)'?'Loyer maximum':'Budget d\'achat';
+ const cur=D.budget;$('budOpts').innerHTML=BUD[k].map(b=>`<div class="opt${b===cur?' sel':''}" data-v="${b}">${b}</div>`).join('');if(!BUD[k].includes(cur))delete D.budget;
+ $('finWrap').style.display=p==='Acheter'?'block':'none'}
+function bad(el,m){el.classList.add('bad');el.focus();$('err').textContent=m;return false}
+function valid(){document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));$('err').textContent='';
+ if(s===1&&!D.projet){$('err').textContent='Choisissez votre projet.';return false}
+ if(s===2){if(!$('type').value)return bad($('type'),'Indiquez le type de bien.');if($('secteur').value.trim().length<2)return bad($('secteur'),'Indiquez la commune ou le secteur.')}
+ if(s===3){if(!D.budget){$('err').textContent='Choisissez une fourchette.';return false}if(!$('delai').value)return bad($('delai'),'Indiquez votre délai.');if(D.projet==='Acheter'&&!$('fin').value)return bad($('fin'),'Indiquez votre financement.')}
+ if(s===4){if(!D.creneau){$('err').textContent='Choisissez un créneau de rappel.';return false}if(!$('jour').value)return bad($('jour'),'Choisissez un jour.')}
+ if(s===5){if($('nom').value.trim().length<2)return bad($('nom'),'Indiquez votre nom.');const t=$('tel').value.replace(/[\s.\-()]/g,'');if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{8,15}$/.test(t))return bad($('tel'),'Numéro de téléphone invalide (ex : 06 12 34 56 78).');const m=$('mail').value.trim();if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return bad($('mail'),'Email invalide.');if(!$('rgpd').checked){$('err').textContent='Merci de cocher la case de consentement.';return false}}
+ return true}
+function score(){let p=0;const dl=$('delai').value;if(dl.startsWith('Immédiat'))p+=3;else if(dl.startsWith('3'))p+=2;else if(dl.startsWith('6'))p+=1;const f=$('fin').value;if(D.projet!=='Acheter')p+=2;else if(f.startsWith('Accord')||f.startsWith('Apport'))p+=3;else if(f.startsWith('Prêt'))p+=1;
+ return p>=5?['Projet chaud 🔥','#1f8a5b']:p>=3?['Projet actif','#c8a24a']:['En réflexion','#6b7280']}
+function rows(){return[['Projet',D.projet],['Bien',$('type').value+($('surface').value?' · '+$('surface').value+' m²':'')],['Secteur',$('secteur').value.trim()],[$('budT').textContent,D.budget],['Délai',$('delai').value],...(D.projet==='Acheter'?[['Financement',$('fin').value]]:[]),['Rappel',$('jour').value+' · '+D.creneau],['Nom',$('nom').value.trim()],['Téléphone',$('tel').value.trim()],...($('mail').value.trim()?[['Email',$('mail').value.trim()]]:[]),...($('msg').value.trim()?[['Précisions',$('msg').value.trim()]]:[])]}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){document.querySelectorAll('.step').forEach(x=>x.classList.toggle('on',+x.dataset.s===s));
+ $('bar').style.width=Math.min(s,N)/N*100+'%';$('stepn').textContent=s>N?'Vérification':'Étape '+s+' / '+N;
+ $('prev').style.display=s>1?'inline-flex':'none';$('next').textContent=s>N?'Valider ma demande ✓':s===N?'Voir le récapitulatif →':'Continuer →';
+ $('next').style.display=s===1?'none':'inline-flex';
+ if(s===3)prepBudget();
+ if(s>N){const [l,c]=score();$('recap').innerHTML=`<div><dt>Qualification</dt><dd><span class="score" style="background:${c}">${l}</span></dd></div>`+rows().map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}}
+function go(d){if(d>0&&!valid())return;s=Math.max(1,Math.min(N+1,s+d));render();$('qualif').scrollIntoView({behavior:'smooth'})}
+$('next').onclick=()=>s>N?finish():go(1);$('prev').onclick=()=>go(-1);
+$('qf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();$('next').click()}});
+function finish(){const txt='Bonjour ONLY l\'Agence Immobilière, voici ma demande :\n\n'+[['Qualification',score()[0]],...rows()].map(([k,v])=>'• '+k+' : '+v).join('\n')+'\n\nMerci de me rappeler au créneau indiqué.';
+ $('wa').href='https://wa.me/'+AG_TEL+'?text='+encodeURIComponent(txt);
+ $('ml').href='mailto:'+AG_MAIL+'?subject='+encodeURIComponent('Demande '+D.projet+' – '+$('secteur').value.trim()+' – '+$('nom').value.trim())+'&body='+encodeURIComponent(txt);
+ try{localStorage.setItem('only_lead',JSON.stringify({d:new Date().toISOString(),rows:rows()}))}catch(e){}
+ $('dn').textContent=$('nom').value.trim().split(' ')[0];$('dc').textContent=($('jour').value+' · '+D.creneau).toLowerCase();
+ $('qf').style.display='none';$('qhead').style.display='none';$('done').style.display='block';$('qualif').scrollIntoView({behavior:'smooth'})}
+$('restart').onclick=()=>{$('qf').reset();for(const k in D)delete D[k];document.querySelectorAll('.opt.sel').forEach(x=>x.classList.remove('sel'));s=1;$('done').style.display='none';$('qf').style.display='block';$('qhead').style.display='block';render()};
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(only-l-agence-immobili-b398)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

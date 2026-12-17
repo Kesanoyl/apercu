@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix Institut de Beauté — Réservation en ligne 24/7</title>
+<meta name="description" content="Phoenix Institut de Beauté, Watermael-Boitsfort (Bruxelles). Réservez votre soin en ligne 24/7.">
+<style>
+:root{--cream:#f2dcc2;--cream2:#faf1e6;--pink:#f78da7;--red:#cf2e2e;--grey:#abb8c3;--ink:#2b2220;--mut:#6f625c;--line:#ead8c4;--ok:#1f9d55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream2);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,241,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.25rem;letter-spacing:.06em}
+.brand small{display:block;font-size:.68rem;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--red);color:#fff}.btn-p:hover{background:#b02424}
+.btn-o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-wa{background:#25d366;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{position:relative;min-height:62vh;display:flex;align-items:center;background:var(--cream) center/cover no-repeat;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,34,32,.35),rgba(43,34,32,.65))}
+.hero .wrap{position:relative;padding:60px 18px}
+.hero .tag{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin:12px 0}
+.hero p{max-width:540px;opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.8rem}
+section{padding:56px 0}
+.sec-t{text-align:center;margin-bottom:28px}
+.sec-t h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+.sec-t p{color:var(--mut);margin-top:6px}
+.note{font-size:.78rem;color:var(--mut);background:#fff;border:1px dashed var(--grey);border-radius:10px;padding:8px 12px;text-align:center;margin:14px auto 0;max-width:640px}
+/* Carte */
+.menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.cat h3{font-size:1.2rem;color:var(--red);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #f3e7da;font-size:.93rem}
+.row:first-of-type{border-top:0}
+.row em{font-style:normal;color:var(--mut);font-size:.8rem;display:block}
+.row b{white-space:nowrap}
+/* Booking */
+#rdv{background:#fff}
+.bk{max-width:720px;margin:0 auto;background:var(--cream2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.steps{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.75rem;color:var(--mut);border-bottom:3px solid transparent}
+.steps div i{display:block;font-style:normal;font-weight:700;font-size:.95rem}
+.steps .on{color:var(--red);border-color:var(--red)}
+.steps .done{color:var(--ok);border-color:var(--ok)}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{font-size:1.25rem;margin-bottom:12px}
+.svc{display:grid;gap:8px}
+.svc label{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.svc input{accent-color:var(--red);width:18px;height:18px;flex:none}
+.svc .n{flex:1}.svc .n em{display:block;font-style:normal;font-size:.8rem;color:var(--mut)}
+.svc label:has(input:checked){border-color:var(--red);background:#fff6f6}
+.svc select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:1rem;margin-bottom:10px;background:#fff}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+.cal-h button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dn{font-size:.7rem;text-align:center;color:var(--mut);text-transform:uppercase}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.cal button:disabled{background:transparent;color:#cbbfb5;border-color:transparent;cursor:default;text-decoration:line-through}
+.cal button.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.cal button.today{border-color:var(--pink);border-width:2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:6px}
+.slots button{padding:11px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.slots button:disabled{background:#f1e9e1;color:#b8aba0;text-decoration:line-through;cursor:not-allowed}
+.slots button.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.slot-g{font-size:.8rem;color:var(--mut);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.1em}
+.f{display:grid;gap:12px}
+.f label{font-size:.85rem;font-weight:600}
+.f input,.f textarea{width:100%;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;font-family:inherit}
+.f input.err{border-color:var(--red);background:#fff5f5}
+.f .chk{display:flex;gap:8px;font-weight:normal;align-items:flex-start}
+.f .chk input{width:auto;margin-top:3px;accent-color:var(--red)}
+.emsg{color:var(--red);font-size:.8rem;min-height:1em}
+.sum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;font-size:.92rem}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.sum div span:first-child{color:var(--mut)}
+.sum div span:last-child{text-align:right;font-weight:600}
+.nav-b{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:0}
+.nav-b .btn{flex:1}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 12px}
+.wa{background:#e5ddd5;border-radius:14px;padding:14px;margin:14px 0}
+.wa .hd{font-size:.75rem;color:#555;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:.88rem;margin:6px 0 6px auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#777;font-size:.68rem;margin-top:4px}
+.auto{font-size:.72rem;color:#666;text-align:center;margin:8px 0}
+.mini-t{font-size:.85rem;color:var(--mut)}
+/* Contact */
+.ct{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{color:var(--red);margin-bottom:10px}
+.card p{margin:6px 0;font-size:.95rem}
+.card a{text-decoration:none;font-weight:600}
+footer{background:var(--ink);color:#d8cbbf;text-align:center;padding:26px 18px;font-size:.82rem}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.booking .fab{display:none}
+@media(max-width:560px){.nav .btn{padding:9px 14px;font-size:.85rem}.brand small{display:none}.pane{padding:16px}.steps div{font-size:.65rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Phoenix Institut de Beauté">
+    <img src="https://www.institut-phoenix.be/wp-content/uploads/2025/10/institut-phoenix-logo-1.png" alt="Logo Phoenix" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+    <span><b>PHOENIX</b><small>Institut de beauté</small></span>
+  </a>
+  <a class="btn btn-p" href="#rdv">Réserver</a>
+</div></header>
+<template id="logoSvg"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f2dcc2" stroke="#cf2e2e"/><path d="M24 36c-7-3-11-9-10-16 3 4 6 5 8 5-2-4-1-9 2-13 3 4 4 9 2 13 2 0 5-1 8-5 1 7-3 13-10 16z" fill="#cf2e2e"/><path d="M24 33c-2-2-3-5-2-8 1 1 2 1 2 1s1 0 2-1c1 3 0 6-2 8z" fill="#f78da7"/></svg></template>
+
+<section class="hero" id="top" style="background-image:url('https://www.institut-phoenix.be/wp-content/uploads/2025/11/institut-phoenix-background.jpg')">
+  <div class="wrap">
+    <div class="tag">Phoenix – Institut de beauté depuis 1990</div>
+    <h1>Révélez la beauté<br>qui renaît en vous</h1>
+    <p>Plus de trente-cinq ans de passion, aujourd'hui dans un nouvel institut à Watermael-Boitsfort, où la lumière, la douceur et la sérénité se rencontrent.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#rdv">📅 Prendre rendez-vous en ligne</a>
+      <a class="btn btn-o" href="#carte">Voir les prestations</a>
+    </div>
+    <div class="badges"><span>✓ Réservation 24/7</span><span>✓ Confirmation immédiate</span><span>✓ Rappel WhatsApp la veille</span></div>
+  </div>
+</section>
+
+<section id="carte"><div class="wrap">
+  <div class="sec-t"><h2>Carte des prestations</h2><p>Durées et tarifs affichés clairement, réservables en 1 clic</p></div>
+  <div class="menu" id="menu"></div>
+  <p class="note">ℹ️ Démo : prestations, durées et tarifs indicatifs à remplacer par la grille officielle de l'institut (page « Tarifs »).</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <div class="sec-t"><h2>Réservez votre soin</h2><p>4 étapes · moins d'une minute · disponible jour et nuit</p></div>
+  <div class="bk">
+    <div class="steps" id="steps"><div><i>1</i>Soin</div><div><i>2</i>Date</div><div><i>3</i>Heure</div><div><i>4</i>Coordonnées</div></div>
+
+    <div class="pane" data-p="0"><h3>Choisissez votre prestation</h3><div class="svc" id="svcList"></div></div>
+
+    <div class="pane" data-p="1"><h3>Choisissez une date</h3>
+      <div class="cal-h"><button id="prevM" aria-label="Mois précédent">‹</button><b id="mLbl" class="serif"></b><button id="nextM" aria-label="Mois suivant">›</button></div>
+      <div class="cal" id="cal"></div>
+      <p class="mini-t" style="margin-top:10px">Dimanche et lundi : fermé (exemple). Réservation jusqu'à 60 jours à l'avance.</p>
+    </div>
+
+    <div class="pane" data-p="2"><h3>Choisissez un créneau</h3><p class="mini-t" id="slotInfo"></p><div id="slots"></div></div>
+
+    <div class="pane" data-p="3"><h3>Vos coordonnées</h3>
+      <div class="sum" id="sum"></div>
+      <div class="f">
+        <label>Prénom et nom *<input id="fName" autocomplete="name" placeholder="Ex : Marie Dupont"><span class="emsg" id="eName"></span></label>
+        <label>Téléphone mobile (WhatsApp) *<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex : 0470 12 34 56"><span class="emsg" id="eTel"></span></label>
+        <label>E-mail (facultatif)<input id="fMail" type="email" autocomplete="email" placeholder="vous@exemple.be"><span class="emsg" id="eMail"></span></label>
+        <label>Remarque (allergies, 1re visite…)<textarea id="fNote" rows="2"></textarea></label>
+        <label class="chk"><input type="checkbox" id="fRem" checked> Je souhaite recevoir un rappel WhatsApp la veille du rendez-vous</label>
+      </div>
+    </div>
+
+    <div class="pane" data-p="4" id="done"></div>
+
+    <div class="nav-b" id="navB"><button class="btn btn-o" id="back">← Retour</button><button class="btn btn-p" id="next" disabled>Continuer →</button></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-t"><h2>Nous trouver</h2></div>
+  <div class="ct">
+    <div class="card"><h3>Coordonnées</h3>
+      <p><b>Phoenix Institut de Beauté</b></p>
+      <p>📍 Rue du Loutrier – Ottervangerstraat<br>1170 Watermael-Boitsfort – Watermaal-Bosvoorde, Bruxelles</p>
+      <p>📞 <a href="tel:+32474880831">+32 474 88 08 31</a></p>
+      <p>💬 <a href="https://wa.me/32474880831" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>✉️ <a href="mailto:phoenix.keym@gmail.com">phoenix.keym@gmail.com</a></p>
+      <p>🌐 <a href="https://www.institut-phoenix.be/" target="_blank" rel="noopener">institut-phoenix.be</a></p>
+    </div>
+    <div class="card"><h3>Horaires</h3>
+      <p>Uniquement sur rendez-vous.</p>
+      <p class="mini-t">Horaires d'ouverture à confirmer avec l'institut — les créneaux du module ci-dessus sont des exemples paramétrables.</p>
+      <p style="margin-top:14px"><a class="btn btn-p" href="#rdv">Réserver en ligne 24/7</a></p>
+      <p><a class="btn btn-o" href="https://www.openstreetmap.org/node/11327688835" target="_blank" rel="noopener">🗺️ Voir sur la carte</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Phoenix Institut de Beauté · Watermael-Boitsfort · Depuis 1990<br><span style="opacity:.6">Démo module de réservation & rappels WhatsApp automatiques</span></footer>
+<a class="fab" href="https://wa.me/32474880831" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+const SERV=[
+ {c:"Soins du visage",i:[["v1","Soin visage éclat","Nettoyage, gommage, masque",60,65],["v2","Soin visage anti-âge","Massage liftant & sérum",75,85],["v3","Soin express","Coup d'éclat rapide",30,35]]},
+ {c:"Épilations",i:[["e1","Sourcils (restructuration)","Cire ou pince",15,15],["e2","Demi-jambes","Cire tiède",30,28],["e3","Jambes complètes","Cire tiède",45,42],["e4","Maillot","Classique",20,22]]},
+ {c:"Mains, regard & corps",i:[["m1","Manucure","Limage, cuticules, vernis",45,35],["m2","Rehaussement de cils","Avec teinture",60,60],["m3","Massage relaxant dos","Huiles chaudes",30,40]]}
+];
+const ALL={};SERV.forEach(g=>g.i.forEach(s=>ALL[s[0]]={id:s[0],n:s[1],d:s[2],min:s[3],p:s[4],c:g.c}));
+const $=id=>document.getElementById(id);
+const fmtD=m=>m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min";
+const DAYS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const OPEN={2:[9,18],3:[9,18],4:[9,19],5:[9,19],6:[9,16]}; // exemple paramétrable
+const st={step:0,svc:null,date:null,time:null,view:null};
+const today=new Date();today.setHours(0,0,0,0);
+const maxD=new Date(today);maxD.setDate(maxD.getDate()+60);
+st.view=new Date(today.getFullYear(),today.getMonth(),1);
+
+// Carte
+$("menu").innerHTML=SERV.map(g=>`<div class="cat"><h3>${g.c}</h3>${g.i.map(s=>`<div class="row"><span>${s[1]}<em>${s[2]} · ${fmtD(s[3])}</em></span><b>${s[4]} €</b></div>`).join("")}<a class="btn btn-o" style="margin-top:10px;width:100%" href="#rdv" onclick="pick('${g.i[0][0]}')">Réserver</a></div>`).join("");
+// Liste réservation
+$("svcList").innerHTML=SERV.map(g=>`<div class="slot-g">${g.c}</div>`+g.i.map(s=>`<label><input type="radio" name="svc" value="${s[0]}"><span class="n">${s[1]}<em>${fmtD(s[3])} · ${s[2]}</em></span><b>${s[4]} €</b></label>`).join("")).join("");
+document.querySelectorAll('input[name=svc]').forEach(r=>r.onchange=()=>{st.svc=ALL[r.value];st.time=null;upd()});
+window.pick=id=>{const r=document.querySelector(`input[value=${id}]`);r.checked=true;st.svc=ALL[id];st.time=null;go(0)};
+
+function isOpen(d){return d>=today&&d<=maxD&&!!OPEN[d.getDay()]}
+function seed(n){let x=Math.sin(n)*10000;return x-Math.floor(x)}
+function slotsFor(d){
+  const [o,c]=OPEN[d.getDay()],res=[],dur=st.svc.min,now=new Date(),key=d.getFullYear()*1e4+d.getMonth()*100+d.getDate();
+  for(let m=o*60;m+dur<=c*60;m+=30){
+    if(m>=12*60+30&&m<13*60+30&&dur<=60&&m===12*60+30)continue; // pause midi 12h30
+    const t=new Date(d);t.setHours(0,m,0,0);
+    const taken=seed(key+m)<0.32||t<new Date(now.getTime()+60*60000);
+    res.push({m,lbl:String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),taken});
+  }
+  return res;
+}
+function renderCal(){
+  const v=st.view,y=v.getFullYear(),mo=v.getMonth();
+  $("mLbl").textContent=MONTHS[mo]+" "+y;
+  $("prevM").disabled=y===today.getFullYear()&&mo===today.getMonth();
+  $("nextM").disabled=new Date(y,mo+1,1)>maxD;
+  let h=["Lu","Ma","Me","Je","Ve","Sa","Di"].map(x=>`<div class="dn">${x}</div>`).join("");
+  const off=(new Date(y,mo,1).getDay()+6)%7;h+="<span></span>".repeat(off);
+  const n=new Date(y,mo+1,0).getDate();
+  for(let i=1;i<=n;i++){const d=new Date(y,mo,i);let ok=isOpen(d);if(ok&&st.svc&&!slotsFor(d).some(s=>!s.taken))ok=false;
+    const sel=st.date&&+st.date===+d;
+    h+=`<button ${ok?"":"disabled"} class="${sel?"sel":""} ${+d===+today?"today":""}" data-d="${+d}">${i}</button>`}
+  $("cal").innerHTML=h;
+  $("cal").querySelectorAll("button[data-d]:not([disabled])").forEach(b=>b.onclick=()=>{st.date=new Date(+b.dataset.d);st.time=null;renderCal();upd()});
+}
+function longDate(d){return DAYS[d.getDay()].replace("Dim","dimanche").replace("Lun","lundi").replace("Mar","mardi").replace("Mer","mercredi").replace("Jeu","jeudi").replace("Ven","vendredi").replace("Sam","samedi")+" "+d.getDate()+" "+MONTHS[d.getMonth()]}
+function renderSlots(){
+  const s=slotsFor(st.date);
+  $("slotInfo").textContent=`${st.svc.n} (${fmtD(st.svc.min)}) · ${longDate(st.date)}`;
+  const grp=[["Matin",x=>x.m<12*60],["Après-midi",x=>x.m>=12*60]];
+  $("slots").innerHTML=grp.map(([g,f])=>{const l=s.filter(f);return l.length?`<div class="slot-g">${g}</div><div class="slots">${l.map(x=>`<button ${x.taken?"disabled":""} class="${st.time===x.lbl?"sel":""}" data-t="${x.lbl}">${x.lbl}</button>`).join("")}</div>`:""}).join("");
+  $("slots").querySelectorAll("button[data-t]:not([disabled])").forEach(b=>b.onclick=()=>{st.time=b.dataset.t;renderSlots();upd()});
+}
+function endTime(){const [h,m]=st.time.split(":").map(Number),t=h*60+m+st.svc.min;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function renderSum(){$("sum").innerHTML=`<div><span>Prestation</span><span>${st.svc.n}</span></div><div><span>Date</span><span>${longDate(st.date)}</span></div><div><span>Heure</span><span>${st.time} – ${endTime()}</span></div><div><span>Durée · Tarif</span><span>${fmtD(st.svc.min)} · ${st.svc.p} €</span></div>`}
+function normTel(v){let t=v.replace(/[\s.\-()\/]/g,"");if(t.startsWith("00"))t="+"+t.slice(2);if(/^0\d{8,9}$/.test(t))t="+32"+t.slice(1);return /^\+\d{9,15}$/.test(t)?t:null}
+function validate(show){
+  const n=$("fName").value.trim(),t=normTel($("fTel").value),m=$("fMail").value.trim();
+  const e={n:n.length<2?"Merci d'indiquer votre nom.":"",t:t?"":"Numéro invalide (ex : 0470 12 34 56).",m:m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?"E-mail invalide.":""};
+  if(show){$("eName").textContent=e.n;$("eTel").textContent=e.t;$("eMail").textContent=e.m;$("fName").classList.toggle("err",!!e.n);$("fTel").classList.toggle("err",!!e.t);$("fMail").classList.toggle("err",!!e.m)}
+  return !e.n&&!e.t&&!e.m;
+}
+["fName","fTel","fMail"].forEach(id=>$(id).addEventListener("input",()=>{if($(id).classList.contains("err"))validate(true);upd()}));
+function canNext(){return [!!st.svc,!!st.date,!!st.time,true][st.step]}
+function upd(){$("next").disabled=!canNext();}
+function go(n){
+  if(n===1&&st.date&&!(isOpen(st.date)&&slotsFor(st.date).some(s=>!s.taken))){st.date=null}
+  if(n===2&&st.time&&slotsFor(st.date).find(s=>s.lbl===st.time)?.taken)st.time=null;
+  st.step=n;
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.p===n));
+  document.querySelectorAll("#steps div").forEach((d,i)=>{d.className=i<n?"done":i===n?"on":""});
+  $("back").style.visibility=n===0?"hidden":"visible";
+  $("next").textContent=n===3?"✓ Confirmer le rendez-vous":"Continuer →";
+  $("navB").style.display=n===4?"none":"flex";
+  if(n===1)renderCal();if(n===2)renderSlots();if(n===3)renderSum();
+  upd();
+}
+$("back").onclick=()=>go(st.step-1);
+$("next").onclick=()=>{if(st.step<3)return go(st.step+1);if(!validate(true))return;confirmBk()};
+$("prevM").onclick=()=>{st.view=new Date(st.view.getFullYear(),st.view.getMonth()-1,1);renderCal()};
+$("nextM").onclick=()=>{st.view=new Date(st.view.getFullYear(),st.view.getMonth()+1,1);renderCal()};
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function confirmBk(){
+  const name=$("fName").value.trim(),first=esc(name.split(" ")[0]),tel=normTel($("fTel").value),note=$("fNote").value.trim(),rem=$("fRem").checked;
+  const ref="PHX-"+Math.random().toString(36).slice(2,7).toUpperCase(),d=longDate(st.date);
+  const veille=new Date(st.date);veille.setDate(veille.getDate()-1);
+  const msgInst=`Bonjour, je souhaite confirmer mon rendez-vous (réf. ${ref}) :\n• ${st.svc.n} (${fmtD(st.svc.min)} – ${st.svc.p} €)\n• ${d} à ${st.time}\n• Nom : ${name}\n• Tél : ${tel}${note?"\n• Remarque : "+note:""}`;
+  const wa="https://wa.me/32474880831?text="+encodeURIComponent(msgInst);
+  const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Phoenix Institut - ${st.svc.n}\nDTSTART:${icsD(st.date,st.time)}\nDTEND:${icsD(st.date,endTime())}\nLOCATION:Rue du Loutrier\\, 1170 Watermael-Boitsfort\nEND:VEVENT\nEND:VCALENDAR`;
+  $("done").innerHTML=`<div style="text-align:center"><div class="ok-ic">✓</div><h3>Rendez-vous réservé !</h3><p class="mini-t">Référence <b>${ref}</b> · confirmation envoyée au ${esc(tel)}</p></div>
+  <div class="sum" style="margin-top:14px"><div><span>Prestation</span><span>${st.svc.n}</span></div><div><span>Date</span><span>${d}</span></div><div><span>Heure</span><span>${st.time} – ${endTime()}</span></div><div><span>Tarif</span><span>${st.svc.p} € (sur place)</span></div><div><span>Adresse</span><span>Rue du Loutrier, 1170 Watermael-Boitsfort</span></div></div>
+  <div class="wa"><div class="hd"><b>💬 WhatsApp · Phoenix Institut</b> (simulation des messages automatiques)</div>
+   <div class="bub">✅ Bonjour ${first}, votre RDV chez Phoenix Institut de Beauté est confirmé !\n📅 ${d} à ${st.time}\n💆 ${st.svc.n} – ${st.svc.p} €\n📍 Rue du Loutrier, 1170 Watermael-Boitsfort<small>Envoyé immédiatement</small></div>
+   ${rem?`<div class="auto">— ${longDate(veille)}, 18:00 —</div><div class="bub">⏰ Rappel : demain à ${st.time}, ${st.svc.n}. Répondez 1 pour confirmer ou 2 pour déplacer votre RDV. À demain ✨<small>Rappel automatique anti-oubli</small></div>`:""}
+   <div class="auto">— Après la séance —</div><div class="bub">Merci ${first} pour votre visite 🌸 Votre avis compte beaucoup : laissez-nous un mot sur Google ⭐<small>Relance avis automatique</small></div>
+  </div>
+  <div style="display:grid;gap:8px"><a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">💬 Envoyer la confirmation à l'institut sur WhatsApp</a>
+  <a class="btn btn-o" download="rdv-phoenix.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">📅 Ajouter à mon agenda</a>
+  <button class="btn btn-o" onclick="resetBk()">Prendre un autre rendez-vous</button></div>`;
+  go(4);$("rdv").scrollIntoView({behavior:"smooth"});
+}
+function icsD(d,t){const [h,m]=t.split(":");return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+h+m+"00"}
+window.resetBk=()=>{st.svc=st.date=st.time=null;document.querySelectorAll('input[name=svc]').forEach(r=>r.checked=false);["fName","fTel","fMail","fNote"].forEach(i=>$(i).value="");go(0)};
+const io=new IntersectionObserver(e=>document.body.classList.toggle("booking",e[0].isIntersecting),{threshold:.2});io.observe($("rdv"));
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(phoenix-institut-de-be-4400)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

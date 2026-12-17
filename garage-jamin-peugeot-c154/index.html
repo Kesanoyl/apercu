@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Jamin Peugeot – Reims | Devis express entretien & réparation</title>
+<meta name="description" content="Garage Jamin Peugeot, 28 Boulevard Jamin 51100 Reims. Estimation instantanée de votre entretien ou réparation, appel direct ou WhatsApp.">
+<style>
+:root{--bg:#0d1420;--panel:#152033;--ink:#1b2433;--blue:#1f4fd1;--blue2:#3d6bff;--acc:#f2b705;--txt:#eef2f8;--mut:#9aa8bd;--light:#f5f7fb;--ok:#1aa36b;--err:#e5484d;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,20,32,.96);backdrop-filter:blur(6px);color:var(--txt)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.3px}
+.brand small{display:block;color:var(--mut);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase}
+.hcta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-call{background:var(--acc);color:#111}
+.btn-wa{background:#25d366;color:#06301a}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{background:transparent;border:1px solid #33435e;color:var(--txt)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hcta .btn{padding:9px 12px;font-size:.85rem}
+.hcta .lbl{display:none}
+@media(min-width:640px){.hcta .lbl{display:inline}}
+.hero{position:relative;color:var(--txt);background:var(--bg);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,32,.4),rgba(13,20,32,.95))}
+.hero .wrap{position:relative;z-index:2;padding:48px 18px 40px}
+.tag{display:inline-block;background:rgba(242,183,5,.15);color:var(--acc);border:1px solid rgba(242,183,5,.4);border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#c7d1e0;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.hero .ctas .btn{flex:1 1 180px;padding:15px}
+.addr{font-size:.9rem;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.trust div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;font-size:.85rem}
+.trust b{display:block;color:#fff}
+@media(min-width:760px){.trust{grid-template-columns:repeat(4,1fr)}}
+section{padding:46px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
+.sub{color:#5b6779;margin-bottom:22px}
+/* Calculator */
+#devis{background:#fff}
+.calc{display:grid;gap:18px}
+@media(min-width:900px){.calc{grid-template-columns:1.3fr 1fr;align-items:start}}
+.card{background:var(--light);border:1px solid #e1e6ef;border-radius:var(--r);padding:18px}
+.step{margin-bottom:18px}
+.step>label,.step>.lab{display:block;font-weight:700;margin-bottom:8px}
+.step>.lab em{font-style:normal;color:var(--blue);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.opts.s3{grid-template-columns:repeat(3,1fr)}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;height:100%;background:#fff;border:2px solid #dbe2ee;border-radius:10px;padding:10px;font-size:.88rem;cursor:pointer;transition:border-color .15s,background .15s}
+.opt span b{display:block;font-size:.92rem}
+.opt span i{font-style:normal;color:#6b778a;font-size:.78rem}
+.opt input:checked+span{border-color:var(--blue);background:#eef3ff}
+.opt input:focus-visible+span{outline:3px solid var(--blue2)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px;border:2px solid #dbe2ee;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.row{display:grid;gap:10px}
+@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.err{color:var(--err);font-size:.8rem;min-height:1em;margin-top:4px}
+.invalid{border-color:var(--err)!important}
+.res{position:sticky;top:80px;background:var(--bg);color:var(--txt);border-radius:var(--r);padding:20px}
+.res h3{font-size:1rem;color:var(--mut);font-weight:600}
+.price{font-size:2.2rem;font-weight:800;margin:6px 0;color:#fff}
+.price small{font-size:.9rem;color:var(--mut);font-weight:500}
+.recap{list-style:none;margin:12px 0;font-size:.88rem;border-top:1px solid #2a3a55;padding-top:10px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #24324a}
+.recap li span:last-child{text-align:right;color:#fff}
+.note{font-size:.75rem;color:var(--mut);margin:10px 0}
+.res .btn{width:100%;margin-top:8px}
+.ok{display:none;background:rgba(26,163,107,.15);border:1px solid var(--ok);color:#b7f0d6;border-radius:10px;padding:10px;font-size:.85rem;margin-top:10px}
+/* services */
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+.svc{background:#fff;border:1px solid #e1e6ef;border-radius:var(--r);padding:16px;display:flex;gap:12px}
+.svc .ic{flex:0 0 42px;height:42px;border-radius:10px;background:#eef3ff;display:grid;place-items:center;color:var(--blue)}
+.svc h3{font-size:1rem}
+.svc p{font-size:.86rem;color:#5b6779}
+.svc .from{font-size:.8rem;color:var(--blue);font-weight:700}
+.split{display:grid;gap:16px}
+@media(min-width:800px){.split{grid-template-columns:1fr 1fr}}
+.dark{background:var(--bg);color:var(--txt)}
+.dark .sub{color:var(--mut)}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.zone span{background:var(--panel);border:1px solid #2a3a55;border-radius:99px;padding:6px 12px;font-size:.85rem}
+.eng{list-style:none}
+.eng li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #22314a}
+.eng li::before{content:"✓";color:var(--acc);font-weight:800}
+.photo{border-radius:var(--r);overflow:hidden;background:var(--panel);min-height:200px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+footer{background:#080d16;color:var(--mut);padding:30px 0 100px;font-size:.88rem}
+footer b{color:#fff}
+footer a{color:#cfd8e6}
+.fgrid{display:grid;gap:16px}
+@media(min-width:700px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(8,13,22,.97)}
+.mbar .btn{padding:12px 6px;font-size:.85rem}
+@media(min-width:900px){.mbar{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hbar">
+  <a href="#top" class="brand" aria-label="Garage Jamin Peugeot - accueil">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d6bff"/><stop offset="1" stop-color="#1f3a9e"/></linearGradient></defs>
+    <path d="M32 3 57 12v18c0 15-10.5 26-25 31C17.5 56 7 45 7 30V12z" fill="url(#lg)"/>
+    <path d="M32 7 53 14.5V30c0 12.6-8.6 22-21 26.6C19.6 52 11 42.6 11 30V14.5z" fill="none" stroke="#f2b705" stroke-width="1.6"/>
+    <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#fff">GJ</text>
+    <path d="M19 45h26M24 45l2-4h12l2 4" stroke="#f2b705" stroke-width="2" fill="none" stroke-linecap="round"/>
+   </svg>
+   <span><b>Garage Jamin</b><small>Peugeot · Reims</small></span>
+  </a>
+  <div class="hcta">
+   <a class="btn btn-call" href="tel:+33326072158" aria-label="Appeler le garage">📞 <span class="lbl">03 26 07 21 58</span></a>
+   <a class="btn btn-wa" href="tel:+33326072158" target="_blank" rel="noopener" aria-label="WhatsApp">💬 <span class="lbl">WhatsApp</span></a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">GARAGE AUTOMOBILE · REIMS 51100</span>
+  <h1>Votre devis auto <span>en 30 secondes</span>, sans vous déplacer.</h1>
+  <p>Entretien, freinage, pneus, diagnostic, réparation : obtenez une estimation immédiate et envoyez votre demande au Garage Jamin Peugeot en un clic.</p>
+  <div class="ctas">
+   <a class="btn btn-blue" href="#devis">🧮 Estimer mon devis</a>
+   <a class="btn btn-call" href="tel:+33326072158">📞 Appel urgent</a>
+   <a class="btn btn-wa" href="tel:+33326072158" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+  <p class="addr">📍 28 Boulevard Jamin 51100 Reims · ✉️ <a href="mailto:garagejamin@wanadoo.fr">garagejamin@wanadoo.fr</a></p>
+  <div class="trust">
+   <div><b>Devis gratuit</b>avant toute intervention</div>
+   <div><b>Aucune surprise</b>travaux validés par vous</div>
+   <div><b>Toutes marques</b>spécialiste Peugeot</div>
+   <div><b>Reims centre</b>Boulevard Jamin</div>
+  </div>
+ </div>
+</section>
+
+<section id="devis">
+ <div class="wrap">
+  <h2>Calculateur de devis express</h2>
+  <p class="sub">3 choix rapides → fourchette estimative instantanée → envoi direct au garage.</p>
+  <div class="calc">
+   <form class="card" id="f" novalidate>
+    <div class="step">
+     <div class="lab"><em>1</em>Type d'intervention</div>
+     <div class="opts s3" id="svcOpts"></div>
+     <div class="err" id="e-svc"></div>
+    </div>
+    <div class="step">
+     <div class="lab"><em>2</em>Taille du véhicule</div>
+     <div class="opts s3" id="vehOpts"></div>
+    </div>
+    <div class="step">
+     <div class="lab"><em>3</em>Délai souhaité</div>
+     <div class="opts s3" id="urgOpts"></div>
+    </div>
+    <div class="step">
+     <div class="lab"><em>4</em>Vos coordonnées <span style="font-weight:400;color:#6b778a">(pour le rappel)</span></div>
+     <div class="row">
+      <div><input type="text" id="name" placeholder="Nom *" autocomplete="name"><div class="err" id="e-name"></div></div>
+      <div><input type="tel" id="tel" placeholder="Téléphone *" autocomplete="tel" inputmode="tel"><div class="err" id="e-tel"></div></div>
+     </div>
+     <div class="row" style="margin-top:10px">
+      <div><input type="text" id="car" placeholder="Modèle (ex : Peugeot 308 2019)"></div>
+      <div><input type="text" id="plate" placeholder="Immatriculation (facultatif)" style="text-transform:uppercase"></div>
+     </div>
+     <textarea id="msg" rows="2" placeholder="Précisions (bruit, voyant allumé, kilométrage…)" style="margin-top:10px"></textarea>
+    </div>
+   </form>
+
+   <aside class="res" aria-live="polite">
+    <h3>Estimation indicative TTC</h3>
+    <div class="price" id="price">— <small>choisissez une intervention</small></div>
+    <ul class="recap" id="recap"></ul>
+    <p class="note">Fourchette indicative (pièces + main-d'œuvre) selon modèle et état du véhicule. Le prix définitif est confirmé par le garage avant toute intervention.</p>
+    <button class="btn btn-wa" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
+    <a class="btn btn-call" id="callBtn" href="tel:+33326072158">📞 Appeler le 03 26 07 21 58</a>
+    <button class="btn btn-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+    <button class="btn btn-ghost" id="copyBtn" type="button">📋 Copier le récapitulatif</button>
+    <div class="ok" id="ok"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Entretien et réparation toutes marques, spécialiste Peugeot.</p>
+  <div class="grid" id="svcGrid"></div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="wrap split">
+  <div>
+   <h2>Zone desservie</h2>
+   <p class="sub">Garage situé 28 Boulevard Jamin, 51100 Reims — facilement accessible depuis Reims et son agglomération.</p>
+   <div class="zone"><span>Reims centre</span><span>Reims Nord</span><span>Bétheny</span><span>Saint-Brice-Courcelles</span><span>Tinqueux</span><span>Cormontreuil</span><span>Bezannes</span><span>Agglomération rémoise</span></div>
+   <h2 style="margin-top:26px">Nos engagements</h2>
+   <ul class="eng">
+    <li>Devis gratuit et détaillé avant toute intervention</li>
+    <li>Aucun travail supplémentaire sans votre accord</li>
+    <li>Réponse rapide par téléphone ou WhatsApp</li>
+    <li>Pièces de qualité et respect des préconisations constructeur</li>
+    <li>Explications claires sur les travaux réalisés</li>
+   </ul>
+  </div>
+  <div class="photo">
+   <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=70" alt="Mécanicien au travail dans l'atelier" loading="lazy" onerror="this.parentNode.innerHTML='<svg viewBox=&quot;0 0 400 260&quot; width=&quot;100%&quot; height=&quot;100%&quot;><rect width=&quot;400&quot; height=&quot;260&quot; fill=&quot;#152033&quot;/><path d=&quot;M80 170h240l-20-50H130z&quot; fill=&quot;#1f4fd1&quot;/><circle cx=&quot;130&quot; cy=&quot;175&quot; r=&quot;20&quot; fill=&quot;#f2b705&quot;/><circle cx=&quot;270&quot; cy=&quot;175&quot; r=&quot;20&quot; fill=&quot;#f2b705&quot;/></svg>'">
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap fgrid">
+  <div><b>Garage Jamin Peugeot</b><br>28 Boulevard Jamin<br>51100 Reims</div>
+  <div><b>Contact</b><br><a href="tel:+33326072158">+33 3 26 07 21 58</a><br><a href="mailto:garagejamin@wanadoo.fr">garagejamin@wanadoo.fr</a></div>
+  <div><b>Accès</b><br><a href="https://www.openstreetmap.org/way/746172996" target="_blank" rel="noopener">Voir sur la carte</a></div>
+ </div>
+ <div class="wrap" style="margin-top:16px;font-size:.75rem">© <span id="yr"></span> Garage Jamin Peugeot · Estimations indicatives, non contractuelles.</div>
+</footer>
+
+<nav class="mbar" aria-label="Actions rapides">
+ <a class="btn btn-call" href="tel:+33326072158">📞 Appeler</a>
+ <a class="btn btn-wa" href="tel:+33326072158" target="_blank" rel="noopener">💬 WhatsApp</a>
+ <a class="btn btn-blue" href="#devis">🧮 Devis</a>
+</nav>
+
+<script>
+(function(){
+var PHONE='33326072158',MAIL='garagejamin@wanadoo.fr';
+var SVC=[
+ {id:'vidange',n:'Vidange + filtres',d:'Huile, filtre à huile',min:90,max:160,ic:'🛢️',t:'Vidange moteur, remplacement filtres, contrôle des niveaux.'},
+ {id:'revision',n:'Révision complète',d:'Selon carnet',min:180,max:350,ic:'🔧',t:'Révision constructeur avec points de contrôle et remise à zéro.'},
+ {id:'freins',n:'Freinage',d:'Plaquettes / disques',min:120,max:380,ic:'🛑',t:'Plaquettes, disques, liquide de frein, contrôle du circuit.'},
+ {id:'pneus',n:'Pneus (x2)',d:'Montage + équilibrage',min:140,max:320,ic:'🛞',t:'Fourniture, montage, équilibrage, géométrie sur demande.'},
+ {id:'diag',n:'Diagnostic',d:'Voyant / panne',min:50,max:90,ic:'💻',t:'Lecture valise électronique, recherche de panne, voyant moteur.'},
+ {id:'distri',n:'Distribution',d:'Kit + pompe à eau',min:450,max:900,ic:'⚙️',t:'Kit courroie de distribution et pompe à eau selon préconisations.'},
+ {id:'clim',n:'Climatisation',d:'Recharge + contrôle',min:70,max:140,ic:'❄️',t:'Recharge gaz, contrôle d\'étanchéité, filtre habitacle.'},
+ {id:'embr',n:'Embrayage',d:'Kit complet',min:550,max:1100,ic:'🔩',t:'Remplacement kit embrayage, butée, contrôle volant moteur.'},
+ {id:'ct',n:'Pré-contrôle technique',d:'Avant CT / contre-visite',min:40,max:80,ic:'📋',t:'Vérification des points de contrôle et réparations avant CT.'}
+];
+var VEH=[{id:'c',n:'Citadine',d:'208, 108, Clio…',k:1},{id:'b',n:'Compacte / Berline',d:'308, 508, Golf…',k:1.15},{id:'s',n:'SUV / Utilitaire',d:'3008, 5008, Partner…',k:1.3}];
+var URG=[{id:'n',n:'Sous 1 à 2 semaines',d:'Tarif standard',k:1},{id:'r',n:'Cette semaine',d:'Créneau prioritaire',k:1.08},{id:'u',n:'Urgent / immobilisé',d:'Prise en charge rapide',k:1.15}];
+var $=function(i){return document.getElementById(i)};
+function opts(el,arr,name,def){
+ $(el).innerHTML=arr.map(function(o){return '<label class="opt"><input type="radio" name="'+name+'" value="'+o.id+'"'+(o.id===def?' checked':'')+'><span><b>'+(o.ic?o.ic+' ':'')+o.n+'</b><i>'+o.d+'</i></span></label>'}).join('');
+}
+opts('svcOpts',SVC,'svc',null);opts('vehOpts',VEH,'veh','c');opts('urgOpts',URG,'urg','n');
+$('svcGrid').innerHTML=SVC.map(function(s){return '<div class="svc"><div class="ic">'+s.ic+'</div><div><h3>'+s.n+'</h3><p>'+s.t+'</p><div class="from">Estimation : '+s.min+' – '+s.max+' €</div></div></div>'}).join('');
+$('yr').textContent=new Date().getFullYear();
+function val(n){var c=document.querySelector('input[name='+n+']:checked');return c?c.value:null}
+function find(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function r10(x){return Math.round(x/10)*10}
+var state={};
+function calc(){
+ var s=find(SVC,val('svc')),v=find(VEH,val('veh')),u=find(URG,val('urg'));
+ state={s:s,v:v,u:u,name:$('name').value.trim(),tel:$('tel').value.trim(),car:$('car').value.trim(),plate:$('plate').value.trim().toUpperCase(),msg:$('msg').value.trim()};
+ if(s){var k=v.k*u.k;state.min=r10(s.min*k);state.max=r10(s.max*k);
+  $('price').innerHTML=state.min+' – '+state.max+' € <small>TTC estimé</small>';
+  if(s.id)$('e-svc').textContent='';
+ }else{$('price').innerHTML='— <small>choisissez une intervention</small>'}
+ var rows=[['Intervention',s?s.n:'—'],['Véhicule',v.n+(state.car?' · '+state.car:'')],['Délai',u.n]];
+ if(state.plate)rows.push(['Immat.',state.plate]);
+ if(state.name)rows.push(['Client',state.name]);
+ if(state.tel)rows.push(['Tél.',state.tel]);
+ $('recap').innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></li>'}).join('');
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function validTel(t){var d=t.replace(/[\s.\-()]/g,'');return /^(\+33|0033|0)[1-9]\d{8}$/.test(d)||/^\+\d{8,15}$/.test(d)}
+function validate(){
+ calc();var ok=true;
+ if(!state.s){$('e-svc').textContent='Choisissez une intervention.';ok=false}
+ if(state.name.length<2){$('e-name').textContent='Indiquez votre nom.';$('name').classList.add('invalid');ok=false}else{$('e-name').textContent='';$('name').classList.remove('invalid')}
+ if(!validTel(state.tel)){$('e-tel').textContent='Numéro invalide (ex : 06 12 34 56 78).';$('tel').classList.add('invalid');ok=false}else{$('e-tel').textContent='';$('tel').classList.remove('invalid')}
+ if(!ok){var first=!state.s?$('svcOpts'):(state.name.length<2?$('name'):$('tel'));first.scrollIntoView({behavior:'smooth',block:'center'});if(first.focus)first.focus()}
+ return ok;
+}
+function text(){
+ var l=['Bonjour Garage Jamin, demande de devis :','• Intervention : '+state.s.n,'• Véhicule : '+state.v.n+(state.car?' ('+state.car+')':'')];
+ if(state.plate)l.push('• Immatriculation : '+state.plate);
+ l.push('• Délai : '+state.u.n,'• Estimation en ligne : '+state.min+' – '+state.max+' € TTC');
+ if(state.msg)l.push('• Précisions : '+state.msg);
+ l.push('','Nom : '+state.name,'Tél : '+state.tel,'Merci de me recontacter pour confirmer le devis.');
+ return l.join('\n');
+}
+function done(m){var o=$('ok');o.textContent=m;o.style.display='block'}
+document.getElementById('f').addEventListener('input',calc);
+document.getElementById('f').addEventListener('change',calc);
+['name','tel'].forEach(function(i){$(i).addEventListener('blur',function(){if($(i).value)validate()})});
+$('sendWa').addEventListener('click',function(){if(!validate())return;window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text()),'_blank','noopener');done('✅ WhatsApp ouvert avec votre demande pré-remplie : il ne reste qu\'à appuyer sur Envoyer.')});
+$('sendMail').addEventListener('click',function(){if(!validate())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis – '+state.s.n)+'&body='+encodeURIComponent(text());done('✅ Votre messagerie s\'ouvre avec le devis pré-rempli.')});
+$('copyBtn').addEventListener('click',function(){if(!validate())return;var t=text();
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done('📋 Récapitulatif copié.')}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done('📋 Récapitulatif copié.')},fb)}else fb()});
+calc();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-jamin-peugeot-c154)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

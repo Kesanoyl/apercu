@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pâtisserie Jean-Pierre Beaufays · Assistant WhatsApp & Click & Collect (démo)</title>
+<meta name="description" content="Démo : assistant 24/7, commande express et relance d'avis Google pour la Pâtisserie Jean-Pierre à Beaufays.">
+<style>
+:root{--gold:#8d7454;--choco:#3f281c;--cream:#f7f1e8;--line:#e6dccd;--wa:#25d366;--ok:#2e7d4f;--err:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--choco);background:var(--cream);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand svg{height:42px;width:42px}
+.brand b{font-family:Georgia,serif;font-size:1.1rem;line-height:1.1}
+.brand small{display:block;font-size:.72rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--choco);color:#fff}.btn-g{background:var(--gold);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}.btn-o{background:#fff;border:1.5px solid var(--choco);color:var(--choco)}
+.badge{display:inline-block;background:var(--choco);color:#fff;font-size:.72rem;padding:4px 10px;border-radius:999px;letter-spacing:.05em}
+.hero{padding:34px 0 26px}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15;margin:12px 0}
+.hero p{color:#5c463a}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.himg{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--gold),var(--choco))}
+.himg img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+section{padding:34px 0}
+.sec-t{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:6px}
+.sub{color:#6b5446;margin-bottom:20px}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font-size:1.9rem;font-family:Georgia,serif;color:var(--gold)}
+.calc label{font-size:.9rem;display:block;margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.res{background:var(--choco);color:#fff;border-radius:14px;padding:16px;margin-top:14px}
+.res b{font-size:1.6rem;font-family:Georgia,serif}
+form .f{margin-bottom:12px}
+form label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+form input,form select,form textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--choco)}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--gold)}
+.inv{border-color:var(--err)!important}
+.er{color:var(--err);font-size:.78rem;min-height:1em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recap{display:none;background:#fff;border:2px solid var(--ok);border-radius:16px;padding:18px}
+.recap.on{display:block}
+.recap ul{list-style:none;margin:10px 0 14px}.recap li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.stars{font-size:1.8rem;letter-spacing:4px;cursor:pointer;user-select:none}
+.stars span{color:#d8cbb8}.stars span.on{color:#e0a526}
+.msg-prev{background:#dcf8c6;border-radius:10px;padding:12px;font-size:.88rem;white-space:pre-line;margin-top:10px}
+footer{background:var(--choco);color:#eadfce;padding:28px 0 90px;font-size:.9rem}
+footer a{color:#fff}
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);border:0;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;background:#e53935;border:2px solid #fff;border-radius:50%}
+#chat{position:fixed;right:16px;bottom:90px;z-index:50;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:#ece5dd;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.on{display:flex}
+@media(max-width:480px){#chat{right:12px;left:12px;width:auto;bottom:86px}}
+.ch-h{background:var(--choco);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ch-h .av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700}
+.ch-h small{display:block;opacity:.8;font-size:.75rem}
+.ch-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.9rem;white-space:pre-line}
+.b.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.b.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.b a{color:#0b7a3e;font-weight:600}
+#qs{padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;background:#f7f3ee;border-top:1px solid #ddd;max-height:150px;overflow-y:auto}
+#qs button{background:#fff;border:1.5px solid var(--gold);color:var(--choco);border-radius:999px;padding:7px 11px;font-size:.82rem;cursor:pointer}
+#qs button:hover{background:var(--gold);color:#fff}
+.ch-in{display:flex;gap:6px;padding:8px;background:#fff}
+.ch-in input{flex:1;padding:10px 12px;border:1px solid #ddd;border-radius:999px;font:inherit}
+.ch-in button{background:var(--choco);color:#fff;border:0;border-radius:50%;width:42px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" id="top">
+    <img src="https://www.patisseriejeanpierre.be/themes/custom/expansion/assets/dist/images/patisserie-JeanPierre-logo.svg" alt="Pâtisserie Jean-Pierre" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+  </a>
+  <a class="btn btn-p" href="#commande" style="padding:10px 16px;font-size:.85rem">Commander</a>
+</div></header>
+<template id="logoTpl"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#3f281c"/><circle cx="24" cy="24" r="19" fill="none" stroke="#8d7454" stroke-width="1.2"/><path d="M13 27c0-6 5-10 11-10s11 4 11 10z" fill="#8d7454"/><path d="M16 27h16l-2 7H18z" fill="#f7f1e8"/><circle cx="24" cy="14" r="2.4" fill="#c0392b"/><text x="24" y="44" font-size="5" text-anchor="middle" fill="#f7f1e8" font-family="Georgia">JP</text></svg><span><b>Pâtisserie Jean-Pierre</b><small>Beaufays · Liège</small></span></template>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="badge">DÉMO · Assistant 24/7 pour votre site actuel</span>
+    <h1>Pâtisserie Jean-Pierre répond à vos clients, même à 22h.</h1>
+    <p>Horaires, commandes de gâteaux, Click &amp; Collect, avis Google : un assistant WhatsApp qui traite les questions répétitives à la place de l'équipe du magasin de <b>Beaufays</b>, et lui envoie des demandes prêtes à valider.</p>
+    <div class="cta">
+      <button class="btn btn-wa" onclick="openChat()">💬 Tester l'assistant</button>
+      <a class="btn btn-o" href="#commande">Commande express</a>
+    </div>
+  </div>
+  <div class="himg"><img src="https://www.patisseriejeanpierre.be/sites/default/files/styles/small/public/2025-11/Patisserie-JeanPierre-BEAUFAYS--01.jpg.webp?itok=2hlynkrq" alt="Boutique Pâtisserie Jean-Pierre Beaufays" onerror="this.onerror=function(){this.remove()};this.src='https://images.unsplash.com/photo-1558326567-98ae2405596b?w=900&q=75'"></div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2 class="sec-t">Le temps gagné pour le gérant</h2>
+  <p class="sub">Chaque appel « Vous êtes ouverts dimanche ? » interrompt le service au comptoir. L'assistant y répond tout seul.</p>
+  <div class="grid g3">
+    <div class="card stat"><b>24/7</b>Réponses immédiates : horaires, adresse, commandes, même boutique fermée.</div>
+    <div class="card stat"><b>0 appel</b>pour les questions simples. Seules les vraies demandes arrivent sur WhatsApp, déjà complètes.</div>
+    <div class="card stat"><b>+ d'avis</b>Après chaque retrait, un message WhatsApp invite le client à laisser un avis Google.</div>
+  </div>
+  <div class="card calc" style="margin-top:14px">
+    <h3>Calculez votre gain</h3>
+    <label>Appels / messages répétitifs par jour : <b id="vA">15</b></label>
+    <input type="range" id="rA" min="3" max="60" value="15">
+    <label>Durée moyenne d'un appel (minutes) : <b id="vB">3</b></label>
+    <input type="range" id="rB" min="1" max="8" value="3">
+    <div class="res">≈ <b id="gain">0</b> heures libérées par mois<br><small id="gain2"></small></div>
+  </div>
+</div></section>
+
+<section id="commande"><div class="wrap">
+  <h2 class="sec-t">Commande express / Click &amp; Collect</h2>
+  <p class="sub">Le client remplit, vous recevez un message WhatsApp clair et complet. Il ne vous reste qu'à confirmer.</p>
+  <div class="grid g2">
+    <form id="fo" class="card" novalidate>
+      <div class="f"><label for="cName">Nom *</label><input id="cName" autocomplete="name"><div class="er"></div></div>
+      <div class="f"><label for="cTel">Téléphone *</label><input id="cTel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"><div class="er"></div></div>
+      <div class="f"><label for="cType">Type de commande *</label>
+        <select id="cType"><option value="">Choisir…</option><option>Gâteau / entremets</option><option>Gâteau glacé</option><option>Tarte</option><option>Macarons</option><option>Petits gâteaux &amp; mignardises</option><option>Pains / baguettes / viennoiseries</option><option>Cramique / briocherie</option><option>Plaisirs salés</option><option>Autre demande</option></select><div class="er"></div></div>
+      <div class="row">
+        <div class="f"><label for="cDate">Date de retrait *</label><input id="cDate" type="date"><div class="er"></div></div>
+        <div class="f"><label for="cHour">Heure *</label><select id="cHour"><option value="">—</option></select><div class="er"></div></div>
+      </div>
+      <div class="f"><label for="cQty">Nombre de personnes / quantité</label><input id="cQty" type="number" min="1" max="200" placeholder="ex : 8"><div class="er"></div></div>
+      <div class="f"><label for="cNote">Précisions (parfum, inscription, allergies…)</label><textarea id="cNote" rows="3" maxlength="400"></textarea></div>
+      <button class="btn btn-p" style="width:100%" type="submit">Vérifier ma demande</button>
+    </form>
+    <div>
+      <div id="recap" class="recap">
+        <h3>✅ Récapitulatif</h3>
+        <ul id="rl"></ul>
+        <a id="waBtn" class="btn btn-wa" style="width:100%" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+        <p style="font-size:.8rem;margin-top:8px;color:#6b5446">Pas WhatsApp ? <a id="mailBtn">Envoyer par e-mail</a> ou <a href="tel:+3243883722">appeler le 04 388 37 22</a>.</p>
+        <button class="btn btn-o" style="width:100%;margin-top:10px" onclick="editO()">Modifier</button>
+      </div>
+      <div class="card" id="infoC">
+        <h3>Boutique de Beaufays</h3>
+        <p style="margin:8px 0">📍 Place de la Bouxhe 17, 4052 Beaufays (Liège)<br>📞 <a href="tel:+3243883722">04 388 37 22</a><br>✉️ <a href="mailto:info@patisseriejeanpierre.be">info@patisseriejeanpierre.be</a></p>
+        <p><b>Horaires</b><br>Lundi au samedi : 6h00 – 18h00<br>Dimanche : 6h00 – 16h00</p>
+        <p id="openNow" style="margin-top:8px;font-weight:600"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2 class="sec-t">Booster d'avis Google automatique</h2>
+  <p class="sub">Après chaque retrait, le client reçoit un message de remerciement avec le lien direct vers votre fiche Google. Plus personne n'oublie de laisser son avis, et un client déçu peut aussi vous écrire directement.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Simulez la réponse d'un client</h3>
+      <p style="font-size:.9rem;margin:6px 0">Comment était votre commande ?</p>
+      <div class="stars" id="stars"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div>
+      <p id="revOut" style="margin-top:10px;font-size:.92rem"></p>
+    </div>
+    <div class="card">
+      <h3>Message envoyé automatiquement</h3>
+      <div class="msg-prev">Bonjour Sophie 👋
+Merci d'être passée chercher votre gâteau à la Pâtisserie Jean-Pierre de Beaufays !
+Comment l'avez-vous trouvé ? Votre avis Google nous aide énormément 🙏
+👉 [lien direct vers votre fiche Google]</div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Pâtisserie Jean-Pierre</b> · Place de la Bouxhe 17, 4052 Beaufays · <a href="tel:+3243883722">04 388 37 22</a> · <a href="mailto:info@patisseriejeanpierre.be">info@patisseriejeanpierre.be</a></p>
+  <p style="margin-top:6px"><a href="https://www.instagram.com/patisserie.jeanpierre" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.patisseriejeanpierre.be/points-de-vente/beaufays" target="_blank" rel="noopener">Site actuel</a></p>
+  <p style="margin-top:10px;opacity:.7;font-size:.8rem">Démo d'automatisation : assistant WhatsApp + Click &amp; Collect + booster d'avis Google, à ajouter sur le site existant.</p>
+</div></footer>
+
+<button id="fab" aria-label="Ouvrir l'assistant" onclick="toggleChat()"><span class="dot"></span><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.300 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.2 1.1z"/></svg></button>
+<div id="chat" role="dialog" aria-label="Assistant Pâtisserie Jean-Pierre">
+  <div class="ch-h"><div class="av">JP</div><div><b>Pâtisserie Jean-Pierre</b><small>Assistant · répond en quelques secondes</small></div><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="log"></div>
+  <div id="qs"></div>
+  <form class="ch-in" id="chf"><input id="chi" placeholder="Posez votre question…" autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='3243883722',EMAIL='info@patisseriejeanpierre.be';
+const GREV='https://www.google.com/search?q='+encodeURIComponent('Pâtisserie Jean-Pierre Beaufays avis');
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function hoursFor(d){return d.getDay()===0?[6,16]:[6,18]}
+function openStatus(){const n=new Date(),[o,c]=hoursFor(n),h=n.getHours()+n.getMinutes()/60;
+ return h>=o&&h<c?'🟢 Ouvert maintenant · jusqu\'à '+c+'h00':'🔴 Fermé maintenant · ouvre à 6h00'}
+$('openNow').textContent=openStatus();
+
+function calc(){const a=+$('rA').value,b=+$('rB').value;$('vA').textContent=a;$('vB').textContent=b;
+ const h=a*b*26/60;$('gain').textContent=h.toFixed(1).replace('.',',');
+ $('gain2').textContent='soit environ '+Math.round(h/8)+' journée(s) de travail par mois rendues au laboratoire et au comptoir.'}
+$('rA').oninput=$('rB').oninput=calc;calc();
+
+const FAQ={
+ 'Horaires':()=>'🕕 Boutique de Beaufays :\nLundi au samedi : 6h00 – 18h00\nDimanche : 6h00 – 16h00\n\n'+openStatus(),
+ 'Adresse':()=>'📍 Place de la Bouxhe 17, 4052 Beaufays (Liège), sur l\'axe Louveigné – Embourg.\n<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Place de la Bouxhe 17, 4052 Beaufays')+'" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>',
+ 'Commander un gâteau':()=>'🎂 Avec plaisir ! Remplissez la commande express (30 secondes), l\'équipe vous confirme sur WhatsApp.\n<a href="#commande" onclick="toggleChat()">→ Commande express</a>',
+ 'Click & Collect':()=>'🛍️ Choisissez vos produits, la date et l\'heure de retrait. Vous passez prendre votre commande, sans attendre.\n<a href="#commande" onclick="toggleChat()">→ Réserver mon retrait</a>',
+ 'Nos spécialités':()=>'🥐 Pains, baguettes, petits pains, cramique et briocherie, viennoiseries, petits gâteaux et mignardises, gâteaux, cakes, tartes, macarons, glaces et gâteaux glacés, plaisirs salés et confiserie.',
+ 'Allergies / sans gluten':()=>'🌾 Pour les allergènes, l\'équipe vous répond produit par produit. Je vous mets en relation :\n<a href="'+wa('Bonjour, j\'ai une question sur les allergènes de vos produits : ')+'" target="_blank" rel="noopener">→ Demander sur WhatsApp</a>',
+ 'Parler à l\'équipe':()=>'👩‍🍳 Je transmets votre demande directement à la boutique :\n<a href="'+wa('Bonjour Pâtisserie Jean-Pierre, j\'ai une question : ')+'" target="_blank" rel="noopener">→ Ouvrir WhatsApp</a>\nou par téléphone : <a href="tel:+3243883722">04 388 37 22</a>',
+ 'Laisser un avis':()=>'⭐ Merci ! Votre avis aide beaucoup une maison artisanale.\n<a href="'+GREV+'" target="_blank" rel="noopener">→ Laisser un avis Google</a>'
+};
+const KW=[[/heure|horaire|ouvert|ferm|dimanche|lundi/i,'Horaires'],[/adresse|où|venir|parking|bouxhe|plan/i,'Adresse'],[/gateau|gâteau|anniv|entremet|mariage|commun/i,'Commander un gâteau'],[/collect|retrait|réserv|reserv|command/i,'Click & Collect'],[/allerg|gluten|lactose|vegan/i,'Allergies / sans gluten'],[/avis|google|note/i,'Laisser un avis'],[/pain|croissant|macaron|tarte|glace|cramique|produit|spécial/i,'Nos spécialités']];
+let started=false;
+function add(t,who){const d=document.createElement('div');d.className='b '+who;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e6}
+function botSay(t){const d=document.createElement('div');d.className='b bot';d.textContent='…';$('log').appendChild(d);$('log').scrollTop=1e6;setTimeout(()=>{d.innerHTML=t;$('log').scrollTop=1e6},450)}
+function ask(k){add(k,'me');botSay(FAQ[k]())}
+function renderQs(){$('qs').innerHTML='';Object.keys(FAQ).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>ask(k);$('qs').appendChild(b)})}
+function openChat(){$('chat').classList.add('on');document.querySelector('#fab .dot').style.display='none';
+ if(!started){started=true;renderQs();botSay('Bonjour 👋 Je suis l\'assistant de la <b>Pâtisserie Jean-Pierre</b> à Beaufays.\nComment puis-je vous aider ? Choisissez une question ci-dessous ou écrivez-moi.')}}
+function toggleChat(){$('chat').classList.contains('on')?$('chat').classList.remove('on'):openChat()}
+$('chf').onsubmit=e=>{e.preventDefault();const v=$('chi').value.trim();if(!v)return;add(v,'me');$('chi').value='';
+ const m=KW.find(([r])=>r.test(v));
+ botSay(m?FAQ[m[1]]():'Bonne question ! Je la transmets à l\'équipe pour une réponse personnalisée :\n<a href="'+wa('Bonjour, '+v)+'" target="_blank" rel="noopener">→ Envoyer sur WhatsApp</a>')};
+
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('cDate').min=iso(today);const mx=new Date(today);mx.setDate(mx.getDate()+60);$('cDate').max=iso(mx);
+function fillHours(){const s=$('cHour'),prev=s.value;s.innerHTML='<option value="">—</option>';const v=$('cDate').value;if(!v)return;
+ const d=new Date(v+'T00:00'),[o,c]=hoursFor(d),lim=new Date(Date.now()+3600e3);
+ for(let h=o+1;h<c;h++)for(const m of[0,30]){const t=new Date(d);t.setHours(h,m);if(t<lim)continue;
+  const l=h+'h'+(m?'30':'00');s.add(new Option(l,l))}
+ if(s.options.length===1)s.options[0].text='Plus de créneau ce jour';
+ s.value=[...s.options].some(o=>o.value&&o.value===prev)?prev:''}
+$('cDate').addEventListener('change',fillHours);
+function setErr(id,msg){const el=$(id),er=el.parentElement.querySelector('.er');el.classList.toggle('inv',!!msg);er.textContent=msg||'';return !msg}
+function validate(){let ok=true;
+ ok=setErr('cName',$('cName').value.trim().length<2?'Indiquez votre nom.':'')&&ok;
+ const t=$('cTel').value.replace(/[\s.\-\/()]/g,'');ok=setErr('cTel',/^(\+|00)?\d{9,13}$/.test(t)?'':'Numéro invalide (ex : 0470 12 34 56).')&&ok;
+ ok=setErr('cType',$('cType').value?'':'Choisissez un type.')&&ok;
+ const dv=$('cDate').value;let dm='';if(!dv)dm='Choisissez une date.';else{const d=new Date(dv+'T00:00');if(isNaN(d)||d<today)dm='Date passée ou invalide.';else if(d>mx)dm='Maximum 60 jours à l\'avance.'}
+ ok=setErr('cDate',dm)&&ok;ok=setErr('cHour',$('cHour').value?'':'Choisissez une heure.')&&ok;
+ const q=$('cQty').value;ok=setErr('cQty',q&&(+q<1||+q>200)?'Entre 1 et 200.':'')&&ok;return ok}
+['cName','cTel','cType','cDate','cHour','cQty'].forEach(id=>$(id).addEventListener('change',()=>{if(document.querySelector('#fo .inv'))validate()}));
+$('fo').onsubmit=e=>{e.preventDefault();if(!validate()){const f=document.querySelector('#fo .inv');f&&f.focus();return}
+ const d=new Date($('cDate').value+'T00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+ const L=[['Nom',$('cName').value.trim()],['Téléphone',$('cTel').value.trim()],['Commande',$('cType').value],['Retrait',d+' à '+$('cHour').value],['Quantité',$('cQty').value||'—'],['Précisions',$('cNote').value.trim()||'—']];
+ $('rl').innerHTML=L.map(([k,v])=>'<li><b>'+k+' :</b> '+esc(v)+'</li>').join('');
+ const txt='Bonjour Pâtisserie Jean-Pierre (Beaufays) 👋\nNouvelle commande Click & Collect :\n'+L.map(([k,v])=>'• '+k+' : '+v).join('\n')+'\nMerci de me confirmer 🙏';
+ $('waBtn').href=wa(txt);$('mailBtn').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Commande Click & Collect - '+L[0][1])+'&body='+encodeURIComponent(txt);
+ $('recap').classList.add('on');$('infoC').style.display='none';$('recap').scrollIntoView({behavior:'smooth',block:'start'})};
+function editO(){$('recap').classList.remove('on');$('infoC').style.display='';$('fo').scrollIntoView({behavior:'smooth'});$('cName').focus()}
+
+document.querySelectorAll('#stars span').forEach(s=>s.onclick=()=>{const v=+s.dataset.v;
+ document.querySelectorAll('#stars span').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));
+ $('revOut').innerHTML=(v>=4?'🎉 Merci ! ':'🙏 Merci pour votre retour. ')+'Le client reçoit le lien direct : <a href="'+GREV+'" target="_blank" rel="noopener"><b>publier mon avis Google</b></a>'+(v<4?'<br>+ une option pour <a href="'+wa('Bonjour, suite à ma commande, je voulais vous signaler : ')+'" target="_blank" rel="noopener"><b>écrire directement au gérant</b></a>, qui est prévenu et peut réagir vite.':'.')});
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(patisserie-jean-pierre-abb6)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

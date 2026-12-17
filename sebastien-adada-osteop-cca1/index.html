@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sébastien Adada – Ostéopathe à Floirac, près de Bordeaux</title>
+<meta name="description" content="Ostéopathe à Floirac près de Bordeaux. Sébastien Adada vous accueille du lundi au samedi. Réservez en ligne 24h/24.">
+<style>
+:root{--p:#2c86e8;--p2:#2388c2;--l:#5fb4e4;--m:#379cd6;--bg:#f5f9fd;--t:#16324a;--mu:#5d7488;--b:#dbe7f2;--ok:#1aa55a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:10}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{display:block;font-size:17px;letter-spacing:.2px}.logo small{display:block;font-size:12px;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;background:var(--p);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.g{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn.wa{background:#25d366}
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,var(--p2),var(--p))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.hero .w{position:relative;padding:48px 18px 56px}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin-bottom:12px}
+.hero p{opacity:.95;max-width:560px;margin-bottom:22px}
+.hero .btn{background:#fff;color:var(--p)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:13px}
+.badges span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+section{padding:44px 0}
+h2{font-size:24px;margin-bottom:6px}.sub{color:var(--mu);margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--b);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.svc h3{font-size:16px;margin-bottom:4px}.svc p{font-size:14px;color:var(--mu)}
+.meta{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;font-size:14px}
+.meta .pr{color:var(--p)}
+.note{font-size:12px;color:var(--mu);margin-top:10px}
+/* booking */
+#rdv .card{padding:0;overflow:hidden}
+.steps{display:flex;background:#eef5fc;border-bottom:1px solid var(--b)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:var(--mu);font-weight:600}
+.steps div.on{color:var(--p);box-shadow:inset 0 -3px var(--p)}
+.steps div.done{color:var(--ok)}
+.pane{padding:18px;display:none}.pane.on{display:block}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.opt.sel{border-color:var(--p);background:#eef6fe}
+.opt small{color:var(--mu);display:block;font-size:13px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;text-transform:capitalize}
+.cal-h button{border:1px solid var(--b);background:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.cal-h button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dn{font-size:11px;color:var(--mu);font-weight:700;padding:4px 0}
+.cal button{aspect-ratio:1;border:1px solid var(--b);background:#fff;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:var(--t)}
+.cal button:disabled{background:transparent;border-color:transparent;color:#b9c7d3;cursor:default}
+.cal button.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:8px}
+.slots button{padding:11px 0;border:1.5px solid var(--b);border-radius:10px;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--t)}
+.slots button.sel{background:var(--p);border-color:var(--p);color:#fff}
+.slots button:disabled{text-decoration:line-through;color:#b9c7d3;cursor:default;background:#f6f8fa}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--b);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+.err{color:#d23b3b;font-size:13px;margin-top:4px;min-height:1px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mu)}.chk input{width:auto;margin-top:3px}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--b);background:#fafcfe}
+.nav .btn{flex:1}
+.recap{background:#eef6fe;border-radius:12px;padding:14px;font-size:14px;margin-top:6px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.recap div span:first-child{color:var(--mu)}
+.okc{text-align:center}.okc .ic{width:64px;height:64px;border-radius:50%;background:#e4f7ec;color:var(--ok);display:grid;place-items:center;font-size:34px;margin:4px auto 10px}
+.wa-sim{background:#e5ddd5;border-radius:12px;padding:12px;margin:16px 0;text-align:left}
+.wa-sim .h{font-size:12px;font-weight:700;color:#075e54;margin-bottom:8px}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:13.5px;margin:0 0 8px auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub i{display:block;text-align:right;font-size:11px;color:#6b7c6b;font-style:normal}
+.info p{margin-bottom:10px;font-size:15px}.info a{color:var(--p);font-weight:600}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r)}
+footer{background:var(--t);color:#cfe0ee;font-size:13px;text-align:center;padding:24px 18px 90px}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:8px;z-index:20}
+.fab .btn{flex:1;box-shadow:0 6px 18px rgba(20,60,100,.25)}
+@media(min-width:720px){.fab{display:none}footer{padding-bottom:24px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="logo" href="#">
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4e4"/><stop offset="1" stop-color="#2c86e8"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M24 9c3 3 3 6 0 8.5s-3 5.5 0 8 3 5.5 0 8-3 5 0 6.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 15h5M27 15h5M16 25.5h5M27 25.5h5M17 35h4M27 35h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg>
+  <span><b>Sébastien Adada</b><small>Ostéopathe · Floirac</small></span>
+ </a>
+ <a class="btn" href="#rdv">Prendre RDV</a>
+</div></header>
+
+<div class="hero">
+ <img src="https://www.osteo-floirac.fr/wp-content/uploads/2016/02/ext-cabinet-1500x430.jpg" alt="" onerror="this.remove()">
+ <div class="w">
+  <h1>Votre ostéopathe à Floirac, près de Bordeaux</h1>
+  <p>Sébastien Adada vous accueille dans son cabinet du lundi au samedi. Réservez votre consultation en ligne, 24h/24, en moins d'une minute.</p>
+  <a class="btn" href="#rdv">📅 Réserver un créneau</a>
+  <div class="badges"><span>✔ Confirmation immédiate</span><span>✔ Rappel WhatsApp la veille</span><span>✔ Stationnement facile</span></div>
+ </div>
+</div>
+
+<section id="soins"><div class="w">
+ <h2>Consultations & tarifs</h2>
+ <p class="sub">L'ostéopathie pour tous, à chaque étape de la vie.</p>
+ <div class="grid g3" id="svcList"></div>
+ <p class="note">* Durées et tarifs indicatifs pour la démonstration — à ajuster par le praticien. Pensez à vérifier le remboursement auprès de votre mutuelle.</p>
+</div></section>
+
+<section id="rdv" style="background:#fff"><div class="w">
+ <h2>Prendre rendez-vous en ligne</h2>
+ <p class="sub">Choisissez votre consultation, votre date et votre horaire. Confirmation instantanée.</p>
+ <div class="card">
+  <div class="steps" id="steps"><div>1. Soin</div><div>2. Date</div><div>3. Heure</div><div>4. Infos</div></div>
+  <div class="pane" id="p0"></div>
+  <div class="pane" id="p1"><div class="cal-h"><button id="prevM" aria-label="Mois précédent">‹</button><span id="mLbl"></span><button id="nextM" aria-label="Mois suivant">›</button></div><div class="cal" id="cal"></div><p class="note">Cabinet ouvert du lundi au samedi. Dimanches et jours passés indisponibles.</p></div>
+  <div class="pane" id="p2"><b id="dLbl"></b><div class="slots" id="slots"></div><p class="note">Les créneaux barrés sont déjà réservés.</p></div>
+  <div class="pane" id="p3">
+   <label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name" placeholder="Ex. Marie Dupont"><div class="err" id="eN"></div>
+   <label for="ph">Téléphone mobile (pour le rappel WhatsApp) *</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="eP"></div>
+   <label for="msg">Motif (facultatif)</label><textarea id="msg" rows="2" placeholder="Ex. douleur lombaire depuis 1 semaine"></textarea>
+   <label class="chk"><input type="checkbox" id="rgpd"> J'accepte d'être recontacté(e) par le cabinet au sujet de ce rendez-vous.</label><div class="err" id="eR"></div>
+   <div class="recap" id="recap"></div>
+  </div>
+  <div class="pane" id="p4"></div>
+  <div class="nav" id="nav"><button class="btn g" id="back">← Retour</button><button class="btn" id="next" disabled>Continuer →</button></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="w grid g2">
+ <div class="card info">
+  <h2>Le cabinet</h2>
+  <p>📍 <b>57 Rue Jules Guesde, 33270 Floirac</b><br><span style="color:var(--mu);font-size:14px">Entre la place Stalingrad et le centre commercial de Bouliac, près de la mairie. On se gare facilement.</span></p>
+  <p>📞 <a href="tel:+33648073086">06 48 07 30 86</a></p>
+  <p>💬 <a href="https://wa.me/33648073086" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p>✉️ <a href="mailto:sebastienadada@wanadoo.fr">sebastienadada@wanadoo.fr</a></p>
+  <p>🕒 Du lundi au samedi, sur rendez-vous</p>
+ </div>
+ <iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.535%2C44.83%2C-0.515%2C44.842&layer=mapnik&marker=44.836%2C-0.525"></iframe>
+</div></section>
+
+<footer>© Sébastien Adada, Ostéopathe — 57 Rue Jules Guesde, 33270 Floirac · <a href="tel:+33648073086">06 48 07 30 86</a></footer>
+<div class="fab"><a class="btn g" href="tel:+33648073086" style="background:#fff">📞 Appeler</a><a class="btn" href="#rdv">📅 Réserver</a></div>
+
+<script>
+const SVC=[
+ {n:"Consultation adulte",d:"Douleurs dos, cou, articulations, tensions, stress.",t:45,p:60},
+ {n:"Nourrisson & enfant",d:"Suivi du tout-petit, troubles du sommeil, coliques.",t:30,p:50},
+ {n:"Femme enceinte",d:"Accompagnement pendant et après la grossesse.",t:45,p:60},
+ {n:"Sportif",d:"Prévention, récupération, suivi de blessures.",t:45,p:60},
+ {n:"Senior",d:"Mobilité, raideurs, confort au quotidien.",t:45,p:60},
+ {n:"Consultation de suivi",d:"Séance de contrôle après une première consultation.",t:30,p:55}
+];
+const PH="33648073086",$=id=>document.getElementById(id);
+const S={step:0,svc:null,date:null,slot:null},today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const fmtD=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+$("svcList").innerHTML=SVC.map(s=>`<div class="card svc"><h3>${s.n}</h3><p>${s.d}</p><div class="meta"><span>⏱ ${s.t} min</span><span class="pr">${s.p} €*</span></div></div>`).join("");
+$("p0").innerHTML=SVC.map((s,i)=>`<button class="opt" data-i="${i}"><span><b>${s.n}</b><small>⏱ ${s.t} min</small></span><b style="color:var(--p)">${s.p} €</b></button>`).join("");
+$("p0").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;S.svc=SVC[b.dataset.i];S.slot=null;
+ document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o===b));render();};
+
+function maxMonth(){return new Date(today.getFullYear(),today.getMonth()+2,1)}
+function drawCal(){
+ $("mLbl").textContent=view.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ $("prevM").disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+ $("nextM").disabled=view>=maxMonth();
+ let h=["L","M","M","J","V","S","D"].map(x=>`<div class="dn">${x}</div>`).join("");
+ const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ for(let i=0;i<first;i++)h+="<span></span>";
+ for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);
+  const off=dt<today||dt.getDay()===0||(dt.getTime()===today.getTime()&&!slotsFor(dt).some(s=>!s.b));
+  const sel=S.date&&dt.getTime()===S.date.getTime();
+  h+=`<button data-t="${dt.getTime()}" ${off?"disabled":""} class="${sel?"sel":""}">${d}</button>`;}
+ $("cal").innerHTML=h;
+}
+$("cal").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.date=new Date(+b.dataset.t);S.slot=null;drawCal();render();};
+$("prevM").onclick=()=>{view.setMonth(view.getMonth()-1);drawCal()};
+$("nextM").onclick=()=>{view.setMonth(view.getMonth()+1);drawCal()};
+
+function slotsFor(dt){ // horaires simulés : 9h-12h / 14h-19h (samedi matin)
+ const step=S.svc?S.svc.t:45,out=[],sat=dt.getDay()===6,now=new Date();
+ const ranges=sat?[[9*60,13*60]]:[[9*60,12*60],[14*60,19*60]];
+ ranges.forEach(([a,b])=>{for(let m=a;m+step<=b;m+=step){
+  const seed=(dt.getDate()*31+m*7+dt.getMonth())%9;
+  const past=dt.getTime()===today.getTime()&&m<=now.getHours()*60+now.getMinutes()+60;
+  out.push({l:`${String(m/60|0).padStart(2,"0")}h${String(m%60).padStart(2,"0")}`,b:seed<3||past});}});
+ return out;
+}
+function drawSlots(){
+ $("dLbl").textContent=cap(fmtD(S.date))+" · "+S.svc.n;
+ $("slots").innerHTML=slotsFor(S.date).map(s=>`<button ${s.b?"disabled":""} class="${S.slot===s.l?"sel":""}">${s.l}</button>`).join("");
+}
+$("slots").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.slot=b.textContent;drawSlots();render();};
+
+function recap(){return`<div><span>Soin</span><b>${S.svc.n}</b></div><div><span>Date</span><b>${cap(fmtD(S.date))}</b></div><div><span>Heure</span><b>${S.slot} (${S.svc.t} min)</b></div><div><span>Tarif</span><b>${S.svc.p} €</b></div><div><span>Lieu</span><b>57 Rue Jules Guesde, Floirac</b></div>`}
+const normPh=v=>{v=v.replace(/[\s.\-()]/g,"");if(v.startsWith("+33"))v="0"+v.slice(3);if(v.startsWith("0033"))v="0"+v.slice(4);return v};
+function validate(show){
+ const n=$("fn").value.trim(),p=normPh($("ph").value),r=$("rgpd").checked;
+ const okN=n.length>=3,okP=/^0[1-9]\d{8}$/.test(p);
+ if(show){$("eN").textContent=okN?"":"Indiquez votre nom complet.";$("eP").textContent=okP?"":"Numéro invalide (ex. 06 12 34 56 78).";$("eR").textContent=r?"":"Merci de cocher cette case.";}
+ return okN&&okP&&r;
+}
+["fn","ph","rgpd"].forEach(id=>$(id).addEventListener("input",()=>{$("next").disabled=false}));
+
+function confirmBooking(){
+ const n=$("fn").value.trim(),p=normPh($("ph").value),m=$("msg").value.trim();
+ const prev=new Date(S.date);prev.setDate(prev.getDate()-1);
+ const txt=`Bonjour, je souhaite confirmer mon rendez-vous :\n• ${S.svc.n} (${S.svc.t} min – ${S.svc.p} €)\n• ${cap(fmtD(S.date))} à ${S.slot}\n• Nom : ${n}\n• Tél : ${p}${m?"\n• Motif : "+m:""}`;
+ $("p4").innerHTML=`<div class="okc"><div class="ic">✓</div><h3>Rendez-vous réservé !</h3><p style="color:var(--mu);font-size:14px">Merci ${n.split(" ")[0]}, votre créneau est bloqué.</p></div>
+ <div class="recap">${recap()}</div>
+ <div class="wa-sim"><div class="h">💬 Aperçu des messages automatiques envoyés au ${p.replace(/(\d{2})(?=\d)/g,"$1 ")}</div>
+ <div class="bub">✅ Bonjour ${n.split(" ")[0]}, votre RDV chez Sébastien Adada, ostéopathe, est confirmé le ${fmtD(S.date)} à ${S.slot}.\n📍 57 Rue Jules Guesde, Floirac<i>Maintenant ✓✓</i></div>
+ <div class="bub">⏰ Rappel : RDV demain à ${S.slot}. Un empêchement ? Répondez ANNULER pour libérer le créneau.<i>${cap(fmtD(prev))}, 18h00</i></div>
+ <div class="bub">🙏 Merci pour votre visite ! Un avis Google nous aide beaucoup.<i>Après la séance</i></div></div>
+ <a class="btn wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${PH}?text=${encodeURIComponent(txt)}">Envoyer la confirmation au cabinet sur WhatsApp</a>
+ <a class="btn g" style="width:100%;margin-top:10px" href="tel:+33648073086">📞 Appeler le cabinet</a>
+ <button class="btn g" style="width:100%;margin-top:10px" onclick="resetB()">Prendre un autre RDV</button>`;
+}
+function resetB(){Object.assign(S,{step:0,svc:null,date:null,slot:null});["fn","ph","msg"].forEach(i=>$(i).value="");$("rgpd").checked=false;["eN","eP","eR"].forEach(i=>$(i).textContent="");document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));render();$("rdv").scrollIntoView({behavior:"smooth"});}
+
+function canNext(){return [!!S.svc,!!S.date,!!S.slot,true][S.step]}
+function render(){
+ for(let i=0;i<5;i++)$("p"+i).classList.toggle("on",i===S.step);
+ [...$("steps").children].forEach((d,i)=>{d.className=i===S.step?"on":i<S.step?"done":""});
+ $("nav").style.display=S.step===4?"none":"flex";
+ $("back").style.visibility=S.step===0?"hidden":"visible";
+ $("next").textContent=S.step===3?"Confirmer le RDV ✓":"Continuer →";
+ $("next").disabled=!canNext();
+ if(S.step===1)drawCal();
+ if(S.step===2)drawSlots();
+ if(S.step===3)$("recap").innerHTML=recap();
+}
+$("next").onclick=()=>{
+ if(S.step===3){if(!validate(true))return;confirmBooking();}
+ S.step++;render();$("rdv").scrollIntoView({behavior:"smooth"});
+};
+$("back").onclick=()=>{S.step--;render();};
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(sebastien-adada-osteop-cca1)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

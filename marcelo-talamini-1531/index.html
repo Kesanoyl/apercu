@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcelo Talamini — Tatoueur à Liège | Réservation en ligne</title>
+<meta name="description" content="Marcelo Talamini, tatoueur à Liège (9 Rue Demeuse, 4052). Réservez votre consultation ou séance de tatouage en ligne.">
+<style>
+:root{--bg:#0e0d0c;--card:#181614;--line:#2b2724;--txt:#f2ede6;--mut:#a59d93;--gold:#c9a36a;--gold2:#e2c48f;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(14,13,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.1rem;letter-spacing:.04em}
+.brand small{display:block;font-size:.68rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#16120c;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hero{padding:56px 0 40px;display:grid;gap:30px;align-items:center}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;font-weight:400}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--mut);margin:16px 0 24px;max-width:480px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.art{border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 40%,#2a231b,#121110 70%);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:.85rem;color:var(--mut)}
+.badges span::before{content:"✦ ";color:var(--gold)}
+section{padding:48px 0}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.9rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px;font-size:.95rem}
+.menu{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item h3{font-size:1rem;font-weight:600}
+.item p{font-size:.85rem;color:var(--mut)}
+.item .pr{text-align:right;white-space:nowrap}
+.item .pr b{color:var(--gold);font-size:1.05rem;display:block}
+.item .pr span{font-size:.8rem;color:var(--mut)}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px;font-style:italic}
+/* booking */
+#rdv{background:#12100f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:720px;margin:0 auto}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps div.on{background:var(--gold)}
+.stl{font-size:.78rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.bk h3{font-family:Georgia,serif;font-weight:400;font-size:1.4rem;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font:inherit;width:100%}
+.opt:hover{border-color:#5a4c39}
+.opt.sel{border-color:var(--gold);background:rgba(201,163,106,.1)}
+.opt small{color:var(--mut);display:block;font-size:.8rem}
+.opt b{color:var(--gold);white-space:nowrap}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h button{background:none;border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dn{font-size:.72rem;color:var(--mut);padding:4px 0}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer}
+.cal button:disabled{color:#4a443e;border-color:transparent;cursor:default;text-decoration:line-through}
+.cal button.sel{background:var(--gold);color:#16120c;border-color:var(--gold);font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{padding:12px 0;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:10px;font:inherit;cursor:pointer}
+.slots button.sel{background:var(--gold);color:#16120c;border-color:var(--gold);font-weight:700}
+.slots button:disabled{color:#4a443e;text-decoration:line-through;cursor:default}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:5px}
+.fld input,.fld textarea{width:100%;background:#0f0e0d;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font:inherit;font-size:16px}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold)}
+.fld input.err{border-color:#d55}
+.em{color:#e77;font-size:.78rem;margin-top:4px;display:none}
+.em.on{display:block}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.recap{background:#0f0e0d;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.recap div:last-child{border:0}
+.recap span{color:var(--mut)}
+.ok-ic{width:60px;height:60px;border-radius:50%;background:rgba(37,211,102,.15);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 12px}
+.wa{background:#0b141a;border-radius:14px;padding:14px;margin:16px 0}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#8696a0;margin-bottom:10px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:.86rem;margin-left:auto;max-width:92%;margin-bottom:8px;white-space:pre-line}
+.bub .t{display:block;text-align:right;font-size:.68rem;color:#9fc5bb;margin-top:4px}
+.center{text-align:center}
+.empty{color:var(--mut);font-size:.9rem;padding:10px 0}
+/* contact */
+.ct{display:grid;gap:14px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cc h4{font-size:.78rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.cc a{text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r);filter:grayscale(1) invert(.9) contrast(.9)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line)}
+.fab{position:fixed;bottom:14px;left:14px;right:14px;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr;padding:80px 0 60px}.menu{grid-template-columns:1fr 1fr}.ct{grid-template-columns:1fr 1fr}.bk{padding:30px}.fab{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Marcelo Talamini">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c9a36a" stroke-width="1.5"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c9a36a" stroke-width=".6" stroke-dasharray="2 3"/><text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#f2ede6" font-style="italic">MT</text><path d="M44 14l6-6M46 16l-3 3" stroke="#c9a36a" stroke-width="1.6" stroke-linecap="round"/><circle cx="43" cy="19" r="1.4" fill="#c9a36a"/></svg>
+    <span><b>Marcelo Talamini</b><small>Tatoueur · Liège</small></span>
+  </a>
+  <a href="#rdv" class="btn" style="padding:9px 16px;font-size:.85rem">Réserver</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>L'encre qui vous <em>ressemble</em>, à Liège.</h1>
+    <p>Tatouages sur mesure, du premier croquis à la cicatrisation. Choisissez votre prestation, votre date et votre créneau — confirmation immédiate.</p>
+    <div class="cta"><a href="#rdv" class="btn">📅 Prendre rendez-vous</a><a href="#prestations" class="btn ghost">Voir les prestations</a></div>
+    <div class="badges"><span>Projets sur mesure</span><span>Hygiène stricte</span><span>9 Rue Demeuse, Liège</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 300 220" width="80%"><g fill="none" stroke="#c9a36a" stroke-width="1.4" stroke-linecap="round"><path d="M150 30c-30 30-30 70 0 100 30-30 30-70 0-100z"/><path d="M150 130c-45-5-80 10-95 40 35 10 70 0 95-40zM150 130c45-5 80 10 95 40-35 10-70 0-95-40z"/><path d="M150 130v60M140 200h20"/><circle cx="150" cy="80" r="10"/><path d="M95 60c-15 5-25 20-20 35M205 60c15 5 25 20 20 35" stroke-dasharray="3 5"/></g><text x="150" y="215" text-anchor="middle" fill="#a59d93" font-family="Georgia,serif" font-size="11" letter-spacing="4">MARCELO TALAMINI</text></svg>
+  </div>
+</div>
+
+<section id="prestations"><div class="wrap">
+  <h2>Prestations &amp; tarifs</h2>
+  <p class="sub">Durées et tarifs indicatifs, ajustés selon la taille, la zone et le détail du motif.</p>
+  <div class="menu" id="menu"></div>
+  <p class="note">* Tarifs d'exemple pour la démo — à remplacer par les tarifs réels de Marcelo.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 class="center">Réserver en ligne</h2>
+  <p class="sub center">4 étapes · moins d'une minute · 24h/24</p>
+  <div class="bk"><div class="steps" id="steps"><div></div><div></div><div></div><div></div></div><div id="bkBody"></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Infos &amp; contact</h2>
+  <p class="sub">Le studio de Marcelo Talamini à Liège.</p>
+  <div class="ct">
+    <div style="display:grid;gap:14px">
+      <div class="cc"><h4>Adresse</h4><p>9 Rue Demeuse<br>4052 Liège, Belgique</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=9+Rue+Demeuse+4052+Li%C3%A8ge" target="_blank" rel="noopener">Itinéraire Google Maps →</a></p></div>
+      <div class="cc"><h4>Contact</h4><p>✉️ <a href="mailto:marcelotalamini@gmail.com">marcelotalamini@gmail.com</a></p><p style="margin-top:6px">📘 <a href="https://facebook.com/MarceloTalaminiTatoueur" target="_blank" rel="noopener">Facebook · MarceloTalaminiTatoueur</a></p></div>
+      <div class="cc"><h4>Horaires</h4><p>Uniquement sur rendez-vous.</p><p class="note" style="margin-top:4px">Horaires précis à confirmer par Marcelo.</p></div>
+    </div>
+    <iframe title="Carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.535%2C50.595%2C5.565%2C50.615&layer=mapnik&marker=50.605%2C5.55"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="yr"></span> Marcelo Talamini — Tatoueur à Liège · 9 Rue Demeuse, 4052 Liège<br>Démo de site avec réservation en ligne</footer>
+<a href="#rdv" class="btn fab">📅 Prendre rendez-vous</a>
+
+<script>
+const S=[
+ {id:'c',n:'Consultation projet',d:'Échange sur l\'idée, emplacement, devis',min:30,p:0,lbl:'Gratuit'},
+ {id:'f',n:'Petit tatouage / Flash',d:'Motif ≤ 5 cm, lettrage fin',min:60,p:80,lbl:'dès 80 €'},
+ {id:'m',n:'Tatouage moyen',d:'Pièce 5–15 cm, sur mesure',min:120,p:180,lbl:'dès 180 €'},
+ {id:'g',n:'Grande pièce (séance)',d:'Bras, dos, cuisse — par séance',min:240,p:350,lbl:'dès 350 €'},
+ {id:'r',n:'Retouche',d:'Retouche d\'un tatouage existant',min:30,p:40,lbl:'dès 40 €'},
+ {id:'cv',n:'Cover-up',d:'Recouvrement d\'un ancien tatouage',min:180,p:250,lbl:'dès 250 €'}
+];
+const dur=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?m%60:'')):m+' min';
+document.getElementById('menu').innerHTML=S.map(s=>`<div class="item"><div><h3>${s.n}</h3><p>${s.d}</p></div><div class="pr"><b>${s.lbl}</b><span>⏱ ${dur(s.min)}</span></div></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const st={step:0,svc:null,date:null,slot:null,name:'',phone:'',email:'',note:'',mo:0};
+const body=document.getElementById('bkBody');
+const MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const DN=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const today=new Date();today.setHours(0,0,0,0);
+const maxD=new Date(today);maxD.setDate(maxD.getDate()+60);
+const open=d=>{const w=d.getDay();return w!==0&&w!==1&&d>today&&d<=maxD}; // Mar–Sam, à partir de demain
+const fmtD=d=>d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seed(d,i){const x=Math.sin(d.getDate()*31+d.getMonth()*7+i*13)*1e4;return x-Math.floor(x)}
+function slots(d,min){const r=[];const close=d.getDay()===6?17*60:19*60;for(let t=10*60;t+min<=close;t+=30){if(t>=13*60&&t<14*60)continue;r.push({t,busy:seed(d,t)<.3})}return r}
+const hm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+
+function render(){
+ document.querySelectorAll('#steps div').forEach((e,i)=>e.classList.toggle('on',i<=st.step));
+ [s0,s1,s2,s3,s4][st.step]();
+}
+function nav(back,next,ok,label){return `<div class="nav2">${back?'<button class="btn ghost" id="bBack">← Retour</button>':'<span></span>'}${next?`<button class="btn" id="bNext" ${ok?'':'disabled'}>${label||'Continuer →'}</button>`:''}</div>`}
+function bind(){const b=document.getElementById('bBack'),n=document.getElementById('bNext');if(b)b.onclick=()=>{st.step--;render()};if(n)n.onclick=()=>{st.step++;render()}}
+
+function s0(){
+ body.innerHTML=`<p class="stl">Étape 1 / 4</p><h3>Quelle prestation ?</h3><div class="opts">${S.map(s=>`<button class="opt ${st.svc===s?'sel':''}" data-id="${s.id}"><span>${s.n}<small>⏱ ${dur(s.min)} · ${s.d}</small></span><b>${s.lbl}</b></button>`).join('')}</div>${nav(0,1,!!st.svc)}`;
+ body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.svc=S.find(s=>s.id===b.dataset.id);st.slot=null;st.step=1;render()});bind();
+}
+function s1(){
+ const base=new Date(today.getFullYear(),today.getMonth()+st.mo,1);
+ const first=(base.getDay()+6)%7, days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+ let g=DN.map(d=>`<div class="dn">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let i=1;i<=days;i++){const d=new Date(base.getFullYear(),base.getMonth(),i);const sel=st.date&&d.getTime()===st.date.getTime();g+=`<button data-d="${i}" ${open(d)?'':'disabled'} class="${sel?'sel':''}">${i}</button>`}
+ body.innerHTML=`<p class="stl">Étape 2 / 4 · ${st.svc.n}</p><h3>Choisissez une date</h3><div class="cal-h"><button id="pm" ${st.mo<=0?'disabled':''} aria-label="Mois précédent">‹</button><b style="text-transform:capitalize">${MO[base.getMonth()]} ${base.getFullYear()}</b><button id="nm" ${st.mo>=2?'disabled':''} aria-label="Mois suivant">›</button></div><div class="cal">${g}</div><p class="note">Studio ouvert du mardi au samedi (démo).</p>${nav(1,1,!!st.date)}`;
+ body.querySelector('#pm').onclick=()=>{st.mo--;render()};body.querySelector('#nm').onclick=()=>{st.mo++;render()};
+ body.querySelectorAll('.cal button[data-d]').forEach(b=>b.onclick=()=>{st.date=new Date(base.getFullYear(),base.getMonth(),+b.dataset.d);st.slot=null;st.step=2;render()});bind();
+}
+function s2(){
+ const sl=slots(st.date,st.svc.min);const free=sl.filter(s=>!s.busy).length;
+ body.innerHTML=`<p class="stl">Étape 3 / 4 · ${st.svc.n}</p><h3 style="text-transform:capitalize">${fmtD(st.date)}</h3>${free?`<div class="slots">${sl.map(s=>`<button data-t="${s.t}" ${s.busy?'disabled':''} class="${st.slot===s.t?'sel':''}">${hm(s.t)}</button>`).join('')}</div><p class="note">Durée : ${dur(st.svc.min)} · créneaux barrés = déjà réservés.</p>`:'<p class="empty">Plus aucun créneau ce jour-là, choisissez une autre date.</p>'}${nav(1,1,st.slot!==null)}`;
+ body.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{st.slot=+b.dataset.t;st.step=3;render()});bind();
+}
+function s3(){
+ body.innerHTML=`<p class="stl">Étape 4 / 4</p><h3>Vos coordonnées</h3>
+ <div class="recap"><div><span>Prestation</span><b>${st.svc.n}</b></div><div><span>Date</span><b style="text-transform:capitalize">${fmtD(st.date)}</b></div><div><span>Heure</span><b>${hm(st.slot)} – ${hm(st.slot+st.svc.min)}</b></div><div><span>Tarif</span><b>${st.svc.lbl}</b></div></div>
+ <div class="fld"><label for="fN">Nom complet *</label><input id="fN" autocomplete="name" value="${esc(st.name)}"><p class="em" id="eN">Indiquez votre nom.</p></div>
+ <div class="fld"><label for="fP">Téléphone WhatsApp *</label><input id="fP" type="tel" inputmode="tel" autocomplete="tel" placeholder="+32 4xx xx xx xx" value="${esc(st.phone)}"><p class="em" id="eP">Numéro invalide (ex : +32 470 12 34 56).</p></div>
+ <div class="fld"><label for="fE">Email (optionnel)</label><input id="fE" type="email" autocomplete="email" value="${esc(st.email)}"><p class="em" id="eE">Email invalide.</p></div>
+ <div class="fld"><label for="fT">Votre projet (optionnel)</label><textarea id="fT" rows="3" placeholder="Motif, taille, emplacement…">${esc(st.note)}</textarea></div>
+ <div class="nav2"><button class="btn ghost" id="bBack">← Retour</button><button class="btn" id="bOk">✓ Confirmer le RDV</button></div>`;
+ const g=id=>document.getElementById(id);
+ g('bBack').onclick=()=>{save();st.step=2;render()};
+ function save(){st.name=g('fN').value.trim();st.phone=g('fP').value.trim();st.email=g('fE').value.trim();st.note=g('fT').value.trim()}
+ g('bOk').onclick=()=>{save();let ok=true;
+  const chk=(c,i,e)=>{g(i).classList.toggle('err',!c);g(e).classList.toggle('on',!c);if(!c)ok=false};
+  chk(st.name.length>=2,'fN','eN');
+  chk(/^\+?[0-9]{8,15}$/.test(st.phone.replace(/[\s.\-\/()]/g,'')),'fP','eP');
+  chk(!st.email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email),'fE','eE');
+  if(ok){st.step=4;render();document.getElementById('rdv').scrollIntoView({behavior:'smooth'})}else body.querySelector('.err').focus();
+ };
+}
+function waNum(p){let n=p.replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='32'+n.slice(1);return n}
+function s4(){
+ const first=st.name.split(' ')[0], when=`${fmtD(st.date)} à ${hm(st.slot)}`;
+ const msg=`Bonjour Marcelo, je souhaite confirmer mon rendez-vous :\n• ${st.svc.n} (${dur(st.svc.min)}, ${st.svc.lbl})\n• ${when}\n• Nom : ${st.name}\n• Tél : ${st.phone}${st.email?'\n• Email : '+st.email:''}${st.note?'\n• Projet : '+st.note:''}`;
+ const mail=`mailto:marcelotalamini@gmail.com?subject=${encodeURIComponent('Demande de RDV – '+st.svc.n+' – '+when)}&body=${encodeURIComponent(msg)}`;
+ const wa=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+ const remind=new Date(st.date);remind.setDate(remind.getDate()-1);
+ body.innerHTML=`<div class="center"><div class="ok-ic">✓</div><h3>Rendez-vous réservé !</h3><p class="sub" style="margin-bottom:0">Merci ${esc(first)}, votre créneau est bloqué.</p></div>
+ <div class="recap" style="margin-top:16px"><div><span>Prestation</span><b>${st.svc.n}</b></div><div><span>Quand</span><b style="text-transform:capitalize">${when}</b></div><div><span>Adresse</span><b>9 Rue Demeuse, 4052 Liège</b></div></div>
+ <div class="wa"><div class="hd"><span style="color:var(--ok)">●</span> WhatsApp → ${esc(st.phone)} · <i>aperçu automatique</i></div>
+  <div class="bub">✅ Bonjour ${esc(first)}, votre RDV « ${st.svc.n} » chez Marcelo Talamini est confirmé le ${when}.\n📍 9 Rue Demeuse, 4052 Liège<span class="t">Envoyé maintenant ✓✓</span></div>
+  <div class="bub">⏰ Rappel : on se voit demain à ${hm(st.slot)} ! Pensez à bien vous hydrater et à manger avant la séance. Répondez 1 pour confirmer, 2 pour décaler.<span class="t">Programmé le ${remind.toLocaleDateString('fr-BE')} à 18:00</span></div>
+ </div>
+ <div style="display:grid;gap:10px"><a class="btn" href="${mail}">✉️ Envoyer la demande à Marcelo</a><a class="btn ghost" href="${wa}" target="_blank" rel="noopener">Partager via WhatsApp</a><button class="btn ghost" id="bNew">Nouvelle réservation</button></div>
+ <p class="note center">Démo : la confirmation et le rappel WhatsApp sont simulés ; en production ils partent automatiquement.</p>`;
+ document.getElementById('bNew').onclick=()=>{Object.assign(st,{step:0,svc:null,date:null,slot:null,note:'',mo:0});render()};
+}
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(marcelo-talamini-1531)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

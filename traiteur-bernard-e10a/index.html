@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traiteur Bernard — Chef à domicile & Traiteur au Grau-du-Roi</title>
+<meta name="description" content="Traiteur Bernard : chef à domicile, service traiteur, buffets et cours de cuisine au Grau-du-Roi et région de Nîmes. Demande de devis en ligne.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f3a33;--g2:#2c5248;--o:#c8912f;--cream:#faf6ef;--ink:#1d1d1b;--mut:#6b6b66;--line:#e6dfd2;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;padding-bottom:70px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:"Playfair Display",serif;font-size:1.15rem;color:var(--g);display:block;line-height:1.1}
+.brand small{font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn-o{background:var(--o);color:#fff}.btn-g{background:var(--g);color:#fff}.btn-w{background:#25d366;color:#fff}
+.btn-l{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hide-m{display:none}
+.hero{position:relative;color:#fff;background:var(--g)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:64px 18px 56px}
+.hero h1{font-size:2.1rem;margin:10px 0 12px}
+.hero p{max-width:560px;opacity:.95}
+.tag{display:inline-block;background:rgba(200,145,47,.9);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+section{padding:52px 0}
+.st{text-align:center;margin-bottom:28px}.st h2{font-size:1.75rem;color:var(--g)}.st p{color:var(--mut)}
+.grid{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#e9e2d4}
+.card .c{padding:16px}
+.card h3{font-size:1.15rem;color:var(--g)}
+.card p{font-size:.9rem;color:var(--mut);margin:6px 0 10px}
+.price{font-weight:600;color:var(--o)}
+.note{font-size:.75rem;color:var(--mut);text-align:center;margin-top:14px}
+#devis{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.form{max-width:640px;margin:0 auto}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps span{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.steps span.on{background:var(--o)}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:1.25rem;color:var(--g);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--cream)}
+.opt input{accent-color:var(--o);width:18px;height:18px}
+.opt.sel{border-color:var(--o);background:#fff7e8}
+.opt b{display:block}.opt small{color:var(--mut)}
+label.f{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+input.i,select.i,textarea.i{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input.i:focus,select.i:focus,textarea.i:focus{outline:none;border-color:var(--o)}
+.i.err{border-color:#c0392b}
+.emsg{color:#c0392b;font-size:.82rem;margin-top:10px;min-height:1em}
+.row{display:grid;gap:0 12px}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slot{padding:12px;border:1.5px solid var(--line);border-radius:10px;text-align:center;cursor:pointer;background:var(--cream);font-weight:500}
+.slot.sel{border-color:var(--o);background:#fff7e8}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
+.cnt input{text-align:center;max-width:100px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.recap{background:var(--cream);border:1px dashed var(--o);border-radius:12px;padding:16px;font-size:.93rem}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.recap div:last-child{border:0}.recap span{color:var(--mut)}.recap b{text-align:right}
+.est{margin-top:12px;padding:12px;background:var(--g);color:#fff;border-radius:10px;text-align:center}
+.done{text-align:center;padding:20px 0}
+.done svg{margin-bottom:10px}
+.info{display:grid;gap:16px}
+.info .card{padding:20px}
+.info ul{list-style:none;font-size:.93rem}.info li{padding:5px 0}
+footer{background:var(--g);color:#dfe7e3;padding:28px 0;font-size:.85rem;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);z-index:30}
+.bar a{padding:10px 4px;text-align:center;font-size:.78rem;font-weight:600;color:var(--g)}
+.bar a.w{color:#128c4a}.bar a.d{background:var(--o);color:#fff}
+@media(min-width:720px){
+ .hide-m{display:inline-flex}.hero h1{font-size:3rem}.hero .wrap{padding:110px 18px 96px}
+ .grid{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(4,1fr)}
+ .opts{grid-template-columns:1fr 1fr}.info{grid-template-columns:repeat(3,1fr)}
+ body{padding-bottom:0}.bar{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a href="#" class="brand" aria-label="Traiteur Bernard">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1f3a33"/><circle cx="32" cy="32" r="27" fill="none" stroke="#c8912f" stroke-width="1.5"/><path d="M20 30c-4 0-6-3-6-6 0-4 4-7 8-6 1-4 5-6 10-6s9 2 10 6c4-1 8 2 8 6 0 3-2 6-6 6v6H20z" fill="#faf6ef"/><rect x="20" y="37" width="24" height="4" rx="1" fill="#c8912f"/><text x="32" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#faf6ef">TB</text></svg>
+  <span><b>Traiteur Bernard</b><small>Chef à domicile · Le Grau-du-Roi</small></span>
+ </a>
+ <a href="#devis" class="btn btn-o hide-m">Demander un devis</a>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <img src="http://chef-bernard.fr/images/sampledata/DiaporamaOK/LB_citron.jpg" alt="" onerror="this.onerror=function(){this.remove()};this.src='https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=70'">
+ <div class="wrap">
+  <span class="tag">Traiteur · Chef à domicile · Cours de cuisine</span>
+  <h1>Vos réceptions deviennent<br>un moment inoubliable</h1>
+  <p>Bernard fait de vos réceptions au Grau-du-Roi et dans la région de Nîmes un événement inoubliable : menus, buffets et apéritifs dînatoires préparés avec des produits de qualité.</p>
+  <div class="cta">
+   <a href="#devis" class="btn btn-o">Devis gratuit en 2 min</a>
+   <a href="tel:+33628014491" class="btn btn-l">📞 06 28 01 44 91</a>
+  </div>
+ </div>
+</section>
+
+<section id="formules"><div class="wrap">
+ <div class="st"><h2>Formules & spécialités</h2><p>Du cocktail maison au buffet chaud, chaque prestation est préparée sur mesure.</p></div>
+ <div class="grid" id="cards"></div>
+ <p class="note">Tarifs indicatifs par personne, ajustés selon le menu, le nombre de convives et le lieu — devis personnalisé gratuit.</p>
+</div></section>
+
+<section id="devis"><div class="wrap">
+ <div class="st"><h2>Réservation & demande de devis</h2><p>Sans intermédiaire, sans commission — réponse directe du chef.</p></div>
+ <div class="form" id="form">
+  <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+  <div class="step on" data-s="1"><h3>1. Quelle prestation ?</h3><div class="opts" id="opts"></div><p class="emsg" id="e1"></p></div>
+
+  <div class="step" data-s="2"><h3>2. Date, convives & créneau</h3>
+   <div class="row">
+    <div><label class="f" for="date">Date de l'événement *</label><input class="i" type="date" id="date"></div>
+    <div><label class="f" for="nb">Nombre de convives *</label>
+     <div class="cnt"><button type="button" data-d="-1" aria-label="moins">−</button><input class="i" type="number" id="nb" min="2" max="500" value="10" inputmode="numeric"><button type="button" data-d="1" aria-label="plus">+</button></div></div>
+   </div>
+   <label class="f">Créneau *</label>
+   <div class="slots" id="slots"></div>
+   <label class="f" for="occ">Occasion</label>
+   <select class="i" id="occ"><option>Repas entre amis / famille</option><option>Anniversaire</option><option>Mariage</option><option>Baptême / communion</option><option>Événement d'entreprise</option><option>Autre</option></select>
+   <p class="emsg" id="e2"></p>
+  </div>
+
+  <div class="step" data-s="3"><h3>3. Vos coordonnées</h3>
+   <div class="row">
+    <div><label class="f" for="nom">Nom *</label><input class="i" id="nom" autocomplete="name" placeholder="Votre nom"></div>
+    <div><label class="f" for="tel">Téléphone *</label><input class="i" id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+   </div>
+   <label class="f" for="mail">Email</label><input class="i" id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+   <label class="f" for="lieu">Lieu de la prestation</label><input class="i" id="lieu" placeholder="Ville / adresse (ex : Le Grau-du-Roi)">
+   <label class="f" for="msg">Précisions (allergies, menu souhaité…)</label><textarea class="i" id="msg" rows="3"></textarea>
+   <p class="emsg" id="e3"></p>
+  </div>
+
+  <div class="step" data-s="4"><h3>4. Récapitulatif</h3>
+   <div class="recap" id="recap"></div>
+   <p style="font-size:.85rem;color:var(--mut);margin-top:12px">Envoyez votre demande directement au chef : il vous confirme la disponibilité et le devis définitif.</p>
+   <div class="cta" style="margin-top:14px">
+    <a class="btn btn-w" id="wa" target="_blank" rel="noopener">💬 Envoyer sur WhatsApp</a>
+    <a class="btn btn-g" id="em">✉️ Envoyer par email</a>
+   </div>
+  </div>
+
+  <div class="step" data-s="5"><div class="done">
+   <svg width="56" height="56" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+   <h3>Demande prête à l'envoi !</h3><p style="color:var(--mut);margin:8px 0 16px">Si l'application ne s'est pas ouverte, appelez directement le 06 28 01 44 91.</p>
+   <button class="btn btn-l" id="reset">Nouvelle demande</button></div></div>
+
+  <div class="nav" id="nav"><button class="btn btn-l" id="prev" type="button">← Retour</button><button class="btn btn-o" id="next" type="button">Continuer →</button></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="st"><h2>Contact & infos pratiques</h2></div>
+ <div class="info">
+  <div class="card"><h3>📍 Adresse</h3><ul><li>12 Rue Vincent</li><li>30240 Le Grau-du-Roi</li><li>Secteur Nîmes & Camargue</li></ul></div>
+  <div class="card"><h3>🕒 Horaires</h3><ul><li>Prestations sur réservation</li><li>Demandes de devis 24h/24 en ligne</li><li>Réponse par téléphone ou WhatsApp</li></ul></div>
+  <div class="card"><h3>📞 Joindre le chef</h3><ul>
+   <li><a href="tel:+33628014491">📞 +33 6 28 01 44 91</a></li>
+   <li><a href="https://wa.me/33628014491" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+   <li><a href="mailto:bernard.cuisine@hotmail.fr">✉️ bernard.cuisine@hotmail.fr</a></li>
+   <li><a href="https://www.facebook.com/Chef-Bernard-384627811642555" target="_blank" rel="noopener">👍 Facebook</a></li></ul></div>
+ </div>
+</div></section>
+
+<footer>© 2026 Traiteur Bernard — Chef à domicile, traiteur & cours de cuisine · 12 Rue Vincent, 30240 Le Grau-du-Roi</footer>
+
+<nav class="bar"><a href="tel:+33628014491">📞<br>Appeler</a><a class="w" href="https://wa.me/33628014491" target="_blank" rel="noopener">💬<br>WhatsApp</a><a class="d" href="#devis">📝<br>Devis</a></nav>
+
+<script>
+const PHONE='33628014491',EMAIL='bernard.cuisine@hotmail.fr';
+const F=[
+ {id:'apero',n:'Apéritif dînatoire',d:'Cocktails maison, tapas, verrines et bouchées.',p:18,img:'http://chef-bernard.fr/images/Facebook.jpg',alt:'photo-1541529086526-db283c563270'},
+ {id:'chef',n:'Chef à domicile',d:'Menu entrée-plat-dessert cuisiné et servi chez vous.',p:45,img:'http://chef-bernard.fr/images/sampledata/DiaporamaOK/fromage.jpg',alt:'photo-1414235077428-338989a2e8c0'},
+ {id:'buffet',n:'Buffet froid / chaud',d:'Produits de la mer, viandes, garnitures, fromages.',p:25,img:'http://chef-bernard.fr/images/sampledata/DiaporamaOK/LB_citron.jpg',alt:'photo-1555244162-803834f70033'},
+ {id:'traiteur',n:'Service traiteur événement',d:'Mariages, baptêmes, séminaires : menu sur mesure.',p:0,img:'http://chef-bernard.fr/images/sampledata/DiaporamaOK/dessert_chocolat.jpg',alt:'photo-1464366400600-7168b8af9bc3'},
+ {id:'cours',n:'Cours de cuisine',d:'Apprenez les recettes du chef, en groupe ou en famille.',p:55,img:'http://chef-bernard.fr/images/sampledata/DiaporamaOK/dessert_coursdecuisine.jpg',alt:'photo-1556910103-1c02745aae4d'}
+];
+const SLOTS=['Midi (12h)','Après-midi','Apéritif (18h)','Soir (20h)'];
+const $=s=>document.querySelector(s);
+const fb="this.onerror=function(){this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22%3E%3Crect width=%224%22 height=%223%22 fill=%22%231f3a33%22/%3E%3C/svg%3E'};this.src='https://images.unsplash.com/";
+const priceTxt=f=>f.p?`à partir de ${f.p} € / pers.`:'Sur devis';
+$('#cards').innerHTML=F.map(f=>`<div class="card"><img loading="lazy" src="${f.img}" alt="${f.n}" onerror="${fb}${f.alt}?w=800&q=70'"><div class="c"><h3>${f.n}</h3><p>${f.d}</p><span class="price">${priceTxt(f)}</span><br><a href="#devis" class="btn btn-l" style="margin-top:12px;padding:8px 16px;font-size:.85rem" onclick="pick('${f.id}')">Choisir</a></div></div>`).join('');
+$('#opts').innerHTML=F.map(f=>`<label class="opt" data-id="${f.id}"><input type="radio" name="presta" value="${f.id}"><span><b>${f.n}</b><small>${priceTxt(f)}</small></span></label>`).join('');
+$('#slots').innerHTML=SLOTS.map(s=>`<div class="slot" role="button" tabindex="0">${s}</div>`).join('');
+
+const st={step:1,presta:null,slot:null};
+const d=new Date();d.setDate(d.getDate()+2);const minD=d.toISOString().slice(0,10);
+$('#date').min=minD;
+
+function pick(id){st.presta=id;document.querySelectorAll('.opt').forEach(o=>{const on=o.dataset.id===id;o.classList.toggle('sel',on);o.querySelector('input').checked=on});$('#e1').textContent='';}
+window.pick=pick;
+$('#opts').addEventListener('change',e=>pick(e.target.value));
+$('#slots').addEventListener('click',e=>{const t=e.target.closest('.slot');if(!t)return;st.slot=t.textContent;document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('sel',s===t));$('#e2').textContent='';});
+$('#slots').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
+document.querySelectorAll('.cnt button').forEach(b=>b.onclick=()=>{const i=$('#nb');i.value=Math.min(500,Math.max(2,(parseInt(i.value)||0)+ +b.dataset.d));});
+
+function err(id,msg,el){$(id).textContent=msg;if(el){el.classList.add('err');el.focus()}return false}
+function valid(n){
+ document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
+ if(n===1&&!st.presta)return err('#e1','Choisissez une prestation.');
+ if(n===2){
+  const dt=$('#date'),nb=$('#nb'),v=parseInt(nb.value);
+  if(!dt.value)return err('#e2','Indiquez la date de l\'événement.',dt);
+  if(dt.value<minD)return err('#e2','Merci de prévoir au moins 48h à l\'avance.',dt);
+  if(!v||v<2||v>500)return err('#e2','Nombre de convives entre 2 et 500.',nb);
+  if(!st.slot)return err('#e2','Choisissez un créneau.');
+ }
+ if(n===3){
+  const nom=$('#nom'),tel=$('#tel'),m=$('#mail');
+  if(nom.value.trim().length<2)return err('#e3','Indiquez votre nom.',nom);
+  if(!/^(\+33|0033|0)[1-9](\s?\.?-?\d{2}){4}$/.test(tel.value.trim()))return err('#e3','Numéro de téléphone invalide (ex : 06 12 34 56 78).',tel);
+  if(m.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value))return err('#e3','Adresse email invalide.',m);
+ }
+ ['#e1','#e2','#e3'].forEach(i=>$(i).textContent='');return true;
+}
+function data(){
+ const f=F.find(x=>x.id===st.presta),nb=parseInt($('#nb').value),
+  dt=new Date($('#date').value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ return {f,nb,dt,est:f.p?`≈ ${(f.p*nb).toLocaleString('fr-FR')} €`:'Sur devis',
+  rows:[['Prestation',f.n],['Date',dt],['Créneau',st.slot],['Convives',nb+' pers.'],['Occasion',$('#occ').value],['Nom',$('#nom').value.trim()],['Téléphone',$('#tel').value.trim()],['Email',$('#mail').value.trim()||'—'],['Lieu',$('#lieu').value.trim()||'—'],['Précisions',$('#msg').value.trim()||'—']]};
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function recap(){
+ const D=data();
+ $('#recap').innerHTML=D.rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="est">Estimation indicative : <b>${D.est}</b>${D.f.p?'<br><small>('+D.f.p+' € × '+D.nb+' pers., à confirmer par le chef)</small>':''}</div>`;
+ const txt=`Bonjour Bernard, voici ma demande de réservation / devis :\n\n`+D.rows.map(r=>`• ${r[0]} : ${r[1]}`).join('\n')+`\n• Estimation indicative : ${D.est}\n\nMerci de me confirmer la disponibilité.`;
+ $('#wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+ $('#em').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis — '+D.f.n+' — '+D.dt)}&body=${encodeURIComponent(txt)}`;
+}
+function show(n){
+ st.step=n;
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+ document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<Math.min(n,4)));
+ $('#prev').style.visibility=n>1&&n<5?'visible':'hidden';
+ $('#next').style.display=n<4?'':'none';
+ $('#nav').style.display=n===5?'none':'flex';
+ if(n===4)recap();
+ $('#devis').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#next').onclick=()=>{if(valid(st.step))show(st.step+1)};
+$('#prev').onclick=()=>show(st.step-1);
+['#wa','#em'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(()=>show(5),400)));
+$('#reset').onclick=()=>{st.presta=st.slot=null;document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('input[name=presta]').forEach(i=>i.checked=false);['#date','#nom','#tel','#mail','#lieu','#msg'].forEach(i=>$(i).value='');$('#nb').value=10;show(1)};
+document.querySelectorAll('.i').forEach(i=>i.addEventListener('input',()=>i.classList.remove('err')));
+show(1);window.scrollTo(0,0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(traiteur-bernard-e10a)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

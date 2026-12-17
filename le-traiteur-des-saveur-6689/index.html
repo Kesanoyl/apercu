@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Traiteur des Saveurs – À la fourchette des arènes | Traiteur à Nîmes</title>
+<meta name="description" content="Traiteur à Nîmes, 19 Rue de l'Aspic. Réservation et demande de devis en ligne : buffets, cocktails, repas de fête, plats à emporter.">
+<style>
+:root{--bg:#fbf7f1;--card:#fff;--ink:#2a1f1a;--mut:#6f625a;--pri:#8c2f1c;--pri2:#a8432c;--gold:#c99a4b;--line:#eadfd2;--ok:#1f7a4a;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:70px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-family:Georgia,serif;font-size:1.05rem;color:var(--pri);line-height:1.1}
+.brand small{font-size:.72rem;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;background:var(--pri);color:#fff}
+.btn:hover{background:var(--pri2)}
+.btn.ghost{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.wa{background:var(--wa);color:#073b1d}
+.btn.sm{padding:8px 12px;font-size:.85rem}
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#3a2219}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,10,.25),rgba(30,15,10,.85))}
+.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:36px}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;margin:8px 0 10px}
+.hero p{max-width:560px;opacity:.95}
+.tag{display:inline-block;background:var(--gold);color:#2a1f1a;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+section{padding:46px 0}
+.h2{font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--pri);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .ph{height:150px;background:#e9d9c6}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:16px}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.price{color:var(--pri);font-weight:700;margin-top:8px}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+/* booking */
+#reserver{background:#f3eadf}
+.book{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:720px;margin:0 auto;box-shadow:0 8px 30px rgba(80,40,20,.08)}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps span{flex:1;height:5px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--pri)}
+.stepT{font-size:.8rem;color:var(--mut);margin-bottom:4px}
+.step h3{font-size:1.25rem;margin-bottom:12px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.opt b{display:block}
+.opt small{color:var(--mut)}
+.opt.sel{border-color:var(--pri);background:#fbf1ec;box-shadow:0 0 0 2px rgba(140,47,28,.15)}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri)}
+.row{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
+.stepper input{text-align:center;max-width:110px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:9px 13px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.slot.sel{background:var(--pri);border-color:var(--pri);color:#fff}
+.err{color:#b3261e;font-size:.85rem;margin-top:8px;min-height:1.1em}
+.inv{border-color:#b3261e!important}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.est{background:#fbf1ec;border:1px dashed var(--pri);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:.92rem}
+.recap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
+.recap div:last-child{border:0}
+.recap span{color:var(--mut)}
+.recap b{text-align:right}
+.done{text-align:center;padding:10px 0}
+.done svg{margin-bottom:8px}
+.acts{display:grid;gap:10px;margin-top:16px}
+.hidden{display:none!important}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.info .card{padding:18px}
+.info p{margin:4px 0}
+footer{background:#2a1f1a;color:#e9dccd;padding:28px 0;font-size:.88rem}
+footer a{color:var(--gold)}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line)}
+.bar a{display:flex;flex-direction:column;align-items:center;padding:8px 2px;font-size:.72rem;font-weight:600;text-decoration:none;color:var(--ink)}
+.bar a.main{background:var(--pri);color:#fff}
+@media(min-width:800px){.bar{display:none}body{padding-bottom:0}.hero{min-height:520px}.book{padding:28px}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.nav .btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Le Traiteur des Saveurs">
+    <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#8c2f1c"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c99a4b" stroke-width="1.5"/>
+      <path d="M14 40h36M17 40a15 15 0 0 1 30 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M32 22v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 46h24" stroke="#c99a4b" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#c99a4b">TS</text>
+    </svg>
+    <span><b>Le Traiteur des Saveurs</b><small>À la fourchette des arènes · Nîmes</small></span>
+  </a>
+  <a class="btn sm" href="#reserver">Réserver / Devis</a>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="Buffet traiteur" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">TRAITEUR · NÎMES · PRÈS DES ARÈNES</span>
+    <h1>Des saveurs faites maison pour vos repas, fêtes et événements</h1>
+    <p>Buffets, cocktails, repas de famille ou d'entreprise et plats à emporter. Réservez ou demandez votre devis en 1 minute, directement, sans plateforme ni commission.</p>
+    <div class="cta">
+      <a class="btn" href="#reserver">Demander un devis / réserver</a>
+      <a class="btn ghost" href="tel:+33466674563">📞 04 66 67 45 63</a>
+    </div>
+  </div>
+</div>
+
+<section id="formules"><div class="wrap">
+  <h2 class="h2">Nos prestations</h2>
+  <p class="sub">Une cuisine généreuse, adaptée à votre nombre de convives et à votre budget.</p>
+  <div class="grid">
+    <div class="card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=70" alt="Buffet" onerror="this.remove()"></div><div class="bd"><h3>Buffet traiteur</h3><p>Entrées, plats chauds ou froids, desserts, pour vos fêtes et repas d'entreprise.</p><p class="price">Sur devis · tarif par personne</p></div></div>
+    <div class="card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=700&q=70" alt="Cocktail dînatoire" onerror="this.remove()"></div><div class="bd"><h3>Cocktail & apéritif dînatoire</h3><p>Pièces salées et sucrées pour vos inaugurations, mariages et anniversaires.</p><p class="price">Sur devis · nombre de pièces/pers.</p></div></div>
+    <div class="card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=70" alt="Repas de fête" onerror="this.remove()"></div><div class="bd"><h3>Repas de fête & mariage</h3><p>Menu servi à l'assiette, du cocktail au dessert, élaboré avec vous.</p><p class="price">Sur devis personnalisé</p></div></div>
+    <div class="card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=70" alt="Plats à emporter" onerror="this.remove()"></div><div class="bd"><h3>Plats à emporter & table</h3><p>Plats du jour cuisinés maison, à emporter ou à déguster près des arènes.</p><p class="price">Réservation en ligne</p></div></div>
+  </div>
+  <p class="note">Tarifs communiqués sur devis selon le menu choisi et le nombre de convives.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2 class="h2" style="text-align:center">Réservation & demande de devis</h2>
+  <p class="sub" style="text-align:center">4 étapes rapides · réponse directe du traiteur · 0 % de commission</p>
+  <div class="book">
+    <div class="steps" id="bar"><span></span><span></span><span></span><span></span></div>
+
+    <div class="step" data-s="1">
+      <p class="stepT">Étape 1/4</p><h3>Quelle prestation ?</h3>
+      <div class="opts" id="presta">
+        <button type="button" class="opt" data-v="Réservation de table"><b>🍽️ Réservation de table</b><small>Déjeuner ou dîner sur place</small></button>
+        <button type="button" class="opt" data-v="Commande à emporter"><b>🥡 Commande à emporter</b><small>Plats à retirer</small></button>
+        <button type="button" class="opt" data-v="Buffet traiteur"><b>🥗 Buffet traiteur</b><small>Devis événement</small></button>
+        <button type="button" class="opt" data-v="Cocktail dînatoire"><b>🥂 Cocktail dînatoire</b><small>Devis événement</small></button>
+        <button type="button" class="opt" data-v="Repas de fête / mariage"><b>💍 Repas de fête / mariage</b><small>Devis personnalisé</small></button>
+      </div>
+      <div class="err" id="e1"></div>
+    </div>
+
+    <div class="step hidden" data-s="2">
+      <p class="stepT">Étape 2/4</p><h3>Date, créneau & convives</h3>
+      <div class="row">
+        <div><label for="date">Date souhaitée *</label><input type="date" id="date"></div>
+        <div><label for="nb">Nombre de convives *</label>
+          <div class="stepper"><button type="button" id="minus" aria-label="Moins">−</button><input type="number" id="nb" min="1" max="1000" value="2" inputmode="numeric"><button type="button" id="plus" aria-label="Plus">+</button></div></div>
+      </div>
+      <label>Créneau *</label>
+      <div class="slots" id="slots"></div>
+      <div id="evtBox" class="hidden">
+        <label for="lieu">Lieu de l'événement</label><input id="lieu" placeholder="Ex : salle des fêtes, domicile, entreprise… (ville)">
+        <label for="type">Type d'événement</label>
+        <select id="type"><option value="">— Choisir —</option><option>Anniversaire</option><option>Mariage</option><option>Repas d'entreprise / séminaire</option><option>Baptême / communion</option><option>Fête de famille</option><option>Autre</option></select>
+      </div>
+      <div class="est hidden" id="est"></div>
+      <div class="err" id="e2"></div>
+    </div>
+
+    <div class="step hidden" data-s="3">
+      <p class="stepT">Étape 3/4</p><h3>Vos coordonnées</h3>
+      <label for="nom">Nom & prénom *</label><input id="nom" autocomplete="name" placeholder="Ex : Marie Dupont">
+      <div class="row">
+        <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+      </div>
+      <label for="msg">Précisions (allergies, budget, menu souhaité…)</label><textarea id="msg" rows="3"></textarea>
+      <div class="err" id="e3"></div>
+    </div>
+
+    <div class="step hidden" data-s="4">
+      <p class="stepT">Étape 4/4</p><h3>Récapitulatif</h3>
+      <div class="recap" id="recap"></div>
+      <div class="acts">
+        <a class="btn wa" id="sendWa" target="_blank" rel="noopener">💬 Envoyer par WhatsApp</a>
+        <a class="btn" id="sendMail">✉️ Envoyer par email</a>
+        <a class="btn ghost" href="tel:+33466674563">📞 Appeler pour confirmer</a>
+      </div>
+      <p class="note">Votre demande est envoyée directement au traiteur. La réservation est confirmée après sa réponse.</p>
+    </div>
+
+    <div class="step hidden" data-s="5"><div class="done">
+      <svg width="56" height="56" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1f7a4a"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <h3>Merci <span id="okName"></span> !</h3><p>Votre demande a été préparée. Le traiteur vous recontacte au plus vite.</p>
+      <button type="button" class="btn ghost" id="again" style="margin-top:14px">Nouvelle demande</button>
+    </div></div>
+
+    <div class="nav2" id="nav2">
+      <button type="button" class="btn ghost" id="prev">← Retour</button>
+      <button type="button" class="btn" id="next">Continuer →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="h2">Nous trouver</h2>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>19 Rue de l'Aspic<br>30000 Nîmes</p><p style="margin-top:10px"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=19+Rue+de+l'Aspic+30000+N%C3%AEmes">Itinéraire</a></p></div>
+    <div class="card"><h3>🕒 Horaires</h3><p>Horaires d'ouverture et de retrait : à confirmer par téléphone.</p><p>Devis événementiels : demande en ligne 7j/7, 24h/24.</p></div>
+    <div class="card"><h3>📞 Contact</h3>
+      <p><a href="tel:+33466674563">04 66 67 45 63</a></p>
+      <p><a href="mailto:alexandrebouchet.ab@gmail.com">alexandrebouchet.ab@gmail.com</a></p>
+      <p><a target="_blank" rel="noopener" href="https://www.facebook.com/TraiteurALaFourchetteDesArenes">Facebook</a></p>
+      <div class="cta" style="margin-top:10px"><a class="btn sm" href="tel:+33466674563">Appeler</a><a class="btn sm wa" target="_blank" rel="noopener" href="tel:+33466674563">WhatsApp</a><a class="btn sm ghost" href="mailto:alexandrebouchet.ab@gmail.com">Email</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b class="serif">Le Traiteur des Saveurs – À la fourchette des arènes</b><br>19 Rue de l'Aspic, 30000 Nîmes · <a href="tel:+33466674563">04 66 67 45 63</a> · <a href="https://www.facebook.com/TraiteurALaFourchetteDesArenes" target="_blank" rel="noopener">Facebook</a></p>
+  <p style="margin-top:8px;opacity:.7">© <span id="yr"></span> Le Traiteur des Saveurs. Tous droits réservés.</p>
+</div></footer>
+
+<nav class="bar">
+  <a href="tel:+33466674563">📞<span>Appeler</span></a>
+  <a href="tel:+33466674563" target="_blank" rel="noopener">💬<span>WhatsApp</span></a>
+  <a href="mailto:alexandrebouchet.ab@gmail.com">✉️<span>Email</span></a>
+  <a class="main" href="#reserver">📅<span>Réserver</span></a>
+</nav>
+
+<script>
+(function(){
+const PHONE='33466674563',MAIL='alexandrebouchet.ab@gmail.com';
+const $=id=>document.getElementById(id);
+const st={step:1,presta:'',slot:''};
+const EVT=['Buffet traiteur','Cocktail dînatoire','Repas de fête / mariage'];
+const SLOTS={table:['12h00','12h30','13h00','13h30','19h30','20h00','20h30','21h00'],emp:['11h30','12h00','12h30','18h30','19h00','19h30'],evt:['Midi','Après-midi','Soirée','Journée complète']};
+$('yr').textContent=new Date().getFullYear();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const isEvt=()=>EVT.includes(st.presta);
+
+document.querySelectorAll('#presta .opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#presta .opt').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');st.presta=b.dataset.v;st.slot='';$('e1').textContent='';
+  setTimeout(()=>go(2),150);
+});
+
+function setupStep2(){
+  const t=new Date(),d=new Date();
+  d.setDate(d.getDate()+(isEvt()?3:0));
+  $('date').min=ymd(d);
+  const mx=new Date();mx.setFullYear(t.getFullYear()+2);$('date').max=ymd(mx);
+  if($('date').value&&$('date').value<$('date').min)$('date').value='';
+  $('nb').min=isEvt()?10:1;
+  if(isEvt()&&+$('nb').value<10)$('nb').value=20;
+  if(!isEvt()&&+$('nb').value>60)$('nb').value=2;
+  $('evtBox').classList.toggle('hidden',!isEvt());
+  const list=isEvt()?SLOTS.evt:(st.presta==='Commande à emporter'?SLOTS.emp:SLOTS.table);
+  if(!list.includes(st.slot))st.slot='';
+  $('slots').innerHTML='';
+  list.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='slot'+(s===st.slot?' sel':'');b.textContent=s;
+    b.onclick=()=>{st.slot=s;document.querySelectorAll('.slot').forEach(x=>x.classList.toggle('sel',x===b));$('e2').textContent=''};$('slots').appendChild(b)});
+  est();
+}
+function est(){
+  const n=+$('nb').value||0,e=$('est');
+  if(isEvt()&&n>=10){e.classList.remove('hidden');e.innerHTML='👥 <b>'+n+' convives</b> · '+st.presta+' — devis détaillé envoyé par le traiteur selon le menu choisi.'}
+  else e.classList.add('hidden');
+}
+$('minus').onclick=()=>{$('nb').value=Math.max(+$('nb').min,(+$('nb').value||1)-1);est()};
+$('plus').onclick=()=>{$('nb').value=Math.min(1000,(+$('nb').value||0)+1);est()};
+$('nb').oninput=est;
+
+function bad(el,on){el.classList.toggle('inv',on)}
+function validate(s){
+  if(s===1){if(!st.presta){$('e1').textContent='Choisissez une prestation.';return false}return true}
+  if(s===2){
+    const dv=$('date').value,n=parseInt($('nb').value,10),mn=+$('nb').min;let m='';
+    bad($('date'),false);bad($('nb'),false);
+    if(!dv){m='Indiquez une date.';bad($('date'),true)}
+    else if(dv<$('date').min){m=isEvt()?'Pour un événement, prévoyez au moins 3 jours à l\'avance.':'La date ne peut pas être passée.';bad($('date'),true)}
+    else if(dv>$('date').max){m='Date trop lointaine.';bad($('date'),true)}
+    else if(!n||n<mn||n>1000){m='Nombre de convives : entre '+mn+' et 1000.';bad($('nb'),true)}
+    else if(!st.slot)m='Choisissez un créneau.';
+    else if(!isEvt()&&dv===ymd(new Date())&&/h/.test(st.slot)){
+      const [h,mi]=st.slot.split('h').map(Number),now=new Date();
+      if(h*60+mi<=now.getHours()*60+now.getMinutes()+30)m='Ce créneau est déjà passé ou trop proche, choisissez-en un autre.';
+    }
+    $('e2').textContent=m;return !m;
+  }
+  if(s===3){
+    const nom=$('nom').value.trim(),tel=$('tel').value.replace(/[\s.\-()]/g,''),mail=$('mail').value.trim();let m='';
+    ['nom','tel','mail'].forEach(i=>bad($(i),false));
+    if(nom.length<2){m='Indiquez votre nom.';bad($('nom'),true)}
+    else if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)&&!/^\+\d{8,15}$/.test(tel)){m='Numéro de téléphone invalide (ex : 06 12 34 56 78).';bad($('tel'),true)}
+    else if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){m='Adresse email invalide.';bad($('mail'),true)}
+    $('e3').textContent=m;return !m;
+  }
+  return true;
+}
+function data(){
+  const d=new Date($('date').value+'T12:00:00');
+  const rows=[['Prestation',st.presta],['Date',d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Créneau',st.slot],['Convives',$('nb').value]];
+  if(isEvt()){if($('type').value)rows.push(['Événement',$('type').value]);if($('lieu').value.trim())rows.push(['Lieu',$('lieu').value.trim()])}
+  rows.push(['Nom',$('nom').value.trim()],['Téléphone',$('tel').value.trim()]);
+  if($('mail').value.trim())rows.push(['Email',$('mail').value.trim()]);
+  if($('msg').value.trim())rows.push(['Précisions',$('msg').value.trim()]);
+  return rows;
+}
+function buildRecap(){
+  const rows=data(),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('recap').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+esc(String(r[1]))+'</b></div>').join('');
+  const title=isEvt()?'Demande de devis traiteur':'Demande de réservation';
+  const txt='Bonjour Le Traiteur des Saveurs,\n'+title+' :\n\n'+rows.map(r=>'• '+r[0]+' : '+r[1]).join('\n')+'\n\nMerci de me confirmer. Bonne journée !';
+  $('sendWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
+  $('sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(title+' – '+st.presta+' – '+$('nom').value.trim())+'&body='+encodeURIComponent(txt);
+}
+['sendWa','sendMail'].forEach(id=>$(id).addEventListener('click',()=>{$('okName').textContent=$('nom').value.trim().split(' ')[0];setTimeout(()=>go(5),400)}));
+
+function go(s){
+  st.step=s;
+  document.querySelectorAll('.step').forEach(x=>x.classList.toggle('hidden',+x.dataset.s!==s));
+  document.querySelectorAll('#bar span').forEach((x,i)=>x.classList.toggle('on',i<Math.min(s,4)));
+  if(s===2)setupStep2();
+  if(s===4)buildRecap();
+  $('nav2').classList.toggle('hidden',s===5);
+  $('prev').style.visibility=s===1?'hidden':'visible';
+  $('next').classList.toggle('hidden',s>=4);
+  $('next').textContent=s===3?'Voir le récapitulatif →':'Continuer →';
+  const b=document.querySelector('.book');if(b.getBoundingClientRect().top<60)b.scrollIntoView({block:'start'});
+}
+$('next').onclick=()=>{if(validate(st.step))go(st.step+1)};
+$('prev').onclick=()=>go(Math.max(1,st.step-1));
+$('again').onclick=()=>{['nom','tel','mail','msg','lieu','date'].forEach(i=>$(i).value='');$('type').value='';$('nb').value=2;st.presta='';st.slot='';document.querySelectorAll('#presta .opt').forEach(x=>x.classList.remove('sel'));go(1)};
+go(1);
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(le-traiteur-des-saveur-6689)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

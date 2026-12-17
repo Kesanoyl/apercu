@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Keble — Garage automobile à Aix-en-Provence | Devis express</title>
+<meta name="description" content="Garage Keble, 526 Avenue de l'Europe, 13760 Aix-en-Provence. Entretien, freinage, distribution, pneus, diagnostic. Devis express en ligne et sur WhatsApp.">
+<style>
+:root{--bg:#0d1117;--card:#161c26;--line:#263040;--txt:#e8edf4;--mut:#9aa6b8;--acc:#f5a524;--acc2:#e8891a;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand b{font-size:1.15rem}.brand small{display:block;font-size:.7rem;color:var(--mut);font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.95rem;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.b-acc{background:var(--acc);color:#111}.b-wa{background:var(--ok);color:#06210f}.b-gh{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.nav .btn{padding:9px 14px;font-size:.85rem}
+.hide-m{display:none}
+.hero{position:relative;padding:42px 0 36px;overflow:hidden;background:linear-gradient(135deg,#1a2230,#0d1117)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(245,165,36,.14);color:var(--acc);border:1px solid rgba(245,165,36,.35);padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+h1{font-size:2rem;line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#c9d2de;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.cta .btn{flex:1 1 160px;padding:15px}
+.addr{font-size:.9rem;color:var(--mut)}
+section{padding:48px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.svc{display:flex;gap:12px;align-items:flex-start}
+.svc i{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(245,165,36,.12);display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+.svc h3{font-size:1rem}.svc p{font-size:.88rem;color:var(--mut)}
+/* devis */
+#devis{background:#10151e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1117;color:var(--txt);font-size:1rem;font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.err{border-color:var(--red)!important}
+.emsg{color:var(--red);font-size:.8rem;margin-top:4px;display:none}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts input{display:none}
+.opts label{margin:0;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.82rem;font-weight:600;background:#0d1117}
+.opts input:checked+label{border-color:var(--acc);background:rgba(245,165,36,.12);color:var(--acc)}
+.res{position:sticky;top:80px;align-self:start}
+.price{font-size:2.1rem;font-weight:800;color:var(--acc);margin:6px 0}
+.rl{display:flex;justify-content:space-between;font-size:.88rem;padding:7px 0;border-bottom:1px dashed var(--line);gap:10px}
+.rl span:first-child{color:var(--mut)}
+.rl span:last-child{text-align:right}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.acts{display:grid;gap:8px;margin-top:16px}
+.ok{display:none;margin-top:12px;padding:12px;border-radius:10px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);font-size:.88rem}
+.hidden{display:none}
+.gar .card h3{font-size:1rem;margin-bottom:4px;color:var(--acc)}
+.gar .card p{font-size:.88rem;color:var(--mut)}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zone span{padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;background:var(--card)}
+.ph{border-radius:14px;overflow:hidden;min-height:200px;background:linear-gradient(135deg,#263040,#161c26)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ct a{color:var(--acc)}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(13,17,23,.97);border-top:1px solid var(--line);z-index:30}
+.bar .btn{padding:12px 6px;font-size:.85rem}
+@media(min-width:760px){
+ h1{font-size:2.8rem}.hero{padding:80px 0 70px}
+ .hide-m{display:inline-flex}
+ .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+ .calc{grid-template-columns:1.3fr 1fr}
+ .bar{display:none}body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Garage Keble">
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+   <rect x="1" y="1" width="46" height="46" rx="11" fill="#161c26" stroke="#f5a524" stroke-width="2"/>
+   <path d="M15 12v24M15 24l12-12M19 21l10 15" stroke="#e8edf4" stroke-width="4" stroke-linecap="round" fill="none"/>
+   <circle cx="34" cy="15" r="5" fill="none" stroke="#f5a524" stroke-width="2.5"/>
+   <path d="M34 20v6" stroke="#f5a524" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <span><b>GARAGE KEBLE</b><small>Aix-en-Provence</small></span>
+ </a>
+ <div style="display:flex;gap:8px">
+  <a class="btn b-gh hide-m" href="#devis">Devis express</a>
+  <a class="btn b-acc" href="tel:+33442506535">📞 04 42 50 65 35</a>
+ </div>
+</div></header>
+
+<section class="hero">
+ <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">🔧 Garage automobile · Aix-en-Provence</span>
+  <h1>Votre voiture entre de <span>bonnes mains</span>.<br>Devis clair en 30 secondes.</h1>
+  <p>Entretien, freinage, distribution, pneus, diagnostic : estimez le prix de votre intervention en ligne et envoyez votre demande directement au garage par WhatsApp ou téléphone.</p>
+  <div class="cta">
+   <a class="btn b-acc" href="tel:+33442506535">📞 Appel d'urgence</a>
+   <a class="btn b-wa" id="waTop" target="_blank" rel="noopener">💬 WhatsApp</a>
+   <a class="btn b-gh" href="#devis">🧮 Calculer mon devis</a>
+  </div>
+  <p class="addr">📍 526 Avenue de l'Europe, 13760 Aix-en-Provence</p>
+ </div>
+</section>
+
+<section id="devis"><div class="wrap">
+ <h2>🧮 Devis express</h2>
+ <p class="sub">Choisissez votre intervention : la fourchette s'affiche instantanément. Devis gratuit et sans engagement.</p>
+ <div class="calc">
+  <form class="card" id="f" novalidate>
+   <label for="svc">1. Type d'intervention *</label>
+   <select id="svc"></select>
+   <div class="emsg" id="e-svc">Choisissez une intervention.</div>
+
+   <div id="qtyBox" class="hidden">
+    <label for="qty" id="qtyLbl">Quantité</label>
+    <select id="qty"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select>
+   </div>
+
+   <label>2. Type de véhicule</label>
+   <div class="opts">
+    <input type="radio" name="veh" id="v1" value="1" checked><label for="v1">Citadine</label>
+    <input type="radio" name="veh" id="v2" value="1.2"><label for="v2">Berline / SUV</label>
+    <input type="radio" name="veh" id="v3" value="1.35"><label for="v3">Utilitaire</label>
+   </div>
+
+   <label>3. Délai souhaité</label>
+   <div class="opts">
+    <input type="radio" name="urg" id="u1" value="0" checked><label for="u1">Sous 1 semaine</label>
+    <input type="radio" name="urg" id="u2" value="1"><label for="u2">Sous 48 h</label>
+    <input type="radio" name="urg" id="u3" value="2"><label for="u3">🚨 Urgent</label>
+   </div>
+
+   <label for="car">4. Marque / modèle / année *</label>
+   <input id="car" placeholder="Ex : Peugeot 208 1.2 PureTech 2019" autocomplete="off">
+   <div class="emsg" id="e-car">Indiquez votre véhicule (3 caractères min.).</div>
+
+   <label for="nm">5. Votre nom *</label>
+   <input id="nm" placeholder="Prénom Nom" autocomplete="name">
+   <div class="emsg" id="e-nm">Indiquez votre nom.</div>
+
+   <label for="tl">Votre téléphone (pour être rappelé)</label>
+   <input id="tl" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+   <div class="emsg" id="e-tl">Numéro invalide (10 chiffres, ex : 06 12 34 56 78).</div>
+
+   <label for="msg">Précisions (symptômes, bruit, voyant…)</label>
+   <textarea id="msg" rows="3" placeholder="Ex : bruit de grincement au freinage à l'avant"></textarea>
+  </form>
+
+  <div class="card res" aria-live="polite">
+   <div style="font-size:.85rem;color:var(--mut)">Estimation indicative TTC</div>
+   <div class="price" id="price">—</div>
+   <div class="rl"><span>Intervention</span><span id="rSvc">—</span></div>
+   <div class="rl"><span>Véhicule</span><span id="rVeh">—</span></div>
+   <div class="rl"><span>Délai</span><span id="rUrg">—</span></div>
+   <div class="rl"><span>Durée estimée</span><span id="rDur">—</span></div>
+   <div class="acts">
+    <button class="btn b-wa" id="sendWa" type="button">💬 Envoyer ma demande sur WhatsApp</button>
+    <button class="btn b-acc" id="sendMail" type="button">✉️ Envoyer par email</button>
+    <a class="btn b-gh" href="tel:+33442506535">📞 Appeler le 04 42 50 65 35</a>
+   </div>
+   <div class="ok" id="ok">✅ Demande prête ! Votre récapitulatif s'est ouvert dans l'application choisie : il ne reste qu'à appuyer sur « Envoyer ».</div>
+   <p class="note">Fourchette indicative pièces + main-d'œuvre, à confirmer après examen du véhicule. Aucun travail n'est réalisé sans votre accord sur le devis définitif.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Toutes marques, véhicules particuliers et utilitaires légers.</p>
+ <div class="grid g2" id="svcList"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap grid g2">
+ <div class="ph"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1000&q=70" alt="Mécanicien au travail dans un atelier" loading="lazy" onerror="this.remove()"></div>
+ <div>
+  <h2>Zone desservie</h2>
+  <p class="sub" style="margin-bottom:8px">Garage situé au 526 Avenue de l'Europe, 13760 Aix-en-Provence. Nous accueillons les automobilistes d'Aix-en-Provence et des communes alentour.</p>
+  <div class="zone"><span>📍 Aix-en-Provence</span><span>Pays d'Aix</span><span>Communes voisines</span></div>
+  <a class="btn b-gh" style="margin-top:18px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=526+Avenue+de+l'Europe+13760+Aix-en-Provence">🗺️ Itinéraire Google Maps</a>
+ </div>
+</div></section>
+
+<section class="gar" style="padding-top:0"><div class="wrap">
+ <h2>Nos engagements</h2>
+ <p class="sub">Un garage de proximité, transparent et réactif.</p>
+ <div class="grid g4">
+  <div class="card"><h3>💶 Devis gratuit</h3><p>Estimation en ligne immédiate, devis détaillé avant toute intervention.</p></div>
+  <div class="card"><h3>🤝 Accord préalable</h3><p>Aucun travail supplémentaire sans votre validation.</p></div>
+  <div class="card"><h3>⚡ Réactivité</h3><p>Réponse rapide par téléphone ou WhatsApp, prise en charge des urgences.</p></div>
+  <div class="card"><h3>🔍 Transparence</h3><p>Explications claires et pièces remplacées présentées sur demande.</p></div>
+ </div>
+</div></section>
+
+<section class="ct" style="padding-top:0"><div class="wrap">
+ <div class="card">
+  <h2>Contact</h2>
+  <p style="margin-top:8px">📍 526 Avenue de l'Europe, 13760 Aix-en-Provence<br>
+  📞 <a href="tel:+33442506535">+33 4 42 50 65 35</a><br>
+  ✉️ <a href="mailto:garage@fitzailoauto.fr">garage@fitzailoauto.fr</a></p>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Garage Keble · 526 Avenue de l'Europe, 13760 Aix-en-Provence · +33 4 42 50 65 35</footer>
+
+<nav class="bar">
+ <a class="btn b-acc" href="tel:+33442506535">📞 Appeler</a>
+ <a class="btn b-wa" id="waBar" target="_blank" rel="noopener">💬 WhatsApp</a>
+ <a class="btn b-gh" href="#devis">🧮 Devis</a>
+</nav>
+
+<script>
+const WA="33442506535",MAIL="garage@fitzailoauto.fr";
+// [nom, min, max, durée, icône, description, quantité?]
+const S={
+ vidange:["Vidange + filtres",89,159,"1 h","🛢️","Huile adaptée constructeur, filtre à huile, contrôle des niveaux."],
+ revision:["Révision complète",159,299,"2 h","📋","Selon préconisations constructeur, carnet tamponné."],
+ plaquettes:["Plaquettes de frein (essieu)",89,169,"1 h","🛑","Remplacement des plaquettes et contrôle du système de freinage."],
+ disques:["Disques + plaquettes (essieu)",189,349,"1 h 30","⚙️","Disques et plaquettes neufs, purge si nécessaire."],
+ distribution:["Kit distribution + pompe à eau",450,890,"4 h à 1 j","⛓️","Courroie, galets, pompe à eau et liquide de refroidissement."],
+ embrayage:["Embrayage",590,1190,"1 j","🔩","Kit embrayage complet, volant moteur contrôlé."],
+ pneus:["Pneus (montage + équilibrage)",65,160,"30 min","🛞","Fourniture, montage, équilibrage. Prix par pneu.",1],
+ diag:["Diagnostic électronique",49,79,"45 min","💻","Lecture des codes défaut, recherche de panne, voyants."],
+ clim:["Recharge climatisation",69,119,"1 h","❄️","Contrôle d'étanchéité et recharge du gaz."],
+ batterie:["Batterie",110,220,"30 min","🔋","Test de charge, fourniture et pose d'une batterie neuve."],
+ amort:["Amortisseurs (paire)",220,450,"2 h","🚗","Remplacement par paire, contrôle de la géométrie."],
+ ct:["Pré-contrôle technique",39,59,"45 min","✅","Vérification des points de contrôle et remise en conformité."]
+};
+const VEH={"1":"Citadine","1.2":"Berline / SUV","1.35":"Utilitaire"};
+const URG=[["Sous 1 semaine",0],["Sous 48 h",0],["🚨 Urgent (aujourd'hui)",25]];
+const $=id=>document.getElementById(id);
+const sel=$("svc");
+sel.innerHTML='<option value="">— Sélectionner —</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")+'<option value="autre">Autre / je ne sais pas</option>';
+$("svcList").innerHTML=Object.values(S).map(v=>`<div class="card svc"><i>${v[4]}</i><div><h3>${v[0]}</h3><p>${v[5]}</p></div></div>`).join("");
+$("yr").textContent=new Date().getFullYear();
+const waBase="https://wa.me/"+WA+"?text="+encodeURIComponent("Bonjour Garage Keble, je souhaite un devis pour mon véhicule.");
+$("waTop").href=waBase;$("waBar").href=waBase;
+
+const r5=n=>Math.round(n/5)*5;
+let cur=null;
+function calc(){
+ const k=sel.value,veh=document.querySelector('[name=veh]:checked').value,u=+document.querySelector('[name=urg]:checked').value;
+ const q=S[k]&&S[k][6]?+$("qty").value:1;
+ $("qtyBox").classList.toggle("hidden",!(S[k]&&S[k][6]));
+ $("rVeh").textContent=VEH[veh];$("rUrg").textContent=URG[u][0];
+ if(!k){$("price").textContent="—";$("rSvc").textContent="—";$("rDur").textContent="—";cur=null;return}
+ if(k==="autre"){$("price").textContent="Sur diagnostic";$("rSvc").textContent="Autre / à préciser";$("rDur").textContent="À définir";cur={svc:"Autre / à préciser (diagnostic)",price:"à définir après diagnostic"};return}
+ const s=S[k],m=+veh,sup=URG[u][1];
+ const lo=r5(s[1]*m*q+sup),hi=r5(s[2]*m*q+sup);
+ const name=s[0]+(q>1?` ×${q}`:"");
+ $("price").textContent=`${lo} € – ${hi} €`;$("rSvc").textContent=name;$("rDur").textContent=s[3];
+ cur={svc:name,price:`${lo} € – ${hi} € TTC`};
+}
+document.querySelectorAll("#f select,#f input[type=radio]").forEach(e=>e.addEventListener("change",calc));
+calc();
+
+function setErr(id,bad){$(id).classList.toggle("err",bad);$("e-"+id).style.display=bad?"block":"none";return bad}
+function valid(){
+ const tl=$("tl").value.replace(/[\s.\-]/g,"");
+ let b=0;
+ b+=setErr("svc",!sel.value);
+ b+=setErr("car",$("car").value.trim().length<3);
+ b+=setErr("nm",$("nm").value.trim().length<2);
+ b+=setErr("tl",tl!==""&&!/^(0[1-9]\d{8}|\+33[1-9]\d{8})$/.test(tl));
+ if(b){const f=document.querySelector(".err");f&&f.focus();}
+ return !b;
+}
+["car","nm","tl"].forEach(id=>$(id).addEventListener("input",()=>{if($(id).classList.contains("err"))valid()}));
+function recap(){
+ const u=+document.querySelector('[name=urg]:checked').value,veh=document.querySelector('[name=veh]:checked').value;
+ const L=["Bonjour Garage Keble,","Je souhaite un devis :","",
+  "🔧 Intervention : "+cur.svc,
+  "🚗 Véhicule : "+$("car").value.trim()+" ("+VEH[veh]+")",
+  "⏱️ Délai : "+URG[u][0],
+  "💶 Estimation en ligne : "+cur.price,
+  "👤 Nom : "+$("nm").value.trim()];
+ if($("tl").value.trim())L.push("📞 Tél : "+$("tl").value.trim());
+ if($("msg").value.trim())L.push("📝 Précisions : "+$("msg").value.trim());
+ L.push("","Merci de me confirmer le devis et une disponibilité.");
+ return L.join("\n");
+}
+function send(type){
+ calc();
+ if(!valid()||!cur)return;
+ const t=recap();
+ if(type==="wa")window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");
+ else location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis — "+cur.svc)+"&body="+encodeURIComponent(t);
+ $("ok").style.display="block";
+}
+$("sendWa").onclick=()=>send("wa");
+$("sendMail").onclick=()=>send("mail");
+sel.addEventListener("change",()=>{if(sel.classList.contains("err"))setErr("svc",!sel.value)});
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-keble-0496)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

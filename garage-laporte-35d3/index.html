@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Laporte – Garage auto à Balma (Toulouse) | Devis express</title>
+<meta name="description" content="Garage Laporte, Route de Mons 31130 Balma. Entretien, freins, pneus, diagnostic, distribution. Devis express en ligne et contact direct.">
+<style>
+:root{--bg:#0f1720;--bg2:#16212d;--card:#1c2a38;--line:#2a3b4d;--txt:#e9eef3;--mut:#9fb0c2;--acc:#f2a516;--acc2:#e08a00;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(15,23,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:1.05rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:.95rem;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn-acc{background:var(--acc);color:#111}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{padding:10px 14px;font-size:.88rem}
+.hide-s{display:none}
+.hero{position:relative;padding:48px 0 40px;background:linear-gradient(180deg,rgba(15,23,32,.55),var(--bg)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70") center/cover,linear-gradient(135deg,#1c2a38,#0f1720)}
+.tag{display:inline-block;background:rgba(242,165,22,.15);color:var(--acc);border:1px solid rgba(242,165,22,.4);padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+h1{font-size:2rem;line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#cfd9e3;max-width:560px}
+.cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:.88rem}
+.facts span::before{content:"✓ ";color:var(--acc);font-weight:700}
+section{padding:46px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:1.02rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card p{color:var(--mut);font-size:.9rem}
+.ico{width:36px;height:36px;border-radius:9px;background:rgba(242,165,22,.14);display:grid;place-items:center;color:var(--acc);flex:none}
+.ico svg{width:20px;height:20px}
+/* calculateur */
+#devis{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;gap:18px}
+label.l{display:block;font-weight:600;font-size:.9rem;margin:14px 0 7px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.88rem;cursor:pointer;text-align:center;min-height:100%}
+.opt input:checked+span{border-color:var(--acc);background:rgba(242,165,22,.12);color:#fff;box-shadow:0 0 0 1px var(--acc) inset}
+.opt input:focus-visible+span{outline:2px solid var(--acc)}
+input.f,select.f,textarea.f{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1rem;font-family:inherit}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--acc)}
+.f.err{border-color:var(--red)}
+.emsg{color:#ff8a8d;font-size:.8rem;margin-top:4px;display:none}
+.emsg.on{display:block}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.3rem;cursor:pointer}
+.qty output{min-width:40px;text-align:center;font-weight:700;font-size:1.1rem}
+.qty small{color:var(--mut)}
+.res{position:sticky;top:80px;align-self:start;background:linear-gradient(160deg,#223447,#182634);border:1px solid var(--acc);border-radius:16px;padding:20px}
+.price{font-size:2rem;font-weight:800;color:var(--acc);margin:4px 0}
+.res ul{list-style:none;margin:12px 0;font-size:.88rem;color:#cfd9e3}
+.res li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.res li b{color:#fff;text-align:right}
+.note{font-size:.76rem;color:var(--mut);margin-top:10px}
+.actions{display:grid;gap:8px;margin-top:14px}
+.ok{display:none;background:rgba(37,211,102,.12);border:1px solid var(--ok);color:#bff5d3;padding:10px;border-radius:10px;font-size:.85rem;margin-top:10px}
+.ok.on{display:block}
+.zone{display:flex;flex-wrap:wrap;gap:8px}
+.zone span{background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:.85rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.photos div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#223447,#16212d)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.contact a.card{display:flex;align-items:center;gap:12px}
+.contact a.card b{display:block}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:.82rem;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.bar .btn{padding:12px 6px;font-size:.85rem}
+@media(min-width:760px){
+ body{padding-bottom:0}.bar{display:none}.hide-s{display:inline-flex}
+ h1{font-size:2.8rem}.hero{padding:90px 0 70px}
+ .cta{flex-direction:row}
+ .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+ .calc{grid-template-columns:1.4fr 1fr;gap:28px}
+ .opts.o3{grid-template-columns:repeat(3,1fr)}
+ .photos{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Garage Laporte">
+  <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+   <rect x="1" y="1" width="46" height="46" rx="11" fill="#16212d" stroke="#f2a516" stroke-width="2"/>
+   <path d="M24 9l2.2 3.4 4-.9.9 4 3.4 2.2-2.2 3.4 2.2 3.4-3.4 2.2-.9 4-4-.9L24 33l-2.2-3.4-4 .9-.9-4-3.4-2.2 2.2-3.4-2.2-3.4 3.4-2.2.9-4 4 .9z" fill="none" stroke="#f2a516" stroke-width="1.6" opacity=".55"/>
+   <text x="24" y="26.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="12" fill="#fff">GL</text>
+   <rect x="12" y="37" width="24" height="3" rx="1.5" fill="#f2a516"/>
+  </svg>
+  <span><b>GARAGE LAPORTE</b><small>Balma · Toulouse</small></span>
+ </a>
+ <div style="display:flex;gap:8px">
+  <a class="btn btn-ghost hide-s" href="#devis">Devis express</a>
+  <a class="btn btn-acc" href="tel:+33561245151"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>05 61 24 51 51</a>
+ </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <span class="tag">Garage auto · Route de Mons, Balma</span>
+ <h1>Votre garage de confiance<br>à <span>Balma & Toulouse Est</span></h1>
+ <p>Entretien, freinage, pneus, diagnostic, distribution… Obtenez une estimation de votre réparation en 30 secondes, puis envoyez votre demande directement au garage.</p>
+ <div class="cta">
+  <a class="btn btn-acc" href="#devis">⚡ Estimer ma réparation</a>
+  <a class="btn btn-wa" id="waTop" href="tel:+33561245151" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+  <a class="btn btn-ghost" href="tel:+33561245151">📞 Appel urgent</a>
+ </div>
+ <div class="facts"><span>Devis clair avant intervention</span><span>Toutes marques</span><span>Route de Mons 31130 Balma</span></div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+ <h2>Devis express en ligne</h2>
+ <p class="sub">Choisissez l'intervention : la fourchette s'affiche instantanément. Envoyez ensuite votre demande en 1 clic.</p>
+ <form class="calc" id="calc" novalidate>
+  <div>
+   <label class="l">1. Type d'intervention</label>
+   <div class="opts o3" id="svc"></div>
+   <label class="l">2. Votre véhicule</label>
+   <div class="opts o3">
+    <label class="opt"><input type="radio" name="veh" value="1" data-n="Citadine" checked><span>🚗 Citadine</span></label>
+    <label class="opt"><input type="radio" name="veh" value="1.2" data-n="Berline / SUV"><span>🚙 Berline / SUV</span></label>
+    <label class="opt"><input type="radio" name="veh" value="1.35" data-n="Utilitaire"><span>🚐 Utilitaire</span></label>
+   </div>
+   <div id="qtyBox">
+    <label class="l" id="qtyLbl">3. Quantité</label>
+    <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Plus">+</button><small id="qUnit"></small></div>
+   </div>
+   <label class="l">4. Délai souhaité</label>
+   <div class="opts o3">
+    <label class="opt"><input type="radio" name="urg" value="0" data-n="Sous 1 semaine" checked><span>📅 Sous 1 semaine</span></label>
+    <label class="opt"><input type="radio" name="urg" value="0.1" data-n="Sous 48 h"><span>⏱ Sous 48 h</span></label>
+    <label class="opt"><input type="radio" name="urg" value="0.2" data-n="Urgent (véhicule immobilisé)"><span>🚨 Urgent</span></label>
+   </div>
+   <label class="l" for="nom">5. Vos coordonnées</label>
+   <div class="grid g2">
+    <div><input class="f" id="nom" placeholder="Nom *" autocomplete="name"><div class="emsg" id="e-nom">Indiquez votre nom.</div></div>
+    <div><input class="f" id="tel" type="tel" placeholder="Téléphone * (06…)" autocomplete="tel" inputmode="tel"><div class="emsg" id="e-tel">Numéro invalide (ex : 06 12 34 56 78).</div></div>
+    <div><input class="f" id="mod" placeholder="Marque / modèle (ex : Clio 4)"></div>
+    <div><input class="f" id="imm" placeholder="Immatriculation (optionnel)" style="text-transform:uppercase"></div>
+   </div>
+   <textarea class="f" id="msg" rows="3" placeholder="Décrivez le problème (bruit, voyant, kilométrage…)" style="margin-top:10px"></textarea>
+  </div>
+  <aside class="res" aria-live="polite">
+   <div style="color:var(--mut);font-size:.85rem">Estimation indicative</div>
+   <div class="price" id="price">—</div>
+   <ul>
+    <li>Intervention <b id="rSvc">—</b></li>
+    <li>Véhicule <b id="rVeh">—</b></li>
+    <li id="rQtyLi">Quantité <b id="rQty">—</b></li>
+    <li>Délai <b id="rUrg">—</b></li>
+    <li>Durée estimée <b id="rDur">—</b></li>
+   </ul>
+   <div class="actions">
+    <button class="btn btn-wa" type="submit" data-via="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>Envoyer sur WhatsApp</button>
+    <button class="btn btn-ghost" type="submit" data-via="mail">✉️ Envoyer par email</button>
+    <a class="btn btn-acc" href="tel:+33561245151">📞 Appeler le 05 61 24 51 51</a>
+   </div>
+   <div class="ok" id="ok"></div>
+   <p class="note">Fourchette indicative TTC (pièces + main-d'œuvre), à confirmer par le garage après diagnostic. Aucun engagement.</p>
+  </aside>
+ </form>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Mécanique générale et entretien toutes marques.</p>
+ <div class="grid g3" id="svcList"></div>
+ <div class="photos">
+  <div><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=60" alt="Mécanicien au travail" loading="lazy" onerror="this.remove()"></div>
+  <div><img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=700&q=60" alt="Entretien moteur" loading="lazy" onerror="this.remove()"></div>
+  <div class="hide-s" style="display:block"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=60" alt="Atelier garage" loading="lazy" onerror="this.remove()"></div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <h2>Nos engagements</h2>
+ <p class="sub">La transparence avant tout.</p>
+ <div class="grid g3">
+  <div class="card"><h3><span class="ico">📝</span>Devis avant travaux</h3><p>Aucune intervention sans votre accord sur un devis clair et détaillé.</p></div>
+  <div class="card"><h3><span class="ico">🔧</span>Pièces de qualité</h3><p>Pièces adaptées à votre véhicule, remplacement uniquement si nécessaire.</p></div>
+  <div class="card"><h3><span class="ico">📞</span>Réponse rapide</h3><p>Votre demande arrive directement au garage : rappel pour fixer un rendez-vous.</p></div>
+ </div>
+ <h2 style="margin-top:36px">Zone desservie</h2>
+ <p class="sub">Garage situé Route de Mons, 31130 Balma — à quelques minutes de Toulouse Est.</p>
+ <div class="zone"><span>Balma</span><span>Toulouse</span><span>L'Union</span><span>Quint-Fonsegrives</span><span>Saint-Orens</span><span>Mons</span><span>Flourens</span><span>Pin-Balma</span><span>Saint-Jean</span><span>Montrabé</span></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="sub">Garage Laporte · Route de Mons 31130 Balma</p>
+ <div class="grid g3">
+  <a class="card" href="tel:+33561245151"><span class="ico">📞</span><span><b>+33 5 61 24 51 51</b><small style="color:var(--mut)">Appel direct</small></span></a>
+  <a class="card" href="mailto:garage.laporte.31130@orange.fr"><span class="ico">✉️</span><span><b style="word-break:break-all">garage.laporte.31130@orange.fr</b><small style="color:var(--mut)">Email</small></span></a>
+  <a class="card" href="https://www.google.com/maps/search/?api=1&query=Garage+Laporte+Route+de+Mons+31130+Balma" target="_blank" rel="noopener"><span class="ico">📍</span><span><b>Route de Mons, 31130 Balma</b><small style="color:var(--mut)">Itinéraire Google Maps</small></span></a>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Garage Laporte — Route de Mons 31130 Balma · +33 5 61 24 51 51<br>Maquette de démonstration · Tarifs affichés à titre indicatif</footer>
+
+<nav class="bar">
+ <a class="btn btn-acc" href="tel:+33561245151">📞 Appeler</a>
+ <a class="btn btn-wa" href="tel:+33561245151" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn btn-ghost" href="#devis">⚡ Devis</a>
+</nav>
+
+<script>
+const PHONE="33561245151",EMAIL="garage.laporte.31130@orange.fr";
+// [id, libellé, emoji, prix min, prix max, unité qté (null = pas de qté), qté max, durée, description]
+const S=[
+ ["vid","Vidange + filtres","🛢️",89,159,null,1,"1 h","Huile, filtre à huile, contrôle des niveaux et points de sécurité."],
+ ["rev","Révision constructeur","📋",159,289,null,1,"2 h","Entretien selon le carnet, maintien de la garantie constructeur."],
+ ["frein","Freins (plaquettes/disques)","🛑",110,260,"essieu(x)",2,"1 h 30 / essieu","Plaquettes, disques, liquide de frein, diagnostic freinage."],
+ ["pneu","Pneus (montage + équilibrage)","🛞",75,160,"pneu(s)",4,"15 min / pneu","Fourniture, montage, équilibrage, géométrie sur demande."],
+ ["diag","Diagnostic électronique","💻",49,89,null,1,"45 min","Lecture des codes défaut, voyant moteur, recherche de panne."],
+ ["distri","Kit de distribution","⚙️",390,790,null,1,"4 à 6 h","Courroie, galets, pompe à eau selon préconisations."],
+ ["embr","Embrayage","🔩",590,1150,null,1,"5 à 8 h","Kit embrayage, butée, volant moteur si nécessaire."],
+ ["clim","Recharge climatisation","❄️",79,139,null,1,"1 h","Recharge gaz, contrôle d'étanchéité, désinfection."],
+ ["batt","Batterie / démarrage","🔋",110,230,null,1,"30 min","Test, remplacement batterie, contrôle alternateur/démarreur."]
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n/5)*5+" €";
+let svc=S[0],qty=1;
+
+// rendu options + liste services
+$("svc").innerHTML=S.map((s,i)=>`<label class="opt"><input type="radio" name="svc" value="${i}" ${i?"":"checked"}><span>${s[2]} ${s[1]}</span></label>`).join("");
+$("svcList").innerHTML=S.map(s=>`<div class="card"><h3><span class="ico">${s[2]}</span>${s[1]}</h3><p>${s[8]}</p><p style="margin-top:6px;color:var(--acc);font-weight:600;font-size:.85rem">À partir de ${s[3]} €</p></div>`).join("");
+
+function sel(name){return document.querySelector(`input[name="${name}"]:checked`)}
+function calc(){
+ svc=S[+sel("svc").value];
+ const v=sel("veh"),u=sel("urg");
+ const hasQ=!!svc[5];
+ if(!hasQ)qty=1; else qty=Math.min(Math.max(qty,1),svc[6]);
+ $("qtyBox").style.display=hasQ?"":"none";
+ $("rQtyLi").style.display=hasQ?"":"none";
+ $("qv").textContent=qty;$("qUnit").textContent=hasQ?svc[5]+" (max "+svc[6]+")":"";
+ const k=(+v.value)*(1+ +u.value)*qty;
+ const min=svc[3]*k,max=svc[4]*k;
+ $("price").textContent=fmt(min)+" – "+fmt(max);
+ $("rSvc").textContent=svc[1];$("rVeh").textContent=v.dataset.n;
+ $("rQty").textContent=qty+" "+(svc[5]||"");$("rUrg").textContent=u.dataset.n;$("rDur").textContent=svc[7];
+ return {min,max,veh:v.dataset.n,urg:u.dataset.n};
+}
+$("qm").onclick=()=>{qty--;calc()};
+$("qp").onclick=()=>{qty++;calc()};
+$("calc").addEventListener("change",calc);
+
+function normTel(t){const d=t.replace(/[^\d+]/g,"").replace(/^\+33/,"0").replace(/^0033/,"0");return /^0[1-9]\d{8}$/.test(d)?d:null}
+function check(){
+ let ok=true;
+ const n=$("nom"),t=$("tel");
+ const vn=n.value.trim().length>=2, vt=!!normTel(t.value);
+ n.classList.toggle("err",!vn);$("e-nom").classList.toggle("on",!vn);
+ t.classList.toggle("err",!vt);$("e-tel").classList.toggle("on",!vt);
+ if(!vn||!vt){ok=false;(vn?t:n).focus()}
+ return ok;
+}
+["nom","tel"].forEach(id=>$(id).addEventListener("input",e=>{e.target.classList.remove("err");$("e-"+id).classList.remove("on")}));
+
+$("calc").addEventListener("submit",e=>{
+ e.preventDefault();
+ const via=(e.submitter&&e.submitter.dataset.via)||"wa";
+ if(!check())return;
+ const r=calc(),tel=normTel($("tel").value).replace(/(\d{2})(?=\d)/g,"$1 ");
+ const lines=[
+  "Bonjour Garage Laporte, je souhaite un devis :",
+  "• Intervention : "+svc[1]+(svc[5]?" ("+qty+" "+svc[5]+")":""),
+  "• Véhicule : "+r.veh+($("mod").value.trim()?" – "+$("mod").value.trim():"")+($("imm").value.trim()?" – "+$("imm").value.trim().toUpperCase():""),
+  "• Délai : "+r.urg,
+  "• Estimation en ligne : "+fmt(r.min)+" – "+fmt(r.max),
+  $("msg").value.trim()?"• Détails : "+$("msg").value.trim():"",
+  "Nom : "+$("nom").value.trim()+" – Tél : "+tel
+ ].filter(Boolean).join("\n");
+ const txt=encodeURIComponent(lines);
+ if(via==="mail"){
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de devis – "+svc[1])+"&body="+txt;
+ }else{
+  window.open("https://wa.me/"+PHONE+"?text="+txt,"_blank","noopener");
+ }
+ const ok=$("ok");ok.textContent="✅ Demande prête ! Validez l'envoi dans "+(via==="mail"?"votre messagerie":"WhatsApp")+". Le garage vous recontacte au "+tel+".";ok.classList.add("on");
+});
+$("yr").textContent=new Date().getFullYear();
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-laporte-35d3)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

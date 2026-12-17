@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yseal Coiffure Bordeaux – Prendre RDV en ligne 24/7</title>
+<meta name="description" content="Yseal, salon de coiffure à Bordeaux. Réservez votre rendez-vous en ligne 24h/24 avec confirmation et rappel WhatsApp.">
+<style>
+:root{--ink:#1d1d22;--soft:#6b6f78;--line:#e6e8ec;--bg:#faf8f7;--rose:#f78da7;--rose2:#e86b8b;--grey:#abb8c3;--ok:#1f9d55;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:30px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;background:var(--rose2);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.wa{background:#25d366}
+.hero{position:relative;color:#fff;background:#2a2a30}
+.hero img{width:100%;height:440px;object-fit:cover;opacity:.55}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 18px;max-width:1040px;margin:auto}
+.hero small{letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:12px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:8px 0 10px;font-family:Georgia,serif;font-weight:400}
+.hero p{max-width:520px;opacity:.92;margin-bottom:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.badges span{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:999px}
+section{padding:48px 0}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4.5vw,32px);margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:22px}
+.note{font-size:12.5px;color:var(--soft);background:#fff3f6;border:1px dashed var(--rose);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+.menu{display:grid;gap:10px}
+.menu .it{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.it b{display:block}.it em{font-style:normal;color:var(--soft);font-size:13px}
+.price{font-weight:700;white-space:nowrap}
+/* booking */
+#rdv{background:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:var(--soft);font-weight:600;border-bottom:3px solid transparent}
+.steps div.on{color:var(--rose2);border-color:var(--rose2)}
+.steps div.done{color:var(--ok)}
+.pane{padding:18px;display:none}.pane.on{display:block}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;font:inherit;color:inherit}
+.opt.sel{border-color:var(--rose2);background:#fff3f6}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;text-transform:capitalize}
+.cal-h button{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dn{font-size:11px;color:var(--soft);font-weight:700;padding:4px 0}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.cal button:disabled{color:#c9ccd2;background:#f6f6f7;cursor:not-allowed;text-decoration:line-through}
+.cal button.sel{background:var(--rose2);color:#fff;border-color:var(--rose2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:8px}
+.slots button{padding:11px 0;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.slots button:disabled{color:#c9ccd2;text-decoration:line-through;cursor:not-allowed}
+.slots button.sel{background:var(--rose2);color:#fff;border-color:var(--rose2)}
+.lbl{font-weight:700;margin:16px 0 6px;font-size:14px}
+input,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin-bottom:4px}
+input.err{border-color:#cf2e2e}
+.errm{color:#cf2e2e;font-size:12.5px;min-height:16px;margin-bottom:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--line);background:#fcfcfd}
+.recap{background:var(--bg);border-radius:12px;padding:14px;font-size:14.5px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.recap div:last-child{border:0}
+.wa-box{background:#e5ddd5;border-radius:12px;padding:14px;margin-top:14px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;margin:0 0 8px auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble small{display:block;text-align:right;color:#6b6f78;font-size:11px}
+.okc{text-align:center;padding:8px 0 4px}
+.okc .ic{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;display:grid;place-items:center;margin:0 auto 8px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery img{border-radius:var(--r);height:220px;width:100%;object-fit:cover;background:#ddd}
+.contact{display:grid;gap:12px}
+.ci{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ci b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+footer{background:var(--ink);color:#bbb;text-align:center;padding:24px 18px 90px;font-size:13px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.sticky .btn{flex:1;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media(min-width:800px){.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start}.contact{grid-template-columns:1fr 1fr}.sticky{display:none}footer{padding-bottom:24px}.gallery img{height:300px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Yseal">
+    <img src="https://ysealcoiffure.com/wp-content/uploads/2025/04/yseal_logo_blanc.png" alt="Yseal" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
+  </a>
+  <a class="btn" href="#rdv" style="padding:9px 16px;font-size:14px">Prendre RDV</a>
+</div></header>
+<template id="svglogo"><svg width="120" height="32" viewBox="0 0 120 32" aria-label="Yseal"><g fill="none" stroke="#f78da7" stroke-width="2"><circle cx="8" cy="22" r="5"/><circle cx="22" cy="22" r="5"/><path d="M11 18 26 3M19 18 4 3"/></g><text x="36" y="23" fill="#fff" font-family="Georgia,serif" font-size="20" letter-spacing="3">YSEAL</text></svg></template>
+
+<div class="hero" id="top">
+  <img src="https://ysealcoiffure.com/wp-content/uploads/2025/12/MG_8006_S-768x512.jpg" alt="Salon Yseal" onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=70';this.onerror=function(){this.style.display='none'}">
+  <div class="txt">
+    <small>Yseal · Bordeaux</small>
+    <h1>Plus qu’un rendez-vous,<br>vivez l’expérience.</h1>
+    <p>Des professionnels engagés au service de votre beauté. Réservez en ligne en 1 minute, 24h/24 — confirmation et rappel WhatsApp automatiques.</p>
+    <div><a class="btn" href="#rdv">Réserver maintenant</a></div>
+    <div class="badges"><span>✓ Réservation 24/7</span><span>✓ Rappel WhatsApp</span><span>✓ Coiffeurs formés à l’excellence</span></div>
+  </div>
+</div>
+
+<section id="rdv"><div class="wrap grid2">
+  <div>
+    <h2>Prendre rendez-vous</h2>
+    <p class="sub">Choisissez votre prestation, votre date et votre créneau. Vous recevez une confirmation immédiate puis un rappel la veille sur WhatsApp — fini les oublis.</p>
+    <div class="note">Démo : prestations, tarifs, durées et créneaux sont indicatifs et seront remplacés par ceux du salon.</div>
+  </div>
+  <div class="card">
+    <div class="steps" id="steps"><div>1. Prestation</div><div>2. Date</div><div>3. Créneau</div><div>4. Coordonnées</div></div>
+    <div class="pane" id="p0"><div id="svcList"></div></div>
+    <div class="pane" id="p1">
+      <div class="cal-h"><button type="button" id="prev" aria-label="Mois précédent">‹</button><span id="mLbl"></span><button type="button" id="next" aria-label="Mois suivant">›</button></div>
+      <div class="cal" id="cal"></div>
+      <p style="font-size:12.5px;color:var(--soft);margin-top:8px">Jours barrés : salon fermé (dimanche & lundi en démo) ou date passée.</p>
+    </div>
+    <div class="pane" id="p2"><div id="dayLbl" style="font-weight:700"></div><div class="slots" id="slots"></div></div>
+    <div class="pane" id="p3">
+      <div class="lbl">Prénom et nom *</div><input id="fName" autocomplete="name" placeholder="Ex : Camille Martin"><div class="errm" id="eName"></div>
+      <div class="lbl">Téléphone mobile (WhatsApp) *</div><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="errm" id="eTel"></div>
+      <div class="lbl">Remarque (facultatif)</div><textarea id="fNote" rows="2" placeholder="Longueur, couleur souhaitée…"></textarea>
+      <div class="recap" id="recap" style="margin-top:12px"></div>
+    </div>
+    <div class="pane" id="p4"></div>
+    <div class="nav" id="nav"><button class="btn ghost" id="back" type="button">← Retour</button><button class="btn" id="go" type="button">Continuer →</button></div>
+  </div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+  <h2>Prestations & tarifs</h2>
+  <p class="sub">Consultation personnalisée incluse : un moment d’écoute et de diagnostic avant chaque prestation.</p>
+  <div class="note">Tarifs et durées indicatifs (démo) — à remplacer par la grille officielle du salon.</div>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>L’expérience Yseal</h2>
+  <p class="sub">Accueil chaleureux, prestations sur-mesure et environnement apaisant. Expérience, confort et transparence sont nos valeurs.</p>
+  <div class="gallery">
+    <img src="https://ysealcoiffure.com/wp-content/uploads/2025/12/MG_8151_S-768x512.jpg" alt="Coiffure Yseal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=70';this.onerror=function(){this.style.visibility='hidden'}">
+    <img src="https://ysealcoiffure.com/wp-content/uploads/2026/01/screen_salon.png" alt="Salon Yseal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=70';this.onerror=function(){this.style.visibility='hidden'}">
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">Yseal Coiffure — Bordeaux</p>
+  <div class="contact">
+    <div class="ci"><b>Adresse</b>L'Aquitaine, 33560 Bordeaux</div>
+    <div class="ci"><b>Téléphone / WhatsApp</b><a href="tel:+33557994414">+33 5 57 99 44 14</a></div>
+    <div class="ci"><b>Email</b><a href="mailto:nathalie@davidandson.fr">nathalie@davidandson.fr</a></div>
+    <div class="ci"><b>Horaires</b>À confirmer auprès du salon par téléphone</div>
+    <div class="ci"><b>Réseaux</b><a href="https://www.instagram.com/ysealgroup" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/ysealcoiffure" target="_blank" rel="noopener">Facebook</a></div>
+    <div class="ci"><b>Site actuel</b><a href="https://ysealcoiffure.com/" target="_blank" rel="noopener">ysealcoiffure.com</a></div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Yseal · Bordeaux — Maquette de démonstration</footer>
+<div class="sticky"><a class="btn ghost" style="background:#fff" href="tel:+33557994414">📞 Appeler</a><a class="btn" href="#rdv">📅 Réserver</a></div>
+
+<script>
+const SALON_WA='33557994414';
+const SVC=[
+ {n:'Coupe femme + brushing',d:60,p:55,c:'Femme'},
+ {n:'Brushing',d:30,p:30,c:'Femme'},
+ {n:'Couleur + coupe + brushing',d:120,p:95,c:'Couleur'},
+ {n:'Balayage / mèches',d:150,p:120,c:'Couleur'},
+ {n:'Soin profond',d:30,p:25,c:'Soin'},
+ {n:'Coupe homme',d:30,p:28,c:'Homme'},
+ {n:'Coupe + taille de barbe',d:45,p:38,c:'Homme'},
+ {n:'Coupe enfant (-12 ans)',d:30,p:20,c:'Enfant'}
+];
+const S={step:0,svc:null,date:null,slot:null,m:new Date(new Date().getFullYear(),new Date().getMonth(),1)};
+const $=id=>document.getElementById(id);
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const dur=m=>m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min';
+$('yr').textContent=new Date().getFullYear();
+
+$('menu').innerHTML=SVC.map(s=>`<div class="it"><div><b>${s.n}</b><em>${s.c} · ${dur(s.d)}</em></div><span class="price">${s.p} €</span></div>`).join('');
+function renderSvc(){
+ $('svcList').innerHTML=SVC.map((s,i)=>`<button type="button" class="opt${S.svc===i?' sel':''}" data-i="${i}"><span><b>${s.n}</b><br><em style="font-style:normal;color:var(--soft);font-size:13px">⏱ ${dur(s.d)}</em></span><span class="price">${s.p} €</span></button>`).join('');
+ $('svcList').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.svc=+b.dataset.i;S.slot=null;renderSvc();ui()});
+}
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const closed=d=>d.getDay()===0||d.getDay()===1;
+function renderCal(){
+ const y=S.m.getFullYear(),mo=S.m.getMonth();
+ $('mLbl').textContent=S.m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const t=today(),max=new Date(t);max.setDate(max.getDate()+60);
+ $('prev').disabled=y===t.getFullYear()&&mo===t.getMonth();
+ $('next').disabled=new Date(y,mo+1,1)>max;
+ let h=['L','M','M','J','V','S','D'].map(x=>`<div class="dn">${x}</div>`).join('');
+ const off=(new Date(y,mo,1).getDay()+6)%7;h+='<div></div>'.repeat(off);
+ const n=new Date(y,mo+1,0).getDate();
+ for(let i=1;i<=n;i++){const d=new Date(y,mo,i);const dis=d<t||d>max||closed(d)||!daySlots(d).some(s=>s.free);
+  const sel=S.date&&d.getTime()===S.date.getTime();
+  h+=`<button type="button" data-d="${i}" ${dis?'disabled':''} class="${sel?'sel':''}" aria-label="${fmtD(d)}">${i}</button>`}
+ $('cal').innerHTML=h;
+ $('cal').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{S.date=new Date(y,mo,+b.dataset.d);S.slot=null;renderCal();ui()});
+}
+$('prev').onclick=()=>{S.m=new Date(S.m.getFullYear(),S.m.getMonth()-1,1);renderCal()};
+$('next').onclick=()=>{S.m=new Date(S.m.getFullYear(),S.m.getMonth()+1,1);renderCal()};
+function daySlots(d){
+ // démo : ouverture 9h-19h (samedi 9h-17h), créneaux de 30 min, occupation pseudo-aléatoire stable
+ const svc=SVC[S.svc]||{d:30};const end=(d.getDay()===6?17:19)*60;const out=[];
+ const now=new Date();const isToday=d.getTime()===today().getTime();
+ for(let m=540;m+svc.d<=end;m+=30){
+  const seed=(d.getDate()*31+d.getMonth()*7+m)%11;
+  let free=seed>3;
+  if(isToday&&m<=now.getHours()*60+now.getMinutes()+60)free=false;
+  out.push({m,free,l:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')});
+ }
+ return out;
+}
+function renderSlots(){
+ if(!S.date)return;
+ $('dayLbl').textContent='Créneaux disponibles · '+fmtD(S.date);
+ const sl=daySlots(S.date);
+ $('slots').innerHTML=sl.map(s=>`<button type="button" ${s.free?'':'disabled'} class="${S.slot===s.l?'sel':''}" data-l="${s.l}">${s.l}</button>`).join('');
+ $('slots').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{S.slot=b.dataset.l;renderSlots();ui()});
+}
+function recapHTML(){const s=SVC[S.svc];return `<div><span>Prestation</span><b>${s.n}</b></div><div><span>Durée</span><b>${dur(s.d)}</b></div><div><span>Date</span><b style="text-transform:capitalize">${fmtD(S.date)}</b></div><div><span>Heure</span><b>${S.slot}</b></div><div><span>Tarif</span><b>${s.p} €</b></div><div><span>Lieu</span><b>Yseal · Bordeaux</b></div>`}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function telOK(v){const d=v.replace(/[\s.\-()]/g,'');return /^(?:\+33|0033|0)[67]\d{8}$/.test(d)||/^\+\d{9,15}$/.test(d)}
+function validate(){
+ const n=$('fName').value.trim(),t=$('fTel').value.trim();let ok=true;
+ if(n.length<2){$('eName').textContent='Merci d’indiquer votre nom.';$('fName').classList.add('err');ok=false}else{$('eName').textContent='';$('fName').classList.remove('err')}
+ if(!telOK(t)){$('eTel').textContent='Numéro mobile invalide (ex : 06 12 34 56 78).';$('fTel').classList.add('err');ok=false}else{$('eTel').textContent='';$('fTel').classList.remove('err')}
+ return ok;
+}
+function confirmPane(){
+ const s=SVC[S.svc],n=esc($('fName').value.trim()),first=n.split(' ')[0],note=$('fNote').value.trim();
+ const ref='YS-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ const veille=new Date(S.date);veille.setDate(veille.getDate()-1);
+ const msg=`Bonjour, je souhaite confirmer mon RDV chez Yseal :\n• ${s.n} (${dur(s.d)}, ${s.p} €)\n• ${fmtD(S.date)} à ${S.slot}\n• Nom : ${$('fName').value.trim()}\n• Tél : ${$('fTel').value.trim()}${note?'\n• Remarque : '+note:''}\nRéf. ${ref}`;
+ $('p4').innerHTML=`<div class="okc"><div class="ic">✓</div><h3>Rendez-vous confirmé !</h3><p style="color:var(--soft);font-size:14px">Merci ${first}, votre réservation est enregistrée · Réf. <b>${ref}</b></p></div>
+ <div class="recap" style="margin-top:12px">${recapHTML()}</div>
+ <div class="wa-box"><div style="font-size:12px;font-weight:700;color:#075e54;margin-bottom:8px">💬 Messages WhatsApp automatiques (simulation)</div>
+ <div class="bubble">✅ Bonjour ${first}, votre RDV chez Yseal est confirmé : ${s.n}, ${fmtD(S.date)} à ${S.slot}. À très vite !<small>Maintenant</small></div>
+ <div class="bubble">⏰ Rappel : demain ${S.slot}, ${s.n} chez Yseal. Répondez 1 pour confirmer, 2 pour déplacer.<small>Prévu le ${veille.toLocaleDateString('fr-FR')} à 18:00</small></div>
+ <div class="bubble">⭐ Merci pour votre visite ${first} ! Un avis Google nous aiderait beaucoup 🙏<small>Envoyé 2h après la séance</small></div></div>
+ <a class="btn wa" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/${SALON_WA}?text=${encodeURIComponent(msg)}">Envoyer au salon sur WhatsApp</a>
+ <a class="btn ghost" style="width:100%;margin-top:8px" href="tel:+33557994414">📞 Appeler le salon</a>
+ <button class="btn ghost" style="width:100%;margin-top:8px" type="button" id="again">Nouvelle réservation</button>`;
+ $('again').onclick=()=>{Object.assign(S,{step:0,svc:null,date:null,slot:null});['fName','fTel','fNote'].forEach(i=>$(i).value='');renderSvc();ui()};
+}
+function canGo(){return [S.svc!==null,!!S.date,!!S.slot,true][S.step]}
+function ui(){
+ document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i===S.step));
+ document.querySelectorAll('#steps div').forEach((d,i)=>{d.className=i===S.step?'on':(i<S.step?'done':'')});
+ $('nav').style.display=S.step===4?'none':'flex';
+ $('back').style.visibility=S.step===0?'hidden':'visible';
+ $('go').textContent=S.step===3?'Confirmer le RDV ✓':'Continuer →';
+ $('go').disabled=!canGo();
+ if(S.step===1)renderCal();
+ if(S.step===2)renderSlots();
+ if(S.step===3)$('recap').innerHTML=recapHTML();
+}
+$('go').onclick=()=>{
+ if(!canGo())return;
+ if(S.step===3){if(!validate())return;confirmPane()}
+ if(S.step===1&&S.date){S.m=new Date(S.date.getFullYear(),S.date.getMonth(),1)}
+ S.step++;ui();$('rdv').scrollIntoView({behavior:'smooth'});
+};
+$('back').onclick=()=>{if(S.step>0){S.step--;ui()}};
+['fName','fTel'].forEach(i=>$(i).addEventListener('blur',()=>{if($(i).value)validate()}));
+renderSvc();ui();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(yseal-f1e1)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie RS &amp; Frères — Carrossier à Aix-en-Provence | Devis express</title>
+<meta name="description" content="Carrosserie RS & Frères, 33 Impasse Henri Becquerel 13880 Aix-en-Provence. Réparation carrosserie, débosselage, peinture, pare-chocs. Estimation de devis instantanée.">
+<style>
+:root{--bg:#0f1216;--card:#181d23;--line:#2a313a;--txt:#eef1f4;--mut:#9aa5b1;--acc:#e63b2e;--acc2:#ff6a3d;--ok:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,18,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{display:block;font-size:1.02rem;letter-spacing:.3px}
+.brand small{display:block;color:var(--mut);font-size:.72rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+.btn-red{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-wa{background:var(--ok);color:#06301a}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:10px 14px;font-size:.88rem}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:54px 18px 46px}
+.tag{display:inline-block;background:rgba(230,59,46,.15);color:#ff8a7a;border:1px solid rgba(230,59,46,.4);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin:14px 0 12px}
+h1 span{color:var(--acc2)}
+.lead{color:#cfd6dd;max-width:560px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 200px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:.88rem}
+section{padding:52px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.calc{display:grid;gap:18px}
+@media(min-width:860px){.calc{grid-template-columns:1.3fr 1fr}}
+.step{margin-bottom:20px}
+.step>label,.lbl{display:block;font-weight:700;margin-bottom:10px;font-size:.95rem}
+.lbl em{color:var(--acc2);font-style:normal}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:1px solid var(--line);border-radius:10px;padding:11px 10px;font-size:.88rem;cursor:pointer;background:#12161b;height:100%}
+.opt span small{display:block;color:var(--mut);font-size:.74rem}
+.opt input:checked+span{border-color:var(--acc2);background:rgba(255,106,61,.12)}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#12161b;color:var(--txt);font-size:1.3rem;cursor:pointer}
+.qty output{min-width:40px;text-align:center;font-size:1.2rem;font-weight:700}
+input[type=text],input[type=tel],textarea{width:100%;background:#12161b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:1rem;font-family:inherit}
+input.err,textarea.err{border-color:var(--acc)}
+.errmsg{color:#ff8a7a;font-size:.8rem;margin-top:4px;min-height:1em}
+.row2{display:grid;gap:10px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.result{position:sticky;top:80px;align-self:start}
+.price{font-size:2.2rem;font-weight:800;color:var(--acc2);margin:6px 0}
+.price.empty{font-size:1.1rem;color:var(--mut);font-weight:600}
+.recap{list-style:none;border-top:1px solid var(--line);margin:14px 0;padding-top:12px;font-size:.9rem}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#cfd6dd}
+.recap li b{text-align:right}
+.note{font-size:.76rem;color:var(--mut);margin-top:10px}
+.actions{display:grid;gap:8px;margin-top:14px}
+.done{display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);color:#9ff0bf;border-radius:10px;padding:10px;font-size:.85rem;margin-top:10px}
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc h3{font-size:1.02rem;margin:8px 0 4px}
+.svc p{color:var(--mut);font-size:.9rem}
+.ico{width:42px;height:42px;border-radius:10px;background:rgba(230,59,46,.14);display:grid;place-items:center;color:var(--acc2)}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.ph{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#1d232b,#2a1414);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.zone span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.85rem;background:#12161b}
+.alt{background:#12161b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact p{margin:6px 0;color:#cfd6dd}
+footer{padding:26px 0;color:var(--mut);font-size:.8rem;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(15,18,22,.97);border-top:1px solid var(--line)}
+.sticky .btn{padding:12px 6px;font-size:.85rem}
+@media(min-width:860px){.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:520px){.nav .hide-s{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Carrosserie RS & Frères">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63b2e"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs>
+      <path d="M32 3 57 12v20c0 15-11 25-25 29C18 57 7 47 7 32V12z" fill="url(#g)"/>
+      <path d="M14 40c2-6 6-9 11-10l5-5h10l7 6c3 0 5 2 5 5v4z" fill="#0f1216" opacity=".85"/>
+      <circle cx="22" cy="41" r="3.5" fill="#fff"/><circle cx="43" cy="41" r="3.5" fill="#fff"/>
+      <text x="32" y="22" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="14" fill="#fff">RS</text>
+    </svg>
+    <div><b>Carrosserie RS &amp; Frères</b><small>Carrossier · Aix-en-Provence</small></div>
+  </a>
+  <a class="btn btn-red" href="tel:+33442874702">📞 <span class="hide-s">04 42 87 47 02</span><span style="display:none" class="show-s"></span></a>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 33 Impasse Henri Becquerel · 13880 Aix-en-Provence</span>
+    <h1>Votre carrosserie remise à neuf,<br><span>devis estimé en 30 secondes.</span></h1>
+    <p class="lead">Rayure, bosse, pare-chocs, peinture ou choc plus important : Carrosserie RS &amp; Frères vous donne une fourchette de prix immédiate et vous rappelle pour un devis précis et gratuit.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="tel:+33442874702">📞 Appeler maintenant</a>
+      <a class="btn btn-wa" href="tel:+33442874702" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-ghost" href="#devis">🧮 Estimer mon devis</a>
+    </div>
+    <div class="trust"><span>✔ Devis gratuit</span><span>✔ Prix annoncé avant travaux</span><span>✔ Réponse rapide</span></div>
+  </div>
+</section>
+
+<section id="devis"><div class="wrap">
+  <h2>Calculateur de devis express</h2>
+  <p class="sub">3 choix, une estimation instantanée, et votre demande part directement chez nous.</p>
+  <div class="calc">
+    <form class="card" id="f" novalidate>
+      <div class="step"><span class="lbl">1. Type d'intervention <em>*</em></span>
+        <div class="opts" id="svc"></div>
+        <div class="errmsg" id="e-svc"></div>
+      </div>
+      <div class="step"><span class="lbl">2. Type de véhicule</span>
+        <div class="opts" id="veh"></div>
+      </div>
+      <div class="step"><span class="lbl">3. Nombre d'éléments concernés</span>
+        <div class="qty"><button type="button" id="minus" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="plus" aria-label="Plus">+</button><small style="color:var(--mut)">porte, aile, capot, pare-chocs…</small></div>
+      </div>
+      <div class="step"><span class="lbl">4. Délai souhaité</span>
+        <div class="opts" id="urg"></div>
+      </div>
+      <div class="step"><span class="lbl">5. Vos coordonnées</span>
+        <div class="row2">
+          <div><input type="text" id="nom" placeholder="Votre nom *" autocomplete="name"><div class="errmsg" id="e-nom"></div></div>
+          <div><input type="tel" id="tel" placeholder="Votre téléphone *" autocomplete="tel" inputmode="tel"><div class="errmsg" id="e-tel"></div></div>
+        </div>
+        <input type="text" id="vehm" placeholder="Marque / modèle (ex : Peugeot 208)" style="margin-top:2px">
+        <textarea id="msg" rows="2" placeholder="Précisions (optionnel)" style="margin-top:10px"></textarea>
+        <label class="opt" style="display:block;margin-top:10px"><input type="checkbox" id="assur"><span>🛡️ Sinistre pris en charge par mon assurance</span></label>
+      </div>
+    </form>
+
+    <aside class="card result" aria-live="polite">
+      <div style="color:var(--mut);font-size:.85rem">Estimation indicative</div>
+      <div class="price empty" id="price">Choisissez une intervention</div>
+      <ul class="recap" id="recap"></ul>
+      <div class="actions">
+        <button class="btn btn-wa" id="sendWa" type="button">💬 Envoyer ma demande sur WhatsApp</button>
+        <button class="btn btn-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+        <a class="btn btn-red" href="tel:+33442874702">📞 Appeler le 04 42 87 47 02</a>
+      </div>
+      <div class="done" id="done">✅ Demande prête ! Votre application s'ouvre avec le récapitulatif pré-rempli — il ne reste qu'à appuyer sur Envoyer.</div>
+      <p class="note">Fourchette indicative TTC, hors pièces spécifiques. Le prix définitif est confirmé gratuitement après examen du véhicule.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Tous travaux de carrosserie et peinture, véhicules particuliers et utilitaires.</p>
+  <div class="grid3" id="svcList"></div>
+  <div class="photos">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=70" alt="Peinture carrosserie en cabine" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1632823469850-1b7b1e8b7d3a?auto=format&fit=crop&w=800&q=70" alt="Réparation carrosserie en atelier" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70" alt="Véhicule remis à neuf" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid3">
+  <div class="card">
+    <h2 style="font-size:1.3rem">Nos engagements</h2>
+    <ul style="list-style:none;margin-top:10px;display:grid;gap:8px;color:#cfd6dd">
+      <li>✔ Devis gratuit et détaillé avant toute intervention</li>
+      <li>✔ Aucun travail supplémentaire sans votre accord</li>
+      <li>✔ Accompagnement dans vos démarches d'assurance</li>
+      <li>✔ Travail soigné, contrôle final avec vous</li>
+      <li>✔ Délai annoncé et respecté</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2 style="font-size:1.3rem">Zone desservie</h2>
+    <p style="color:var(--mut)">Atelier à Aix-en-Provence (13880), clients d'Aix et du pays aixois :</p>
+    <div class="zone"><span>Aix-en-Provence</span><span>Les Milles</span><span>Luynes</span><span>Gardanne</span><span>Venelles</span><span>Éguilles</span><span>Bouc-Bel-Air</span><span>Meyreuil</span></div>
+  </div>
+  <div class="card contact">
+    <h2 style="font-size:1.3rem">Contact</h2>
+    <p>📍 33 Impasse Henri Becquerel<br>13880 Aix-en-Provence</p>
+    <p>📞 <a href="tel:+33442874702"><b>+33 4 42 87 47 02</b></a></p>
+    <p>✉️ <a href="mailto:carrosserie.rsetfreres@orange.fr">carrosserie.rsetfreres@orange.fr</a></p>
+    <a class="btn btn-ghost" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=33+Impasse+Henri+Becquerel+13880+Aix-en-Provence">🗺️ Itinéraire</a>
+  </div>
+</div></section>
+
+<footer>© <span id="y"></span> Carrosserie RS &amp; Frères — 33 Impasse Henri Becquerel 13880 Aix-en-Provence · Maquette de démonstration</footer>
+
+<nav class="sticky">
+  <a class="btn btn-red" href="tel:+33442874702">📞 Appel</a>
+  <a class="btn btn-wa" href="tel:+33442874702" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost" href="#devis">🧮 Devis</a>
+</nav>
+
+<script>
+const PHONE='33442874702',MAIL='carrosserie.rsetfreres@orange.fr';
+const SVC=[
+ {id:'rayure',n:'Rayure / retouche',d:'Rayures légères, éclats, polish',min:80,max:200,i:'✨'},
+ {id:'bosse',n:'Débosselage',d:'Bosses, impacts de grêle, petits chocs',min:120,max:350,i:'🔨'},
+ {id:'pc',n:'Pare-chocs',d:'Réparation ou remplacement + peinture',min:250,max:650,i:'🚗'},
+ {id:'peinture',n:'Peinture élément',d:'Peinture complète d\'un élément',min:280,max:550,i:'🎨'},
+ {id:'choc',n:'Choc important',d:'Redressage, remplacement d\'éléments',min:800,max:2500,i:'💥'},
+ {id:'optique',n:'Phare / rétroviseur',d:'Remplacement optique, rétro, vitre',min:120,max:450,i:'💡'}
+];
+const VEH=[{id:'cit',n:'Citadine',k:1},{id:'ber',n:'Berline / SUV',k:1.15},{id:'uti',n:'Utilitaire / 4x4',k:1.3}];
+const URG=[{id:'std',n:'Standard',d:'Sous 1–2 semaines',k:1},{id:'rap',n:'Rapide',d:'Cette semaine',k:1.1},{id:'urg',n:'Urgent',d:'Au plus vite',k:1.2}];
+const $=s=>document.getElementById(s);
+const st={svc:null,veh:'cit',urg:'std',q:1};
+function opts(el,list,name,def){
+ $(el).innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id===def?'checked':''}><span>${o.i?o.i+' ':''}${o.n}${o.d?`<small>${o.d}</small>`:''}</span></label>`).join('');
+ $(el).addEventListener('change',e=>{st[name]=e.target.value;if(name==='svc')$('e-svc').textContent='';calc()});
+}
+opts('svc',SVC,'svc',null);opts('veh',VEH,'veh','cit');opts('urg',URG,'urg','std');
+$('svcList').innerHTML=SVC.map(s=>`<div class="card svc"><div class="ico">${s.i}</div><h3>${s.n}</h3><p>${s.d}. À partir de ${s.min} €.</p></div>`).join('');
+$('minus').onclick=()=>{if(st.q>1){st.q--;calc()}};
+$('plus').onclick=()=>{if(st.q<8){st.q++;calc()}};
+const fmt=n=>n.toLocaleString('fr-FR')+' €';
+const r10=n=>Math.round(n/10)*10;
+function est(){
+ const s=SVC.find(x=>x.id===st.svc);if(!s)return null;
+ const v=VEH.find(x=>x.id===st.veh),u=URG.find(x=>x.id===st.urg);
+ const qf=st.q===1?1:1+(st.q-1)*0.8; // dégressif à partir du 2e élément
+ return {s,v,u,min:r10(s.min*v.k*u.k*qf),max:r10(s.max*v.k*u.k*qf)};
+}
+function calc(){
+ $('q').textContent=st.q;
+ const e=est();
+ if(!e){$('price').className='price empty';$('price').textContent='Choisissez une intervention';$('recap').innerHTML='';return}
+ $('price').className='price';$('price').textContent=fmt(e.min)+' – '+fmt(e.max);
+ $('recap').innerHTML=[['Intervention',e.s.n],['Véhicule',e.v.n],['Éléments',st.q],['Délai',e.u.n+' ('+e.u.d+')'],['Assurance',$('assur').checked?'Oui':'Non']].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+}
+$('assur').onchange=calc;
+function validate(){
+ let ok=true;
+ const set=(id,msg)=>{$('e-'+id).textContent=msg;if(id!=='svc')$(id).classList.toggle('err',!!msg);if(msg)ok=false};
+ set('svc',st.svc?'':'Veuillez choisir une intervention.');
+ set('nom',$('nom').value.trim().length>=2?'':'Indiquez votre nom.');
+ const t=$('tel').value.replace(/[\s.\-()]/g,'');
+ set('tel',/^(\+33|0033|0)[1-9]\d{8}$/.test(t)||/^\+\d{9,14}$/.test(t)?'':'Numéro de téléphone invalide.');
+ if(!ok){const first=document.querySelector('.errmsg:not(:empty)');first&&first.parentElement.scrollIntoView({behavior:'smooth',block:'center'})}
+ return ok;
+}
+['nom','tel'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('err');$('e-'+id).textContent=''}));
+function message(){
+ const e=est();
+ return ['Bonjour Carrosserie RS & Frères, voici ma demande de devis :','',
+ '• Intervention : '+e.s.n,'• Véhicule : '+e.v.n+($('vehm').value.trim()?' – '+$('vehm').value.trim():''),
+ '• Nombre d\'éléments : '+st.q,'• Délai : '+e.u.n+' ('+e.u.d+')','• Prise en charge assurance : '+($('assur').checked?'Oui':'Non'),
+ '• Estimation en ligne : '+fmt(e.min)+' – '+fmt(e.max),
+ $('msg').value.trim()?'• Précisions : '+$('msg').value.trim():'','',
+ 'Nom : '+$('nom').value.trim(),'Téléphone : '+$('tel').value.trim(),'','Merci de me recontacter.'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+}
+function sent(){$('done').style.display='block'}
+$('sendWa').onclick=()=>{if(!validate())return;window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(message()),'_blank');sent()};
+$('sendMail').onclick=()=>{if(!validate())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis carrosserie – '+$('nom').value.trim())+'&body='+encodeURIComponent(message());sent()};
+$('y').textContent=new Date().getFullYear();
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-rs-freres-12bf)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

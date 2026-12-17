@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Mecastar - votre garagiste à Nice | Devis express</title>
+<meta name="description" content="Garage Mecastar, atelier de mécanique automobile toutes marques à Nice. Estimation de devis instantanée, appel ou WhatsApp.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#243446;--txt:#e8eef5;--mut:#9fb0c3;--acc:#f5a623;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:.3px}
+.brand img{height:40px;width:auto;max-width:90px;object-fit:contain;border-radius:6px;background:#fff}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--mut);letter-spacing:0}
+.brand b{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .1s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.b-call{background:var(--acc);color:#111}
+.b-wa{background:var(--ok);color:#06210f}
+.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.nav .btn{padding:9px 14px;font-size:.85rem;white-space:nowrap}
+.hero{position:relative;padding:44px 0 36px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,32,.8),var(--bg)),url("https://www.mecastar.fr/mecanique-nice.jpg") center/cover,url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1400&q=70") center/cover,#0f1720;z-index:-1}
+.tag{display:inline-block;background:rgba(245,166,35,.15);color:var(--acc);border:1px solid rgba(245,166,35,.4);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+h1{font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.15;margin:14px 0 10px}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);max-width:560px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.cta .btn{flex:1 1 200px}
+.stars{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--mut)}
+.stars i{color:var(--acc);font-style:normal;letter-spacing:2px}
+section{padding:40px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.calc{display:grid;gap:18px}
+@media(min-width:860px){.calc{grid-template-columns:1.25fr 1fr;align-items:start}.res{position:sticky;top:80px}}
+.step{font-size:.78rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;height:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.9rem;background:#111b26}
+.opt label em{display:block;font-style:normal;color:var(--mut);font-size:.75rem}
+.opt input:checked+label{border-color:var(--acc);background:rgba(245,166,35,.12);box-shadow:0 0 0 1px var(--acc) inset}
+.opt input:focus-visible+label{outline:2px solid var(--acc)}
+.fld{margin-top:16px}
+label.l{display:block;font-size:.85rem;color:var(--mut);margin-bottom:5px}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111b26;color:var(--txt);font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.row2{grid-template-columns:1fr}}
+.err{color:#ff7b7b;font-size:.8rem;margin-top:4px;min-height:1em}
+.invalid{border-color:#ff7b7b!important}
+.price{font-size:2.1rem;font-weight:800;color:var(--acc);line-height:1.1;margin:6px 0}
+.price.empty{font-size:1.1rem;color:var(--mut);font-weight:500}
+.recap{list-style:none;margin:14px 0;font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px}
+.recap:empty{display:none}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--mut)}
+.recap li b{color:var(--txt);text-align:right;font-weight:600}
+.note{font-size:.75rem;color:var(--mut);margin-top:10px}
+.res .btn{width:100%;margin-top:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.okmsg{display:none;margin-top:10px;padding:10px;border-radius:10px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);font-size:.85rem}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.svc{grid-template-columns:repeat(4,1fr)}}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;font-size:.92rem}
+.svc div span{display:block;font-size:1.4rem;margin-bottom:4px}
+.eng,.revs,.info{display:grid;gap:12px}
+@media(min-width:720px){.eng{grid-template-columns:repeat(3,1fr)}.revs,.info{grid-template-columns:1fr 1fr}}
+.eng .card h3{font-size:1.02rem;margin-bottom:4px;color:var(--acc)}
+.eng .card p{color:var(--mut);font-size:.9rem}
+.revs blockquote{font-style:italic}
+.revs cite{display:block;margin-top:8px;color:var(--acc);font-style:normal;font-weight:600}
+.info p{margin:6px 0;color:var(--mut)}
+.info p b{color:var(--txt)}
+.map{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;min-height:200px;background:linear-gradient(135deg,#16212d,#1d2c3c)}
+.map h3{color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:.82rem;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.sticky .btn{flex:1;padding:13px 10px}
+@media(min-width:860px){.sticky{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Garage Mecastar">
+      <img src="https://www.mecastar.fr/logo.jpg" alt="Logo Garage Mecastar" onerror="this.onerror=null;this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span>Garage <b>Mecastar</b><small>Votre garagiste à Nice</small></span>
+    </a>
+    <a class="btn b-call" href="tel:+33493569980">📞 04 93 56 99 80</a>
+  </div>
+</header>
+<template id="logoSvg">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f5a623"/><path d="M20 7l3.2 6.6 7.2 1-5.2 5 1.3 7.2L20 23.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#0f1720"/><path d="M11 31h18" stroke="#0f1720" stroke-width="3" stroke-linecap="round"/></svg>
+</template>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Atelier de mécanique automobile · Nice</span>
+    <h1>Votre devis auto <span>en 30 secondes</span>, sans vous déplacer.</h1>
+    <p class="lead">Mécanique générale toutes marques, essence & diesel. Estimez le prix de votre intervention puis envoyez-la directement au garage.</p>
+    <div class="cta">
+      <a class="btn b-call" href="tel:+33493569980">📞 Appel urgent : 04 93 56 99 80</a>
+      <a class="btn b-wa" href="tel:+33493569980" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn b-ghost" href="#devis">🧮 Estimer mon devis</a>
+    </div>
+    <div class="stars"><i>★★★★★</i> 5 / 5 — note établie sur la base de 18 votes</div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express</h2>
+    <p class="sub">3 étapes, fourchette estimative instantanée. Le prix définitif est confirmé par le garagiste avant toute intervention.</p>
+    <div class="calc">
+      <form class="card" id="form" novalidate>
+        <div class="step">1 · Type d'intervention</div>
+        <div class="grid g3" id="services"></div>
+        <div class="err" id="eSvc"></div>
+
+        <div class="step" style="margin-top:14px">2 · Votre véhicule</div>
+        <div class="row2">
+          <div><label class="l" for="moteur">Motorisation</label>
+            <select id="moteur"><option value="1">Essence</option><option value="1.1">Diesel</option></select></div>
+          <div><label class="l" for="gamme">Gabarit</label>
+            <select id="gamme"><option value="0.9">Citadine</option><option value="1" selected>Compacte / Berline</option><option value="1.25">SUV / Utilitaire</option><option value="1.3">Collection / Sport</option></select></div>
+        </div>
+        <div class="fld" id="qtyBox" hidden>
+          <label class="l" for="qty">Nombre de pneus</label>
+          <select id="qty"><option>1</option><option selected>2</option><option>4</option></select>
+        </div>
+
+        <div class="step" style="margin-top:16px">3 · Délai souhaité</div>
+        <div class="grid g3" id="urg"></div>
+
+        <div class="step" style="margin-top:16px">Vos coordonnées</div>
+        <div class="row2">
+          <div><label class="l" for="nom">Nom *</label><input type="text" id="nom" autocomplete="name" placeholder="Jean Dupont"><div class="err" id="eNom"></div></div>
+          <div><label class="l" for="tel">Téléphone *</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel"></div></div>
+        </div>
+        <div class="fld"><label class="l" for="modele">Marque / modèle (facultatif)</label><input type="text" id="modele" placeholder="ex : Peugeot 208 2018"></div>
+        <div class="fld"><label class="l" for="msg">Précisions (facultatif)</label><textarea id="msg" rows="2" placeholder="Bruit, voyant allumé, kilométrage…"></textarea></div>
+      </form>
+
+      <aside class="card res" aria-live="polite">
+        <div class="step">Votre estimation</div>
+        <div class="price empty" id="price">Choisissez une intervention</div>
+        <ul class="recap" id="recap"></ul>
+        <button class="btn b-wa" id="sendWa" type="button" disabled>💬 Envoyer ma demande sur WhatsApp</button>
+        <a class="btn b-call" href="tel:+33493569980">📞 Appeler : 04 93 56 99 80</a>
+        <button class="btn b-ghost" id="sendMail" type="button" disabled>✉️ Envoyer par email</button>
+        <div class="okmsg" id="ok">✅ Demande prête ! Votre message s'est ouvert avec le récapitulatif pré-rempli — il ne reste qu'à l'envoyer.</div>
+        <p class="note">Fourchette indicative pièces + main-d'œuvre, hors pièces spécifiques. Devis définitif après diagnostic au garage.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Mécanique générale toutes marques de véhicules, essence et diesel.</p>
+    <div class="svc">
+      <div><span>🛢️</span>Vidange</div><div><span>✅</span>Pré contrôle technique</div>
+      <div><span>🛑</span>Freins</div><div><span>⚙️</span>Embrayage</div>
+      <div><span>🔗</span>Distribution</div><div><span>🔧</span>Réparation moteur</div>
+      <div><span>🌀</span>Amortisseurs</div><div><span>💨</span>Échappements</div>
+      <div><span>❄️</span>Climatisation</div><div><span>🛞</span>Pneus</div>
+      <div><span>🩺</span>Auto bilan</div><div><span>🚘</span>Voiture de collection</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos engagements</h2>
+    <p class="sub">Un garage de proximité, sans les mauvaises surprises des grosses enseignes.</p>
+    <div class="eng">
+      <div class="card"><h3>Devis avant intervention</h3><p>Aucun travail engagé sans votre accord sur le prix.</p></div>
+      <div class="card"><h3>Toutes marques</h3><p>Essence, diesel, citadines, utilitaires et véhicules de collection.</p></div>
+      <div class="card"><h3>Conseils & prix corrects</h3><p>On vous explique ce qui est urgent… et ce qui peut attendre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ils nous font confiance</h2>
+    <p class="sub">★★★★★ 5 / 5 sur 18 votes</p>
+    <div class="revs">
+      <div class="card"><blockquote>« Un garagiste sympa, pleins de bons conseils et à prix corrects ! »</blockquote><cite>Alain P.</cite></div>
+      <div class="card"><blockquote>« Je sais enfin où emmener ma voiture en toute confiance dans un garage de proximité, fini les grosses enseignes autos !!! »</blockquote><cite>Ludovic</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap info">
+    <div class="card">
+      <h2>Contact & zone desservie</h2>
+      <p><b>Garage Mecastar</b></p>
+      <p>📍 21 Rue Fontaine de la Ville, 06300 Nice</p>
+      <p>📞 <a href="tel:+33493569980"><b>04 93 56 99 80</b></a></p>
+      <p>✉️ <a href="mailto:garage@mecastar.fr"><b>garage@mecastar.fr</b></a></p>
+      <p>🗺️ Zone : Nice et ses quartiers — clients de toute la métropole niçoise bienvenus.</p>
+      <div class="cta"><a class="btn b-call" href="tel:+33493569980">📞 Appeler</a><a class="btn b-wa" href="tel:+33493569980" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    </div>
+    <div class="card map">
+      <h3>📍 Nous trouver</h3>
+      <p>21 Rue Fontaine de la Ville<br>06300 Nice</p>
+      <a class="btn b-ghost" href="https://www.openstreetmap.org/node/12020459737" target="_blank" rel="noopener">Ouvrir la carte</a>
+      <a class="btn b-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=21+Rue+Fontaine+de+la+Ville+06300+Nice" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Garage Mecastar · 21 Rue Fontaine de la Ville 06300 Nice · Tél : 04 93 56 99 80 · garage@mecastar.fr</footer>
+
+<div class="sticky">
+  <a class="btn b-call" href="tel:+33493569980">📞 Appeler</a>
+  <a class="btn b-wa" href="tel:+33493569980" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn b-ghost" href="#devis">🧮 Devis</a>
+</div>
+
+<script>
+const PHONE='33493569980', EMAIL='garage@mecastar.fr';
+const SVC=[
+ {id:'vidange',n:'Vidange + filtres',min:69,max:129},
+ {id:'freins',n:'Freins (plaquettes/disques)',min:120,max:320},
+ {id:'embrayage',n:'Embrayage',min:550,max:1100},
+ {id:'distri',n:'Distribution',min:450,max:950},
+ {id:'clim',n:'Recharge climatisation',min:69,max:129},
+ {id:'pneus',n:'Pneus (pose incluse)',min:65,max:140,unit:true},
+ {id:'amort',n:'Amortisseurs (paire)',min:220,max:480},
+ {id:'echap',n:'Échappement',min:110,max:450},
+ {id:'precontrole',n:'Pré contrôle technique',min:39,max:59},
+ {id:'bilan',n:'Auto bilan / diagnostic',min:49,max:89},
+ {id:'moteur',n:'Réparation moteur',min:300,max:2500,diag:true},
+ {id:'collection',n:'Voiture de collection',min:150,max:900,diag:true}
+];
+const URG=[{v:1,n:'Flexible',e:'Sous 1–2 semaines'},{v:1,n:'Cette semaine',e:'Selon disponibilité'},{v:1.15,n:'Urgent',e:'Prioritaire +15 %'}];
+const $=id=>document.getElementById(id);
+$('services').innerHTML=SVC.map(s=>`<div class="opt"><input type="radio" name="svc" id="s-${s.id}" value="${s.id}"><label for="s-${s.id}">${s.n}<em>dès ${s.min} €${s.unit?' / pneu':''}</em></label></div>`).join('');
+$('urg').innerHTML=URG.map((u,i)=>`<div class="opt"><input type="radio" name="urg" id="u${i}" value="${i}" ${i===0?'checked':''}><label for="u${i}">${u.n}<em>${u.e}</em></label></div>`).join('');
+$('y').textContent=new Date().getFullYear();
+
+const round5=x=>Math.round(x/5)*5;
+const cleanTel=t=>t.replace(/[^\d+]/g,'');
+const validTel=t=>{const c=cleanTel(t);return /^(\+33|0033|0)[1-9]\d{8}$/.test(c)||/^\+\d{9,15}$/.test(c);};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let state=null;
+
+function compute(){
+  const sel=document.querySelector('input[name=svc]:checked');
+  const s=sel?SVC.find(x=>x.id===sel.value):null;
+  $('qtyBox').hidden=!(s&&s.unit);
+  if(!s){state=null;$('price').className='price empty';$('price').textContent='Choisissez une intervention';$('recap').innerHTML='';updBtns();return;}
+  $('eSvc').textContent='';
+  const u=URG[+document.querySelector('input[name=urg]:checked').value];
+  const m=+$('moteur').value, g=+$('gamme').value, q=s.unit?+$('qty').value:1;
+  const k=m*g*u.v*q;
+  const lo=round5(s.min*k), hi=round5(s.max*k);
+  state={s,u,q,lo,hi,moteur:$('moteur').selectedOptions[0].text,gamme:$('gamme').selectedOptions[0].text};
+  $('price').className='price';
+  $('price').textContent=`${lo} € – ${hi} €`;
+  const rows=[['Intervention',s.n+(s.unit?` × ${q}`:'')],['Véhicule',`${state.moteur} · ${state.gamme}`],['Délai',u.n]];
+  const mod=$('modele').value.trim(); if(mod)rows.push(['Modèle',mod]);
+  if(s.diag)rows.push(['Note','Diagnostic requis pour chiffrer précisément']);
+  $('recap').innerHTML=rows.map(r=>`<li>${r[0]}<b>${esc(r[1])}</b></li>`).join('');
+  updBtns();
+}
+function updBtns(){const on=!!state;$('sendWa').disabled=!on;$('sendMail').disabled=!on;}
+
+function checkField(id,ok,msg){$('e'+id[0].toUpperCase()+id.slice(1)).textContent=ok?'':msg;$(id).classList.toggle('invalid',!ok);return ok;}
+const checkNom=()=>checkField('nom',$('nom').value.trim().length>=2,'Indiquez votre nom.');
+const checkTel=()=>checkField('tel',validTel($('tel').value.trim()),'Numéro invalide (ex : 06 12 34 56 78).');
+function validate(){
+  let ok=true;
+  if(!state){$('eSvc').textContent='Sélectionnez une intervention.';ok=false;}
+  if(!checkNom())ok=false;
+  if(!checkTel())ok=false;
+  if(!ok){const f=!state?$('services'):document.querySelector('.invalid');f.scrollIntoView({behavior:'smooth',block:'center'});if(f.tagName==='INPUT')f.focus({preventScroll:true});}
+  return ok;
+}
+function message(){
+  const s=state, mod=$('modele').value.trim(), msg=$('msg').value.trim();
+  const l=['Bonjour Garage Mecastar, je souhaite un devis :',
+    `• Intervention : ${s.s.n}${s.s.unit?' × '+s.q:''}`,
+    `• Véhicule : ${s.moteur} – ${s.gamme}${mod?' – '+mod:''}`,
+    `• Délai : ${s.u.n}`,
+    `• Estimation en ligne : ${s.lo} € – ${s.hi} €`];
+  if(msg)l.push(`• Précisions : ${msg}`);
+  l.push(`Nom : ${$('nom').value.trim()}`,`Tél : ${$('tel').value.trim()}`,'Merci de me recontacter.');
+  return l.join('\n');
+}
+const done=()=>{$('ok').style.display='block';};
+$('sendWa').onclick=()=>{if(!validate())return;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`,'_blank','noopener');done();};
+$('sendMail').onclick=()=>{if(!validate())return;location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis – '+state.s.n)}&body=${encodeURIComponent(message())}`;done();};
+
+$('form').addEventListener('input',compute);
+$('form').addEventListener('change',compute);
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('nom').addEventListener('blur',()=>{if($('nom').value)checkNom();});
+$('tel').addEventListener('blur',()=>{if($('tel').value)checkTel();});
+compute();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-mecastar-97a3)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

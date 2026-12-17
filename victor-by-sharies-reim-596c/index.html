@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor by Sharies — Bistrot à Reims | Réservation & Traiteur</title>
+<meta name="description" content="Victor by Sharies, bistrot français à Reims, 8 Rue des Docks Rémois. Réservez votre table ou demandez un devis traiteur en direct, sans commission.">
+<style>
+:root{--cream:#f8e3da;--wine:#7b1520;--rose:#ebb1b7;--green:#003112;--ink:#1d1414;--muted:#6b5a58;--white:#fff;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--wine);color:var(--cream)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.06em}
+.brand small{display:block;font-size:.68rem;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:.95rem}
+.btn-light{background:var(--cream);color:var(--wine)}
+.btn-wine{background:var(--wine);color:var(--cream)}
+.btn-green{background:#1f8f4e;color:#fff}
+.btn-out{background:transparent;border:2px solid var(--wine);color:var(--wine)}
+.hero{position:relative;color:#fff;min-height:68vh;display:flex;align-items:flex-end;background:var(--green) center/cover}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(40,6,10,.85))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:42px;padding-top:80px}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);margin:8px 0 12px}
+.hero p{max-width:560px;opacity:.95}
+.tag{display:inline-block;background:var(--rose);color:var(--wine);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+section{padding:56px 0}
+.sec-title{font-size:clamp(1.6rem,5vw,2.2rem);color:var(--wine);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:0 4px 18px rgba(123,21,32,.08)}
+.card h3{color:var(--wine);font-size:1.2rem;margin-bottom:6px}
+.price{font-weight:800;color:var(--green);font-size:1.1rem;margin:8px 0}
+.card ul{padding-left:18px;color:var(--muted);font-size:.93rem}
+.card .btn{margin-top:14px;width:100%}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+.split{display:grid;gap:24px;grid-template-columns:1fr;align-items:center}
+.split img{width:100%;border-radius:var(--r);max-height:420px;object-fit:cover;background:var(--rose)}
+@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+/* booking */
+#reserver{background:var(--white)}
+.book{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.4fr 1fr}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tab{padding:12px 6px;border-radius:12px;border:2px solid var(--rose);background:var(--cream);font-weight:700;color:var(--wine);cursor:pointer;font-size:.88rem;text-align:center}
+.tab span{display:block;font-size:1.3rem}
+.tab.on{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 12px;border:1.5px solid #d9c3bc;border-radius:10px;font-size:16px;background:#fffaf8;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--wine);border-color:var(--wine)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b00020;font-size:.8rem;margin-top:4px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#b00020}
+.stepper{display:flex;align-items:center;border:1.5px solid #d9c3bc;border-radius:10px;overflow:hidden;background:#fffaf8}
+.stepper button{width:48px;height:48px;border:0;background:var(--rose);color:var(--wine);font-size:1.4rem;font-weight:700;cursor:pointer}
+.stepper input{border:0!important;text-align:center;outline:none!important;border-radius:0;background:transparent}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:9px 13px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink)}
+.slot.on{background:var(--green);color:#fff;border-color:var(--green)}
+.slots-h{font-size:.78rem;color:var(--muted);width:100%;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.recap{background:var(--cream);border-radius:var(--r);padding:20px;position:sticky;top:76px;border:2px dashed var(--rose)}
+.recap h3{color:var(--wine);margin-bottom:12px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+.recap dt{color:var(--muted)}.recap dd{font-weight:600;word-break:break-word}
+.recap .est{margin-top:12px;padding-top:12px;border-top:1px solid var(--rose);font-weight:700;color:var(--green)}
+.actions{display:grid;gap:10px;margin-top:16px}
+.ok{display:none;background:#e7f6ec;border:1.5px solid #1f8f4e;color:#0d5a2e;padding:14px;border-radius:12px;margin-top:14px;font-size:.92rem}
+.ok.show{display:block}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--rose)}
+.hours li.today{font-weight:800;color:var(--wine)}
+.closed{color:var(--muted)}
+footer{background:var(--green);color:var(--cream);padding:34px 0 90px;font-size:.9rem}
+footer a{text-decoration:underline}
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:var(--wine)}
+.mbar a{color:var(--cream);text-align:center;padding:12px 4px;text-decoration:none;font-weight:700;font-size:.85rem;border-right:1px solid rgba(255,255,255,.15)}
+@media(min-width:900px){.mbar{display:none}footer{padding-bottom:34px}}
+.hide-m{display:none}@media(min-width:700px){.hide-m{display:inline-flex}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Victor by Sharies">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#f8e3da" stroke-width="1.5"/><path d="M11 12l9 18 9-18" fill="none" stroke="#f8e3da" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9h12" stroke="#ebb1b7" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span><b>VICTOR</b><small>by Sharies · Reims</small></span>
+  </a>
+  <a class="btn btn-light" href="#reserver">Réserver</a>
+</div></header>
+
+<section class="hero" id="top" style="padding:0">
+  <img src="https://a.storyblok.com/f/244253/5039x3359/a610f7c0e5/017got_victor-salle-8.jpg/m/1600x0" alt="Salle du restaurant Victor à Reims" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Bistrot français · Produits de saison</span>
+    <h1>Victor, la cuisine française réinventée au cœur de Reims</h1>
+    <p>Chez Victor, on revisite vos plats traditionnels préférés avec des produits de saison, dans un cadre de bistrot authentique et convivial.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#reserver">📅 Réserver une table</a>
+      <a class="btn btn-out" style="border-color:#f8e3da;color:#f8e3da" href="#reserver" onclick="setMode('traiteur')">🍽️ Devis traiteur / groupe</a>
+    </div>
+  </div>
+</section>
+
+<section id="formules"><div class="wrap">
+  <h2 class="sec-title">Nos formules & prestations</h2>
+  <p class="sub">Réservez en direct : 0 % de commission, confirmation rapide par WhatsApp.</p>
+  <div class="grid">
+    <div class="card"><h3>Déjeuner bistrot</h3><p class="price">Formule midi · tarif sur place</p>
+      <ul><li>Du lundi au vendredi, 12h – 14h30</li><li>Cuisine maison, produits de saison</li><li>Idéal repas d'affaires</li></ul>
+      <button class="btn btn-wine" onclick="pick('table','Déjeuner bistrot')">Réserver ce déjeuner</button></div>
+    <div class="card"><h3>Dîner à la carte</h3><p class="price">Carte du chef · tarif sur place</p>
+      <ul><li>Du lundi au vendredi, 17h30 – 22h30</li><li>Plats traditionnels revisités</li><li>Ambiance chaleureuse de bistrot</li></ul>
+      <button class="btn btn-wine" onclick="pick('table','Dîner à la carte')">Réserver ce dîner</button></div>
+    <div class="card"><h3>Groupe & privatisation</h3><p class="price">Sur devis</p>
+      <ul><li>Anniversaires, séminaires, afterworks</li><li>Menu personnalisé dès 10 convives</li><li>Espace dédié selon disponibilité</li></ul>
+      <button class="btn btn-wine" onclick="pick('groupe','Groupe / privatisation')">Demander un devis</button></div>
+    <div class="card"><h3>Traiteur & livraison</h3><p class="price">Sur devis</p>
+      <ul><li>Buffets, cocktails, plateaux repas</li><li>Pour entreprises & particuliers</li><li>Cuisine du chef, livrée ou à emporter</li></ul>
+      <button class="btn btn-wine" onclick="pick('traiteur','Traiteur / buffet')">Demander un devis</button></div>
+  </div>
+  <p class="note">Tarifs communiqués sur place ou sur devis personnalisé — à confirmer avec l'équipe Victor.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2 class="sec-title">Réservation & devis en 30 secondes</h2>
+  <p class="sub">Remplissez, vérifiez le récapitulatif, envoyez-le directement par WhatsApp ou email.</p>
+  <div class="book">
+    <form id="f" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-m="table"><span>🍷</span>Table</button>
+        <button type="button" class="tab" data-m="groupe"><span>🎉</span>Groupe</button>
+        <button type="button" class="tab" data-m="traiteur"><span>🧺</span>Traiteur</button>
+      </div>
+      <div class="field"><label for="formule">Formule / prestation</label><select id="formule"></select></div>
+      <div class="row">
+        <div class="field" id="f-date"><label for="date">Date</label><input type="date" id="date"><div class="err" id="e-date">Choisissez une date.</div></div>
+        <div class="field" id="f-n"><label for="n">Convives</label>
+          <div class="stepper"><button type="button" id="minus" aria-label="Moins">−</button><input id="n" type="number" inputmode="numeric" min="1" value="2"><button type="button" id="plus" aria-label="Plus">+</button></div>
+          <div class="err" id="e-n">Nombre invalide.</div></div>
+      </div>
+      <div class="field" id="f-slot"><label>Créneau</label><div class="slots" id="slots"></div><div class="err" id="e-slot">Choisissez un créneau.</div></div>
+      <div class="field" id="f-lieu" style="display:none"><label for="lieu">Lieu de livraison / événement</label><input id="lieu" placeholder="Adresse ou ville (ex : Reims centre)"></div>
+      <div class="field" id="f-nom"><label for="nom">Nom & prénom</label><input id="nom" autocomplete="name" placeholder="Jean Dupont"><div class="err">Indiquez votre nom.</div></div>
+      <div class="row">
+        <div class="field" id="f-tel"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err">Numéro invalide.</div></div>
+        <div class="field" id="f-mail"><label for="mail">Email (optionnel)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><div class="err">Email invalide.</div></div>
+      </div>
+      <div class="field"><label for="msg">Demande particulière</label><textarea id="msg" rows="3" placeholder="Allergies, occasion, budget, terrasse…"></textarea></div>
+    </form>
+    <aside class="recap" aria-live="polite">
+      <h3>Votre récapitulatif</h3>
+      <dl id="rc"></dl>
+      <div class="est" id="est"></div>
+      <div class="actions">
+        <button class="btn btn-green" id="wa">💬 Envoyer sur WhatsApp</button>
+        <button class="btn btn-wine" id="em">✉️ Envoyer par email</button>
+        <a class="btn btn-out" href="tel:+33757027778">📞 Appeler le 07 57 02 77 78</a>
+      </div>
+      <div class="ok" id="ok"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2 class="sec-title">Infos pratiques</h2>
+    <p class="sub">📍 <a href="https://www.google.com/maps/search/?api=1&query=8+Rue+des+Docks+R%C3%A9mois+51100+Reims" target="_blank" rel="noopener">8 Rue des Docks Rémois, 51100 Reims</a></p>
+    <ul class="hours" id="hours"></ul>
+    <div class="cta">
+      <a class="btn btn-wine" href="tel:+33757027778">📞 Appeler</a>
+      <a class="btn btn-green" href="https://wa.me/33757027778" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-out" href="mailto:victor@sharies.co">✉️ Email</a>
+    </div>
+  </div>
+  <img src="https://a.storyblok.com/f/244253/692x935/f7c4b1c4eb/cuisine-victor.png" alt="Cuisine du restaurant Victor" loading="lazy" onerror="this.style.display='none'">
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Victor by Sharies</b> — Bistrot français, Reims</p>
+  <p>8 Rue des Docks Rémois, 51100 Reims · <a href="tel:+33757027778">07 57 02 77 78</a> · <a href="mailto:victor@sharies.co">victor@sharies.co</a></p>
+  <p style="margin-top:8px"><a href="https://www.instagram.com/victor_by_sharies" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/sharies.co" target="_blank" rel="noopener">Facebook</a> · <a href="https://sharies.co/fr/restaurants/victor" target="_blank" rel="noopener">Site officiel</a></p>
+</div></footer>
+
+<nav class="mbar">
+  <a href="tel:+33757027778">📞 Appeler</a>
+  <a href="https://wa.me/33757027778" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="#reserver">📅 Réserver</a>
+</nav>
+
+<script>
+const WA='33757027778',EMAIL='victor@sharies.co';
+const $=id=>document.getElementById(id);
+const OPTS={
+  table:['Déjeuner bistrot','Dîner à la carte','Occasion spéciale (anniversaire…)'],
+  groupe:['Groupe / privatisation','Repas d\'affaires / séminaire','Afterwork / cocktail'],
+  traiteur:['Traiteur / buffet','Plateaux repas entreprise','Cocktail dînatoire']
+};
+const LUNCH=['12:00','12:30','13:00','13:30','14:00'],DINNER=['17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00'];
+const TRAIT=['Matin (8h-12h)','Midi (12h-14h)','Après-midi (14h-18h)','Soir (18h-23h)'];
+let mode='table',slot='',touched=false;
+
+function pad(n){return String(n).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function nextOpen(from){const d=new Date(from);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
+function fmtDate(s){return s?parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'—'}
+
+function setMode(m,formule){
+  mode=m;slot='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));
+  $('formule').innerHTML=OPTS[m].map(o=>`<option${o===formule?' selected':''}>${o}</option>`).join('');
+  const n=$('n');
+  if(m==='table'&&+n.value>12)n.value=12;
+  if(m!=='table'&&+n.value<10)n.value=m==='traiteur'?20:10;
+  $('f-lieu').style.display=m==='traiteur'?'block':'none';
+  const min=new Date();if(m==='traiteur')min.setDate(min.getDate()+3);
+  $('date').min=iso(min);
+  if(!$('date').value||$('date').value<$('date').min)$('date').value=iso(m==='traiteur'?min:nextOpen(min));
+  renderSlots();update();
+}
+function pick(m,f){setMode(m,f);$('reserver').scrollIntoView({behavior:'smooth'})}
+
+function renderSlots(){
+  const box=$('slots'),v=$('date').value;box.innerHTML='';
+  if(!v)return;
+  const d=parse(v),wd=d.getDay();
+  if(mode!=='traiteur'&&(wd===0||wd===6)){box.innerHTML='<p class="closed">Le restaurant est fermé le week-end. Pour un groupe le samedi/dimanche, choisissez « Traiteur » ou appelez-nous.</p>';slot='';return}
+  const now=new Date(),isToday=v===iso(now),nowMin=now.getHours()*60+now.getMinutes()+30;
+  const ok=t=>!isToday||(+t.slice(0,2)*60+ +t.slice(3))>nowMin;
+  const groups=mode==='traiteur'?[['Horaire souhaité',TRAIT]]:[['Déjeuner',LUNCH.filter(ok)],['Dîner',DINNER.filter(ok)]];
+  let any=false;
+  groups.forEach(([h,list])=>{if(!list.length)return;any=true;
+    box.insertAdjacentHTML('beforeend',`<div class="slots-h">${h}</div>`);
+    list.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='slot'+(t===slot?' on':'');b.textContent=t.replace(':','h');b.dataset.t=t;
+      b.onclick=()=>{slot=t;renderSlots();update()};box.appendChild(b)})});
+  if(!any)box.innerHTML='<p class="closed">Plus de créneau disponible aujourd\'hui, choisissez une autre date.</p>';
+  if(slot&&!box.querySelector('.slot.on'))slot='';
+}
+
+function vals(){return{f:$('formule').value,date:$('date').value,n:parseInt($('n').value,10),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),lieu:$('lieu').value.trim(),msg:$('msg').value.trim()}}
+function telOk(t){const d=t.replace(/[^\d+]/g,'');return /^(\+33|0033|0)[1-9]\d{8}$/.test(d)||/^\+\d{8,15}$/.test(d)}
+
+function validate(show){
+  const v=vals(),e={};
+  if(!v.date)e.date=1;
+  else if(v.date<$('date').min)e.date='Date trop proche'+(mode==='traiteur'?' (délai 72h pour le traiteur).':'.');
+  else if(mode!=='traiteur'&&[0,6].includes(parse(v.date).getDay()))e.date='Fermé le week-end.';
+  if(!(v.n>=1&&v.n<=500))e.n=1;
+  if(!slot)e.slot=1;
+  if(v.nom.length<2)e.nom=1;
+  if(!telOk(v.tel))e.tel=1;
+  if(v.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.mail))e.mail=1;
+  if(show)['date','n','slot','nom','tel','mail'].forEach(k=>{$('f-'+k).classList.toggle('bad',!!e[k]);if(k==='date')$('e-date').textContent=typeof e.date==='string'?e.date:'Choisissez une date.'});
+  return Object.keys(e).length===0;
+}
+
+function message(){
+  const v=vals(),type={table:'Réservation de table',groupe:'Demande de devis groupe',traiteur:'Demande de devis traiteur'}[mode];
+  let m=`Bonjour Victor 👋\n*${type}*\n\n• Prestation : ${v.f}\n• Date : ${fmtDate(v.date)}\n• Créneau : ${slot.replace(':','h')}\n• Convives : ${v.n}\n`;
+  if(mode==='traiteur'&&v.lieu)m+=`• Lieu : ${v.lieu}\n`;
+  m+=`• Nom : ${v.nom}\n• Tél : ${v.tel}\n`;if(v.mail)m+=`• Email : ${v.mail}\n`;if(v.msg)m+=`• Précisions : ${v.msg}\n`;
+  return m+'\nMerci de me confirmer la disponibilité 🙏';
+}
+
+function update(){
+  const v=vals(),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows=[['Type',{table:'Table',groupe:'Groupe',traiteur:'Traiteur'}[mode]],['Prestation',v.f],['Date',fmtDate(v.date)],['Créneau',slot?slot.replace(':','h'):'—'],['Convives',v.n||'—']];
+  if(mode==='traiteur')rows.push(['Lieu',v.lieu||'—']);
+  rows.push(['Nom',v.nom||'—'],['Téléphone',v.tel||'—']);if(v.mail)rows.push(['Email',v.mail]);if(v.msg)rows.push(['Note',v.msg]);
+  $('rc').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+  $('est').textContent=mode==='table'?(v.n>12?'Plus de 12 personnes ? Passez en « Groupe ».':'✓ Réservation directe, sans commission'):'✓ Devis personnalisé envoyé sous 24h';
+  if(touched)validate(true);
+  $('ok').classList.remove('show');
+}
+
+function send(via){
+  touched=true;
+  if(!validate(true)){const b=document.querySelector('.bad');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const m=message();
+  if(via==='wa')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');
+  else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent((mode==='table'?'Réservation':'Demande de devis')+' – '+vals().nom)+'&body='+encodeURIComponent(m.replace(/\*/g,''));
+  const ok=$('ok');ok.innerHTML='✅ Votre demande est prête et a été transmise à '+(via==='wa'?'WhatsApp':'votre messagerie')+'. L\'équipe Victor vous confirme rapidement au <b>'+vals().tel.replace(/</g,'')+'</b>.';ok.classList.add('show');
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.m));
+$('date').addEventListener('change',()=>{renderSlots();update()});
+$('minus').onclick=()=>{$('n').value=Math.max(1,(+$('n').value||1)-1);update()};
+$('plus').onclick=()=>{$('n').value=Math.min(500,(+$('n').value||0)+1);update()};
+['formule','n','nom','tel','mail','lieu','msg'].forEach(id=>$(id).addEventListener('input',update));
+$('wa').onclick=()=>send('wa');$('em').onclick=()=>send('em');
+
+// horaires
+const H=[['Lundi','12h – 14h30 · 17h30 – 22h30'],['Mardi','12h – 14h30 · 17h30 – 22h30'],['Mercredi','12h – 14h30 · 17h30 – 22h30'],['Jeudi','12h – 14h30 · 17h30 – 22h30'],['Vendredi','12h – 14h30 · 17h30 – 22h30'],['Samedi','Fermé'],['Dimanche','Fermé']];
+const td=(new Date().getDay()+6)%7;
+$('hours').innerHTML=H.map(([d,h],i)=>`<li class="${i===td?'today':''}"><span>${d}</span><span class="${h==='Fermé'?'closed':''}">${h}</span></li>`).join('');
+setMode('table');
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(victor-by-sharies-reim-596c)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

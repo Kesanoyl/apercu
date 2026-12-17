@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiovanni Pizzeria – Cestas | Réservation & commande directe</title>
+<meta name="description" content="Pizzeria Jiovanni à Cestas Bourg : pizzas, pâtes, burgers, tacos. Réservez votre table ou demandez un devis traiteur en ligne, sans commission.">
+<style>
+:root{--red:#cd4036;--green:#3a8b51;--dark:#1f1b18;--cream:#fbf6ef;--grey:#6b6560;--line:#e7ded3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--dark);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.3rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.7rem;color:var(--grey);letter-spacing:2px;text-transform:uppercase}
+.hbtn{background:var(--red);color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600;font-size:.9rem}
+.hero{position:relative;color:#fff;background:#2a1d18 url('https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/acc01.jpg') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.55),rgba(20,12,8,.85))}
+.hero .wrap{position:relative;padding:56px 18px 48px}
+.flag{display:flex;height:5px;width:90px;margin-bottom:16px}.flag i{flex:1}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin-bottom:12px}
+.hero p{max-width:560px;opacity:.92;margin-bottom:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.b-red{background:var(--red);color:#fff}.b-green{background:#25d366;color:#fff}.b-white{background:#fff;color:var(--dark)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:.85rem}
+.badges span{background:rgba(255,255,255,.14);padding:5px 10px;border-radius:20px}
+section{padding:46px 0}
+h2{font-family:Georgia,serif;font-size:1.7rem;margin-bottom:6px}
+.sub{color:var(--grey);margin-bottom:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover;display:block;background:#f1e6da}
+.card .in{padding:14px}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.card p{font-size:.9rem;color:var(--grey)}
+.price{display:inline-block;margin-top:8px;font-weight:700;color:var(--red)}
+.note{font-size:.78rem;color:var(--grey);margin-top:10px}
+#resa{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:860px){.bk{grid-template-columns:1.4fr 1fr}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-weight:600;font-size:.88rem}
+.tab span{display:block;font-size:1.4rem}
+.tab.on{border-color:var(--red);background:#fdf0ee;color:var(--red)}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
+.cnt output{min-width:40px;text-align:center;font-weight:700;font-size:1.2rem}
+.slots{display:flex;flex-wrap:wrap;gap:7px}
+.slot{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-weight:600;font-size:.9rem}
+.slot.on{background:var(--green);border-color:var(--green);color:#fff}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.err{color:var(--red);font-size:.82rem;margin-top:4px;min-height:1em}
+.bad{border-color:var(--red)!important}
+.recap{background:var(--cream);border:1.5px dashed var(--red);border-radius:14px;padding:18px;align-self:start;position:sticky;top:80px}
+.recap h3{font-family:Georgia,serif;margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+.recap dt{color:var(--grey)}.recap dd{font-weight:600}
+.recap .btn{width:100%;margin-top:10px}
+.ok{display:none;background:#e9f6ed;border:1.5px solid var(--green);color:#1d5c30;border-radius:12px;padding:14px;margin-top:12px;font-size:.92rem}
+.ok.show{display:block}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.info .card{padding:18px}
+.hours td{padding:3px 0}.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today{color:var(--red)}
+footer{background:var(--dark);color:#cfc7bf;padding:26px 0 90px;font-size:.85rem;text-align:center}
+footer a{color:#fff}
+.mbar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);z-index:30}
+.mbar a{padding:11px 4px;text-align:center;text-decoration:none;font-weight:700;font-size:.85rem}
+.mbar a:nth-child(2){background:var(--red);color:#fff}
+@media(min-width:860px){.mbar{display:none}footer{padding-bottom:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Jiovanni Pizzeria">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#cd4036"/>
+      <path d="M32 10 L52 46 Q32 54 12 46 Z" fill="#f6c65b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 44 Q32 52 50 44" fill="none" stroke="#b5762e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="30" cy="28" r="3.2" fill="#cd4036"/><circle cx="37" cy="37" r="3.2" fill="#cd4036"/><circle cx="25" cy="39" r="3.2" fill="#cd4036"/>
+      <path d="M34 22 q3-3 5 0 q-3 2-5 0z" fill="#3a8b51"/>
+    </svg>
+    <div><b>Jiovanni</b><small>Pizzeria · Cestas</small></div>
+  </a>
+  <a class="hbtn" href="#resa">Réserver</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div class="flag"><i style="background:#3a8b51"></i><i style="background:#fff"></i><i style="background:#cd4036"></i></div>
+  <h1>Pizzeria Jiovanni,<br>la qualité au meilleur prix à Cestas</h1>
+  <p>Pizzas à l'italienne avec des produits frais, pâtes, burgers et tacos maison. Sur place, à emporter, livraison gratuite le soir à Cestas & Canéjan — depuis plus de 10 ans à Cestas Bourg.</p>
+  <div class="ctas">
+    <a class="btn b-red" href="#resa">📅 Réserver / Commander</a>
+    <a class="btn b-white" href="tel:+33556215293">📞 05 56 21 52 93</a>
+  </div>
+  <div class="badges"><span>✅ 0 % commission plateforme</span><span>🛵 Livraison gratuite le soir</span><span>🕚 Ouvert 7j/7</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Nos spécialités</h2>
+  <p class="sub">Sur place, à emporter ou en livraison. Carte complète au restaurant.</p>
+  <div class="grid">
+    <div class="card"><img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/acc02.jpg" alt="Pizza" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=70'"><div class="in"><h3>🍕 Pizzas à l'italienne</h3><p>Pâte maison, produits frais, recettes classiques et créations.</p><span class="price">Tarif indicatif dès ~9 €</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=70" alt="Pâtes" onerror="this.onerror=null;this.style.display='none'"><div class="in"><h3>🍝 Pâtes</h3><p>Bolognaise, carbonara, recettes du moment.</p><span class="price">Voir la carte</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=70" alt="Burger" onerror="this.onerror=null;this.style.display='none'"><div class="in"><h3>🍔 Burgers & sandwichs</h3><p>Généreux, faits minute.</p><span class="price">Voir la carte</span></div></div>
+    <div class="card"><img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/tacos1.jpg" alt="Tacos" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=70'"><div class="in"><h3>🌮 Tacos maison</h3><p>Viandes au choix, sauce fromagère.</p><span class="price">Voir la carte</span></div></div>
+    <div class="card"><div class="in"><h3>🎉 Formule groupe / Traiteur</h3><p>Anniversaires, comités d'entreprise, associations : plateaux de pizzas à partager, livrés ou à emporter.</p><span class="price">Sur devis</span></div></div>
+  </div>
+  <p class="note">Tarifs indicatifs pour la démo — à remplacer par les prix réels de la carte Jiovanni.</p>
+</div></section>
+
+<section id="resa"><div class="wrap">
+  <h2>Réservez en 30 secondes</h2>
+  <p class="sub">Table, commande à emporter ou devis traiteur — envoyé directement au restaurant, sans intermédiaire.</p>
+  <div class="bk">
+    <form id="f" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-t="table"><span>🍽️</span>Table</button>
+        <button type="button" class="tab" data-t="emporter"><span>🥡</span>À emporter</button>
+        <button type="button" class="tab" data-t="traiteur"><span>🎉</span>Traiteur</button>
+      </div>
+      <div id="fTraiteur" hidden>
+        <label for="presta">Prestation</label>
+        <select id="presta">
+          <option>Plateaux pizzas à partager</option>
+          <option>Anniversaire / fête de famille</option>
+          <option>Repas d'entreprise / CE</option>
+          <option>Association / club sportif</option>
+          <option>Autre (préciser)</option>
+        </select>
+      </div>
+      <div class="row">
+        <div><label for="date">Date</label><input type="date" id="date"><div class="err" id="eDate"></div></div>
+        <div><label id="lPers">Convives</label>
+          <div class="cnt"><button type="button" id="m">−</button><output id="pers">2</output><button type="button" id="p">+</button></div>
+        </div>
+      </div>
+      <label id="lSlot">Créneau</label>
+      <div class="slots" id="slots"><span class="note">Choisissez d'abord une date.</span></div>
+      <div class="err" id="eSlot"></div>
+      <label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="err" id="eNom"></div>
+      <label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel"></div>
+      <label for="msg" id="lMsg">Remarque (allergie, chaise bébé…)</label><textarea id="msg" rows="3" placeholder="Facultatif"></textarea>
+    </form>
+    <aside class="recap" aria-live="polite">
+      <h3>Récapitulatif</h3>
+      <dl id="rc"></dl>
+      <button class="btn b-green" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
+      <button class="btn b-white" id="sendMail" type="button" style="border:1.5px solid var(--line)">✉️ Envoyer par email</button>
+      <div class="ok" id="ok"></div>
+      <p class="note">Le restaurant confirme votre demande par message. Un rappel automatique peut être envoyé la veille.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Infos pratiques</h2>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>5 Place du Souvenir<br>33610 Cestas (près de Bordeaux)</p>
+      <a class="price" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=5+Place+du+Souvenir+33610+Cestas">Itinéraire →</a></div>
+    <div class="card"><h3>🕚 Horaires — 7j/7</h3>
+      <table class="hours" width="100%" id="hours">
+        <tr data-d="1"><td>Lundi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="2"><td>Mardi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>11h–14h · 18h–22h</td></tr>
+        <tr data-d="0"><td>Dimanche</td><td>18h–22h</td></tr>
+      </table></div>
+    <div class="card"><h3>📞 Contact</h3>
+      <p><a href="tel:+33556215293">05 56 21 52 93</a><br><a href="mailto:boujuvincent.pro@gmail.com">boujuvincent.pro@gmail.com</a></p>
+      <p style="margin-top:8px"><a href="https://www.instagram.com/pizzajiovanni" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/jiovanni.cestas" target="_blank" rel="noopener">Facebook</a></p></div>
+  </div>
+</div></section>
+
+<footer>© Pizzeria Jiovanni · 5 Place du Souvenir, 33610 Cestas · <a href="tel:+33556215293">05 56 21 52 93</a><br>Démo de module de réservation sans commission</footer>
+
+<nav class="mbar">
+  <a href="tel:+33556215293">📞 Appeler</a>
+  <a href="#resa">📅 Réserver</a>
+  <a href="tel:+33556215293" target="_blank" rel="noopener">💬 WhatsApp</a>
+</nav>
+
+<script>
+(function(){
+  var WA='33556215293', MAIL='boujuvincent.pro@gmail.com';
+  var $=function(id){return document.getElementById(id)};
+  var type='table', slot='', pers=2;
+  var LBL={table:'Réservation de table',emporter:'Commande à emporter',traiteur:'Demande de devis traiteur'};
+  var MAX={table:20,emporter:30,traiteur:200};
+  var dIn=$('date');
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  var now=new Date(); dIn.min=iso(now);
+  var mx=new Date(); mx.setDate(mx.getDate()+90); dIn.max=iso(mx);
+  var tr=document.querySelector('#hours tr[data-d="'+now.getDay()+'"]'); if(tr)tr.className='today';
+
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); type=b.dataset.t;
+    $('fTraiteur').hidden=type!=='traiteur';
+    $('lPers').textContent=type==='table'?'Convives':'Personnes';
+    $('lSlot').textContent=type==='table'?'Créneau':(type==='emporter'?'Heure de retrait':'Heure souhaitée');
+    $('lMsg').textContent=type==='table'?'Remarque (allergie, chaise bébé…)':(type==='emporter'?'Votre commande (pizzas, tailles…)':'Détails de l\'événement (lieu, livraison, budget…)');
+    if(type==='traiteur'&&pers<10)pers=10;
+    if(pers>MAX[type])pers=MAX[type];
+    $('pers').textContent=pers; buildSlots(); recap();
+  }});
+  $('m').onclick=function(){if(pers>1){pers--;$('pers').textContent=pers;recap()}};
+  $('p').onclick=function(){if(pers<MAX[type]){pers++;$('pers').textContent=pers;recap()}};
+
+  function parseD(v){var a=v.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+  function buildSlots(){
+    var box=$('slots'); box.innerHTML=''; var v=dIn.value;
+    if(!v){box.innerHTML='<span class="note">Choisissez d\'abord une date.</span>';slot='';return}
+    var d=parseD(v), sun=d.getDay()===0, list=[];
+    if(!sun)['11:30','12:00','12:30','13:00','13:30'].forEach(function(s){list.push(s)});
+    ['18:30','19:00','19:30','20:00','20:30','21:00','21:30'].forEach(function(s){list.push(s)});
+    var isToday=v===iso(new Date()), n=new Date(), cur=n.getHours()*60+n.getMinutes()+30;
+    var keep=false;
+    list.forEach(function(s){
+      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.textContent=s.replace(':','h');
+      var p=s.split(':'), m=+p[0]*60+ +p[1];
+      if(isToday&&m<cur)b.disabled=true;
+      if(s===slot&&!b.disabled){b.classList.add('on');keep=true}
+      b.onclick=function(){slot=s;document.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('eSlot').textContent='';recap()};
+      box.appendChild(b);
+    });
+    if(!keep)slot='';
+    if(!box.querySelector('.slot:not(:disabled)'))box.innerHTML='<span class="note">Plus de créneau disponible ce jour-là, choisissez une autre date.</span>';
+  }
+  dIn.onchange=function(){$('eDate').textContent='';dIn.classList.remove('bad');buildSlots();recap()};
+  ['nom','tel','msg','presta'].forEach(function(id){$(id).addEventListener('input',function(){$(id).classList.remove('bad');var e=$('e'+id.charAt(0).toUpperCase()+id.slice(1));if(e)e.textContent='';recap()})});
+
+  function fmtDate(v){if(!v)return'—';return parseD(v).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function data(){return{t:LBL[type],pr:type==='traiteur'?$('presta').value:'',d:fmtDate(dIn.value),h:slot?slot.replace(':','h'):'—',p:pers,n:$('nom').value.trim(),tel:$('tel').value.trim(),m:$('msg').value.trim()}}
+  function recap(){
+    var x=data(), h='<dt>Type</dt><dd>'+x.t+'</dd>';
+    if(x.pr)h+='<dt>Prestation</dt><dd>'+esc(x.pr)+'</dd>';
+    h+='<dt>Date</dt><dd>'+x.d+'</dd><dt>Heure</dt><dd>'+x.h+'</dd><dt>Personnes</dt><dd>'+x.p+'</dd>';
+    h+='<dt>Nom</dt><dd>'+(x.n?esc(x.n):'—')+'</dd><dt>Tél.</dt><dd>'+(x.tel?esc(x.tel):'—')+'</dd>';
+    if(x.m)h+='<dt>Note</dt><dd>'+esc(x.m)+'</dd>';
+    $('rc').innerHTML=h; $('ok').classList.remove('show');
+  }
+  function validate(){
+    var ok=true;
+    function bad(id,eid,msg){ok=false;$(eid).textContent=msg;if(id)$(id).classList.add('bad')}
+    if(!dIn.value)bad('date','eDate','Choisissez une date.');
+    else if(dIn.value<dIn.min||dIn.value>dIn.max)bad('date','eDate','Date hors période de réservation.');
+    if(!slot)bad(null,'eSlot','Choisissez un créneau.');
+    if($('nom').value.trim().length<2)bad('nom','eNom','Indiquez votre nom.');
+    var t=$('tel').value.replace(/[\s.\-()]/g,'');
+    if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{9,15}$/.test(t))bad('tel','eTel','Numéro invalide (ex : 06 12 34 56 78).');
+    if(type==='emporter'&&!$('msg').value.trim()){ok=false;$('msg').classList.add('bad');$('msg').placeholder='Indiquez votre commande'}
+    if(!ok){var f=document.querySelector('.bad')||$('slots');f.scrollIntoView({behavior:'smooth',block:'center'})}
+    return ok;
+  }
+  function text(){
+    var x=data(), l=['🍕 *'+x.t+' – Pizzeria Jiovanni*'];
+    if(x.pr)l.push('Prestation : '+x.pr);
+    l.push('📅 '+x.d+' à '+x.h,'👥 '+x.p+' personne(s)','👤 '+x.n,'📞 '+x.tel);
+    if(x.m)l.push('📝 '+x.m);
+    return l.join('\n');
+  }
+  function done(via){
+    $('ok').innerHTML='✅ Demande prête ! '+(via==='wa'?'WhatsApp s\'est ouvert : appuyez sur Envoyer.':'Votre messagerie s\'est ouverte : appuyez sur Envoyer.')+'<br>Le restaurant vous confirme rapidement. Besoin urgent : <a href="tel:+33556215293">05 56 21 52 93</a>.';
+    $('ok').classList.add('show');
+  }
+  $('sendWa').onclick=function(){if(!validate())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text()),'_blank');done('wa')};
+  $('sendMail').onclick=function(){if(!validate())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(data().t+' – '+data().d+' '+data().h)+'&body='+encodeURIComponent(text().replace(/\*/g,''));done('mail')};
+  recap();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(jiovanni-pizzeria-a150)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

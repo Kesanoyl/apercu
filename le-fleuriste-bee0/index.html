@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Fleuriste — Devis floral express | Toulouse</title>
+<meta name="description" content="Le Fleuriste : bouquets, compositions, mariage, deuil, plantes & décoration. Estimez votre commande en 30 secondes et envoyez-la sur WhatsApp.">
+<style>
+:root{--g:#2f5d50;--g2:#3f7a68;--rose:#d9667a;--cream:#fbf7f2;--ink:#1f2a27;--mut:#66736f;--line:#e7ded3;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.3rem;color:var(--g)}
+.brand small{display:block;font-size:.72rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.b-wa{background:var(--wa);color:#fff}.b-call{background:var(--rose);color:#fff}.b-g{background:var(--g);color:#fff}.b-o{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){.hbtn .t{display:none}.hbtn .btn{padding:11px}}
+.hero{background:linear-gradient(135deg,#2f5d50 0%,#3f7a68 60%,#5b8f7c 100%);color:#fff;padding:42px 0 50px}
+.hero .wrap{display:grid;gap:26px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+.tag{display:inline-block;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:99px;font-size:.8rem;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.15;margin-bottom:12px}
+.hero p{opacity:.92;margin-bottom:20px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.trust{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;font-size:.88rem;opacity:.95}
+.hero-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#cfe0d8}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+section{padding:46px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4.5vw,2rem);color:var(--g);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* Calculator */
+.calc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(47,93,80,.08);display:grid;gap:22px}
+@media(min-width:860px){.calc{grid-template-columns:1.25fr .75fr;padding:28px}}
+.lbl{font-weight:700;font-size:.92rem;margin:14px 0 8px;display:block}
+.lbl:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.chips.c3{grid-template-columns:repeat(3,1fr)}}
+.chip{border:2px solid var(--line);background:var(--cream);border-radius:12px;padding:10px;text-align:left;cursor:pointer;font:inherit;font-size:.9rem;color:var(--ink)}
+.chip small{display:block;color:var(--mut);font-size:.76rem}
+.chip.on{border-color:var(--g);background:#eaf3ef;box-shadow:inset 0 0 0 1px var(--g)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:42px;height:42px;border-radius:50%;border:2px solid var(--g);background:#fff;color:var(--g);font-size:1.3rem;cursor:pointer}
+.qty output{min-width:34px;text-align:center;font-weight:700;font-size:1.15rem}
+.row2{display:grid;gap:10px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--g2)}
+.err{border-color:#d33!important}
+.emsg{color:#c22;font-size:.8rem;min-height:1em;margin-top:3px}
+.res{background:var(--cream);border-radius:16px;padding:18px;border:1px dashed var(--g2);align-self:start;position:sticky;top:80px}
+.res h3{font-size:1rem;color:var(--g);margin-bottom:6px}
+.price{font-family:Georgia,serif;font-size:2.1rem;color:var(--g);font-weight:700;line-height:1.1}
+.res ul{list-style:none;margin:12px 0;font-size:.88rem;color:var(--mut)}
+.res li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.res li b{color:var(--ink);text-align:right}
+.res .btn{width:100%;margin-top:8px}
+.note{font-size:.76rem;color:var(--mut);margin-top:10px}
+.ok{display:none;background:#e7f7ee;color:#1d6b42;border-radius:10px;padding:10px;font-size:.88rem;margin-top:10px}
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .im{aspect-ratio:4/3;background:#e6efe9}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card div.tx{padding:14px}
+.card h3{font-size:1.05rem;color:var(--g)}
+.card p{font-size:.88rem;color:var(--mut)}
+.card .from{display:inline-block;margin-top:8px;font-weight:700;color:var(--rose);font-size:.88rem}
+.eng{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px}
+.eng .ic{flex:0 0 40px;height:40px;border-radius:12px;background:#eaf3ef;display:grid;place-items:center;font-size:1.3rem}
+.eng h3{font-size:1rem}.eng p{font-size:.86rem;color:var(--mut)}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.85rem}
+.alt{background:#fff}
+footer{background:var(--g);color:#fff;padding:34px 0 90px;font-size:.92rem}
+footer .grid{gap:20px}
+footer a{color:#fff}
+footer h3{font-family:Georgia,serif;margin-bottom:8px}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.fab .btn{flex:1;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media(min-width:860px){.fab{left:auto;right:18px;width:auto}.fab .btn{flex:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+</defs></svg>
+
+<header><div class="wrap hd">
+  <a class="brand" href="#top" id="top">
+    <img src="https://le-fleuriste.fr/wp-content/themes/le-fleuriste/assets/images/logo.png" alt="Le Fleuriste" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
+    <span><b>Le Fleuriste</b><small>Artisan fleuriste</small></span>
+  </a>
+  <div class="hbtn">
+    <a class="btn b-call" href="tel:+33561630000"><svg><use href="#i-ph"/></svg><span class="t">Appeler</span></a>
+    <a class="btn b-wa" href="tel:+33561630000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="t">WhatsApp</span></a>
+  </div>
+</div></header>
+<template id="svglogo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Le Fleuriste"><circle cx="24" cy="24" r="23" fill="#2f5d50"/><g fill="#f3b6c1"><ellipse cx="24" cy="15" rx="5" ry="7"/><ellipse cx="24" cy="15" rx="5" ry="7" transform="rotate(72 24 21)"/><ellipse cx="24" cy="15" rx="5" ry="7" transform="rotate(144 24 21)"/><ellipse cx="24" cy="15" rx="5" ry="7" transform="rotate(216 24 21)"/><ellipse cx="24" cy="15" rx="5" ry="7" transform="rotate(288 24 21)"/></g><circle cx="24" cy="21" r="3.5" fill="#f6d36b"/><path d="M24 27v14" stroke="#bfe3d2" stroke-width="2"/><path d="M24 35c-4 0-7-2-8-5 4 0 7 2 8 5zm0 0c4 0 7-2 8-5-4 0-7 2-8 5z" fill="#bfe3d2"/></svg></template>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">🌸 Devis floral en 30 secondes</span>
+    <h1>Fleurir les moments qui comptent.</h1>
+    <p>Bouquets, compositions et décors réalisés avec attention : anniversaire, mariage, deuil, plantes &amp; Noël. Estimez votre budget instantanément et envoyez votre demande sur WhatsApp.</p>
+    <div class="cta">
+      <a class="btn b-g" style="background:#fff;color:var(--g)" href="#devis">Estimer ma commande</a>
+      <a class="btn b-wa" href="tel:+33561630000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Commande urgente</a>
+    </div>
+    <div class="trust"><span>✔ Créations sur mesure</span><span>✔ Fleurs fraîches</span><span>✔ Livraison possible</span></div>
+  </div>
+  <div class="hero-img"><img src="https://le-fleuriste.fr/wp-content/plugins/le-fleuriste-catalogue/assets/catalogue/anniversaire/Bouquet-anniversaire.png" alt="Bouquet Le Fleuriste" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=900&q=80'"></div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">Choisissez votre occasion, la taille et le délai : votre fourchette de prix s'affiche immédiatement.</p>
+  <form class="calc" id="f" novalidate>
+    <div>
+      <span class="lbl">1. Occasion</span>
+      <div class="chips c3" data-k="type">
+        <button type="button" class="chip on" data-v="anniv">🎂 Anniversaire<small>Bouquet joyeux</small></button>
+        <button type="button" class="chip" data-v="mariage">💍 Mariage<small>Bouquet & décor</small></button>
+        <button type="button" class="chip" data-v="deuil">🕊️ Deuil<small>Hommage</small></button>
+        <button type="button" class="chip" data-v="plantes">🪴 Plantes & déco<small>Tableau végétal</small></button>
+        <button type="button" class="chip" data-v="noel">🎄 Noël<small>Centre de table</small></button>
+        <button type="button" class="chip" data-v="autre">💐 Autre / sur mesure<small>Toutes occasions</small></button>
+      </div>
+      <span class="lbl">2. Taille de la création</span>
+      <div class="chips" data-k="size">
+        <button type="button" class="chip" data-v="s">Petite<small>Attention délicate</small></button>
+        <button type="button" class="chip on" data-v="m">Moyenne<small>La plus choisie</small></button>
+        <button type="button" class="chip" data-v="l">Généreuse<small>Effet waouh</small></button>
+        <button type="button" class="chip" data-v="xl">Prestige<small>Pièce d'exception</small></button>
+      </div>
+      <span class="lbl">3. Quantité</span>
+      <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Plus">+</button><small style="color:var(--mut)">création(s)</small></div>
+      <span class="lbl">4. Délai</span>
+      <div class="chips c3" data-k="delay">
+        <button type="button" class="chip on" data-v="std">Standard<small>48 h et +</small></button>
+        <button type="button" class="chip" data-v="j1">Demain<small>+10 %</small></button>
+        <button type="button" class="chip" data-v="urg">Aujourd'hui<small>Urgence +20 %</small></button>
+      </div>
+      <span class="lbl">5. Réception</span>
+      <div class="chips c3" data-k="deliv">
+        <button type="button" class="chip on" data-v="shop">Retrait boutique<small>Gratuit</small></button>
+        <button type="button" class="chip" data-v="city">Livraison Toulouse<small>~ 8-12 €</small></button>
+        <button type="button" class="chip" data-v="out">Agglomération<small>~ 12-20 €</small></button>
+      </div>
+      <span class="lbl">6. Vos coordonnées</span>
+      <div class="row2">
+        <div><input id="nm" placeholder="Votre prénom et nom *" autocomplete="name"><div class="emsg" id="e-nm"></div></div>
+        <div><input id="tl" type="tel" placeholder="Votre téléphone *" autocomplete="tel"><div class="emsg" id="e-tl"></div></div>
+        <div><input id="dt" type="date" aria-label="Date souhaitée"><div class="emsg" id="e-dt"></div></div>
+        <div><input id="cl" placeholder="Couleurs / fleurs préférées"><div class="emsg"></div></div>
+      </div>
+      <textarea id="ms" rows="2" placeholder="Message pour la carte, adresse de livraison… (facultatif)" style="margin-top:4px"></textarea>
+    </div>
+    <aside class="res" aria-live="polite">
+      <h3>Votre estimation</h3>
+      <div class="price" id="pr">—</div>
+      <small style="color:var(--mut)">TTC, fourchette indicative</small>
+      <ul id="sum"></ul>
+      <button class="btn b-wa" type="submit"><svg><use href="#i-wa"/></svg>Envoyer sur WhatsApp</button>
+      <a class="btn b-o" id="mail" href="#"><span>✉</span>Envoyer par email</a>
+      <a class="btn b-call" href="tel:+33561630000"><svg><use href="#i-ph"/></svg>Appeler la boutique</a>
+      <div class="ok" id="ok">✅ Demande prête ! WhatsApp s'ouvre avec votre récapitulatif. Le fleuriste vous confirme le prix exact.</div>
+      <p class="note">Estimation non contractuelle, ajustée selon les fleurs de saison. Prix définitif confirmé par la boutique.</p>
+    </aside>
+  </form>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Nos créations</h2>
+  <p class="sub">Pour chaque histoire, une création réalisée à la main.</p>
+  <div class="grid g4">
+    <div class="card"><div class="im"><img loading="lazy" src="https://le-fleuriste.fr/wp-content/themes/le-fleuriste/assets/images/anniversaire.png" alt="Anniversaire" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=75'"></div><div class="tx"><h3>Anniversaire</h3><p>Des bouquets joyeux, généreux et personnalisables.</p><span class="from">dès 30 €</span></div></div>
+    <div class="card"><div class="im"><img loading="lazy" src="https://le-fleuriste.fr/wp-content/themes/le-fleuriste/assets/images/mariage.png" alt="Mariage" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=75'"></div><div class="tx"><h3>Mariage</h3><p>Bouquets et décors pensés pour raconter votre journée.</p><span class="from">sur devis, dès 80 €</span></div></div>
+    <div class="card"><div class="im"><img loading="lazy" src="https://le-fleuriste.fr/wp-content/themes/le-fleuriste/assets/images/deuil.png" alt="Deuil" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=75'"></div><div class="tx"><h3>Deuil</h3><p>Des compositions sobres et délicates pour rendre hommage.</p><span class="from">dès 50 €</span></div></div>
+    <div class="card"><div class="im"><img loading="lazy" src="https://le-fleuriste.fr/wp-content/themes/le-fleuriste/assets/images/autres.jpg" alt="Plantes et décoration" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=75'"></div><div class="tx"><h3>Plantes &amp; décoration</h3><p>Tableaux végétaux, plantes et idées florales, fleurs de Noël.</p><span class="from">dès 25 €</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">Commander des fleurs doit être simple et rassurant.</p>
+  <div class="grid">
+    <div class="eng"><div class="ic">🌷</div><div><h3>Fraîcheur garantie</h3><p>Fleurs sélectionnées et préparées le jour même de votre commande.</p></div></div>
+    <div class="eng"><div class="ic">⚡</div><div><h3>Réponse rapide</h3><p>Votre demande WhatsApp est traitée en priorité pendant les horaires d'ouverture.</p></div></div>
+    <div class="eng"><div class="ic">💶</div><div><h3>Prix clair</h3><p>Estimation immédiate, prix exact confirmé avant toute réalisation.</p></div></div>
+    <div class="eng"><div class="ic">✂️</div><div><h3>100 % sur mesure</h3><p>Couleurs, fleurs, style : chaque création est réalisée à la main pour vous.</p></div></div>
+  </div>
+  <h2 style="margin-top:34px">Zone desservie</h2>
+  <p class="sub" style="margin-bottom:0">Retrait en boutique : Avenue de Grande Bretagne, 31300 Toulouse. Livraison sur demande :</p>
+  <div class="zone"><span>📍 Toulouse</span><span>Saint-Cyprien</span><span>Purpan</span><span>Casselardit</span><span>Blagnac</span><span>Colomiers</span><span>Tournefeuille</span><span>Agglomération toulousaine</span></div>
+</div></section>
+
+<footer><div class="wrap grid">
+  <div><h3>Le Fleuriste</h3><p>Artisan fleuriste — bouquets, compositions, mariage, deuil, plantes &amp; décoration.</p></div>
+  <div><h3>Contact</h3>
+    <p>📍 Avenue de Grande Bretagne, 31300 Toulouse</p>
+    <p>📞 <a href="tel:+33561630000">+33 5 61 63 00 00</a></p>
+    <p>✉ <a href="mailto:lefleuriste.85@gmail.com">lefleuriste.85@gmail.com</a></p>
+    <p>🌐 <a href="https://le-fleuriste.fr/" target="_blank" rel="noopener">le-fleuriste.fr</a> · <a href="https://www.instagram.com/lefleuriste.challans" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/Le-Fleuriste-challans-100324936001518" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+</div></footer>
+
+<div class="fab">
+  <a class="btn b-call" href="tel:+33561630000"><svg><use href="#i-ph"/></svg>Appeler</a>
+  <a class="btn b-wa" href="#devis"><svg><use href="#i-wa"/></svg>Devis WhatsApp</a>
+</div>
+
+<script>
+(function(){
+var PHONE='33561630000',MAIL='lefleuriste.85@gmail.com';
+var BASE={anniv:[30,45],mariage:[80,130],deuil:[50,80],plantes:[25,45],noel:[35,55],autre:[30,50]};
+var MULT={s:.7,m:1,l:1.6,xl:2.5};
+var DEL={std:1,j1:1.1,urg:1.2};
+var LIV={shop:[0,0],city:[8,12],out:[12,20]};
+var LAB={type:{anniv:'Anniversaire',mariage:'Mariage',deuil:'Deuil',plantes:'Plantes & déco',noel:'Noël',autre:'Sur mesure'},
+size:{s:'Petite',m:'Moyenne',l:'Généreuse',xl:'Prestige'},delay:{std:'Standard (48 h+)',j1:'Demain',urg:"Aujourd'hui (urgence)"},
+deliv:{shop:'Retrait boutique',city:'Livraison Toulouse',out:'Livraison agglomération'}};
+var st={type:'anniv',size:'m',delay:'std',deliv:'shop',q:1};
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('.chips').forEach(function(g){
+  g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+    g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');st[g.dataset.k]=b.dataset.v;calc();});
+});
+$('qm').onclick=function(){if(st.q>1){st.q--;calc()}};
+$('qp').onclick=function(){if(st.q<50){st.q++;calc()}};
+var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+$('dt').min=today.toISOString().slice(0,10);
+function r5(n){return Math.round(n/5)*5}
+function range(){
+  var b=BASE[st.type],m=MULT[st.size]*DEL[st.delay]*st.q,l=LIV[st.deliv];
+  return [Math.max(20,r5(b[0]*m))+l[0],r5(b[1]*m)+l[1]];
+}
+function calc(){
+  var r=range();$('q').textContent=st.q;
+  $('pr').textContent=r[0]+' – '+r[1]+' €';
+  var rows=[['Occasion',LAB.type[st.type]],['Taille',LAB.size[st.size]],['Quantité',st.q],['Délai',LAB.delay[st.delay]],['Réception',LAB.deliv[st.deliv]]];
+  if($('dt').value)rows.push(['Date',fmt($('dt').value)]);
+  $('sum').innerHTML=rows.map(function(x){return '<li><span>'+x[0]+'</span><b>'+esc(String(x[1]))+'</b></li>'}).join('');
+  $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis fleurs – '+LAB.type[st.type])+'&body='+encodeURIComponent(msg());
+}
+function fmt(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(){
+  var r=range(),v=function(i){return $(i).value.trim()};
+  return 'Bonjour Le Fleuriste, je souhaite un devis :\n'+
+  '• Occasion : '+LAB.type[st.type]+'\n• Taille : '+LAB.size[st.size]+'\n• Quantité : '+st.q+
+  '\n• Délai : '+LAB.delay[st.delay]+'\n• Réception : '+LAB.deliv[st.deliv]+
+  (v('dt')?'\n• Date souhaitée : '+fmt(v('dt')):'')+(v('cl')?'\n• Couleurs/fleurs : '+v('cl'):'')+
+  (v('ms')?'\n• Message : '+v('ms'):'')+
+  '\n\nEstimation affichée : '+r[0]+' – '+r[1]+' €'+
+  '\n\nNom : '+(v('nm')||'-')+'\nTél : '+(v('tl')||'-');
+}
+function setErr(id,t){$(id).classList.toggle('err',!!t);$('e-'+id).textContent=t||''}
+function valid(){
+  var ok=true,n=$('nm').value.trim(),t=$('tl').value.replace(/[\s.\-()]/g,''),d=$('dt').value;
+  if(n.length<2){setErr('nm','Indiquez votre nom');ok=false}else setErr('nm');
+  if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{8,15}$/.test(t)){setErr('tl','Numéro de téléphone invalide');ok=false}else setErr('tl');
+  if(d&&d<$('dt').min){setErr('dt','Date déjà passée');ok=false}else setErr('dt');
+  if(!ok){var f=document.querySelector('.err');if(f)f.focus()}
+  return ok;
+}
+['nm','tl','dt','cl','ms'].forEach(function(i){$(i).addEventListener('input',function(){if($(i).classList.contains('err'))setErr(i);calc()})});
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();if(!valid())return;
+  $('ok').style.display='block';
+  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg()),'_blank');
+});
+$('mail').addEventListener('click',function(e){if(!valid())e.preventDefault()});
+calc();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(le-fleuriste-bee0)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Amarante — Fleuriste & Leonidas Tea Room à Theux | Devis express</title>
+<meta name="description" content="L'Amarante, fleuriste à Theux : bouquets, orchidées, plantes, deuil, événements, ballotins Leonidas. Estimation instantanée et commande par WhatsApp ou téléphone.">
+<style>
+:root{--rose:#f78da7;--red:#cf2e2e;--orange:#ff6900;--grey:#abb8c3;--ink:#2a2226;--bg:#fdf8f6;--card:#fff;--muted:#6d6468;--line:#eadfe0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{background:var(--ink);color:#fff;font-size:.8rem;text-align:center;padding:6px 10px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
+.b-call{background:var(--red);color:#fff}.b-wa{background:#25d366;color:#fff}.b-ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.hbtn .btn{padding:9px 13px;font-size:.85rem}
+.hero{background:linear-gradient(135deg,#2a2226 0%,#4a2a33 100%);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15}
+.hero h1 em{color:var(--rose);font-style:normal}
+.hero p{opacity:.9;margin:12px 0 18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.logo-real{height:54px;width:auto;margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:.82rem}
+.badges span{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:999px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img,.gal .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#5a3a43}
+section{padding:40px 0}
+h2{font-family:Georgia,serif;font-size:1.7rem;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+/* Calculator */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(42,34,38,.06)}
+.step{margin-bottom:20px}
+.step>label,.step>.lbl{display:block;font-weight:700;margin-bottom:8px}
+.step>.lbl i{font-style:normal;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--muted);font-size:.78rem}
+.opt[aria-pressed=true]{border-color:var(--red);background:#fff3f4}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.row{display:grid;gap:12px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:42px;height:42px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:700;font-size:1.2rem}
+.err{color:var(--red);font-size:.82rem;margin-top:4px;display:none}
+.invalid .err{display:block}.invalid input,.invalid select{border-color:var(--red)}
+.result{background:linear-gradient(135deg,#fff3f4,#fff7ef);border:2px dashed var(--rose);border-radius:14px;padding:18px;margin-top:6px}
+.price{font-family:Georgia,serif;font-size:2rem;color:var(--red);font-weight:700}
+.result ul{list-style:none;font-size:.9rem;color:var(--muted);margin:8px 0}
+.result .acts{display:grid;gap:8px;margin-top:12px}
+.note{font-size:.75rem;color:var(--muted);margin-top:8px}
+.ok{display:none;background:#e9f9ef;border:1px solid #25d366;color:#13662f;padding:10px;border-radius:10px;margin-top:10px;font-size:.9rem}
+/* lists */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:1.02rem;margin-bottom:4px}.card p{font-size:.9rem;color:var(--muted)}
+.ico{font-size:1.5rem}
+.alt{background:#fff}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zone span{background:#f3ecec;padding:6px 12px;border-radius:999px;font-size:.88rem}
+footer{background:var(--ink);color:#ddd;padding:30px 0;font-size:.9rem}
+footer .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+footer b{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.2fr 1fr;align-items:center}.row.two{grid-template-columns:1fr 1fr}.calcwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}.result{position:sticky;top:90px}.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:480px){.hbtn .t{display:none}}
+</style>
+</head>
+<body>
+<div class="top">Lundi – Samedi 09H00 – 18H30 | Dimanche 09H00 – 18H00 · Livraison aux alentours de Theux (4910)</div>
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2a2226"/><g fill="#f78da7"><ellipse cx="20" cy="13" rx="4" ry="7"/><ellipse cx="20" cy="13" rx="4" ry="7" transform="rotate(72 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7" transform="rotate(144 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7" transform="rotate(216 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#cf2e2e"/></svg>
+    <span><b>L'Amarante</b><small>Fleurs · Leonidas · Tea Room</small></span>
+  </a>
+  <div class="hbtn">
+    <a class="btn b-call" href="tel:+3287530842">📞 <span class="t">Appeler</span></a>
+    <a class="btn b-wa" href="https://wa.me/3287530842" target="_blank" rel="noopener">💬 <span class="t">WhatsApp</span></a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <img class="logo-real" src="https://www.fleurslamarante.be/wp-content/uploads/2022/04/Logo-2016-blanc.png" alt="Logo L'Amarante" onerror="this.remove()">
+    <h1>Vos fleurs à Theux,<br><em>prix estimé en 30 secondes.</em></h1>
+    <p>Bouquets, orchidées, plantes, compositions de deuil, événements et ballotins Leonidas. Choisissez, obtenez une fourchette de prix et envoyez votre demande en un clic.</p>
+    <div class="cta">
+      <a class="btn b-call" href="#devis" style="background:var(--rose);color:var(--ink)">🌸 Estimer ma commande</a>
+      <a class="btn b-call" href="tel:+3287530842">📞 +32 87 53 08 42</a>
+    </div>
+    <div class="badges"><span>✔ Fleurs fraîches</span><span>✔ Livraison Theux & alentours</span><span>✔ Ouvert 7j/7</span></div>
+  </div>
+  <div class="gal">
+    <img src="https://www.fleurslamarante.be/wp-content/uploads/2022/04/313103027_489063683181776_5236039180619386499_n-300x300.jpg" alt="Bouquet L'Amarante" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">
+    <img src="https://www.fleurslamarante.be/wp-content/uploads/2022/04/c8312046-8c1f-466f-8fab-a0bbe8e0b052-300x300.jpeg" alt="Composition florale" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">
+    <img src="https://www.fleurslamarante.be/wp-content/uploads/2023/01/328003144_873787893715991_5468069588428076262_n-300x300.jpg" alt="Création L'Amarante" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">
+    <img src="https://www.fleurslamarante.be/wp-content/uploads/2022/04/315530705_3423325547898791_5530932912352471004_n1-300x300.jpg" alt="Fleurs et plantes" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">
+  </div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">Estimation indicative instantanée — confirmation du prix final par L'Amarante.</p>
+  <div class="calcwrap">
+  <form class="calc" id="f" novalidate>
+    <div class="step"><span class="lbl">1. Que souhaitez-vous ? <i>*</i></span>
+      <div class="opts" id="types"></div>
+      <div class="err" id="e-type">Choisissez un type de commande.</div>
+    </div>
+    <div class="step"><span class="lbl">2. Gamme</span>
+      <div class="opts" id="sizes"></div>
+    </div>
+    <div class="step"><span class="lbl">3. Quantité</span>
+      <div class="qty"><button type="button" id="minus" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="plus" aria-label="Plus">+</button></div>
+    </div>
+    <div class="step"><span class="lbl">4. Retrait ou livraison</span>
+      <div class="opts" id="dels"></div>
+    </div>
+    <div class="step"><span class="lbl">5. Délai</span>
+      <div class="opts" id="urg"></div>
+    </div>
+    <div class="row two">
+      <div class="step" id="w-name"><label for="name">Votre nom *</label><input id="name" autocomplete="name"><div class="err">Indiquez votre nom.</div></div>
+      <div class="step" id="w-tel"><label for="tel">Téléphone *</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xx xx xx"><div class="err">Numéro invalide.</div></div>
+    </div>
+    <div class="row two">
+      <div class="step" id="w-date"><label for="date">Date souhaitée *</label><input id="date" type="date"><div class="err">Choisissez une date (aujourd'hui ou plus tard).</div></div>
+      <div class="step"><label for="msg">Message / carte (optionnel)</label><input id="msg" placeholder="Couleurs, texte de la carte…"></div>
+    </div>
+  </form>
+  <aside class="result" id="res" aria-live="polite">
+    <div style="font-weight:700">Votre estimation</div>
+    <div class="price" id="price">—</div>
+    <ul id="recap"><li>Sélectionnez un type de commande pour démarrer.</li></ul>
+    <div class="acts">
+      <button class="btn b-wa" id="send">💬 Envoyer sur WhatsApp</button>
+      <a class="btn b-call" href="tel:+3287530842">📞 Appeler la boutique</a>
+      <button class="btn b-ghost" id="mail">✉️ Envoyer par e-mail</button>
+    </div>
+    <div class="ok" id="ok">✅ Demande prête ! Envoyez-la dans WhatsApp / votre messagerie qui vient de s'ouvrir.</div>
+    <p class="note">Fourchette indicative, hors disponibilité saisonnière. Prix confirmé par la boutique.</p>
+  </aside>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Nos créations & services</h2>
+  <p class="sub">Tout ce que vous trouvez à la boutique du 10 Rue du Pont.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">💐</div><h3>Bouquets</h3><p>Bouquets de saison composés à la main, Formule Amarante Bouquet + Pralines.</p></div>
+    <div class="card"><div class="ico">🌺</div><h3>Orchidées & plantes</h3><p>Orchidées moyennes et grandes, plantes vertes, Orchidée + Pralines.</p></div>
+    <div class="card"><div class="ico">🕊️</div><h3>Deuil</h3><p>Gerbes, coussins, couronnes et compositions livrées avec soin et discrétion.</p></div>
+    <div class="card"><div class="ico">🎉</div><h3>Événements</h3><p>Mariages, baptêmes, communions, décoration de tables et de salles.</p></div>
+    <div class="card"><div class="ico">🍫</div><h3>Leonidas – Tea Room</h3><p>Ballotins 300 g à 1,5 kg, sachets d'Orangettes et Manons, Tea Room sur place.</p></div>
+    <div class="card"><div class="ico">🥐</div><h3>Petit-Déjeuner & Bons cadeaux</h3><p>Petit-Déjeuner Amarante livré et bons cadeaux pour toutes les occasions.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="grid">
+    <div class="card"><h3>📍 Zone desservie</h3><p>Boutique à Theux (4910), livraison aux alentours :</p>
+      <div class="zone"><span>Theux</span><span>Polleur</span><span>Jehanster</span><span>Spa</span><span>Pepinster</span><span>Verviers</span><span>Jalhay</span><span>Aywaille</span></div>
+      <p class="note">Communes indicatives — vérifiez votre adresse par téléphone.</p></div>
+    <div class="card"><h3>🤝 Nos engagements</h3><p>✔ Fleurs fraîches sélectionnées<br>✔ Prix confirmé avant toute commande<br>✔ Ouvert 7 jours sur 7<br>✔ Livraison soignée, deuil en toute discrétion</p></div>
+    <div class="card"><h3>🕒 Horaires</h3><p>Lundi – Samedi : 09H00 – 18H30<br>Dimanche : 09H00 – 18H00</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap grid">
+  <div><b>L'Amarante</b><br>Fleuriste · Leonidas · Tea Room<br>10 Rue du Pont, 4910 Theux</div>
+  <div><b>Contact</b><br><a href="tel:+3287530842">+32 87 53 08 42</a><br><a href="mailto:info@fleurslamarante.be">info@fleurslamarante.be</a></div>
+  <div><b>Suivez-nous</b><br><a href="https://www.facebook.com/profile.php" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.fleurslamarante.be/" target="_blank" rel="noopener">fleurslamarante.be</a></div>
+</div></footer>
+
+<div class="sticky"><a class="btn b-call" href="tel:+3287530842">📞 Appeler</a><a class="btn b-wa" href="https://wa.me/3287530842" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+
+<script>
+const PHONE='3287530842',EMAIL='info@fleurslamarante.be';
+const TYPES={bouquet:{n:'Bouquet',d:'Fleurs de saison',r:[25,45]},orchid:{n:'Orchidée / plante',d:'Orchidée, plante verte',r:[20,40]},formule:{n:'Formule Amarante',d:'Bouquet/Orchidée + pralines',r:[40,65]},deuil:{n:'Deuil',d:'Gerbe, coussin, couronne',r:[60,120]},event:{n:'Événement',d:'Mariage, déco de table',r:[90,200]},ballotin:{n:'Ballotin Leonidas',d:'300 g à 1,5 kg',r:[15,25]}};
+const SIZES={s:{n:'Classique',d:'Essentiel',m:1},m:{n:'Généreux',d:'Le plus choisi',m:1.5},l:{n:'Prestige',d:'Grand format',m:2.2}};
+const DELS={pick:{n:'Retrait boutique',d:'Theux, gratuit',f:0},theux:{n:'Livraison Theux',d:'4910',f:5},near:{n:'Alentours',d:'Communes voisines',f:10}};
+const URG={std:{n:'Normal',d:'48 h ou plus',m:1},fast:{n:'Demain',d:'Sous 24 h',m:1.1},now:{n:"Aujourd'hui",d:'Urgent',m:1.2}};
+const st={type:null,size:'m',del:'pick',urg:'std',q:1};
+function build(id,obj,key){const el=document.getElementById(id);el.innerHTML='';for(const k in obj){const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',st[key]===k);b.innerHTML='<b>'+obj[k].n+'</b><small>'+obj[k].d+'</small>';b.onclick=()=>{st[key]=k;if(key==='type')document.getElementById('e-type').parentElement.classList.remove('invalid');renderAll()};el.appendChild(b)}}
+function renderAll(){build('types',TYPES,'type');build('sizes',SIZES,'size');build('dels',DELS,'del');build('urg',URG,'urg');calc()}
+const $=id=>document.getElementById(id);
+function range(){if(!st.type)return null;const t=TYPES[st.type],m=SIZES[st.size].m*URG[st.urg].m,f=DELS[st.del].f;const r5=x=>Math.round(x/5)*5;return[r5(t.r[0]*m*st.q)+f,r5(t.r[1]*m*st.q)+f]}
+function calc(){const r=range();$('q').textContent=st.q;if(!r){$('price').textContent='—';return}
+  $('price').textContent=r[0]+' € – '+r[1]+' €';
+  const d=$('date').value;
+  $('recap').innerHTML=['<li>🌸 '+TYPES[st.type].n+' · '+SIZES[st.size].n+' × '+st.q+'</li>','<li>🚚 '+DELS[st.del].n+(DELS[st.del].f?' (+'+DELS[st.del].f+' €)':'')+'</li>','<li>⏱️ '+URG[st.urg].n+(d?' · '+new Date(d+'T12:00').toLocaleDateString('fr-BE'):'')+'</li>'].join('')}
+$('minus').onclick=()=>{if(st.q>1){st.q--;calc()}};
+$('plus').onclick=()=>{if(st.q<20){st.q++;calc()}};
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());const iso=today.toISOString().slice(0,10);$('date').min=iso;
+$('date').onchange=()=>{const d=$('date').value,diff=(new Date(d)-new Date(iso))/864e5;if(d){st.urg=diff<=0?'now':diff<=1?'fast':'std';renderAll()}};
+['name','tel','date'].forEach(i=>$(i).addEventListener('input',()=>$('w-'+i).classList.remove('invalid')));
+function validate(){let ok=true;
+  if(!st.type){$('e-type').parentElement.classList.add('invalid');ok=false}
+  if($('name').value.trim().length<2){$('w-name').classList.add('invalid');ok=false}
+  const t=$('tel').value.replace(/[^\d+]/g,'');if(t.replace('+','').length<9){$('w-tel').classList.add('invalid');ok=false}
+  const d=$('date').value;if(!d||d<iso){$('w-date').classList.add('invalid');ok=false}
+  if(!ok){const f=document.querySelector('.invalid');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}
+  return ok}
+function message(){const r=range(),d=new Date($('date').value+'T12:00').toLocaleDateString('fr-BE'),m=$('msg').value.trim();
+  return ['Bonjour L\'Amarante, voici ma demande de devis :','',"• Commande : "+TYPES[st.type].n+' ('+SIZES[st.size].n+') × '+st.q,'• '+DELS[st.del].n,'• Date souhaitée : '+d+' ('+URG[st.urg].n+')','• Estimation en ligne : '+r[0]+' € – '+r[1]+' €',m?'• Message : '+m:'','','Nom : '+$('name').value.trim(),'Tél : '+$('tel').value.trim()].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n')}
+$('send').onclick=()=>{if(!validate())return;window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(message()),'_blank');$('ok').style.display='block'};
+$('mail').onclick=()=>{if(!validate())return;location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Demande de devis – '+TYPES[st.type].n)+'&body='+encodeURIComponent(message());$('ok').style.display='block'};
+renderAll();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(l-amarante-cf37)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

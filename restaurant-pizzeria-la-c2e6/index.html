@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizzeria La Terrasse – Réservation & Traiteur | Caraman (Toulouse Est)</title>
+<meta name="description" content="Réservez votre table ou demandez un devis traiteur pizza à la Pizzeria La Terrasse, 27 Cours Pasteur, 31460 Caraman. Sans commission.">
+<style>
+:root{--g:#1f5e3b;--g2:#16452b;--r:#c8402c;--c:#fbf6ee;--t:#2a2420;--m:#6d645c;--b:#e7ddcf;--rad:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--c);color:var(--t);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:44px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.15rem;color:var(--g);line-height:1.1}
+.brand small{display:block;font-size:.7rem;color:var(--m);letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.bp{background:var(--r);color:#fff}.bg{background:var(--g);color:#fff}.bw{background:#25D366;color:#fff}.bo{background:#fff;color:var(--g);border:2px solid var(--g)}
+.hero{position:relative;color:#fff;background:var(--g2) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,25,.55),rgba(15,40,25,.85))}
+.hero .wrap{position:relative;padding:70px 18px 60px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-bottom:12px}
+.hero p{max-width:560px;opacity:.95;margin-bottom:22px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:999px;font-size:.8rem;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--g);margin-bottom:6px}
+.sub{color:var(--m);margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--b);border-radius:var(--rad);overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#e9dfcf}
+.card .in{padding:16px}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.price{color:var(--r);font-weight:800}
+.note{font-size:.78rem;color:var(--m);margin-top:10px}
+#resa{background:#fff;border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.bk{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:860px){.bk{grid-template-columns:1.4fr 1fr}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--c);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:none;padding:11px;border-radius:999px;font-weight:700;color:var(--m);cursor:pointer;font-size:.95rem}
+.tabs button.on{background:var(--g);color:#fff}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--b);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--t)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+.bad{border-color:var(--r)!important;background:#fff6f4}
+.err{color:var(--r);font-size:.8rem;margin-top:4px;display:none}
+.err.show{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{display:flex;align-items:center;border:1.5px solid var(--b);border-radius:10px;overflow:hidden}
+.cnt button{width:48px;height:46px;border:0;background:var(--c);font-size:1.3rem;cursor:pointer;color:var(--g);font-weight:700}
+.cnt input{border:0;text-align:center;border-radius:0;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.slots button{padding:10px 0;border:1.5px solid var(--b);border-radius:10px;background:#fff;font-weight:600;cursor:pointer;font-size:.9rem}
+.slots button.on{background:var(--g);border-color:var(--g);color:#fff}
+.slots button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slt{font-size:.78rem;color:var(--m);margin:8px 0 6px;text-transform:uppercase;letter-spacing:.08em}
+.recap{background:var(--c);border:1px solid var(--b);border-radius:var(--rad);padding:18px;position:sticky;top:80px;align-self:start}
+.recap h3{color:var(--g);margin-bottom:10px;font-family:Georgia,serif}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+.recap dt{color:var(--m)}.recap dd{font-weight:600;text-align:right}
+.est{margin-top:12px;padding-top:12px;border-top:1px dashed var(--b);display:flex;justify-content:space-between;font-weight:700}
+.acts{display:grid;gap:8px;margin-top:16px}
+.ok{display:none;background:#eaf5ee;border:1px solid #b9dcc6;color:var(--g2);padding:14px;border-radius:10px;margin-top:14px;font-size:.92rem}
+.ok.show{display:block}
+.trt{display:none}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.info .card{padding:20px}
+.info h3{color:var(--g);margin-bottom:8px}
+table{width:100%;font-size:.92rem;border-collapse:collapse}
+td{padding:5px 0;border-bottom:1px solid var(--b)}td:last-child{text-align:right;font-weight:600}
+.perks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+.perks div{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px 14px;font-size:.9rem}
+footer{background:var(--g2);color:#dfe9e2;padding:30px 0 90px;font-size:.88rem;text-align:center}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:#fff;border-top:1px solid var(--b);z-index:30}
+.sticky .btn{padding:11px 6px;font-size:.85rem}
+@media(min-width:860px){.sticky{display:none}footer{padding-bottom:30px}}
+@media(max-width:520px){.hdcta{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f5e3b"/><path d="M32 12 L52 46 Q32 54 12 46 Z" fill="#f4c56a"/><path d="M14 45 Q32 53 50 45" stroke="#b5652e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="28" r="3.2" fill="#c8402c"/><circle cx="37" cy="37" r="3.2" fill="#c8402c"/><circle cx="25" cy="39" r="3.2" fill="#c8402c"/><path d="M33 22c3-3 6-3 8-2-2 3-5 4-8 2z" fill="#4fae6c"/></symbol>
+</defs></svg>
+
+<header><div class="wrap hd">
+  <a href="#" class="brand" id="brand">
+    <img src="https://pizzeria-la-terrasse.odoo.com/web/image/website/1/logo/PIZZERIA%20LA%20TERRASSE?unique=d502af6" alt="Logo Pizzeria La Terrasse" onerror="this.outerHTML='<svg viewBox=&quot;0 0 64 64&quot;><use href=&quot;#logo&quot;/></svg>'">
+    <span><b>Pizzeria La Terrasse</b><small>Caraman · Toulouse Est</small></span>
+  </a>
+  <a href="#resa" class="btn bp hdcta">Réserver</a>
+</div></header>
+
+<div class="hero" style="background-image:url('https://pizzeria-la-terrasse.odoo.com/web/image/1040-11b7b065/IMG_20250531_213847.webp'),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=70')">
+  <div class="wrap">
+    <span class="tag">🌿 Pizzeria de passionnés · écrin de verdure</span>
+    <h1>Prenez le temps de pro-fi-ter&nbsp;!</h1>
+    <p>Jean, Marina et leur équipe vous accueillent derrière la façade verte du 27 Cours Pasteur. Farines sélectionnées, beaux ingrédients, musique et douceur. Réservez votre table ou votre pizza-party en 1 minute, sans intermédiaire.</p>
+    <div class="row">
+      <a href="#resa" class="btn bp">📅 Réserver une table</a>
+      <a href="#resa" class="btn bo" onclick="setMode('traiteur')">🍕 Devis événement</a>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Nos spécialités & formules</h2>
+  <p class="sub">Les pizzas de Jean, pâte maison et produits choisis. Pour vos évènements, on s'occupe de tout.</p>
+  <div class="grid">
+    <div class="card"><img src="https://pizzeria-la-terrasse.odoo.com/web/image/1113-4ab70f42/515627036_1787025665185315_4448624534141628190_n.webp" alt="Pizza artisanale" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=70'"><div class="in"><h3>Pizzas artisanales</h3><p>Pâte maison, farines sélectionnées, garnitures généreuses.</p><p class="price">dès 11 €*</p></div></div>
+    <div class="card"><img src="https://pizzeria-la-terrasse.odoo.com/web/image/1114-7e0839cd/505544432_713890844616225_5650942730351488531_n.webp" alt="Repas en terrasse" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=70'"><div class="in"><h3>Dîner en terrasse</h3><p>Une table dans notre jardin caché, au calme, en musique.</p><p class="price">Sur réservation</p></div></div>
+    <div class="card"><img src="https://pizzeria-la-terrasse.odoo.com/web/image/1510-86e4edb9/IMG-20250923-WA0010%281%29.webp" alt="Évènement pizza" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=70'"><div class="in"><h3>Groupes & évènements</h3><p>Anniversaires, repas d'entreprise, privatisation, pizza-party.</p><p class="price">dès 18 €/pers.*</p></div></div>
+    <div class="card"><img src="https://pizzeria-la-terrasse.odoo.com/web/image/1075-838ab9fc/IMG_20250608_202517.webp" alt="Pizzas à emporter" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=800&q=70'"><div class="in"><h3>Traiteur & à emporter</h3><p>Plateaux de pizzas pour vos fêtes, retrait ou livraison locale.</p><p class="price">Sur devis</p></div></div>
+  </div>
+  <p class="note">* Tarifs indicatifs pour la démo, à ajuster par le restaurant.</p>
+</div></section>
+
+<section id="resa"><div class="wrap">
+  <h2>Réservez en ligne, 24h/24</h2>
+  <p class="sub">Réponse directe du restaurant. 0 % de commission, aucune plateforme.</p>
+  <div class="bk">
+    <form id="f" novalidate>
+      <div class="tabs"><button type="button" id="tT" class="on" onclick="setMode('table')">🍽️ Table</button><button type="button" id="tE" onclick="setMode('traiteur')">🎉 Traiteur / Évènement</button></div>
+
+      <label for="formule">Formule / prestation</label>
+      <select id="formule"></select>
+
+      <div class="two">
+        <div><label for="date">Date</label><input type="date" id="date"><div class="err" id="eDate">Choisissez une date valide.</div></div>
+        <div><label for="nb">Convives</label><div class="cnt"><button type="button" onclick="step(-1)" aria-label="Moins">−</button><input id="nb" type="number" inputmode="numeric" value="2" min="1"><button type="button" onclick="step(1)" aria-label="Plus">+</button></div><div class="err" id="eNb"></div></div>
+      </div>
+
+      <label>Créneau</label>
+      <div id="slotsBox"></div>
+      <div class="err" id="eSlot">Choisissez un créneau.</div>
+
+      <div class="trt" id="trtBox">
+        <label for="lieu">Lieu de l'évènement</label>
+        <select id="lieu"><option>Au restaurant (privatisation)</option><option>Chez moi / salle (livraison)</option><option>Retrait au restaurant</option></select>
+        <label for="budget">Budget indicatif / pers.</label>
+        <select id="budget"><option>Non défini</option><option>15 – 20 €</option><option>20 – 30 €</option><option>30 € et +</option></select>
+      </div>
+
+      <div class="two">
+        <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="err" id="eNom">Indiquez votre nom.</div></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel">Numéro invalide (10 chiffres).</div></div>
+      </div>
+      <label for="mail">Email <span style="color:var(--m);font-weight:400">(facultatif)</span></label>
+      <input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><div class="err" id="eMail">Email invalide.</div>
+      <label for="msg">Précisions <span style="color:var(--m);font-weight:400">(allergies, chaise bébé, occasion…)</span></label>
+      <textarea id="msg" rows="3"></textarea>
+    </form>
+
+    <aside class="recap">
+      <h3>Votre récapitulatif</h3>
+      <dl id="rc"></dl>
+      <div class="est"><span id="estL">Estimation</span><span id="est">—</span></div>
+      <div class="acts">
+        <button class="btn bw" onclick="send('wa')">💬 Envoyer par WhatsApp</button>
+        <button class="btn bg" onclick="send('mail')">✉️ Envoyer par email</button>
+        <a class="btn bo" href="tel:+33561836500">📞 Appeler le 05 61 83 65 00</a>
+      </div>
+      <div class="ok" id="ok"></div>
+    </aside>
+  </div>
+  <div class="perks">
+    <div>✅ <b>Rappel WhatsApp</b> automatique la veille</div>
+    <div>⭐ Message post-repas pour <b>avis Google</b></div>
+    <div>📱 <b>QR code menu</b> sur chaque table</div>
+    <div>💶 <b>0 % commission</b> vs plateformes</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Infos pratiques</h2>
+  <p class="sub">Au coin d'une petite rue, derrière la façade verte.</p>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>27 Cours Pasteur<br>31460 Caraman (Toulouse Est)</p><p style="margin-top:12px"><a class="btn bo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+La+Terrasse+27+Cours+Pasteur+31460+Caraman">Itinéraire</a></p></div>
+    <div class="card"><h3>🕒 Service (créneaux de réservation)</h3><table><tr><td>Midi</td><td>12h00 – 13h30</td></tr><tr><td>Soir</td><td>19h00 – 21h30</td></tr></table><p class="note">Jours et horaires d'ouverture à confirmer par l'établissement.</p></div>
+    <div class="card"><h3>📞 Contact</h3><p><a href="tel:+33561836500">05 61 83 65 00</a><br><a href="mailto:laterrassedecaraman@gmail.com">laterrassedecaraman@gmail.com</a></p><p class="row" style="margin-top:12px"><a class="btn bo" target="_blank" rel="noopener" href="https://www.instagram.com/pizzeria_la_terrasse">Instagram</a><a class="btn bo" target="_blank" rel="noopener" href="https://pizzeria-la-terrasse.odoo.com/website/social/facebook">Facebook</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Pizzeria La Terrasse</b> · 27 Cours Pasteur, 31460 Caraman · <a href="tel:+33561836500">05 61 83 65 00</a></p>
+  <p style="opacity:.7;margin-top:6px">Démo de module de réservation · © 2026</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn bg" href="tel:+33561836500">📞 Appel</a>
+  <a class="btn bw" target="_blank" rel="noopener" href="tel:+33561836500">💬 WhatsApp</a>
+  <a class="btn bp" href="#resa">📅 Réserver</a>
+</div>
+
+<script>
+const PHONE='33561836500',MAIL='laterrassedecaraman@gmail.com',$=id=>document.getElementById(id);
+const F={
+ table:[['Dîner à la carte',0],['Table en terrasse',0],['Salle intérieure',0],['Anniversaire à table',0]],
+ traiteur:[['Pizza-party (buffet pizzas)',18],['Plateaux pizzas à emporter',14],['Privatisation du restaurant',30],['Repas d\'entreprise',22]]
+};
+const SL={Midi:['12:00','12:30','13:00','13:30'],Soir:['19:00','19:30','20:00','20:30','21:00','21:30']};
+let mode='table',slot='',touched=false;
+function setMode(m){
+ mode=m;$('tT').classList.toggle('on',m==='table');$('tE').classList.toggle('on',m!=='table');
+ $('formule').innerHTML=F[m].map(([n,p],i)=>`<option value="${i}">${n}${p?` — dès ${p} €/pers.`:''}</option>`).join('');
+ $('trtBox').style.display=m==='traiteur'?'block':'none';
+ const n=$('nb');if(m==='traiteur'&&+n.value<10)n.value=10;if(m==='table'&&+n.value>20)n.value=4;
+ const d=new Date();d.setDate(d.getDate()+(m==='traiteur'?3:0));$('date').min=iso(d);
+ if($('date').value&&$('date').value<$('date').min)$('date').value=$('date').min;
+ $('ok').classList.remove('show');renderSlots();upd();
+}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function step(k){const n=$('nb');n.value=Math.max(1,Math.min(mode==='table'?20:300,(+n.value||0)+k));upd()}
+function renderSlots(){
+ const d=$('date').value,now=new Date(),today=d===iso(now);
+ $('slotsBox').innerHTML=Object.entries(SL).map(([k,arr])=>`<div class="slt">${k}</div><div class="slots">${arr.map(h=>{
+  const [hh,mm]=h.split(':'),past=today&&(+hh*60+ +mm)<=now.getHours()*60+now.getMinutes()+30;
+  if(past&&slot===h)slot='';
+  return `<button type="button" ${past?'disabled':''} class="${slot===h?'on':''}" data-h="${h}">${h.replace(':','h')}</button>`}).join('')}</div>`).join('');
+ $('slotsBox').querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>{slot=b.dataset.h;renderSlots();upd()});
+}
+function fmtDate(v){if(!v)return'—';const[y,m,d]=v.split('-');return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function data(){
+ const [n,p]=F[mode][+$('formule').value||0];
+ return{type:mode==='table'?'Réservation de table':'Demande de devis traiteur',formule:n,prix:p,date:$('date').value,nb:+$('nb').value||0,
+  slot,nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),msg:$('msg').value.trim(),lieu:$('lieu').value,budget:$('budget').value};
+}
+function upd(){
+ const x=data(),rows=[['Type',x.type],['Formule',x.formule],['Date',fmtDate(x.date)],['Heure',x.slot?x.slot.replace(':','h'):'—'],['Convives',x.nb||'—']];
+ if(mode==='traiteur')rows.push(['Lieu',x.lieu],['Budget',x.budget]);
+ rows.push(['Nom',x.nom||'—'],['Tél.',x.tel||'—']);
+ $('rc').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(String(b))}</dd>`).join('');
+ if(x.prix){$('estL').textContent='Estimation indicative';$('est').textContent=x.nb?`≈ ${x.prix*x.nb} €`:'—'}
+ else{$('estL').textContent='Acompte';$('est').textContent='Aucun · paiement sur place'}
+ if(touched)validate();
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function flag(id,eid,bad,txt){const el=$(id);if(el)el.classList.toggle('bad',bad);const e=$(eid);if(txt)e.textContent=txt;e.classList.toggle('show',bad);return!bad}
+function validate(){
+ const x=data(),min=$('date').min,tel=x.tel.replace(/[\s.\-]/g,'');
+ const nbMin=mode==='traiteur'?10:1,nbMax=mode==='table'?20:300;
+ let ok=true;
+ ok&=flag('date','eDate',!x.date||x.date<min,mode==='traiteur'?'Prévoir au moins 3 jours à l\'avance.':'Choisissez une date valide.');
+ ok&=flag('nb','eNb',x.nb<nbMin||x.nb>nbMax,mode==='traiteur'?'Traiteur : 10 à 300 personnes.':'1 à 20 couverts (au-delà : onglet Évènement).');
+ ok&=flag(null,'eSlot',!x.slot);
+ ok&=flag('nom','eNom',x.nom.length<2);
+ ok&=flag('tel','eTel',!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel));
+ ok&=flag('mail','eMail',x.mail!==''&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.mail));
+ return!!ok;
+}
+function msgText(x,ref){
+ let t=`Bonjour Pizzeria La Terrasse 👋\n${x.type} (réf. ${ref})\n\n• Formule : ${x.formule}\n• Date : ${fmtDate(x.date)}\n• Heure : ${x.slot.replace(':','h')}\n• Convives : ${x.nb}\n`;
+ if(mode==='traiteur')t+=`• Lieu : ${x.lieu}\n• Budget : ${x.budget}\n`;
+ if(x.prix)t+=`• Estimation : ≈ ${x.prix*x.nb} €\n`;
+ t+=`\n• Nom : ${x.nom}\n• Tél : ${x.tel}\n`;if(x.mail)t+=`• Email : ${x.mail}\n`;if(x.msg)t+=`• Précisions : ${x.msg}\n`;
+ return t+'\nMerci de me confirmer 🙏';
+}
+function send(ch){
+ touched=true;
+ if(!validate()){const e=document.querySelector('.err.show');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const x=data(),ref='LT-'+Date.now().toString(36).slice(-5).toUpperCase(),t=msgText(x,ref);
+ const url=ch==='wa'?`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`:`mailto:${MAIL}?subject=${encodeURIComponent(x.type+' – '+fmtDate(x.date)+' – '+x.nb+' pers. ('+ref+')')}&body=${encodeURIComponent(t)}`;
+ if(ch==='wa')window.open(url,'_blank');else location.href=url;
+ $('ok').innerHTML=`✅ <b>Demande ${ref} prête !</b><br>${ch==='wa'?'WhatsApp s\'est ouvert : appuyez sur « Envoyer ».':'Votre messagerie s\'est ouverte : appuyez sur « Envoyer ».'}<br>Le restaurant vous confirme rapidement au ${esc(x.tel)}. Un rappel vous sera envoyé la veille.`;
+ $('ok').classList.add('show');
+}
+['formule','nb','nom','tel','mail','msg','lieu','budget'].forEach(id=>$(id).addEventListener('input',upd));
+$('date').addEventListener('input',()=>{renderSlots();upd()});
+$('date').value=iso(new Date());
+setMode('table');
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(restaurant-pizzeria-la-c2e6)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

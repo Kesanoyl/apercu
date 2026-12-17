@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie Adamo — Carrossier à Saint-Étienne | Devis express</title>
+<meta name="description" content="Carrosserie Adamo, 15 Rue Chomier 42100 Saint-Étienne. Réparation carrosserie, peinture, débosselage, pare-brise. Estimation instantanée et envoi WhatsApp.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#243344;--txt:#e8eef4;--mut:#9aabbd;--acc:#e63946;--acc2:#ff6b5b;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:1.05rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:.72rem;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn-call{background:var(--acc);color:#fff}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:9px 13px;font-size:.85rem}
+.hero{position:relative;padding:46px 0 36px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,32,.55),var(--bg) 92%),url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70") center/cover,linear-gradient(135deg,#1c2a3a,#0f1720)}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(230,57,70,.15);color:var(--acc2);border:1px solid rgba(230,57,70,.4);padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin-bottom:12px}
+h1 span{color:var(--acc2)}
+.lead{color:#cdd8e3;max-width:600px;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 200px}
+.addr{margin-top:16px;color:var(--mut);font-size:.9rem}
+section{padding:40px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+/* Calculateur */
+#devis .card{padding:18px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.q{font-weight:700;margin-bottom:12px;font-size:1.05rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{background:#0f1923;border:2px solid var(--line);border-radius:12px;padding:13px 12px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;font-size:.92rem}
+.opt strong{display:block;font-size:.95rem}
+.opt span{color:var(--mut);font-size:.8rem}
+.opt.sel{border-color:var(--acc);background:rgba(230,57,70,.1)}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1923;color:var(--txt);font-size:16px;font-family:inherit}
+input.err,select.err{border-color:var(--acc)}
+.errmsg{color:var(--acc2);font-size:.82rem;margin-top:6px;min-height:1em}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.navb .btn{flex:1}
+.price{background:linear-gradient(135deg,#2a1216,#16212d);border:1px solid rgba(230,57,70,.45);border-radius:12px;padding:18px;text-align:center;margin-bottom:14px}
+.price small{color:var(--mut);display:block}
+.price b{font-size:2rem;color:#fff;display:block;margin:4px 0}
+.recap{list-style:none;font-size:.92rem}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.recap li span:first-child{color:var(--mut)}
+.recap li span:last-child{text-align:right}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.final{display:grid;gap:10px;margin-top:16px}
+.hide{display:none}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.svc h3{font-size:1.02rem;margin:8px 0 4px}
+.svc p{color:var(--mut);font-size:.88rem}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(230,57,70,.14);display:grid;place-items:center}
+.photo{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#1c2a3a,#2a1216)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.eng li{list-style:none;padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.eng li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zone span{background:#0f1923;border:1px solid var(--line);padding:6px 11px;border-radius:99px;font-size:.84rem}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r);margin-top:14px;background:#16212d}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:.85rem}
+footer a{color:var(--txt)}
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.sticky .btn{padding:12px 8px}
+@media(min-width:760px){.row{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:420px){.nav .txt{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Carrosserie Adamo">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b5b"/><stop offset="1" stop-color="#c1121f"/></linearGradient></defs>
+      <rect width="48" height="48" rx="11" fill="url(#lg)"/>
+      <path d="M13 34 L22 12 h4 L35 34 h-5 l-2-5.5 h-8.2 L17.8 34z M21.3 24.6 h5.4 L24 17.4z" fill="#fff"/>
+      <path d="M7 38 q5-3 11-3 h12 q6 0 11 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>
+      <circle cx="15" cy="39.5" r="1.8" fill="#fff"/><circle cx="33" cy="39.5" r="1.8" fill="#fff"/>
+    </svg>
+    <div><b>CARROSSERIE ADAMO</b><small>Saint-Étienne</small></div>
+  </a>
+  <a class="btn btn-call" href="tel:+33477801118">📞 <span class="txt">04 77 80 11 18</span></a>
+</div></header>
+
+<section class="hero"><div class="hero-bg"></div><div class="wrap">
+  <span class="tag">Carrossier à Saint-Étienne · 42100</span>
+  <h1>Votre carrosserie réparée,<br><span>votre estimation en 30 secondes.</span></h1>
+  <p class="lead">Choc, rayure, bosse, pare-brise ou peinture : obtenez une fourchette de prix immédiate et envoyez votre demande directement à l’atelier sur WhatsApp.</p>
+  <div class="cta">
+    <a class="btn btn-call" href="#devis">⚡ Estimer ma réparation</a>
+    <a class="btn btn-wa" id="waTop" href="tel:+33477801118" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn btn-ghost" href="tel:+33477801118">📞 Appel urgent</a>
+  </div>
+  <p class="addr">📍 15 Rue Chomier 42100 Saint-Étienne</p>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">3 étapes, sans engagement. Fourchette indicative, confirmée après examen du véhicule.</p>
+  <div class="card">
+    <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="st" data-s="1">
+      <p class="q">1. Quel type d’intervention ?</p>
+      <div class="opts" id="types"></div>
+      <p class="errmsg" id="e1"></p>
+    </div>
+
+    <div class="st hide" data-s="2">
+      <p class="q">2. Étendue des dégâts & véhicule</p>
+      <p style="color:var(--mut);font-size:.85rem;margin-bottom:8px">Nombre d’éléments touchés (portière, aile, pare-chocs…)</p>
+      <div class="opts" id="qty"></div>
+      <label for="veh">Gabarit du véhicule</label>
+      <select id="veh">
+        <option value="1">Citadine / compacte</option>
+        <option value="1.15">Berline / break</option>
+        <option value="1.3">SUV / 4x4 / monospace</option>
+        <option value="1.4">Utilitaire</option>
+      </select>
+      <label for="urg">Délai souhaité</label>
+      <select id="urg">
+        <option value="1">Standard (selon planning)</option>
+        <option value="1.15">Prioritaire (sous quelques jours)</option>
+        <option value="1.3">Urgent (dès que possible)</option>
+      </select>
+      <label for="assu">Prise en charge assurance ?</label>
+      <select id="assu">
+        <option>Je ne sais pas</option><option>Oui, sinistre déclaré</option><option>Non, à mes frais</option>
+      </select>
+      <p class="errmsg" id="e2"></p>
+    </div>
+
+    <div class="st hide" data-s="3">
+      <p class="q">3. Vos coordonnées</p>
+      <div class="row">
+        <div><label for="nom">Nom *</label><input id="nom" autocomplete="name" placeholder="Ex. Martin Dupont"></div>
+        <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="mod">Marque / modèle</label><input id="mod" placeholder="Ex. Peugeot 208"></div>
+        <div><label for="imm">Immatriculation</label><input id="imm" placeholder="AA-123-AA" maxlength="10"></div>
+      </div>
+      <label for="msg">Détails (facultatif)</label>
+      <textarea id="msg" rows="3" placeholder="Ex. rayure profonde portière arrière gauche"></textarea>
+      <p class="errmsg" id="e3"></p>
+    </div>
+
+    <div class="st hide" data-s="4">
+      <div class="price"><small>Estimation indicative</small><b id="range">—</b><small>TTC · pièces & main-d’œuvre</small></div>
+      <ul class="recap" id="recap"></ul>
+      <div class="final">
+        <a class="btn btn-wa" id="waSend" target="_blank" rel="noopener">💬 Envoyer ma demande sur WhatsApp</a>
+        <a class="btn btn-call" href="tel:+33477801118">📞 Appeler l’atelier : 04 77 80 11 18</a>
+        <a class="btn btn-ghost" id="mailSend">✉️ Envoyer par email</a>
+      </div>
+      <p class="note">Fourchette calculée à titre indicatif à partir des informations saisies. Le prix définitif est établi par la Carrosserie Adamo après inspection du véhicule. Joignez vos photos dans WhatsApp pour une réponse plus précise.</p>
+    </div>
+
+    <div class="navb">
+      <button class="btn btn-ghost" id="prev" type="button">← Retour</button>
+      <button class="btn btn-call" id="next" type="button">Continuer →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Tous véhicules particuliers et utilitaires.</p>
+  <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Nos engagements</h2>
+    <ul class="eng">
+      <li>Devis gratuit et sans engagement</li>
+      <li>Prix définitif annoncé avant toute intervention</li>
+      <li>Accompagnement dans vos démarches d’assurance</li>
+      <li>Travail soigné, contrôle final avant restitution</li>
+      <li>Réponse rapide sur WhatsApp ou par téléphone</li>
+    </ul>
+  </div>
+  <div class="photo"><img src="https://images.unsplash.com/photo-1632823469850-1b7b1e8b7e2a?auto=format&fit=crop&w=900&q=70" alt="Atelier de carrosserie" loading="lazy" onerror="this.remove()"></div>
+</div></section>
+
+<section id="zone"><div class="wrap">
+  <h2>Zone desservie</h2>
+  <p class="sub">Atelier au 15 Rue Chomier, 42100 Saint-Étienne — accessible depuis toute l’agglomération stéphanoise.</p>
+  <div class="zone"><span>Saint-Étienne</span><span>Saint-Priest-en-Jarez</span><span>Villars</span><span>La Talaudière</span><span>Saint-Jean-Bonnefonds</span><span>Saint-Chamond</span><span>Firminy</span><span>Roche-la-Molière</span><span>Andrézieux-Bouthéon</span></div>
+  <iframe loading="lazy" title="Carte Carrosserie Adamo" src="https://www.google.com/maps?q=15+Rue+Chomier+42100+Saint-%C3%89tienne&output=embed"></iframe>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--txt)">Carrosserie Adamo</b> — 15 Rue Chomier 42100 Saint-Étienne</p>
+  <p>📞 <a href="tel:+33477801118">+33 4 77 80 11 18</a> · ✉️ <a href="mailto:carrosserie.adamo@wanadoo.fr">carrosserie.adamo@wanadoo.fr</a></p>
+  <p style="margin-top:8px">© <span id="yr"></span> Carrosserie Adamo</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn btn-call" href="tel:+33477801118">📞 Appeler</a>
+  <a class="btn btn-wa" href="tel:+33477801118" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+const PHONE="33477801118", EMAIL="carrosserie.adamo@wanadoo.fr";
+const TYPES=[
+ {id:"rayure",n:"Rayure / éraflure",d:"Polissage, retouche",min:90,max:250,ic:"M4 20 L20 4"},
+ {id:"bosse",n:"Bosse / débosselage",d:"Sans peinture si possible",min:120,max:380,ic:"M3 16 Q12 6 21 16"},
+ {id:"choc",n:"Choc / accrochage",d:"Pare-chocs, aile, portière",min:350,max:1100,ic:"M12 3 L14 10 L21 12 L14 14 L12 21 L10 14 L3 12 L10 10Z"},
+ {id:"peinture",n:"Peinture",d:"Élément ou complète",min:280,max:650,ic:"M5 19 h14 M7 15 l8-10 l3 3 l-8 10z"},
+ {id:"vitrage",n:"Pare-brise / vitrage",d:"Réparation, remplacement",min:80,max:650,ic:"M4 17 L6 7 H18 L20 17Z"},
+ {id:"optique",n:"Optiques / rétros",d:"Phares, feux, rétroviseurs",min:90,max:450,ic:"M4 12 a8 6 0 1 0 16 0 a8 6 0 1 0 -16 0"},
+ {id:"sinistre",n:"Sinistre important",d:"Gros choc, expertise",min:1200,max:4000,ic:"M12 3 L22 20 H2Z M12 10 v5 M12 17.5 v.5"},
+ {id:"autre",n:"Autre / je ne sais pas",d:"Diagnostic à l’atelier",min:0,max:0,ic:"M9 9 a3 3 0 1 1 3 3 v2 M12 17 v.5"}
+];
+const QTY=[{v:1,n:"1 élément"},{v:1.8,n:"2 éléments"},{v:2.5,n:"3 éléments"},{v:3.3,n:"4 et +"}];
+const st={step:1,type:null,qty:null};
+const $=id=>document.getElementById(id);
+const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const fmt=n=>Math.round(n/10)*10+" €";
+
+$("types").innerHTML=TYPES.map(t=>`<button type="button" class="opt" data-t="${t.id}"><strong>${t.n}</strong><span>${t.d}</span></button>`).join("");
+$("qty").innerHTML=QTY.map((q,i)=>`<button type="button" class="opt" data-q="${i}"><strong>${q.n}</strong></button>`).join("");
+$("svcGrid").innerHTML=TYPES.filter(t=>t.id!=="autre").map(t=>`<div class="card svc"><div class="ico">${svg(t.ic)}</div><h3>${t.n}</h3><p>${t.d}${t.max?` · à partir de ${t.min} €*`:""}</p></div>`).join("")+`<p style="color:var(--mut);font-size:.78rem;grid-column:1/-1">*Tarifs indicatifs, devis personnalisé après examen.</p>`;
+$("yr").textContent=new Date().getFullYear();
+
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-t]").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");st.type=TYPES.find(t=>t.id===b.dataset.t);$("e1").textContent="";
+  setTimeout(()=>go(1),180);
+});
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-q]").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");st.qty=QTY[+b.dataset.q];$("e2").textContent="";
+});
+
+function validate(s){
+  if(s===1&&!st.type){$("e1").textContent="Choisissez un type d’intervention.";return false}
+  if(s===2&&!st.qty){$("e2").textContent="Indiquez le nombre d’éléments touchés.";return false}
+  if(s===3){
+    const nom=$("nom"),tel=$("tel");let ok=true,m=[];
+    nom.classList.remove("err");tel.classList.remove("err");
+    if(nom.value.trim().length<2){nom.classList.add("err");m.push("votre nom");ok=false}
+    const d=tel.value.replace(/[^\d+]/g,"").replace(/^\+33/,"0").replace(/^0033/,"0");
+    if(!/^0[1-9]\d{8}$/.test(d)){tel.classList.add("err");m.push("un numéro valide (10 chiffres)");ok=false}
+    $("e3").textContent=ok?"":"Merci d’indiquer "+m.join(" et ")+".";
+    return ok;
+  }
+  return true;
+}
+function go(dir){
+  if(dir>0&&!validate(st.step))return;
+  st.step=Math.min(4,Math.max(1,st.step+dir));
+  document.querySelectorAll(".st").forEach(e=>e.classList.toggle("hide",+e.dataset.s!==st.step));
+  document.querySelectorAll(".steps i").forEach((e,i)=>e.classList.toggle("on",i<st.step));
+  $("prev").style.visibility=st.step===1?"hidden":"visible";
+  $("next").classList.toggle("hide",st.step===4);
+  $("next").textContent=st.step===3?"Voir mon estimation →":"Continuer →";
+  if(st.step===4)result();
+  if(dir)$("devis").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("next").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+
+function result(){
+  const t=st.type,q=st.qty,veh=$("veh"),urg=$("urg");
+  const k=+veh.value*+urg.value*(t.id==="sinistre"?1:q.v);
+  const range=t.max?`${fmt(t.min*k)} – ${fmt(t.max*k)}`:"Sur diagnostic";
+  $("range").textContent=range;
+  const rows=[
+    ["Intervention",t.n],["Étendue",q.n],["Véhicule",veh.options[veh.selectedIndex].text],
+    ["Délai",urg.options[urg.selectedIndex].text],["Assurance",$("assu").value],
+    ["Nom",$("nom").value.trim()],["Téléphone",$("tel").value.trim()]
+  ];
+  if($("mod").value.trim())rows.push(["Modèle",$("mod").value.trim()]);
+  if($("imm").value.trim())rows.push(["Immat.",$("imm").value.trim().toUpperCase()]);
+  if($("msg").value.trim())rows.push(["Détails",$("msg").value.trim()]);
+  const ul=$("recap");ul.innerHTML="";
+  rows.forEach(([a,b])=>{const li=document.createElement("li");const s1=document.createElement("span"),s2=document.createElement("span");s1.textContent=a;s2.textContent=b;li.append(s1,s2);ul.append(li)});
+  const txt="Bonjour Carrosserie Adamo, je souhaite un devis :\n"+rows.map(([a,b])=>`• ${a} : ${b}`).join("\n")+`\n• Estimation en ligne : ${range}\nMerci de me recontacter. (Je peux envoyer des photos.)`;
+  $("waSend").href=`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+  $("mailSend").href=`mailto:${EMAIL}?subject=${encodeURIComponent("Demande de devis – "+t.n)}&body=${encodeURIComponent(txt)}`;
+}
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-adamo-0d6a)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

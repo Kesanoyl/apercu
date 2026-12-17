@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pâtisserie David Barat — Assistant WhatsApp & Commande express (démo)</title>
+<meta name="description" content="Démo : assistant WhatsApp/IA 24/7, commande express et relance d'avis Google pour la Pâtisserie David Barat.">
+<style>
+:root{--brown:#955339;--brown-d:#6e3a27;--red:#bf0000;--red2:#e74c3c;--blue:#02adde;--cream:#fbf6f1;--ink:#2b1d17;--mut:#7a665c;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid #eadfd6;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;color:var(--brown-d);line-height:1.1}
+.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--brown);color:#fff}.btn-p:hover{background:var(--brown-d)}
+.btn-wa{background:var(--wa);color:#fff}.btn-o{background:#fff;color:var(--brown-d);border:2px solid var(--brown)}
+.btn-sm{padding:8px 14px;font-size:.85rem}
+.hero{background:linear-gradient(135deg,var(--brown-d),var(--brown));color:#fff;padding:40px 0 48px}
+.hero .wrap{display:grid;gap:26px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:99px;font-size:.78rem;letter-spacing:.05em}
+h1{font-family:Georgia,serif;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;margin:12px 0}
+.hero p{opacity:.92;max-width:560px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-img{border-radius:var(--r);overflow:hidden;background:#fff3;aspect-ratio:4/3}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:46px 0}
+h2{font-family:Georgia,serif;color:var(--brown-d);font-size:clamp(1.4rem,4.5vw,1.9rem);margin-bottom:8px}
+.lead{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 2px 14px rgba(110,58,39,.08)}
+.kpi b{display:block;font-size:1.9rem;color:var(--red);font-family:Georgia,serif}
+.calc label{font-weight:600;font-size:.9rem;display:block;margin:12px 0 4px}
+input[type=range]{width:100%;accent-color:var(--brown)}
+.result{background:var(--cream);border-left:4px solid var(--red);padding:14px;border-radius:8px;margin-top:16px;font-size:1rem}
+.result b{color:var(--red);font-size:1.3rem}
+form .row{display:grid;gap:12px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;padding:12px;border:1.5px solid #dccbbf;border-radius:10px;font:inherit;background:#fff}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brown)}
+.f.err input,.f.err select{border-color:var(--red)}
+.f .e{color:var(--red);font-size:.78rem;display:none}.f.err .e{display:block}
+.recap{display:none;margin-top:18px;background:var(--cream);border:1.5px dashed var(--brown);border-radius:var(--r);padding:18px}
+.recap.on{display:block}
+.recap pre{white-space:pre-wrap;font:inherit;font-size:.92rem;margin:10px 0 14px}
+.recap .acts{display:flex;flex-wrap:wrap;gap:8px}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-weight:700}
+.bubble{background:#dcf8c6;border-radius:12px 12px 12px 2px;padding:12px;font-size:.9rem;margin-top:10px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#efe4da;display:block}
+footer{background:var(--ink);color:#e8dcd4;padding:30px 0 100px;font-size:.9rem}
+footer a{color:#fff}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+/* Chat widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);border:0;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+#fab .dot{position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:.65rem;display:grid;place-items:center;font-weight:700}
+#chat{position:fixed;right:12px;bottom:88px;z-index:50;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));background:#efe7de;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.on{display:flex}
+.ch-h{background:var(--brown-d);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ch-h .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ch-h b{display:block;font-size:.95rem}.ch-h small{opacity:.8;font-size:.75rem}
+.ch-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+.ch-b{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.9rem;white-space:pre-line}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;border-top:1px solid #e3d6cb;max-height:150px;overflow-y:auto}
+.qr button,.qr a{background:var(--cream);border:1.5px solid var(--brown);color:var(--brown-d);border-radius:99px;padding:7px 12px;font-size:.8rem;cursor:pointer;font-weight:600;text-decoration:none}
+.qr .wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.ch-in{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #e3d6cb}
+.ch-in input{flex:1;border:1.5px solid #dccbbf;border-radius:99px;padding:9px 14px;font:inherit;font-size:.9rem}
+.ch-in button{background:var(--brown);color:#fff;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer}
+@media(min-width:760px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+ form .row.two{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top">
+  <img src="https://www.patisserie-barat.fr/img/logo.png" alt="Logo Pâtisserie David Barat" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
+  <span><b>Pâtisserie David Barat</b><small>Artisan Pâtissier Chocolatier</small></span>
+ </a>
+ <a class="btn btn-p btn-sm" href="#commande">Commander</a>
+</div></header>
+<template id="svglogo"><svg width="44" height="44" viewBox="0 0 48 48" aria-label="DB"><circle cx="24" cy="24" r="23" fill="#955339"/><path d="M12 30h24l-2 7H14z" fill="#fff"/><path d="M14 30c0-7 4-11 10-11s10 4 10 11" fill="#f3d9c9"/><circle cx="24" cy="15" r="3" fill="#bf0000"/><text x="24" y="28" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6e3a27" font-weight="700">DB</text></svg></template>
+
+<section class="hero" id="top"><div class="wrap">
+ <div>
+  <span class="tag">DÉMO · prêt à greffer sur patisserie-barat.fr</span>
+  <h1>Votre assistant WhatsApp répond à vos clients 24h/24, même pendant que vous êtes au laboratoire.</h1>
+  <p>Questions répétitives, demandes de pièces montées, gâteaux de mariage, commandes de chocolats : l'assistant répond tout seul, qualifie la demande et vous l'envoie prête à valider sur WhatsApp. Puis il relance automatiquement vos clients pour un avis Google.</p>
+  <div class="cta">
+   <button class="btn btn-wa" onclick="openChat()">💬 Tester l'assistant</button>
+   <a class="btn btn-o" href="#commande" style="background:#fff">Commande express</a>
+  </div>
+ </div>
+ <div class="hero-img"><img src="https://cdn.store-factory.com/www.patisserie-barat.fr/content/lnk_763766_fr_h.jpg?v=1796546758" alt="Créations de la Pâtisserie David Barat" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558326567-98ae2405596b?w=900&q=80';this.addEventListener('error',()=>this.remove())"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Le temps que vous récupérez</h2>
+ <p class="lead">Chaque appel « vous êtes ouverts ? », « vous faites les pièces montées ? » vous coupe en plein travail. Calculez ce que l'assistant vous rend.</p>
+ <div class="grid g2">
+  <div class="card calc">
+   <label>Questions par jour (téléphone, Messenger, Instagram) : <span id="vq">12</span></label>
+   <input type="range" id="q" min="2" max="50" value="12">
+   <label>Minutes perdues par question : <span id="vm">4</span> min</label>
+   <input type="range" id="mn" min="1" max="10" value="4">
+   <label>Jours d'ouverture par semaine : <span id="vj">6</span></label>
+   <input type="range" id="j" min="4" max="7" value="6">
+   <div class="result">⏱️ Vous récupérez <b id="h">0 h</b> par mois<br><small>soit <span id="d">0</span> journées de travail rendues au laboratoire.</small></div>
+  </div>
+  <div class="grid">
+   <div class="card kpi"><b>~80 %</b>des questions fréquentes traitées sans vous (horaires, commandes, délais, allergènes…)</div>
+   <div class="card kpi"><b>24/7</b>demandes de gâteaux captées le soir et le week-end, au lieu d'être perdues</div>
+   <div class="card kpi"><b>x3</b>avis Google en moyenne grâce à la relance automatique après retrait</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="commande" style="background:#fff"><div class="wrap">
+ <h2>Commande express / Rendez-vous gâteau</h2>
+ <p class="lead">Le client remplit 30 secondes, vous recevez une demande complète sur WhatsApp. Fini les allers-retours.</p>
+ <form id="f" novalidate class="card" style="box-shadow:none;border:1px solid #eadfd6">
+  <div class="row two">
+   <div class="f"><label>Type de demande *</label>
+    <select id="type"><option value="">— Choisir —</option><option>Pièce montée</option><option>Gâteau de mariage</option><option>Entremets / gâteau d'anniversaire</option><option>Coffret / ballotin de chocolats</option><option>Côté salé (buffet)</option><option>Rendez-vous dégustation mariage</option></select>
+    <span class="e">Choisissez un type de demande.</span></div>
+   <div class="f"><label>Nombre de parts / personnes *</label><input id="parts" type="number" min="1" max="500" inputmode="numeric" placeholder="ex : 12"><span class="e">Entre 1 et 500.</span></div>
+   <div class="f"><label>Date souhaitée *</label><input id="date" type="date"><span class="e">Au moins 48 h à l'avance.</span></div>
+   <div class="f"><label>Créneau *</label><select id="slot"><option value="">— Choisir —</option><option>Matin</option><option>Midi</option><option>Après-midi</option><option>Fin de journée</option></select><span class="e">Choisissez un créneau.</span></div>
+   <div class="f"><label>Votre nom *</label><input id="nom" autocomplete="name" placeholder="Prénom Nom"><span class="e">Indiquez votre nom.</span></div>
+   <div class="f"><label>Votre téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="e">Numéro invalide.</span></div>
+  </div>
+  <div class="f" style="margin-top:12px"><label>Précisions (parfums, thème, allergies…)</label><textarea id="msg" rows="3" placeholder="ex : chocolat-framboise, thème licorne, sans fruits à coque"></textarea></div>
+  <button class="btn btn-p" style="margin-top:14px;width:100%">Vérifier ma demande</button>
+  <div class="recap" id="recap">
+   <strong>✅ Récapitulatif de votre demande</strong>
+   <pre id="rtxt"></pre>
+   <div class="acts">
+    <a class="btn btn-wa" id="rwa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <a class="btn btn-o" id="rmail">Envoyer par e-mail</a>
+    <a class="btn btn-o" href="tel:+33561090066">📞 Appeler</a>
+   </div>
+   <p class="note">La pâtisserie confirme la disponibilité et le prix. Rien n'est débité.</p>
+  </div>
+ </form>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Relance automatique des avis Google</h2>
+ <p class="lead">Sans y penser : chaque client satisfait est invité à laisser un avis au bon moment.</p>
+ <div class="grid g2">
+  <div class="card"><ol class="steps">
+   <li><b>Retrait de la commande</b><br><small>Le client récupère son gâteau en boutique.</small></li>
+   <li><b>2 h plus tard</b><br><small>Message WhatsApp automatique, poli et personnalisé.</small></li>
+   <li><b>1 clic</b><br><small>Lien direct vers la fiche Google. Si note basse → message privé à vous, pas d'avis public.</small></li>
+  </ol></div>
+  <div class="card"><small style="color:var(--mut)">Aperçu du message envoyé :</small>
+   <div class="bubble">Bonjour Julie 😊 Merci pour votre commande à la Pâtisserie David Barat ! Votre entremets a-t-il plu à vos invités ? Un petit avis nous aide énormément 🙏<br>⭐ <u>Laisser un avis Google</u></div>
+   <p class="note">+ option carte de fidélité / promo WhatsApp (ex : 10ᵉ ballotin offert).</p>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:#fff;padding-top:36px"><div class="wrap">
+ <h2>Vos créations</h2>
+ <div class="gal">
+  <img loading="lazy" alt="Création Barat" src="https://cdn.store-factory.com/www.patisserie-barat.fr/content/lnk_737772_fr_h.png?v=1797462000" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=75';this.addEventListener('error',()=>this.remove())">
+  <img loading="lazy" alt="Création Barat" src="https://cdn.store-factory.com/www.patisserie-barat.fr/content/lnk_737773_fr_h.png?v=1797462000" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511381939415-e44015466834?w=500&q=75';this.addEventListener('error',()=>this.remove())">
+  <img loading="lazy" alt="Création Barat" src="https://cdn.store-factory.com/www.patisserie-barat.fr/content/lnk_739003_fr_h.png?v=1797462000" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=75';this.addEventListener('error',()=>this.remove())">
+  <img loading="lazy" alt="Création Barat" src="https://cdn.store-factory.com/www.patisserie-barat.fr/content/lnk_808363_fr_h.png?v=1797462000" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=500&q=75';this.addEventListener('error',()=>this.remove())">
+ </div>
+</div></section>
+
+<footer><div class="wrap grid g3">
+ <div><b style="font-family:Georgia,serif;font-size:1.1rem;color:#fff">Pâtisserie David Barat</b><br>Artisan Pâtissier Chocolatier<br>Rue de la République, 31340 (Toulouse)</div>
+ <div>📞 <a href="tel:+33561090066">+33 5 61 09 00 66</a><br>✉️ <a href="mailto:croc.noisettes@orange.fr">croc.noisettes@orange.fr</a><br>🌐 <a href="https://www.patisserie-barat.fr/" target="_blank" rel="noopener">patisserie-barat.fr</a></div>
+ <div><a href="https://www.instagram.com/patisseriedavidbarat/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/patisseriebarat/" target="_blank" rel="noopener">Facebook</a><p class="note" style="color:#b9a89d">Démo de présentation — réponses de l'assistant à personnaliser avec vos vraies infos (horaires, délais, tarifs).</p></div>
+</div></footer>
+
+<button id="fab" onclick="toggleChat()" aria-label="Ouvrir l'assistant"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="dot">1</span></button>
+
+<div id="chat" role="dialog" aria-label="Assistant Pâtisserie David Barat">
+ <div class="ch-h"><div class="av"><svg width="26" height="26" viewBox="0 0 48 48"><path d="M10 30h28l-3 9H13z" fill="#955339"/><path d="M12 30c0-8 5-12 12-12s12 4 12 12" fill="#f3d9c9"/><circle cx="24" cy="13" r="4" fill="#bf0000"/></svg></div>
+  <div><b>Assistant David Barat</b><small>● En ligne 24h/24 · répond instantanément</small></div>
+  <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+ <div class="ch-b" id="cb"></div>
+ <div class="qr" id="qr"></div>
+ <form class="ch-in" id="cf"><input id="ci" placeholder="Écrivez votre question…" autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+const PHONE='33561090066';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const $=id=>document.getElementById(id);
+
+/* Calculateur gain de temps */
+function calc(){const q=+$('q').value,m=+$('mn').value,j=+$('j').value;
+ $('vq').textContent=q;$('vm').textContent=m;$('vj').textContent=j;
+ const h=q*m*j*4.33/60*0.8;$('h').textContent=h.toFixed(1).replace('.',',')+' h';$('d').textContent=(h/7).toFixed(1).replace('.',',');}
+['q','mn','j'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* Formulaire commande express */
+const dmin=new Date();dmin.setDate(dmin.getDate()+2);const iso=d=>d.toISOString().slice(0,10);
+$('date').min=iso(dmin);
+const setErr=(id,bad)=>{$(id).closest('.f').classList.toggle('err',bad);return bad;};
+['type','parts','date','slot','nom','tel'].forEach(i=>$(i).addEventListener('input',()=>setErr(i,false)));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const v=i=>$(i).value.trim();let bad=false;
+ bad|=setErr('type',!v('type'));
+ const p=+v('parts');bad|=setErr('parts',!(p>=1&&p<=500));
+ bad|=setErr('date',!v('date')||v('date')<iso(dmin));
+ bad|=setErr('slot',!v('slot'));
+ bad|=setErr('nom',v('nom').length<2);
+ bad|=setErr('tel',v('tel').replace(/[^\d]/g,'').length<9);
+ if(bad){$('recap').classList.remove('on');const f=document.querySelector('.f.err input,.f.err select');f&&f.focus();return;}
+ const dt=new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const txt=`Bonjour, je souhaite passer une demande :
+• Type : ${v('type')}
+• Parts : ${p}
+• Date : ${dt} (${v('slot').toLowerCase()})
+• Nom : ${v('nom')}
+• Téléphone : ${v('tel')}`+(v('msg')?`\n• Précisions : ${v('msg')}`:'');
+ $('rtxt').textContent=txt;$('rwa').href=wa(txt);
+ $('rmail').href='mailto:croc.noisettes@orange.fr?subject='+encodeURIComponent('Demande '+v('type')+' – '+v('nom'))+'&body='+encodeURIComponent(txt);
+ $('recap').classList.add('on');$('recap').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+/* Assistant */
+const FAQ={
+ 'Horaires & accès':"📍 Rue de la République, 31340.\n🕒 Les horaires d'ouverture sont affichés ici en temps réel (à personnaliser par la pâtisserie).\nBesoin d'une confirmation ? Je vous mets en relation sur WhatsApp.",
+ 'Pièce montée / mariage':"💍 Nous réalisons pièces montées et gâteaux de mariage sur mesure.\nPour un devis, j'ai besoin : date, nombre de parts, parfums souhaités.\n👉 Le plus simple : utilisez la commande express, ou prenez RDV dégustation.",
+ 'Commander un gâteau':"🎂 Entremets, gâteaux d'anniversaire, gâteaux de voyage, biscuits…\nCommandez au moins 48 h à l'avance via la commande express : votre demande arrive directement à l'équipe.",
+ 'Chocolats & coffrets':"🍫 Bonbons au chocolat, coffrets, ballotins, tablettes (noir, lait), pralinés…\nVous pouvez commander en ligne sur patisserie-barat.fr ou réserver ici pour retrait en boutique.",
+ 'Allergènes':"⚠️ La liste des allergènes est disponible pour chaque produit. Signalez toute allergie dans votre commande (champ « Précisions ») : l'équipe vous recontacte pour confirmer.",
+ 'Côté salé / buffet':"🥐 Nous proposons aussi du salé pour vos réceptions. Indiquez le nombre de personnes et la date dans la commande express pour recevoir une proposition."
+};
+const cb=$('cb'),qr=$('qr');let started=false;
+function msg(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;cb.appendChild(d);cb.scrollTop=cb.scrollHeight;}
+function bot(t,cb2){const d=document.createElement('div');d.className='m bot';d.textContent='…';cb.appendChild(d);cb.scrollTop=cb.scrollHeight;
+ setTimeout(()=>{d.textContent=t;cb.scrollTop=cb.scrollHeight;cb2&&cb2();},450);}
+function menu(){qr.innerHTML='';
+ Object.keys(FAQ).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>ask(k);qr.appendChild(b);});
+ const r=document.createElement('button');r.type='button';r.textContent='📅 Commande / RDV express';r.onclick=goForm;qr.appendChild(r);
+ const w=document.createElement('a');w.className='wa';w.target='_blank';w.rel='noopener';w.textContent='💬 Parler à l\'équipe';
+ w.href=wa("Bonjour, j'ai une question pour la Pâtisserie David Barat :");qr.appendChild(w);}
+function ask(k){msg(k,'me');bot(FAQ[k]);}
+function goForm(){msg('Commande / RDV express','me');bot("Parfait ! Je vous ouvre le formulaire express (30 secondes). Votre demande arrivera complète sur WhatsApp ✅",()=>setTimeout(()=>{toggleChat(false);location.hash='commande';$('type').focus();},900));}
+function match(t){t=t.toLowerCase();
+ if(/heure|horaire|ouvert|ferm|adresse|où|acc[eè]s/.test(t))return 'Horaires & accès';
+ if(/mariage|pi[eè]ce|montée|wedding/.test(t))return 'Pièce montée / mariage';
+ if(/chocolat|ballotin|coffret|tablette|praline/.test(t))return 'Chocolats & coffrets';
+ if(/allerg|gluten|lactose|noix|noisette|arachide/.test(t))return 'Allergènes';
+ if(/sal[ée]|buffet|traiteur|apéro/.test(t))return 'Côté salé / buffet';
+ if(/gâteau|gateau|anniv|entremet|commande|réserv/.test(t))return 'Commander un gâteau';
+ return null;}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const t=$('ci').value.trim();if(!t)return;$('ci').value='';msg(t,'me');
+ const k=match(t);if(k)bot(FAQ[k]);
+ else bot("Je transmets votre question à l'équipe 👨‍🍳 Touchez « Parler à l'équipe » : votre message sera pré-rempli sur WhatsApp.",()=>{qr.querySelector('.wa').href=wa('Bonjour, '+t);});});
+function openChat(){toggleChat(true);}
+function toggleChat(force){const c=$('chat'),on=force===undefined?!c.classList.contains('on'):force;c.classList.toggle('on',on);
+ document.querySelector('#fab .dot').style.display='none';
+ if(on&&!started){started=true;bot("Bonjour 👋 Je suis l'assistant de la Pâtisserie David Barat.\nComment puis-je vous aider ? Choisissez une question ci-dessous ou écrivez-la.",menu);}
+ if(on)setTimeout(()=>$('ci').focus({preventScroll:true}),100);}
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(patisserie-david-barat-bddf)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

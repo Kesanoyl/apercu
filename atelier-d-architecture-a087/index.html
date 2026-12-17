@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier d'Architecture Barbier &amp; Associés — Toulouse | Prendre rendez-vous</title>
+<meta name="description" content="Atelier d'architecture Barbier & Associés à Toulouse. Prenez rendez-vous en ligne avec un architecte : consultation, visite sur site, permis de construire.">
+<style>
+:root{--ink:#1d2327;--stone:#f4f1ec;--line:#e2ddd4;--accent:#b5653a;--accent-d:#8f4c29;--muted:#6b6f72;--ok:#1f8a5b;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-size:15px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--accent-d)}
+.btn:disabled{background:#cfc8bd;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#063}
+.btn.sm{padding:9px 14px;font-size:14px}
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#2a3034}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,27,.25),rgba(20,24,27,.85))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:42px;padding-top:80px}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:30px;margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.15;font-weight:700;max-width:680px}
+.hero p{margin:14px 0 22px;max-width:560px;opacity:.92}
+section{padding:56px 0}
+h2{font-size:clamp(24px,4.5vw,32px);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price strong{color:var(--accent);font-size:20px;white-space:nowrap}
+.meta{font-size:13px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px;font-style:italic}
+#rdv{background:var(--stone)}
+.booker{background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.07);overflow:hidden}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;font-size:12px;padding:12px 4px;color:var(--muted);border-bottom:3px solid transparent}
+.steps div.on{color:var(--ink);font-weight:700;border-color:var(--accent)}
+.steps div.done{color:var(--ok)}
+.pane{padding:20px;display:none}
+.pane.on{display:block}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.opt.sel{border-color:var(--accent);background:#fbf4ef}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.day,.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}
+.day b{font-size:20px;display:block}
+.day.sel,.slot.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.day.sel small{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:16px}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #cfc8bd;border-radius:10px;font:inherit;font-size:16px}
+input.err,textarea.err{border-color:#c0392b;background:#fff6f5}
+.errmsg{color:#c0392b;font-size:13px;min-height:18px}
+.nav-b{display:flex;justify-content:space-between;gap:10px;padding:16px 20px;border-top:1px solid var(--line)}
+.recap{background:var(--stone);border-radius:12px;padding:14px;font-size:14.5px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.recap div:last-child{border:0}
+.ok{text-align:center}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+.wa-sim{background:#e5ddd5;border-radius:14px;padding:14px;margin:18px 0;text-align:left}
+.wa-sim .h{font-size:12px;color:#555;margin-bottom:8px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;margin:0 0 8px auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble time{display:block;text-align:right;font-size:11px;color:#6b7;margin-top:4px}
+.actions{display:grid;gap:10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal img{width:100%;height:200px;object-fit:cover;border-radius:12px;background:var(--stone)}
+.info dt{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:14px}
+.info dd{font-weight:600}
+iframe{width:100%;height:280px;border:0;border-radius:14px}
+footer{background:var(--ink);color:#cfd3d5;padding:30px 0 90px;font-size:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
+.sticky .btn{width:100%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(min-width:720px){.sticky{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Atelier d'Architecture Barbier & Associés">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10" fill="#1d2327"/><path d="M10 24 24 11l14 13" fill="none" stroke="#b5653a" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 22v15h20V22" fill="none" stroke="#fff" stroke-width="1.6"/><text x="24" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-weight="700" fill="#fff">B&amp;A</text></svg>
+    <span><b>Barbier &amp; Associés</b><small>Atelier d'architecture</small></span>
+  </a>
+  <a href="#rdv" class="btn sm">Prendre RDV</a>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=70" alt="Plans d'architecte sur une table de travail" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Architectes · Toulouse</span>
+    <h1>Atelier d'architecture Barbier &amp; Associés</h1>
+    <p>Construction, extension, rénovation : rencontrez un architecte de l'atelier pour parler de votre projet. Réservez votre rendez-vous en ligne en moins d'une minute.</p>
+    <a href="#rdv" class="btn">📅 Réserver un rendez-vous</a>
+  </div>
+</div>
+
+<section id="prestations"><div class="wrap">
+  <h2>Rendez-vous &amp; tarifs</h2>
+  <p class="sub">Choisissez le format adapté à l'avancement de votre projet.</p>
+  <div class="grid g2" id="cards"></div>
+  <p class="note">Tarifs et durées indicatifs proposés pour la démo — à valider par l'atelier avant mise en ligne.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous</h2>
+  <p class="sub">Disponible 24h/24 — confirmation immédiate et rappel WhatsApp la veille.</p>
+  <div class="booker">
+    <div class="steps" id="steps"><div>1. Prestation</div><div>2. Date</div><div>3. Horaire</div><div>4. Coordonnées</div></div>
+    <div class="pane" data-p="0"><div id="svcList"></div></div>
+    <div class="pane" data-p="1"><p class="meta" style="margin-bottom:10px">Choisissez un jour (lundi au vendredi) :</p><div class="days" id="days"></div></div>
+    <div class="pane" data-p="2"><p class="meta" id="dayLbl"></p><div class="slots" id="slots"></div></div>
+    <div class="pane" data-p="3">
+      <div class="recap" id="recap1"></div>
+      <label for="fName">Nom et prénom *</label><input id="fName" autocomplete="name"><div class="errmsg" id="eName"></div>
+      <label for="fTel">Téléphone mobile (WhatsApp) *</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="errmsg" id="eTel"></div>
+      <label for="fMail">Email *</label><input id="fMail" type="email" autocomplete="email"><div class="errmsg" id="eMail"></div>
+      <label for="fMsg">Votre projet (facultatif)</label><textarea id="fMsg" rows="3" placeholder="Ex : extension de 30 m² d'une maison à Toulouse"></textarea>
+    </div>
+    <div class="pane" data-p="4"><div class="ok" id="done"></div></div>
+    <div class="nav-b" id="navb"><button class="btn ghost" id="back">← Retour</button><button class="btn" id="next" disabled>Continuer →</button></div>
+  </div>
+</div></section>
+
+<section><div class="wrap grid g2" style="align-items:center">
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=70" alt="Maison contemporaine" onerror="this.style.visibility='hidden'">
+    <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=700&q=70" alt="Architecture moderne" onerror="this.style.visibility='hidden'">
+  </div>
+  <div>
+    <h2>Un atelier à votre écoute</h2>
+    <p class="sub" style="margin:0">De la première esquisse au suivi de chantier, l'atelier vous accompagne pour concevoir un projet sur mesure, conforme aux règles d'urbanisme et adapté à votre budget.</p>
+  </div>
+</div></section>
+
+<section id="contact" style="background:var(--stone)"><div class="wrap grid g2">
+  <dl class="info">
+    <h2>Nous trouver</h2>
+    <dt>Atelier</dt><dd>Atelier d'architecture Barbier &amp; Associés</dd>
+    <dt>Adresse</dt><dd>2 Chemin de Ronde, 31290 Toulouse</dd>
+    <dt>Email</dt><dd><a href="mailto:f@barbier.archi">f@barbier.archi</a></dd>
+    <dt>Horaires</dt><dd>Sur rendez-vous</dd>
+    <dd style="margin-top:18px"><a class="btn" href="#rdv">Réserver en ligne</a></dd>
+  </dl>
+  <iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=1.38%2C43.54%2C1.50%2C43.65&layer=mapnik"></iframe>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr"></span> Atelier d'architecture Barbier &amp; Associés — 2 Chemin de Ronde, 31290 Toulouse — <a href="mailto:f@barbier.archi">f@barbier.archi</a></div></footer>
+<div class="sticky"><a href="#rdv" class="btn">📅 Prendre rendez-vous</a></div>
+
+<script>
+const SVC=[
+ {id:'decouverte',n:'Premier rendez-vous découverte',d:30,p:0,t:'Présentation de votre projet, premières orientations.'},
+ {id:'conseil',n:'Consultation conseil / faisabilité',d:60,p:90,t:'Analyse du terrain ou du bâti, règles d\'urbanisme, budget.'},
+ {id:'visite',n:'Visite sur site',d:90,p:150,t:'Déplacement de l\'architecte sur votre bien (Toulouse et environs).'},
+ {id:'permis',n:'Point permis de construire / DP',d:60,p:120,t:'Montage du dossier de permis ou de déclaration préalable.'}
+];
+const $=s=>document.querySelector(s),fmtP=p=>p?p+' €':'Offert',fmtD=m=>m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min';
+const S={step:0,svc:null,day:null,slot:null};
+$('#yr').textContent=new Date().getFullYear();
+$('#cards').innerHTML=SVC.map(s=>`<div class="card"><div class="price"><b>${s.n}</b><strong>${fmtP(s.p)}</strong></div><p class="meta">⏱ ${fmtD(s.d)} · ${s.t}</p><button class="btn sm ghost" style="margin-top:10px" onclick="pick('${s.id}')">Réserver ce rendez-vous</button></div>`).join('');
+function pick(id){S.svc=SVC.find(s=>s.id===id);S.day=S.slot=null;go(1);$('#rdv').scrollIntoView({behavior:'smooth'})}
+function renderSvc(){$('#svcList').innerHTML=SVC.map(s=>`<button class="opt ${S.svc&&S.svc.id===s.id?'sel':''}" onclick="selSvc('${s.id}')"><span><b>${s.n}</b><br><span class="meta">⏱ ${fmtD(s.d)}</span></span><strong style="color:var(--accent)">${fmtP(s.p)}</strong></button>`).join('')}
+function selSvc(id){S.svc=SVC.find(s=>s.id===id);S.day=S.slot=null;renderSvc();upd()}
+const DOW=['dim','lun','mar','mer','jeu','ven','sam'],MON=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function days(){const r=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);while(r.length<12){if(d.getDay()%6)r.push(new Date(d));d.setDate(d.getDate()+1)}return r}
+function longDate(d){return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function renderDays(){$('#days').innerHTML=days().map(d=>{const k=d.toDateString();return`<button class="day ${S.day&&S.day.toDateString()===k?'sel':''}" onclick="selDay(${d.getTime()})"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`}).join('')}
+function selDay(t){S.day=new Date(t);S.slot=null;renderDays();upd()}
+function slotsFor(){const out=[],step=S.svc.d<=30?30:60;for(let m=9*60;m+S.svc.d<=18*60;m+=step){if(m<14*60&&m+S.svc.d>12*60)continue;const seed=(S.day.getDate()*7+m/30+S.svc.d)%5;out.push({m,taken:seed===0})}return out}
+const hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function renderSlots(){$('#dayLbl').textContent='Créneaux disponibles le '+longDate(S.day)+' ('+fmtD(S.svc.d)+') :';$('#slots').innerHTML=slotsFor().map(s=>`<button class="slot ${S.slot===s.m?'sel':''}" ${s.taken?'disabled title="Déjà réservé"':''} onclick="selSlot(${s.m})">${hh(s.m)}</button>`).join('')}
+function selSlot(m){S.slot=m;renderSlots();upd()}
+function recapHTML(){return`<div><span>Prestation</span><b>${S.svc.n}</b></div><div><span>Date</span><b>${longDate(S.day)}</b></div><div><span>Heure</span><b>${hh(S.slot)} – ${hh(S.slot+S.svc.d)}</b></div><div><span>Tarif</span><b>${fmtP(S.svc.p)}</b></div><div><span>Lieu</span><b>${S.svc.id==='visite'?'Sur votre site':'2 Chemin de Ronde, Toulouse'}</b></div>`}
+function validate(show){const n=$('#fName').value.trim(),t=$('#fTel').value.replace(/[\s.\-]/g,''),e=$('#fMail').value.trim();
+ const ok={n:n.length>=2,t:/^(\+33|0033|0)[67]\d{8}$/.test(t)||/^\+\d{9,15}$/.test(t),e:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)};
+ if(show){[['fName','eName',ok.n,'Indiquez votre nom.'],['fTel','eTel',ok.t,'Numéro mobile invalide (ex : 06 12 34 56 78).'],['fMail','eMail',ok.e,'Adresse email invalide.']].forEach(([i,m,v,msg])=>{$('#'+i).classList.toggle('err',!v);$('#'+m).textContent=v?'':msg})}
+ return ok.n&&ok.t&&ok.e}
+['fName','fTel','fMail'].forEach(i=>$('#'+i).addEventListener('input',()=>{if($('#'+i).classList.contains('err'))validate(true)}));
+function confirmRdv(){const name=$('#fName').value.trim(),first=name.split(' ')[0],tel=$('#fTel').value.trim(),mail=$('#fMail').value.trim(),msg=$('#fMsg').value.trim();
+ const ref='BA-'+Math.random().toString(36).slice(2,7).toUpperCase(),dl=longDate(S.day),h=hh(S.slot);
+ const veille=new Date(S.day);veille.setDate(veille.getDate()-1);
+ const txt=`Bonjour, je confirme mon rendez-vous avec l'Atelier d'architecture Barbier & Associés :\n• ${S.svc.n} (${fmtD(S.svc.d)}, ${fmtP(S.svc.p)})\n• Le ${dl} à ${h}\n• Réf. ${ref}\nNom : ${name}\nTél : ${tel}\nEmail : ${mail}${msg?'\nProjet : '+msg:''}`;
+ const mailto='mailto:f@barbier.archi?subject='+encodeURIComponent('Demande de RDV '+ref+' – '+S.svc.n)+'&body='+encodeURIComponent(txt);
+ $('#done').innerHTML=`<div class="ic">✓</div><h3>Rendez-vous confirmé, ${first} !</h3><p class="meta">Référence <b>${ref}</b></p><div class="recap" style="margin-top:14px;text-align:left">${recapHTML()}</div>
+ <div class="wa-sim"><div class="h">💬 Aperçu des messages WhatsApp automatiques envoyés au ${tel}</div>
+ <div class="bubble">✅ Bonjour ${first}, votre RDV « ${S.svc.n} » est confirmé le ${dl} à ${h}. Réf. ${ref}.\n— Atelier Barbier & Associés<time>Maintenant</time></div>
+ <div class="bubble">⏰ Rappel : votre RDV est demain à ${h}. Répondez 1 pour confirmer, 2 pour décaler.<time>${longDate(veille)} · 18:00</time></div></div>
+ <div class="actions"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Partager le récapitulatif sur WhatsApp</a><a class="btn" href="${mailto}">✉️ Envoyer la confirmation à l'atelier</a><button class="btn ghost" onclick="ics('${ref}')">📆 Ajouter à mon agenda</button><button class="btn ghost" onclick="reset()">Nouveau rendez-vous</button></div>`;
+ go(4)}
+function ics(ref){const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(d.getHours())+p(d.getMinutes())+'00';
+ const a=new Date(S.day);a.setMinutes(S.slot);const b=new Date(a.getTime()+S.svc.d*60000);
+ const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BarbierAssocies//RDV//FR','BEGIN:VEVENT','UID:'+ref+'@barbier.archi','DTSTAMP:'+f(new Date()),'DTSTART:'+f(a),'DTEND:'+f(b),'SUMMARY:'+S.svc.n+' – Atelier Barbier & Associés','LOCATION:2 Chemin de Ronde\\, 31290 Toulouse','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));l.download='rdv-'+ref+'.ics';l.click()}
+function reset(){Object.assign(S,{svc:null,day:null,slot:null});['fName','fTel','fMail','fMsg'].forEach(i=>{$('#'+i).value='';$('#'+i).classList.remove('err')});['eName','eTel','eMail'].forEach(i=>$('#'+i).textContent='');go(0)}
+function canNext(){return[!!S.svc,!!S.day,S.slot!==null,true][S.step]}
+function upd(){$('#next').disabled=!canNext()}
+function go(n){S.step=n;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));
+ document.querySelectorAll('#steps div').forEach((d,i)=>{d.className=i===n?'on':i<n?'done':''});
+ if(n===0)renderSvc();if(n===1)renderDays();if(n===2)renderSlots();if(n===3)$('#recap1').innerHTML=recapHTML();
+ $('#navb').style.display=n===4?'none':'flex';$('#back').style.visibility=n===0?'hidden':'visible';
+ $('#next').textContent=n===3?'Confirmer le rendez-vous ✓':'Continuer →';upd()}
+$('#back').onclick=()=>go(Math.max(0,S.step-1));
+$('#next').onclick=()=>{if(S.step===3){if(validate(true))confirmRdv();return}go(S.step+1);$('#rdv').scrollIntoView({behavior:'smooth'})};
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(atelier-d-architecture-a087)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

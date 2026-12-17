@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Pardigon – Aix-en-Provence | Devis express en 30 secondes</title>
+<meta name="description" content="GARAGE PARDIGON, votre Top Garage à Aix-en-Provence (Puyricard). Estimation instantanée de votre entretien, freinage, pneus, diagnostic.">
+<style>
+:root{--bg:#0f1720;--ink:#13202c;--muted:#5b6b7a;--line:#e3e8ee;--soft:#f4f7fa;--brand:#e3051b;--brand2:#b80416;--ok:#1aa260;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{display:block;font-size:17px;letter-spacing:.5px;line-height:1.1}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-red{background:var(--brand);color:#fff}.btn-red:hover{background:var(--brand2)}
+.btn-wa{background:var(--wa);color:#08341b}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:9px 12px;font-size:14px}
+.hide-m{display:none}
+.hero{background:linear-gradient(135deg,#0f1720 0%,#1d2b3a 100%);color:#fff;padding:34px 0 40px}
+.hero h1{font-size:clamp(26px,6vw,42px);line-height:1.15;margin:10px 0}
+.hero h1 span{color:#ff4d5e}
+.hero p{color:#c9d4de;max-width:560px}
+.pill{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 14px;max-width:520px}
+.cta .btn{padding:15px 10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#c9d4de}
+.facts span:before{content:"✓ ";color:#4ade80;font-weight:700}
+section{padding:44px 0}
+h2{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:22px}
+.calc{background:var(--soft);}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,32,.06)}
+.grid2{display:grid;gap:18px}
+label.t{display:block;font-weight:700;font-size:14px;margin:16px 0 8px}
+label.t:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:14px;cursor:pointer;height:100%;background:#fff}
+.opt span em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.opt input:checked+span{border-color:var(--brand);background:#fff3f4;box-shadow:0 0 0 2px rgba(227,5,27,.15)}
+.opt input:focus-visible+span{outline:2px solid var(--brand)}
+input[type=text],input[type=tel],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+.qty output{font-size:20px;font-weight:800;min-width:30px;text-align:center}
+.result{background:var(--bg);color:#fff;border-radius:16px;padding:20px;position:sticky;top:76px}
+.price{font-size:clamp(30px,8vw,40px);font-weight:800;margin:4px 0}
+.price small{font-size:15px;color:#9fb0c0;font-weight:500}
+.recap{list-style:none;font-size:14px;color:#c9d4de;border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.recap li b{color:#fff;text-align:right}
+.note{font-size:12px;color:#8fa1b2;margin-top:10px}
+.err{color:var(--brand);font-size:13px;margin-top:5px;display:none}
+.invalid{border-color:var(--brand)!important}
+.invalid~.err{display:block}
+.actions{display:grid;gap:10px;margin-top:16px}
+.done{display:none;background:#e9f9f0;border:1px solid #b6ebcd;color:#0d5c33;border-radius:10px;padding:12px;font-size:14px;margin-top:12px}
+.services{display:grid;grid-template-columns:1fr;gap:12px}
+.svc{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.svc i{flex:none;width:44px;height:44px;border-radius:10px;background:#fff3f4;display:grid;place-items:center;font-style:normal;font-size:22px}
+.svc h3{font-size:16px}.svc p{font-size:14px;color:var(--muted)}
+.gar{background:var(--soft)}
+.gl{display:grid;gap:12px}
+.g{background:#fff;border-radius:14px;padding:16px;border-left:4px solid var(--brand)}
+.g b{display:block}.g span{font-size:14px;color:var(--muted)}
+.zone{display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft)}
+.info{list-style:none;font-size:15px}.info li{padding:8px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--bg);color:#9fb0c0;padding:28px 0 96px;font-size:14px}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+@media(min-width:820px){
+.hide-m{display:inline-flex}
+.grid2{grid-template-columns:1.4fr 1fr;align-items:start}
+.opts{grid-template-columns:repeat(3,1fr)}
+.services{grid-template-columns:repeat(3,1fr)}
+.gl{grid-template-columns:repeat(4,1fr)}
+.zone{grid-template-columns:1fr 1fr}
+.sticky{display:none}footer{padding-bottom:28px}
+.hero{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#" aria-label="Garage Pardigon">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="11" fill="#e3051b"/>
+      <path d="M24 9a15 15 0 1 0 0 30a15 15 0 1 0 0-30zm0 6a9 9 0 1 1 0 18a9 9 0 1 1 0-18z" fill="#fff"/>
+      <g fill="#fff"><rect x="22" y="5" width="4" height="7" rx="1"/><rect x="22" y="36" width="4" height="7" rx="1"/><rect x="5" y="22" width="7" height="4" rx="1"/><rect x="36" y="22" width="7" height="4" rx="1"/></g>
+      <text x="24" y="28.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="12" fill="#fff">GP</text>
+    </svg>
+    <div><b>GARAGE PARDIGON</b><small>TOP GARAGE · AIX-EN-PROVENCE</small></div>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class="btn btn-wa btn-sm hide-m" href="tel:+33442921046" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-red btn-sm" href="tel:+33442921046">📞 Appeler</a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="pill">📍 Puyricard · Aix-en-Provence · 08h–12h / 14h–18h</span>
+  <h1>Votre prix d'entretien <span>en 30 secondes</span>, sans appeler.</h1>
+  <p>GARAGE PARDIGON, votre Top Garage à Aix-en-Provence : entretien, freinage, pneus, diagnostic, électrique &amp; hybride. Estimez, envoyez, on vous rappelle.</p>
+  <div class="cta">
+    <a class="btn btn-red" href="tel:+33442921046">📞 Appel urgent</a>
+    <a class="btn btn-wa" href="tel:+33442921046" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+  <a class="btn btn-ghost btn-sm" href="#devis">⚡ Calculer mon devis express ↓</a>
+  <div class="facts" style="margin-top:16px"><span>Réseau Top Garage</span><span>Devis gratuit</span><span>Prix annoncé avant travaux</span></div>
+</div></section>
+
+<section class="calc" id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">3 choix → une fourchette instantanée → envoi direct au garage sur WhatsApp.</p>
+  <div class="grid2">
+    <form class="card" id="f" novalidate>
+      <label class="t">1. Type d'intervention</label>
+      <div class="opts" id="svc"></div>
+      <div id="qtyBox" style="display:none">
+        <label class="t">Nombre de pneus</label>
+        <div class="qty"><button type="button" data-q="-1" aria-label="Moins">−</button><output id="qty">2</output><button type="button" data-q="1" aria-label="Plus">+</button></div>
+      </div>
+      <label class="t">2. Votre véhicule</label>
+      <div class="opts" id="veh"></div>
+      <label class="t">3. Délai souhaité</label>
+      <div class="opts" id="urg"></div>
+      <label class="t" for="name">Votre prénom / nom *</label>
+      <input type="text" id="name" autocomplete="name" placeholder="Ex : Julien Martin"><div class="err">Indiquez votre nom.</div>
+      <label class="t" for="tel">Votre téléphone *</label>
+      <input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err">Numéro français invalide (10 chiffres).</div>
+      <label class="t" for="car">Modèle / immatriculation (facultatif)</label>
+      <input type="text" id="car" placeholder="Ex : Clio IV – AB-123-CD">
+      <label class="t" for="msg">Précisions (facultatif)</label>
+      <textarea id="msg" rows="2" placeholder="Bruit au freinage, voyant allumé…"></textarea>
+    </form>
+    <aside class="result" aria-live="polite">
+      <div style="font-size:13px;color:#9fb0c0">Estimation indicative TTC</div>
+      <div class="price" id="price">—</div>
+      <ul class="recap" id="recap"></ul>
+      <div class="actions">
+        <button class="btn btn-wa" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
+        <a class="btn btn-red" href="tel:+33442921046">📞 Appeler le 04 42 92 10 46</a>
+        <button class="btn btn-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+      </div>
+      <div class="done" id="done">✅ Demande prête ! Le garage reçoit votre fiche complète et vous confirme le prix exact.</div>
+      <p class="note">Fourchette indicative (démo) : main d'œuvre + pièces courantes. Prix définitif confirmé par le garage après diagnostic, avant tout travaux.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Toutes marques, voitures particulières, utilitaires, électriques &amp; hybrides.</p>
+  <div class="services">
+    <div class="svc"><i>🛞</i><div><h3>Pneumatique &amp; tenue de route</h3><p>Pneus, équilibrage, géométrie, amortisseurs.</p></div></div>
+    <div class="svc"><i>🛑</i><div><h3>Freinage &amp; sécurité</h3><p>Plaquettes, disques, liquide de frein, contrôle.</p></div></div>
+    <div class="svc"><i>🔧</i><div><h3>Mécanique &amp; diagnostics</h3><p>Valise électronique, voyants, distribution, embrayage.</p></div></div>
+    <div class="svc"><i>🛢️</i><div><h3>Entretien &amp; révision</h3><p>Vidange, filtres, révision constructeur.</p></div></div>
+    <div class="svc"><i>⚡</i><div><h3>Électrique &amp; Hybride</h3><p>Batterie, démarrage, entretien véhicules électrifiés.</p></div></div>
+    <div class="svc"><i>🚗</i><div><h3>Voitures neuves &amp; d'occasion</h3><p>Conseil et vente, demandez-nous.</p></div></div>
+  </div>
+</div></section>
+
+<section class="gar"><div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">Pour que vous sachiez à quoi vous attendre, avant même de venir.</p>
+  <div class="gl">
+    <div class="g"><b>Devis gratuit</b><span>Estimation en ligne puis prix confirmé avant travaux.</span></div>
+    <div class="g"><b>Aucune surprise</b><span>Aucun travail supplémentaire sans votre accord.</span></div>
+    <div class="g"><b>Réseau Top Garage</b><span>Le savoir-faire d'un réseau national, la proximité d'un garage local.</span></div>
+    <div class="g"><b>Réponse rapide</b><span>Votre demande arrive directement sur le téléphone du garage.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap zone">
+  <div>
+    <h2>Zone desservie</h2>
+    <p class="sub">Basé à Puyricard, au nord d'Aix-en-Provence.</p>
+    <div class="chips"><span>Puyricard</span><span>Aix-en-Provence</span><span>Éguilles</span><span>Venelles</span><span>Rognes</span><span>Saint-Cannat</span><span>Lambesc</span><span>Celony</span></div>
+    <div class="gal">
+      <img src="https://garage.top-garage.fr/api/v1/medias/poi/one?mediaid=68fb4329-a786-4ab5-9f7a-0c61f0add4a5" alt="Garage Pardigon" loading="lazy" onerror="this.remove()">
+      <img src="https://garage.top-garage.fr/api/v1/medias/one?mediaid=edcf529a-2864-4feb-a1ea-9ad2ca604bd3" alt="Atelier" loading="lazy" onerror="this.remove()">
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:8px">GARAGE PARDIGON</h3>
+    <ul class="info">
+      <li>📍 615 Avenue de la Touloubre, Division de Puyricard, 13540 Aix-en-Provence</li>
+      <li>📞 <a href="tel:+33442921046">+33 4 42 92 10 46</a></li>
+      <li>✉️ <a href="mailto:garagepardigon@orange.fr">garagepardigon@orange.fr</a></li>
+      <li>🕗 08:00 – 12:00 · 14:00 – 18:00</li>
+      <li>🔗 <a href="https://www.facebook.com/TopGarage.TopCarrosserie" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/topgarageclassic" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <a class="btn btn-ghost" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=615+Avenue+de+la+Touloubre+13540+Aix-en-Provence">🧭 Itinéraire</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© GARAGE PARDIGON – Top Garage Aix-en-Provence · 615 Avenue de la Touloubre 13540 Aix-en-Provence · <a href="tel:+33442921046">04 42 92 10 46</a></div></footer>
+
+<div class="sticky">
+  <a class="btn btn-red" href="tel:+33442921046">📞 Appeler</a>
+  <a class="btn btn-wa" href="#devis">⚡ Devis express</a>
+</div>
+
+<script>
+const PHONE='33442921046',EMAIL='garagepardigon@orange.fr';
+const SVC=[
+ {id:'vid',l:'Vidange + filtres',d:'Entretien courant',min:89,max:149},
+ {id:'rev',l:'Révision complète',d:'Selon carnet',min:159,max:289},
+ {id:'frv',l:'Plaquettes AV',d:'Freinage',min:99,max:179},
+ {id:'frd',l:'Disques + plaquettes',d:'Freinage AV',min:219,max:379},
+ {id:'pne',l:'Pneus',d:'Pose + équilibrage',min:75,max:150,unit:true},
+ {id:'dia',l:'Diagnostic',d:'Voyant / panne',min:49,max:89},
+ {id:'clim',l:'Recharge clim',d:'Contrôle étanchéité',min:69,max:119},
+ {id:'bat',l:'Batterie',d:'Fourniture + pose',min:119,max:229},
+ {id:'dis',l:'Kit distribution',d:'+ pompe à eau',min:450,max:890}
+];
+const VEH=[{id:'cit',l:'Citadine',d:'Clio, 208…',k:1},{id:'ber',l:'Berline / SUV',d:'3008, Golf…',k:1.2},{id:'utl',l:'Utilitaire',d:'Kangoo, Trafic…',k:1.3},{id:'hyb',l:'Hybride / Élec.',d:'Yaris, Zoe…',k:1.15},{id:'pre',l:'Premium',d:'BMW, Audi…',k:1.45}];
+const URG=[{id:'std',l:'Sous 1 semaine',d:'Tarif normal',k:1,fee:0},{id:'48h',l:'Sous 48 h',d:'Prioritaire',k:1,fee:0},{id:'urg',l:'Urgent / jour même',d:'Selon dispo atelier',k:1.1,fee:0}];
+let qty=2;
+const $=s=>document.querySelector(s);
+function build(el,arr,name,def){el.innerHTML=arr.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id===def?'checked':''}><span>${o.l}<em>${o.d}</em></span></label>`).join('')}
+build($('#svc'),SVC,'svc','rev');build($('#veh'),VEH,'veh','cit');build($('#urg'),URG,'urg','std');
+const pick=(arr,n)=>arr.find(o=>o.id===document.querySelector(`input[name=${n}]:checked`).value);
+const r5=n=>Math.round(n/5)*5;
+function calc(){
+ const s=pick(SVC,'svc'),v=pick(VEH,'veh'),u=pick(URG,'urg');
+ $('#qtyBox').style.display=s.unit?'block':'none';
+ const q=s.unit?qty:1,k=v.k*u.k;
+ const min=r5(s.min*q*k),max=r5(s.max*q*k);
+ $('#price').innerHTML=`${min} € – ${max} € <small>TTC</small>`;
+ const rows=[['Intervention',s.l+(s.unit?` ×${q}`:'')],['Véhicule',v.l],['Délai',u.l]];
+ const n=$('#name').value.trim(),t=$('#tel').value.trim(),c=$('#car').value.trim();
+ if(n)rows.push(['Client',n]);if(t)rows.push(['Tél.',t]);if(c)rows.push(['Véhicule',c]);
+ $('#recap').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${esc(r[1])}</b></li>`).join('');
+ return{s,v,u,q,min,max,n,t,c,m:$('#msg').value.trim()};
+}
+function esc(x){return String(x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
+function validTel(t){const d=t.replace(/[\s.\-()]/g,'').replace(/^(\+33|0033)/,'0');return /^0[1-9]\d{8}$/.test(d)}
+function validate(){
+ let ok=true;const n=$('#name'),t=$('#tel');
+ n.classList.toggle('invalid',n.value.trim().length<2);if(n.value.trim().length<2)ok=false;
+ t.classList.toggle('invalid',!validTel(t.value));if(!validTel(t.value))ok=false;
+ if(!ok){(n.classList.contains('invalid')?n:t).focus();}
+ return ok;
+}
+function message(d){
+ return `Bonjour Garage Pardigon, je souhaite un devis :\n`+
+ `• Intervention : ${d.s.l}${d.s.unit?' x'+d.q:''}\n• Véhicule : ${d.v.l}${d.c?' – '+d.c:''}\n• Délai : ${d.u.l}\n`+
+ `• Estimation en ligne : ${d.min} € – ${d.max} € TTC\n`+(d.m?`• Précisions : ${d.m}\n`:'')+
+ `\nNom : ${d.n}\nTél : ${d.t}\nMerci de me confirmer le prix et un créneau.`;
+}
+$('#f').addEventListener('input',e=>{if(e.target.classList.contains('invalid'))validate();calc()});
+$('#f').addEventListener('change',calc);
+$('#f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qty=Math.min(6,Math.max(1,qty+ +b.dataset.q));$('#qty').textContent=qty;calc()});
+$('#sendWa').onclick=()=>{if(!validate())return;const d=calc();window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message(d))}`,'_blank');$('#done').style.display='block'};
+$('#sendMail').onclick=()=>{if(!validate())return;const d=calc();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis – '+d.s.l)}&body=${encodeURIComponent(message(d))}`;$('#done').style.display='block'};
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-pardigon-911f)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

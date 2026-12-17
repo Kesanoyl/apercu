@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie Sorin – Carrosserie industrielle & métallerie à Nantes</title>
+<meta name="description" content="Carrossier poids lourds et utilitaires à Nantes : construction, transformation, réparation, peinture. Devis express en ligne.">
+<style>
+:root{--bg:#0f1720;--ink:#1b2430;--mut:#5b6675;--line:#e3e7ec;--acc:#f28c18;--acc2:#d9730a;--ok:#1f9d55;--wa:#25d366;--card:#fff;--soft:#f4f6f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);color:#fff;box-shadow:0 2px 10px #0004}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.15rem;letter-spacing:.5px}.brand small{display:block;font-size:.7rem;color:#aab4c0;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-acc{background:var(--acc);color:#111}.btn-acc:hover{background:var(--acc2)}
+.btn-wa{background:var(--wa);color:#fff}.btn-ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+.btn-dark{background:var(--bg);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:9px 13px;font-size:.88rem}
+.hero{position:relative;color:#fff;background:linear-gradient(120deg,#0f1720 30%,#22303f);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:48px 18px 56px}
+.tag{display:inline-block;background:#f28c1822;color:var(--acc);border:1px solid #f28c1855;padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
+h1{font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#cfd6de;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;color:#dfe5eb}
+.trust div::before{content:"✔ ";color:var(--acc)}
+section{padding:46px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:8px}
+.lead{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px #0f172010}
+/* calculator */
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--acc)}
+.q{font-weight:700;margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.opt b{display:block;font-size:.95rem}.opt small{color:var(--mut);font-size:.8rem}
+.opt.sel{border-color:var(--acc);background:#fff6ec}
+.opt:focus-visible{outline:3px solid #f28c1880}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input.err{border-color:#d33}.msg{color:#d33;font-size:.82rem;min-height:1.1em}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.price{background:var(--bg);color:#fff;border-radius:14px;padding:18px;text-align:center;margin-bottom:16px}
+.price small{color:#aab4c0}.price strong{display:block;font-size:2rem;color:var(--acc);margin:4px 0}
+.recap{list-style:none;border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:14px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.recap li:last-child{border:0}.recap li span:first-child{color:var(--mut)}
+.send{display:grid;gap:10px}
+.note{font-size:.8rem;color:var(--mut);margin-top:10px}
+.done{display:none;background:#e8f7ee;border:1px solid #b6e3c7;color:#155d34;padding:12px;border-radius:10px;margin-top:12px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.svc h3{font-size:1.05rem;margin:8px 0 6px}.svc p{color:var(--mut);font-size:.92rem}
+.ico{width:42px;height:42px;border-radius:10px;background:#fff1e0;display:grid;place-items:center;font-size:1.3rem}
+.dark{background:var(--bg);color:#fff}.dark .lead{color:#aab4c0}.dark .card{background:#18232f;border-color:#2a3746;color:#e6ebf0}
+.dark .svc p{color:#aab4c0}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.zones span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.86rem}
+iframe{width:100%;height:280px;border:0;border-radius:14px}
+footer{background:#0a1016;color:#aab4c0;padding:26px 0 90px;font-size:.88rem}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:#0f1720ee;backdrop-filter:blur(6px)}
+.sticky .btn{flex:1;padding:12px 8px;font-size:.92rem}
+@media(min-width:800px){.sticky{display:none}footer{padding-bottom:26px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}}
+@media(max-width:520px){.nav .hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Carrosserie Sorin">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f28c18"/><path d="M8 40V27h26l7 6h12a3 3 0 0 1 3 3v4z" fill="#0f1720"/><rect x="11" y="30" width="20" height="6" rx="1" fill="#f28c18"/><circle cx="19" cy="43" r="5" fill="#0f1720" stroke="#f28c18" stroke-width="2"/><circle cx="46" cy="43" r="5" fill="#0f1720" stroke="#f28c18" stroke-width="2"/><text x="32" y="19" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#0f1720">SORIN</text></svg>
+    <span><b>CARROSSERIE SORIN</b><small>Carrosserie industrielle & métallerie · Nantes</small></span>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class="btn btn-ghost hide-sm" href="mailto:contact@carrosserie-sorin.fr">✉ Email</a>
+    <a class="btn btn-acc" href="#devis">⚡ Devis express</a>
+  </div>
+</div></header>
+
+<div class="hero">
+  <img src="http://www.carrosserie-sorin.fr/uploads/images/accueil.jpg" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Poids lourds · Utilitaires · Semi-remorques</span>
+    <h1>Votre carrossier industriel à <span>Nantes</span>, depuis plusieurs générations</h1>
+    <p>Construction, transformation et réparation en carrosserie professionnelle. Obtenez une <b>fourchette de prix en 30 secondes</b> et envoyez votre demande directement à l’atelier.</p>
+    <div class="cta">
+      <a class="btn btn-acc" href="#devis">⚡ Estimer mon devis</a>
+      <a class="btn btn-ghost" href="#devis" onclick="setUrg()">🚨 Urgence / immobilisation</a>
+      <a class="btn btn-ghost" href="mailto:contact@carrosserie-sorin.fr?subject=Demande%20de%20devis">✉ contact@carrosserie-sorin.fr</a>
+    </div>
+    <div class="trust"><div>Certification UTAC</div><div>Savoir-faire familial</div><div>Véhicules neufs & d’occasion</div><div>Sur-mesure</div></div>
+  </div>
+</div>
+
+<section id="devis"><div class="wrap two">
+  <div>
+    <h2>Devis express en ligne</h2>
+    <p class="lead">3 questions, une estimation instantanée, et votre demande arrive chez nous en un clic. L’atelier vous rappelle pour confirmer.</p>
+    <div class="card" id="calc">
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+      <div data-step="1">
+        <p class="q">1. Quel véhicule ?</p>
+        <div class="opts" data-key="veh"></div>
+      </div>
+      <div data-step="2" hidden>
+        <p class="q">2. Quelle intervention ?</p>
+        <div class="opts" data-key="int"></div>
+        <p class="q">Ampleur des travaux</p>
+        <div class="opts" data-key="size"></div>
+      </div>
+      <div data-step="3" hidden>
+        <p class="q">3. Délai souhaité</p>
+        <div class="opts" data-key="urg"></div>
+        <label class="f" for="qty">Nombre de véhicules concernés</label>
+        <input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric">
+      </div>
+      <div data-step="4" hidden>
+        <div class="price"><small>Estimation indicative HT</small><strong id="range">–</strong><small id="rsub"></small></div>
+        <ul class="recap" id="recap"></ul>
+        <label class="f" for="nm">Nom / Société *</label>
+        <input id="nm" autocomplete="organization" placeholder="ex : Transports Martin"><div class="msg" id="e-nm"></div>
+        <label class="f" for="tel">Téléphone *</label>
+        <input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="msg" id="e-tel"></div>
+        <label class="f" for="det">Précisions (immatriculation, dégâts…)</label>
+        <textarea id="det" rows="3" placeholder="ex : choc arrière gauche sur hayon, porteur 19 t"></textarea>
+        <div class="send" style="margin-top:14px">
+          <button class="btn btn-acc" id="sendMail">✉ Envoyer ma demande à l’atelier</button>
+          <button class="btn btn-wa" id="sendWa">💬 Partager / envoyer via WhatsApp</button>
+          <button class="btn btn-dark" id="copy">📋 Copier le récapitulatif</button>
+        </div>
+        <div class="done" id="done"></div>
+        <p class="note">Fourchette indicative, non contractuelle. Le prix définitif est établi après inspection du véhicule à l’atelier.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn-dark" id="prev" hidden>← Retour</button>
+        <button class="btn btn-acc" id="next" style="margin-left:auto" disabled>Suivant →</button>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <div class="card">
+      <h3 style="margin-bottom:8px">Nos engagements</h3>
+      <ul style="list-style:none;display:grid;gap:10px;font-size:.94rem">
+        <li>✅ <b>Réponse rapide</b> à chaque demande de devis</li>
+        <li>✅ <b>Devis détaillé gratuit</b> après inspection</li>
+        <li>✅ <b>Priorité aux véhicules immobilisés</b> (flottes, transporteurs)</li>
+        <li>✅ <b>Certification UTAC</b> pour les transformations</li>
+        <li>✅ <b>Travail garanti</b>, fait dans notre atelier nantais</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="lead">Carrossier poids lourds et carrossier utilitaire : notre savoir-faire sur tous types de véhicules professionnels neufs ou d’occasion.</p>
+  <div class="grid">
+    <div class="card svc"><div class="ico">🏗️</div><h3>Construction</h3><p>Poids lourds, véhicules légers utilitaires, semi-remorques, remorques et véhicules spéciaux.</p></div>
+    <div class="card svc"><div class="ico">🔧</div><h3>Transformation</h3><p>Transformation et aménagement de carrosserie, projets spécifiques sur-mesure.</p></div>
+    <div class="card svc"><div class="ico">🚚</div><h3>Réparation</h3><p>Remise en état après sinistre, redressage, tôlerie, métallerie.</p></div>
+    <div class="card svc"><div class="ico">🎨</div><h3>Peinture</h3><p>Peinture de cabines, caisses et châssis, aux couleurs de votre flotte.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Zone desservie</h2>
+    <p class="lead">Atelier situé <b>Route de la Vendée, 44330 Nantes</b>. Nous accueillons les professionnels de Nantes et de toute la Loire-Atlantique.</p>
+    <div class="zones"><span>Nantes</span><span>Rezé</span><span>Vertou</span><span>Saint-Herblain</span><span>Clisson</span><span>Loire-Atlantique (44)</span><span>Vendée (85)</span><span>Maine-et-Loire (49)</span></div>
+    <div class="cta"><a class="btn btn-acc" href="#devis">⚡ Demander un devis</a><a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.openstreetmap.org/node/9031686826">📍 Itinéraire</a></div>
+  </div>
+  <div style="margin-top:18px"><iframe title="Carte Carrosserie Sorin" loading="lazy" src="https://www.google.com/maps?q=Route+de+la+Vend%C3%A9e+44330+Nantes&output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff">Carrosserie Sorin</b> — Carrosserie industrielle & métallerie<br>
+  Route de la Vendée 44330 Nantes · <a href="mailto:contact@carrosserie-sorin.fr">contact@carrosserie-sorin.fr</a><br>
+  <small>© <span id="y"></span> Carrosserie Sorin · Démo de refonte</small>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn btn-acc" href="#devis">⚡ Devis express</a>
+  <a class="btn btn-wa" href="#devis" onclick="setUrg()">🚨 Urgence</a>
+</div>
+
+<script>
+const EMAIL="contact@carrosserie-sorin.fr";
+const D={
+ veh:[["vl","Utilitaire léger","Fourgon, plateau ≤ 3,5 t",1],["pl","Poids lourd","Porteur, tracteur",1.8],["sr","Semi-remorque","Fourgon, plateau, benne",2],["rem","Remorque","Agricole, plateau, PTAC",1.2],["vs","Véhicule spécial","Benne, frigo, sur-mesure",2.2]],
+ int:[["rep","Réparation carrosserie","Choc, tôlerie, redressage",[350,1200]],["pei","Peinture","Cabine, caisse, châssis",[600,2500]],["tra","Transformation / aménagement","Rayonnages, hayon, caisse",[1500,6000]],["con","Construction de carrosserie","Caisse, plateau sur-mesure",[5000,18000]],["met","Métallerie / soudure","Pièces, ridelles, renforts",[250,1500]]],
+ size:[["s","Léger","Petite zone / 1 élément",.7],["m","Moyen","Plusieurs éléments",1],["l","Important","Grande surface / gros sinistre",1.7]],
+ urg:[["std","Standard","Sous 2 à 3 semaines",1],["rap","Rapide","Sous 1 semaine",1.12],["urg","Urgence","Véhicule immobilisé",1.25]]
+};
+const S={veh:null,int:null,size:null,urg:null};let step=1;
+const $=s=>document.querySelector(s),calc=$("#calc");
+document.querySelectorAll(".opts").forEach(box=>{const k=box.dataset.key;
+ D[k].forEach(o=>{const b=document.createElement("button");b.type="button";b.className="opt";b.dataset.v=o[0];
+  b.innerHTML=`<b>${o[1]}</b><small>${o[2]}</small>`;
+  b.onclick=()=>{S[k]=o[0];box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));check()};box.appendChild(b)})});
+const get=k=>D[k].find(o=>o[0]===S[k]);
+function qty(){let q=parseInt($("#qty").value,10);if(!q||q<1)q=1;if(q>50)q=50;return q}
+function valid(){return step===1?!!S.veh:step===2?!!(S.int&&S.size):step===3?!!S.urg:true}
+function check(){$("#next").disabled=!valid()}
+const fmt=n=>(Math.round(n/50)*50).toLocaleString("fr-FR")+" €";
+function compute(){const v=get("veh")[3],i=get("int")[3],s=get("size")[3],u=get("urg")[3],q=qty();
+ const disc=q>=5?.9:q>=3?.95:1;return[i[0]*v*s*u*q*disc,i[1]*v*s*u*q*disc,disc]}
+function render(){
+ calc.querySelectorAll("[data-step]").forEach(d=>d.hidden=+d.dataset.step!==step);
+ calc.querySelectorAll(".steps i").forEach((d,n)=>d.classList.toggle("on",n<step));
+ $("#prev").hidden=step===1;$("#next").hidden=step===4;
+ if(step===4){const[a,b,disc]=compute();$("#range").textContent=fmt(a)+" – "+fmt(b);
+  $("#rsub").textContent=(disc<1?"Remise flotte appliquée (−"+Math.round((1-disc)*100)+" %) · ":"")+"hors pièces spécifiques";
+  $("#recap").innerHTML=rows().map(r=>`<li><span>${r[0]}</span><span><b>${r[1]}</b></span></li>`).join("")}
+ check()}
+function rows(){return[["Véhicule",get("veh")[1]],["Intervention",get("int")[1]],["Ampleur",get("size")[1]],["Délai",get("urg")[1]+" ("+get("urg")[2]+")"],["Quantité",qty()+" véhicule(s)"]]}
+$("#next").onclick=()=>{if(valid()&&step<4){step++;render();calc.scrollIntoView({behavior:"smooth",block:"start"})}};
+$("#prev").onclick=()=>{if(step>1){step--;render()}};
+$("#qty").oninput=check;
+function setUrg(){S.urg="urg";const b=document.querySelector('[data-key="urg"] [data-v="urg"]');
+ document.querySelectorAll('[data-key="urg"] .opt').forEach(x=>x.classList.toggle("sel",x===b));check()}
+function form(){let ok=true;const nm=$("#nm"),tel=$("#tel");
+ const t=tel.value.replace(/[\s.\-()]/g,"");
+ const nOk=nm.value.trim().length>=2,tOk=/^(\+33|0033|0)[1-9]\d{8}$/.test(t);
+ nm.classList.toggle("err",!nOk);$("#e-nm").textContent=nOk?"":"Indiquez votre nom ou société.";
+ tel.classList.toggle("err",!tOk);$("#e-tel").textContent=tOk?"":"Numéro invalide (ex : 06 12 34 56 78).";
+ if(!nOk)nm.focus();else if(!tOk)tel.focus();
+ return nOk&&tOk}
+function text(){const[a,b]=compute();
+ return["Demande de devis express – Carrosserie Sorin","",...rows().map(r=>"• "+r[0]+" : "+r[1]),"• Estimation : "+fmt(a)+" – "+fmt(b)+" HT (indicative)","",
+ "Client : "+$("#nm").value.trim(),"Tél : "+$("#tel").value.trim(),$("#det").value.trim()?"Précisions : "+$("#det").value.trim():""].filter((l,i,arr)=>l!==""||i<arr.length-1).join("\n")}
+function done(m){const d=$("#done");d.textContent=m;d.style.display="block"}
+$("#sendMail").onclick=()=>{if(!form())return;
+ location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Devis express – "+get("int")[1]+" – "+$("#nm").value.trim())+"&body="+encodeURIComponent(text());
+ done("✅ Votre messagerie s’ouvre avec la demande pré-remplie. Il ne reste qu’à cliquer sur « Envoyer ».")};
+$("#sendWa").onclick=()=>{if(!form())return;
+ window.open("https://wa.me/?text="+encodeURIComponent(text()),"_blank");
+ done("✅ WhatsApp s’ouvre avec le récapitulatif prêt à être envoyé.")};
+$("#copy").onclick=()=>{if(!form())return;const t=text();
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>done("✅ Récapitulatif copié."),()=>{prompt("Copiez le récapitulatif :",t)})};
+$("#y").textContent=new Date().getFullYear();
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-sorin-811e)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

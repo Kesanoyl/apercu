@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie Pâtisserie Verney — Artisan boulanger à Brignais</title>
+<meta name="description" content="Boulangerie Pâtisserie Verney, Place du 8 Mai 1945 à Brignais : pain noir, pain aux graines, viennoiseries, pâtisseries, chocolats et sandwichs le midi. Ouvert aussi le dimanche.">
+<meta name="theme-color" content="#21150f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+function fb(img){
+  img.onerror=null;
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3a2418'/><stop offset='1' stop-color='#a8743c'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><g fill='none' stroke='#f3e6cf' stroke-width='6' stroke-linecap='round' opacity='.55' transform='translate(400 300)'><path d='M0 120 V-120'/><path d='M0 -90 q-40 -10 -50 -50 q40 5 50 50z M0 -90 q40 -10 50 -50 q-40 5 -50 50z M0 -30 q-45 -10 -55 -55 q45 5 55 55z M0 -30 q45 -10 55 -55 q-45 5 -55 55z M0 30 q-45 -10 -55 -55 q45 5 55 55z M0 30 q45 -10 55 -55 q-45 5 -55 55z'/></g><text x='400' y='520' text-anchor='middle' font-family='Georgia,serif' font-size='34' letter-spacing='8' fill='#f3e6cf' opacity='.75'>VERNEY</text></svg>";
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+</script>
+<style>
+:root{
+  --ink:#21150f; --ink-2:#3a2418; --cream:#f7f0e4; --paper:#fbf7f0; --wheat:#c9964e; --gold:#e0b871; --crust:#8a4f24; --wine:#6e2a26; --muted:#7b6a5c;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,sans-serif; --script:'Pinyon Script',cursive;
+  --ease:cubic-bezier(.2,.7,.2,1); --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--wheat);font-weight:600;display:inline-flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.01em;margin:.8rem 0 1.2rem}
+h2 em{font-style:italic;color:var(--crust)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:58ch}
+section{padding:clamp(80px,12vw,140px) 0;position:relative}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:999px;font-weight:600;font-size:.92rem;letter-spacing:.02em;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s,color .35s;position:relative;overflow:hidden;border:1px solid transparent;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--wheat));color:var(--ink);box-shadow:0 10px 30px -10px rgba(201,150,78,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(201,150,78,.9)}
+.btn-ghost{border-color:rgba(247,240,228,.4);color:var(--cream);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:var(--cream);color:var(--ink);transform:translateY(-3px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:var(--crust);transform:translateY(-3px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+.nav.scrolled{background:rgba(33,21,15,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 rgba(224,184,113,.15);padding:12px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.8rem;color:var(--cream)}
+.brand svg{width:48px;height:48px;flex:none}
+.brand b{font-family:var(--serif);font-size:1.55rem;font-weight:600;letter-spacing:.14em;display:block;line-height:1}
+.brand small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.9}
+.menu{display:flex;gap:2rem;align-items:center}
+.menu a{color:rgba(247,240,228,.85);font-size:.88rem;font-weight:500;position:relative;padding:.3rem 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.menu a:not(.btn):hover{color:var(--gold)}
+.menu a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.menu .btn{padding:.7rem 1.2rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--cream);transition:.4s var(--ease)}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.nav.open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;place-items:center;color:var(--cream);overflow:hidden;padding:120px 0 90px;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kenburns 18s var(--ease) forwards}
+@keyframes kenburns{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(33,21,15,.35),rgba(33,21,15,.88) 75%),linear-gradient(to bottom,rgba(33,21,15,.6),rgba(33,21,15,.2) 40%,rgba(33,21,15,.95))}
+.hero-inner{text-align:center;max-width:980px;padding:0 4vw}
+.hero-logo{width:clamp(96px,14vw,140px);margin:0 auto 1.4rem;animation:rise 1.2s var(--ease) both}
+.hero .script{font-family:var(--script);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold);display:block;animation:rise 1.2s .15s var(--ease) both}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(4rem,15vw,11rem);line-height:.9;letter-spacing:.06em;margin:.1em 0 .15em;animation:rise 1.3s .25s var(--ease) both;background:linear-gradient(180deg,#fff8ec 30%,#e0b871 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(.72rem,1.6vw,.9rem);letter-spacing:.45em;text-transform:uppercase;color:rgba(247,240,228,.85);animation:rise 1.2s .4s var(--ease) both}
+.hero .sub i{color:var(--gold);font-style:normal;margin:0 .6em}
+.hero p.tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);max-width:40ch;margin:1.6rem auto 2.2rem;color:rgba(247,240,228,.9);animation:rise 1.2s .55s var(--ease) both}
+.hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:rise 1.2s .7s var(--ease) both}
+.hero .badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:2.4rem;padding:.55rem 1.1rem;border:1px solid rgba(224,184,113,.35);border-radius:999px;font-size:.8rem;color:var(--gold);background:rgba(33,21,15,.35);backdrop-filter:blur(8px);animation:rise 1.2s .85s var(--ease) both}
+.hero .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fd18b;box-shadow:0 0 0 4px rgba(127,209,139,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(127,209,139,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(247,240,228,.5);border-radius:20px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:3px;background:var(--gold);transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translate(-50%,14px);opacity:0}}
+
+/* Marquee */
+.marquee{background:var(--ink);color:var(--gold);overflow:hidden;padding:18px 0;border-block:1px solid rgba(224,184,113,.18)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:scrollx 38s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.5rem;white-space:nowrap}
+.marquee-track span::after{content:"✦";margin-left:3rem;font-style:normal;font-size:.8rem;vertical-align:middle;opacity:.6}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* Story */
+.story .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.story-media{position:relative;aspect-ratio:4/5}
+.story-media .m1{position:absolute;inset:0 18% 12% 0;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 80px -30px rgba(33,21,15,.5)}
+.story-media .m2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:8px solid var(--paper);box-shadow:0 30px 60px -25px rgba(33,21,15,.55)}
+.story-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.story-media div:hover img{transform:scale(1.06)}
+.story-media .stamp{position:absolute;left:-18px;bottom:6%;width:120px;height:120px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.pillar{padding:1.2rem 1rem;border-top:1px solid rgba(138,79,36,.25)}
+.pillar b{font-family:var(--serif);font-size:1.35rem;font-weight:600;display:block;color:var(--crust)}
+.pillar span{font-size:.86rem;color:var(--muted)}
+.signature{font-family:var(--script);font-size:2.4rem;color:var(--crust);margin-top:1.6rem}
+
+/* Products */
+.products{background:var(--cream)}
+.products::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(138,79,36,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;position:relative;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 1px 0 rgba(33,21,15,.06)}
+.card:hover{transform:translateY(-10px);box-shadow:0 40px 70px -35px rgba(33,21,15,.45)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter 1s}
+.card:hover .ph img{transform:scale(1.08);filter:saturate(1.15)}
+.card .num{position:absolute;top:14px;left:14px;font-family:var(--serif);font-style:italic;color:var(--cream);background:rgba(33,21,15,.55);backdrop-filter:blur(6px);padding:.2rem .8rem;border-radius:999px;font-size:.95rem}
+.card .body{padding:1.5rem 1.6rem 1.8rem}
+.card h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.93rem}
+.card .tag{display:inline-block;margin-top:1rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crust);font-weight:700}
+.card.star{grid-row:span 1}
+.card.star::after{content:"Coup de cœur";position:absolute;top:14px;right:14px;background:var(--wine);color:var(--cream);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;font-weight:600}
+
+/* Gallery */
+.gallery{background:var(--ink);color:var(--cream)}
+.gallery h2 em{color:var(--gold)}
+.gallery .lead{color:rgba(247,240,228,.65)}
+.masonry{columns:3 280px;column-gap:1.2rem;margin-top:3rem}
+.g-item{break-inside:avoid;margin-bottom:1.2rem;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--ink-2)}
+.g-item img{width:100%;transition:transform 1s var(--ease),opacity .6s}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(33,21,15,.85),transparent 55%);opacity:0;transition:opacity .5s}
+.g-item figcaption{position:absolute;left:1.2rem;bottom:1rem;z-index:2;font-family:var(--serif);font-style:italic;font-size:1.3rem;transform:translateY(12px);opacity:0;transition:.5s var(--ease)}
+.g-item:hover img{transform:scale(1.07)}
+.g-item:hover::after{opacity:1}
+.g-item:hover figcaption{transform:none;opacity:1}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(18,11,8,.94);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox figure{max-width:min(1100px,92vw);text-align:center;transform:scale(.94);transition:transform .5s var(--ease)}
+.lightbox.on figure{transform:none}
+.lightbox img{max-height:78vh;width:auto;margin:auto;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.lightbox figcaption{color:var(--gold);font-family:var(--serif);font-style:italic;font-size:1.3rem;margin-top:1rem}
+.lb-btn{position:absolute;background:rgba(247,240,228,.08);border:1px solid rgba(247,240,228,.2);color:var(--cream);width:52px;height:52px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.3s}
+.lb-btn:hover{background:var(--gold);color:var(--ink)}
+.lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%;transform:translateY(-50%)}.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+
+/* Reviews */
+.reviews .wrap{text-align:center}
+.reviews .eyebrow{justify-content:center}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;text-align:left}
+.rv{background:#fff;border:1px solid rgba(138,79,36,.12);border-radius:var(--r);padding:2rem 1.8rem;position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.rv:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(33,21,15,.35)}
+.rv::before{content:"“";font-family:var(--serif);font-size:5rem;line-height:1;color:var(--gold);position:absolute;top:.6rem;right:1.4rem;opacity:.5}
+.rv q{font-family:var(--serif);font-size:1.3rem;line-height:1.4;display:block;quotes:none;margin-bottom:1.4rem}
+.rv .who{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--muted)}
+.rv .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--crust));color:#fff;font-weight:700;font-size:.85rem}
+.rv-note{margin-top:2rem;font-size:.8rem;color:var(--muted)}
+
+/* Info */
+.info{background:var(--cream)}
+.info .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:stretch}
+.info-card{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(28px,4vw,50px);position:relative;overflow:hidden}
+.info-card::after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(224,184,113,.25),transparent 70%)}
+.info-card h2{color:var(--cream)}.info-card h2 em{color:var(--gold)}
+.row{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(247,240,228,.1);align-items:flex-start}
+.row svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
+.row b{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.15rem}
+.row a:hover{color:var(--gold)}
+.hours-pill{display:inline-block;margin-top:.4rem;padding:.3rem .8rem;border-radius:999px;background:rgba(127,209,139,.14);color:#a9e5b2;font-size:.8rem;font-weight:600}
+.contact-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem;position:relative;z-index:1}
+.map{border-radius:28px;overflow:hidden;min-height:420px;box-shadow:0 40px 80px -40px rgba(33,21,15,.5);position:relative;background:var(--ink-2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.9) contrast(1.02)}
+
+/* Footer */
+footer{background:#170e0a;color:rgba(247,240,228,.7);padding:80px 0 40px;font-size:.9rem}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding-bottom:50px;border-bottom:1px solid rgba(247,240,228,.08)}
+footer h4{font-family:var(--serif);font-size:1.3rem;color:var(--cream);font-weight:500;margin-bottom:1rem}
+footer li{list-style:none;margin:.45rem 0}
+footer a:hover{color:var(--gold)}
+.f-brand .brand b{font-size:2rem}
+.f-brand p{margin-top:1.2rem;max-width:36ch}
+.social{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;padding:.6rem 1rem;border:1px solid rgba(247,240,228,.15);border-radius:999px;transition:.3s}
+.social:hover{border-color:var(--gold);color:var(--gold)}
+.social svg{width:18px;height:18px}
+.f-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:30px;font-size:.8rem;opacity:.7}
+
+/* Mobile action bar */
+.mbar{display:none}
+
+/* Reveal */
+html.js .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+html.js .reveal.d1{transition-delay:.12s}html.js .reveal.d2{transition-delay:.24s}html.js .reveal.d3{transition-delay:.36s}
+html.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .story .wrap,.info .wrap{grid-template-columns:1fr}
+  .grid,.rv-grid{grid-template-columns:1fr 1fr}
+  .f-top{grid-template-columns:1fr 1fr}
+  .f-brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  .menu{position:fixed;inset:0;background:rgba(23,14,10,.97);backdrop-filter:blur(14px);flex-direction:column;justify-content:center;gap:1.8rem;opacity:0;pointer-events:none;transition:opacity .4s}
+  .menu a{font-family:var(--serif);font-size:2rem;color:var(--cream)}
+  .menu .btn{font-family:var(--sans);font-size:1rem}
+  .nav.open .menu{opacity:1;pointer-events:auto}
+  .burger{z-index:2}
+  .brand svg{width:40px;height:40px}
+  .brand b{font-size:1.3rem}
+  .grid,.rv-grid,.pillars{grid-template-columns:1fr}
+  .pillars{gap:0}
+  .story-media .stamp{width:90px;height:90px;left:-6px}
+  .f-top{grid-template-columns:1fr}
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+  .lb-prev,.lb-next{top:auto;bottom:24px;transform:none}
+  .lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(33,21,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(224,184,113,.25);border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;color:var(--cream);font-size:.72rem;font-weight:600}
+  .mbar a+a{border-left:1px solid rgba(247,240,228,.1)}
+  .mbar svg{width:20px;height:20px;color:var(--gold)}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG defs : logo sur mesure -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d79c"/><stop offset=".55" stop-color="#c9964e"/><stop offset="1" stop-color="#8a5a26"/></linearGradient>
+    <path id="arcTop" d="M20 60 A40 40 0 0 1 100 60"/>
+    <path id="arcBot" d="M14 60 A46 46 0 0 0 106 60"/>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="57" fill="none" stroke="url(#goldG)" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="51" fill="none" stroke="url(#goldG)" stroke-width=".6" stroke-dasharray="1.5 3"/>
+      <g fill="url(#goldG)">
+        <path d="M60 22 c-5 6 -5 12 0 17 c5 -5 5 -11 0 -17z"/>
+        <path d="M58.5 36 c-7 -1 -11 -6 -11 -12 c6 1 10 5 11 12z"/>
+        <path d="M61.5 36 c7 -1 11 -6 11 -12 c-6 1 -10 5 -11 12z"/>
+        <path d="M58.5 43 c-7 -1 -11 -6 -11 -12 c6 1 10 5 11 12z" opacity=".85"/>
+        <path d="M61.5 43 c7 -1 11 -6 11 -12 c-6 1 -10 5 -11 12z" opacity=".85"/>
+      </g>
+      <path d="M38 50 L60 94 L82 50" fill="none" stroke="url(#goldG)" stroke-width="5.5" stroke-linejoin="miter" stroke-linecap="square"/>
+      <path d="M33 50 h12 M75 50 h12" stroke="url(#goldG)" stroke-width="2"/>
+      <path d="M60 94 V100" stroke="url(#goldG)" stroke-width="1.2"/>
+      <circle cx="22" cy="74" r="1.6" fill="#c9964e"/><circle cx="98" cy="74" r="1.6" fill="#c9964e"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.7-.4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Boulangerie Pâtisserie Verney — accueil">
+      <svg><use href="#logo"/></svg>
+      <span><b>VERNEY</b><small>Boulangerie · Pâtisserie</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#maison">La maison</a>
+      <a href="#produits">Nos créations</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#avis">Avis</a>
+      <a href="#infos">Infos pratiques</a>
+      <a href="tel:+33478053170" class="btn btn-gold"><svg><use href="#i-phone"/></svg>04 78 05 31 70</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=2000&q=80&auto=format&fit=crop" alt="Pains artisanaux dorés au sortir du four" onerror="fb(this)" fetchpriority="high"></div>
+    <div class="hero-inner">
+      <svg class="hero-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="script">Boulangerie · Pâtisserie</span>
+      <h1>VERNEY</h1>
+      <div class="sub">Artisan<i>✦</i>Brignais<i>✦</i>Place du 8 Mai 1945</div>
+      <p class="tag">Le pain noir que l’on vient chercher de loin, des viennoiseries dorées chaque matin et des douceurs à partager.</p>
+      <div class="ctas">
+        <a href="tel:+33478053170" class="btn btn-gold"><svg><use href="#i-phone"/></svg>Appeler la boulangerie</a>
+        <a href="#produits" class="btn btn-ghost">Découvrir nos créations →</a>
+      </div>
+      <div class="badge">Ouvert aussi le dimanche</div>
+    </div>
+    <a href="#maison" class="scroll-cue" aria-label="Défiler"></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Pain noir</span><span>Pain aux graines</span><span>Croissants pur beurre</span><span>Pâtisseries fines</span><span>Chocolats</span><span>Sandwichs du midi</span>
+      <span>Pain noir</span><span>Pain aux graines</span><span>Croissants pur beurre</span><span>Pâtisseries fines</span><span>Chocolats</span><span>Sandwichs du midi</span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story" id="maison">
+    <div class="wrap">
+      <div class="story-media reveal">
+        <div class="m1"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=1100&q=80&auto=format&fit=crop" alt="Miches de pain au levain" loading="lazy" onerror="fb(this)"></div>
+        <div class="m2"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80&auto=format&fit=crop" alt="Croissants dorés" loading="lazy" onerror="fb(this)"></div>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#21150f"/>
+          <text font-family="Manrope,sans-serif" font-size="9.5" letter-spacing="3.2" fill="#e0b871" font-weight="600"><textPath href="#arcBot" startOffset="0">• FAIT MAISON • BRIGNAIS • FAIT MAISON • BRIGNAIS </textPath></text>
+          <use href="#logo" x="32" y="32" width="56" height="56"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow reveal">La maison Verney</span>
+        <h2 class="reveal d1">Le geste du boulanger, <em>chaque jour</em> au cœur de Brignais.</h2>
+        <p class="lead reveal d2">Sur la Place du 8 Mai 1945, la Boulangerie Pâtisserie Verney perpétue un savoir-faire simple et exigeant : de belles farines, du temps, et des mains qui façonnent. Ici, on vient pour le pain du quotidien, on revient pour le pain noir et le pain aux graines, et l’on repart rarement sans une viennoiserie.</p>
+        <p class="lead reveal d2" style="margin-top:1rem">Côté douceurs, les pâtisseries et les chocolats — élaborés en partenariat avec un chocolatier — accompagnent toutes vos occasions, du goûter du mercredi au dessert du dimanche.</p>
+        <div class="pillars reveal d3">
+          <div class="pillar"><b>Façonné</b><span>à la main, fournée après fournée</span></div>
+          <div class="pillar"><b>Gourmand</b><span>pâtisseries, viennoiseries &amp; chocolats</span></div>
+          <div class="pillar"><b>Proche</b><span>votre boulangerie de quartier, même le dimanche</span></div>
+        </div>
+        <div class="signature reveal d3">La maison Verney</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="produits">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow reveal">Nos créations</span>
+          <h2 class="reveal d1">Ce qui fait <em>la réputation</em> de la maison.</h2>
+        </div>
+        <p class="lead reveal d2">Les incontournables que nos clients citent le plus souvent. Disponibilités du jour au comptoir ou par téléphone.</p>
+      </div>
+      <div class="grid">
+        <article class="card star reveal">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=900&q=80&auto=format&fit=crop" alt="Pain noir artisanal" loading="lazy" onerror="fb(this)"><span class="num">01</span></div>
+          <div class="body"><h3>Le pain noir</h3><p>Mie dense et parfumée, croûte profonde : la spécialité que l’on vient chercher exprès.</p><span class="tag">Spécialité maison</span></div>
+        </article>
+        <article class="card reveal d1">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=900&q=80&auto=format&fit=crop" alt="Pain aux graines" loading="lazy" onerror="fb(this)"><span class="num">02</span></div>
+          <div class="body"><h3>Pain aux graines</h3><p>Généreux en graines torréfiées, croustillant et rassasiant — parfait du petit-déjeuner au fromage.</p><span class="tag">Pains spéciaux</span></div>
+        </article>
+        <article class="card reveal d2">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&q=80&auto=format&fit=crop" alt="Viennoiseries pur beurre" loading="lazy" onerror="fb(this)"><span class="num">03</span></div>
+          <div class="body"><h3>Viennoiseries</h3><p>Croissants feuilletés, pains au chocolat et brioches, dorés chaque matin.</p><span class="tag">Chaque matin</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=900&q=80&auto=format&fit=crop" alt="Pâtisseries fines" loading="lazy" onerror="fb(this)"><span class="num">04</span></div>
+          <div class="body"><h3>Pâtisseries</h3><p>Tartes, entremets et gâteaux individuels pour le goûter ou le dessert du week-end.</p><span class="tag">Vitrine du jour</span></div>
+        </article>
+        <article class="card reveal d1">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=900&q=80&auto=format&fit=crop" alt="Chocolats fins" loading="lazy" onerror="fb(this)"><span class="num">05</span></div>
+          <div class="body"><h3>Chocolats</h3><p>Bonbons et créations chocolatées réalisés en partenariat avec un chocolatier.</p><span class="tag">Idées cadeaux</span></div>
+        </article>
+        <article class="card reveal d2">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=900&q=80&auto=format&fit=crop" alt="Sandwichs sur pain frais" loading="lazy" onerror="fb(this)"><span class="num">06</span></div>
+          <div class="body"><h3>Sandwichs du midi</h3><p>Sur pain frais du jour, garnis avec soin pour une pause déjeuner simple et bonne.</p><span class="tag">Le midi</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="galerie">
+    <div class="wrap">
+      <span class="eyebrow reveal">Galerie</span>
+      <h2 class="reveal d1">Le fournil <em>en images</em>.</h2>
+      <p class="lead reveal d2">Touchez une photo pour l’agrandir. (Visuels d’ambiance — vos propres photos de la boutique et des produits remplaceront ces images.)</p>
+      <div class="masonry" id="masonry">
+        <figure class="g-item reveal"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=80&auto=format&fit=crop" alt="Fournée de pains" loading="lazy" onerror="fb(this)"><figcaption>La fournée du matin</figcaption></figure>
+        <figure class="g-item reveal d1"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=900&q=80&auto=format&fit=crop" alt="Viennoiseries" loading="lazy" onerror="fb(this)"><figcaption>Viennoiseries dorées</figcaption></figure>
+        <figure class="g-item reveal d2"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=80&auto=format&fit=crop" alt="Gâteau au chocolat" loading="lazy" onerror="fb(this)"><figcaption>Douceur chocolat</figcaption></figure>
+        <figure class="g-item reveal"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=900&q=80&auto=format&fit=crop" alt="Pains au levain" loading="lazy" onerror="fb(this)"><figcaption>Croûtes dorées</figcaption></figure>
+        <figure class="g-item reveal d1"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=900&q=80&auto=format&fit=crop" alt="Pâtisseries" loading="lazy" onerror="fb(this)"><figcaption>La vitrine pâtisserie</figcaption></figure>
+        <figure class="g-item reveal d2"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&q=80&auto=format&fit=crop" alt="Croissants" loading="lazy" onerror="fb(this)"><figcaption>Croissants pur beurre</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="avis">
+    <div class="wrap">
+      <span class="eyebrow reveal">Ils en parlent</span>
+      <h2 class="reveal d1">Ce que nos clients <em>retiennent</em>.</h2>
+      <div class="rv-grid">
+        <div class="rv reveal"><q>Mention spéciale pour le pain noir et le pain aux graines : on ne trouve pas mieux dans le coin.</q><div class="who"><span class="av">C.</span>Client de Brignais</div></div>
+        <div class="rv reveal d1"><q>Des viennoiseries et des pâtisseries délicieuses, et des chocolats travaillés avec un vrai chocolatier.</q><div class="who"><span class="av">M.</span>Cliente fidèle</div></div>
+        <div class="rv reveal d2"><q>Pratique le midi pour un sandwich sur du bon pain, et ouvert le dimanche — on adore.</q><div class="who"><span class="av">S.</span>Habitué du quartier</div></div>
+      </div>
+      <p class="rv-note reveal">Extraits reformulés d’avis publics. Vos avis Google pourront s’afficher ici automatiquement.</p>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="info" id="infos">
+    <div class="wrap">
+      <div class="info-card reveal">
+        <span class="eyebrow">Infos pratiques</span>
+        <h2>Passez nous <em>voir</em>.</h2>
+        <div class="row"><svg><use href="#i-pin"/></svg><div><b>Adresse</b><a href="https://www.google.com/maps/search/?api=1&query=Boulangerie+P%C3%A2tisserie+Verney+Place+du+8+Mai+1945+69530+Brignais" target="_blank" rel="noopener">Place du 8 Mai 1945<br>69530 Brignais</a></div></div>
+        <div class="row"><svg><use href="#i-clock"/></svg><div><b>Horaires</b>Ouvert aussi le dimanche.<br>Horaires du jour : appelez le <a href="tel:+33478053170">04 78 05 31 70</a><br><span class="hours-pill" id="today">Bonne journée !</span></div></div>
+        <div class="row"><svg><use href="#i-phone"/></svg><div><b>Téléphone</b><a href="tel:+33478053170">+33 4 78 05 31 70</a></div></div>
+        <div class="row"><svg><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:verneyboulangerie@gmail.com">verneyboulangerie@gmail.com</a></div></div>
+        <div class="contact-btns">
+          <a href="tel:+33478053170" class="btn btn-gold"><svg><use href="#i-phone"/></svg>Appeler</a>
+          <a href="tel:+33478053170" target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a href="mailto:verneyboulangerie@gmail.com?subject=Commande%20%2F%20renseignement" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>Email</a>
+        </div>
+      </div>
+      <div class="map reveal d1">
+        <iframe title="Plan d’accès — Boulangerie Pâtisserie Verney, Brignais" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Place%20du%208%20Mai%201945%2C%2069530%20Brignais&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#top" class="brand"><svg><use href="#logo"/></svg><span><b>VERNEY</b><small>Boulangerie · Pâtisserie</small></span></a>
+        <p>Pain noir, pain aux graines, viennoiseries, pâtisseries, chocolats et sandwichs du midi — à Brignais, aux portes de Lyon.</p>
+        <a class="social" href="https://www.facebook.com/people/Boulangerie-P%C3%A2tisserie-VERNEY/100057278965200/" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Suivez-nous sur Facebook</a>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="#maison">La maison</a></li><li><a href="#produits">Nos créations</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#avis">Avis clients</a></li><li><a href="#infos">Infos pratiques</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>Place du 8 Mai 1945<br>69530 Brignais</li><li><a href="tel:+33478053170">+33 4 78 05 31 70</a></li><li><a href="mailto:verneyboulangerie@gmail.com">verneyboulangerie@gmail.com</a></li><li>Ouvert aussi le dimanche</li></ul>
+      </div>
+    </div>
+    <div class="f-bot"><span>© <span id="yr">2026</span> Boulangerie Pâtisserie Verney — Brignais</span><span>Fait avec amour &amp; levain</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Actions rapides">
+  <a href="tel:+33478053170"><svg><use href="#i-phone"/></svg>Appeler</a>
+  <a href="tel:+33478053170" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Place+du+8+Mai+1945+69530+Brignais" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a>
+</nav>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Galerie photo">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+(function(){
+  // Nav
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');document.body.style.overflow=''})});
+
+  // Reveal
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')})},1200);
+
+  // Lightbox
+  var items=[].slice.call(document.querySelectorAll('.g-item')),lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),idx=0;
+  function show(i){idx=(i+items.length)%items.length;var im=items[idx].querySelector('img');lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt;lbCap.textContent=items[idx].querySelector('figcaption').textContent}
+  function open(i){show(i);lb.classList.add('on');document.body.style.overflow='hidden'}
+  function close(){lb.classList.remove('on');document.body.style.overflow=''}
+  items.forEach(function(it,i){it.addEventListener('click',function(){open(i)})});
+  document.getElementById('lbClose').onclick=close;
+  document.getElementById('lbPrev').onclick=function(e){e.stopPropagation();show(idx-1)};
+  document.getElementById('lbNext').onclick=function(e){e.stopPropagation();show(idx+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1))});
+
+  // Greeting
+  var d=new Date(),days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],h=d.getHours();
+  document.getElementById('today').textContent=(h<12?'Bon matin':'Belle journée')+' — nous sommes '+days[d.getDay()];
+  document.getElementById('yr').textContent=d.getFullYear();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(boulangerie-patisserie-b213)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

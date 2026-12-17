@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Lauret Frères – Mécanique & entretien à Nîmes | Devis express</title>
+<meta name="description" content="Garage Lauret Frères, 3 Route de Lunel 30470 Nîmes. Entretien, mécanique, freinage, pneus, climatisation. Estimation de devis instantanée et envoi direct sur WhatsApp.">
+<style>
+:root{--bg:#0f1720;--card:#fff;--ink:#14202b;--mut:#5b6875;--pri:#d62828;--pri2:#b71f1f;--acc:#f5b700;--wa:#25d366;--line:#e3e8ee;--soft:#f4f6f9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--bg);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.05rem;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{font-size:.72rem;color:#aab6c2;display:block}
+.navcta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.b-call{background:var(--pri);color:#fff}.b-call:hover{background:var(--pri2)}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{background:#1eb257}
+.b-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.navcta .btn{padding:9px 12px;font-size:.85rem}
+.navcta .lbl{display:none}
+.hero{position:relative;color:#fff;background:#1b2631;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:44px 18px 40px}
+.tag{display:inline-block;background:var(--acc);color:#1b1b1b;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.5px}
+.hero h1{font-size:1.9rem;line-height:1.15;margin:14px 0 10px}
+.hero h1 span{color:var(--acc)}
+.hero p{color:#dbe3ea;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:.88rem;color:#e6edf3}
+.trust div::before{content:"✔ ";color:var(--acc);font-weight:900}
+section{padding:42px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* calculator */
+#devis{background:var(--soft)}
+.calc{background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(15,23,32,.08);padding:20px;border:1px solid var(--line)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--pri)}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:1.1rem;margin-bottom:12px}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+select,input,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--pri)}
+.err{border-color:var(--pri)!important;background:#fff5f5}
+.emsg{color:var(--pri);font-size:.82rem;margin-top:4px;display:none}
+.emsg.on{display:block}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:.88rem;cursor:pointer;text-align:center;font-weight:600;background:#fff}
+.chip input:checked+span{border-color:var(--pri);background:#fff1f1;color:var(--pri2)}
+.chip input:focus-visible+span{outline:2px solid var(--pri)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;font-weight:700;cursor:pointer}
+.qty output{font-weight:800;font-size:1.2rem;min-width:30px;text-align:center}
+.est{margin-top:18px;background:var(--bg);color:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.est small{color:#aab6c2;display:block;font-size:.78rem}
+.est strong{font-size:1.6rem;color:var(--acc);white-space:nowrap}
+.nav-b{display:flex;gap:10px;margin-top:18px}
+.nav-b .btn{flex:1}
+.b-sec{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.recap{border:1.5px dashed var(--line);border-radius:12px;padding:14px;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--soft)}
+.recap div:last-child{border:0}
+.recap span{color:var(--mut)}
+.recap b{text-align:right}
+.ok{background:#eafaf0;color:#11683a;border-radius:10px;padding:12px;font-size:.9rem;margin:12px 0;font-weight:600}
+.send{display:grid;gap:10px;margin-top:14px}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+/* grid lists */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:center}
+.svc em{font-style:normal;font-size:1.3rem}
+.svc small{display:block;color:var(--mut);font-weight:500;font-size:.78rem}
+.white{background:#fff}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zones span{background:var(--soft);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.85rem;font-weight:600}
+.zones span.main{background:var(--pri);color:#fff;border-color:var(--pri)}
+.gar{display:grid;gap:12px}
+.gar div{background:#fff;border-left:4px solid var(--acc);border-radius:10px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.gar b{display:block}
+.gar p{color:var(--mut);font-size:.9rem}
+.two{display:grid;gap:26px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:240px;background:#dde3ea}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.contact p{margin:8px 0}
+footer{background:var(--bg);color:#aab6c2;font-size:.82rem;padding:22px 0;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(15,23,32,.96);z-index:30}
+.sticky .btn{padding:12px 6px;font-size:.85rem}
+.b-dev{background:var(--acc);color:#1b1b1b}
+@media(min-width:760px){
+ body{padding-bottom:0}.sticky{display:none}
+ .navcta .lbl{display:inline}
+ .hero h1{font-size:2.8rem}.hero .wrap{padding:80px 18px 70px}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .chips{grid-template-columns:repeat(4,1fr)}
+ .calc{padding:30px;max-width:720px;margin:0 auto}
+ .two{grid-template-columns:1fr 1fr}
+ .gar{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Garage Lauret Frères">
+  <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#d62828"/><path d="M32 12l3.2 5.6 6.3-1.4 1 6.4 6 2.4-2.6 5.9 4 5.1-5.4 3.6.4 6.5-6.4.2-2.6 5.9-5.6-3.2-5.6 3.2-2.6-5.9-6.4-.2.4-6.5-5.4-3.6 4-5.1-2.6-5.9 6-2.4 1-6.4 6.3 1.4z" fill="#f5b700"/><circle cx="32" cy="34" r="12" fill="#d62828"/><text x="32" y="39" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#fff">LF</text></svg>
+  <span><b>GARAGE LAURET</b><small>FRÈRES · Nîmes</small></span>
+ </a>
+ <div class="navcta">
+  <a class="btn b-wa" href="tel:+33466880311" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span class="lbl">WhatsApp</span></a>
+  <a class="btn b-call" href="tel:+33466880311" aria-label="Appeler"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="lbl">04 66 88 03 11</span></a>
+ </div>
+</div></header>
+
+<div class="hero">
+ <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">Garage toutes marques · Nîmes</span>
+  <h1>Votre devis auto <span>estimé en 30 secondes</span>, envoyé direct au garage.</h1>
+  <p>Garage Lauret Frères — entretien, mécanique, freinage, pneus, climatisation… Choisissez votre intervention, obtenez une fourchette de prix immédiate et envoyez votre demande sur WhatsApp.</p>
+  <div class="ctas">
+   <a class="btn b-call" href="tel:+33466880311">📞 Appel urgent : +334 66 88 03 11</a>
+   <a class="btn b-wa" href="#devis">⚡ Estimer mon devis</a>
+  </div>
+  <div class="trust"><div>Devis gratuit, sans engagement</div><div>Aucun travail sans votre accord</div><div>3 Route de Lunel, Nîmes</div></div>
+ </div>
+</div>
+
+<section id="devis"><div class="wrap">
+ <h2>Devis express</h2>
+ <p class="sub">3 étapes, fourchette instantanée. Le prix définitif est confirmé par le garage après diagnostic.</p>
+ <form class="calc" id="calc" novalidate>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+  <div class="step on" data-s="1">
+   <h3>1. Quelle intervention ?</h3>
+   <label class="f" for="svc">Type d'intervention *</label>
+   <select id="svc" required><option value="">— Choisir —</option></select>
+   <div class="emsg" id="e-svc">Merci de choisir une intervention.</div>
+   <div id="qtyBox" style="display:none">
+    <label class="f" id="qtyLbl">Quantité</label>
+    <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="qty">1</output><button type="button" id="qp" aria-label="Plus">+</button></div>
+   </div>
+   <label class="f">Type de véhicule</label>
+   <div class="chips" id="veh">
+    <label class="chip"><input type="radio" name="veh" value="Citadine" data-k="1" checked><span>Citadine</span></label>
+    <label class="chip"><input type="radio" name="veh" value="Berline / Break" data-k="1.15"><span>Berline / Break</span></label>
+    <label class="chip"><input type="radio" name="veh" value="SUV / 4x4" data-k="1.3"><span>SUV / 4x4</span></label>
+    <label class="chip"><input type="radio" name="veh" value="Utilitaire" data-k="1.35"><span>Utilitaire</span></label>
+   </div>
+   <label class="f">Urgence</label>
+   <div class="chips" id="urg">
+    <label class="chip"><input type="radio" name="urg" value="Pas pressé" data-k="1" checked><span>Pas pressé</span></label>
+    <label class="chip"><input type="radio" name="urg" value="Cette semaine" data-k="1.05"><span>Cette semaine</span></label>
+    <label class="chip"><input type="radio" name="urg" value="Urgent (24-48h)" data-k="1.12"><span>Urgent 24-48h</span></label>
+    <label class="chip"><input type="radio" name="urg" value="Véhicule immobilisé" data-k="1.12" data-f="1"><span>Immobilisé</span></label>
+   </div>
+   <div class="est"><div><small>Estimation indicative TTC</small>pièces + main d'œuvre</div><strong id="est1">— €</strong></div>
+   <div class="nav-b"><button type="button" class="btn b-call" data-go="2">Continuer →</button></div>
+  </div>
+
+  <div class="step" data-s="2">
+   <h3>2. Votre véhicule & vos coordonnées</h3>
+   <label class="f" for="car">Marque / modèle / année</label>
+   <input id="car" placeholder="Ex : Peugeot 208 1.2 PureTech 2018" maxlength="80">
+   <label class="f" for="name">Nom *</label>
+   <input id="name" autocomplete="name" placeholder="Votre nom" maxlength="60">
+   <div class="emsg" id="e-name">Indiquez votre nom (2 caractères minimum).</div>
+   <label class="f" for="tel">Téléphone *</label>
+   <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+   <div class="emsg" id="e-tel">Numéro français invalide (ex : 06 12 34 56 78).</div>
+   <label class="f" for="msg">Précisions (symptômes, voyant, bruit…)</label>
+   <textarea id="msg" rows="3" maxlength="400" placeholder="Ex : bruit de frottement à l'avant au freinage"></textarea>
+   <div class="nav-b"><button type="button" class="btn b-sec" data-go="1">← Retour</button><button type="button" class="btn b-call" data-go="3">Voir le récap →</button></div>
+  </div>
+
+  <div class="step" data-s="3">
+   <h3>3. Récapitulatif</h3>
+   <div class="recap" id="recap"></div>
+   <div class="est"><div><small>Fourchette estimative TTC</small>à confirmer après diagnostic</div><strong id="est3">— €</strong></div>
+   <div class="ok" id="okMsg" style="display:none">✅ Demande prête ! Choisissez comment l'envoyer au garage.</div>
+   <div class="send">
+    <a class="btn b-wa" id="sWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <a class="btn b-call" href="tel:+33466880311">📞 Appeler le garage</a>
+    <a class="btn b-sec" id="sMail">✉️ Envoyer par email</a>
+   </div>
+   <div class="nav-b"><button type="button" class="btn b-sec" data-go="2">← Modifier</button><button type="button" class="btn b-sec" id="reset">Nouveau devis</button></div>
+   <p class="note">Estimation indicative basée sur des tarifs moyens constatés ; elle ne constitue pas un devis contractuel.</p>
+  </div>
+ </form>
+</div></section>
+
+<section class="white" id="services"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Entretien et réparation toutes marques, essence, diesel et hybride.</p>
+ <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section><div class="wrap two">
+ <div>
+  <h2>Zone desservie</h2>
+  <p class="sub">Garage situé 3 Route de Lunel, à l'est de Nîmes — accès rapide depuis l'A9 et les communes voisines.</p>
+  <div class="zones"><span class="main">Nîmes</span><span>Caissargues</span><span>Rodilhan</span><span>Bouillargues</span><span>Marguerittes</span><span>Milhaud</span><span>Garons</span><span>Saint-Gilles</span><span>Vauvert</span><span>Nîmes et alentours</span></div>
+ </div>
+ <div>
+  <h2>Nos engagements</h2>
+  <div class="gar">
+   <div><b>💬 Devis clair avant travaux</b><p>Aucune intervention sans votre accord écrit.</p></div>
+   <div><b>🔧 Toutes marques</b><p>Diagnostic et entretien selon les préconisations constructeur.</p></div>
+   <div><b>⏱️ Réponse rapide</b><p>Votre demande arrive directement sur le WhatsApp du garage.</p></div>
+   <div><b>🛡️ Pièces garanties</b><p>Pièces de qualité d'origine ou équivalente, garanties.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="white" id="contact"><div class="wrap two">
+ <div class="contact">
+  <h2>Garage Lauret Frères</h2>
+  <p>📍 <a href="https://www.openstreetmap.org/node/5844754577" target="_blank" rel="noopener">3 Route de Lunel 30470 Nîmes</a></p>
+  <p>📞 <a href="tel:+33466880311"><b>+334 66 88 03 11</b></a></p>
+  <p>✉️ <a href="mailto:garage-plage@orange.fr">garage-plage@orange.fr</a></p>
+  <div class="ctas" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+   <a class="btn b-call" href="tel:+33466880311">Appeler</a>
+   <a class="btn b-wa" href="tel:+33466880311" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+ <div class="map"><iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=4.36%2C43.81%2C4.42%2C43.85&layer=mapnik"></iframe></div>
+</div></section>
+
+<footer>© <span id="y"></span> Garage Lauret Frères · 3 Route de Lunel 30470 Nîmes · +334 66 88 03 11</footer>
+
+<nav class="sticky">
+ <a class="btn b-call" href="tel:+33466880311">📞 Appeler</a>
+ <a class="btn b-wa" href="tel:+33466880311" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn b-dev" href="#devis">⚡ Devis</a>
+</nav>
+
+<script>
+const PHONE='33466880311',EMAIL='garage-plage@orange.fr';
+// [nom, icône, min, max, quantité: null | [libellé, min, max, défaut], sous-titre]
+const S=[
+ ['Vidange + filtre','🛢️',69,129,null,'Huile + filtre à huile'],
+ ['Révision complète','📋',139,289,null,'Selon carnet constructeur'],
+ ['Freinage (plaquettes)','🛑',89,169,['Essieux',1,2,1],'Par essieu'],
+ ['Freinage (disques + plaquettes)','🛑',189,349,['Essieux',1,2,1],'Par essieu'],
+ ['Pneumatiques (pose + équilibrage)','🛞',65,160,['Pneus',1,4,2],'Prix par pneu'],
+ ['Kit de distribution','⚙️',390,890,null,'Avec pompe à eau'],
+ ['Climatisation (recharge)','❄️',69,129,null,'Contrôle + recharge'],
+ ['Batterie','🔋',99,229,null,'Fourniture + pose'],
+ ['Embrayage','🔩',590,1190,null,'Kit complet'],
+ ['Échappement','💨',120,450,null,'Silencieux / ligne'],
+ ['Suspension (amortisseurs)','🚗',160,380,['Essieux',1,2,1],'Paire par essieu'],
+ ['Pré-contrôle technique','✅',29,49,null,'Contrôle des points clés'],
+ ['Diagnostic électronique','💻',49,89,null,'Lecture défauts / voyants'],
+ ['Pare-brise','🪟',250,650,null,'Remplacement'],
+ ['Carrosserie','🎨',150,900,null,'Estimation sur photo'],
+ ['Autre / je ne sais pas','❓',49,89,null,'Diagnostic préalable']
+];
+const $=id=>document.getElementById(id),f=document.getElementById('calc');
+const sel=$('svc');let step=1,qty=1,cur=null;
+S.forEach((s,i)=>{sel.add(new Option(s[1]+' '+s[0],i));
+ $('svcGrid').insertAdjacentHTML('beforeend',`<div class="svc"><em>${s[1]}</em><div>${s[0]}<small>${s[5]}</small></div></div>`)});
+const rv=n=>f.querySelector(`input[name=${n}]:checked`);
+const eur=n=>Math.round(n/5)*5;
+function calc(){
+ const s=S[sel.value];if(!s)return null;
+ const k=+rv('veh').dataset.k*+rv('urg').dataset.k,q=s[4]?qty:1,fee=rv('urg').dataset.f?60:0;
+ return [eur(s[2]*q*k+fee),eur(s[3]*q*k+fee)];
+}
+function show(){const r=calc(),t=r?`${r[0]} – ${r[1]} €`:'— €';$('est1').textContent=t;$('est3').textContent=t}
+sel.addEventListener('change',()=>{
+ const s=S[sel.value];cur=s&&s[4];
+ if(cur){qty=cur[3];$('qtyLbl').textContent=cur[0];$('qty').textContent=qty;$('qtyBox').style.display='block'}else{$('qtyBox').style.display='none';qty=1}
+ err('svc',false);show()});
+$('qm').onclick=()=>{if(cur&&qty>cur[1]){qty--;$('qty').textContent=qty;show()}};
+$('qp').onclick=()=>{if(cur&&qty<cur[2]){qty++;$('qty').textContent=qty;show()}};
+f.addEventListener('change',e=>{if(e.target.type==='radio')show()});
+function err(id,on){$(id).classList.toggle('err',on);$('e-'+id).classList.toggle('on',on)}
+const normTel=v=>{let d=v.replace(/[^\d+]/g,'');if(d.startsWith('+33'))d='0'+d.slice(3);else if(d.startsWith('0033'))d='0'+d.slice(4);return d};
+function valid(n){
+ if(n>=2){const ok=sel.value!=='';err('svc',!ok);if(!ok){go(1,true);sel.focus();return false}}
+ if(n>=3){
+  const nm=$('name').value.trim().length>=2,tl=/^0[1-9]\d{8}$/.test(normTel($('tel').value));
+  err('name',!nm);err('tel',!tl);
+  if(!nm||!tl){(nm?$('tel'):$('name')).focus();return false}}
+ return true}
+['name','tel'].forEach(id=>$(id).addEventListener('input',()=>err(id,false)));
+function go(n,force){
+ if(!force&&n>step&&!valid(n))return;
+ step=n;f.querySelectorAll('.step').forEach(d=>d.classList.toggle('on',+d.dataset.s===n));
+ f.querySelectorAll('.steps i').forEach((d,i)=>d.classList.toggle('on',i<n));
+ if(n===3)recap();
+ f.scrollIntoView({behavior:'smooth',block:'start'})}
+f.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+function recap(){
+ const s=S[sel.value],r=calc(),tel=normTel($('tel').value).replace(/(\d{2})(?=\d)/g,'$1 ');
+ const rows=[['Intervention',s[0]+(s[4]?` × ${qty} ${s[4][0].toLowerCase()}`:'')],['Véhicule',rv('veh').value+($('car').value.trim()?' – '+$('car').value.trim():'')],['Urgence',rv('urg').value],['Nom',$('name').value.trim()],['Téléphone',tel]];
+ if($('msg').value.trim())rows.push(['Précisions',$('msg').value.trim()]);
+ const box=$('recap');box.innerHTML='';
+ rows.forEach(([a,b])=>{const d=document.createElement('div'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;d.append(x,y);box.append(d)});
+ const txt=`Bonjour Garage Lauret Frères,\nJe souhaite un devis :\n`+rows.map(([a,b])=>`• ${a} : ${b}`).join('\n')+`\n• Estimation en ligne : ${r[0]} – ${r[1]} € TTC\nMerci de me recontacter.`;
+ $('sWa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+ $('sMail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis – '+s[0])}&body=${encodeURIComponent(txt)}`;
+ $('okMsg').style.display='block'}
+$('reset').onclick=()=>{f.reset();qty=1;cur=null;$('qtyBox').style.display='none';$('okMsg').style.display='none';show();go(1,true)};
+$('y').textContent=new Date().getFullYear();show();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-lauret-freres-c8b9)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

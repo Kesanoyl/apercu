@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage de Belfort – Mécanique auto à Strasbourg | Devis express</title>
+<meta name="description" content="Garage de Belfort, 11 Rue de Belfort 67100 Strasbourg. Entretien, réparation, freins, pneus, diagnostic. Estimation de devis instantanée et contact direct.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#243345;--txt:#e8eef5;--mut:#9fb0c2;--acc:#f5a524;--acc2:#e8891a;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:1.05rem;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:.72rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:.95rem;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.b-acc{background:var(--acc);color:#111}
+.b-wa{background:var(--ok);color:#06240f}
+.b-out{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.nav .btn{padding:9px 12px;font-size:.85rem}
+.hero{position:relative;padding:48px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,32,.72),var(--bg)),var(--img) center/cover;z-index:-1}
+.tag{display:inline-block;background:rgba(245,165,36,.14);color:var(--acc);border:1px solid rgba(245,165,36,.35);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin:14px 0 10px}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.cta .btn{flex:1 1 160px}
+.addr{color:var(--mut);font-size:.88rem}
+section{padding:40px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* calc */
+.calc{display:grid;gap:16px}
+@media(min-width:860px){.calc{grid-template-columns:1.3fr 1fr}}
+label.l{display:block;font-weight:600;font-size:.9rem;margin:14px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.86rem;cursor:pointer;height:100%;background:#111b26}
+.opt span em{display:block;font-style:normal;font-size:1.2rem}
+.opt input:checked+span{border-color:var(--acc);background:rgba(245,165,36,.1)}
+.opt input:focus-visible+span{outline:2px solid var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .opt{flex:1 1 90px}
+.seg .opt span{text-align:center}
+input[type=text],input[type=tel],textarea,select{width:100%;background:#111b26;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+input.err,textarea.err{border-color:#ef4444}
+.row2{display:grid;gap:10px}
+@media(min-width:520px){.row2{grid-template-columns:1fr 1fr}}
+.hint{font-size:.78rem;color:#ef4444;min-height:1em;margin-top:4px}
+.res{position:sticky;top:80px;align-self:start}
+.price{font-size:2.1rem;font-weight:800;color:var(--acc);margin:6px 0}
+.res ul{list-style:none;font-size:.88rem;color:var(--mut);margin:12px 0;border-top:1px solid var(--line);padding-top:10px}
+.res li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.res li b{color:var(--txt);font-weight:600;text-align:right}
+.res .btn{width:100%;margin-top:8px}
+.note{font-size:.75rem;color:var(--mut);margin-top:10px}
+.done{display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);color:#b9f5cf;padding:10px;border-radius:10px;font-size:.85rem;margin-top:10px}
+/* grids */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.svc h3{font-size:1rem;margin:8px 0 4px}
+.svc p{color:var(--mut);font-size:.88rem}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(245,165,36,.12);display:grid;place-items:center;font-size:1.3rem}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zones span{background:#111b26;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.85rem}
+.split{display:grid;gap:16px}
+@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+.ph{border-radius:var(--r);width:100%;height:100%;min-height:220px;object-fit:cover;background:#16212d}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r);filter:grayscale(.3)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:.85rem}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.bar .btn{flex:1;padding:13px 8px}
+@media(min-width:860px){.bar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Garage de Belfort">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="12" fill="#16212d" stroke="#f5a524" stroke-width="1.5"/>
+      <g fill="none" stroke="#f5a524" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3" fill="#f5a524"/>
+        <path d="M24 9v4M24 35v4M9 24h4M35 24h4M13.4 13.4l2.8 2.8M31.8 31.8l2.8 2.8M13.4 34.6l2.8-2.8M31.8 16.2l2.8-2.8"/>
+      </g>
+      <text x="24" y="46" font-size="0" fill="#fff">GB</text>
+    </svg>
+    <span><b>GARAGE <span style="color:var(--acc)">DE BELFORT</span></b><small>Mécanique auto · Strasbourg</small></span>
+  </a>
+  <a class="btn b-acc" href="tel:+33388343867">📞 03 88 34 38 67</a>
+</div></header>
+
+<section class="hero" style="--img:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70')">
+  <div class="wrap">
+    <span class="tag">📍 11 Rue de Belfort · 67100 Strasbourg</span>
+    <h1>Votre garage de quartier,<br><span>devis estimé en 30 secondes.</span></h1>
+    <p class="lead">Entretien, freins, pneus, diagnostic, embrayage… Choisissez votre intervention, obtenez une fourchette de prix instantanée et envoyez votre demande directement au garage.</p>
+    <div class="cta">
+      <a class="btn b-acc" href="#devis">⚡ Estimer mon devis</a>
+      <a class="btn b-wa" id="waTop" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn b-out" href="tel:+33388343867">🚨 Appel urgence</a>
+    </div>
+    <p class="addr">✉️ <a href="mailto:garage.belfort@wanadoo.fr">garage.belfort@wanadoo.fr</a> · 📞 <a href="tel:+33388343867">+33 3 88 34 38 67</a></p>
+  </div>
+</section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">3 étapes, sans engagement. Le prix définitif est confirmé par le garage après examen du véhicule.</p>
+  <div class="calc">
+    <form class="card" id="f" novalidate>
+      <label class="l">1. Type d'intervention</label>
+      <div class="opts" id="svc"></div>
+      <div class="hint" id="hSvc"></div>
+
+      <label class="l">2. Votre véhicule</label>
+      <div class="seg" id="veh"></div>
+
+      <label class="l">3. Délai souhaité</label>
+      <div class="seg" id="urg"></div>
+
+      <label class="l" for="qty" id="qtyL">Quantité</label>
+      <select id="qty"></select>
+
+      <label class="l">Vos coordonnées</label>
+      <div class="row2">
+        <div><input type="text" id="nom" placeholder="Nom *" autocomplete="name"><div class="hint" id="hNom"></div></div>
+        <div><input type="tel" id="tel" placeholder="Téléphone *" autocomplete="tel" inputmode="tel"><div class="hint" id="hTel"></div></div>
+      </div>
+      <div class="row2" style="margin-top:4px">
+        <input type="text" id="modele" placeholder="Marque / modèle (ex : Clio IV 2016)">
+        <input type="text" id="immat" placeholder="Immatriculation (facultatif)">
+      </div>
+      <textarea id="msg" rows="2" placeholder="Précisions : bruit, voyant allumé…" style="margin-top:10px"></textarea>
+    </form>
+
+    <aside class="card res" aria-live="polite">
+      <div style="color:var(--mut);font-size:.85rem">Estimation indicative TTC</div>
+      <div class="price" id="price">— €</div>
+      <div style="font-size:.85rem;color:var(--mut)" id="dur">Sélectionnez une intervention</div>
+      <ul id="recap"></ul>
+      <button class="btn b-wa" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
+      <button class="btn b-acc" id="sendMail" type="button">✉️ Envoyer par email</button>
+      <a class="btn b-out" href="tel:+33388343867">📞 Appeler le garage</a>
+      <div class="done" id="done">✅ Votre demande est prête ! Validez l'envoi dans l'application ouverte. Le garage vous recontacte pour confirmer le prix et le rendez-vous.</div>
+      <p class="note">Fourchette basée sur des tarifs moyens main-d'œuvre + pièces. Aucun travail n'est réalisé sans votre accord sur le devis définitif.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section style="background:#0c131b"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Toutes marques, essence, diesel et hybride.</p>
+  <div class="grid" id="svcList"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>Nos engagements</h2>
+    <p class="sub">Un garage sérieux, transparent et proche de chez vous.</p>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card svc"><div class="ico">📝</div><h3>Devis clair avant travaux</h3><p>Prix détaillé pièces + main-d'œuvre. Aucun travail supplémentaire sans votre accord.</p></div>
+      <div class="card svc"><div class="ico">🔩</div><h3>Pièces de qualité</h3><p>Pièces d'origine ou équivalentes, conformes aux préconisations constructeur.</p></div>
+      <div class="card svc"><div class="ico">⚡</div><h3>Réponse rapide</h3><p>Demande traitée en direct par téléphone, WhatsApp ou email.</p></div>
+    </div>
+  </div>
+  <img class="ph" alt="Mécanicien au travail dans l'atelier" loading="lazy"
+    src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=70"
+    onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 260%22%3E%3Crect width=%22400%22 height=%22260%22 fill=%22%2316212d%22/%3E%3Ccircle cx=%22200%22 cy=%22130%22 r=%2250%22 fill=%22none%22 stroke=%22%23f5a524%22 stroke-width=%228%22/%3E%3Ccircle cx=%22200%22 cy=%22130%22 r=%2214%22 fill=%22%23f5a524%22/%3E%3C/svg%3E'">
+</div></section>
+
+<section style="background:#0c131b"><div class="wrap split">
+  <div>
+    <h2>Zone desservie</h2>
+    <p class="sub">Situé 11 Rue de Belfort, 67100 Strasbourg — idéal pour les automobilistes du sud de Strasbourg et des environs.</p>
+    <div class="zones"><span>Neudorf</span><span>Meinau</span><span>Neuhof</span><span>Port du Rhin</span><span>Krutenau</span><span>Esplanade</span><span>Centre-ville</span><span>Illkirch-Graffenstaden</span><span>Ostwald</span><span>Eurométropole de Strasbourg</span></div>
+    <div class="cta"><a class="btn b-out" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=11+Rue+de+Belfort+67100+Strasbourg">🗺️ Itinéraire</a></div>
+  </div>
+  <iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=7.745%2C48.567%2C7.775%2C48.582&layer=mapnik"></iframe>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:var(--txt)">Garage de Belfort</b><br>
+  11 Rue de Belfort 67100 Strasbourg · <a href="tel:+33388343867">+33 3 88 34 38 67</a> · <a href="mailto:garage.belfort@wanadoo.fr">garage.belfort@wanadoo.fr</a><br>
+  <small>© <span id="y"></span> Garage de Belfort — Les estimations en ligne sont indicatives et non contractuelles.</small>
+</div></footer>
+
+<div class="bar">
+  <a class="btn b-acc" href="tel:+33388343867">📞 Appeler</a>
+  <a class="btn b-wa" id="waBar" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn b-out" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const PHONE='33388343867', MAIL='garage.belfort@wanadoo.fr';
+// [id, icône, libellé, min, max, durée, libellé quantité, options quantité [label, multiplicateur]]
+const S=[
+ ['vid','🛢️','Vidange + filtres',89,169,'1 h',null],
+ ['rev','🔧','Révision complète',149,289,'2 h',null],
+ ['frn','🛑','Plaquettes / disques',99,249,'1 à 2 h','Essieux',[['Avant',1],['Arrière',1],['Avant + arrière',1.85]]],
+ ['pne','🛞','Pneus (pose + équilibrage)',70,140,'30 min à 1 h','Nombre de pneus',[['1 pneu',1],['2 pneus',1.9],['4 pneus',3.7]]],
+ ['dia','💻','Diagnostic électronique',49,89,'30 min à 1 h',null],
+ ['emb','⚙️','Embrayage',590,1090,'1 jour',null],
+ ['dis','⛓️','Kit distribution',390,790,'½ à 1 jour',null],
+ ['clim','❄️','Recharge climatisation',69,129,'1 h',null],
+ ['ct','✅','Pré-contrôle technique',39,69,'45 min',null],
+ ['bat','🔋','Batterie',109,219,'30 min',null],
+ ['ech','💨','Échappement',120,450,'1 à 3 h',null],
+ ['aut','❓','Autre panne',60,200,'à définir',null]
+];
+const V=[['Citadine',1],['Berline / SUV',1.2],['Utilitaire',1.35],['Premium',1.5]];
+const U=[['Sous 1 semaine',1],['Sous 48 h',1.1],['Urgent / jour même',1.25]];
+const $=id=>document.getElementById(id);
+const radio=(name,val,html,checked)=>`<label class="opt"><input type="radio" name="${name}" value="${val}"${checked?' checked':''}><span>${html}</span></label>`;
+$('svc').innerHTML=S.map((s,i)=>radio('svc',i,`<em>${s[1]}</em>${s[2]}`)).join('');
+$('veh').innerHTML=V.map((v,i)=>radio('veh',i,v[0],i==0)).join('');
+$('urg').innerHTML=U.map((u,i)=>radio('urg',i,u[0],i==0)).join('');
+$('svcList').innerHTML=S.filter(s=>s[0]!='aut').map(s=>`<div class="card svc"><div class="ico">${s[1]}</div><h3>${s[2]}</h3><p>À partir de ${s[3]} € · ${s[5]}</p></div>`).join('');
+$('y').textContent=new Date().getFullYear();
+const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?+e.value:null};
+const eur=n=>Math.round(n/5)*5;
+let state={};
+function updQty(){
+  const i=val('svc'),s=i!=null?S[i]:null,q=$('qty');
+  const opts=s&&s[7]?s[7]:null;
+  $('qtyL').style.display=q.style.display=opts?'':'none';
+  if(opts){const prev=q.dataset.for;if(prev!=s[0]){q.innerHTML=opts.map((o,k)=>`<option value="${k}">${o[0]}</option>`).join('');q.dataset.for=s[0];}$('qtyL').textContent=s[6];}
+}
+function calc(){
+  updQty();
+  const i=val('svc');
+  if(i==null){$('price').textContent='— €';$('dur').textContent='Sélectionnez une intervention';$('recap').innerHTML='';state=null;return;}
+  const s=S[i],v=V[val('veh')],u=U[val('urg')];
+  const q=s[7]?s[7][+$('qty').value||0]:null;
+  const m=v[1]*u[1]*(q?q[1]:1);
+  const lo=eur(s[3]*m),hi=eur(s[4]*m);
+  state={s:s[2],lo,hi,dur:s[5],veh:v[0],urg:u[0],q:q?q[0]:''};
+  $('price').textContent=`${lo} – ${hi} €`;
+  $('dur').textContent='⏱️ Durée estimée : '+s[5];
+  const rows=[['Intervention',s[2]],q?[s[6],q[0]]:null,['Véhicule',v[0]],['Délai',u[0]],$('modele').value.trim()?['Modèle',$('modele').value.trim()]:null].filter(Boolean);
+  $('recap').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${esc(r[1])}</b></li>`).join('');
+  $('hSvc').textContent='';
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function validate(){
+  let ok=true;
+  const nom=$('nom'),tel=$('tel');
+  if(val('svc')==null){$('hSvc').textContent='Choisissez une intervention.';ok=false;}
+  const n=nom.value.trim().length>=2;nom.classList.toggle('err',!n);$('hNom').textContent=n?'':'Indiquez votre nom.';ok=ok&&n;
+  const digits=tel.value.replace(/\D/g,'');const t=/^(0\d{9}|33\d{9}|\d{10,14})$/.test(digits);
+  tel.classList.toggle('err',!t);$('hTel').textContent=t?'':'Numéro invalide (ex : 06 12 34 56 78).';ok=ok&&t;
+  if(!ok){const first=document.querySelector('.err')||$('svc');first.scrollIntoView({behavior:'smooth',block:'center'});if(first.focus)first.focus({preventScroll:true});}
+  return ok;
+}
+function message(){
+  const L=['Bonjour Garage de Belfort, je souhaite un devis :',
+  '• Intervention : '+state.s+(state.q?' ('+state.q+')':''),
+  '• Véhicule : '+state.veh+($('modele').value.trim()?' – '+$('modele').value.trim():'')+($('immat').value.trim()?' – '+$('immat').value.trim():''),
+  '• Délai : '+state.urg,
+  '• Estimation en ligne : '+state.lo+' – '+state.hi+' € TTC',
+  $('msg').value.trim()?'• Précisions : '+$('msg').value.trim():'',
+  '• Nom : '+$('nom').value.trim(),
+  '• Tél : '+$('tel').value.trim()];
+  return L.filter(Boolean).join('\n');
+}
+function send(kind){
+  calc();
+  if(!validate())return;
+  const txt=message();
+  const url=kind=='wa'?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt)
+    :'mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis – '+state.s)+'&body='+encodeURIComponent(txt);
+  if(kind=='wa')window.open(url,'_blank','noopener');else location.href=url;
+  $('done').style.display='block';
+}
+const waGen='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Bonjour Garage de Belfort, je souhaite un renseignement / un rendez-vous.');
+$('waTop').href=$('waBar').href=waGen;
+$('f').addEventListener('input',calc);
+$('f').addEventListener('change',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+['nom','tel'].forEach(id=>$(id).addEventListener('input',e=>{e.target.classList.remove('err');$(id=='nom'?'hNom':'hTel').textContent=''}));
+$('sendWa').onclick=()=>send('wa');
+$('sendMail').onclick=()=>send('mail');
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-de-belfort-03c3)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

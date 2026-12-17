@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurélia Chatelot · Ostéopathe à Villeurbanne · Prise de RDV en ligne</title>
+<meta name="description" content="Cabinet d'ostéopathie Aurélia Chatelot, Rue Millon 69100 Villeurbanne. Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--g:#2f6f62;--g2:#e6f1ee;--ink:#1f2b29;--mut:#5d6d69;--bg:#f8faf9;--line:#dbe5e2;--acc:#c9a46a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:1.02rem;letter-spacing:.2px}
+.brand small{display:block;color:var(--mut);font-size:.76rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;font-family:inherit;cursor:pointer;text-decoration:none;background:var(--g);color:#fff;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.out{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.wa{background:#25d366;color:#0b3d20}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:42px 18px 30px;display:grid;gap:26px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15}
+.hero h1 span{color:var(--g)}
+.hero p{color:var(--mut);margin:12px 0 20px;max-width:520px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badges span{background:var(--g2);color:var(--g);font-size:.8rem;padding:6px 11px;border-radius:999px;font-weight:600}
+.ph{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#d7e9e4,#f1e8d8);box-shadow:0 12px 30px #2f6f6222}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:38px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cards{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.svc{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.svc h3{font-size:1rem}
+.svc p{color:var(--mut);font-size:.88rem}
+.price{text-align:right;white-space:nowrap;font-weight:700;color:var(--g)}
+.price small{display:block;color:var(--mut);font-weight:500}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px;font-style:italic}
+#rdv{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps div.on{background:var(--g)}
+.stlabel{font-size:.8rem;color:var(--mut);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.pane{display:none}.pane.on{display:block}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;display:flex;justify-content:space-between;gap:10px}
+.opt.sel,.opt:hover{border-color:var(--g);background:var(--g2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 68px;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:9px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day b{display:block;font-size:1.25rem}
+.day small{display:block;font-size:.72rem;color:var(--mut);text-transform:capitalize}
+.day.sel{background:var(--g);color:#fff;border-color:var(--g)}.day.sel small{color:#dff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:14px}
+.slot{border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:10px 0;font-weight:600;font-size:.95rem;font-family:inherit;cursor:pointer}
+.slot.sel{background:var(--g);color:#fff}
+.slot:disabled{border-color:var(--line);color:#aab;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--g)}
+.err{color:#b3261e;font-size:.8rem;min-height:1em;margin-top:3px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:.88rem}
+.chk input{width:auto;margin-top:4px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--g2);border-radius:var(--r);padding:14px;margin:10px 0;font-size:.93rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #c3d8d2}
+.recap div b{text-align:right}
+.recap div:last-child{border:0}
+.ok{text-align:center}
+.ok .ic{width:62px;height:62px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;margin:0 auto 12px;font-size:2rem}
+.chat{background:#e5ddd5;border-radius:var(--r);padding:12px;margin:16px 0;text-align:left}
+.chat .h{font-size:.78rem;color:#555;margin-bottom:6px;font-weight:600}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;margin:6px 0 6px auto;max-width:92%;font-size:.88rem;white-space:pre-line;box-shadow:0 1px 1px #0001}
+.bub small{display:block;text-align:right;color:#6b7;font-size:.7rem}
+.acts{display:grid;gap:10px}
+.info{display:grid;gap:12px}
+.info .card b{display:block;margin-bottom:3px}
+footer{padding:26px 0 90px;color:var(--mut);font-size:.82rem;text-align:center}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 8px 24px #0003}
+@media(min-width:780px){
+ .hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:64px 18px 40px}
+ .cards{grid-template-columns:1fr 1fr}
+ .info{grid-template-columns:repeat(3,1fr)}
+ .bk{display:grid;grid-template-columns:1fr 1.3fr;gap:34px}
+ .fab{display:none!important}
+ footer{padding-bottom:26px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2f6f62"/><circle cx="20" cy="10.5" r="2.6" fill="#fff"/><path d="M20 14.5v18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M15 17c2 1 8 1 10 0M14.5 21.5c2.3 1 8.7 1 11 0M15.5 26c2 .9 7 .9 9 0" stroke="#c9a46a" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+  <span><b>Aurélia Chatelot</b><small>Ostéopathe · Villeurbanne</small></span>
+ </a>
+ <a class="btn" href="#rdv" style="padding:9px 16px">Prendre RDV</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Votre ostéopathe à <span>Villeurbanne</span>, réservable 24h/24</h1>
+  <p>L’ostéopathie est une thérapie exclusivement manuelle qui considère le corps comme un tout : on traite les symptômes, mais surtout leur origine. Choisissez votre séance et votre créneau en moins d’une minute.</p>
+  <div class="cta"><a class="btn" href="#rdv">📅 Réserver en ligne</a><a class="btn out" href="tel:+33411950766">📞 Appeler</a></div>
+  <div class="badges"><span>✓ Confirmation immédiate</span><span>✓ Rappel WhatsApp la veille</span><span>✓ Rue Millon, 69100</span></div>
+ </div>
+ <div class="ph"><img src="https://www.villeurbanne-osteopathe.fr/uploads/GridArt_20240802_233246118.jpg" alt="Cabinet d'ostéopathie Aurélia Chatelot" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1000&q=75'}else{this.remove()}"></div>
+</div>
+
+<section id="tarifs"><div class="wrap">
+ <h2>Prestations & honoraires</h2>
+ <p class="sub">Une approche globale, adaptée à chaque âge et chaque situation.</p>
+ <div class="cards" id="svcList"></div>
+ <p class="note">Durées et tarifs indicatifs pour la démonstration — à valider par le cabinet avant mise en ligne.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap bk">
+ <div>
+  <h2>Prendre rendez-vous</h2>
+  <p class="sub">4 étapes, sans compte, sans appel. Confirmation immédiate et rappel WhatsApp la veille de votre séance.</p>
+  <div class="recap" id="live" style="display:none"></div>
+ </div>
+ <div>
+  <div class="steps"><div></div><div></div><div></div><div></div></div>
+
+  <div class="pane" data-p="0">
+   <p class="stlabel">Étape 1/4 · Votre séance</p>
+   <div id="svcOpts"></div>
+  </div>
+
+  <div class="pane" data-p="1">
+   <p class="stlabel">Étape 2/4 · Date & créneau</p>
+   <div class="days" id="days"></div>
+   <div class="slots" id="slots"></div>
+   <p class="err" id="slotErr"></p>
+  </div>
+
+  <div class="pane" data-p="2">
+   <p class="stlabel">Étape 3/4 · Vos coordonnées</p>
+   <label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name" placeholder="Ex : Marie Dupont"><p class="err" id="e-fn"></p>
+   <label for="fp">Téléphone mobile (WhatsApp) *</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><p class="err" id="e-fp"></p>
+   <label for="fe">Email (facultatif)</label><input id="fe" type="email" autocomplete="email" placeholder="vous@email.fr"><p class="err" id="e-fe"></p>
+   <label for="fm">Motif de consultation (facultatif)</label><textarea id="fm" rows="2" placeholder="Ex : douleurs lombaires depuis 2 semaines"></textarea>
+   <label class="chk"><input type="checkbox" id="fr" checked> Je souhaite recevoir un rappel WhatsApp la veille du rendez-vous</label>
+   <p class="err" id="e-fr"></p>
+  </div>
+
+  <div class="pane" data-p="3">
+   <p class="stlabel">Étape 4/4 · Vérification</p>
+   <div class="recap" id="recap"></div>
+   <p style="font-size:.84rem;color:var(--mut)">En cas d’empêchement, merci de prévenir au moins 24 h à l’avance afin de libérer le créneau pour un autre patient.</p>
+  </div>
+
+  <div class="pane ok" data-p="4">
+   <div class="ic">✓</div>
+   <h2>Rendez-vous confirmé</h2>
+   <p class="sub" id="okTxt"></p>
+   <div class="chat"><p class="h">💬 Messages WhatsApp automatiques (simulation)</p><div id="bubbles"></div></div>
+   <div class="acts">
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener">Envoyer la confirmation au cabinet sur WhatsApp</a>
+    <button class="btn out" id="icsBtn">📆 Ajouter à mon agenda</button>
+    <button class="btn out" id="againBtn">Prendre un autre RDV</button>
+   </div>
+  </div>
+
+  <div class="nav2" id="nav2"><button class="btn out" id="back">← Retour</button><button class="btn" id="next">Continuer →</button></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Cabinet & contact</h2>
+ <p class="sub">Aurélia Chatelot — Ostéopathe à Villeurbanne (Lyon)</p>
+ <div class="info">
+  <div class="card"><b>📍 Adresse</b>Rue Millon<br>69100 Villeurbanne<br><a href="https://www.openstreetmap.org/node/4896666228" target="_blank" rel="noopener">Voir sur la carte →</a></div>
+  <div class="card"><b>📞 Téléphone</b><a href="tel:+33411950766">04 11 95 07 66</a><br><a href="tel:+33622581047">06 22 58 10 47</a><br><a href="https://wa.me/33622581047" target="_blank" rel="noopener">WhatsApp →</a></div>
+  <div class="card"><b>✉️ Email & réseaux</b><a href="mailto:osteorelia@gmail.com">osteorelia@gmail.com</a><br><a href="https://www.facebook.com/people/Ost%C3%A9opathe-Aur%C3%A9lia-Chatelot/100008411407147" target="_blank" rel="noopener">Page Facebook →</a><br><small style="color:var(--mut)">Horaires : sur rendez-vous (créneaux affichés dans le module)</small></div>
+ </div>
+</div></section>
+</main>
+
+<footer>© 2026 Aurélia Chatelot · Ostéopathe · Rue Millon, 69100 Villeurbanne<br>Démo de refonte — l’ostéopathie ne se substitue pas à un avis médical.</footer>
+<a class="btn fab" href="#rdv" id="fab">📅 Prendre rendez-vous</a>
+
+<script>
+const SVC=[
+ {id:'adulte',n:'Consultation adulte',d:'Douleurs de dos, cervicales, articulations, stress, troubles digestifs…',m:45,p:60},
+ {id:'enfant',n:'Nourrisson & enfant',d:'Suivi après la naissance, coliques, troubles du sommeil, croissance.',m:30,p:50},
+ {id:'enceinte',n:'Femme enceinte & post-partum',d:'Accompagnement de la grossesse et récupération après l’accouchement.',m:45,p:60},
+ {id:'sport',n:'Sportif',d:'Prévention, préparation et récupération après blessure ou effort.',m:45,p:60}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={step:0,svc:null,date:null,time:null,ref:''};
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');
+
+$('#svcList').innerHTML=SVC.map(s=>`<div class="card svc"><div><h3>${s.n}</h3><p>${s.d}</p></div><div class="price">${s.p} €<small>${s.m} min</small></div></div>`).join('');
+$('#svcOpts').innerHTML=SVC.map(s=>`<button class="opt" data-id="${s.id}"><span><b>${s.n}</b><br><small style="color:var(--mut)">${s.m} min</small></span><b style="color:var(--g)">${s.p} €</b></button>`).join('');
+$$('#svcOpts .opt').forEach(b=>b.onclick=()=>{S.svc=SVC.find(x=>x.id===b.dataset.id);S.time=null;$$('#svcOpts .opt').forEach(x=>x.classList.toggle('sel',x===b));render();setTimeout(()=>go(1),180)});
+
+// 21 prochains jours, fermé le dimanche
+const days=[];const t0=new Date();t0.setHours(0,0,0,0);
+for(let i=0;i<21;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);days.push(d)}
+$('#days').innerHTML=days.map((d,i)=>`<button class="day" data-i="${i}" ${d.getDay()===0?'disabled':''}><small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`).join('');
+$$('.day').forEach(b=>b.onclick=()=>{S.date=days[+b.dataset.i];S.time=null;$$('.day').forEach(x=>x.classList.toggle('sel',x===b));drawSlots();render()});
+
+function slotsFor(d){
+ const ranges=d.getDay()===6?[[9,13]]:[[9,12.5],[14,19.5]],step=S.svc.m,out=[];
+ ranges.forEach(([a,b])=>{for(let m=a*60;m+step<=b*60;m+=step)out.push(m)});
+ const limit=Date.now()+3600e3,seed=d.getDate()*7+d.getMonth()*3;
+ return out.map((m,i)=>{const dt=new Date(d);dt.setHours(0,m,0,0);return{m,taken:((seed+i*5)%7<2)||dt.getTime()<limit}});
+}
+function drawSlots(){
+ const el=$('#slots');$('#slotErr').textContent='';
+ if(!S.date){el.innerHTML='<p style="grid-column:1/-1;color:var(--mut);font-size:.9rem">👆 Choisissez un jour pour voir les créneaux disponibles.</p>';return}
+ const sl=slotsFor(S.date);
+ if(!sl.some(s=>!s.taken)){el.innerHTML='<p style="grid-column:1/-1;color:var(--mut)">Complet ce jour-là, essayez une autre date.</p>';return}
+ el.innerHTML=`<p style="grid-column:1/-1;font-weight:600">${cap(fmtD(S.date))}</p>`+sl.map(s=>`<button class="slot${S.time===s.m?' sel':''}" data-m="${s.m}" ${s.taken?'disabled':''}>${hm(s.m)}</button>`).join('');
+ $$('.slot').forEach(b=>b.onclick=()=>{S.time=+b.dataset.m;$$('.slot').forEach(x=>x.classList.toggle('sel',x===b));$('#slotErr').textContent='';render()});
+}
+
+const normPhone=v=>{let d=v.replace(/[^\d+]/g,'');if(d.startsWith('+33'))d='0'+d.slice(3);else if(d.startsWith('0033'))d='0'+d.slice(4);return d};
+function validate(){
+ let ok=true;const set=(id,msg)=>{$('#e-'+id).textContent=msg;if(msg)ok=false};
+ const n=$('#fn').value.trim(),p=normPhone($('#fp').value),e=$('#fe').value.trim();
+ set('fn',n.length<3||!/[a-zA-ZÀ-ÿ]{2}/.test(n)?'Merci d’indiquer votre nom complet.':'');
+ set('fp',/^0[1-9]\d{8}$/.test(p)?'':'Numéro invalide (10 chiffres, ex : 06 12 34 56 78).');
+ set('fr',/^0[1-9]\d{8}$/.test(p)&&$('#fr').checked&&!/^0[67]/.test(p)?'Le rappel WhatsApp nécessite un numéro mobile (06 / 07), ou décochez la case.':'');
+ set('fe',e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)?'Email invalide.':'');
+ return ok;
+}
+['fn','fp','fe'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#e-'+id).textContent='';$('#e-fr').textContent=''}));
+$('#fr').onchange=()=>$('#e-fr').textContent='';
+
+function lines(){
+ const s=S.svc,L=[['Séance',s.n]];
+ if(S.date)L.push(['Date',cap(fmtD(S.date))]);
+ if(S.time!==null)L.push(['Heure',hm(S.time)+' – '+hm(S.time+s.m)]);
+ L.push(['Durée',s.m+' min'],['Tarif',s.p+' €'],['Lieu','Rue Millon, 69100 Villeurbanne']);
+ return L;
+}
+const rows=L=>L.map(l=>`<div><span>${l[0]}</span><b>${esc(l[1])}</b></div>`).join('');
+function render(){
+ $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===S.step));
+ $$('.steps div').forEach((d,i)=>d.classList.toggle('on',i<=Math.min(S.step,3)));
+ $('#nav2').style.display=S.step===4?'none':'flex';
+ $('#back').style.visibility=S.step===0?'hidden':'visible';
+ $('#next').textContent=S.step===3?'✓ Confirmer le rendez-vous':'Continuer →';
+ $('#next').disabled=(S.step===0&&!S.svc)||(S.step===1&&S.time===null);
+ const live=$('#live');
+ if(S.svc&&S.step<4){live.style.display='block';live.innerHTML='<p class="stlabel">Votre sélection</p>'+rows(lines())}else live.style.display='none';
+}
+function go(n){S.step=n;if(n===1)drawSlots();render();if(innerWidth<780)$('#rdv').scrollIntoView({behavior:'smooth'})}
+
+$('#back').onclick=()=>go(S.step-1);
+$('#next').onclick=()=>{
+ if(S.step===0&&!S.svc)return;
+ if(S.step===1&&S.time===null){$('#slotErr').textContent='Choisissez un créneau.';return}
+ if(S.step===2){
+  if(!validate())return;
+  $('#recap').innerHTML=rows(lines().concat([['Patient',$('#fn').value.trim()],['Téléphone',$('#fp').value.trim()],['Rappel WhatsApp',$('#fr').checked?'Oui, la veille à 18h':'Non']]));
+ }
+ if(S.step===3)return confirmRdv();
+ go(S.step+1);
+};
+
+function confirmRdv(){
+ const n=$('#fn').value.trim(),first=n.split(/\s+/)[0],p=$('#fp').value.trim(),motif=$('#fm').value.trim();
+ const ds=fmtD(S.date),h=hm(S.time);
+ S.ref='AC-'+Date.now().toString(36).slice(-5).toUpperCase();
+ const prev=new Date(S.date);prev.setDate(prev.getDate()-1);
+ $('#okTxt').innerHTML=`Merci ${esc(first)} ! Votre séance <b>${S.svc.n}</b> est réservée le <b>${ds} à ${h}</b>.<br>Référence : <b>${S.ref}</b>`;
+ const b=[{t:`✅ Bonjour ${first}, votre RDV chez Aurélia Chatelot, ostéopathe, est confirmé :\n📅 ${cap(ds)} à ${h}\n📍 Rue Millon, 69100 Villeurbanne\nRéf. ${S.ref}`,w:'à l’instant'}];
+ if($('#fr').checked)b.push({t:`⏰ Rappel : demain à ${h}, séance « ${S.svc.n} » (${S.svc.m} min).\nRépondez 1 pour confirmer, 2 pour déplacer.`,w:'programmé le '+prev.toLocaleDateString('fr-FR')+' à 18h00'});
+ $('#bubbles').innerHTML=b.map(x=>`<div class="bub">${esc(x.t)}<small>${x.w} ✓✓</small></div>`).join('');
+ const msg=`Bonjour, je viens de réserver en ligne :\n• ${S.svc.n} (${S.svc.m} min – ${S.svc.p} €)\n• ${cap(ds)} à ${h}\n• Nom : ${n}\n• Tél : ${p}${motif?'\n• Motif : '+motif:''}\nRéf. ${S.ref}`;
+ $('#waBtn').href='https://wa.me/33622581047?text='+encodeURIComponent(msg);
+ go(4);
+}
+$('#icsBtn').onclick=()=>{
+ const st=new Date(S.date);st.setHours(0,S.time,0,0);const en=new Date(st.getTime()+S.svc.m*6e4);
+ const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Osteo Chatelot//FR','BEGIN:VEVENT','UID:'+S.ref+'@osteo-villeurbanne','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:Ostéopathe Aurélia Chatelot – '+S.svc.n,'LOCATION:Rue Millon\\, 69100 Villeurbanne','BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Rappel RDV ostéopathe','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rdv-osteopathe.ics';document.body.appendChild(a);a.click();a.remove();
+};
+$('#againBtn').onclick=()=>{Object.assign(S,{step:0,svc:null,date:null,time:null});$$('.opt,.day').forEach(x=>x.classList.remove('sel'));['fn','fp','fe','fm'].forEach(id=>$('#'+id).value='');go(0)};
+
+// bouton flottant masqué quand le module est visible
+new IntersectionObserver(e=>{$('#fab').style.display=e[0].isIntersecting?'none':''},{threshold:.1}).observe($('#rdv'));
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(aurelia-chatelot-2c3b)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

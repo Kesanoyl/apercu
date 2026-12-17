@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrosserie Des Chartrons — Carrosserie à Bordeaux | Devis express</title>
+<meta name="description" content="Carrosserie Des Chartrons, Boulevard Alfred Daney 33300 Bordeaux. Estimation instantanée de votre réparation carrosserie et envoi direct par WhatsApp.">
+<style>
+:root{--bg:#0f1419;--card:#1a2129;--line:#2a333d;--txt:#e9edf1;--mut:#9aa6b2;--acc:#e8462a;--acc2:#ff6a4d;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,20,25,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-size:15px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-call{background:var(--acc);color:#fff}.btn-call:hover{background:var(--acc2)}
+.btn-wa{background:var(--ok);color:#06240f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.hdr-cta .btn{padding:9px 12px;font-size:14px}
+.hdr-cta .lbl{display:none}
+.hero{position:relative;padding:44px 0 34px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,25,.55),var(--bg)),url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=70") center/cover,#151c23}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(232,70,42,.15);color:var(--acc2);border:1px solid rgba(232,70,42,.35);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.1;margin:14px 0 10px}
+h1 span{color:var(--acc2)}
+.lead{color:#c9d2db;max-width:560px;font-size:17px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-cta .btn{flex:1 1 160px}
+.addr{margin-top:14px;font-size:14px;color:var(--mut)}
+section{padding:40px 0}
+h2{font-size:clamp(22px,5vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* Calculateur */
+#devis .card{padding:20px}
+.step{margin-bottom:20px}
+.step>label,.step>p{display:block;font-weight:700;margin-bottom:10px;font-size:15px}
+.step>p em{font-style:normal;color:var(--acc2);margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#141a21;cursor:pointer;font-size:14px;font-weight:600}
+.opt span small{color:var(--mut);font-weight:400;font-size:12px}
+.opt input:checked+span{border-color:var(--acc);background:rgba(232,70,42,.12)}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#141a21;color:var(--txt);font-size:22px;cursor:pointer}
+.qty output{font-size:22px;font-weight:800;min-width:30px;text-align:center}
+.fields{display:grid;gap:10px}
+input[type=text],input[type=tel],textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:#141a21;color:var(--txt);font:inherit;font-size:16px}
+input.err{border-color:var(--acc)}
+.errmsg{color:var(--acc2);font-size:13px;min-height:18px}
+.result{border-radius:var(--r);padding:18px;background:linear-gradient(135deg,#2a1510,#1a2129);border:1px solid rgba(232,70,42,.4);margin-top:6px}
+.price{font-size:clamp(30px,9vw,42px);font-weight:900;color:#fff;line-height:1.1}
+.result ul{list-style:none;margin:10px 0;font-size:14px;color:#c9d2db}
+.result li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.send{display:grid;gap:8px;margin-top:14px}
+.hidden{display:none!important}
+.okbox{background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);padding:12px;border-radius:10px;font-size:14px;margin-top:10px}
+/* Services */
+.grid{display:grid;gap:12px}
+.svc h3{font-size:16px;margin:8px 0 4px}
+.svc p{font-size:14px;color:var(--mut)}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(232,70,42,.15);display:grid;place-items:center}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ph{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#1a2129 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M15 40l8-14c2-3 5-5 9-5h46c4 0 7 2 10 5l12 14h5c3 0 5 2 5 5v4H10v-4c0-3 2-5 5-5z' fill='%232a333d'/%3E%3Ccircle cx='32' cy='50' r='7' fill='%23e8462a'/%3E%3Ccircle cx='88' cy='50' r='7' fill='%23e8462a'/%3E%3C/svg%3E") center/50% no-repeat}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.eng li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.eng li:last-child{border:0}
+.eng b{color:var(--acc2)}
+.zone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zone span{font-size:13px;padding:5px 10px;border-radius:99px;background:#141a21;border:1px solid var(--line)}
+.contact a{text-decoration:none}
+.contact p{padding:8px 0;border-bottom:1px solid var(--line)}
+iframe{width:100%;height:260px;border:0;border-radius:12px;margin-top:14px;background:#141a21}
+footer{padding:24px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:rgba(15,20,25,.97);border-top:1px solid var(--line)}
+@media(min-width:760px){
+ .hdr-cta .lbl{display:inline}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .two{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+ .photos{grid-template-columns:repeat(3,1fr)}
+ .sticky{display:none}body{padding-bottom:0}
+ .hero{padding:80px 0 60px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#" aria-label="Carrosserie Des Chartrons">
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+   <rect width="48" height="48" rx="11" fill="#e8462a"/>
+   <path d="M9 29l3.5-6.5c.9-1.6 2.5-2.5 4.3-2.5h13.4c1.7 0 3.2.8 4.2 2.2L39 29" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+   <rect x="7" y="28" width="34" height="6" rx="2.5" fill="#fff"/>
+   <circle cx="15" cy="35" r="3.4" fill="#0f1419" stroke="#fff" stroke-width="1.6"/>
+   <circle cx="33" cy="35" r="3.4" fill="#0f1419" stroke="#fff" stroke-width="1.6"/>
+   <text x="24" y="16" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#fff" letter-spacing="1">CDC</text>
+  </svg>
+  <span><b>Carrosserie Des Chartrons</b><small>Bordeaux</small></span>
+ </a>
+ <div class="hdr-cta"><a class="btn btn-call" href="tel:+33556118440" aria-label="Appeler">📞 <span class="lbl">05 56 11 84 40</span></a></div>
+</div></header>
+
+<section class="hero"><div class="hero-bg"></div><div class="wrap">
+ <span class="tag">CARROSSERIE · BORDEAUX RIVE DROITE</span>
+ <h1>Votre devis carrosserie <span>en 30 secondes</span>, sans vous déplacer.</h1>
+ <p class="lead">Rayure, bosse, choc, pare-chocs ou peinture : obtenez une fourchette de prix immédiate et envoyez votre demande directement à l'atelier.</p>
+ <div class="hero-cta">
+  <a class="btn btn-call" href="tel:+33556118440">📞 Appel urgent</a>
+  <a class="btn btn-wa" href="tel:+33556118440" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost" href="#devis">🧮 Estimer mon devis</a>
+ </div>
+ <p class="addr">📍 Boulevard Alfred Daney, 33300 Bordeaux</p>
+</div></section>
+
+<section id="devis"><div class="wrap">
+ <h2>Devis express</h2>
+ <p class="sub">3 questions → fourchette estimative instantanée → envoi direct à l'atelier.</p>
+ <div class="card">
+ <form id="f" novalidate>
+  <div class="step"><p><em>1.</em>Type d'intervention</p>
+   <div class="opts" id="types"></div></div>
+  <div class="step"><p><em>2.</em>Nombre d'éléments touchés <small style="color:var(--mut);font-weight:400">(portière, aile, capot…)</small></p>
+   <div class="qty"><button type="button" id="minus" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="plus" aria-label="Plus">+</button></div></div>
+  <div class="step"><p><em>3.</em>Gabarit du véhicule</p>
+   <div class="opts" id="sizes"></div></div>
+  <div class="step"><p><em>4.</em>Délai souhaité</p>
+   <div class="opts" id="urg"></div></div>
+
+  <div class="result" id="res" aria-live="polite">
+   <div style="font-size:13px;color:var(--mut)">Estimation indicative</div>
+   <div class="price" id="price">—</div>
+   <ul id="recap"></ul>
+   <p class="note">Fourchette indicative TTC (pièces & main-d'œuvre selon les cas). Le prix définitif est confirmé par l'atelier après examen du véhicule.</p>
+  </div>
+
+  <div class="step" style="margin-top:20px"><p><em>5.</em>Vos coordonnées pour recevoir le devis</p>
+   <div class="fields">
+    <input type="text" id="nom" placeholder="Votre nom *" autocomplete="name">
+    <input type="tel" id="tel" placeholder="Votre téléphone * (ex : 06 12 34 56 78)" autocomplete="tel" inputmode="tel">
+    <input type="text" id="veh" placeholder="Véhicule (ex : Peugeot 208, 2019)">
+    <textarea id="msg" rows="2" placeholder="Précisions (optionnel)"></textarea>
+   </div>
+   <div class="errmsg" id="err"></div>
+  </div>
+  <div class="send">
+   <button class="btn btn-wa" type="submit" data-ch="wa">💬 Envoyer ma demande sur WhatsApp</button>
+   <button class="btn btn-ghost" type="submit" data-ch="mail">✉️ Envoyer par email</button>
+   <a class="btn btn-call" href="tel:+33556118440">📞 Ou appeler l'atelier</a>
+  </div>
+  <div class="okbox hidden" id="ok"></div>
+ </form>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Carrosserie et peinture pour particuliers et professionnels.</p>
+ <div class="grid" id="svc"></div>
+ <div class="photos">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1632823469850-1b7b1e8b7e2a?auto=format&fit=crop&w=600&q=70" alt="Peinture carrosserie en cabine" loading="lazy" onerror="this.remove()"></div>
+  <div class="ph"><img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=600&q=70" alt="Réparation de carrosserie" loading="lazy" onerror="this.remove()"></div>
+  <div class="ph"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=600&q=70" alt="Atelier automobile" loading="lazy" onerror="this.remove()"></div>
+ </div>
+</div></section>
+
+<section><div class="wrap two">
+ <div class="card">
+  <h2>Nos engagements</h2>
+  <ul class="eng" style="margin-top:8px">
+   <li><b>✓</b><span>Estimation transparente en ligne, sans engagement</span></li>
+   <li><b>✓</b><span>Devis définitif confirmé après examen du véhicule, avant tout travaux</span></li>
+   <li><b>✓</b><span>Réponse rapide par téléphone ou WhatsApp</span></li>
+   <li><b>✓</b><span>Accompagnement dans vos démarches d'assurance après sinistre</span></li>
+  </ul>
+ </div>
+ <div class="card">
+  <h2>Zone desservie</h2>
+  <p class="sub" style="margin:0">Atelier situé Boulevard Alfred Daney, 33300 Bordeaux (quartier Bacalan / Chartrons).</p>
+  <div class="zone"><span>Bordeaux</span><span>Chartrons</span><span>Bacalan</span><span>Bruges</span><span>Le Bouscat</span><span>Bordeaux Lac</span><span>Blanquefort</span><span>Eysines</span><span>Lormont</span></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+ <div class="card contact">
+  <h2>Contact</h2>
+  <p>📍 Boulevard Alfred Daney, 33300 Bordeaux</p>
+  <p>📞 <a href="tel:+33556118440"><b>+33 5 56 11 84 40</b></a></p>
+  <p>✉️ <a href="mailto:chartrons.carrosserie@wanadoo.fr">chartrons.carrosserie@wanadoo.fr</a></p>
+  <p>📷 <a href="https://www.instagram.com/acoatselected.fr" target="_blank" rel="noopener">Instagram @acoatselected.fr</a></p>
+  <div class="hero-cta"><a class="btn btn-call" href="tel:+33556118440">📞 Appeler</a><a class="btn btn-wa" href="tel:+33556118440" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+ </div>
+ <div><iframe title="Carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5700%2C44.8650%2C-0.5450%2C44.8800&layer=mapnik"></iframe></div>
+</div></section>
+
+<footer>© <span id="y"></span> Carrosserie Des Chartrons — Boulevard Alfred Daney, 33300 Bordeaux · Membre du réseau Acoat Selected</footer>
+
+<div class="sticky"><a class="btn btn-call" href="tel:+33556118440">📞 Appeler</a><a class="btn btn-wa" href="#devis">🧮 Devis express</a></div>
+
+<script>
+const PHONE='33556118440',MAIL='chartrons.carrosserie@wanadoo.fr';
+const TYPES=[
+ {id:'rayure',n:'Rayure',d:'Rayure / éraflure',min:90,max:220,per:true},
+ {id:'bosse',n:'Bosse',d:'Débosselage',min:120,max:350,per:true},
+ {id:'pc',n:'Pare-chocs',d:'Réparation ou remplacement',min:250,max:650,per:true},
+ {id:'peint',n:'Peinture élément',d:'Remise en peinture',min:220,max:450,per:true},
+ {id:'choc',n:'Choc / sinistre',d:'Accident, plusieurs zones',min:600,max:2500,per:false},
+ {id:'opt',n:'Optique / rétro',d:'Phare, rétroviseur',min:120,max:450,per:true}
+];
+const SIZES=[{id:'citadine',n:'Citadine',d:'Clio, 208…',k:1},{id:'berline',n:'Berline / SUV',d:'308, 3008…',k:1.15},{id:'grand',n:'Grand / Utilitaire',d:'Monospace, van',k:1.3}];
+const URG=[{id:'std',n:'Standard',d:'Selon planning',k:1},{id:'rapide',n:'Rapide',d:'Sous quelques jours',k:1.1},{id:'urgent',n:'Urgent',d:'Dès que possible',k:1.2}];
+const SVC=[['Débosselage','Petites et grosses bosses, chocs de parking, grêle.'],['Peinture','Retouche ou peinture complète, teinte d\'origine.'],['Pare-chocs','Réparation plastique ou remplacement.'],['Rayures','Polissage ou reprise peinture selon profondeur.'],['Sinistres','Réparation après accident, lien avec votre assurance.'],['Optiques & rétros','Remplacement phares, rétroviseurs, éléments.']];
+const $=s=>document.querySelector(s);
+function opts(el,list,name,def){el.innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id===def?'checked':''}><span>${o.n}<small>${o.d}</small></span></label>`).join('')}
+opts($('#types'),TYPES,'type','rayure');opts($('#sizes'),SIZES,'size','citadine');opts($('#urg'),URG,'urg','std');
+$('#svc').innerHTML=SVC.map(s=>`<div class="card svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6a4d" stroke-width="2"><path d="M3 14l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5v4H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+let qty=1;const st={};
+const get=(n,l)=>l.find(o=>o.id===document.querySelector(`input[name=${n}]:checked`).value);
+const r10=v=>Math.round(v/10)*10, eur=v=>v.toLocaleString('fr-FR')+' €';
+function calc(){
+ const t=get('type',TYPES),s=get('size',SIZES),u=get('urg',URG);
+ const m=t.per?qty:1+(qty-1)*.35, k=s.k*u.k;
+ st.t=t;st.s=s;st.u=u;st.min=r10(t.min*m*k);st.max=r10(t.max*m*k);
+ $('#price').textContent=eur(st.min)+' – '+eur(st.max);
+ $('#recap').innerHTML=`<li>🔧 ${t.n} — ${t.d}</li><li>🔢 ${qty} élément${qty>1?'s':''}</li><li>🚗 ${s.n}</li><li>⏱️ ${u.n} (${u.d})</li>`;
+ $('#ok').classList.add('hidden');
+}
+$('#minus').onclick=()=>{if(qty>1){qty--;$('#q').textContent=qty;calc()}};
+$('#plus').onclick=()=>{if(qty<8){qty++;$('#q').textContent=qty;calc()}};
+$('#f').addEventListener('change',calc);
+['nom','tel'].forEach(id=>$('#'+id).addEventListener('input',e=>{e.target.classList.remove('err');$('#err').textContent=''}));
+function validate(){
+ const nom=$('#nom').value.trim(),tel=$('#tel').value.replace(/[\s.\-()]/g,'');
+ let e=[];$('#nom').classList.remove('err');$('#tel').classList.remove('err');
+ if(nom.length<2){e.push('indiquez votre nom');$('#nom').classList.add('err')}
+ if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)&&!/^\+\d{9,15}$/.test(tel)){e.push('numéro de téléphone invalide');$('#tel').classList.add('err')}
+ $('#err').textContent=e.length?'⚠️ '+e.join(' · '):'';
+ return e.length?null:{nom,tel:$('#tel').value.trim()};
+}
+$('#f').addEventListener('submit',ev=>{
+ ev.preventDefault();calc();
+ const c=validate();if(!c){(document.querySelector('input.err')||$('#nom')).focus();return}
+ const ch=(ev.submitter&&ev.submitter.dataset.ch)||'wa';
+ const veh=$('#veh').value.trim(),msg=$('#msg').value.trim();
+ const txt=`Bonjour Carrosserie Des Chartrons,\nDemande de devis express :\n• Intervention : ${st.t.n} (${st.t.d})\n• Éléments : ${qty}\n• Gabarit : ${st.s.n}\n• Délai : ${st.u.n}\n• Estimation en ligne : ${eur(st.min)} – ${eur(st.max)}\n${veh?'• Véhicule : '+veh+'\n':''}${msg?'• Précisions : '+msg+'\n':''}\nNom : ${c.nom}\nTél : ${c.tel}\nMerci de me recontacter.`;
+ if(ch==='wa'){window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt),'_blank','noopener')}
+ else{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis – '+st.t.n+' – '+c.nom)+'&body='+encodeURIComponent(txt)}
+ const ok=$('#ok');ok.classList.remove('hidden');
+ ok.innerHTML=`✅ Merci ${c.nom.replace(/[<>&"]/g,'')} ! Votre demande (${eur(st.min)} – ${eur(st.max)}) est prête à être envoyée ${ch==='wa'?'sur WhatsApp':'par email'}. Pensez à joindre une photo des dégâts. Rien ne s'ouvre ? <a href="tel:+33556118440"><b>Appelez le 05 56 11 84 40</b></a>.`;
+});
+$('#y').textContent=new Date().getFullYear();
+calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-des-chartr-b8dc)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

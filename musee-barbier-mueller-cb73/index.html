@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée Barbier-Mueller | Genève — Réservation en ligne</title>
+<meta name="description" content="Musée Barbier-Mueller, Genève : réservez votre visite, visite guidée ou privatisation en ligne 24/7 avec confirmation WhatsApp.">
+<style>
+:root{--o:#c46f00;--b:#853404;--b2:#843405;--s:#c67545;--bg:#faf6f1;--ink:#2a1a10;--mut:#7a6558;--line:#eadfd4;--ok:#1f7a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--b)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img,.brand svg{height:38px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.3px}
+.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;background:var(--b);color:#fff;transition:background .15s}
+.btn:hover{background:var(--o)}
+.btn.ghost{background:transparent;color:var(--b);border:1.5px solid var(--b)}
+.btn.wa{background:#25d366;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,#2a1a10 0%,var(--b) 60%,var(--o) 130%);color:#fff;padding:48px 0 56px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:14px 0 10px}
+.hero p{max-width:560px;opacity:.9}
+.expo{margin-top:22px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;max-width:460px;border-left:5px solid var(--o)}
+.expo small{color:var(--o);font-weight:700;letter-spacing:1px;font-size:.72rem}
+.expo b{display:block;font-family:Georgia,serif;font-size:1.2rem}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+section{padding:44px 0}
+h2{font-family:Georgia,serif;font-size:1.65rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.svc{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.svc:hover{border-color:var(--s)}
+.svc.sel{border-color:var(--b);background:#fff7ef;box-shadow:0 0 0 3px rgba(196,111,0,.15)}
+.svc h3{font-size:1rem}
+.svc p{font-size:.85rem;color:var(--mut)}
+.price{text-align:right;white-space:nowrap}
+.price b{color:var(--b);font-size:1.05rem}
+.price span{display:block;font-size:.78rem;color:var(--mut)}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+/* booking */
+#rdv{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps div.on{background:var(--o)}
+.stepl{font-size:.8rem;color:var(--mut);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.pane{display:none}.pane.on{display:block}
+.cal{background:var(--bg);border-radius:14px;padding:14px;max-width:420px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calh button{background:#fff;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.calh button:disabled{opacity:.3}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.days .dn{font-size:.72rem;color:var(--mut);font-weight:700}
+.days button{aspect-ratio:1;border:0;border-radius:9px;background:#fff;font:inherit;font-size:.92rem;cursor:pointer}
+.days button:disabled{background:transparent;color:#c9bbb0;cursor:not-allowed;text-decoration:line-through}
+.days button.sel{background:var(--b);color:#fff;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-width:520px}
+.slots button{padding:11px 0;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.slots button.sel{background:var(--b);border-color:var(--b);color:#fff}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+form label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+form input:focus,form select:focus{outline:none;border-color:var(--o)}
+.err{color:#b3261e;font-size:.8rem;min-height:1em;margin-top:3px}
+input.bad{border-color:#b3261e}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
+.sum{background:var(--bg);border-radius:14px;padding:16px;margin:14px 0;font-size:.93rem}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.sum div:last-child{border:0;font-weight:700}
+.okb{text-align:center;padding:10px 0}
+.okb .ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 10px}
+.wamsg{background:#e7fbe9;border-radius:12px 12px 12px 2px;padding:12px 14px;text-align:left;font-size:.88rem;max-width:420px;margin:14px auto;white-space:pre-line;border:1px solid #c6eccb}
+.wamsg small{display:block;color:var(--mut);font-size:.72rem;margin-bottom:4px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badges span{font-size:.78rem;background:#fff7ef;color:var(--b);padding:6px 10px;border-radius:99px;border:1px solid #f1d9c2}
+.info dt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--o);margin-top:12px}
+.info dd{margin:2px 0 0}
+footer{background:#2a1a10;color:#d8c6b8;padding:26px 0 90px;font-size:.85rem;text-align:center}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.fab .btn{flex:1;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media(min-width:800px){.fab{left:auto;right:20px;width:320px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://www.barbier-mueller.ch/wp-content/uploads/logo_bm-1.svg" alt="Musée Barbier-Mueller" onerror="this.replaceWith(document.getElementById('lg').content.cloneNode(true))">
+    <span><b>Musée Barbier-Mueller</b><small>Genève</small></span>
+  </a>
+  <a class="btn" href="#rdv">Réserver</a>
+</div></header>
+<template id="lg"><svg viewBox="0 0 44 44" aria-label="Logo Musée Barbier-Mueller"><rect width="44" height="44" rx="10" fill="#853404"/><path d="M22 7c-7 0-11 6-11 14 0 9 5 15 11 16 6-1 11-7 11-16 0-8-4-14-11-14z" fill="none" stroke="#f3c48a" stroke-width="2"/><circle cx="17.5" cy="19" r="2" fill="#f3c48a"/><circle cx="26.5" cy="19" r="2" fill="#f3c48a"/><path d="M18 28h8" stroke="#f3c48a" stroke-width="2" stroke-linecap="round"/><text x="22" y="42" text-anchor="middle" font-size="5" fill="#fff" font-family="Georgia">BM</text></svg></template>
+
+<section class="hero"><div class="wrap">
+  <span class="tag">Musée d'arts des cultures du Monde</span>
+  <h1>Trésors du monde entier,<br>au cœur de Genève</h1>
+  <p>Plusieurs milliers d'œuvres de l'Antiquité à aujourd'hui, en provenance de tous les continents. Réservez votre visite en ligne, 24h/24, en moins d'une minute.</p>
+  <div class="expo"><small>EXPOSITION EN COURS</small><b>Masques à démasquer</b>27 octobre 2026 – 28 février 2027</div>
+  <div class="cta"><a class="btn" style="background:var(--o)" href="#rdv">📅 Réserver ma visite</a><a class="btn ghost" href="#offres">Voir les formules</a></div>
+</div></section>
+
+<section id="offres"><div class="wrap">
+  <h2>Formules & tarifs</h2>
+  <p class="sub">Choisissez une formule — elle est automatiquement reprise dans la réservation.</p>
+  <div class="grid" id="svcList"></div>
+  <p class="note">* Tarifs et durées indicatifs pour la démonstration — à remplacer par la grille officielle du musée.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Réservation en ligne</h2>
+  <p class="sub">Confirmation immédiate + rappel WhatsApp la veille pour ne jamais oublier votre venue.</p>
+  <div class="steps"><div></div><div></div><div></div><div></div><div></div></div>
+
+  <div class="pane" data-s="0">
+    <p class="stepl">Étape 1/5 · Formule</p>
+    <div class="grid" id="svcPick"></div>
+  </div>
+
+  <div class="pane" data-s="1">
+    <p class="stepl">Étape 2/5 · Date</p>
+    <div class="cal"><div class="calh"><button id="pm" aria-label="Mois précédent">‹</button><b id="mt"></b><button id="nm" aria-label="Mois suivant">›</button></div><div class="days" id="days"></div></div>
+  </div>
+
+  <div class="pane" data-s="2">
+    <p class="stepl">Étape 3/5 · Créneau — <span id="dl"></span></p>
+    <div class="slots" id="slots"></div>
+    <p class="note">Créneaux barrés = complets.</p>
+  </div>
+
+  <div class="pane" data-s="3">
+    <p class="stepl">Étape 4/5 · Vos coordonnées</p>
+    <form id="f" novalidate style="max-width:520px">
+      <label for="nm1">Nom complet *</label><input id="nm1" autocomplete="name"><div class="err"></div>
+      <label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" placeholder="+41 79 123 45 67" autocomplete="tel"><div class="err"></div>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="facultatif"><div class="err"></div>
+      <label for="nb">Nombre de personnes *</label><select id="nb"></select>
+    </form>
+  </div>
+
+  <div class="pane" data-s="4">
+    <p class="stepl">Étape 5/5 · Récapitulatif</p>
+    <div class="sum" id="sum"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:.88rem"><input type="checkbox" id="rem" checked style="margin-top:4px"> Recevoir un rappel WhatsApp la veille (anti-oubli)</label>
+  </div>
+
+  <div class="pane" data-s="5"><div class="okb">
+    <div class="ic">✓</div>
+    <h2>Réservation confirmée</h2>
+    <p class="sub" id="ref"></p>
+    <div class="wamsg" id="wa1"></div>
+    <div class="wamsg" id="wa2"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn wa" id="waL" target="_blank" rel="noopener">💬 Envoyer au musée sur WhatsApp</a>
+      <button class="btn ghost" id="again">Nouvelle réservation</button>
+    </div>
+  </div></div>
+
+  <div class="nav" id="nav"><button class="btn ghost" id="prev">← Retour</button><button class="btn" id="next">Continuer →</button></div>
+  <div class="badges"><span>✓ Disponible 24h/24</span><span>✓ Confirmation instantanée</span><span>✓ Rappel WhatsApp J-1</span><span>✓ Annulation en 1 clic</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Informations pratiques</h2>
+  <div class="grid">
+    <dl class="card info">
+      <dt>Adresse</dt><dd>10 Rue Jean-Calvin<br>1204 Genève, Suisse</dd>
+      <dt>Téléphone / WhatsApp</dt><dd><a href="tel:+41223120270">+41 22 312 02 70</a></dd>
+      <dt>Email</dt><dd><a href="mailto:musee@barbier-mueller.ch">musee@barbier-mueller.ch</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/museebarbiermueller" target="_blank" rel="noopener">@museebarbiermueller</a></dd>
+      <dt>Horaires</dt><dd>Consultez les horaires officiels sur <a href="https://www.barbier-mueller.ch/" target="_blank" rel="noopener">barbier-mueller.ch</a> (à intégrer ici).</dd>
+    </dl>
+    <div class="card" style="padding:0;overflow:hidden;min-height:260px">
+      <iframe title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=6.1435%2C46.2000%2C6.1495%2C46.2030&layer=mapnik&marker=46.2015%2C6.1465" style="border:0;width:100%;height:100%;min-height:260px" loading="lazy"></iframe>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Musée Barbier-Mueller · 10 Rue Jean-Calvin, 1204 Genève<br>Maquette de démonstration — réservation en ligne & rappels automatiques</footer>
+<div class="fab"><a class="btn" href="#rdv">📅 Réserver</a><a class="btn wa" href="https://wa.me/41223120270" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const S=[
+ {id:'libre',n:'Visite libre',d:'Collection permanente + exposition « Masques à démasquer »',min:60,p:15},
+ {id:'guidee',n:'Visite guidée',d:'Parcours commenté par un médiateur du musée',min:75,p:20},
+ {id:'famille',n:'Atelier famille',d:'Découverte ludique des masques, dès 6 ans',min:90,p:12},
+ {id:'groupe',n:'Visite de groupe / scolaire',d:'Groupe de 8 à 25 personnes, sur réservation',min:90,p:10},
+ {id:'privat',n:'Privatisation du musée',d:'Événement privé ou d\'entreprise — sur devis',min:180,p:0}
+];
+const WA='41223120270',MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],DN=['Lu','Ma','Me','Je','Ve','Sa','Di'];
+let st={step:0,svc:null,date:null,slot:null},view=new Date();view.setDate(1);
+const $=s=>document.querySelector(s),fmtP=s=>s.p?s.p+' CHF':'Sur devis',fmtD=m=>m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min';
+const today=new Date();today.setHours(0,0,0,0);
+const maxD=new Date(today);maxD.setDate(maxD.getDate()+90);
+function svcHTML(s){return `<button type="button" class="card svc${st.svc===s.id?' sel':''}" data-id="${s.id}"><div><h3>${s.n}</h3><p>${s.d}</p></div><div class="price"><b>${fmtP(s)}</b><span>⏱ ${fmtD(s.min)}${s.p&&s.id!=='privat'?' · /pers.':''}</span></div></button>`}
+function renderSvc(){
+ $('#svcList').innerHTML=S.map(svcHTML).join('');
+ $('#svcPick').innerHTML=S.map(svcHTML).join('');
+ document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{st.svc=b.dataset.id;st.slot=null;renderSvc();if(b.closest('#svcList')){go(1);$('#rdv').scrollIntoView({behavior:'smooth'})}else go(1)});
+}
+function renderCal(){
+ const y=view.getFullYear(),m=view.getMonth();
+ $('#mt').textContent=MO[m]+' '+y;
+ $('#pm').disabled=y===today.getFullYear()&&m===today.getMonth();
+ $('#nm').disabled=new Date(y,m+1,1)>maxD;
+ let h=DN.map(d=>`<span class="dn">${d}</span>`).join('');
+ const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ h+='<span></span>'.repeat(off);
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=dt.toDateString(),dis=dt<today||dt>maxD;
+  h+=`<button type="button" ${dis?'disabled':''} class="${st.date&&st.date.toDateString()===k?'sel':''}" data-d="${d}">${d}</button>`}
+ $('#days').innerHTML=h;
+ $('#days').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{st.date=new Date(y,m,+b.dataset.d);st.slot=null;renderCal();go(2)});
+}
+function seed(str){let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function renderSlots(){
+ const s=S.find(x=>x.id===st.svc),sl=[];
+ for(let t=10*60;t+s.min<=18*60;t+=s.min>=90?90:30)sl.push(t);
+ const now=new Date(),isToday=st.date.toDateString()===now.toDateString();
+ $('#dl').textContent=st.date.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
+ $('#slots').innerHTML=sl.map(t=>{const lab=String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  const full=seed(st.date.toDateString()+lab+st.svc)%4===0||(isToday&&t<=now.getHours()*60+now.getMinutes()+30);
+  return `<button type="button" ${full?'disabled':''} class="${st.slot===lab?'sel':''}" data-t="${lab}">${lab}</button>`}).join('')||'<p>Aucun créneau.</p>';
+ if(!$('#slots').querySelector('button:not(:disabled)'))$('#slots').innerHTML='<p class="note">Plus de créneaux disponibles ce jour — choisissez une autre date.</p>';
+ $('#slots').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{st.slot=b.dataset.t;renderSlots();go(3)});
+}
+function renderNb(){const s=S.find(x=>x.id===st.svc),[a,b]=s.id==='groupe'?[8,25]:s.id==='privat'?[10,150]:[1,10],cur=+$('#nb').value;
+ let o='';for(let i=a;i<=b;i+=(s.id==='privat'&&i>=20?10:1))o+=`<option value="${i}">${i} personne${i>1?'s':''}</option>`;$('#nb').innerHTML=o;
+ if(cur>=a&&cur<=b)$('#nb').value=cur}
+function setErr(el,msg){el.classList.toggle('bad',!!msg);el.nextElementSibling.textContent=msg||''}
+function validate(){
+ let ok=true;const n=$('#nm1'),p=$('#ph'),e=$('#em');
+ if(n.value.trim().length<2){setErr(n,'Merci d\'indiquer votre nom.');ok=false}else setErr(n);
+ const digits=p.value.replace(/[^\d+]/g,'');
+ if(!/^\+?\d{9,15}$/.test(digits)){setErr(p,'Numéro invalide (ex : +41 79 123 45 67).');ok=false}else setErr(p);
+ if(e.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value)){setErr(e,'Email invalide.');ok=false}else setErr(e);
+ return ok}
+function dateTxt(){return st.date.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function renderSum(){const s=S.find(x=>x.id===st.svc),nb=+$('#nb').value,tot=s.p?(s.p*nb)+' CHF':'Sur devis';
+ $('#sum').innerHTML=`<div><span>Formule</span><span>${s.n}</span></div><div><span>Date</span><span>${dateTxt()}</span></div><div><span>Heure</span><span>${st.slot} (${fmtD(s.min)})</span></div><div><span>Personnes</span><span>${nb}</span></div><div><span>Nom</span><span>${esc($('#nm1').value)}</span></div><div><span>Téléphone</span><span>${esc($('#ph').value)}</span></div><div><span>Total estimé</span><span>${tot}</span></div>`}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function confirmB(){const s=S.find(x=>x.id===st.svc),nb=$('#nb').value,nm=$('#nm1').value.trim(),ref='BM-'+Date.now().toString(36).toUpperCase().slice(-6);
+ $('#ref').textContent='Référence '+ref+' · '+s.n+' · '+dateTxt()+' à '+st.slot;
+ $('#wa1').innerHTML='<small>WhatsApp · Maintenant</small>'+esc(`Bonjour ${nm} 👋\nVotre réservation au Musée Barbier-Mueller est confirmée ✅\n📌 ${s.n} — ${nb} pers.\n📅 ${dateTxt()} à ${st.slot}\n📍 10 Rue Jean-Calvin, 1204 Genève\nRéf. ${ref}`);
+ $('#wa2').style.display=$('#rem').checked?'block':'none';
+ $('#wa2').innerHTML='<small>WhatsApp · Rappel automatique la veille à 18:00</small>'+esc(`Rappel 🔔 Nous vous attendons demain à ${st.slot} pour « ${s.n} ».\nRépondez 1 pour confirmer, 2 pour déplacer votre créneau.`);
+ const msg=`Bonjour, je souhaite confirmer ma réservation :\n• ${s.n}\n• ${dateTxt()} à ${st.slot}\n• ${nb} personne(s)\n• Nom : ${nm}\n• Tél : ${$('#ph').value}${$('#em').value?'\n• Email : '+$('#em').value:''}\nRéf. ${ref}`;
+ $('#waL').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+function go(n){
+ if(n===1&&!st.svc)return;if(n===2&&!st.date)return;if(n===3&&!st.slot)return;
+ if(n===4&&!validate())return;
+ st.step=n;
+ if(n===1)renderCal();if(n===2)renderSlots();if(n===3)renderNb();if(n===4)renderSum();if(n===5)confirmB();
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.s===n));
+ document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<=Math.min(n,4)));
+ $('#nav').style.display=n===5?'none':'flex';$('#prev').style.visibility=n===0?'hidden':'visible';
+ $('#next').textContent=n===4?'✓ Confirmer la réservation':'Continuer →';
+ $('#next').disabled=(n===0&&!st.svc)||(n===1&&!st.date)||(n===2&&!st.slot);
+}
+$('#prev').onclick=()=>go(st.step-1);
+$('#next').onclick=()=>go(st.step+1);
+$('#pm').onclick=()=>{view.setMonth(view.getMonth()-1);renderCal()};
+$('#nm').onclick=()=>{view.setMonth(view.getMonth()+1);renderCal()};
+['#nm1','#ph','#em'].forEach(s=>$(s).addEventListener('input',e=>{if(e.target.classList.contains('bad'))validate()}));
+$('#again').onclick=()=>{st={step:0,svc:null,date:null,slot:null};$('#f').reset();renderSvc();go(0)};
+$('#yr').textContent=new Date().getFullYear();
+renderSvc();go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(musee-barbier-mueller-cb73)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

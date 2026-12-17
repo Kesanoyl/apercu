@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrosserie Guillet — Carrossier à Rennes | Devis express</title>
+<meta name="description" content="Carrosserie Guillet, 11 Rue des Maréchales à Rennes. Estimation de réparation carrosserie en 30 secondes, envoi direct par WhatsApp ou téléphone.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#24364a;--txt:#e8eef5;--mut:#9fb0c3;--acc:#e8512a;--acc2:#ff7a45;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.05rem;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.b-call{background:var(--acc);color:#fff}.b-wa{background:var(--ok);color:#06210f}.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.nav .btn{padding:9px 14px;font-size:.85rem}
+.hero{position:relative;padding:44px 0 36px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,32,.75),var(--bg)),url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=70") center/cover;z-index:-1}
+.tag{display:inline-block;background:rgba(232,81,42,.15);color:var(--acc2);border:1px solid rgba(232,81,42,.4);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc2)}
+.hero p{color:var(--mut);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 200px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:.85rem}
+.trust span:before{content:"✓ ";color:var(--ok);font-weight:700}
+section{padding:40px 0}
+h2{font-size:1.6rem;margin-bottom:6px}.sub{color:var(--mut);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+/* calc */
+.calc{display:grid;gap:18px}
+@media(min-width:860px){.calc{grid-template-columns:1.3fr 1fr}}
+.step{margin-bottom:18px}
+.step>label,.lbl{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+.step>label i,.lbl i{font-style:normal;background:var(--acc);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:.75rem;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.opts.c3{grid-template-columns:repeat(3,1fr)}}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:11px 10px;border:1px solid var(--line);border-radius:10px;text-align:center;font-size:.88rem;cursor:pointer;background:#111b26;height:100%}
+.opt input:checked+span{border-color:var(--acc);background:rgba(232,81,42,.14);color:#fff;font-weight:600}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#111b26;color:var(--txt);font-size:1.3rem;cursor:pointer}
+.qty output{font-size:1.3rem;font-weight:700;min-width:30px;text-align:center}
+input[type=text],input[type=tel],textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111b26;color:var(--txt);font-size:1rem;font-family:inherit}
+input.err,textarea.err{border-color:#ff5a5a}
+.errmsg{color:#ff8a8a;font-size:.8rem;margin-top:4px;min-height:1em}
+.grid2{display:grid;gap:10px}@media(min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+.res{position:sticky;top:76px;align-self:start}
+.price{font-size:2.2rem;font-weight:800;color:var(--acc2);margin:6px 0}
+.recap{list-style:none;font-size:.9rem;color:var(--mut);margin:12px 0;border-top:1px solid var(--line);padding-top:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.recap b{color:var(--txt);text-align:right}
+.note{font-size:.75rem;color:var(--mut)}
+.res .btn{width:100%;margin-top:8px}
+.ok{display:none;background:rgba(37,211,102,.12);border:1px solid var(--ok);border-radius:10px;padding:10px;margin-top:10px;font-size:.88rem}
+/* services */
+.svc{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:600px){.svc{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc .card h3{font-size:1.05rem;margin-bottom:4px}.svc .card p{color:var(--mut);font-size:.9rem}
+.ico{font-size:1.5rem;margin-bottom:6px}
+.two{display:grid;gap:14px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.list{list-style:none}.list li{padding:8px 0;border-bottom:1px dashed var(--line)}.list li:last-child{border:0}
+.list li:before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+.photo{width:100%;height:220px;object-fit:cover;border-radius:var(--r);background:#1b2937}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:.88rem}
+footer a{color:var(--txt)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(15,23,32,.97);border-top:1px solid var(--line)}
+.sticky .btn{flex:1}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Carrosserie Guillet">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#c63d1b"/></linearGradient></defs>
+      <rect width="48" height="48" rx="12" fill="url(#g)"/>
+      <path d="M8 30l4-8c1-2 2.5-3 5-3h14c2.5 0 4 1 5 3l4 8v5H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="15" cy="35" r="3.2" fill="#fff"/><circle cx="33" cy="35" r="3.2" fill="#fff"/>
+      <text x="24" y="16" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#fff">CG</text>
+    </svg>
+    <div><b>CARROSSERIE GUILLET</b><small>Rennes</small></div>
+  </a>
+  <a class="btn b-call" href="tel:+33299542654">📞 02 99 54 26 54</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="tag">Carrossier à Rennes · 11 Rue des Maréchales</span>
+  <h1>Votre carrosserie réparée,<br><span>votre devis estimé en 30 s.</span></h1>
+  <p>Rayure, choc, pare-chocs, peinture ou sinistre : obtenez une fourchette de prix immédiate et envoyez votre demande à l'atelier en un clic.</p>
+  <div class="cta">
+    <a class="btn b-call" href="tel:+33299542654">📞 Appeler l'atelier</a>
+    <a class="btn b-wa" id="waTop" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn b-ghost" href="#devis">⚡ Estimer ma réparation</a>
+  </div>
+  <div class="trust"><span>Devis gratuit</span><span>Réponse rapide</span><span>Rennes &amp; alentours</span></div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express</h2>
+  <p class="sub">4 questions, une estimation instantanée. Confirmée par l'atelier après vérification (photos ou passage).</p>
+  <div class="calc">
+    <form class="card" id="f" novalidate>
+      <div class="step"><span class="lbl"><i>1</i>Type d'intervention</span>
+        <div class="opts c3" id="svcOpts"></div>
+      </div>
+      <div class="step"><span class="lbl"><i>2</i>Type de véhicule</span>
+        <div class="opts c3" id="vehOpts"></div>
+      </div>
+      <div class="step"><span class="lbl"><i>3</i>Gravité des dégâts</span>
+        <div class="opts c3" id="sevOpts"></div>
+      </div>
+      <div class="step"><span class="lbl"><i>4</i>Nombre d'éléments touchés <small style="color:var(--mut);font-weight:400">(portière, aile, capot…)</small></span>
+        <div class="qty"><button type="button" id="minus" aria-label="Moins">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Plus">+</button></div>
+      </div>
+      <div class="step"><span class="lbl"><i>5</i>Délai souhaité</span>
+        <div class="opts c3" id="urgOpts"></div>
+      </div>
+      <div class="step"><span class="lbl"><i>6</i>Vos coordonnées</span>
+        <div class="grid2">
+          <div><input type="text" id="name" placeholder="Nom *" autocomplete="name"><div class="errmsg" id="eName"></div></div>
+          <div><input type="tel" id="tel" placeholder="Téléphone *" autocomplete="tel"><div class="errmsg" id="eTel"></div></div>
+        </div>
+        <input type="text" id="car" placeholder="Marque / modèle (ex : Peugeot 208)" style="margin-top:6px">
+        <textarea id="msg" rows="2" placeholder="Précisions (facultatif)" style="margin-top:10px"></textarea>
+      </div>
+    </form>
+
+    <aside class="card res" aria-live="polite">
+      <div class="note">ESTIMATION INDICATIVE TTC</div>
+      <div class="price" id="price">—</div>
+      <ul class="recap" id="recap"></ul>
+      <p class="note">Fourchette indicative hors pièces spécifiques. Prix définitif après expertise gratuite à l'atelier.</p>
+      <button class="btn b-wa" id="sendWa" type="button">💬 Envoyer ma demande sur WhatsApp</button>
+      <button class="btn b-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+      <a class="btn b-call" href="tel:+33299542654">📞 Appeler : 02 99 54 26 54</a>
+      <div class="ok" id="ok">✅ Votre demande est prête : il ne reste qu'à valider l'envoi dans WhatsApp ou votre messagerie.</div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Tous travaux de carrosserie et peinture, toutes marques.</p>
+  <div class="svc">
+    <div class="card"><div class="ico">🔧</div><h3>Réparation après choc</h3><p>Redressage, remplacement d'éléments, alignement.</p></div>
+    <div class="card"><div class="ico">🎨</div><h3>Peinture</h3><p>Retouche, élément complet, raccord teinte constructeur.</p></div>
+    <div class="card"><div class="ico">🚗</div><h3>Pare-chocs</h3><p>Réparation plastique ou remplacement, avant / arrière.</p></div>
+    <div class="card"><div class="ico">✨</div><h3>Rayures &amp; bosses</h3><p>Lustrage, débosselage, petites réparations rapides.</p></div>
+    <div class="card"><div class="ico">🪟</div><h3>Vitrage &amp; optiques</h3><p>Pare-brise, vitres, phares, rétroviseurs.</p></div>
+    <div class="card"><div class="ico">📋</div><h3>Sinistres assurance</h3><p>Accompagnement dans vos démarches avec votre assureur.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div class="card">
+    <h2>Nos engagements</h2>
+    <ul class="list" style="margin-top:10px">
+      <li>Devis gratuit et sans engagement</li>
+      <li>Prix annoncé avant travaux, sans surprise</li>
+      <li>Travail soigné, contrôle qualité avant restitution</li>
+      <li>Réponse rapide à chaque demande</li>
+      <li>Toutes marques, tous modèles</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Zone desservie</h2>
+    <p class="sub" style="margin:6px 0 12px">Atelier au <b style="color:var(--txt)">11 Rue des Maréchales, 35132 Rennes</b>. Nous accueillons les clients de Rennes et de son agglomération.</p>
+    <img class="photo" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=70" alt="Atelier de carrosserie" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22%3E%3Crect width=%22400%22 height=%22220%22 fill=%22%231b2937%22/%3E%3Ctext x=%22200%22 y=%22118%22 text-anchor=%22middle%22 fill=%22%239fb0c3%22 font-family=%22sans-serif%22 font-size=%2218%22%3ECarrosserie Guillet %E2%80%94 Rennes%3C/text%3E%3C/svg%3E'">
+    <a class="btn b-ghost" style="margin-top:12px;width:100%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=11+Rue+des+Mar%C3%A9chales+35132+Rennes">📍 Itinéraire</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--txt)">Carrosserie Guillet</b> — 11 Rue des Maréchales, 35132 Rennes</p>
+  <p>📞 <a href="tel:+33299542654">02 99 54 26 54</a> · ✉️ <a href="mailto:carrosserie.guillet@auto-reparation.com">carrosserie.guillet@auto-reparation.com</a></p>
+  <p class="note" style="margin-top:8px">Maquette de démonstration — estimations indicatives à valider par l'atelier.</p>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn b-call" href="tel:+33299542654">📞 Appeler</a>
+  <a class="btn b-wa" id="waBar" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn b-ghost" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const PHONE="33299542654",EMAIL="carrosserie.guillet@auto-reparation.com";
+const SVC=[["rayure","Rayure / retouche",90,250],["bosse","Bosse / débosselage",120,350],["parechoc","Pare-chocs",220,650],["peinture","Peinture élément",250,550],["choc","Choc important",600,2200],["vitrage","Vitrage / optique",150,600]];
+const VEH=[["citadine","Citadine",1],["berline","Berline / break",1.12],["suv","SUV / utilitaire",1.25]];
+const SEV=[["leger","Léger",.8],["moyen","Moyen",1],["fort","Important",1.45]];
+const URG=[["normal","Sous 1-2 sem.",1],["rapide","Sous 72 h",1.1],["urgent","Urgent",1.2]];
+const $=id=>document.getElementById(id);let qty=1;
+function opts(el,name,arr,def){$(el).innerHTML=arr.map(a=>`<label class="opt"><input type="radio" name="${name}" value="${a[0]}"${a[0]===def?" checked":""}><span>${a[1]}</span></label>`).join("")}
+opts("svcOpts","svc",SVC,"rayure");opts("vehOpts","veh",VEH,"citadine");opts("sevOpts","sev",SEV,"moyen");opts("urgOpts","urg",URG,"normal");
+const get=(n,arr)=>arr.find(a=>a[0]===document.querySelector(`input[name=${n}]:checked`).value);
+const r10=n=>Math.round(n/10)*10, fmt=n=>n.toLocaleString("fr-FR")+" €";
+function calc(){
+  const s=get("svc",SVC),v=get("veh",VEH),g=get("sev",SEV),u=get("urg",URG);
+  const qf=1+(qty-1)*.75, m=v[2]*g[2]*u[2]*qf;
+  const lo=r10(s[2]*m),hi=r10(s[3]*m);
+  return{s,v,g,u,lo,hi};
+}
+function render(){
+  const c=calc();$("qty").textContent=qty;
+  $("price").textContent=fmt(c.lo)+" – "+fmt(c.hi);
+  $("recap").innerHTML=[["Intervention",c.s[1]],["Véhicule",c.v[1]],["Gravité",c.g[1]],["Éléments",qty],["Délai",c.u[1]]].map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join("");
+  $("ok").style.display="none";
+}
+$("f").addEventListener("change",render);
+$("minus").onclick=()=>{if(qty>1){qty--;render()}};
+$("plus").onclick=()=>{if(qty<8){qty++;render()}};
+function validate(){
+  let ok=true;const n=$("name"),t=$("tel"),tv=t.value.replace(/[\s.\-()]/g,"");
+  if(n.value.trim().length<2){n.classList.add("err");$("eName").textContent="Indiquez votre nom";ok=false}else{n.classList.remove("err");$("eName").textContent=""}
+  if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tv)&&!/^\+\d{9,15}$/.test(tv)){t.classList.add("err");$("eTel").textContent="Numéro invalide (ex : 06 12 34 56 78)";ok=false}else{t.classList.remove("err");$("eTel").textContent=""}
+  if(!ok)(document.querySelector(".err")).focus();
+  return ok;
+}
+["name","tel"].forEach(i=>$(i).addEventListener("input",()=>{$(i).classList.remove("err")}));
+function message(){
+  const c=calc(),car=$("car").value.trim(),m=$("msg").value.trim();
+  return `Bonjour Carrosserie Guillet, je souhaite un devis :
+• Intervention : ${c.s[1]}
+• Véhicule : ${c.v[1]}${car?" ("+car+")":""}
+• Gravité : ${c.g[1]} — ${qty} élément(s)
+• Délai : ${c.u[1]}
+• Estimation en ligne : ${fmt(c.lo)} – ${fmt(c.hi)}
+${m?"• Précisions : "+m+"\n":""}
+Nom : ${$("name").value.trim()}
+Tél : ${$("tel").value.trim()}
+Je peux envoyer des photos des dégâts.`;
+}
+function done(){$("ok").style.display="block"}
+$("sendWa").onclick=()=>{if(!validate())return;window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message()),"_blank");done()};
+$("sendMail").onclick=()=>{if(!validate())return;location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de devis carrosserie — "+$("name").value.trim())+"&body="+encodeURIComponent(message());done()};
+const waHello="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Bonjour Carrosserie Guillet, je souhaite un renseignement pour une réparation de carrosserie.");
+$("waTop").href=waHello;$("waBar").href=waHello;
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-guillet-7f9b)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

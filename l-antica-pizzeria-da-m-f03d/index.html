@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’Antica Pizzeria Da Michele — Bruxelles | Réservation</title>
+<meta name="description" content="L’Antica Pizzeria Da Michele à Bruxelles, Rue Antoine Dansaert 53. Réservez votre table ou demandez un devis groupe / événement en ligne.">
+<style>
+:root{--brown:#7a6347;--dark:#2b2118;--cream:#faf6ef;--red:#b3261e;--green:#2f6b3a;--grey:#69727d;--line:#e6dccd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--dark);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;line-height:1.1}
+.brand small{display:block;font-size:.72rem;color:var(--grey);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#951f18}
+.btn-ghost{background:#fff;color:var(--dark);border:1px solid var(--line)}
+.btn-green{background:#25d366;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#3a2c1f}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:36px;padding-top:60px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:20px;font-size:.78rem;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin-bottom:10px}
+.hero p{max-width:560px;opacity:.92;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:48px 0}
+h2{font-family:Georgia,serif;font-size:1.7rem;margin-bottom:6px}
+.sub{color:var(--grey);margin-bottom:24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:1.05rem;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.card h3 span{color:var(--red);white-space:nowrap;font-size:.9rem}
+.card p{color:var(--grey);font-size:.9rem}
+.note{font-size:.8rem;color:var(--grey);margin-top:12px}
+/* booking */
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:860px){.book{grid-template-columns:1.4fr 1fr}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tab{padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--cream);cursor:pointer;font-weight:600;font-family:inherit;font-size:.95rem;color:var(--dark)}
+.tab.on{border-color:var(--red);background:#fff;color:var(--red)}
+.f{margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6cbb9;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--dark)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brown);border-color:transparent}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border:1px solid #d6cbb9;border-radius:20px;background:#fff;cursor:pointer;font-size:.9rem;font-family:inherit;color:var(--dark)}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1px solid #d6cbb9;background:#fff;font-size:1.3rem;cursor:pointer}
+.stepper input{width:80px;text-align:center;font-weight:700}
+.err{color:var(--red);font-size:.8rem;margin-top:4px;display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad select{border-color:var(--red)}
+.recap{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:76px;align-self:start}
+.recap h3{font-family:Georgia,serif;margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;margin-bottom:14px}
+.recap dt{color:var(--grey)}.recap dd{font-weight:600;text-align:right}
+.recap .actions{display:grid;gap:8px}
+.ok{display:none;background:#e9f5ec;border:1px solid #b9dcc1;color:var(--green);padding:12px;border-radius:10px;font-size:.9rem;margin-top:10px}
+.hide{display:none!important}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer{background:var(--dark);color:#d9cfc0;padding:30px 0;font-size:.88rem}
+footer a{color:#fff}
+.mobilebar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line);z-index:20}
+.mobilebar .btn{flex:1;padding:12px 8px}
+@media(min-width:860px){.mobilebar{display:none}}
+body{padding-bottom:70px}@media(min-width:860px){body{padding-bottom:0}}
+@media(max-width:520px){.hidem{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" class="brand">
+    <img src="https://www.micheleintheworld.com/wp-content/uploads/2024/02/logo-pizzeria-michele.png" alt="Logo L’Antica Pizzeria Da Michele" onerror="this.replaceWith(document.getElementById('svglogo').content.cloneNode(true))">
+    <b>L’Antica Pizzeria<br>Da Michele<small>Bruxelles · dal 1870</small></b>
+  </a>
+  <a href="#reserver" class="btn btn-red">Réserver</a>
+</div></header>
+<template id="svglogo"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Da Michele"><circle cx="24" cy="24" r="22" fill="#b3261e"/><circle cx="24" cy="24" r="17" fill="#f4d58d"/><circle cx="17" cy="19" r="3" fill="#b3261e"/><circle cx="30" cy="20" r="3" fill="#b3261e"/><circle cx="24" cy="31" r="3" fill="#b3261e"/><path d="M27 13c3 0 5 2 5 4" stroke="#2f6b3a" stroke-width="2.5" fill="none"/><text x="24" y="28" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="700" fill="#2b2118">DM</text></svg></template>
+
+<section class="hero" style="padding:0">
+  <img src="https://www.micheleintheworld.com/wp-content/uploads/2024/12/Brussels-1.jpg" alt="Salle de L’Antica Pizzeria Da Michele Bruxelles" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1600&q=80';">
+  <div class="wrap">
+    <span class="tag">📍 Rue Antoine Dansaert 53 · Bruxelles</span>
+    <h1>La vraie pizza napolitaine de Da Michele, au cœur de Bruxelles</h1>
+    <p>Margherita et Marinara comme à la maison mère de Naples. Réservez votre table ou demandez un devis groupe / événement en 1 minute — sans commission de plateforme.</p>
+    <div class="cta">
+      <a href="#reserver" class="btn btn-red">Réserver une table</a>
+      <a href="#reserver" class="btn btn-ghost" onclick="setMode('devis')">Devis groupe / événement</a>
+    </div>
+  </div>
+</section>
+
+<section id="carte"><div class="wrap">
+  <h2>Nos spécialités</h2>
+  <p class="sub">La tradition de la famille Condurro, à Naples depuis 1870.</p>
+  <div class="grid">
+    <div class="card"><h3>Margherita <span>Prix en salle</span></h3><p>Tomate San Marzano, fior di latte, basilic, huile d’olive. L’iconique.</p></div>
+    <div class="card"><h3>Marinara <span>Prix en salle</span></h3><p>Tomate, ail, origan, huile d’olive. La plus ancienne de Naples.</p></div>
+    <div class="card"><h3>Pizzas de la maison <span>Prix en salle</span></h3><p>Les autres recettes de la carte de Bruxelles, pâte maison longue fermentation.</p></div>
+    <div class="card"><h3>Bar & desserts <span>Prix en salle</span></h3><p>Boissons au bar, desserts italiens, terrasse avant et petite terrasse arrière.</p></div>
+  </div>
+  <h2 style="margin-top:36px">Formules groupes & événements</h2>
+  <p class="sub">Anniversaires, repas d’équipe, privatisation partielle : tarif personnalisé.</p>
+  <div class="grid">
+    <div class="card"><h3>Menu groupe <span>Sur devis</span></h3><p>Dès 10 personnes : pizzas à partager, boissons, dessert.</p></div>
+    <div class="card"><h3>Repas d’entreprise <span>Sur devis</span></h3><p>Déjeuner ou soirée d’équipe, facture pro.</p></div>
+    <div class="card"><h3>Anniversaire / fête <span>Sur devis</span></h3><p>Table réservée, gâteau ou dessert sur demande.</p></div>
+  </div>
+  <p class="note">Les prix des pizzas sont affichés sur place ; les formules groupes sont chiffrées après votre demande.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Réserver / Demander un devis</h2>
+  <p class="sub">Remplissez le formulaire, vérifiez le récapitulatif et envoyez directement votre demande au restaurant.</p>
+  <div class="book">
+    <form id="form" novalidate>
+      <div class="tabs">
+        <button type="button" class="tab on" data-mode="table">🍕 Table</button>
+        <button type="button" class="tab" data-mode="devis">🎉 Groupe / événement</button>
+      </div>
+      <div class="f devis-only hide" id="f-formule"><label for="formule">Prestation</label>
+        <select id="formule"><option value="">— Choisir —</option><option>Menu groupe</option><option>Repas d’entreprise</option><option>Anniversaire / fête</option><option>Autre demande</option></select>
+        <div class="err">Choisissez une prestation.</div></div>
+      <div class="row">
+        <div class="f" id="f-date"><label for="date">Date</label><input type="date" id="date"><div class="err">Choisissez une date à venir.</div></div>
+        <div class="f" id="f-pers"><label for="pers">Convives</label>
+          <div class="stepper"><button type="button" data-d="-1" aria-label="moins">−</button><input id="pers" type="number" inputmode="numeric" min="1" max="120" value="2"><button type="button" data-d="1" aria-label="plus">+</button></div>
+          <div class="err" id="persErr">Nombre invalide.</div></div>
+      </div>
+      <div class="f" id="f-slot"><label>Créneau</label>
+        <div class="chips" id="slots"></div>
+        <div class="err">Choisissez un créneau.</div></div>
+      <div class="row">
+        <div class="f" id="f-nom"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="err">Indiquez votre nom.</div></div>
+        <div class="f" id="f-tel"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="+32 4xx xx xx xx"><div class="err">Numéro invalide.</div></div>
+      </div>
+      <div class="f" id="f-mail"><label for="mail">Email (facultatif)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.be"><div class="err">Email invalide.</div></div>
+      <div class="f"><label for="msg">Remarque (allergies, terrasse, poussette…)</label><textarea id="msg" rows="3" placeholder="Facultatif"></textarea></div>
+      <button type="submit" class="btn btn-red" style="width:100%">Vérifier et envoyer</button>
+    </form>
+    <aside class="recap" id="recap">
+      <h3>Récapitulatif</h3>
+      <dl>
+        <dt>Type</dt><dd id="r-type">Table</dd>
+        <dt class="devis-only hide">Prestation</dt><dd class="devis-only hide" id="r-form">—</dd>
+        <dt>Date</dt><dd id="r-date">—</dd>
+        <dt>Créneau</dt><dd id="r-slot">—</dd>
+        <dt>Convives</dt><dd id="r-pers">2</dd>
+        <dt>Nom</dt><dd id="r-nom">—</dd>
+        <dt>Téléphone</dt><dd id="r-tel">—</dd>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-red" id="sendMail" href="#" aria-disabled="true">✉️ Envoyer par email</a>
+        <button type="button" class="btn btn-green" id="sendWa">💬 Partager via WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="copy">📋 Copier le récapitulatif</button>
+      </div>
+      <div class="ok" id="ok"></div>
+      <p class="note">Votre demande est envoyée directement à info@micheleintheworld.com. Le restaurant vous confirme la réservation.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="infos"><div class="wrap">
+  <h2>Infos pratiques</h2>
+  <div class="info" style="margin-top:18px">
+    <div class="card"><h3>Adresse</h3><p>Rue Antoine Dansaert 53<br>1000 Bruxelles</p><p style="margin-top:10px"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Antica+Pizzeria+Da+Michele+Rue+Antoine+Dansaert+53+1000+Bruxelles">Itinéraire</a></p></div>
+    <div class="card"><h3>Horaires</h3><p>Midi & soir — horaires à jour et jours de fermeture sur la fiche Google du restaurant.</p><p style="margin-top:10px"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Antica+Pizzeria+Da+Michele+Bruxelles">Voir les horaires</a></p></div>
+    <div class="card"><h3>Contact</h3><p><a href="mailto:info@micheleintheworld.com">info@micheleintheworld.com</a></p><p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/pizzeriadamicheleintheworld">Instagram</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.facebook.com/Micheleintheworld">Facebook</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>L’Antica Pizzeria Da Michele — Bruxelles</b> · Rue Antoine Dansaert 53, 1000 Bruxelles · <a href="mailto:info@micheleintheworld.com">info@micheleintheworld.com</a></p>
+  <p style="margin-top:6px;opacity:.7">© <span id="y"></span> L’Antica Pizzeria Da Michele · <a href="https://www.micheleintheworld.com/brussels/" target="_blank" rel="noopener">micheleintheworld.com</a></p>
+</div></footer>
+
+<div class="mobilebar">
+  <a href="#reserver" class="btn btn-red">Réserver</a>
+  <a href="mailto:info@micheleintheworld.com" class="btn btn-ghost">✉️ Email</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Antica+Pizzeria+Da+Michele+Rue+Antoine+Dansaert+53+1000+Bruxelles" target="_blank" rel="noopener" class="btn btn-ghost">📍 Plan</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMAIL='info@micheleintheworld.com';
+const S={mode:'table',slot:''};
+const SLOTS={table:['12:00','12:30','13:00','13:30','19:00','19:30','20:00','20:30','21:00','21:30'],devis:['Midi','Soir']};
+$('y').textContent=new Date().getFullYear();
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('date').min=iso(today);
+const maxD=new Date(today);maxD.setMonth(maxD.getMonth()+6);$('date').max=iso(maxD);
+
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';
+  const isToday=$('date').value===iso(new Date());
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+  SLOTS[S.mode].forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+    if(S.mode==='table'&&isToday){const[h,m]=t.split(':').map(Number);if(h*60+m<nowMin+30)b.disabled=true;}
+    if(S.slot===t&&!b.disabled)b.classList.add('on');
+    if(S.slot===t&&b.disabled)S.slot='';
+    b.onclick=()=>{S.slot=t;renderSlots();$('f-slot').classList.remove('bad');update();};
+    box.appendChild(b);
+  });
+}
+function setMode(m){
+  S.mode=m;S.slot='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===m));
+  document.querySelectorAll('.devis-only').forEach(e=>e.classList.toggle('hide',m!=='devis'));
+  const p=$('pers');
+  if(m==='devis'&&+p.value<10)p.value=10;
+  if(m==='table'&&+p.value>12)p.value=4;
+  renderSlots();update();
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.mode));
+document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{
+  const p=$('pers');let v=(parseInt(p.value)||0)+ +b.dataset.d;
+  const[mn,mx]=S.mode==='table'?[1,12]:[10,120];
+  p.value=Math.min(mx,Math.max(mn,v));update();
+});
+['date','pers','nom','tel','mail','msg','formule'].forEach(id=>$(id).addEventListener('input',()=>{$(id).closest('.f')?.classList.remove('bad');if(id==='date')renderSlots();update();}));
+
+const fmtDate=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'—';
+function data(){return{type:S.mode==='table'?'Réservation de table':'Demande de devis groupe / événement',formule:$('formule').value,date:$('date').value,slot:S.slot,pers:parseInt($('pers').value)||0,nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),msg:$('msg').value.trim()};}
+function update(){
+  const d=data();
+  $('r-type').textContent=S.mode==='table'?'Table':'Groupe / événement';
+  $('r-form').textContent=d.formule||'—';
+  $('r-date').textContent=fmtDate(d.date);
+  $('r-slot').textContent=d.slot||'—';
+  $('r-pers').textContent=d.pers||'—';
+  $('r-nom').textContent=d.nom||'—';
+  $('r-tel').textContent=d.tel||'—';
+  $('ok').style.display='none';
+}
+function validate(){
+  const d=data();let ok=true;
+  const bad=(id,c)=>{$(id).classList.toggle('bad',c);if(c)ok=false;};
+  bad('f-formule',S.mode==='devis'&&!d.formule);
+  bad('f-date',!d.date||d.date<iso(today)||d.date>$('date').max);
+  const[mn,mx]=S.mode==='table'?[1,12]:[10,120];
+  $('persErr').textContent=S.mode==='table'?'Table : 1 à 12 personnes (au-delà, choisissez « Groupe »).':'Groupe : 10 à 120 personnes.';
+  bad('f-pers',!(d.pers>=mn&&d.pers<=mx));
+  bad('f-slot',!d.slot);
+  bad('f-nom',d.nom.length<2);
+  bad('f-tel',d.tel.replace(/[^\d]/g,'').length<8);
+  bad('f-mail',!!d.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail));
+  if(!ok){const f=document.querySelector('.f.bad');f&&f.scrollIntoView({behavior:'smooth',block:'center'});}
+  return ok;
+}
+function text(){
+  const d=data();
+  return [`Bonjour, ${d.type} — L’Antica Pizzeria Da Michele Bruxelles`,
+    S.mode==='devis'?`Prestation : ${d.formule}`:null,
+    `Date : ${fmtDate(d.date)}`,`Créneau : ${d.slot}`,`Convives : ${d.pers}`,
+    `Nom : ${d.nom}`,`Téléphone : ${d.tel}`,d.mail?`Email : ${d.mail}`:null,
+    d.msg?`Remarque : ${d.msg}`:null,'Merci de me confirmer la disponibilité.'].filter(Boolean).join('\n');
+}
+function done(msg){const o=$('ok');o.textContent=msg;o.style.display='block';}
+$('form').onsubmit=e=>{e.preventDefault();if(validate()){update();done('✅ Tout est correct ! Choisissez comment envoyer votre demande ci-dessous.');$('recap').scrollIntoView({behavior:'smooth',block:'start'});}};
+$('sendMail').onclick=e=>{
+  e.preventDefault();if(!validate())return;
+  const subj=(S.mode==='table'?'Réservation':'Devis groupe')+' — '+fmtDate(data().date)+' — '+data().pers+' pers.';
+  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text());
+  done('✉️ Votre application email s’ouvre avec la demande pré-remplie. Il ne reste qu’à appuyer sur « Envoyer ».');
+};
+$('sendWa').onclick=()=>{
+  if(!validate())return;
+  window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank','noopener');
+  done('💬 WhatsApp s’ouvre avec votre demande pré-remplie (numéro WhatsApp du restaurant à brancher dès qu’il est communiqué).');
+};
+$('copy').onclick=async()=>{
+  if(!validate())return;
+  try{await navigator.clipboard.writeText(text());done('📋 Récapitulatif copié dans le presse-papiers.');}
+  catch(_){prompt('Copiez votre récapitulatif :',text());}
+};
+renderSlots();update();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(l-antica-pizzeria-da-m-f03d)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

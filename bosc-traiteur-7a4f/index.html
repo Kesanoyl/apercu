@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOSC Traiteur — Traiteur à Nîmes | Réservation & devis en ligne</title>
+<meta name="description" content="BOSC Traiteur, 5 Rue des Halles à Nîmes. Formules traiteur, plateaux, buffets et événements. Demandez votre réservation ou devis en ligne.">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2b2118;--muted:#76685a;--brand:#7a2e1f;--brand2:#a8432c;--gold:#c9a24a;--line:#e8dfd2;--ok:#2f7d4f;--err:#b3261e;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.12em;color:var(--brand)}
+.logo small{display:block;font-size:.68rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+.nav nav a{margin-left:18px;text-decoration:none;font-size:.92rem;color:var(--muted)}
+.nav nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{background:var(--brand2)}
+.btn-o{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-wa{background:#1f9d55;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#3a2318}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,8,.25),rgba(30,15,8,.8))}
+.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:44px}
+.hero p.k{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;margin:8px 0 12px}
+.hero p.s{max-width:560px;opacity:.92;margin-bottom:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:56px 0}
+.t{text-align:center;margin-bottom:30px}
+.t h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--brand)}
+.t p{color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;height:160px;object-fit:cover;display:block;background:#e9dccb}
+.card .in{padding:16px 18px 18px}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.card p{color:var(--muted);font-size:.93rem}
+.price{display:inline-block;margin-top:10px;font-weight:700;color:var(--brand)}
+.card .btn{margin-top:12px;padding:9px 14px;font-size:.9rem;width:100%}
+.note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:14px}
+#resa{background:#f3ebde}
+.form{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--brand)}
+.step h3{font-size:1.25rem;margin-bottom:4px}
+.step .hint{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.opt b{display:block}.opt small{color:var(--muted)}
+.opt.sel{border-color:var(--brand);background:#fbf1ec;box-shadow:0 0 0 2px rgba(122,46,31,.15)}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+.bad{border-color:var(--err)!important}
+.err{color:var(--err);font-size:.85rem;margin-top:10px;min-height:1.2em}
+.row{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}
+.counter{display:flex;align-items:center;gap:10px}
+.counter button{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer;color:var(--brand)}
+.counter input{text-align:center;font-weight:700;max-width:110px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots .opt{padding:10px 14px;text-align:center}
+.act{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
+.act .btn{flex:1}
+.recap{background:#faf6ef;border:1px dashed var(--gold);border-radius:12px;padding:14px 16px;font-size:.95rem}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.recap div:last-child{border:0}
+.recap span{color:var(--muted)}.recap b{text-align:right}
+.est{margin-top:12px;font-size:1.05rem;color:var(--brand);font-weight:700;text-align:center}
+.send{display:grid;gap:10px;margin-top:16px}
+.done{text-align:center;padding:20px 6px}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e6f3ea;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 12px}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.info .card{padding:20px}
+.info h3{color:var(--brand);margin-bottom:8px}
+.cbtns{display:grid;gap:10px;margin-top:12px}
+footer{background:#2b2118;color:#d9cbb8;padding:28px 0 90px;font-size:.88rem;text-align:center}
+footer a{color:var(--gold)}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:none;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.bar .btn{padding:11px 6px;font-size:.88rem}
+@media(max-width:720px){.nav nav{display:none}.bar{display:grid}.row{grid-template-columns:1fr}.hero{min-height:480px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="logo" aria-label="BOSC Traiteur">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#7a2e1f"/>
+      <circle cx="24" cy="24" r="19.5" fill="none" stroke="#c9a24a" stroke-width="1"/>
+      <path d="M12 29h24a12 12 0 0 0-24 0z" fill="#c9a24a"/>
+      <rect x="10" y="30" width="28" height="2.4" rx="1.2" fill="#c9a24a"/>
+      <circle cx="24" cy="15.5" r="1.8" fill="#c9a24a"/>
+      <text x="24" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#fff" letter-spacing="1.5">BOSC</text>
+    </svg>
+    <span><b>BOSC</b><small>Traiteur · Nîmes</small></span>
+  </a>
+  <nav><a href="#formules">Formules</a><a href="#resa">Réserver / Devis</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="Buffet traiteur" onerror="this.remove()">
+  <div class="wrap">
+    <p class="k">Maison BOSC · Le goût de Nîmes</p>
+    <h1>Traiteur à Nîmes,<br>au cœur des Halles</h1>
+    <p class="s">Plats cuisinés, buffets, plateaux et repas d'événements préparés avec des produits du marché. Réservez ou demandez votre devis en 1 minute.</p>
+    <div class="cta"><a href="#resa" class="btn btn-p">Réserver / Demander un devis</a><a href="tel:+33466676581" class="btn btn-o">📞 04 66 67 65 81</a></div>
+  </div>
+</section>
+
+<section id="formules"><div class="wrap">
+  <div class="t"><h2>Nos formules traiteur</h2><p>Du repas de famille au grand événement</p></div>
+  <div class="grid" id="cards"></div>
+  <p class="note">Tarifs indicatifs donnés à titre d'exemple pour la démo — prix définitifs confirmés par la Maison BOSC selon le menu choisi.</p>
+</div></section>
+
+<section id="resa"><div class="wrap">
+  <div class="t"><h2>Réservation & demande de devis</h2><p>4 étapes rapides · réponse directe de l'équipe</p></div>
+  <div class="form">
+    <div class="steps" id="steps"><span></span><span></span><span></span><span></span></div>
+
+    <div class="step" data-s="0">
+      <h3>1. Quelle prestation ?</h3><p class="hint">Choisissez une formule</p>
+      <div class="opts" id="fOpts"></div>
+      <div class="err" id="e0"></div>
+    </div>
+
+    <div class="step" data-s="1" hidden>
+      <h3>2. Date & nombre de convives</h3><p class="hint" id="h1"></p>
+      <div class="row">
+        <div><label for="date">Date souhaitée</label><input type="date" id="date"></div>
+        <div><label for="nb">Nombre de convives</label>
+          <div class="counter"><button type="button" data-d="-1" aria-label="Moins">−</button><input type="number" id="nb" inputmode="numeric" min="1"><button type="button" data-d="1" aria-label="Plus">+</button></div>
+        </div>
+      </div>
+      <label>Créneau</label>
+      <div class="slots" id="slots"></div>
+      <div class="err" id="e1"></div>
+    </div>
+
+    <div class="step" data-s="2" hidden>
+      <h3>3. Vos coordonnées</h3><p class="hint">Pour vous confirmer la réservation</p>
+      <label for="nom">Nom et prénom *</label><input id="nom" autocomplete="name" placeholder="Ex : Marie Dupont">
+      <div class="row">
+        <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="mail">Email (facultatif)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+      </div>
+      <label for="msg">Précisions (allergies, lieu, livraison…)</label><textarea id="msg" rows="3" placeholder="Ex : 2 végétariens, livraison à Nîmes centre"></textarea>
+      <div class="err" id="e2"></div>
+    </div>
+
+    <div class="step" data-s="3" hidden>
+      <h3>4. Récapitulatif</h3><p class="hint">Vérifiez puis envoyez votre demande</p>
+      <div class="recap" id="recap"></div>
+      <div class="est" id="est"></div>
+      <div class="send">
+        <a class="btn btn-wa" id="sWa" target="_blank" rel="noopener">💬 Envoyer par WhatsApp</a>
+        <a class="btn btn-p" id="sMail">✉️ Envoyer par email</a>
+        <a class="btn btn-o" href="tel:+33466676581">📞 Confirmer par téléphone</a>
+      </div>
+    </div>
+
+    <div class="step done" data-s="4" hidden>
+      <div class="ic">✓</div>
+      <h3>Demande prête à être envoyée</h3>
+      <p class="hint" style="margin-top:6px">Une fois votre message envoyé, la Maison BOSC vous recontacte pour confirmer. Vous pouvez aussi appeler le 04 66 67 65 81.</p>
+      <button class="btn btn-o" id="again" type="button">Nouvelle demande</button>
+    </div>
+
+    <div class="act" id="act">
+      <button class="btn btn-o" id="prev" type="button">← Retour</button>
+      <button class="btn btn-p" id="next" type="button">Continuer →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="t"><h2>Nous trouver</h2><p>Maison BOSC — le goût de Nîmes</p></div>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>5 Rue des Halles<br>30033 Nîmes</p>
+      <div class="cbtns"><a class="btn btn-o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BOSC+Traiteur+5+Rue+des+Halles+Nimes">Itinéraire</a></div></div>
+    <div class="card"><h3>🕒 Horaires</h3><p>Aux horaires d'ouverture des Halles de Nîmes.<br>Horaires exacts et commandes : appelez-nous.</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:.85rem">Événements : demandes conseillées 7 jours à l'avance.</p></div>
+    <div class="card"><h3>📞 Contact</h3>
+      <div class="cbtns">
+        <a class="btn btn-p" href="tel:+33466676581">Appeler 04 66 67 65 81</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="tel:+33466676581">WhatsApp</a>
+        <a class="btn btn-o" href="mailto:maison-bosc@orange.fr">maison-bosc@orange.fr</a>
+        <a class="btn btn-o" target="_blank" rel="noopener" href="https://www.facebook.com/MaisonBOSClegoutdeNIMES/">Facebook</a>
+      </div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>BOSC Traiteur</b> · 5 Rue des Halles, 30033 Nîmes · <a href="tel:+33466676581">04 66 67 65 81</a> · <a href="mailto:maison-bosc@orange.fr">maison-bosc@orange.fr</a></p>
+  <p style="margin-top:6px;opacity:.7">© <span id="y"></span> Maison BOSC — Démo de site</p>
+</div></footer>
+
+<div class="bar">
+  <a class="btn btn-o" href="tel:+33466676581">📞 Appel</a>
+  <a class="btn btn-wa" target="_blank" rel="noopener" href="tel:+33466676581">WhatsApp</a>
+  <a class="btn btn-p" href="#resa">Réserver</a>
+</div>
+
+<script>
+const PHONE="33466676581",MAIL="maison-bosc@orange.fr";
+const F=[
+ {id:"plat",n:"Plats cuisinés à emporter",d:"Plats du jour et spécialités nîmoises, à retirer aux Halles.",p:"dès 9 € / pers.",u:9,min:1,max:30,def:2,slots:["11h00","11h30","12h00","12h30","17h30","18h30"],img:"photo-1504674900247-0877df9cc836"},
+ {id:"plateau",n:"Plateaux repas",d:"Entrée, plat, dessert. Idéal bureaux & réunions.",p:"dès 18 € / pers.",u:18,min:4,max:80,def:8,slots:["11h30","12h00","12h30","13h00"],img:"photo-1547573854-74d2a71d0826"},
+ {id:"buffet",n:"Buffet & apéritif dînatoire",d:"Pièces salées et sucrées, verrines, charcuteries.",p:"dès 25 € / pers.",u:25,min:10,max:200,def:20,slots:["Midi","Après-midi","Soirée"],img:"photo-1555244162-803834f70033"},
+ {id:"event",n:"Mariage & événement",d:"Menu sur mesure, service et livraison possibles.",p:"Sur devis",u:0,min:20,max:500,def:50,slots:["Midi","Soirée","Journée complète"],img:"photo-1414235077428-338989a2e8c0"}
+];
+const $=id=>document.getElementById(id);
+const S={step:0,f:null,date:"",nb:0,slot:""};
+const fb="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 2%22%3E%3Crect width=%224%22 height=%222%22 fill=%22%23e9dccb%22/%3E%3C/svg%3E'";
+$("cards").innerHTML=F.map(f=>`<div class="card"><img loading="lazy" alt="${f.n}" src="https://images.unsplash.com/${f.img}?auto=format&fit=crop&w=700&q=65" onerror="${fb}"><div class="in"><h3 class="serif">${f.n}</h3><p>${f.d}</p><span class="price">${f.p}</span><button class="btn btn-p" data-pick="${f.id}">Choisir cette formule</button></div></div>`).join("");
+$("fOpts").innerHTML=F.map(f=>`<button type="button" class="opt" data-f="${f.id}"><b>${f.n}</b><small>${f.p} · ${f.min}${f.max?"–"+f.max:""} pers.</small></button>`).join("");
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{pickF(b.dataset.pick);go(1);$("resa").scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>pickF(b.dataset.f));
+function pickF(id){
+  S.f=F.find(x=>x.id===id);
+  document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("sel",b.dataset.f===id));
+  $("e0").textContent="";
+  if(!S.nb||S.nb<S.f.min||S.nb>S.f.max)S.nb=S.f.def;
+  $("nb").value=S.nb;$("nb").min=S.f.min;$("nb").max=S.f.max;
+  if(!S.f.slots.includes(S.slot))S.slot="";
+  $("slots").innerHTML=S.f.slots.map(s=>`<button type="button" class="opt${s===S.slot?" sel":""}" data-sl="${s}">${s}</button>`).join("");
+  document.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{S.slot=b.dataset.sl;document.querySelectorAll("[data-sl]").forEach(x=>x.classList.toggle("sel",x===b));$("e1").textContent=""});
+  $("h1").textContent=`${S.f.n} : de ${S.f.min} à ${S.f.max} convives.`;
+}
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=new Date();$("date").min=iso(today);
+const maxD=new Date();maxD.setFullYear(maxD.getFullYear()+2);$("date").max=iso(maxD);
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
+  if(!S.f)return;let v=(parseInt($("nb").value)||S.f.min)+ +b.dataset.d*(S.f.min>=20?5:1);
+  v=Math.max(S.f.min,Math.min(S.f.max,v));$("nb").value=v;S.nb=v;
+});
+function err(id,msg,el){$(id).textContent=msg;if(el)el.classList.add("bad");return false}
+document.querySelectorAll("input,textarea").forEach(i=>i.addEventListener("input",()=>i.classList.remove("bad")));
+function valid(s){
+  if(s===0)return S.f?true:err("e0","Merci de choisir une formule.");
+  if(s===1){
+    const d=$("date").value,n=parseInt($("nb").value);
+    if(!d)return err("e1","Merci d'indiquer une date.",$("date"));
+    if(d<iso(today))return err("e1","La date ne peut pas être passée.",$("date"));
+    if(d>$("date").max)return err("e1","Date trop lointaine.",$("date"));
+    const days=Math.round((new Date(d)-new Date(iso(today)))/864e5);
+    if(S.f.id==="event"&&days<7)return err("e1","Pour un événement, prévoyez au moins 7 jours. Appelez-nous pour une urgence.",$("date"));
+    if(S.f.id!=="plat"&&days<1)return err("e1","Pour cette formule, commandez au moins la veille.",$("date"));
+    if(new Date(d+"T12:00").getDay()===0&&S.f.id==="plat")return err("e1","Retrait non proposé le dimanche — choisissez une autre date.",$("date"));
+    if(!n||n<S.f.min||n>S.f.max)return err("e1",`Nombre de convives entre ${S.f.min} et ${S.f.max}.`,$("nb"));
+    if(!S.slot)return err("e1","Merci de choisir un créneau.");
+    S.date=d;S.nb=n;$("e1").textContent="";return true;
+  }
+  if(s===2){
+    const nom=$("nom").value.trim(),tel=$("tel").value.replace(/[\s.\-()]/g,""),m=$("mail").value.trim();
+    if(nom.length<2)return err("e2","Merci d'indiquer votre nom.",$("nom"));
+    if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)&&!/^\+\d{8,15}$/.test(tel))return err("e2","Numéro de téléphone invalide.",$("tel"));
+    if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return err("e2","Adresse email invalide.",$("mail"));
+    $("e2").textContent="";return true;
+  }
+  return true;
+}
+function fmtDate(d){return new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function buildMsg(){
+  const L=[`Bonjour BOSC Traiteur,`,`Je souhaite faire une demande de ${S.f.id==="event"?"devis":"réservation"} :`,``,
+  `• Formule : ${S.f.n}`,`• Date : ${fmtDate(S.date)}`,`• Créneau : ${S.slot}`,`• Convives : ${S.nb}`,
+  S.f.u?`• Estimation indicative : ${S.f.u*S.nb} €`:`• Tarif : sur devis`,``,
+  `Nom : ${$("nom").value.trim()}`,`Tél : ${$("tel").value.trim()}`];
+  if($("mail").value.trim())L.push(`Email : ${$("mail").value.trim()}`);
+  if($("msg").value.trim())L.push(`Précisions : ${$("msg").value.trim()}`);
+  L.push(``,`Merci de me confirmer la disponibilité.`);return L.join("\n");
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function recap(){
+  const rows=[["Formule",S.f.n],["Date",fmtDate(S.date)],["Créneau",S.slot],["Convives",S.nb+" pers."],["Nom",$("nom").value.trim()],["Téléphone",$("tel").value.trim()]];
+  if($("mail").value.trim())rows.push(["Email",$("mail").value.trim()]);
+  if($("msg").value.trim())rows.push(["Précisions",$("msg").value.trim()]);
+  $("recap").innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(String(r[1]))}</b></div>`).join("");
+  $("est").textContent=S.f.u?`Estimation indicative : ${S.f.u*S.nb} € TTC`:"Tarif établi sur devis personnalisé";
+  const m=buildMsg();
+  $("sWa").href=`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`;
+  $("sMail").href=`mailto:${MAIL}?subject=${encodeURIComponent("Demande "+S.f.n+" – "+S.date)}&body=${encodeURIComponent(m)}`;
+}
+function go(s){
+  S.step=s;
+  document.querySelectorAll(".step").forEach(e=>e.hidden=+e.dataset.s!==s);
+  document.querySelectorAll("#steps span").forEach((e,i)=>e.classList.toggle("on",i<=Math.min(s,3)));
+  $("prev").style.visibility=s===0?"hidden":"visible";
+  $("act").style.display=s===4?"none":"flex";
+  $("next").style.display=s===3?"none":"";
+  if(s===3)recap();
+}
+$("next").onclick=()=>{if(valid(S.step))go(S.step+1)};
+$("prev").onclick=()=>go(Math.max(0,S.step-1));
+["sWa","sMail"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(()=>go(4),400)));
+$("again").onclick=()=>{S.f=null;S.slot="";S.nb=0;["date","nom","tel","mail","msg"].forEach(i=>$(i).value="");document.querySelectorAll("[data-f]").forEach(b=>b.classList.remove("sel"));$("slots").innerHTML="";go(0)};
+$("y").textContent=today.getFullYear();
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(bosc-traiteur-7a4f)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

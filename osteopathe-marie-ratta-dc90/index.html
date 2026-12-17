@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marie Rattalino – Ostéopathe à Hyères | Prise de RDV en ligne</title>
+<meta name="description" content="Ostéopathe à Hyères : femmes enceintes, nourrissons, enfants, adultes. Réservez en ligne 24h/24 avec confirmation WhatsApp.">
+<style>
+:root{--b:#1a73e8;--b2:#116dff;--sky:#7fccf7;--red:#ff4040;--ink:#14243b;--mut:#5b6b80;--bg:#f5f9ff;--line:#dfe8f5;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.2px}
+.brand small{display:block;font-size:.75rem;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;background:var(--b);color:#fff;transition:background .15s}
+.btn:hover{background:#0f5fd0}
+.btn.ghost{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.btn.wa{background:#25d366}.btn.wa:hover{background:#1eb757}
+.btn:disabled{background:#b8c6da;cursor:not-allowed}
+.hero{background:linear-gradient(160deg,#eaf4ff 0%,#fff 70%);padding:40px 0 34px}
+.hero .wrap{display:grid;gap:26px}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--b);font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;margin:12px 0}
+h1 span{color:var(--b)}
+.hero p{color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.trust{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:.85rem;color:var(--mut)}
+.trust span:before{content:"✓ ";color:var(--b);font-weight:700}
+.hero-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--sky),var(--b));box-shadow:0 18px 40px rgba(26,115,232,.18)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:46px 0}
+h2{font-size:clamp(1.4rem,4.5vw,1.9rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:#fff}
+.svc{display:flex;gap:14px;align-items:flex-start}
+.ico{flex:0 0 44px;height:44px;border-radius:12px;background:#eaf4ff;display:grid;place-items:center;font-size:1.3rem}
+.svc h3{font-size:1rem}
+.svc p{font-size:.88rem;color:var(--mut)}
+.meta{display:flex;gap:10px;margin-top:8px;font-size:.85rem;font-weight:600}
+.meta .p{color:var(--b)}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+#rdv{background:var(--bg)}
+.booker{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(20,36,59,.08);overflow:hidden}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.75rem;color:var(--mut);font-weight:600;border-bottom:3px solid transparent}
+.steps div.on{color:var(--b);border-color:var(--b)}
+.steps div.ok{color:#1b9e55}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{font-size:1.1rem;margin-bottom:14px}
+.opt{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--sky)}
+.opt.sel{border-color:var(--b);background:#f0f7ff}
+.opt small{display:block;color:var(--mut);font-size:.8rem}
+.opt .pr{font-weight:700;color:var(--b);white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 66px;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day b{display:block;font-size:1.2rem}
+.day small{display:block;font-size:.7rem;color:var(--mut);text-transform:uppercase}
+.day.sel{background:var(--b);border-color:var(--b);color:#fff}.day.sel small{color:#dbe9ff}
+.day:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.slot:hover{border-color:var(--b)}
+.slot.sel{background:var(--b);color:#fff;border-color:var(--b)}
+.slot:disabled{background:#f1f4f8;color:#a9b4c3;text-decoration:line-through;cursor:not-allowed}
+.empty{color:var(--mut);font-size:.9rem;margin-top:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--b)}
+.err{color:var(--red);font-size:.8rem;min-height:1em;margin-top:3px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem}
+.chk input{width:auto;margin-top:4px}
+.recap{background:var(--bg);border-radius:12px;padding:14px;font-size:.9rem;margin-bottom:12px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.recap span{color:var(--mut)}
+.bar{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.done{text-align:center}
+.done .big{width:64px;height:64px;border-radius:50%;background:#e6f7ee;color:#1b9e55;display:grid;place-items:center;font-size:2rem;margin:0 auto 12px}
+.wa-bub{background:#e7ffdb;border-radius:12px 12px 12px 2px;padding:12px;font-size:.85rem;text-align:left;margin:14px 0;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wa-h{font-size:.75rem;color:var(--mut);text-align:left;margin-top:14px}
+.info{display:grid;gap:14px}
+.info .card p{font-size:.92rem}
+.info a{color:var(--b);font-weight:600;text-decoration:none}
+footer{background:var(--ink);color:#c5d1e2;padding:26px 0 90px;font-size:.82rem;text-align:center}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.fab .btn{flex:1;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(min-width:760px){
+.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+.grid.s2{grid-template-columns:1fr 1fr}.info{grid-template-columns:repeat(3,1fr)}
+.fab{display:none}footer{padding-bottom:26px}.booker{max-width:720px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#" class="brand" aria-label="Marie Rattalino Ostéopathe">
+<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1a73e8"/><path d="M24 9c-2 3-2 6 0 8.5s2 5.5 0 8-2 5.5 0 8 2 5 0 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#7fccf7"><ellipse cx="24" cy="13" rx="5" ry="2"/><ellipse cx="24" cy="21" rx="6" ry="2.2"/><ellipse cx="24" cy="29.5" rx="6" ry="2.2"/><ellipse cx="24" cy="37.5" rx="5" ry="2"/></g><text x="38" y="44" font-size="9" font-family="Georgia,serif" fill="#fff" font-weight="700">MR</text></svg>
+<span><b>Marie Rattalino</b><small>Ostéopathe D.O. · Hyères</small></span></a>
+<a href="#rdv" class="btn" style="padding:10px 16px">Prendre RDV</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<span class="tag">Réservation en ligne 24h/24 · 7j/7</span>
+<h1>Votre ostéopathe à Hyères, <span>de la grossesse à l'âge adulte</span></h1>
+<p>Marie Rattalino, ostéopathe formée en 6 ans, spécialisée dans le suivi de grossesse. Nourrissons, enfants et adultes accueillis à la Résidence Vendôme.</p>
+<div class="cta"><a href="#rdv" class="btn">📅 Réserver en 1 minute</a><a href="tel:+33637711355" class="btn ghost">📞 06 37 71 13 55</a></div>
+<div class="trust"><span>Formation 6 ans</span><span>Suivi de grossesse</span><span>Bébés &amp; enfants</span><span>Rappel WhatsApp</span></div>
+</div>
+<div class="hero-img"><img src="https://static.wixstatic.com/media/5f2faa_f3ccb50d7ac049c19d26c3f2f0c93617%7Emv2_d_1587_1258_s_2.jpg/v1/fit/w_1200,h_900,al_c/5f2faa_f3ccb50d7ac049c19d26c3f2f0c93617%7Emv2_d_1587_1258_s_2.jpg" alt="Cabinet d'ostéopathie Marie Rattalino à Hyères" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1000&q=80';this.addEventListener('error',function(){this.remove()})"></div>
+</div></section>
+
+<section id="soins"><div class="wrap">
+<h2>Prestations &amp; tarifs</h2>
+<p class="sub">Une prise en charge adaptée à chaque âge et chaque étape de vie.</p>
+<div class="grid s2" id="svcList"></div>
+<p class="note">* Durées et tarifs indicatifs pour la démonstration — à valider par le cabinet. Nombreuses mutuelles : remboursement partiel possible.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+<h2 style="text-align:center">Prendre rendez-vous</h2>
+<p class="sub" style="text-align:center">Choisissez votre soin, votre date et votre horaire. Confirmation immédiate + rappel WhatsApp la veille.</p>
+<div class="booker">
+<div class="steps"><div data-s="0">1. Soin</div><div data-s="1">2. Date</div><div data-s="2">3. Infos</div><div data-s="3">4. Confirmé</div></div>
+<div class="pane" data-p="0"><h3>Quel soin souhaitez-vous ?</h3><div id="optList"></div></div>
+<div class="pane" data-p="1"><h3>Choisissez une date et un horaire</h3><div class="days" id="days"></div><div id="slots"></div></div>
+<div class="pane" data-p="2"><h3>Vos coordonnées</h3>
+<div class="recap" id="recap1"></div>
+<label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name" placeholder="Ex : Julie Martin"><div class="err" id="e-fn"></div>
+<label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><div class="err" id="e-ph"></div>
+<label for="ms">Motif (facultatif)</label><textarea id="ms" rows="2" placeholder="Ex : douleurs lombaires, bébé de 3 mois, 7e mois de grossesse…"></textarea>
+<label class="chk"><input type="checkbox" id="rg" checked> Je souhaite recevoir la confirmation et un rappel WhatsApp la veille du rendez-vous.</label>
+</div>
+<div class="pane done" data-p="3"><div class="big">✓</div><h3>Rendez-vous réservé !</h3><div class="recap" id="recap2" style="text-align:left"></div>
+<p class="wa-h">Aperçu du rappel WhatsApp automatique (envoyé la veille) :</p><div class="wa-bub" id="waPrev"></div>
+<a class="btn wa" id="waBtn" target="_blank" rel="noopener" style="width:100%">Envoyer ma demande sur WhatsApp</a>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" id="icsBtn" style="flex:1">📆 Ajouter à l'agenda</button><button class="btn ghost" id="again" style="flex:1">Nouveau RDV</button></div>
+</div>
+<div class="bar" id="bar"><button class="btn ghost" id="prev">← Retour</button><button class="btn" id="next" disabled>Continuer →</button></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Cabinet &amp; contact</h2><p class="sub">Retrouvez-nous à Hyères (Var), près de Toulon.</p>
+<div class="info">
+<div class="card"><p style="font-size:1.4rem">📍</p><p><b>Adresse</b><br>Résidence Vendôme<br>83400 Hyères</p><p style="margin-top:8px"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/node/7832177415">Voir sur la carte →</a></p></div>
+<div class="card"><p style="font-size:1.4rem">📞</p><p><b>Téléphone / WhatsApp</b><br><a href="tel:+33637711355">06 37 71 13 55</a><br><b>Email</b><br><a href="mailto:marie.rattalino@gmail.com">marie.rattalino@gmail.com</a></p></div>
+<div class="card"><p style="font-size:1.4rem">🕒</p><p><b>Horaires</b><br>Consultations sur rendez-vous.<br>Réservation en ligne 24h/24, 7j/7.<br><small style="color:var(--mut)">Créneaux affichés à titre de démonstration.</small></p></div>
+</div></div></section>
+
+<footer>© <span id="yr"></span> Marie Rattalino – Ostéopathe à Hyères · Résidence Vendôme, 83400 Hyères<br>Démo de module de réservation · L'ostéopathie ne remplace pas un avis médical.</footer>
+<div class="fab"><a href="tel:+33637711355" class="btn ghost" style="background:#fff">📞 Appeler</a><a href="#rdv" class="btn">📅 Réserver</a></div>
+
+<script>
+const PHONE='33637711355';
+const SV=[
+{id:'adu',ic:'🧍',n:'Consultation adulte',d:'Douleurs dos, cervicales, articulations, stress, sportifs.',m:45,p:60},
+{id:'gro',ic:'🤰',n:'Suivi de grossesse',d:'Accompagnement pré et post-natal, confort du bassin et du dos.',m:45,p:60},
+{id:'nou',ic:'👶',n:'Nourrisson (0-2 ans)',d:'Pleurs, troubles du sommeil, tête plate, reflux, tétée.',m:30,p:50},
+{id:'enf',ic:'🧒',n:'Enfant & adolescent',d:'Croissance, posture, chutes, orthodontie.',m:40,p:55}];
+const $=s=>document.querySelector(s);
+document.getElementById('yr').textContent=new Date().getFullYear();
+$('#svcList').innerHTML=SV.map(s=>`<div class="card svc"><div class="ico">${s.ic}</div><div><h3>${s.n}</h3><p>${s.d}</p><div class="meta"><span>⏱ ${s.m} min</span><span class="p">${s.p} €*</span></div></div></div>`).join('');
+$('#optList').innerHTML=SV.map(s=>`<button class="opt" data-id="${s.id}"><span><b>${s.ic} ${s.n}</b><small>${s.m} min</small></span><span class="pr">${s.p} €</span></button>`).join('');
+
+const st={step:0,svc:null,date:null,slot:null};
+const DN=['dim','lun','mar','mer','jeu','ven','sam'],MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function slotsFor(d){
+  const dow=d.getDay();if(dow===0)return[];
+  const ranges=dow===6?[[9,12.5]]:[[9,12.5],[14,19]];
+  const out=[],now=new Date();
+  ranges.forEach(([a,b])=>{for(let t=a;t+0.5<=b;t+=0.75){const h=Math.floor(t),mi=Math.round((t-h)*60);
+    const dt=new Date(d);dt.setHours(h,mi,0,0);const lbl=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+    const taken=hash(key(d)+lbl)%3===0;out.push({lbl,dis:taken||dt<=new Date(now.getTime()+3600e3)});}});
+  return out;
+}
+function buildDays(){
+  const t=new Date();t.setHours(0,0,0,0);let h='';
+  for(let i=0;i<21;i++){const d=new Date(t);d.setDate(t.getDate()+i);const free=slotsFor(d).some(s=>!s.dis);
+    h+=`<button class="day${st.date&&key(st.date)===key(d)?' sel':''}" data-t="${d.getTime()}" ${free?'':'disabled'}><small>${i===0?'auj.':DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`;}
+  $('#days').innerHTML=h;
+}
+function buildSlots(){
+  if(!st.date){$('#slots').innerHTML='<p class="empty">👆 Sélectionnez un jour pour voir les horaires disponibles.</p>';return}
+  const s=slotsFor(st.date);
+  $('#slots').innerHTML=`<p class="empty" style="color:var(--ink)"><b>${fmtD(st.date)}</b> — ${s.filter(x=>!x.dis).length} créneau(x) libre(s)</p><div class="slots">`+
+    s.map(x=>`<button class="slot${st.slot===x.lbl?' sel':''}" data-l="${x.lbl}" ${x.dis?'disabled':''}>${x.lbl}</button>`).join('')+'</div>';
+}
+const svc=()=>SV.find(s=>s.id===st.svc);
+function recap(){const s=svc();return `<div><span>Soin</span><b>${s.n}</b></div><div><span>Date</span><b>${fmtD(st.date)}</b></div><div><span>Heure</span><b>${st.slot} (${s.m} min)</b></div><div><span>Tarif</span><b>${s.p} €</b></div><div><span>Lieu</span><b>Résidence Vendôme, Hyères</b></div>`}
+function valid(){
+  if(st.step===0)return!!st.svc;
+  if(st.step===1)return!!(st.date&&st.slot);
+  if(st.step===2)return true;return false;
+}
+function render(){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));
+  document.querySelectorAll('.steps div').forEach(d=>{const i=+d.dataset.s;d.className=i===st.step?'on':i<st.step?'ok':''});
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.id===st.svc));
+  if(st.step===1){buildDays();buildSlots()}
+  if(st.step===2)$('#recap1').innerHTML=recap();
+  $('#bar').style.display=st.step===3?'none':'flex';
+  $('#prev').style.visibility=st.step===0?'hidden':'visible';
+  $('#next').textContent=st.step===2?'✓ Confirmer le RDV':'Continuer →';
+  $('#next').disabled=!valid();
+}
+function go(n){st.step=n;render();$('#rdv').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#optList').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;st.svc=b.dataset.id;render();setTimeout(()=>go(1),180)};
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;st.date=new Date(+b.dataset.t);st.slot=null;render()};
+$('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;st.slot=b.dataset.l;render()};
+$('#prev').onclick=()=>go(Math.max(0,st.step-1));
+function cleanPh(v){let d=v.replace(/[^\d+]/g,'');if(d.startsWith('+33'))d='0'+d.slice(3);else if(d.startsWith('0033'))d='0'+d.slice(4);return d}
+function checkForm(){
+  let ok=true;const n=$('#fn').value.trim(),p=cleanPh($('#ph').value);
+  $('#e-fn').textContent=n.length<3?'Merci d\'indiquer votre nom complet.':'';if(n.length<3)ok=false;
+  const pv=/^0[67]\d{8}$/.test(p);$('#e-ph').textContent=pv?'':'Numéro mobile invalide (ex : 06 12 34 56 78).';if(!pv)ok=false;
+  return ok;
+}
+['fn','ph'].forEach(i=>$('#'+i).addEventListener('input',()=>{$('#e-'+i).textContent=''}));
+$('#next').onclick=()=>{
+  if(!valid())return;
+  if(st.step<2)return go(st.step+1);
+  if(!checkForm())return;
+  const s=svc(),n=$('#fn').value.trim(),p=cleanPh($('#ph').value).replace(/(\d{2})(?=\d)/g,'$1 '),m=$('#ms').value.trim(),d=fmtD(st.date);
+  $('#recap2').innerHTML=recap()+`<div><span>Patient</span><b>${n.replace(/</g,'&lt;')}</b></div><div><span>Mobile</span><b>${p}</b></div>`;
+  const first=n.split(' ')[0].replace(/</g,'&lt;');
+  $('#waPrev').innerHTML=$('#rg').checked?`<b>Cabinet Marie Rattalino</b>\nBonjour ${first} 👋\nPetit rappel : votre RDV « ${s.n} » est prévu demain (${d}) à ${st.slot}.\n📍 Résidence Vendôme, 83400 Hyères\nRépondez 1 pour confirmer, 2 pour déplacer le RDV.`:'Rappel WhatsApp désactivé à votre demande.';
+  const msg=`Bonjour Marie, je souhaite confirmer un rendez-vous :\n• Soin : ${s.n} (${s.m} min – ${s.p} €)\n• Date : ${d} à ${st.slot}\n• Nom : ${n}\n• Mobile : ${p}`+(m?`\n• Motif : ${m}`:'')+`\nMerci !`;
+  $('#waBtn').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  go(3);
+};
+$('#icsBtn').onclick=()=>{
+  const s=svc(),[h,mi]=st.slot.split(':').map(Number),a=new Date(st.date);a.setHours(h,mi,0,0);const b=new Date(a.getTime()+s.m*6e4);
+  const f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rattalino//RDV//FR','BEGIN:VEVENT','UID:'+Date.now()+'@rattalino','DTSTAMP:'+f(new Date()),'DTSTART:'+f(a),'DTEND:'+f(b),'SUMMARY:Ostéopathe Marie Rattalino – '+s.n,'LOCATION:Résidence Vendôme\\, 83400 Hyères','DESCRIPTION:Tél : 06 37 71 13 55','BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Rappel RDV ostéopathe','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const l=document.createElement('a');l.href=url;l.download='rdv-osteopathe.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('#again').onclick=()=>{Object.assign(st,{step:0,svc:null,date:null,slot:null});['fn','ph','ms'].forEach(i=>$('#'+i).value='');go(0)};
+render();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(osteopathe-marie-ratta-dc90)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

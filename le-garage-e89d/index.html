@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Garage — Garage automobile à Lunel | Devis express</title>
+<meta name="description" content="Le Garage, 269 Rue Gustave Eiffel 34400 Lunel. Entretien, réparation, freins, pneus, diagnostic. Devis express en ligne et sur WhatsApp. Lunel, Montpellier et alentours.">
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--txt:#e9edf2;--mut:#9aa4b2;--acc:#f2a516;--acc2:#ffbf3f;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(15,18,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.brand small{display:block;font-weight:500;font-size:.7rem;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.98rem;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--acc);color:#111}
+.btn-acc:hover{background:var(--acc2)}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.nav .btn{padding:9px 13px;font-size:.88rem}
+.hide-sm{display:none}
+.hero{position:relative;padding:44px 0 36px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,22,.55),var(--bg) 92%),url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70") center/cover,#1a1f26;z-index:-1}
+.tag{display:inline-block;background:rgba(242,165,22,.14);color:var(--acc2);border:1px solid rgba(242,165,22,.35);padding:5px 11px;border-radius:99px;font-size:.8rem;font-weight:600}
+h1{font-size:2rem;line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.lead{color:#c7cfd9;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 160px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:.88rem}
+section{padding:46px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:1.05rem;margin:8px 0 4px}
+.card p{color:var(--mut);font-size:.92rem}
+.ico{width:38px;height:38px;border-radius:10px;background:rgba(242,165,22,.12);display:grid;place-items:center;color:var(--acc)}
+/* Calculateur */
+#devis{background:linear-gradient(180deg,#12161b,#0f1216)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+.step{margin-bottom:18px}
+.step label.t{display:block;font-weight:700;margin-bottom:8px}
+.step label.t b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#111;font-size:.78rem;margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:block;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:#12161b;font-size:.9rem;cursor:pointer;height:100%}
+.opt span em{display:block;font-style:normal;color:var(--mut);font-size:.76rem}
+.opt input:checked+span{border-color:var(--acc);background:rgba(242,165,22,.1)}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#12161b;color:var(--txt);font-size:1rem;font-family:inherit}
+input.err,select.err{border-color:var(--red)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#12161b;color:var(--txt);font-size:1.3rem;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:800;font-size:1.2rem}
+.row2{display:grid;grid-template-columns:1fr;gap:10px}
+.msg{color:var(--red);font-size:.85rem;margin-top:6px;min-height:1em}
+.result{position:sticky;top:76px;align-self:start}
+.price{font-size:2.1rem;font-weight:800;color:var(--acc);margin:6px 0}
+.recap{list-style:none;font-size:.9rem;margin:12px 0;border-top:1px solid var(--line)}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.recap li span:first-child{color:var(--mut)}
+.recap li span:last-child{text-align:right}
+.note{font-size:.78rem;color:var(--mut)}
+.actions{display:grid;gap:8px;margin-top:14px}
+.done{display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);color:#b9f5cf;padding:10px;border-radius:10px;font-size:.88rem;margin-top:10px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.photos img{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#1a1f26;display:block}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:.85rem;background:#12161b}
+.map{border:0;width:100%;height:260px;border-radius:14px;filter:grayscale(.3)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.88rem}
+footer a{color:var(--txt)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(15,18,22,.97);border-top:1px solid var(--line)}
+.sticky .btn{padding:12px 6px;font-size:.88rem}
+@media(min-width:760px){
+ body{padding-bottom:0}.sticky{display:none}.hide-sm{display:inline-flex}
+ h1{font-size:2.8rem}.hero{padding:80px 0 60px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .calc{grid-template-columns:1.4fr 1fr}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .row2{grid-template-columns:1fr 1fr}
+ .photos{grid-template-columns:repeat(3,1fr)}.photos img{height:190px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="brand" aria-label="Le Garage — accueil">
+   <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="1" y="1" width="46" height="46" rx="11" fill="#171b21" stroke="#f2a516" stroke-width="2"/>
+    <path d="M9 22 24 11l15 11" fill="none" stroke="#f2a516" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 33h22l-2.2-6.2a2 2 0 0 0-1.9-1.3H17.1a2 2 0 0 0-1.9 1.3z" fill="#e9edf2"/>
+    <rect x="12" y="32" width="24" height="4" rx="1.5" fill="#e9edf2"/>
+    <circle cx="17" cy="37.5" r="2.6" fill="#f2a516"/><circle cx="31" cy="37.5" r="2.6" fill="#f2a516"/>
+   </svg>
+   <div>Le Garage<small>Lunel · Auto</small></div>
+  </a>
+  <div style="display:flex;gap:8px">
+   <a class="btn btn-ghost hide-sm" href="#devis">Devis express</a>
+   <a class="btn btn-wa hide-sm" href="tel:+33467831042" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-wa"/></svg>WhatsApp</a>
+   <a class="btn btn-acc" href="tel:+33467831042"><svg width="18" height="18"><use href="#i-phone"/></svg>Appeler</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="wrap">
+  <span class="tag">🔧 Garage automobile · Lunel (34400)</span>
+  <h1>Votre voiture entre de <span>bonnes mains</span>, à Lunel.</h1>
+  <p class="lead">Entretien, réparation, freinage, pneus, diagnostic : estimez votre devis en 30 secondes et envoyez-le directement à l'atelier sur WhatsApp.</p>
+  <div class="cta">
+   <a class="btn btn-acc" href="tel:+33467831042"><svg width="20" height="20"><use href="#i-phone"/></svg>Urgence : 04 67 83 10 42</a>
+   <a class="btn btn-wa" href="tel:+33467831042" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+   <a class="btn btn-ghost" href="#devis">Calculer mon devis →</a>
+  </div>
+  <div class="facts"><span>📍 269 Rue Gustave Eiffel, 34400 Lunel</span><span>✉️ contact@legaragelunel.fr</span></div>
+ </div>
+</section>
+
+<section id="devis">
+ <div class="wrap">
+  <h2>Devis express en ligne</h2>
+  <p class="sub">Fourchette estimative instantanée — prix définitif confirmé par l'atelier après contrôle du véhicule.</p>
+  <div class="calc">
+   <form class="card" id="f" novalidate>
+    <div class="step"><label class="t"><b>1</b>Type d'intervention</label><div class="opts" id="svc"></div><div class="msg" id="m-svc"></div></div>
+    <div class="step"><label class="t"><b>2</b>Type de véhicule</label><div class="opts" id="veh"></div></div>
+    <div class="step" id="qtyStep"><label class="t"><b>3</b><span id="qtyLbl">Quantité</span></label>
+     <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Plus">+</button></div></div>
+    <div class="step"><label class="t"><b>4</b>Délai souhaité</label><div class="opts" id="urg"></div></div>
+    <div class="step"><label class="t"><b>5</b>Vos coordonnées</label>
+     <div class="row2">
+      <div><input type="text" id="nom" placeholder="Votre prénom / nom *" autocomplete="name"><div class="msg" id="m-nom"></div></div>
+      <div><input type="tel" id="tel" placeholder="Votre téléphone *" autocomplete="tel" inputmode="tel"><div class="msg" id="m-tel"></div></div>
+      <div><input type="text" id="mod" placeholder="Modèle (ex : Clio IV 2017)"></div>
+      <div><input type="text" id="imm" placeholder="Immatriculation (facultatif)"></div>
+     </div>
+     <textarea id="det" rows="2" placeholder="Symptômes, bruit, voyant… (facultatif)" style="margin-top:10px"></textarea>
+    </div>
+   </form>
+   <aside class="card result" aria-live="polite">
+    <div class="note">ESTIMATION INDICATIVE</div>
+    <div class="price" id="price">— €</div>
+    <div class="note" id="pnote">Choisissez une intervention pour voir la fourchette.</div>
+    <ul class="recap" id="recap"></ul>
+    <div class="actions">
+     <button class="btn btn-wa" id="sendWa" type="button"><svg width="20" height="20"><use href="#i-wa"/></svg>Envoyer ma demande sur WhatsApp</button>
+     <a class="btn btn-acc" href="tel:+33467831042"><svg width="18" height="18"><use href="#i-phone"/></svg>Appeler l'atelier</a>
+     <button class="btn btn-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+     <button class="btn btn-ghost" id="reset" type="button" style="font-size:.85rem">Recommencer</button>
+    </div>
+    <div class="done" id="done">✅ Votre demande est prête. Validez l'envoi dans WhatsApp / votre messagerie : l'atelier vous recontacte rapidement.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Toutes marques, véhicules essence, diesel et hybrides.</p>
+  <div class="grid" id="svcList"></div>
+  <div class="photos">
+   <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=70" alt="Mécanicien au travail dans l'atelier" loading="lazy" onerror="this.onerror=null;this.src=fb">
+   <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=800&q=70" alt="Entretien moteur" loading="lazy" onerror="this.onerror=null;this.src=fb">
+   <img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&fit=crop&w=800&q=70" alt="Changement de pneus" loading="lazy" onerror="this.onerror=null;this.src=fb">
+  </div>
+ </div>
+</section>
+
+<section id="engagements" style="background:#12161b">
+ <div class="wrap">
+  <h2>Nos engagements</h2>
+  <p class="sub">La transparence avant tout, du devis à la restitution du véhicule.</p>
+  <div class="grid">
+   <div class="card"><div class="ico">📝</div><h3>Devis clair avant travaux</h3><p>Aucune intervention n'est réalisée sans votre accord sur le devis.</p></div>
+   <div class="card"><div class="ico">🛡️</div><h3>Pièces de qualité garanties</h3><p>Pièces d'origine ou équivalentes, garanties constructeur sur les pièces fournies.</p></div>
+   <div class="card"><div class="ico">📲</div><h3>Réponse rapide</h3><p>Demande sur WhatsApp ou par téléphone, prise de rendez-vous simplifiée.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="zone">
+ <div class="wrap two">
+  <div>
+   <h2>Zone desservie</h2>
+   <p class="sub">Atelier situé au 269 Rue Gustave Eiffel, 34400 Lunel — accessible depuis tout l'est de l'Hérault.</p>
+   <div class="zone"><span>Lunel</span><span>Lunel-Viel</span><span>Marsillargues</span><span>Saint-Just</span><span>Lansargues</span><span>Mauguio</span><span>Baillargues</span><span>Montpellier</span></div>
+   <div class="card" style="margin-top:18px">
+    <p style="color:var(--txt)"><strong>Le Garage</strong><br>269 Rue Gustave Eiffel, 34400 Lunel</p>
+    <p style="margin-top:8px">📞 <a href="tel:+33467831042">+33 4 67 83 10 42</a><br>✉️ <a href="mailto:contact@legaragelunel.fr">contact@legaragelunel.fr</a><br>👍 <a href="https://www.facebook.com/legaragelunel" target="_blank" rel="noopener">facebook.com/legaragelunel</a></p>
+    <a class="btn btn-ghost" style="margin-top:12px;width:100%" href="https://www.google.com/maps/search/?api=1&query=269+Rue+Gustave+Eiffel+34400+Lunel" target="_blank" rel="noopener">📍 Itinéraire</a>
+   </div>
+  </div>
+  <iframe class="map" loading="lazy" title="Plan d'accès Le Garage Lunel" src="https://www.openstreetmap.org/export/embed.html?bbox=4.10%2C43.66%2C4.16%2C43.69&layer=mapnik&marker=43.675%2C4.13"></iframe>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong style="color:var(--txt)">Le Garage</strong> — Garage automobile · 269 Rue Gustave Eiffel, 34400 Lunel<br>
+  <a href="tel:+33467831042">+33 4 67 83 10 42</a> · <a href="mailto:contact@legaragelunel.fr">contact@legaragelunel.fr</a> · <a href="https://www.facebook.com/legaragelunel" target="_blank" rel="noopener">Facebook</a><br>
+  <span class="note">Les tarifs du calculateur sont indicatifs (TTC, pièces + main-d'œuvre) et ne constituent pas un devis contractuel.</span>
+ </div>
+</footer>
+
+<nav class="sticky" aria-label="Contact rapide">
+ <a class="btn btn-acc" href="tel:+33467831042"><svg width="16" height="16"><use href="#i-phone"/></svg>Appeler</a>
+ <a class="btn btn-wa" href="tel:+33467831042" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-wa"/></svg>WhatsApp</a>
+ <a class="btn btn-ghost" href="#devis">Devis</a>
+</nav>
+
+<script>
+var fb="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a1f26"/><path d="M120 130h160l-14-38a10 10 0 0 0-9-6H143a10 10 0 0 0-9 6z" fill="#2b323c"/><circle cx="150" cy="138" r="12" fill="#f2a516"/><circle cx="250" cy="138" r="12" fill="#f2a516"/></svg>');
+const PHONE="33467831042", EMAIL="contact@legaragelunel.fr";
+// [id, label, desc, min, max, qty label|null, qty max, per-unit?]
+const SERVICES=[
+ ["vidange","Vidange + filtres","Huile, filtre à huile, contrôle niveaux",89,180,null],
+ ["revision","Révision complète","Selon carnet constructeur",160,350,null],
+ ["freins","Freinage","Plaquettes / disques, par essieu",90,260,"Nombre d'essieux",2],
+ ["pneus","Pneus","Fourniture + montage + équilibrage, par pneu",70,160,"Nombre de pneus",4],
+ ["distrib","Distribution","Kit courroie + pompe à eau",380,850,null],
+ ["embrayage","Embrayage","Kit embrayage complet",550,1200,null],
+ ["diag","Diagnostic électronique","Lecture défauts, voyant moteur",45,90,null],
+ ["clim","Climatisation","Recharge gaz + contrôle étanchéité",70,150,null],
+ ["batterie","Batterie","Test + remplacement",110,230,null],
+ ["ct","Pré-contrôle technique","Vérification avant CT / contre-visite",40,80,null],
+ ["autre","Autre / panne","Bruit, fuite, panne… à préciser",50,150,null]
+];
+const VEH=[["citadine","Citadine","×1",1],["berline","Berline / Break","×1,15",1.15],["suv","SUV / 4x4","×1,3",1.3],["utilitaire","Utilitaire","×1,35",1.35],["hybride","Hybride","×1,2",1.2]];
+const URG=[["std","Standard","sous quelques jours",1],["rapide","Rapide","sous 48 h",1.1],["urgent","Urgent","dans la journée",1.25]];
+const ICONS={vidange:"🛢️",revision:"🧰",freins:"🛑",pneus:"🛞",distrib:"⚙️",embrayage:"🔩",diag:"💻",clim:"❄️",batterie:"🔋",ct:"✅",autre:"🔧"};
+const $=id=>document.getElementById(id);
+const st={svc:null,veh:"citadine",urg:"std",qty:1};
+
+function opts(el,name,list,sel){
+ el.innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o[0]}" ${o[0]===sel?"checked":""}><span>${ICONS[o[0]]?ICONS[o[0]]+" ":""}${o[1]}<em>${o[2]}</em></span></label>`).join("");
+ el.addEventListener("change",e=>{st[name]=e.target.value;if(name==="svc"){st.qty=1;$("m-svc").textContent=""}update()});
+}
+opts($("svc"),"svc",SERVICES,null);opts($("veh"),"veh",VEH,st.veh);opts($("urg"),"urg",URG,st.urg);
+$("svcList").innerHTML=SERVICES.filter(s=>s[0]!=="autre").map(s=>`<div class="card"><div class="ico">${ICONS[s[0]]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+
+const svcObj=()=>SERVICES.find(s=>s[0]===st.svc);
+$("qm").onclick=()=>{if(st.qty>1){st.qty--;update()}};
+$("qp").onclick=()=>{const s=svcObj();if(s&&s[5]&&st.qty<s[6]){st.qty++;update()}};
+["nom","tel","mod","imm","det"].forEach(id=>$(id).addEventListener("input",()=>{$(id).classList.remove("err");const m=$("m-"+id);if(m)m.textContent="";update()}));
+
+const fmt=n=>Math.round(n/5)*5;
+function calc(){
+ const s=svcObj();if(!s)return null;
+ const v=VEH.find(x=>x[0]===st.veh)[3],u=URG.find(x=>x[0]===st.urg)[3],q=s[5]?st.qty:1;
+ return [fmt(s[3]*v*u*q),fmt(s[4]*v*u*q)];
+}
+function rows(){
+ const s=svcObj(),r=calc();
+ const L=[["Intervention",s?s[1]:"—"]];
+ if(s&&s[5])L.push([s[5],st.qty]);
+ L.push(["Véhicule",VEH.find(x=>x[0]===st.veh)[1]+($("mod").value.trim()?" — "+$("mod").value.trim():"")]);
+ if($("imm").value.trim())L.push(["Immatriculation",$("imm").value.trim().toUpperCase()]);
+ const ug=URG.find(x=>x[0]===st.urg);L.push(["Délai",ug[1]+" ("+ug[2]+")"]);
+ if($("nom").value.trim())L.push(["Nom",$("nom").value.trim()]);
+ if($("tel").value.trim())L.push(["Téléphone",$("tel").value.trim()]);
+ if($("det").value.trim())L.push(["Détails",$("det").value.trim()]);
+ if(r)L.push(["Estimation",r[0]+" – "+r[1]+" € TTC"]);
+ return L;
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function update(){
+ const s=svcObj(),r=calc();
+ $("qtyStep").style.display=s&&s[5]?"":"none";
+ if(s&&s[5]){$("qtyLbl").textContent=s[5];$("qv").textContent=st.qty;$("qm").disabled=st.qty<=1;$("qp").disabled=st.qty>=s[6]}
+ $("price").textContent=r?r[0]+" – "+r[1]+" €":"— €";
+ $("pnote").textContent=r?"TTC, pièces + main-d'œuvre. Prix exact confirmé par l'atelier.":"Choisissez une intervention pour voir la fourchette.";
+ $("recap").innerHTML=rows().map(x=>`<li><span>${esc(x[0])}</span><span>${esc(x[1])}</span></li>`).join("");
+ $("done").style.display="none";
+}
+function validate(){
+ let ok=true;
+ if(!st.svc){$("m-svc").textContent="Choisissez une intervention.";ok=false}
+ if($("nom").value.trim().length<2){$("nom").classList.add("err");$("m-nom").textContent="Indiquez votre nom.";ok=false}
+ const t=$("tel").value.replace(/[\s.\-()]/g,"");
+ if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{8,15}$/.test(t)){$("tel").classList.add("err");$("m-tel").textContent="Numéro invalide (ex : 06 12 34 56 78).";ok=false}
+ if(!ok){const first=document.querySelector(".msg:not(:empty)");if(first)first.closest(".step").scrollIntoView({behavior:"smooth",block:"center"})}
+ return ok;
+}
+function text(){return "Bonjour Le Garage, voici ma demande de devis :\n\n"+rows().map(x=>"• "+x[0]+" : "+x[1]).join("\n")+"\n\nMerci de me recontacter pour confirmer le prix et le rendez-vous."}
+$("sendWa").onclick=()=>{if(!validate())return;window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(text()),"_blank","noopener");$("done").style.display="block"};
+$("sendMail").onclick=()=>{if(!validate())return;location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de devis — "+svcObj()[1])+"&body="+encodeURIComponent(text());$("done").style.display="block"};
+$("reset").onclick=()=>{$("f").reset();Object.assign(st,{svc:null,veh:"citadine",urg:"std",qty:1});document.querySelector('input[name=veh][value=citadine]').checked=true;document.querySelector('input[name=urg][value=std]').checked=true;document.querySelectorAll(".err").forEach(e=>e.classList.remove("err"));document.querySelectorAll(".msg").forEach(m=>m.textContent="");update()};
+update();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(le-garage-e89d)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WB Coiffure Mixte Barbier — Castelnau-le-Lez · Prise de RDV en ligne</title>
+<meta name="description" content="WB Coiffure Mixte Barbier, 849 Avenue de l'Europe, Castelnau-le-Lez (Montpellier). Coupe homme, femme, barbe. Réservez en ligne.">
+<style>
+:root{--bg:#0f0f10;--card:#18181a;--line:#2a2a2d;--gold:#c9a35b;--gold2:#e4c98c;--txt:#f3efe7;--mut:#a5a19a;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.68rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#111;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.wa{background:var(--ok);color:#06210f}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:60px 0 44px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,transparent 60%)}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.6rem);line-height:1.1;margin-bottom:14px}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d8d3ca;max-width:520px;margin-bottom:24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:64px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,5vw,2.3rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:28px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.svc h3{font-size:1rem;margin-bottom:3px}
+.svc span{font-size:.82rem;color:var(--mut)}
+.price{font-weight:800;color:var(--gold);white-space:nowrap;font-size:1.1rem}
+.note{font-size:.78rem;color:var(--mut);margin-top:14px;font-style:italic}
+/* booking */
+#rdv{background:#131314;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:720px;margin:auto}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.steps div.on{background:var(--gold)}
+.stepLbl{font-size:.78rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.bk h3{font-size:1.25rem;margin-bottom:16px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1f1f22;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;width:100%}
+.opt:hover{border-color:#555}
+.opt.sel{border-color:var(--gold);background:#262118}
+.opt small{color:var(--mut);display:block;font-size:.8rem}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 68px;scroll-snap-align:start;background:#1f1f22;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;color:var(--txt);font:inherit}
+.day b{display:block;font-size:1.3rem}
+.day small{font-size:.72rem;color:var(--mut);text-transform:uppercase}
+.day.sel{border-color:var(--gold);background:#262118}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
+.slot{background:#1f1f22;border:1.5px solid var(--line);border-radius:10px;padding:11px 0;color:var(--txt);font:inherit;font-weight:600;cursor:pointer}
+.slot.sel{background:var(--gold);color:#111;border-color:var(--gold)}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 5px}
+input,textarea{width:100%;background:#1f1f22;border:1.5px solid var(--line);border-radius:10px;padding:13px;color:var(--txt);font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input.err{border-color:#e5534b}
+.errmsg{color:#ff7b72;font-size:.8rem;margin-top:4px;min-height:1em}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.recap{background:#1f1f22;border-radius:12px;padding:14px;margin:6px 0 4px;font-size:.93rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.recap div:last-child{border:0}
+.recap span{color:var(--mut)}
+.done{text-align:center}
+.check{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;margin:0 auto 14px;font-size:2rem;font-weight:900}
+.bubble{background:#0b141a;border-radius:12px;padding:14px;margin:16px 0;text-align:left;font-size:.88rem}
+.bubble p{background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;margin-left:auto;max-width:92%;white-space:pre-line}
+.bubble p+p{margin-top:8px;background:#1f2c34;border-radius:10px 10px 10px 2px;margin-left:0}
+.bubble small{display:block;color:#8696a0;font-size:.72rem;margin-bottom:6px}
+.hide{display:none!important}
+.info{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.box h3{color:var(--gold);font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.box a{text-decoration:none;display:block;padding:4px 0}
+.box a:hover{color:var(--gold)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.gal img{width:100%;height:200px;object-fit:cover;border-radius:var(--r);background:var(--card)}
+iframe{width:100%;height:240px;border:0;border-radius:var(--r);margin-top:12px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{padding:28px 0 100px;text-align:center;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+.sticky{position:fixed;bottom:12px;left:12px;right:12px;z-index:30;display:flex;gap:8px}
+.sticky .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(min-width:760px){.sticky{display:none}footer{padding-bottom:28px}.bk{padding:30px}.gal img{height:260px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="WB Coiffure Mixte Barbier">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c9a35b" stroke-width="2"/>
+      <circle cx="32" cy="32" r="25" fill="#18181a" stroke="#c9a35b" stroke-width=".8" stroke-dasharray="2 3"/>
+      <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#f3efe7" letter-spacing="1">WB</text>
+      <g stroke="#c9a35b" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M24 46l16-4M24 42l16 4"/><circle cx="22" cy="47" r="2"/><circle cx="22" cy="41" r="2"/></g>
+      <path d="M26 20h12" stroke="#c9a35b" stroke-width="1.4"/>
+    </svg>
+    <span><b>WB Coiffure</b><small>Mixte · Barbier</small></span>
+  </a>
+  <a href="#rdv" class="btn">Réserver</a>
+</div></header>
+
+<section class="hero" style="padding-top:60px">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="Salon de coiffure barbier" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Castelnau-le-Lez · Montpellier</span>
+    <h1>Coupe, barbe &amp; style.<br><em>Réservez en 30 secondes.</em></h1>
+    <p>WB Coiffure Mixte Barbier vous accueille au 849 Avenue de l'Europe, pour hommes, femmes et enfants. Choisissez votre prestation et votre créneau, c'est confirmé.</p>
+    <div class="cta"><a href="#rdv" class="btn">📅 Prendre rendez-vous</a><a href="tel:+33467455087" class="btn ghost">📞 04 67 45 50 87</a></div>
+  </div>
+</section>
+
+<section id="tarifs"><div class="wrap">
+  <h2>Prestations &amp; tarifs</h2>
+  <p class="sub">Durée et prix affichés clairement, sans surprise.</p>
+  <div class="grid" id="svcGrid"></div>
+  <p class="note">* Tarifs et durées donnés à titre indicatif pour la démonstration, à ajuster par le salon.</p>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=70" alt="Taille de barbe" onerror="this.style.display='none'">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70" alt="Coiffure femme" onerror="this.style.display='none'">
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 style="text-align:center">Prendre rendez-vous</h2>
+  <p class="sub" style="text-align:center">Disponible 24h/24 · Confirmation immédiate · Rappel WhatsApp</p>
+  <div class="bk">
+    <div class="steps"><div></div><div></div><div></div><div></div></div>
+
+    <div data-step="1">
+      <p class="stepLbl">Étape 1/4</p><h3>Choisissez votre prestation</h3>
+      <div class="opts" id="svcOpts"></div>
+    </div>
+
+    <div data-step="2" class="hide">
+      <p class="stepLbl">Étape 2/4</p><h3>Date &amp; heure</h3>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <p class="errmsg" id="slotMsg"></p>
+    </div>
+
+    <div data-step="3" class="hide">
+      <p class="stepLbl">Étape 3/4</p><h3>Vos coordonnées</h3>
+      <label for="fn">Prénom &amp; nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Karim Martin"><p class="errmsg" id="fnE"></p>
+      <label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><p class="errmsg" id="phE"></p>
+      <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Ex : dégradé bas, barbe courte…"></textarea>
+    </div>
+
+    <div data-step="4" class="hide">
+      <p class="stepLbl">Étape 4/4</p><h3>Vérifiez et confirmez</h3>
+      <div class="recap" id="recap"></div>
+    </div>
+
+    <div data-step="5" class="hide done">
+      <div class="check">✓</div>
+      <h3>Rendez-vous confirmé !</h3>
+      <p style="color:var(--mut)" id="doneTxt"></p>
+      <div class="bubble"><small>WhatsApp · aperçu des messages automatiques (simulation)</small><p id="waConf"></p><p id="waRem"></p></div>
+      <div class="cta" style="justify-content:center">
+        <a class="btn wa" id="waLink" target="_blank" rel="noopener">Envoyer au salon sur WhatsApp</a>
+        <a class="btn ghost" id="mailLink">✉️ Par email</a>
+        <button class="btn ghost" id="restart">Nouveau RDV</button>
+      </div>
+    </div>
+
+    <div class="nav2" id="nav2">
+      <button class="btn ghost" id="prev">← Retour</button>
+      <button class="btn" id="next" disabled>Continuer →</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">À Castelnau-le-Lez, aux portes de Montpellier.</p>
+  <div class="info">
+    <div class="box"><h3>Adresse</h3><p><b>WB Coiffure Mixte Barbier</b><br>849 Avenue de l'Europe<br>34170 Castelnau-le-Lez</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=849+Avenue+de+l'Europe+34170+Castelnau-le-Lez" target="_blank" rel="noopener" style="color:var(--gold)">→ Itinéraire Google Maps</a></div>
+    <div class="box"><h3>Contact</h3>
+      <a href="tel:+33467455087">📞 +33 4 67 45 50 87</a>
+      <a href="mailto:wbcoiffure@gmail.com">✉️ wbcoiffure@gmail.com</a>
+      <a href="https://www.facebook.com/wbcoiffure/" target="_blank" rel="noopener">📘 facebook.com/wbcoiffure</a></div>
+    <div class="box"><h3>Horaires</h3><p>Horaires d'ouverture à confirmer par le salon.<br><span style="color:var(--mut);font-size:.85rem">Contactez-nous par téléphone pour les connaître.</span></p></div>
+  </div>
+  <iframe loading="lazy" title="Plan" src="https://www.openstreetmap.org/export/embed.html?bbox=3.895%2C43.625%2C3.925%2C43.645&layer=mapnik"></iframe>
+</div></section>
+
+<footer>© <span id="yr"></span> WB Coiffure Mixte Barbier · 849 Avenue de l'Europe, 34170 Castelnau-le-Lez<br>Maquette de démonstration — créneaux simulés.</footer>
+
+<div class="sticky"><a href="tel:+33467455087" class="btn ghost" style="background:#18181a">📞 Appeler</a><a href="#rdv" class="btn">📅 Réserver</a></div>
+
+<script>
+const SALON_PHONE="33467455087";
+const SVC=[
+ {n:"Coupe homme",d:30,p:20,c:"Shampoing, coupe, coiffage"},
+ {n:"Coupe + barbe",d:45,p:28,c:"Coupe complète + taille de barbe"},
+ {n:"Taille de barbe",d:20,p:12,c:"Contours, dégradé, soin"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:14,c:"Coupe et coiffage"},
+ {n:"Coupe femme",d:45,p:32,c:"Shampoing, coupe, brushing"},
+ {n:"Brushing",d:30,p:22,c:"Shampoing + mise en forme"},
+ {n:"Coloration",d:90,p:50,c:"Couleur racines ou complète"}
+];
+const $=s=>document.querySelector(s);
+const st={step:1,svc:null,day:null,slot:null};
+const fmtD=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+$("#yr").textContent=new Date().getFullYear();
+
+// carte tarifs + options
+$("#svcGrid").innerHTML=SVC.map(s=>`<div class="svc"><div><h3>${s.n}</h3><span>${s.c} · ${s.d} min</span></div><div class="price">${s.p} €*</div></div>`).join("");
+$("#svcOpts").innerHTML=SVC.map((s,i)=>`<button type="button" class="opt" data-i="${i}"><div><b>${s.n}</b><small>⏱ ${s.d} min · ${s.c}</small></div><span class="price">${s.p} €</span></button>`).join("");
+$("#svcOpts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;
+ document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");
+ st.svc=SVC[+b.dataset.i];st.slot=null;update();};
+
+// jours (14 prochains jours, dimanche fermé en démo)
+const days=[];const t0=new Date();t0.setHours(0,0,0,0);
+for(let i=0;i<14;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);days.push(d);}
+$("#days").innerHTML=days.map((d,i)=>`<button type="button" class="day" data-i="${i}" ${d.getDay()===0?"disabled":""}><small>${d.toLocaleDateString("fr-FR",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR",{month:"short"})}</small></button>`).join("");
+$("#days").onclick=e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;
+ document.querySelectorAll(".day").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");
+ st.day=days[+b.dataset.i];st.slot=null;renderSlots();update();};
+
+function seed(n){let x=Math.sin(n)*10000;return x-Math.floor(x);}
+function renderSlots(){
+ const box=$("#slots");if(!st.day){box.innerHTML="";$("#slotMsg").textContent="Sélectionnez un jour.";return;}
+ const now=new Date(),out=[];const dur=st.svc?st.svc.d:30;
+ for(let m=9*60;m+dur<=19*60;m+=30){
+  if(m>=12*60+30&&m<14*60)continue; // pause midi démo
+  const h=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  const dt=new Date(st.day);dt.setHours(Math.floor(m/60),m%60);
+  const taken=seed(st.day.getDate()*100+m)<.3||dt<=now;
+  out.push(`<button type="button" class="slot${st.slot===h?" sel":""}" data-h="${h}" ${taken?"disabled":""}>${h}</button>`);
+ }
+ box.innerHTML=out.join("");
+ const free=box.querySelectorAll(".slot:not(:disabled)").length;
+ $("#slotMsg").textContent=free?"":"Plus aucun créneau ce jour-là, choisissez une autre date.";
+}
+$("#slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;st.slot=b.dataset.h;renderSlots();update();};
+
+// validation
+const normPhone=v=>{let d=v.replace(/[^\d+]/g,"");if(d.startsWith("+33"))d="0"+d.slice(3);else if(d.startsWith("0033"))d="0"+d.slice(4);return d;};
+function validInfo(show){
+ const fn=$("#fn").value.trim(),ph=normPhone($("#ph").value);
+ const okN=fn.length>=2,okP=/^0[1-9]\d{8}$/.test(ph);
+ if(show){$("#fn").classList.toggle("err",!okN);$("#ph").classList.toggle("err",!okP);
+  $("#fnE").textContent=okN?"":"Indiquez votre nom.";$("#phE").textContent=okP?"":"Numéro français à 10 chiffres requis.";}
+ return okN&&okP;
+}
+["fn","ph"].forEach(id=>$("#"+id).addEventListener("input",()=>{$("#"+id).classList.remove("err");update();}));
+
+function canNext(){return st.step===1?!!st.svc:st.step===2?!!(st.day&&st.slot):st.step===3?validInfo(false):st.step===4;}
+function endTime(){const[h,m]=st.slot.split(":").map(Number);const t=h*60+m+st.svc.d;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");}
+function update(){
+ document.querySelectorAll("[data-step]").forEach(el=>el.classList.toggle("hide",+el.dataset.step!==st.step));
+ document.querySelectorAll(".steps div").forEach((el,i)=>el.classList.toggle("on",i<st.step));
+ $("#nav2").classList.toggle("hide",st.step===5);
+ $("#prev").style.visibility=st.step>1?"visible":"hidden";
+ $("#next").textContent=st.step===4?"✓ Confirmer le RDV":"Continuer →";
+ $("#next").disabled=!canNext();
+}
+function go(n){
+ if(n>st.step&&st.step===3&&!validInfo(true))return;
+ st.step=n;
+ if(n===2)renderSlots();
+ if(n===4){const nt=$("#nt").value.trim();
+  $("#recap").innerHTML=`<div><span>Prestation</span><b>${st.svc.n}</b></div><div><span>Date</span><b>${fmtD(st.day)}</b></div><div><span>Horaire</span><b>${st.slot} – ${endTime()}</b></div><div><span>Prix</span><b>${st.svc.p} €</b></div><div><span>Client</span><b>${esc($("#fn").value.trim())}</b></div><div><span>Téléphone</span><b>${esc($("#ph").value.trim())}</b></div>${nt?`<div><span>Note</span><b>${esc(nt)}</b></div>`:""}`;}
+ if(n===5)confirmRdv();
+ update();$("#rdv").scrollIntoView({behavior:"smooth"});
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function confirmRdv(){
+ const name=$("#fn").value.trim(),first=name.split(" ")[0],nt=$("#nt").value.trim(),date=fmtD(st.day);
+ $("#doneTxt").textContent=`${st.svc.n} · ${date} à ${st.slot}. Un rappel vous sera envoyé la veille.`;
+ $("#waConf").textContent=`✅ Bonjour ${first}, votre RDV chez WB Coiffure est confirmé :\n${st.svc.n} (${st.svc.d} min, ${st.svc.p} €)\n📅 ${date} à ${st.slot}\n📍 849 Av. de l'Europe, Castelnau-le-Lez`;
+ $("#waRem").textContent=`⏰ Rappel (la veille) : on vous attend demain à ${st.slot}. Un empêchement ? Répondez ANNULER pour libérer le créneau.`;
+ const msg=`Bonjour WB Coiffure, je souhaite confirmer mon rendez-vous :\n• Prestation : ${st.svc.n} (${st.svc.d} min – ${st.svc.p} €)\n• Date : ${date} à ${st.slot}\n• Nom : ${name}\n• Tél : ${$("#ph").value.trim()}${nt?"\n• Note : "+nt:""}`;
+ $("#waLink").href=`https://wa.me/${SALON_PHONE}?text=${encodeURIComponent(msg)}`;
+ $("#mailLink").href=`mailto:wbcoiffure@gmail.com?subject=${encodeURIComponent("Demande de RDV – "+st.svc.n)}&body=${encodeURIComponent(msg)}`;
+}
+$("#next").onclick=()=>{if(canNext()||st.step===3)go(st.step+1);};
+$("#prev").onclick=()=>{if(st.step>1)go(st.step-1);};
+$("#restart").onclick=()=>{Object.assign(st,{step:1,svc:null,day:null,slot:null});
+ document.querySelectorAll(".opt,.day").forEach(o=>o.classList.remove("sel"));["fn","ph","nt"].forEach(i=>$("#"+i).value="");update();};
+update();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(wb-coiffure-mixte-barb-0c76)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

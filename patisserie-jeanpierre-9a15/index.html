@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pâtisserie Jeanpierre Theux — Assistant 24/7 & Click & Collect (démo)</title>
+<style>
+:root{--gold:#8d7454;--choc:#3f281c;--cream:#faf6f0;--line:#e7ddcf;--wa:#25d366;--ok:#2f7d4f;--err:#b3402a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--choc);background:var(--cream);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.7rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.btn-p{background:var(--choc);color:#fff}.btn-g{background:var(--gold);color:#fff}.btn-w{background:var(--wa);color:#fff}
+.btn-o{background:#fff;border:1px solid var(--line);color:var(--choc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;gap:24px;padding:32px 0}
+.hero h1{font-size:2rem;line-height:1.15}
+.hero p{color:#6b5847;margin:12px 0 18px}
+.tag{display:inline-block;background:#efe6d9;color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:20px;margin-bottom:10px}
+.hero-img{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#e9dfd1}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:36px 0}
+h2{font-size:1.6rem;margin-bottom:6px}
+.sub{color:#6b5847;margin-bottom:20px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat{font-family:Georgia,serif;font-size:2rem;color:var(--gold);font-weight:700}
+.calc{display:grid;gap:12px;margin-top:14px}
+.calc label{font-size:.9rem;font-weight:600}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--choc)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.result{background:var(--choc);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.result .stat{color:#e8d3b3}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.field .e{color:var(--err);font-size:.8rem;min-height:1em;display:block}
+.invalid{border-color:var(--err)!important}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:.85rem}
+.slot.on{background:var(--choc);color:#fff;border-color:var(--choc)}
+.prod{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.recap{background:#f3ece2;border-radius:12px;padding:16px;margin-top:10px;white-space:pre-line;font-size:.92rem}
+.hidden{display:none!important}
+.stars{font-size:1.8rem;color:#d9b45a;letter-spacing:4px}
+footer{background:var(--choc);color:#e8dccb;padding:28px 0 90px;font-size:.9rem}
+footer a{color:#fff}
+.demo-banner{background:var(--gold);color:#fff;text-align:center;font-size:.8rem;padding:6px}
+/* Chat widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:40;width:62px;height:62px;border-radius:50%;background:var(--choc);color:#fff;border:0;box-shadow:0 6px 20px rgba(63,40,28,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;background:var(--wa);border-radius:50%;border:2px solid #fff}
+#chat{position:fixed;z-index:50;right:16px;bottom:88px;width:360px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.ch-head{background:var(--choc);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ch-head .av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.ch-head b{display:block;font-size:.95rem}.ch-head small{font-size:.75rem;opacity:.85}
+.ch-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:12px;background:#f5efe6;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.9rem;white-space:pre-line}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.m.me{background:#e3d5c0;align-self:flex-end;border-top-right-radius:3px}
+#quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line);max-height:150px;overflow-y:auto}
+#quick button{padding:7px 10px;border-radius:16px;border:1px solid var(--gold);background:#fff;color:var(--choc);font-size:.8rem;cursor:pointer}
+#quick button.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.ch-in{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.ch-in input{padding:9px 10px}
+.ch-in button{flex:none;padding:0 14px}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:56px 0}.hero h1{font-size:2.6rem}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#chat{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}.nav .btn{padding:9px 12px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="demo-banner">Démo de proposition — module prêt à greffer sur patisseriejeanpierre.be</div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">
+    <img src="https://www.patisseriejeanpierre.be/themes/custom/expansion/assets/dist/images/patisserie-JeanPierre-logo.svg" alt="Pâtisserie Jeanpierre" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+    <span><b>Jeanpierre</b><small>Pâtisserie · Theux</small></span>
+  </a>
+  <button class="btn btn-p" onclick="openChat()">Assistant 24/7</button>
+</div></header>
+<template id="logoTpl"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Logo Jeanpierre"><circle cx="24" cy="24" r="22" fill="#3f281c"/><circle cx="24" cy="24" r="19" fill="none" stroke="#8d7454" stroke-width="1.2"/><path d="M14 27h20l-2.5 8h-15z" fill="#8d7454"/><path d="M15 27c0-5 4-8 9-8s9 3 9 8" fill="#faf6f0"/><text x="24" y="17" text-anchor="middle" font-family="Georgia" font-size="9" fill="#e8d3b3" font-weight="700">JP</text></svg></template>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="tag">Theux · Place du Perron</span>
+    <h1>Vos clients ont leur réponse en 3 secondes, même à 22h.</h1>
+    <p>Un assistant qui répond aux questions répétitives (horaires, commandes, gâteaux d'anniversaire, allergènes), prend les commandes Click &amp; Collect et relance automatiquement les avis Google — sans que l'équipe décroche le téléphone.</p>
+    <div class="cta">
+      <button class="btn btn-p" onclick="openChat()">💬 Tester l'assistant</button>
+      <a class="btn btn-o" href="#commande">🧁 Commande express</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="https://www.patisseriejeanpierre.be/sites/default/files/styles/small/public/2025-11/Patisserie-JeanPierre-THEUX--01.jpg.webp?itok=SU4Ugu9I" alt="Boutique Pâtisserie Jeanpierre à Theux" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=900&q=80';this.addEventListener('error',()=>this.remove())"></div>
+</div>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Le temps gagné, concrètement</h2>
+  <p class="sub">Chaque appel « vous êtes ouverts lundi ? » interrompt la vente au comptoir. L'assistant les absorbe.</p>
+  <div class="grid g3">
+    <div class="card"><div class="stat">−70 %</div><b>d'appels répétitifs</b><p class="sub" style="margin:0">Horaires, adresse, commandes, allergènes : réponse instantanée.</p></div>
+    <div class="card"><div class="stat">24/7</div><b>commandes captées</b><p class="sub" style="margin:0">Le soir et le lundi (jour de fermeture), les demandes arrivent prêtes sur WhatsApp.</p></div>
+    <div class="card"><div class="stat">×3</div><b>avis Google</b><p class="sub" style="margin:0">Relance automatique après chaque retrait Click &amp; Collect.</p></div>
+  </div>
+  <div class="card calc" style="margin-top:14px">
+    <b class="serif" style="font-size:1.15rem">Calculez votre gain</b>
+    <label>Appels / messages par jour : <span id="vCalls">15</span></label>
+    <input type="range" id="calls" min="3" max="60" value="15">
+    <label>Durée moyenne d'un appel (min) : <span id="vMin">3</span></label>
+    <input type="range" id="mins" min="1" max="8" value="3">
+    <div class="result"><div class="stat" id="hours">0 h</div>libérées chaque mois pour le comptoir et le laboratoire<br><small id="hoursDetail"></small></div>
+  </div>
+</div></section>
+
+<section id="commande"><div class="wrap">
+  <h2>Commande express Click &amp; Collect</h2>
+  <p class="sub">Démo fonctionnelle : la commande arrive pré-remplie sur le WhatsApp de la boutique. Ouvert du mardi au samedi 6h–18h, dimanche 6h–17h, fermé le lundi.</p>
+  <div class="grid g2">
+    <form class="card" id="orderForm" novalidate>
+      <b class="serif" style="font-size:1.1rem">1. Votre sélection</b>
+      <div id="prods" style="margin:8px 0 4px"></div>
+      <span class="e" id="eProd" style="color:var(--err);font-size:.8rem"></span>
+      <div class="field"><label for="note">Gâteau personnalisé / message (optionnel)</label><textarea id="note" rows="2" maxlength="200" placeholder="Ex : « Joyeux anniversaire Léa », sans fruits à coque…"></textarea></div>
+      <b class="serif" style="font-size:1.1rem">2. Retrait à Theux</b>
+      <div class="field" style="margin-top:8px"><label for="date">Date</label><input type="date" id="date"><span class="e" id="eDate"></span></div>
+      <div class="field"><label>Créneau</label><div class="slots" id="slots"><small>Choisissez d'abord une date.</small></div><span class="e" id="eSlot"></span></div>
+      <b class="serif" style="font-size:1.1rem">3. Vos coordonnées</b>
+      <div class="field" style="margin-top:8px"><label for="name">Nom</label><input id="name" autocomplete="name" placeholder="Prénom Nom"><span class="e" id="eName"></span></div>
+      <div class="field"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="04xx xx xx xx"><span class="e" id="eTel"></span></div>
+      <button class="btn btn-p" style="width:100%" type="submit">Vérifier ma commande</button>
+    </form>
+    <div class="card" id="recapCard">
+      <b class="serif" style="font-size:1.1rem">Récapitulatif</b>
+      <div class="recap" id="recap">Votre récapitulatif apparaîtra ici après validation.</div>
+      <div id="recapActions" class="hidden" style="display:grid;gap:8px;margin-top:12px">
+        <a class="btn btn-w" id="waOrder" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+        <a class="btn btn-o" id="mailOrder">Ou par e-mail</a>
+        <button class="btn btn-o" type="button" onclick="editOrder()">Modifier</button>
+      </div>
+      <div class="hero-img" style="margin-top:14px;aspect-ratio:16/9"><img src="https://www.patisseriejeanpierre.be/sites/default/files/styles/small/public/2025-10/Patisserie-Jeanpierre-service-coins-ok.jpg.webp?itok=CP2cfgCq" alt="Service Pâtisserie Jeanpierre" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=80';this.addEventListener('error',()=>this.remove())"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Booster d'avis Google automatique</h2>
+  <p class="sub">2 h après le retrait, le client reçoit ce message. Les avis 4–5★ vont sur Google, les autres arrivent en privé chez vous.</p>
+  <div class="grid g2">
+    <div class="card" style="background:#f5efe6"><div class="m bot" style="max-width:100%">Bonjour Léa 👋 Merci pour votre commande chez Pâtisserie Jeanpierre à Theux ! Comment avez-vous trouvé votre gâteau ?</div>
+      <div class="stars" id="stars" style="margin-top:10px;cursor:pointer"></div><p id="starMsg" style="font-size:.9rem;margin-top:6px">Cliquez une note pour tester.</p></div>
+    <div class="card"><b>Inclus dans l'offre — 280 €</b><p class="sub" style="margin:6px 0 0">✔ Assistant FAQ 24/7 greffé sur votre site actuel<br>✔ Click &amp; Collect vers WhatsApp<br>✔ Carte fidélité / promos WhatsApp<br>✔ Relance automatique des avis Google<br>✔ Mise en place et réglages inclus</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b class="serif" style="font-size:1.1rem;color:#fff">Pâtisserie Jeanpierre — Theux</b><br>
+  Place du Perron 35, 4910 Theux<br>
+  <a href="tel:+3287353800">087 35 38 00</a> · <a href="mailto:info@patisseriejeanpierre.be">info@patisseriejeanpierre.be</a><br>
+  Lundi fermé · Mar–sam 6h00–18h00 · Dim 6h00–17h00<br>
+  <a href="https://www.instagram.com/patisserie.jeanpierre" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.patisseriejeanpierre.be/points-de-vente/theux" target="_blank" rel="noopener">Site officiel</a>
+</div></footer>
+
+<button id="fab" onclick="toggleChat()" aria-label="Ouvrir l'assistant"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg><span class="dot"></span></button>
+<div id="chat" class="hidden" role="dialog" aria-label="Assistant Pâtisserie Jeanpierre">
+  <div class="ch-head"><div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M5 14h14l-2 6H7z"/><path d="M6 14c0-4 3-6 6-6s6 2 6 6z" opacity=".8"/></svg></div>
+    <div><b>Assistant Jeanpierre</b><small id="status"></small></div><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="quick"></div>
+  <form class="ch-in" id="chForm"><input id="chIn" placeholder="Posez votre question…" autocomplete="off"><button class="btn btn-p" type="submit">➤</button></form>
+</div>
+
+<script>
+const PHONE='3287353800', EMAIL='info@patisseriejeanpierre.be';
+const $=id=>document.getElementById(id);
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+// Hours: 0=Sun
+const HOURS={0:[6,17],1:null,2:[6,18],3:[6,18],4:[6,18],5:[6,18],6:[6,18]};
+function isOpenNow(){const d=new Date(),h=HOURS[d.getDay()];const x=d.getHours()+d.getMinutes()/60;return h&&x>=h[0]&&x<h[1]}
+$('status').textContent=isOpenNow()?'🟢 Boutique ouverte · répond en direct':'🌙 Boutique fermée · assistant actif 24/7';
+
+/* Time saved calculator */
+function calc(){const c=+$('calls').value,m=+$('mins').value;$('vCalls').textContent=c;$('vMin').textContent=m;
+ const h=c*0.7*m*26/60;$('hours').textContent=Math.round(h)+' h';$('hoursDetail').textContent=`≈ ${Math.round(c*0.7)} appels/jour absorbés × ${m} min × 26 jours ouvrés`}
+['calls','mins'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* Chat */
+const FAQ={
+ 'Horaires':'🕕 Nos horaires à Theux :\n• Lundi : fermé\n• Mardi → samedi : 6h00 – 18h00\n• Dimanche : 6h00 – 17h00',
+ 'Adresse & parking':'📍 Place du Perron 35, 4910 Theux — en plein centre du village, à quelques km de Spa, Sprimont et Verviers.',
+ 'Commander un gâteau':'🎂 Gâteaux, tartes, cakes, macarons… Vous pouvez commander en 1 minute via notre Click & Collect : choisissez, sélectionnez un créneau, c\'est envoyé à la boutique.',
+ 'Pains & viennoiseries':'🥐 Pains, baguettes, petits pains, briocherie / cramique et viennoiseries artisanales, tous les jours d\'ouverture dès 6h00.',
+ 'Allergènes':'🌾 Nos produits peuvent contenir gluten, œufs, lait et fruits à coque. Pour une demande précise (sans gluten, sans noix…), un conseiller vous répond directement sur WhatsApp.',
+ 'Glaces & salé':'🍨 Nous proposons aussi des glaces artisanales et des plaisirs salés. La disponibilité varie selon la saison.'
+};
+const ACTIONS=[['📅 Commande / retrait',()=>{closeChat();location.hash='';$('commande').scrollIntoView({behavior:'smooth'})}],['💬 Parler à la boutique',()=>{say('me','Parler à la boutique');bot('Je vous transfère sur WhatsApp avec votre question pré-remplie 👇');window.open(wa('Bonjour Pâtisserie Jeanpierre (Theux), j\'ai une question : '),'_blank')},'wa']];
+function say(who,t){const d=document.createElement('div');d.className='m '+who;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
+function bot(t){setTimeout(()=>say('bot',t),350)}
+function renderQuick(){const q=$('quick');q.innerHTML='';Object.keys(FAQ).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{say('me',k);bot(FAQ[k])};q.appendChild(b)});
+ ACTIONS.forEach(([l,f,c])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(c)b.className=c;b.onclick=f;q.appendChild(b)})}
+const KEYS=[[/horaire|ouvert|ferm|heure|lundi|dimanche/i,'Horaires'],[/adresse|où|ou est|parking|venir|perron/i,'Adresse & parking'],[/gâteau|gateau|anniv|commande|tarte|macaron|cake/i,'Commander un gâteau'],[/pain|baguette|croissant|viennois|cramique|brioche/i,'Pains & viennoiseries'],[/allerg|gluten|noix|lactose|vegan/i,'Allergènes'],[/glace|salé|sale/i,'Glaces & salé']];
+$('chForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chIn').value.trim();if(!v)return;say('me',v);$('chIn').value='';
+ const k=KEYS.find(([r])=>r.test(v));
+ if(k)bot(FAQ[k[1]]);else{setTimeout(()=>{say('bot','Je transmets votre question à l\'équipe sur WhatsApp, elle vous répondra rapidement.');const a=document.createElement('a');a.className='btn btn-w';a.style.alignSelf='flex-start';a.target='_blank';a.rel='noopener';a.href=wa('Bonjour Pâtisserie Jeanpierre (Theux) : '+v);a.textContent='Ouvrir WhatsApp';$('msgs').appendChild(a);$('msgs').scrollTop=1e6},350)}});
+let started=false;
+function openChat(){$('chat').classList.remove('hidden');if(!started){started=true;renderQuick();say('bot','Bonjour 👋 Je suis l\'assistant de la Pâtisserie Jeanpierre à Theux. Choisissez une question ou écrivez-moi.')}setTimeout(()=>$('chIn').focus(),50)}
+function closeChat(){$('chat').classList.add('hidden')}
+function toggleChat(){$('chat').classList.contains('hidden')?openChat():closeChat()}
+
+/* Click & Collect */
+const PRODUCTS=['Baguette tradition','Pain artisanal','Cramique','Croissants (x4)','Assortiment de macarons','Tarte du jour','Petits gâteaux (x4)','Gâteau d\'anniversaire'];
+const cart={};
+$('prods').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><span>${p}</span><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Moins">−</button><span id="q${i}">0</span><button type="button" data-i="${i}" data-d="1" aria-label="Plus">+</button></div></div>`).join('');
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;cart[i]=Math.max(0,Math.min(20,(cart[i]||0)+ +b.dataset.d));$('q'+i).textContent=cart[i];$('eProd').textContent=''});
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();$('date').min=iso(today);const mx=new Date();mx.setDate(mx.getDate()+30);$('date').max=iso(mx);
+let slot=null;
+function parseDate(v){const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function dateError(v){if(!v)return'Choisissez une date de retrait.';const d=parseDate(v);if(v<iso(today))return'Cette date est passée.';if(v>$('date').max)return'Commandes possibles jusqu\'à 30 jours à l\'avance.';if(!HOURS[d.getDay()])return'La boutique est fermée le lundi — choisissez un autre jour.';return''}
+function renderSlots(){slot=null;const v=$('date').value,err=dateError(v);$('eDate').textContent=v?err:'';$('date').classList.toggle('invalid',!!(v&&err));const s=$('slots');s.innerHTML='';
+ if(!v||err){s.innerHTML='<small>Choisissez d\'abord une date valide.</small>';return}
+ const [o,c]=HOURS[parseDate(v).getDay()];const now=new Date();const isToday=v===iso(now);let n=0;
+ for(let h=Math.max(o+1,7);h<c;h++)for(const m of[0,30]){const t=h+m/60;if(isToday&&t<now.getHours()+now.getMinutes()/60+2)continue;const lab=pad(h)+':'+pad(m);const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=lab;b.onclick=()=>{s.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=lab;$('eSlot').textContent=''};s.appendChild(b);n++}
+ if(!n)s.innerHTML='<small>Plus de créneau aujourd\'hui (2h de préparation minimum). Choisissez demain.</small>'}
+$('date').addEventListener('change',renderSlots);
+function setErr(id,eid,msg){$(eid).textContent=msg;if(id)$(id).classList.toggle('invalid',!!msg);return !msg}
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();
+ const items=PRODUCTS.map((p,i)=>cart[i]?`• ${cart[i]} × ${p}`:null).filter(Boolean);
+ let ok=true;
+ if(!items.length){$('eProd').textContent='Ajoutez au moins un produit.';ok=false}
+ ok=setErr('date','eDate',dateError($('date').value))&&ok;
+ ok=setErr(null,'eSlot',!dateError($('date').value)&&!slot?'Choisissez un créneau de retrait.':'')&&ok;
+ const name=$('name').value.trim(),tel=$('tel').value.replace(/[\s.\-\/]/g,'');
+ ok=setErr('name','eName',name.length<2?'Indiquez votre nom.':'')&&ok;
+ ok=setErr('tel','eTel',!/^(\+|00)?\d{9,13}$/.test(tel)?'Numéro invalide (ex : 0471 23 45 67).':'')&&ok;
+ if(!ok){document.querySelector('.e:not(:empty)')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const d=parseDate($('date').value).toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+ const note=$('note').value.trim();
+ const txt=`Bonjour Pâtisserie Jeanpierre (Theux) 👋\nNouvelle commande Click & Collect :\n${items.join('\n')}${note?'\nPrécision : '+note:''}\n\nRetrait : ${d} à ${slot}\nNom : ${name}\nTél : ${$('tel').value.trim()}`;
+ $('recap').textContent=txt;$('waOrder').href=wa(txt);
+ $('mailOrder').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Commande Click & Collect — '+name)+'&body='+encodeURIComponent(txt);
+ $('recapActions').classList.remove('hidden');$('recapCard').scrollIntoView({behavior:'smooth'})});
+function editOrder(){$('recapActions').classList.add('hidden');$('recap').textContent='Modifiez votre commande puis validez à nouveau.';$('orderForm').scrollIntoView({behavior:'smooth'})}
+
+/* Review booster */
+function renderStars(n){$('stars').innerHTML=[1,2,3,4,5].map(i=>`<span data-s="${i}" role="button" aria-label="${i} étoiles">${i<=n?'★':'☆'}</span>`).join('')}
+renderStars(0);
+$('stars').addEventListener('click',e=>{const s=+e.target.dataset.s;if(!s)return;renderStars(s);
+ $('starMsg').innerHTML=s>=4?'🎉 Merci ! → le client est redirigé vers <b>votre fiche Google</b> pour publier son avis en 1 clic.':'🙏 Merci pour votre retour. → Message <b>privé</b> envoyé au gérant pour corriger le tir, rien de public.'});
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(patisserie-jeanpierre-9a15)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

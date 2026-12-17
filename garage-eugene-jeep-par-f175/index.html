@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Eugène Jeep Parts — Devis express | Reims</title>
+<meta name="description" content="Eugène Jeep : entretien de véhicules anciens à Reims, pièces détachées Jeep Willys, Ford, Hotchkiss. Estimation de devis instantanée.">
+<style>
+:root{--r:#ba0000;--rd:#8a0000;--k:#1b1b18;--o:#4b5320;--s:#f5f2ea;--l:#e4ded0;--t:#2a2a26;--m:#6b675c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--s);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--k);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--r)}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:44px;width:auto;border-radius:6px;background:#fff}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.5px}
+.brand small{color:#cfc8b6;font-size:.75rem}
+.hcta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:inherit}
+.br{background:var(--r);color:#fff}.br:hover{background:var(--rd)}
+.bg{background:#25d366;color:#08331a}
+.bo{background:transparent;border:2px solid currentColor}
+.hcta .btn{padding:9px 12px;font-size:.85rem}
+.hero{background:linear-gradient(135deg,#1b1b18 0%,#2f3320 100%);color:#fff;padding:34px 0 40px}
+.hg{display:grid;gap:24px;align-items:center}
+.tag{display:inline-block;background:var(--r);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;margin:12px 0}
+.hero p{color:#ddd6c4;max-width:560px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hbtn .btn{flex:1 1 200px;padding:15px}
+.hours{margin-top:14px;font-size:.88rem;color:#cfc8b6}
+.hero .pics{display:flex;gap:12px;justify-content:center}
+.hero .pics img{max-width:46%;height:auto;max-height:180px;object-fit:contain;background:#f5f2ea;border-radius:12px;padding:8px}
+section{padding:42px 0}
+h2{font-size:1.55rem;margin-bottom:6px}
+.sub{color:var(--m);margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+#devis{background:#fff;border-top:4px solid var(--r);scroll-margin-top:80px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:6px;border-radius:9px;background:var(--l)}
+.steps span.on{background:var(--r)}
+.st{display:none}.st.on{display:block}
+.st h3{font-size:1.1rem;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;height:100%;border:2px solid var(--l);border-radius:12px;padding:12px;cursor:pointer;background:var(--s);font-weight:600;font-size:.92rem}
+.opt label small{display:block;font-weight:400;color:var(--m);font-size:.78rem;margin-top:2px}
+.opt input:checked+label{border-color:var(--r);background:#fff1f1}
+.opt input:focus-visible+label{outline:3px solid #f3b0b0}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px;border:2px solid var(--l);border-radius:10px;font:inherit;background:#fff}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--r);outline:0}
+.fld.err input,.fld.err select{border-color:var(--r)}
+.em{color:var(--r);font-size:.8rem;display:none}.fld.err .em{display:block}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:2px solid var(--l);background:#fff;font-size:1.3rem;cursor:pointer}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.qty output{min-width:40px;text-align:center;font-weight:700;font-size:1.2rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav .btn{flex:1}
+.bk{background:var(--s);color:var(--t);border:2px solid var(--l)}
+.live{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.live b{font-size:1.3rem;color:#ffd3d3}
+.recap{background:var(--s);border-radius:12px;padding:14px;margin:12px 0;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--l)}
+.recap div:last-child{border:0}
+.recap b{text-align:right}
+.price{font-size:2rem;font-weight:800;color:var(--r);text-align:center;margin:8px 0}
+.note{font-size:.78rem;color:var(--m);text-align:center}
+.send{display:grid;gap:10px;margin-top:14px}
+.ok{background:#eaf6ea;border:1px solid #b8deb8;color:#245c24;padding:10px;border-radius:10px;margin-top:10px;font-size:.9rem;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.svc h3{font-size:1rem;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.svc p{font-size:.88rem;color:var(--m)}
+.svc .pr{margin-top:8px;font-weight:700;color:var(--o);font-size:.85rem}
+.ico{width:34px;height:34px;border-radius:9px;background:#fff1f1;color:var(--r);display:grid;place-items:center;flex:none}
+.gar li{list-style:none;padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--l)}
+.gar li:before{content:"✓";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone span{background:var(--s);border:1px solid var(--l);padding:5px 10px;border-radius:99px;font-size:.84rem}
+.two{display:grid;gap:16px}
+footer{background:var(--k);color:#cfc8b6;padding:28px 0;font-size:.9rem}
+footer b{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:9px 10px;background:#fff;border-top:1px solid var(--l);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sticky .btn{flex:1;padding:12px 6px;font-size:.88rem}
+@media(min-width:820px){.hg{grid-template-columns:1.2fr 1fr}.two{grid-template-columns:1fr 1fr}.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:520px){.hcta .hide{display:none}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w hb">
+  <a class="brand" href="#top" aria-label="Garage Eugène Jeep Parts">
+    <img src="https://www.eugene-jeep.com/img/logo-1742898602.jpg" alt="Logo Eugène Jeep" onerror="this.replaceWith(document.getElementById('lg').content.cloneNode(true))">
+    <span><b>EUGÈNE JEEP</b><small>Garage &amp; Parts · Reims</small></span>
+  </a>
+  <div class="hcta">
+    <a class="btn br" href="tel:+33326356322">📞 <span>03 26 35 63 22</span></a>
+    <a class="btn bg hide" href="tel:+33326356322" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div></header>
+<template id="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#4b5320"/><circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 13l5.3 12.6 13.7 1.1-10.4 9 3.2 13.3L32 41.9 20.2 49l3.2-13.3-10.4-9 13.7-1.1z" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="14" fill="#ba0000">EJ</text></svg></template>
+
+<main id="top">
+<section class="hero"><div class="w hg">
+  <div>
+    <span class="tag">VÉHICULES ANCIENS · WILLYS · FORD · HOTCHKISS</span>
+    <h1>Votre Jeep entre de bonnes mains.<br>Estimation en 30 secondes.</h1>
+    <p>Eugène Jeep : entretien de véhicules anciens à Reims, pièces détachées Jeep et Willys. <b>La qualité au juste prix !</b> Obtenez une fourchette de prix tout de suite, puis envoyez votre demande en un clic.</p>
+    <div class="hbtn">
+      <a class="btn br" href="#devis">⚡ Estimer mon intervention</a>
+      <a class="btn bo" href="tel:+33326356322">📞 Appel urgence atelier</a>
+    </div>
+    <p class="hours">🕘 9h–12h / 13h30–18h · 📍 83 TER Rue Ernest Renan, 51100 Reims</p>
+  </div>
+  <div class="pics">
+    <img src="https://www.eugene-jeep.com/images/willys.png" alt="Jeep Willys" onerror="this.remove()">
+    <img src="https://www.eugene-jeep.com/images/ford-gpw.png" alt="Ford GPW" onerror="this.remove()">
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Devis express</h2>
+  <p class="sub">3 étapes, sans engagement. Fourchette indicative, confirmée par l'atelier après inspection.</p>
+  <div class="card" id="devis">
+    <div class="steps"><span class="on"></span><span></span><span></span></div>
+    <form id="f" novalidate>
+      <div class="st on" data-s="1">
+        <h3>1. Votre véhicule</h3>
+        <div class="opts" id="veh"></div>
+        <h3 style="margin-top:18px">Type d'intervention</h3>
+        <div class="opts" id="int"></div>
+        <p class="em" id="e1" style="margin-top:8px">Choisissez un véhicule et une intervention.</p>
+      </div>
+      <div class="st" data-s="2">
+        <h3>2. Détails</h3>
+        <div class="fld"><label>Quantité / nombre d'éléments concernés</label>
+          <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Plus">+</button></div>
+          <small style="color:var(--m)" id="qh"></small></div>
+        <h3>Délai souhaité</h3>
+        <div class="opts" id="urg"></div>
+        <h3 style="margin-top:18px">Options</h3>
+        <div class="opts">
+          <div class="opt"><input type="checkbox" id="o1" value="Véhicule non roulant (plateau)"><label for="o1">Véhicule non roulant<small>Enlèvement plateau +90 à 150 €</small></label></div>
+          <div class="opt"><input type="checkbox" id="o2" value="Pièces d'origine (NOS) privilégiées"><label for="o2">Pièces d'origine NOS<small>Si disponibles, +20 %</small></label></div>
+        </div>
+      </div>
+      <div class="st" data-s="3">
+        <h3>3. Votre estimation</h3>
+        <div class="price" id="pr">—</div>
+        <p class="note">Estimation indicative TTC (main d'œuvre + pièces courantes). Prix final après diagnostic à l'atelier.</p>
+        <div class="recap" id="rc"></div>
+        <div class="fld" id="fn"><label for="nom">Nom *</label><input id="nom" autocomplete="name"><span class="em">Indiquez votre nom.</span></div>
+        <div class="fld" id="ft"><label for="tel">Téléphone *</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="em">Numéro invalide (ex. 06 12 34 56 78).</span></div>
+        <div class="fld"><label for="msg">Précisions (modèle, année, symptôme…)</label><textarea id="msg" rows="3"></textarea></div>
+        <div class="send">
+          <button type="button" class="btn bg" data-go="wa">💬 Envoyer sur WhatsApp</button>
+          <button type="button" class="btn br" data-go="mail">✉️ Envoyer par email</button>
+          <a class="btn bo" style="color:var(--t)" href="tel:+33326356322">📞 Ou appeler : 03 26 35 63 22</a>
+        </div>
+        <div class="ok" id="ok">✅ Demande prête ! L'atelier vous recontacte rapidement aux heures d'ouverture.</div>
+      </div>
+      <div class="live" id="live"><span>Estimation en direct</span><b id="lp">Choisissez une intervention</b></div>
+      <div class="nav"><button type="button" class="btn bk" id="pv" hidden>← Retour</button><button type="button" class="btn br" id="nx">Continuer →</button></div>
+    </form>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="w">
+  <h2>Nos interventions</h2>
+  <p class="sub">Spécialistes Jeep Willys MB, Ford GPW/GP, Hotchkiss M201 et véhicules militaires anciens.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section><div class="w two">
+  <div class="card">
+    <h2>Nos engagements</h2>
+    <ul class="gar">
+      <li><b>Devis gratuit</b> et validé avant tout travaux</li>
+      <li><b>La qualité au juste prix</b> : aucun dépassement sans votre accord</li>
+      <li><b>Savoir-faire véhicules anciens</b> : boîtes T84, culasses GPW, carrosseries Willys &amp; Ford</li>
+      <li><b>Pièces détachées</b> Willys, Ford, Hotchkiss en stock ou sur commande</li>
+      <li><b>Réponse rapide</b> aux heures d'ouverture : 9h–12h / 13h30–18h</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Zone desservie</h2>
+    <p class="sub" style="margin:0">Atelier à Reims, clients de toute la Marne et au-delà (pièces expédiées partout en France).</p>
+    <div class="zone"><span>Reims</span><span>Tinqueux</span><span>Bétheny</span><span>Cormontreuil</span><span>Saint-Brice-Courcelles</span><span>Épernay</span><span>Châlons-en-Champagne</span><span>Rethel</span><span>Soissons</span><span>Laon</span><span>📦 France entière (pièces)</span></div>
+    <p style="margin-top:14px"><b>📍 83 TER Rue Ernest Renan, 51100 Reims</b><br>📞 <a href="tel:+33326356322">+33 3 26 35 63 22</a><br>✉️ <a href="mailto:eugenejeep.rs@gmail.com">eugenejeep.rs@gmail.com</a><br>🌐 <a href="https://www.eugene-jeep.com/fr/" target="_blank" rel="noopener">eugene-jeep.com</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w"><b>Garage Eugène Jeep Parts</b> · 83 TER Rue Ernest Renan, 51100 Reims · +33 3 26 35 63 22 · eugenejeep.rs@gmail.com<br><small>Estimations indicatives, non contractuelles. Démo devis express.</small></div></footer>
+
+<div class="sticky">
+  <a class="btn br" href="tel:+33326356322">📞 Appeler</a>
+  <a class="btn bg" href="tel:+33326356322" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn bk" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const PHONE="33326356322",MAIL="eugenejeep.rs@gmail.com";
+const VEH=[["Willys MB / CJ","1941-1960"],["Ford GPW / GP","1941-1945"],["Hotchkiss M201","1955-1966"],["Dodge WC","Command car…"],["Autre ancien","Préciser plus bas"]];
+const INT=[
+ {n:"Entretien / vidange",d:"Huile, filtres, graissage, réglages",min:180,max:320,u:"",q:0,ic:"🛢️"},
+ {n:"Diagnostic panne",d:"Électrique, allumage, carburation",min:90,max:180,u:"",q:0,ic:"🔍"},
+ {n:"Freins & trains",d:"Mâchoires, cylindres, cardans",min:250,max:600,u:"",q:0,ic:"🛞"},
+ {n:"Moteur (culasse, joints)",d:"Insert goujon, rectif, joint de culasse",min:450,max:1400,u:"",q:0,ic:"⚙️"},
+ {n:"Boîte de vitesses T84",d:"Démontage, révision, remontage",min:650,max:1300,u:"",q:0,ic:"🔧"},
+ {n:"Carrosserie / tôlerie",d:"Ailes, passages de roue, coffres",min:350,max:900,u:"panneau(x)",q:1,ic:"🔨"},
+ {n:"Pare-brise",d:"Rénovation cadre, vitrage, joints",min:300,max:750,u:"",q:0,ic:"🪟"},
+ {n:"Pièces détachées",d:"Fourniture Willys, Ford, Hotchkiss",min:25,max:180,u:"pièce(s)",q:1,ic:"📦"},
+ {n:"Restauration complète",d:"Caisse, mécanique, peinture",min:9000,max:22000,u:"",q:0,ic:"🏆"}];
+const URG=[["Standard","Sous 2–4 semaines",1],["Prioritaire","Sous 1 semaine, +15 %",1.15],["Urgence","Véhicule immobilisé, +30 %",1.3]];
+const $=s=>document.querySelector(s),fmt=n=>(Math.round(n/10)*10).toLocaleString("fr-FR")+" €";
+function opts(id,name,list,lab){$(id).innerHTML=list.map((x,i)=>`<div class="opt"><input type="radio" name="${name}" id="${name}${i}" value="${i}"${name=="u"&&!i?" checked":""}><label for="${name}${i}">${lab(x)}</label></div>`).join("")}
+opts("#veh","v",VEH,x=>`${x[0]}<small>${x[1]}</small>`);
+opts("#int","i",INT,x=>`${x.ic} ${x.n}<small>${x.d}</small>`);
+opts("#urg","u",URG,x=>`${x[0]}<small>${x[1]}</small>`);
+$("#svc").innerHTML=INT.map(x=>`<div class="card svc"><h3><span class="ico">${x.ic}</span>${x.n}</h3><p>${x.d}</p><p class="pr">À partir de ${x.min.toLocaleString("fr-FR")} €${x.u?" / "+x.u.replace("(s)","").replace("(x)",""):""}</p></div>`).join("");
+let step=1,qty=1;
+const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?+e.value:null};
+function calc(){const i=val("i");if(i==null)return null;const s=INT[i],u=URG[val("u")??0][2],q=s.q?qty:1,nos=$("#o2").checked?1.2:1,pl=$("#o1").checked;
+ let a=s.min*q*u*nos,b=s.max*q*u*nos;if(s.q&&q>1){a*=.95;b*=.92}if(pl){a+=90;b+=150}return[a,b]}
+function txt(){const r=calc();return r?`${fmt(r[0])} – ${fmt(r[1])}`:"Choisissez une intervention"}
+function upd(){const i=val("i"),s=i!=null?INT[i]:null;$("#lp").textContent=txt();
+ $("#qh").textContent=s&&s.q?`Nombre de ${s.u}`:"Forfait : quantité non applicable pour cette intervention";
+ $("#qm").disabled=$("#qp").disabled=!(s&&s.q);$("#q").textContent=s&&s.q?qty:"—"}
+function show(){document.querySelectorAll(".st").forEach(e=>e.classList.toggle("on",+e.dataset.s==step));
+ document.querySelectorAll(".steps span").forEach((e,k)=>e.classList.toggle("on",k<step));
+ $("#pv").hidden=step==1;$("#nx").hidden=step==3;$("#live").style.display=step==3?"none":"flex";
+ if(step==3){$("#pr").textContent=txt();$("#rc").innerHTML=rows().map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
+ $("#devis").scrollIntoView({behavior:"smooth",block:"start"})}
+function rows(){const s=INT[val("i")],o=[...document.querySelectorAll("#o1,#o2")].filter(e=>e.checked).map(e=>e.value);
+ return[["Véhicule",VEH[val("v")][0]],["Intervention",s.n],...(s.q?[["Quantité",qty+" "+s.u]]:[]),["Délai",URG[val("u")??0][0]],["Options",o.join(", ")||"Aucune"]]}
+$("#f").addEventListener("change",()=>{upd();if(val("v")!=null&&val("i")!=null)$("#e1").style.display="none"});
+$("#f").addEventListener("submit",e=>e.preventDefault());
+$("#qm").onclick=()=>{if(qty>1)qty--;upd()};$("#qp").onclick=()=>{if(qty<50)qty++;upd()};
+$("#nx").onclick=()=>{if(step==1&&(val("v")==null||val("i")==null)){$("#e1").style.display="block";return}step++;show()};
+$("#pv").onclick=()=>{step--;$("#ok").style.display="none";show()};
+function check(){const n=$("#nom").value.trim(),t=$("#tel").value.replace(/[\s.\-()]/g,"");
+ const okN=n.length>=2,okT=/^(\+33|0033|0)[1-9]\d{8}$/.test(t)||/^\+\d{9,15}$/.test(t);
+ $("#fn").classList.toggle("err",!okN);$("#ft").classList.toggle("err",!okT);return okN&&okT?{n,t}:null}
+["#nom","#tel"].forEach(s=>$(s).addEventListener("input",e=>e.target.parentNode.classList.remove("err")));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const c=check();if(!c){const f=document.querySelector(".fld.err input");if(f)f.focus();return}
+ const m=$("#msg").value.trim();
+ const body=`Bonjour Eugène Jeep, voici ma demande de devis :\n\n${rows().map(r=>"• "+r[0]+" : "+r[1]).join("\n")}\n• Estimation en ligne : ${txt()}\n${m?"• Précisions : "+m+"\n":""}\nNom : ${c.n}\nTél : ${c.t}\n\nMerci de me recontacter.`;
+ if(b.dataset.go=="wa")window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(body)}`,"_blank","noopener");
+ else location.href=`mailto:${MAIL}?subject=${encodeURIComponent("Demande de devis - "+INT[val("i")].n)}&body=${encodeURIComponent(body)}`;
+ $("#ok").style.display="block"});
+upd();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-eugene-jeep-par-f175)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

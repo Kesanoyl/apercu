@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Vuiart — Garage auto à Reims | Devis express</title>
+<meta name="description" content="Garage Vuiart, 2 Rue de Verdun 51100 Reims. Entretien, vidange, freinage, pneus, diagnostic. Estimez votre devis en 30 secondes et envoyez-le sur WhatsApp.">
+<style>
+:root{--bg:#0f1419;--card:#ffffff;--ink:#1a2028;--mut:#5d6773;--acc:#e8a317;--acc2:#c98a0c;--wa:#25d366;--line:#e3e7ec;--soft:#f4f6f8;--err:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--bg);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--acc)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:1.15rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{font-size:.72rem;color:#aab4bf;letter-spacing:1.5px;text-transform:uppercase}
+.hcta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.b-call{background:var(--acc);color:#111}.b-call:hover{background:var(--acc2)}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{filter:brightness(.93)}
+.b-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.b-sm{padding:9px 12px;font-size:.9rem}
+.hide-m{display:none}
+.hero{color:#fff;background:linear-gradient(120deg,rgba(15,20,25,.94),rgba(15,20,25,.7)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70") center/cover,#1b232c;padding:48px 0 56px}
+.hero .tag{display:inline-block;background:rgba(232,163,23,.15);color:var(--acc);border:1px solid rgba(232,163,23,.4);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:2rem;line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--acc)}
+.hero p{color:#cfd6dd;max-width:560px;margin-bottom:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero .addr{margin-top:18px;font-size:.9rem;color:#aab4bf}
+section{padding:46px 0}
+h2{font-size:1.6rem;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:14px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.svc .ic{width:42px;height:42px;border-radius:10px;background:#fff4dc;display:grid;place-items:center;flex:none;font-size:1.3rem}
+.svc h3{font-size:1.02rem;margin-bottom:2px}
+.svc p{font-size:.9rem;color:var(--mut)}
+/* devis */
+#devis{background:var(--bg);color:#fff}
+#devis .sub{color:#aab4bf}
+.calc{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.stp{display:none}.stp.on{display:block}
+.stp h3{font-size:1.1rem;margin-bottom:12px}
+label.f{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.bad{border-color:var(--err)!important}
+.emsg{color:var(--err);font-size:.85rem;margin-top:4px;display:none}
+.emsg.on{display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:11px 10px;font-size:.9rem;cursor:pointer;text-align:center;height:100%}
+.opt input:checked+span{border-color:var(--acc);background:#fff8e8;font-weight:700}
+.opt input:focus-visible+span{outline:2px solid var(--acc)}
+.est{margin-top:18px;background:var(--soft);border-radius:12px;padding:14px;text-align:center}
+.est small{color:var(--mut);display:block;font-size:.8rem}
+.est b{font-size:1.7rem;color:var(--ink)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav .btn{flex:1}
+.b-back{background:var(--soft);color:var(--ink)}
+.recap{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.recap div:last-child{border:0;background:#fff8e8;font-weight:700}
+.recap span:first-child{color:var(--mut)}
+.recap span:last-child{text-align:right}
+.sendb{display:grid;gap:10px;margin-top:16px}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.ok{display:none;margin-top:12px;background:#e9f9ef;color:#17703a;border-radius:10px;padding:10px;font-size:.9rem;text-align:center}
+.ok.on{display:block}
+/* engagements & zone */
+.eng{background:var(--card);border-radius:14px;padding:18px;border-left:4px solid var(--acc)}
+.eng h3{font-size:1rem;margin-bottom:4px}.eng p{font-size:.9rem;color:var(--mut)}
+.zone{display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.88rem}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:260px;background:#dde3e8}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.contact{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.contact p{margin:6px 0}
+footer{background:var(--bg);color:#aab4bf;font-size:.85rem;padding:24px 0;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(15,20,25,.96);border-top:1px solid #2a333d}
+.sticky .btn{padding:11px 6px;font-size:.88rem}
+@media(min-width:760px){
+ body{padding-bottom:0}.sticky{display:none}.hide-m{display:inline-flex}
+ .hero{padding:80px 0 90px}.hero h1{font-size:2.8rem}
+ .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+ .zone{grid-template-columns:1fr 1fr}
+ .calc{padding:30px;max-width:640px;margin:0 auto}
+ .opts.o3{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="hd">
+ <a href="#" class="brand" aria-label="Garage Vuiart">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#e8a317"/><path d="M32 12a20 20 0 1 0 .01 0z" fill="none" stroke="#0f1419" stroke-width="3" stroke-dasharray="6 4"/><path d="M20 22l12 22 12-22" fill="none" stroke="#0f1419" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><b>GARAGE VUIART</b><small>Mécanique · Reims</small></span>
+ </a>
+ <div class="hcta">
+  <a class="btn b-call b-sm" href="tel:+33326610105"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="hide-m">03 26 61 01 05</span></a>
+  <a class="btn b-wa b-sm hide-m" href="tel:+33326610105" target="_blank" rel="noopener">WhatsApp</a>
+ </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <span class="tag">📍 2 Rue de Verdun · 51100 Reims</span>
+ <h1>Votre garage de confiance <span>à Reims</span>.<br>Devis clair en 30 secondes.</h1>
+ <p>Entretien, freinage, pneus, diagnostic, embrayage… Estimez le prix de votre intervention en ligne et envoyez votre demande directement au garage.</p>
+ <div class="ctas">
+  <a class="btn b-call" href="tel:+33326610105">📞 Appeler le garage</a>
+  <a class="btn b-wa" href="tel:+33326610105" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn b-ghost" href="#devis">Estimer mon devis →</a>
+ </div>
+ <p class="addr">✉️ <a href="mailto:garage.vuiart@orange.fr">garage.vuiart@orange.fr</a></p>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Toutes marques, véhicules particuliers et utilitaires légers.</p>
+ <div class="grid g2 g3" id="svcList"></div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+ <h2>Devis express</h2>
+ <p class="sub">3 étapes, fourchette estimative immédiate, envoi en 1 clic.</p>
+ <form class="calc" id="calc" novalidate>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+  <div class="stp on" data-s="1">
+   <h3>1. Votre intervention</h3>
+   <label class="f" for="svc">Type d’intervention *</label>
+   <select id="svc"><option value="">— Choisir —</option></select>
+   <div class="emsg" id="e-svc">Choisissez une intervention.</div>
+   <div id="qtyBox" style="display:none">
+    <label class="f" for="qty" id="qtyLbl">Quantité</label>
+    <select id="qty"></select>
+   </div>
+   <label class="f">Type de véhicule</label>
+   <div class="opts o3" id="veh"></div>
+   <label class="f">Délai souhaité</label>
+   <div class="opts o3" id="urg"></div>
+   <div class="est"><small>Estimation indicative TTC</small><b id="est1">—</b></div>
+   <div class="nav"><button type="button" class="btn b-call" data-go="2">Continuer →</button></div>
+  </div>
+
+  <div class="stp" data-s="2">
+   <h3>2. Votre véhicule & contact</h3>
+   <label class="f" for="name">Nom *</label>
+   <input id="name" autocomplete="name" placeholder="Ex : Martin Dupont">
+   <div class="emsg" id="e-name">Indiquez votre nom (2 caractères min.).</div>
+   <label class="f" for="tel">Téléphone *</label>
+   <input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+   <div class="emsg" id="e-tel">Numéro invalide (ex : 06 12 34 56 78).</div>
+   <label class="f" for="car">Marque / modèle / année</label>
+   <input id="car" placeholder="Ex : Peugeot 308 – 2017">
+   <label class="f" for="msg">Précisions (bruit, voyant, kilométrage…)</label>
+   <textarea id="msg" rows="3" maxlength="400"></textarea>
+   <div class="nav"><button type="button" class="btn b-back" data-go="1">← Retour</button><button type="button" class="btn b-call" data-go="3">Voir le récap →</button></div>
+  </div>
+
+  <div class="stp" data-s="3">
+   <h3>3. Récapitulatif</h3>
+   <div class="recap" id="recap"></div>
+   <div class="sendb">
+    <a class="btn b-wa" id="sendWa" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <a class="btn b-call" href="tel:+33326610105">📞 Appeler le 03 26 61 01 05</a>
+    <a class="btn b-back" id="sendMail" href="#">✉️ Envoyer par e-mail</a>
+   </div>
+   <div class="ok" id="ok">✅ Votre demande est prête — le garage vous recontacte pour confirmer le prix exact.</div>
+   <p class="note">Estimation indicative (pièces + main-d’œuvre), non contractuelle. Le prix définitif est confirmé par devis après contrôle du véhicule.</p>
+   <div class="nav"><button type="button" class="btn b-back" data-go="2">← Modifier</button><button type="button" class="btn b-back" id="reset">Nouvelle demande</button></div>
+  </div>
+ </form>
+</div></section>
+
+<section id="engagements"><div class="wrap">
+ <h2>Nos engagements</h2>
+ <p class="sub">La transparence avant tout.</p>
+ <div class="grid g2">
+  <div class="eng"><h3>🧾 Devis gratuit avant travaux</h3><p>Aucune intervention sans votre accord sur le prix.</p></div>
+  <div class="eng"><h3>📞 Appel si imprévu</h3><p>Pièce supplémentaire nécessaire ? On vous appelle avant d’agir.</p></div>
+  <div class="eng"><h3>🔧 Pièces de qualité</h3><p>Pièces d’origine ou équivalentes, anciennes pièces restituées sur demande.</p></div>
+  <div class="eng"><h3>🛡️ Garantie légale</h3><p>Travaux et pièces couverts par la garantie légale, entretien sans perte de garantie constructeur.</p></div>
+ </div>
+</div></section>
+
+<section id="zone" style="padding-top:0"><div class="wrap zone">
+ <div>
+  <h2>Zone desservie</h2>
+  <p class="sub" style="margin-bottom:8px">Au cœur de Reims, accessible depuis toute l’agglomération.</p>
+  <div class="chips"><span>Reims</span><span>Tinqueux</span><span>Saint-Brice-Courcelles</span><span>Bezannes</span><span>Cormontreuil</span><span>Bétheny</span><span>Saint-Léonard</span><span>Taissy</span></div>
+  <div class="contact" style="margin-top:18px">
+   <p><b>Garage Vuiart</b></p>
+   <p>📍 2 Rue de Verdun, 51100 Reims</p>
+   <p>📞 <a href="tel:+33326610105">03 26 61 01 05</a></p>
+   <p>✉️ <a href="mailto:garage.vuiart@orange.fr">garage.vuiart@orange.fr</a></p>
+   <p><a href="https://www.google.com/maps/search/?api=1&query=2+Rue+de+Verdun+51100+Reims" target="_blank" rel="noopener"><b>→ Itinéraire Google Maps</b></a></p>
+  </div>
+ </div>
+ <div class="map"><iframe loading="lazy" title="Carte Garage Vuiart" src="https://www.openstreetmap.org/export/embed.html?bbox=4.015%2C49.245%2C4.045%2C49.265&layer=mapnik&marker=49.255%2C4.03"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">© Garage Vuiart — 2 Rue de Verdun, 51100 Reims · 03 26 61 01 05</div></footer>
+
+<nav class="sticky">
+ <a class="btn b-call" href="tel:+33326610105">📞 Appeler</a>
+ <a class="btn b-wa" href="tel:+33326610105" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn b-ghost" href="#devis">Devis</a>
+</nav>
+
+<script>
+const PHONE='33326610105',MAIL='garage.vuiart@orange.fr';
+const S=[
+ {id:'vid',ic:'🛢️',n:'Vidange + filtres',d:'Huile adaptée constructeur, filtre à huile, contrôle des niveaux.',min:90,max:160},
+ {id:'rev',ic:'📋',n:'Révision constructeur',d:'Entretien selon carnet, garantie constructeur préservée.',min:160,max:320},
+ {id:'fre',ic:'🛑',n:'Freinage (plaquettes/disques)',d:'Prix par essieu : plaquettes, disques, liquide de frein.',min:120,max:320,q:{l:'Nombre d’essieux',o:[1,2]}},
+ {id:'pne',ic:'🛞',n:'Pneus (fourniture + montage)',d:'Montage, équilibrage, valve. Prix par pneu.',min:70,max:160,q:{l:'Nombre de pneus',o:[1,2,4]}},
+ {id:'dia',ic:'💻',n:'Diagnostic électronique',d:'Lecture des codes défaut, voyant moteur allumé.',min:50,max:90},
+ {id:'emb',ic:'⚙️',n:'Embrayage',d:'Kit embrayage complet, volant moteur si nécessaire.',min:550,max:1200},
+ {id:'dis',ic:'⛓️',n:'Kit distribution',d:'Courroie, galets, pompe à eau selon modèle.',min:400,max:900},
+ {id:'clim',ic:'❄️',n:'Recharge climatisation',d:'Contrôle étanchéité et recharge gaz.',min:70,max:130},
+ {id:'ct',ic:'✅',n:'Pré-contrôle technique',d:'Vérification des points clés + remise en conformité.',min:40,max:80}
+];
+const V=[['citadine','Citadine',1],['berline','Berline / SUV',1.2],['utilitaire','Utilitaire',1.35]];
+const U=[['normal','Sous 1 semaine',1],['rapide','Sous 48 h',1.1],['urgent','Urgent / immobilisé',1.2]];
+const $=id=>document.getElementById(id);
+$('svcList').innerHTML=S.map(s=>`<div class="svc"><div class="ic">${s.ic}</div><div><h3>${s.n}</h3><p>${s.d}</p></div></div>`).join('');
+$('svc').innerHTML+=S.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+const radios=(el,name,arr)=>{$(el).innerHTML=arr.map((a,i)=>`<label class="opt"><input type="radio" name="${name}" value="${a[0]}" ${i?'':'checked'}><span>${a[1]}</span></label>`).join('')};
+radios('veh','veh',V);radios('urg','urg',U);
+const val=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+const eur=n=>Math.round(n/5)*5+' €';
+function calc(){
+ const s=S.find(x=>x.id===$('svc').value);if(!s)return null;
+ const q=s.q?+$('qty').value||1:1,v=V.find(x=>x[0]===val('veh')),u=U.find(x=>x[0]===val('urg'));
+ const k=q*v[2]*u[2];return{s,q,v,u,min:s.min*k,max:s.max*k};
+}
+function refresh(){const r=calc();$('est1').textContent=r?`${eur(r.min)} – ${eur(r.max)}`:'—'}
+$('svc').addEventListener('change',()=>{
+ const s=S.find(x=>x.id===$('svc').value);
+ if(s&&s.q){$('qtyLbl').textContent=s.q.l;$('qty').innerHTML=s.q.o.map(o=>`<option>${o}</option>`).join('');$('qtyBox').style.display='block'}
+ else $('qtyBox').style.display='none';
+ if(s)err('svc',false);refresh();
+});
+$('calc').addEventListener('change',refresh);
+function err(id,on){$('e-'+id).classList.toggle('on',on);$(id).classList.toggle('bad',on);return on}
+const telOk=t=>{const d=t.replace(/[\s.\-()]/g,'');return /^(\+33|0033|0)[1-9]\d{8}$/.test(d)||/^\+\d{9,15}$/.test(d)};
+function check(step){
+ if(step===1)return !err('svc',!$('svc').value);
+ if(step===2){const a=err('name',$('name').value.trim().length<2),b=err('tel',!telOk($('tel').value.trim()));return !(a||b)}
+ return true;
+}
+['name','tel'].forEach(i=>$(i).addEventListener('input',()=>{$(i).classList.contains('bad')&&check(2)}));
+let cur=1;
+function go(n){
+ if(n>cur&&!check(cur))return;
+ if(n===3&&!check(1))return go(1);
+ cur=n;
+ document.querySelectorAll('.stp').forEach(e=>e.classList.toggle('on',+e.dataset.s===n));
+ document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<n));
+ if(n===3)buildRecap();
+ $('calc').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildRecap(){
+ const r=calc(),car=$('car').value.trim(),msg=$('msg').value.trim();
+ const rows=[['Intervention',r.s.n+(r.s.q?` (×${r.q})`:'')],['Véhicule',r.v[1]+(car?' – '+car:'')],['Délai',r.u[1]],['Nom',$('name').value.trim()],['Téléphone',$('tel').value.trim()]];
+ if(msg)rows.push(['Précisions',msg]);
+ rows.push(['Estimation',`${eur(r.min)} – ${eur(r.max)}`]);
+ $('recap').innerHTML=rows.map(x=>`<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join('');
+ const txt=`Bonjour Garage Vuiart, je souhaite un devis :\n`+rows.map(x=>`• ${x[0]} : ${x[1]}`).join('\n')+`\n\n(Estimation indicative faite sur le site)`;
+ $('sendWa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+ $('sendMail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis – '+r.s.n)}&body=${encodeURIComponent(txt)}`;
+ $('ok').classList.remove('on');
+}
+['sendWa','sendMail'].forEach(i=>$(i).addEventListener('click',()=>$('ok').classList.add('on')));
+$('reset').addEventListener('click',()=>{$('calc').reset();$('qtyBox').style.display='none';document.querySelectorAll('.emsg,.bad').forEach(e=>e.classList.remove('on','bad'));refresh();go(1)});
+$('calc').addEventListener('submit',e=>e.preventDefault());
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-vuiart-0520)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

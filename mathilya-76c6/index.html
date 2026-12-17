@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathilya — Réservation en ligne 24/7 · Institut de beauté à Orgères (Rennes)</title>
+<meta name="description" content="Réservez votre soin chez Mathilya, institut de beauté & boutique mode, 5 Place de la Mairie 35230. Confirmation immédiate et rappel WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8b0000;--red2:#a8231b;--gold:#ee9441;--green:#006400;--wa:#25d366;--ink:#2a1a1a;--mut:#7a6a66;--bg:#fbf7f4;--card:#fff;--line:#eee3dd;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.12em;color:var(--red)}
+.brand small{display:block;font-size:.62rem;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 .95rem Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--red);color:#fff}.btn-p:hover{background:var(--red2)}
+.btn-o{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{display:grid;gap:26px;padding:34px 0 26px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);color:var(--red)}
+.hero p{color:var(--mut);margin:14px 0 20px;font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#f3e3dc,#e9cfc4)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:34px 0}
+.st{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.menu{display:grid;gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cat h3{font-size:1.35rem;color:var(--red);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.93rem}
+.row span:last-child{white-space:nowrap;font-weight:600}
+.row em{color:var(--mut);font-style:normal;font-size:.8rem}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px rgba(139,0,0,.07);overflow:hidden}
+.steps{display:flex;border-bottom:1px solid var(--line);background:#fdf9f7}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:.74rem;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+.steps div.on{color:var(--red);border-color:var(--red)}
+.steps div.ok{color:var(--green)}
+.pane{padding:20px;display:none}.pane.on{display:block}
+.pane h3{font-size:1.5rem;margin-bottom:14px}
+.svc{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:#d9b9ae}
+.opt.sel{border-color:var(--red);background:#fff5f3}
+.opt b{display:block}.opt small{color:var(--mut)}
+.opt .pr{font-weight:700;color:var(--red);white-space:nowrap}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h b{text-transform:capitalize}
+.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dn{text-align:center;font-size:.7rem;color:var(--mut);font-weight:600;padding:4px 0}
+.day{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 .92rem Inter;cursor:pointer;color:var(--ink)}
+.day:disabled{background:transparent;border-color:transparent;color:#cdbfba;cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.day.today{outline:2px solid var(--gold);outline-offset:-2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
+.slot{padding:11px 0;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 .9rem Inter;cursor:pointer;color:var(--ink)}
+.slot.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.slot:disabled{color:#cdbfba;text-decoration:line-through;cursor:not-allowed;background:#faf6f4}
+.lbl{font-weight:600;font-size:.9rem;margin:16px 0 4px;display:block}
+.empty{color:var(--mut);font-size:.9rem;padding:14px;background:#fdf9f7;border-radius:12px;margin-top:14px;grid-column:1/-1}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:16px Inter;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--red)}
+input.bad{border-color:#c0392b;background:#fff6f5}
+.err{color:#c0392b;font-size:.8rem;min-height:1em;margin-top:3px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.88rem}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--green);margin-top:2px}
+.recap{background:#fdf9f7;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.recap span{color:var(--mut)}
+.recap b{text-align:right}
+.act{display:flex;gap:10px;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line);background:#fdf9f7;position:sticky;bottom:0}
+.act .btn{flex:1}
+.done{text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 12px}
+.wa{background:#e5ddd5;border-radius:16px;padding:14px;margin:18px 0;text-align:left}
+.wa-h{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;margin-bottom:10px;color:#075e54}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:.86rem;margin:0 0 8px auto;max-width:92%;width:fit-content;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub.in{background:#fff;border-radius:10px 10px 10px 2px;margin-left:0}
+.bub i{display:block;text-align:right;font-size:.68rem;color:#888;font-style:normal}
+.btns{display:grid;gap:10px}
+.info{display:grid;gap:12px}
+.ic{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.ic h3{font-size:1.25rem;color:var(--red);margin-bottom:6px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+footer{background:var(--ink);color:#e9dcd7;padding:26px 0 90px;font-size:.85rem;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(139,0,0,.35)}
+@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr;padding:56px 0}.menu{grid-template-columns:1fr 1fr}.info{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:repeat(4,1fr)}.btns{grid-template-columns:1fr 1fr}.fab{display:none!important}.pane{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand">
+    <img src="https://mathilya.com/cdn/shop/files/logo_MATHILYA.webp?height=100&v=1757606468" alt="Logo Mathilya" onerror="this.replaceWith(document.getElementById('svgLogo').content.cloneNode(true))">
+    <span><b>MATHILYA</b><small>Institut · Boutique</small></span>
+  </a>
+  <a href="#rdv" class="btn btn-p" style="padding:10px 16px">Réserver</a>
+</div></header>
+<template id="svgLogo"><svg width="40" height="40" viewBox="0 0 40 40" aria-label="Mathilya"><circle cx="20" cy="20" r="19" fill="#8b0000"/><path d="M20 8c3 5 3 9 0 13-3-4-3-8 0-13z" fill="#ee9441"/><text x="20" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#fff">M</text></svg></template>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Votre moment beauté, réservé en 1 minute.</h1>
+    <p>Mathilya, institut de beauté &amp; boutique mode — 5 Place de la Mairie, 35230. Choisissez votre soin, votre jour et votre heure, <b>24h/24, 7j/7</b>. Confirmation immédiate et rappel WhatsApp la veille.</p>
+    <div class="pills"><span class="pill">✅ Confirmation instantanée</span><span class="pill">💬 Rappel WhatsApp J-1</span><span class="pill">🎁 Carte cadeau</span></div>
+    <a href="#rdv" class="btn btn-p">Prendre rendez-vous</a>
+  </div>
+  <div class="hero-img"><img src="https://mathilya.com/cdn/shop/files/04C8C9A4-7B5B-4F2D-80A9-896993038538.jpg?v=1782562305&width=800" alt="Institut Mathilya" onerror="this.onerror=function(){this.remove()};this.src='https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=900&q=80'"></div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2 class="st">La carte des soins</h2>
+  <p class="sub">Durées et tarifs affichés clairement avant de réserver.</p>
+  <div class="menu" id="menu"></div>
+  <p class="note">* Prestations et tarifs indicatifs pour la démonstration — à remplacer par la carte officielle de l'institut.</p>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 class="st">Réserver en ligne</h2>
+  <p class="sub">4 étapes, sans appel, sans attente.</p>
+  <div class="bk">
+    <div class="steps" id="steps"><div>1. Soin</div><div>2. Date</div><div>3. Heure</div><div>4. Coordonnées</div></div>
+    <div class="pane" data-p="0"><h3>Quel soin souhaitez-vous ?</h3><div class="svc" id="svc"></div></div>
+    <div class="pane" data-p="1"><h3>Choisissez une date</h3>
+      <div class="cal-h"><button id="prev" aria-label="Mois précédent">‹</button><b id="month"></b><button id="next" aria-label="Mois suivant">›</button></div>
+      <div class="cal" id="cal"></div>
+      <p class="note">Jours barrés : institut fermé (dimanche &amp; lundi en démo) ou complet.</p>
+    </div>
+    <div class="pane" data-p="2"><h3>Choisissez un créneau</h3><div id="slotInfo" class="sub" style="margin:0"></div><div class="slots" id="slots"></div></div>
+    <div class="pane" data-p="3"><h3>Vos coordonnées</h3>
+      <label class="lbl" for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Julie Martin"><div class="err" id="e-fn"></div>
+      <label class="lbl" for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="e-ph"></div>
+      <label class="lbl" for="em">E-mail (facultatif)</label><input id="em" type="email" autocomplete="email" placeholder="vous@exemple.fr"><div class="err" id="e-em"></div>
+      <label class="lbl" for="msg">Une précision ? (facultatif)</label><textarea id="msg" rows="2" placeholder="Allergie, première visite…"></textarea>
+      <label class="chk"><input type="checkbox" id="rem" checked> Je souhaite recevoir la confirmation et un rappel WhatsApp la veille du rendez-vous.</label>
+      <div class="recap" id="recap"></div>
+    </div>
+    <div class="pane done" data-p="4">
+      <div class="tick">✓</div><h3>Rendez-vous confirmé !</h3>
+      <p class="sub" id="doneTxt"></p>
+      <div class="recap" id="recap2" style="text-align:left"></div>
+      <div class="wa"><div class="wa-h">💬 WhatsApp · Mathilya (aperçu des messages automatiques)</div><div id="waMsgs"></div></div>
+      <div class="btns">
+        <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">💬 Recevoir le récap sur WhatsApp</a>
+        <button class="btn btn-o" id="ics">📅 Ajouter à mon agenda</button>
+        <a class="btn btn-o" id="mailLink">✉️ Envoyer par e-mail à l'institut</a>
+        <button class="btn btn-p" id="again">Nouvelle réservation</button>
+      </div>
+    </div>
+    <div class="act" id="act"><button class="btn btn-o" id="back">← Retour</button><button class="btn btn-p" id="go">Continuer →</button></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="st">L'univers Mathilya</h2>
+  <p class="sub">Soins visage, vêtements tendance &amp; accessoires — au même endroit.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="st">Nous trouver</h2>
+  <div class="info">
+    <div class="ic"><h3>Adresse</h3><p>Mathilya — Institut de beauté et boutique de mode<br>5 Place de la Mairie<br>35230 Orgères (Rennes)</p><p style="margin-top:10px"><a href="https://www.openstreetmap.org/node/14257709044" target="_blank" rel="noopener">📍 Voir sur la carte</a></p></div>
+    <div class="ic"><h3>Contact</h3><p>✉️ <a href="mailto:mathilya.orgeres@gmail.com">mathilya.orgeres@gmail.com</a></p><p>🌐 <a href="https://mathilya.com/" target="_blank" rel="noopener">mathilya.com</a></p><p class="note">Téléphone / WhatsApp : à renseigner par l'institut.</p></div>
+    <div class="ic"><h3>Horaires</h3><p>Horaires officiels à confirmer par l'institut.</p><p class="note">En démo : créneaux du mardi au samedi, 9h30 – 18h30. La réservation en ligne reste ouverte 24h/24.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Mathilya · Institut de beauté &amp; boutique mode · 5 Place de la Mairie, 35230<br><span style="opacity:.6">Démo de module de réservation en ligne + rappels WhatsApp</span></div></footer>
+<a href="#rdv" class="btn btn-p fab" id="fab">📅 Réserver</a>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const CATS=[
+ {n:"Soins du visage",i:[["Soin éclat express",30,35],["Soin visage hydratant",60,59],["Soin anti-âge complet",75,79]]},
+ {n:"Épilations",i:[["Sourcils (restructuration)",15,12],["Lèvre ou menton",10,9],["Demi-jambes",30,22],["Jambes complètes",45,32],["Aisselles",15,12],["Maillot échancré",30,20]]},
+ {n:"Mains & Pieds",i:[["Manucure + vernis",45,30],["Pose vernis semi-permanent",60,38],["Beauté des pieds",60,40]]},
+ {n:"Regard & Bien-être",i:[["Teinture cils ou sourcils",20,15],["Rehaussement de cils",60,55],["Modelage relaxant dos",30,35]]}
+];
+const SV=[];CATS.forEach(c=>c.i.forEach(x=>SV.push({cat:c.n,name:x[0],dur:x[1],price:x[2]})));
+const fd=m=>m<60?m+" min":Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#menu").innerHTML=CATS.map(c=>`<div class="cat"><h3>${esc(c.n)}</h3>${c.i.map(x=>`<div class="row"><span>${x[0]} <em>· ${fd(x[1])}</em></span><span>${x[2]} €*</span></div>`).join("")}</div>`).join("");
+$("#svc").innerHTML=SV.map((s,k)=>`<button class="opt" data-k="${k}"><span><b>${s.name}</b><small>${esc(s.cat)} · ⏱ ${fd(s.dur)}</small></span><span class="pr">${s.price} €</span></button>`).join("");
+const IMGS=["https://mathilya.com/cdn/shop/files/WhatsAppImage2026-06-20at00.21.44.jpg?v=1781916295&width=800","https://mathilya.com/cdn/shop/files/WhatsAppImage2026-06-19at09.01.53.jpg?v=1781901087&width=800","https://mathilya.com/cdn/shop/files/4EBFAAD4-89B6-496E-A6A7-9C89CCCFC043.jpg?v=1792318290&width=800","https://mathilya.com/cdn/shop/files/WhatsAppImage2026-05-04at13.49.19.jpg?v=1780761554&width=800"];
+$("#gal").innerHTML=IMGS.map(u=>`<img src="${u}" alt="Mathilya" loading="lazy" onerror="this.remove()">`).join("");
+$("#yr").textContent=new Date().getFullYear();
+
+const OPEN=[2,3,4,5,6], START=9*60+30, END=18*60+30, STEP=30, MAXD=60;
+const st={step:0,svc:null,date:null,time:null,ref:""};
+const today=new Date();today.setHours(0,0,0,0);
+const view=new Date(today.getFullYear(),today.getMonth(),1);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+"h"+String(m%60).padStart(2,"0");
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const fdate=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const maxDate=new Date(today);maxDate.setDate(maxDate.getDate()+MAXD);
+function slotsFor(d){
+  const out=[],now=new Date(),isToday=key(d)===key(now),nowM=now.getHours()*60+now.getMinutes()+60,dur=st.svc.dur,h=hash(key(d));
+  for(let m=START;m+dur<=END;m+=STEP){
+    const busy=((h>>((m/STEP)%24))&3)===0||(m>=12*60+30&&m<13*60+30&&dur>15);
+    out.push({m,ok:!busy&&!(isToday&&m<nowM)});
+  }
+  return out;
+}
+const dayOk=d=>OPEN.includes(d.getDay())&&d>=today&&d<=maxDate&&(!st.svc||slotsFor(d).some(s=>s.ok));
+function renderCal(){
+  $("#month").textContent=view.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+  $("#prev").disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  $("#next").disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>maxDate;
+  let h=["L","M","M","J","V","S","D"].map(x=>`<div class="dn">${x}</div>`).join("");
+  const off=(view.getDay()+6)%7, n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  h+="<div></div>".repeat(off);
+  for(let i=1;i<=n;i++){const d=new Date(view.getFullYear(),view.getMonth(),i),k=key(d);
+    h+=`<button class="day${k===key(today)?" today":""}${st.date&&k===key(st.date)?" sel":""}" data-d="${k}" ${dayOk(d)?"":"disabled"}>${i}</button>`}
+  $("#cal").innerHTML=h;
+}
+function renderSlots(){
+  const list=slotsFor(st.date);
+  $("#slotInfo").textContent=`${st.svc.name} · ${fd(st.svc.dur)} — ${fdate(st.date)}`;
+  $("#slots").innerHTML=list.some(s=>s.ok)?list.map(s=>`<button class="slot${st.time===s.m?" sel":""}" data-m="${s.m}" ${s.ok?"":"disabled"}>${hm(s.m)}</button>`).join(""):`<div class="empty">Plus de créneau ce jour-là, choisissez une autre date.</div>`;
+}
+function recapHTML(){return `<div><span>Soin</span><b>${st.svc.name}</b></div><div><span>Durée</span><b>${fd(st.svc.dur)}</b></div><div><span>Date</span><b style="text-transform:capitalize">${fdate(st.date)}</b></div><div><span>Heure</span><b>${hm(st.time)} – ${hm(st.time+st.svc.dur)}</b></div><div><span>Tarif</span><b>${st.svc.price} €</b></div><div><span>Lieu</span><b>5 Place de la Mairie, 35230</b></div>`}
+const LBL=["Soin","Date","Heure","Coordonnées"];
+const canGo=()=>[!!st.svc,!!st.date,st.time!==null,true][st.step];
+function show(){
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.p===st.step));
+  [...$("#steps").children].forEach((s,i)=>{s.className=i===st.step?"on":i<st.step?"ok":"";s.textContent=(i<st.step?"✓ ":(i+1)+". ")+LBL[i]});
+  $("#act").style.display=st.step===4?"none":"flex";
+  $("#back").style.visibility=st.step?"visible":"hidden";
+  $("#go").textContent=st.step===3?"Confirmer le RDV ✓":"Continuer →";
+  $("#go").disabled=!canGo();
+  if(st.step===1)renderCal();
+  if(st.step===2)renderSlots();
+  if(st.step===3)$("#recap").innerHTML=recapHTML();
+}
+const goTop=()=>$("#rdv").scrollIntoView({behavior:"smooth"});
+$("#svc").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;st.svc=SV[b.dataset.k];
+  document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o===b));
+  if(st.date&&!dayOk(st.date))st.date=null;st.time=null;st.step=1;show();goTop()};
+$("#cal").onclick=e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;const [y,m,d]=b.dataset.d.split("-");st.date=new Date(+y,m-1,+d);st.time=null;st.step=2;show();goTop()};
+$("#slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;st.time=+b.dataset.m;renderSlots();$("#go").disabled=false};
+$("#prev").onclick=()=>{view.setMonth(view.getMonth()-1);renderCal()};
+$("#next").onclick=()=>{view.setMonth(view.getMonth()+1);renderCal()};
+$("#back").onclick=()=>{if(st.step>0){st.step--;show();goTop()}};
+const normPh=v=>{let p=v.replace(/[\s.\-()]/g,"");if(p.startsWith("0033"))p="+33"+p.slice(4);if(/^0[67]\d{8}$/.test(p))p="+33"+p.slice(1);return p};
+function validate(){
+  let ok=true;const set=(id,msg)=>{$("#e-"+id).textContent=msg;$("#"+id).classList.toggle("bad",!!msg);if(msg)ok=false};
+  set("fn",$("#fn").value.trim().length<2?"Merci d'indiquer votre nom.":"");
+  const p=normPh($("#ph").value);
+  set("ph",/^\+33[67]\d{8}$/.test(p)||/^\+(?!33)\d{9,14}$/.test(p)?"":"Numéro mobile invalide (ex : 06 12 34 56 78).");
+  const em=$("#em").value.trim();set("em",em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?"Adresse e-mail invalide.":"");
+  return ok;
+}
+["fn","ph","em"].forEach(id=>$("#"+id).addEventListener("input",()=>{if($("#"+id).classList.contains("bad"))validate()}));
+function confirmRdv(){
+  const name=$("#fn").value.trim(),first=esc(name.split(" ")[0]),ph=normPh($("#ph").value),d=fdate(st.date),h=hm(st.time),rem=$("#rem").checked;
+  st.ref="MTH-"+(hash(name+key(st.date)+st.time)%90000+10000);
+  const eve=new Date(st.date);eve.setDate(eve.getDate()-1);
+  const txt=`Bonjour ${name.split(" ")[0]} 🌸\nVotre RDV chez Mathilya est confirmé :\n• ${st.svc.name} (${fd(st.svc.dur)} · ${st.svc.price} €)\n• ${d} à ${h}\n• 5 Place de la Mairie, 35230\nRéf. ${st.ref}`;
+  $("#doneTxt").innerHTML=`Merci ${first} ! Référence <b>${st.ref}</b>.${rem?` Confirmation WhatsApp envoyée au ${esc($("#ph").value.trim())}.`:""}`;
+  $("#recap2").innerHTML=recapHTML();
+  const nowT=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  $("#waMsgs").innerHTML=rem?
+   `<div class="bub in">${esc(txt)}\nRépondez 1 pour confirmer, 2 pour déplacer.<i>${nowT} · immédiat</i></div><div class="bub">1 👍<i>${nowT}</i></div><div class="bub in">⏰ Rappel : demain à ${h}, ${st.svc.name}. À demain chez Mathilya !\nUn empêchement ? Répondez 2 pour libérer le créneau.<i>${eve.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} · 18h00 · rappel auto J-1</i></div><div class="bub in">Merci pour votre visite ✨ Votre avis compte : laissez-nous une note Google ⭐<i>après la séance · auto</i></div>`
+   :`<div class="bub in">Rappels WhatsApp désactivés à votre demande.<i>${nowT}</i></div>`;
+  $("#waLink").href="https://wa.me/"+ph.replace("+","")+"?text="+encodeURIComponent(txt);
+  const body=`Nouvelle réservation en ligne\n\nNom : ${name}\nTél : ${$("#ph").value.trim()}\nE-mail : ${$("#em").value.trim()||"-"}\nSoin : ${st.svc.name} (${fd(st.svc.dur)} · ${st.svc.price} €)\nDate : ${d} à ${h}\nPrécision : ${$("#msg").value.trim()||"-"}\nRéf : ${st.ref}`;
+  $("#mailLink").href="mailto:mathilya.orgeres@gmail.com?subject="+encodeURIComponent("Réservation "+st.ref+" – "+st.svc.name)+"&body="+encodeURIComponent(body);
+  st.step=4;show();goTop();
+}
+$("#go").onclick=()=>{if(!canGo())return;if(st.step===3){if(validate())confirmRdv();else document.querySelector("input.bad").focus();return}st.step++;show();goTop()};
+$("#ics").onclick=()=>{
+  const p=n=>String(n).padStart(2,"0"),f=m=>{const d=new Date(st.date);d.setMinutes(m);return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00"};
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mathilya//RDV//FR","BEGIN:VEVENT","UID:"+st.ref+"@mathilya","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z","DTSTART:"+f(st.time),"DTEND:"+f(st.time+st.svc.dur),"SUMMARY:Mathilya – "+st.svc.name,"LOCATION:5 Place de la Mairie\\, 35230","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Rappel RDV Mathilya","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="rdv-mathilya.ics";document.body.appendChild(a);a.click();a.remove();
+};
+$("#again").onclick=()=>{Object.assign(st,{step:0,svc:null,date:null,time:null});document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));["fn","ph","em","msg"].forEach(i=>{$("#"+i).value="";$("#"+i).classList.remove("bad")});document.querySelectorAll(".err").forEach(e=>e.textContent="");show();goTop()};
+new IntersectionObserver(es=>es.forEach(e=>$("#fab").style.display=e.isIntersecting?"none":"")).observe($("#rdv"));
+show();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(mathilya-76c6)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

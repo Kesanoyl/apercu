@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrosserie Berger – Saint-Étienne | Devis express carrosserie & mécanique</title>
+<meta name="description" content="Carrosserie Berger, Rue Marengo 42000 Saint-Étienne. Présent depuis 43 ans. Estimation instantanée de votre réparation et envoi direct sur WhatsApp.">
+<style>
+:root{--red:#d71920;--red2:#a80f15;--dark:#14171c;--dark2:#1f242c;--g:#f3f4f6;--t:#1d232b;--m:#5b6470;--ok:#16a34a;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:#fff;line-height:1.5;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--red)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:1.05rem;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{font-size:.72rem;color:#b9c0ca}
+.hbtn{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--red2)}
+.b-wa{background:var(--wa);color:#08361b}
+.b-out{background:transparent;border:2px solid #fff;color:#fff}
+.hd .btn{padding:9px 12px;font-size:.85rem}
+.hero{background:linear-gradient(120deg,rgba(20,23,28,.94),rgba(20,23,28,.75)),url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70") center/cover,var(--dark2);color:#fff;padding:42px 0 46px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.8rem);line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:#ff4d53}
+.hero p{color:#d6dbe2;max-width:620px;margin-bottom:20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-size:.82rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 200px;padding:15px}
+section{padding:46px 0}
+h2{font-size:clamp(1.4rem,4vw,2rem);margin-bottom:6px}
+.sub{color:var(--m);margin-bottom:24px}
+.gray{background:var(--g)}
+/* calculateur */
+.calc{background:#fff;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #e5e7eb;overflow:hidden;display:grid;grid-template-columns:1fr}
+.cf{padding:20px}
+.step{margin-bottom:20px}
+.step>label,.lbl{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+.lbl i{font-style:normal;background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{border:2px solid #e5e7eb;border-radius:10px;padding:10px;cursor:pointer;font-size:.88rem;background:#fff;text-align:left;font-family:inherit;color:var(--t)}
+.opt b{display:block;font-size:.9rem}
+.opt small{color:var(--m)}
+.opt.on{border-color:var(--red);background:#fff1f1}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:10px;border-radius:10px;border:2px solid #e5e7eb;background:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+select,input,textarea{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;font-size:1rem;font-family:inherit;background:#fff}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--red)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:2px solid #e5e7eb;background:#fff;font-size:1.3rem;cursor:pointer}
+.qty output{font-size:1.2rem;font-weight:800;min-width:30px;text-align:center}
+.row2{display:grid;grid-template-columns:1fr;gap:10px}
+.err{color:var(--red);font-size:.8rem;margin-top:4px;display:none}
+.bad{border-color:var(--red)!important}
+.res{background:var(--dark);color:#fff;padding:22px}
+.res h3{font-size:1rem;color:#b9c0ca;font-weight:600}
+.price{font-size:2.2rem;font-weight:800;margin:4px 0;color:#fff}
+.price small{font-size:1rem;color:#b9c0ca;font-weight:500}
+.recap{list-style:none;font-size:.88rem;color:#d6dbe2;margin:12px 0;border-top:1px solid #333a44;padding-top:12px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.recap li span:last-child{color:#fff;font-weight:600;text-align:right}
+.note{font-size:.76rem;color:#9aa3ad;margin:10px 0}
+.res .btn{width:100%;margin-top:8px;padding:14px}
+.okmsg{display:none;background:#0f3d24;border:1px solid var(--ok);color:#c9f7da;border-radius:10px;padding:10px;font-size:.85rem;margin-top:10px}
+/* listes */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--r);padding:18px}
+.card h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card ul{list-style:none;font-size:.92rem;color:var(--m)}
+.card li{padding:4px 0;border-bottom:1px dashed #eee}
+.card li:before{content:"✔ ";color:var(--red);font-weight:700}
+.eng .card{border-left:4px solid var(--red)}
+.eng p{color:var(--m);font-size:.92rem}
+.zone{display:flex;flex-wrap:wrap;gap:8px}
+.zone span{background:#fff;border:1px solid #e5e7eb;border-radius:99px;padding:6px 12px;font-size:.85rem}
+.zone span.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+footer{background:var(--dark);color:#cfd5dc;padding:30px 0;font-size:.9rem}
+footer a{color:#fff;text-decoration:underline}
+footer .grid>div{line-height:1.8}
+.sticky{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.12);z-index:30}
+.sticky .btn{flex:1;padding:13px}
+@media(min-width:760px){
+ body{padding-bottom:0}.sticky{display:none}
+ .calc{grid-template-columns:1.5fr 1fr}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .row2{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .res{position:relative}
+ .res-in{position:sticky;top:90px}
+}
+@media(max-width:420px){.hbtn .t{display:none}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+ <a href="#" class="brand" aria-label="Carrosserie Berger">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#d71920"/><path d="M10 40l5-11c1-2 3-4 6-4h22c3 0 5 2 6 4l5 11v6a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H17v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z" fill="#fff"/><path d="M18 34l3-6h22l3 6z" fill="#d71920"/><circle cx="19" cy="39" r="3" fill="#d71920"/><circle cx="45" cy="39" r="3" fill="#d71920"/><text x="32" y="20" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="12" fill="#fff">CB</text></svg>
+  <div><b>CARROSSERIE BERGER</b><small>AD Expert · Saint-Étienne · depuis 43 ans</small></div>
+ </a>
+ <div class="hbtn">
+  <a class="btn b-wa" href="tel:+33477370404" target="_blank" rel="noopener">💬 <span class="t">WhatsApp</span></a>
+  <a class="btn b-red" href="tel:+33477370404">📞 <span class="t">04 77 37 04 04</span></a>
+ </div>
+</div></header>
+
+<div class="hero"><div class="w">
+ <div class="badges"><span class="badge">⭐ 4.51/5 sur 71 avis Goodays</span><span class="badge">🏆 43 ans à Saint-Étienne</span><span class="badge">🔧 Réseau AD Carrosserie & Garage</span></div>
+ <h1>Votre réparation <span>estimée en 30 secondes</span>, sans vous déplacer.</h1>
+ <p>Carrosserie, peinture, entretien et mécanique : choisissez votre intervention, obtenez une fourchette de prix immédiate et envoyez votre demande directement à l'atelier de la Rue Marengo.</p>
+ <div class="cta">
+  <a href="#devis" class="btn b-red">⚡ Estimer ma réparation</a>
+  <a href="tel:+33477370404" class="btn b-out">📞 Appel urgence : 04 77 37 04 04</a>
+ </div>
+</div></div>
+
+<section id="devis" class="gray"><div class="w">
+ <h2>Devis express gratuit</h2>
+ <p class="sub">Estimation indicative instantanée, confirmée gratuitement par l'atelier après examen du véhicule.</p>
+ <div class="calc">
+  <form class="cf" id="f" novalidate>
+   <div class="step"><span class="lbl"><i>1</i>Type d'intervention</span>
+    <div class="tabs"><button type="button" class="tab on" data-cat="carro">🚗 Carrosserie</button><button type="button" class="tab" data-cat="meca">🔧 Mécanique</button></div>
+    <div class="opts" id="opts"></div>
+    <div class="err" id="e-svc">Choisissez une intervention.</div>
+   </div>
+   <div class="step"><span class="lbl"><i>2</i>Gabarit du véhicule</span>
+    <select id="veh">
+     <option value="1">Citadine (Clio, 208, C3…)</option>
+     <option value="1.12" selected>Compacte (Golf, 308, Mégane…)</option>
+     <option value="1.25">Berline / Break</option>
+     <option value="1.35">SUV / Monospace</option>
+     <option value="1.5">Utilitaire</option>
+    </select>
+   </div>
+   <div class="step" id="qtyStep"><span class="lbl"><i>3</i><span id="qtyLbl">Nombre d'éléments concernés</span></span>
+    <div class="qty"><button type="button" id="qm" aria-label="moins">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="plus">+</button><small style="color:var(--m)" id="qtyHint">(portière, aile, capot…)</small></div>
+   </div>
+   <div class="step"><span class="lbl"><i>4</i>Délai souhaité</span>
+    <div class="opts" id="urg">
+     <button type="button" class="opt on" data-u="1"><b>Standard</b><small>Sous 1-2 semaines</small></button>
+     <button type="button" class="opt" data-u="1.1"><b>Rapide</b><small>Sous 72 h</small></button>
+     <button type="button" class="opt" data-u="1.2"><b>Urgent</b><small>Au plus vite</small></button>
+    </div>
+   </div>
+   <div class="step"><label for="ass">Prise en charge assurance ?</label>
+    <select id="ass"><option value="non">Non, je règle moi-même</option><option value="oui">Oui, sinistre déclaré à mon assurance</option><option value="nsp">Je ne sais pas encore</option></select>
+   </div>
+   <div class="step"><span class="lbl"><i>5</i>Vos coordonnées</span>
+    <div class="row2">
+     <div><input id="nom" placeholder="Nom *" autocomplete="name"><div class="err" id="e-nom">Indiquez votre nom.</div></div>
+     <div><input id="tel" type="tel" placeholder="Téléphone * (06…)" autocomplete="tel" inputmode="tel"><div class="err" id="e-tel">Numéro invalide (10 chiffres).</div></div>
+     <div><input id="immat" placeholder="Immatriculation / modèle (facultatif)"></div>
+     <div><input id="dispo" placeholder="Disponibilités (facultatif)"></div>
+    </div>
+    <textarea id="msg" rows="2" placeholder="Décrivez le dégât ou le symptôme (facultatif)" style="margin-top:10px"></textarea>
+   </div>
+  </form>
+  <aside class="res"><div class="res-in">
+   <h3>Estimation indicative TTC</h3>
+   <div class="price" id="price">— <small>choisissez une intervention</small></div>
+   <ul class="recap" id="recap"></ul>
+   <p class="note">Fourchette basée sur des tarifs moyens main-d'œuvre + pièces. Prix définitif après diagnostic gratuit en atelier. En cas de sinistre, la franchise dépend de votre contrat.</p>
+   <button type="button" class="btn b-wa" id="sendWa">💬 Envoyer ma demande sur WhatsApp</button>
+   <a class="btn b-red" href="tel:+33477370404">📞 Appeler l'atelier</a>
+   <button type="button" class="btn b-out" id="sendMail" style="border-color:#555">✉️ Envoyer par email</button>
+   <div class="okmsg" id="ok">✅ Demande prête ! Votre fiche a été ouverte dans WhatsApp, il ne reste qu'à appuyer sur « Envoyer ».</div>
+  </div></aside>
+ </div>
+</div></section>
+
+<section id="services"><div class="w">
+ <h2>Nos interventions</h2>
+ <p class="sub">Carrosserie et mécanique toutes marques, dans un seul atelier.</p>
+ <div class="grid">
+  <div class="card"><h3>🚗 Carrosserie & peinture</h3><ul><li>Réparation de rayures et éraflures</li><li>Débosselage / bosses et chocs</li><li>Pare-chocs (réparation ou remplacement)</li><li>Remplacement d'éléments (aile, portière, capot)</li><li>Peinture et raccords teinte</li><li>Réparation après sinistre / accident</li></ul></div>
+  <div class="card"><h3>🔧 Entretien</h3><ul><li>Révision et vidange</li><li>Purge liquide de refroidissement</li><li>Purge liquide de frein</li><li>Changement bougies d'allumage</li><li>Changer filtre habitacle</li><li>Pré contrôle technique</li></ul></div>
+  <div class="card"><h3>⚙️ Mécanique & diagnostic</h3><ul><li>Changement courroie de distribution</li><li>Disques et plaquettes de frein</li><li>Changement d'embrayage</li><li>Changement amortisseur</li><li>Diagnostic électronique</li><li>Pot d'échappement, alternateur, cardan, rotule de direction</li></ul></div>
+ </div>
+</div></section>
+
+<section class="gray eng"><div class="w">
+ <h2>Nos engagements</h2>
+ <p class="sub">Ce qui fait la confiance de nos clients stéphanois depuis 43 ans.</p>
+ <div class="grid">
+  <div class="card"><h3>🧾 Devis gratuit & transparent</h3><p>Estimation en ligne immédiate puis devis détaillé gratuit, validé avec vous avant toute intervention.</p></div>
+  <div class="card"><h3>🛡️ Qualité réseau AD Expert</h3><p>Atelier membre du réseau AD Carrosserie & Garage : méthodes de réparation encadrées et pièces de qualité.</p></div>
+  <div class="card"><h3>⭐ Clients satisfaits</h3><p>Note de 4.51/5 sur 71 avis Goodays. Un interlocuteur unique du devis à la restitution du véhicule.</p></div>
+ </div>
+</div></section>
+
+<section id="zone"><div class="w">
+ <h2>Zone desservie</h2>
+ <p class="sub">Atelier situé Rue Marengo, 42000 Saint-Étienne — accessible depuis toute l'agglomération stéphanoise.</p>
+ <div class="zone"><span class="main">📍 Saint-Étienne</span><span>Saint-Priest-en-Jarez</span><span>Villars</span><span>La Talaudière</span><span>Saint-Jean-Bonnefonds</span><span>Roche-la-Molière</span><span>Saint-Genest-Lerpt</span><span>Firminy</span><span>Saint-Chamond</span><span>Le Chambon-Feugerolles</span></div>
+</div></section>
+
+<footer><div class="w grid">
+ <div><b style="color:#fff">CARROSSERIE BERGER</b><br>AD Carrosserie & Garage AD Expert<br>Rue Marengo, 42000 Saint-Étienne</div>
+ <div>📞 <a href="tel:+33477370404">+33 4 77 37 04 04</a><br>💬 <a href="tel:+33477370404" target="_blank" rel="noopener">WhatsApp</a><br>✉️ <a href="mailto:info@autodistribution.com">info@autodistribution.com</a></div>
+ <div>🌐 <a href="https://www.ad.fr/garage/ad-carrosserie-berger" target="_blank" rel="noopener">Fiche AD officielle</a><br>📘 <a href="https://www.facebook.com/ReseauAD" target="_blank" rel="noopener">Facebook</a><br><small>Estimations indicatives, non contractuelles.</small></div>
+</div></footer>
+
+<div class="sticky"><a class="btn b-red" href="tel:+33477370404">📞 Appeler</a><a class="btn b-wa" href="#devis">⚡ Devis express</a></div>
+
+<script>
+const SV={
+ carro:[
+  {id:"ray",n:"Rayure / éraflure",min:90,max:220,q:1,u:"élément(s)"},
+  {id:"bos",n:"Bosse / choc",min:150,max:380,q:1,u:"élément(s)"},
+  {id:"pc",n:"Pare-chocs",min:250,max:650,q:1,u:"pare-choc(s)"},
+  {id:"elt",n:"Remplacement élément",min:400,max:900,q:1,u:"élément(s)"},
+  {id:"pei",n:"Peinture élément",min:220,max:450,q:1,u:"élément(s)"},
+  {id:"sin",n:"Sinistre / accident",min:800,max:2500,q:0}
+ ],
+ meca:[
+  {id:"rev",n:"Révision / vidange",min:110,max:260,q:0},
+  {id:"frn",n:"Disques & plaquettes",min:150,max:380,q:1,u:"essieu(x)",qmax:2},
+  {id:"dis",n:"Courroie distribution",min:450,max:950,q:0},
+  {id:"emb",n:"Embrayage",min:600,max:1300,q:0},
+  {id:"amo",n:"Amortisseurs",min:250,max:600,q:1,u:"paire(s)",qmax:2},
+  {id:"dia",n:"Diagnostic électronique",min:50,max:90,q:0,flat:1},
+  {id:"pct",n:"Pré contrôle technique",min:40,max:70,q:0,flat:1},
+  {id:"ech",n:"Échappement",min:180,max:550,q:0},
+  {id:"alt",n:"Alternateur",min:350,max:750,q:0}
+ ]
+};
+const $=i=>document.getElementById(i);
+const S={cat:"carro",svc:null,qty:1,urg:1,urgN:"Standard"};
+const PHONE="33477370404";
+function renderOpts(){
+ $("opts").innerHTML=SV[S.cat].map(s=>`<button type="button" class="opt${S.svc&&S.svc.id===s.id?" on":""}" data-id="${s.id}"><b>${s.n}</b><small>dès ${s.min} €</small></button>`).join("");
+}
+function eur(n){return Math.round(n/10)*10}
+function calc(){
+ const s=S.svc,qs=$("qtyStep");
+ qs.style.display=s&&!s.q?"none":"block";
+ if(s&&s.q){$("qtyLbl").textContent="Quantité : "+s.u;$("qtyHint").textContent=s.qmax?"(max "+s.qmax+")":"(portière, aile, capot…)"}
+ const veh=$("veh"),vn=veh.options[veh.selectedIndex].text.split(" (")[0];
+ const rows=[];
+ if(!s){$("price").innerHTML='— <small>choisissez une intervention</small>';}
+ else{
+  const v=s.flat?1:+veh.value,q=s.q?S.qty:1;
+  const qf=q===1?1:1+(q-1)*0.85; // dégressif
+  const mn=eur(s.min*v*qf*S.urg),mx=eur(s.max*v*qf*S.urg);
+  S.range=mn+" € – "+mx+" €";
+  $("price").innerHTML=mn+" € <small>à</small> "+mx+" €";
+  rows.push(["Intervention",s.n]);
+  if(s.q)rows.push(["Quantité",q+" "+s.u]);
+ }
+ rows.push(["Véhicule",vn],["Délai",S.urgN],["Assurance",$("ass").options[$("ass").selectedIndex].text]);
+ $("recap").innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join("");
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+ S.cat=t.dataset.cat;S.svc=null;S.qty=1;$("qv").value=1;renderOpts();calc();
+});
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;
+ S.svc=SV[S.cat].find(s=>s.id===b.dataset.id);S.qty=1;$("qv").value=1;$("e-svc").style.display="none";renderOpts();calc();};
+$("urg").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;
+ document.querySelectorAll("#urg .opt").forEach(x=>x.classList.toggle("on",x===b));
+ S.urg=+b.dataset.u;S.urgN=b.querySelector("b").textContent+" ("+b.querySelector("small").textContent+")";calc();};
+$("qm").onclick=()=>{if(S.qty>1){S.qty--;$("qv").value=S.qty;calc()}};
+$("qp").onclick=()=>{const mx=S.svc&&S.svc.qmax||5;if(S.qty<mx){S.qty++;$("qv").value=S.qty;calc()}};
+["veh","ass"].forEach(i=>$(i).onchange=calc);
+["nom","tel"].forEach(i=>$(i).oninput=()=>{$(i).classList.remove("bad");$("e-"+i).style.display="none"});
+function validate(){
+ let ok=true;
+ if(!S.svc){$("e-svc").style.display="block";ok=false}
+ if($("nom").value.trim().length<2){$("nom").classList.add("bad");$("e-nom").style.display="block";ok=false}
+ const t=$("tel").value.replace(/[\s.\-()]/g,"");
+ if(!/^(?:\+33|0033|0)[1-9]\d{8}$/.test(t)){$("tel").classList.add("bad");$("e-tel").style.display="block";ok=false}
+ if(!ok){const f=document.querySelector(".err[style*=block]");f&&f.parentElement.scrollIntoView({behavior:"smooth",block:"center"})}
+ return ok;
+}
+function fiche(){
+ const L=["🚗 *Demande de devis – Carrosserie Berger*",""];
+ document.querySelectorAll("#recap li").forEach(li=>{const s=li.querySelectorAll("span");L.push("• "+s[0].textContent+" : "+s[1].textContent)});
+ L.push("• Estimation en ligne : "+S.range,"","👤 "+$("nom").value.trim(),"📞 "+$("tel").value.trim());
+ if($("immat").value.trim())L.push("🔖 Véhicule : "+$("immat").value.trim());
+ if($("dispo").value.trim())L.push("🗓️ Dispo : "+$("dispo").value.trim());
+ if($("msg").value.trim())L.push("📝 "+$("msg").value.trim());
+ L.push("","Merci de me confirmer le devis et un créneau.");
+ return L.join("\n");
+}
+$("sendWa").onclick=()=>{if(!validate())return;
+ window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(fiche()),"_blank");$("ok").style.display="block";};
+$("sendMail").onclick=()=>{if(!validate())return;
+ location.href="mailto:info@autodistribution.com?subject="+encodeURIComponent("Demande de devis – "+S.svc.n)+"&body="+encodeURIComponent(fiche().replace(/\*/g,""));};
+renderOpts();calc();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(carrosserie-berger-2085)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

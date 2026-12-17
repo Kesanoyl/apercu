@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldo Di Pietro Carrosserie — Renov@peynt | Nîmes</title>
+<meta name="description" content="Aldo Di Pietro Carrosserie (Renov@peynt) à Nîmes : carrosserie, peinture tout support, mécanique, diagnostic OBD, pneus, géométrie. Devis express en ligne.">
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#2a3038;--txt:#e9edf2;--mut:#9aa4b1;--acc:#e63a2e;--acc2:#ff6b3d;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,18,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{display:block;font-size:15px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.nav .btn{padding:9px 14px;font-size:14px}
+.hero{padding:34px 0 26px;background:radial-gradient(circle at 85% 0%,rgba(230,58,46,.22),transparent 55%)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc2);background:rgba(230,58,46,.12);border:1px solid rgba(230,58,46,.35);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.1;margin-bottom:12px}
+h1 span{color:var(--acc2)}
+.lead{color:var(--mut);font-size:16px;max-width:620px;margin-bottom:20px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.cta .btn{padding:15px 10px}
+.cta .full{grid-column:1/-1}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:13px;color:var(--mut)}
+.trust span:before{content:"✔ ";color:var(--ok)}
+section{padding:36px 0}
+h2{font-size:clamp(22px,5vw,30px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* calculator */
+.calc{border-color:rgba(230,58,46,.45);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.lbl{font-weight:700;margin:4px 0 10px;font-size:15px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.opt{background:#11151a;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;text-align:left;color:var(--txt);font-size:14px;cursor:pointer;min-height:58px}
+.opt small{display:block;color:var(--mut);font-size:12px}
+.opt.sel{border-color:var(--acc);background:rgba(230,58,46,.12)}
+.qty{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#11151a;color:var(--txt);font-size:22px;cursor:pointer}
+.qty output{font-size:22px;font-weight:800;min-width:30px;text-align:center}
+input,textarea{width:100%;background:#11151a;border:1.5px solid var(--line);border-radius:12px;padding:13px;color:var(--txt);font-size:16px;margin-bottom:10px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input.err{border-color:#ff4d4d}
+.errmsg{color:#ff7b7b;font-size:13px;margin:-4px 0 10px;display:none}
+.row{display:flex;gap:10px;margin-top:6px}
+.row .btn{flex:1}
+.price{text-align:center;padding:18px;border-radius:12px;background:linear-gradient(135deg,rgba(230,58,46,.18),rgba(255,107,61,.06));border:1px solid rgba(230,58,46,.4);margin-bottom:14px}
+.price b{display:block;font-size:34px;color:#fff}
+.price small{color:var(--mut);font-size:12px}
+.recap{font-size:14px;color:var(--mut);margin-bottom:14px}
+.recap div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0;gap:10px}
+.recap div span:last-child{color:var(--txt);text-align:right}
+.done{text-align:center;padding:10px 0}
+.done .ic{font-size:42px}
+.hide{display:none!important}
+/* services */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.svc{display:flex;gap:12px;align-items:flex-start}
+.svc .ico{flex:0 0 42px;height:42px;border-radius:10px;background:rgba(230,58,46,.14);display:grid;place-items:center;font-size:20px}
+.svc h3{font-size:16px;margin-bottom:2px}
+.svc p{font-size:14px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#1d232b;border:1px solid var(--line)}
+.eng li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.eng li b{color:var(--acc2)}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone span{background:#11151a;border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:13px}
+.contact p{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px;background:rgba(15,18,22,.97);border-top:1px solid var(--line)}
+.sticky .btn{padding:13px 6px;font-size:14px}
+@media(min-width:760px){
+ .grid{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(5,1fr)}
+ .two{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .sticky{display:none}body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#" class="brand" aria-label="Aldo Di Pietro Carrosserie">
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63a2e"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient></defs>
+   <rect width="48" height="48" rx="12" fill="url(#g)"/>
+   <path d="M8 30l3-7c.6-1.4 1.6-2 3-2h20c1.4 0 2.4.6 3 2l3 7v5H8z" fill="#fff"/>
+   <path d="M14 21l3-5h14l3 5z" fill="#fff" opacity=".75"/>
+   <circle cx="15" cy="35" r="3.3" fill="#0f1216"/><circle cx="33" cy="35" r="3.3" fill="#0f1216"/>
+   <text x="24" y="31.5" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#e63a2e" text-anchor="middle">ADP</text>
+  </svg>
+  <span><b>ALDO DI PIETRO</b><small>Carrosserie · Renov@peynt</small></span>
+ </a>
+ <a class="btn btn-red" href="tel:+33761206430">📞 Appeler</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <span class="tag">📍 Nîmes · D 363 30670</span>
+ <h1>Carrosserie, peinture &amp; mécanique <span>à Nîmes</span></h1>
+ <p class="lead">Réparation, rénovation et peinture de tout genre et tout support : voiture, moto, camping-car, caravane, bateau, plastique et fibre de verre. Estimez votre devis en 30 secondes.</p>
+ <div class="cta">
+  <a class="btn btn-red" href="tel:+33761206430">📞 Urgence / Appel</a>
+  <a class="btn btn-wa" href="https://wa.me/33761206430?text=Bonjour%20Aldo%2C%20j%27ai%20besoin%20d%27un%20devis." target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-ghost full" href="#devis">⚡ Calculer mon devis express</a>
+ </div>
+ <div class="trust"><span>Devis gratuit</span><span>Diagnostic OBD</span><span>Tout support</span><span>Vente &amp; montage pneus</span></div>
+</div></div>
+
+<section id="devis"><div class="wrap two">
+ <div>
+  <h2>Devis express en 30 s</h2>
+  <p class="sub">Obtenez une fourchette de prix indicative immédiatement, puis envoyez votre demande directement à l'atelier sur WhatsApp.</p>
+  <div class="card calc">
+   <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+   <div data-step="1">
+    <p class="lbl">1. Type d'intervention</p>
+    <div class="opts" id="o-svc"></div>
+    <div class="errmsg" id="e1">Choisissez une intervention.</div>
+    <div class="row"><button class="btn btn-red" onclick="go(2)">Suivant →</button></div>
+   </div>
+
+   <div data-step="2" class="hide">
+    <p class="lbl">2. Votre véhicule / support</p>
+    <div class="opts" id="o-veh"></div>
+    <p class="lbl" id="qlbl">Nombre d'éléments concernés</p>
+    <div class="qty"><button type="button" onclick="q(-1)" aria-label="Moins">−</button><output id="qv">1</output><button type="button" onclick="q(1)" aria-label="Plus">+</button></div>
+    <div class="errmsg" id="e2">Choisissez un véhicule / support.</div>
+    <div class="row"><button class="btn btn-ghost" onclick="go(1)">← Retour</button><button class="btn btn-red" onclick="go(3)">Suivant →</button></div>
+   </div>
+
+   <div data-step="3" class="hide">
+    <p class="lbl">3. Délai souhaité</p>
+    <div class="opts" id="o-urg"></div>
+    <div class="price"><small>Estimation indicative TTC</small><b id="pr">—</b><small>Prix définitif après examen du véhicule à l'atelier</small></div>
+    <div class="row"><button class="btn btn-ghost" onclick="go(2)">← Retour</button><button class="btn btn-red" onclick="go(4)">Recevoir mon devis →</button></div>
+   </div>
+
+   <div data-step="4" class="hide">
+    <p class="lbl">4. Vos coordonnées</p>
+    <input id="nm" placeholder="Votre nom *" autocomplete="name">
+    <div class="errmsg" id="enm">Indiquez votre nom.</div>
+    <input id="ph" type="tel" placeholder="Votre téléphone * (06…)" autocomplete="tel">
+    <div class="errmsg" id="eph">Numéro invalide (10 chiffres, ex : 06 12 34 56 78).</div>
+    <textarea id="ms" rows="2" placeholder="Précisions (modèle, dégâts…) — facultatif"></textarea>
+    <div class="recap" id="rc"></div>
+    <div class="row"><button class="btn btn-ghost" onclick="go(3)">← Retour</button><button class="btn btn-wa" onclick="send()">💬 Envoyer sur WhatsApp</button></div>
+   </div>
+
+   <div data-step="5" class="hide done">
+    <div class="ic">✅</div>
+    <h3>Demande prête !</h3>
+    <p class="sub">WhatsApp s'est ouvert avec votre demande pré-remplie. Si ce n'est pas le cas :</p>
+    <div class="row"><a class="btn btn-wa" id="walink" target="_blank" rel="noopener">💬 Ouvrir WhatsApp</a><a class="btn btn-red" href="tel:+33761206430">📞 Appeler</a></div>
+    <div class="row"><a class="btn btn-ghost" id="mail">✉️ Envoyer par email</a></div>
+    <div class="row"><button class="btn btn-ghost" onclick="reset()">↻ Nouveau devis</button></div>
+   </div>
+  </div>
+ </div>
+ <div>
+  <h2 style="margin-top:10px">Nos engagements</h2>
+  <ul class="eng card">
+   <li><b>✔ Devis gratuit</b> et sans engagement</li>
+   <li><b>✔ Prix annoncé avant travaux</b> — aucune surprise</li>
+   <li><b>✔ Réponse rapide</b> par téléphone ou WhatsApp</li>
+   <li><b>✔ Travail soigné</b> sur tout support, de la moto au bateau</li>
+   <li><b>✔ Diagnostic OBD</b> pour identifier la panne précisément</li>
+  </ul>
+  <h2 style="margin-top:22px">Zone desservie</h2>
+  <p class="sub" style="margin-bottom:0">Atelier à Nîmes (D 363, 30670) — clients de Nîmes et du Gard.</p>
+  <div class="zone"><span>Nîmes</span><span>Gard (30)</span><span>Alentours de Nîmes</span></div>
+ </div>
+</div></section>
+
+<section style="background:#12161b"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Réparation, rénovation &amp; peinture de tout genre et tout support.</p>
+ <div class="grid">
+  <div class="card svc"><div class="ico">🚗</div><div><h3>Réparation carrosserie</h3><p>Chocs, rayures, bosses, éléments abîmés.</p></div></div>
+  <div class="card svc"><div class="ico">🎨</div><div><h3>Rénovation &amp; peinture</h3><p>Voiture, moto, camping-car, caravane.</p></div></div>
+  <div class="card svc"><div class="ico">🧩</div><div><h3>Plastique &amp; fibre de verre</h3><p>Réparation pare-chocs, coques, pièces composites.</p></div></div>
+  <div class="card svc"><div class="ico">🔧</div><div><h3>Mécanique &amp; diagnostic OBD</h3><p>Réparation mécanique, lecture des défauts électroniques.</p></div></div>
+  <div class="card svc"><div class="ico">🛞</div><div><h3>Vente &amp; montage pneus</h3><p>Fourniture et montage de vos pneumatiques.</p></div></div>
+  <div class="card svc"><div class="ico">📐</div><div><h3>Géométrie &amp; parallélisme</h3><p>Réglage du train avant pour une conduite sûre.</p></div></div>
+  <div class="card svc"><div class="ico">⛵</div><div><h3>Bateaux &amp; meubles</h3><p>Peinture meubles de cuisine ou maison, bateaux.</p></div></div>
+  <div class="card svc"><div class="ico">⚡</div><div><h3>Besoin urgent ?</h3><p><a href="tel:+33761206430" style="color:var(--acc2);font-weight:700">Appelez le +33 7 61 20 64 30</a></p></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Réalisations</h2>
+ <p class="sub">Quelques travaux de l'atelier.</p>
+ <div class="gal">
+  <img loading="lazy" alt="Réalisation Renov@peynt" src="https://renovapeint.e-monsite.com/medias/album/p188-praxis2.jpg?fx=c_400_400&v=1" onerror="this.remove()">
+  <img loading="lazy" alt="Réalisation Renov@peynt" src="https://renovapeint.e-monsite.com/medias/album/p188-praxis1.jpg?fx=c_400_400&v=1" onerror="this.remove()">
+  <img loading="lazy" alt="Réalisation Renov@peynt" src="https://renovapeint.e-monsite.com/medias/album/marbre11.jpg?fx=c_400_400&v=1" onerror="this.remove()">
+  <img loading="lazy" alt="Réalisation Renov@peynt" src="https://renovapeint.e-monsite.com/medias/album/images-2.jpg?fx=c_400_400&v=1" onerror="this.remove()">
+  <img loading="lazy" alt="Réalisation Renov@peynt" src="https://renovapeint.e-monsite.com/medias/album/images-1-2.jpg?fx=c_400_400&v=1" onerror="this.remove()">
+ </div>
+</div></section>
+
+<section id="contact" style="background:#12161b"><div class="wrap">
+ <h2>Contact</h2>
+ <div class="card contact">
+  <p><b>Aldo Di Pietro Carrosserie</b> — « Renov@peynt »</p>
+  <p>📍 D 363, 30670 Nîmes</p>
+  <p>📞 <a href="tel:+33761206430"><b>+33 7 61 20 64 30</b></a> (appel &amp; WhatsApp)</p>
+  <p>✉️ <a href="mailto:renovapeint@yahoo.fr">renovapeint@yahoo.fr</a></p>
+  <div class="row"><a class="btn btn-red" href="tel:+33761206430">📞 Appeler</a><a class="btn btn-wa" href="https://wa.me/33761206430" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Aldo Di Pietro Carrosserie · Renov@peynt · Nîmes<br>Estimations en ligne indicatives, devis définitif après examen.</footer>
+
+<div class="sticky">
+ <a class="btn btn-red" href="tel:+33761206430">📞 Appel</a>
+ <a class="btn btn-wa" href="https://wa.me/33761206430" target="_blank" rel="noopener">💬 WhatsApp</a>
+ <a class="btn btn-ghost" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const WA='33761206430';
+const SVC=[
+ {id:'carro',n:'Carrosserie',d:'choc, bosse, rayure',min:180,max:450,u:'élément'},
+ {id:'peint',n:'Peinture élément',d:'aile, capot, porte…',min:220,max:400,u:'élément'},
+ {id:'renov',n:'Peinture complète',d:'rénovation totale',min:1500,max:3500,u:'véhicule',fix:1},
+ {id:'plast',n:'Plastique / fibre',d:'pare-choc, coque',min:90,max:220,u:'pièce'},
+ {id:'meca',n:'Mécanique / OBD',d:'diagnostic + réparation',min:60,max:350,u:'intervention',fix:1},
+ {id:'pneu',n:'Pneus',d:'vente + montage',min:70,max:160,u:'pneu'},
+ {id:'geo',n:'Géométrie',d:'parallélisme',min:60,max:100,u:'réglage',fix:1},
+ {id:'meub',n:'Meuble / bateau',d:'rénovation peinture',min:150,max:600,u:'pièce'}
+];
+const VEH=[
+ {id:'voit',n:'Voiture',k:1},{id:'moto',n:'Moto',k:.7},{id:'cc',n:'Camping-car',k:1.6},
+ {id:'cara',n:'Caravane',k:1.4},{id:'bat',n:'Bateau',k:1.8},{id:'aut',n:'Meuble / autre',k:.9}
+];
+const URG=[
+ {id:'std',n:'Standard',d:'sous 1 à 2 semaines',k:1},
+ {id:'rap',n:'Rapide',d:'cette semaine',k:1.1},
+ {id:'urg',n:'Urgent',d:'au plus vite',k:1.2}
+];
+const S={svc:null,veh:null,urg:'std',qty:1,step:1};
+const $=id=>document.getElementById(id);
+function opts(el,list,key){
+ $(el).innerHTML=list.map(o=>`<button type="button" class="opt${S[key]===o.id?' sel':''}" data-id="${o.id}">${o.n}${o.d?`<small>${o.d}</small>`:''}</button>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.id;opts(el,list,key);hideErr();if(key==='svc')qtyUi();calc();};
+}
+const f=(l,id)=>l.find(x=>x.id===id);
+function qtyUi(){const s=f(SVC,S.svc);if(!s)return;
+ if(s.fix){S.qty=1;$('qlbl').parentNode&&($('qlbl').style.display='none');$('qv').parentNode.style.display='none';}
+ else{$('qlbl').style.display='';$('qv').parentNode.style.display='';$('qlbl').textContent='Nombre de '+s.u+'s concerné(e)s';}
+ $('qv').textContent=S.qty;}
+function q(d){const s=f(SVC,S.svc);const mx=s&&s.id==='pneu'?8:10;S.qty=Math.min(mx,Math.max(1,S.qty+d));$('qv').textContent=S.qty;calc();}
+const eur=n=>Math.round(n/10)*10+' €';
+function range(){const s=f(SVC,S.svc),v=f(VEH,S.veh),u=f(URG,S.urg);if(!s||!v)return null;
+ const k=(s.id==='pneu'||s.id==='meca'||s.id==='geo')?Math.max(.85,Math.min(v.k,1.3)):v.k;
+ const qk=S.qty>1?S.qty*(1-Math.min(.2,(S.qty-1)*.05)):1;
+ return[s.min*k*qk*u.k,s.max*k*qk*u.k];}
+function calc(){const r=range();$('pr').textContent=r?eur(r[0])+' – '+eur(r[1]):'—';}
+function hideErr(){document.querySelectorAll('.errmsg').forEach(e=>e.style.display='none');document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));}
+function show(n){S.step=n;document.querySelectorAll('[data-step]').forEach(d=>d.classList.toggle('hide',+d.dataset.step!==n));
+ document.querySelectorAll('.steps i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(n,4)));
+ if(n===4)recap();$('devis').scrollIntoView({behavior:'smooth',block:'start'});}
+function go(n){hideErr();
+ if(n>1&&!S.svc){$('e1').style.display='block';return show(1);}
+ if(n>2&&!S.veh){$('e2').style.display='block';return show(2);}
+ calc();show(n);}
+function lines(){const s=f(SVC,S.svc),v=f(VEH,S.veh),u=f(URG,S.urg),r=range();
+ const L=[['Intervention',s.n],['Véhicule / support',v.n]];
+ if(!s.fix)L.push(['Quantité',S.qty+' '+s.u+(S.qty>1?'s':'')]);
+ L.push(['Délai',u.n+' ('+u.d+')'],['Estimation',eur(r[0])+' – '+eur(r[1])]);return L;}
+function recap(){$('rc').innerHTML=lines().map(l=>`<div><span>${l[0]}</span><span>${l[1]}</span></div>`).join('');}
+function cleanPh(p){p=p.replace(/[\s.\-()]/g,'');if(p.startsWith('+33'))p='0'+p.slice(3);else if(p.startsWith('0033'))p='0'+p.slice(4);return p;}
+function send(){hideErr();let ok=true;
+ const nm=$('nm').value.trim(),ph=cleanPh($('ph').value.trim()),ms=$('ms').value.trim();
+ if(nm.length<2){$('nm').classList.add('err');$('enm').style.display='block';ok=false;}
+ if(!/^0[1-9]\d{8}$/.test(ph)){$('ph').classList.add('err');$('eph').style.display='block';ok=false;}
+ if(!ok)return;
+ const txt='Bonjour Aldo, demande de devis via le site :\n'+lines().map(l=>'• '+l[0]+' : '+l[1]).join('\n')+
+  '\n• Nom : '+nm+'\n• Tél : '+ph.replace(/(\d{2})(?=\d)/g,'$1 ')+(ms?'\n• Précisions : '+ms:'')+'\nMerci de me recontacter.';
+ const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ $('walink').href=wa;
+ $('mail').href='mailto:renovapeint@yahoo.fr?subject='+encodeURIComponent('Demande de devis — '+nm)+'&body='+encodeURIComponent(txt);
+ window.open(wa,'_blank');show(5);}
+function reset(){S.svc=null;S.veh=null;S.urg='std';S.qty=1;['nm','ph','ms'].forEach(i=>$(i).value='');init();show(1);}
+function init(){opts('o-svc',SVC,'svc');opts('o-veh',VEH,'veh');opts('o-urg',URG,'urg');$('qv').textContent=1;$('qlbl').style.display='';$('qv').parentNode.style.display='';calc();}
+init();$('yr').textContent=new Date().getFullYear();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(aldo-di-pietro-carross-4703)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Garage Toulousain – Devis express en ligne | Ramonville-Saint-Agne</title>
+<meta name="description" content="A Toulouse, Le Garage Toulousain vous accueille du lundi au vendredi pour l'entretien de A à Z de votre automobile. Estimation instantanée en ligne.">
+<style>
+:root{--red:#cf2e2e;--orange:#ff6900;--grey:#abb8c3;--pink:#f78da7;--dark:#16181d;--ink:#2a2e35;--bg:#f5f6f8;--ok:#1f9d55;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand b{font-size:1.05rem;line-height:1.1;color:var(--dark)}.brand b span{color:var(--red);display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}.btn-or{background:var(--orange);color:#fff}
+.btn-wa{background:#25d366;color:#fff}.btn-out{background:#fff;color:var(--dark);border:2px solid var(--dark)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.nav .btn{padding:9px 14px;font-size:.85rem}
+.hero{position:relative;color:#fff;background:var(--dark) url('https://legaragetoulousain.fr/wp-content/uploads/2022/12/cover.jpg') center/cover;padding:56px 0 64px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(22,24,29,.92),rgba(22,24,29,.6))}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:var(--orange);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:6px}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{max-width:560px;opacity:.9}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.9rem;opacity:.95}
+.trust span:before{content:"✔ ";color:var(--orange);font-weight:700}
+section{padding:48px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);color:var(--dark);margin-bottom:6px}
+.sub{color:#5b6270;margin-bottom:24px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(0,0,0,.06);padding:20px}
+/* calculator */
+#devis{margin-top:-36px;padding-top:0}
+.calc{border-top:5px solid var(--red)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:5px;background:#e3e6ea}.steps i.on{background:var(--red)}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:1.1rem;margin-bottom:12px;color:var(--dark)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{border:2px solid #e3e6ea;border-radius:12px;padding:12px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.opt b{display:block;font-size:.95rem}.opt small{color:#6b7280}
+.opt.sel{border-color:var(--red);background:#fff5f5}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #e3e6ea;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
+.err{color:var(--red);font-size:.82rem;min-height:1.1em;margin-top:4px}
+.row{display:grid;gap:0 12px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.price{background:var(--dark);color:#fff;border-radius:12px;padding:18px;text-align:center;margin:6px 0 14px}
+.price small{opacity:.75}.price strong{display:block;font-size:2rem;color:var(--orange)}
+.recap{list-style:none;font-size:.92rem;border:1px dashed var(--grey);border-radius:12px;padding:12px;margin-bottom:14px}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #f0f1f3}
+.recap li:last-child{border:0}.recap li span{color:#6b7280}
+.send{display:grid;gap:10px}
+.note{font-size:.78rem;color:#6b7280;margin-top:10px}
+.done{display:none;background:#e9f8ef;color:var(--ok);border-radius:10px;padding:12px;font-weight:600;margin-top:12px}
+/* services */
+.grid{display:grid;gap:14px}
+.svc h3{font-size:1.02rem;color:var(--dark);margin:8px 0 4px}.svc p{font-size:.9rem;color:#5b6270}
+.ico{width:42px;height:42px;border-radius:10px;background:#fff1e8;display:grid;place-items:center;font-size:1.3rem}
+.from{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--red)}
+.dark{background:var(--dark);color:#fff}.dark h2{color:#fff}.dark .sub{color:#c3c9d2}
+.eng{display:grid;gap:12px}
+.eng div{background:rgba(255,255,255,.06);border-left:4px solid var(--orange);border-radius:10px;padding:14px}
+.eng b{display:block}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zone span{background:#fff;border:1px solid #e3e6ea;border-radius:999px;padding:6px 12px;font-size:.85rem}
+.photo{width:100%;border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;background:#dde1e6}
+footer{background:#0f1114;color:#c3c9d2;padding:32px 0 90px;font-size:.9rem}
+footer a{color:#fff}
+footer .grid>div b{color:#fff;display:block;margin-bottom:6px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.1)}
+.sticky .btn{flex:1;padding:12px 8px;font-size:.88rem}
+@media(min-width:760px){
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .grid.g3{grid-template-columns:repeat(3,1fr)}
+ .grid.g2{grid-template-columns:1fr 1fr;align-items:center}
+ .eng{grid-template-columns:repeat(2,1fr)}
+ .calcwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+ .sticky{display:none}footer{padding-bottom:32px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#top" aria-label="Le Garage Toulousain">
+  <img src="https://legaragetoulousain.fr/wp-content/themes/theme-garage-toulousain/assets/images/logo_refonte.svg" alt="Le Garage Toulousain" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+  <b>Le Garage Toulousain<span>Mécanique · Pneus · Éthanol</span></b>
+ </a>
+ <a class="btn btn-red" href="#devis">⚡ Devis express</a>
+</div></header>
+<template id="logoSvg"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#cf2e2e"/><path d="M10 29l3-8a4 4 0 0 1 4-3h14a4 4 0 0 1 4 3l3 8v6h-4v-3H14v3h-4z" fill="#fff"/><circle cx="16" cy="29" r="2.4" fill="#cf2e2e"/><circle cx="32" cy="29" r="2.4" fill="#cf2e2e"/><text x="24" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#ff6900" font-family="Arial">GT</text></svg></template>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="tag">Ramonville-Saint-Agne · Toulouse</span>
+ <h1>Le garage à Toulouse<br>qui vous <em>va bien</em> !</h1>
+ <p>Entretien de A à Z de votre automobile, toutes marques et modèles. Obtenez une <b>estimation de prix en 30 secondes</b> et envoyez votre demande directement au garage.</p>
+ <div class="cta">
+  <a class="btn btn-or" href="#devis">⚡ Estimer mon intervention</a>
+  <a class="btn btn-wa" href="#" data-wa>💬 WhatsApp</a>
+  <a class="btn btn-out" href="mailto:contact@legaragetoulousain.fr">✉ Nous écrire</a>
+ </div>
+ <div class="trust"><span>Entreprise familiale 100 % Toulousaine</span><span>Recommandée par les assureurs</span><span>Rendez-vous simple et rapide</span></div>
+</div></section>
+
+<section id="devis"><div class="wrap calcwrap">
+ <div class="card calc">
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <div class="step on" data-s="1">
+   <h3>1. Quelle intervention ?</h3>
+   <div class="opts" id="svcOpts"></div>
+   <div class="err" id="e1"></div>
+  </div>
+
+  <div class="step" data-s="2">
+   <h3>2. Votre véhicule</h3>
+   <label>Catégorie</label>
+   <div class="opts" id="catOpts"></div>
+   <div class="row">
+    <div><label for="qty" id="qtyLbl">Quantité</label><select id="qty"></select></div>
+    <div><label for="km">Kilométrage approx.</label><select id="km"><option value="1">Moins de 80 000 km</option><option value="1.08">80 000 – 150 000 km</option><option value="1.15">Plus de 150 000 km</option></select></div>
+   </div>
+   <label>Délai souhaité</label>
+   <div class="opts" id="urgOpts"></div>
+   <div class="err" id="e2"></div>
+  </div>
+
+  <div class="step" data-s="3">
+   <h3>3. Vos coordonnées</h3>
+   <div class="row">
+    <div><label for="nom">Nom *</label><input id="nom" autocomplete="name" placeholder="Jean Dupont"><div class="err" id="eNom"></div></div>
+    <div><label for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel"></div></div>
+   </div>
+   <div class="row">
+    <div><label for="veh">Marque / modèle</label><input id="veh" placeholder="ex : Peugeot 208 1.2 PureTech"></div>
+    <div><label for="plaque">Immatriculation</label><input id="plaque" placeholder="AB-123-CD" maxlength="10"></div>
+   </div>
+   <label for="msg">Précisions (facultatif)</label>
+   <textarea id="msg" rows="2" placeholder="Bruit au freinage, voyant allumé…"></textarea>
+  </div>
+
+  <div class="step" data-s="4">
+   <h3>4. Votre estimation</h3>
+   <div class="price"><small>Fourchette estimative TTC</small><strong id="pRange">—</strong><small id="pDur"></small></div>
+   <ul class="recap" id="recap"></ul>
+   <div class="send">
+    <a class="btn btn-wa" id="sendWa" target="_blank" rel="noopener">💬 Envoyer ma demande sur WhatsApp</a>
+    <a class="btn btn-red" id="sendMail">✉ Envoyer par email au garage</a>
+    <button class="btn btn-out" id="restart" type="button">↺ Nouvelle estimation</button>
+   </div>
+   <div class="done" id="done">✔ Demande prête ! Le garage vous recontacte pour confirmer le prix exact et le rendez-vous.</div>
+   <p class="note">Estimation indicative, hors pièces spécifiques. Prix définitif confirmé après diagnostic, sans engagement.</p>
+  </div>
+
+  <div class="actions">
+   <button class="btn btn-out" id="prev" type="button">← Retour</button>
+   <button class="btn btn-red" id="next" type="button">Continuer →</button>
+  </div>
+ </div>
+ <div>
+  <img class="photo" src="https://legaragetoulousain.fr/wp-content/uploads/2022/12/garage_toulousain_crop_cover.jpg" alt="Atelier Le Garage Toulousain" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=70';">
+  <div class="card" style="margin-top:14px">
+   <b>Pourquoi estimer en ligne ?</b>
+   <p class="note" style="font-size:.88rem">Vous connaissez le budget avant de venir, le garage reçoit une fiche complète (véhicule, intervention, délai) et vous rappelle avec un créneau. Zéro mauvaise surprise.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="services" style="padding-top:10px"><div class="wrap">
+ <h2>Nos interventions</h2>
+ <p class="sub">Mécanique, Pneumatique, Éthanol — un garage pour toutes les marques et modèles.</p>
+ <div class="grid g3" id="svcGrid"></div>
+</div></section>
+
+<section class="dark"><div class="wrap grid g2">
+ <div>
+  <h2>Nos engagements</h2>
+  <p class="sub">Les meilleurs services pour votre véhicule.</p>
+  <div class="eng">
+   <div><b>🏠 Entreprise familiale</b>100 % Toulousaine, un interlocuteur qui connaît votre voiture.</div>
+   <div><b>🛡 Recommandée par les assureurs</b>Un travail reconnu et conforme.</div>
+   <div><b>💶 Devis avant intervention</b>Aucun travail engagé sans votre accord.</div>
+   <div><b>📅 Rendez-vous simple et rapide</b>Du lundi au vendredi, créneau confirmé rapidement.</div>
+  </div>
+ </div>
+ <img class="photo" src="https://legaragetoulousain.fr/wp-content/uploads/2022/12/Groupe-1.jpg" alt="Le Garage Toulousain" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=70';">
+</div></section>
+
+<section id="zone"><div class="wrap">
+ <h2>Zone desservie</h2>
+ <p class="sub">Garage situé Rue Claude Chappe, 31520 Ramonville-Saint-Agne — au sud-est de Toulouse.</p>
+ <div class="card">
+  <b>📍 Rue Claude Chappe, 31520 Ramonville-Saint-Agne</b>
+  <p class="note" style="font-size:.9rem">Ouvert du lundi au vendredi.</p>
+  <div class="zone"><span>Toulouse</span><span>Ramonville-Saint-Agne</span><span>Castanet-Tolosan</span><span>Labège</span><span>Auzeville-Tolosane</span><span>Saint-Orens-de-Gameville</span><span>Escalquens</span><span>Pechabou</span></div>
+  <div class="cta"><a class="btn btn-out" target="_blank" rel="noopener" href="https://www.openstreetmap.org/node/10842155168">🗺 Voir sur la carte</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap grid g3">
+ <div><b>Le Garage Toulousain</b>Rue Claude Chappe<br>31520 Ramonville-Saint-Agne</div>
+ <div><b>Contact</b><a href="mailto:contact@legaragetoulousain.fr">contact@legaragetoulousain.fr</a><br>Du lundi au vendredi</div>
+ <div><b>Suivez-nous</b><a href="https://www.instagram.com/legaragetoulousain" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/LeGarageToulousain" target="_blank" rel="noopener">Facebook</a></div>
+</div></footer>
+
+<div class="sticky">
+ <a class="btn btn-red" href="#devis">⚡ Devis</a>
+ <a class="btn btn-wa" href="#" data-wa>💬 WhatsApp</a>
+ <a class="btn btn-out" href="mailto:contact@legaragetoulousain.fr">✉ Email</a>
+</div>
+
+<script>
+// Numéro WhatsApp du garage : non renseigné dans les infos publiques -> à compléter (format 336XXXXXXXX)
+const WA_NUMBER = "";
+const EMAIL = "contact@legaragetoulousain.fr";
+const SVC = [
+ {id:"rev",ic:"🔧",n:"Révision / Vidange",d:"Vérification du bon fonctionnement, entretien, contrôle.",min:119,max:229,q:null,t:"1 à 2 h"},
+ {id:"pneu",ic:"🛞",n:"Pneumatiques",d:"Changement et réparation, vérification de la pression.",min:75,max:150,q:"Nombre de pneus",qv:[1,2,4],qd:2,t:"30 min à 1 h"},
+ {id:"frein",ic:"🛑",n:"Freinage",d:"Plaquettes, disques, liquide de frein.",min:110,max:240,q:"Essieux concernés",qv:[1,2],qd:1,t:"1 à 2 h"},
+ {id:"clim",ic:"❄️",n:"Climatisation",d:"Révision (contrôle et nettoyage), recharge, remplacement du filtre…",min:69,max:149,q:null,t:"1 h"},
+ {id:"eth",ic:"🌱",n:"Reprogrammation éthanol",d:"Permettre à votre véhicule de supporter à 100 % l'éthanol.",min:690,max:1190,q:null,t:"½ journée"},
+ {id:"distri",ic:"⚙️",n:"Distribution",d:"Kit de distribution, pompe à eau.",min:450,max:890,q:null,t:"1 journée"},
+ {id:"amort",ic:"🚗",n:"Amortisseurs / Échappement",d:"Freinage, échappement, amortisseurs, phares…",min:180,max:420,q:"Éléments à remplacer",qv:[1,2,4],qd:2,unit:true,t:"1 à 3 h"},
+ {id:"ct",ic:"📋",n:"Pré-contrôle technique",d:"Préparation et vérification avant le contrôle technique.",min:39,max:79,q:null,t:"30 min"},
+ {id:"diag",ic:"💡",n:"Diagnostic / Autre",d:"Voyant allumé, bruit suspect, panne : on cherche pour vous.",min:49,max:99,q:null,t:"30 min à 1 h"}
+];
+const CAT=[{n:"Citadine",k:1},{n:"Berline / Break",k:1.15},{n:"SUV / Utilitaire",k:1.3}];
+const URG=[{n:"Flexible",d:"sous 1 à 2 semaines",k:0.95},{n:"Cette semaine",d:"standard",k:1},{n:"Urgent",d:"sous 24-48 h",k:1.12}];
+const st={step:1,svc:null,cat:null,urg:1};
+const $=id=>document.getElementById(id);
+const eur=v=>Math.round(v/5)*5+" €";
+
+function opt(box,items,key,render){
+ box.innerHTML="";
+ items.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(st[key]===i?" sel":"");b.innerHTML=render(it);
+  b.onclick=()=>{st[key]=i;opt(box,items,key,render);if(key==="svc")setQty();clearErr();};box.appendChild(b);});
+}
+function setQty(){
+ const s=SVC[st.svc],sel=$("qty");
+ if(!s||!s.q){$("qtyLbl").textContent="Quantité";sel.innerHTML='<option value="1">Non applicable</option>';sel.disabled=true;return;}
+ sel.disabled=false;$("qtyLbl").textContent=s.q;
+ sel.innerHTML=s.qv.map(v=>`<option value="${v}"${v===s.qd?" selected":""}>${v}</option>`).join("");
+}
+function calc(){
+ const s=SVC[st.svc];let q=+$("qty").value||1;
+ let f=s.q?(s.id==="pneu"?q/2:s.id==="frein"?q:q/2):1;
+ if(s.id==="amort")f=Math.max(.6,q/2);
+ const k=CAT[st.cat].k*URG[st.urg].k*(+$("km").value);
+ return [s.min*f*k,s.max*f*k];
+}
+function clearErr(){["e1","e2","eNom","eTel"].forEach(e=>$(e).textContent="");}
+function validate(){
+ clearErr();
+ if(st.step===1&&st.svc===null){$("e1").textContent="Choisissez une intervention.";return false;}
+ if(st.step===2&&st.cat===null){$("e2").textContent="Choisissez la catégorie du véhicule.";return false;}
+ if(st.step===3){let ok=true;
+  if($("nom").value.trim().length<2){$("eNom").textContent="Indiquez votre nom.";ok=false;}
+  const t=$("tel").value.replace(/[\s.\-]/g,"");
+  if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)){$("eTel").textContent="Numéro invalide (ex : 06 12 34 56 78).";ok=false;}
+  return ok;}
+ return true;
+}
+function message(){
+ const s=SVC[st.svc],[a,b]=calc();
+ const l=["Bonjour Le Garage Toulousain, je souhaite un devis :",
+  "• Intervention : "+s.n+(s.q?" ("+s.q.toLowerCase()+" : "+$("qty").value+")":""),
+  "• Véhicule : "+CAT[st.cat].n+($("veh").value.trim()?" – "+$("veh").value.trim():"")+($("plaque").value.trim()?" – "+$("plaque").value.trim().toUpperCase():""),
+  "• Kilométrage : "+$("km").selectedOptions[0].text,
+  "• Délai : "+URG[st.urg].n+" ("+URG[st.urg].d+")",
+  "• Estimation en ligne : "+eur(a)+" – "+eur(b)+" TTC",
+  "• Nom : "+$("nom").value.trim(),
+  "• Téléphone : "+$("tel").value.trim()];
+ if($("msg").value.trim())l.push("• Précisions : "+$("msg").value.trim());
+ return l.join("\n");
+}
+function waLink(txt){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(txt);}
+function result(){
+ const s=SVC[st.svc],[a,b]=calc();
+ $("pRange").textContent=eur(a)+" – "+eur(b);
+ $("pDur").textContent="Durée estimée : "+s.t;
+ const rows=[["Intervention",s.n+(s.q?" ×"+$("qty").value:"")],["Véhicule",CAT[st.cat].n+($("veh").value.trim()?" · "+$("veh").value.trim():"")],["Kilométrage",$("km").selectedOptions[0].text],["Délai",URG[st.urg].n],["Contact",$("nom").value.trim()+" · "+$("tel").value.trim()]];
+ $("recap").innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b></b></li>`).join("");
+ [...$("recap").querySelectorAll("b")].forEach((el,i)=>el.textContent=rows[i][1]);
+ const m=message();
+ $("sendWa").href=waLink(m);
+ $("sendMail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de devis – "+s.n)+"&body="+encodeURIComponent(m);
+ try{localStorage.setItem("gt_devis",JSON.stringify({d:new Date().toISOString(),m}));}catch(e){}
+}
+function show(){
+ document.querySelectorAll(".step").forEach(e=>e.classList.toggle("on",+e.dataset.s===st.step));
+ document.querySelectorAll(".steps i").forEach((e,i)=>e.classList.toggle("on",i<st.step));
+ $("prev").style.visibility=st.step>1&&st.step<4?"visible":"hidden";
+ $("next").style.display=st.step<4?"":"none";
+ $("next").textContent=st.step===3?"Voir mon estimation →":"Continuer →";
+ if(st.step===4){result();$("done").style.display="none";}
+}
+$("next").onclick=()=>{if(!validate())return;st.step++;show();document.getElementById("devis").scrollIntoView({behavior:"smooth"});};
+$("prev").onclick=()=>{st.step--;clearErr();show();};
+$("restart").onclick=()=>{st.step=1;st.svc=null;st.cat=null;st.urg=1;["nom","tel","veh","plaque","msg"].forEach(i=>$(i).value="");init();show();};
+["sendWa","sendMail"].forEach(i=>$(i).addEventListener("click",()=>{$("done").style.display="block";}));
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("Bonjour Le Garage Toulousain, je souhaite un renseignement / rendez-vous.");a.target="_blank";a.rel="noopener";});
+
+function init(){
+ opt($("svcOpts"),SVC,"svc",s=>`<b>${s.ic} ${s.n}</b><small>dès ${s.min} €</small>`);
+ opt($("catOpts"),CAT,"cat",c=>`<b>${c.n}</b>`);
+ opt($("urgOpts"),URG,"urg",u=>`<b>${u.n}</b><small>${u.d}</small>`);
+ setQty();
+}
+$("svcGrid").innerHTML=SVC.map((s,i)=>`<div class="card svc"><div class="ico">${s.ic}</div><h3>${s.n}</h3><p>${s.d}</p><a class="from" href="#devis" data-i="${i}">Estimer dès ${s.min} € →</a></div>`).join("");
+$("svcGrid").addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(!a)return;st.svc=+a.dataset.i;st.step=1;init();show();});
+init();show();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(le-garage-toulousain-0426)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

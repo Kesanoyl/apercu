@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Declic Immo 33 – Agence Immobilière Bordeaux / Bouliac</title>
+<meta name="description" content="Declic Immo 33 : achat, vente, location et estimation à Bordeaux, Bouliac et rive droite. Qualifiez votre projet en 1 minute.">
+<style>
+:root{--navy:#0f2a44;--navy2:#173b5e;--gold:#c9a24b;--bg:#f6f4ef;--card:#fff;--txt:#1d2733;--mut:#5f6b78;--ok:#1f8a4c;--err:#c0392b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid #e6e1d6;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{font-size:1.05rem;color:var(--navy);line-height:1.1}
+.brand small{display:block;font-size:.72rem;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-gold{background:var(--gold);color:#1a1405}.btn-gold:hover{filter:brightness(1.07)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-wa{background:#25d366;color:#06301a}
+.btn-ghost{background:transparent;border:1.5px solid #cfd6de;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;color:#fff;background:var(--navy) center/cover no-repeat;padding:48px 0 56px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,68,.82),rgba(15,42,68,.94))}
+.hero .wrap{position:relative;display:grid;gap:28px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:#d6dee8;margin:12px 0 18px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.82rem}
+/* Qualif card */
+.q{background:var(--card);color:var(--txt);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:20px}
+.q h2{font-size:1.15rem;color:var(--navy)}
+.q .sub{font-size:.85rem;color:var(--mut);margin-bottom:12px}
+.bar{height:6px;background:#ece8de;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:25%;background:var(--gold);transition:width .3s}
+.stepl{font-size:.75rem;color:var(--mut);margin-bottom:12px}
+.step{display:none}.step.on{display:block}
+.lbl{font-weight:700;font-size:.9rem;margin:12px 0 6px;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1.5px solid #dfe3e8;border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;font-weight:600;font-size:.9rem;background:#fff;color:var(--txt)}
+.opt span{display:block;font-size:1.4rem}
+.opt.sel{border-color:var(--gold);background:#fbf6ea;box-shadow:0 0 0 2px rgba(201,162,75,.25)}
+select,input,textarea{width:100%;padding:12px;border:1.5px solid #dfe3e8;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--err);font-size:.82rem;min-height:1.1em;margin-top:6px}
+.inv{border-color:var(--err)!important}
+.nav-btns{display:flex;gap:8px;margin-top:16px}.nav-btns .btn{flex:1}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--mut);margin-top:10px}
+.check input{width:auto;margin-top:3px}
+.recap{background:#f8f7f3;border-radius:12px;padding:12px;font-size:.88rem;margin:10px 0}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #e3ded2}
+.recap div:last-child{border:0}.recap b{text-align:right}
+.score{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:.9rem}
+.s-hot{background:#e7f6ec;color:var(--ok)}.s-warm{background:#fff4dc;color:#9a6a00}.s-cold{background:#eef2f6;color:#3b5068}
+.done-ic{width:54px;height:54px;border-radius:50%;background:#e7f6ec;color:var(--ok);display:grid;place-items:center;font-size:1.6rem;margin-bottom:8px}
+section{padding:48px 0}
+.sec-t{font-size:clamp(1.35rem,4vw,1.9rem);color:var(--navy);margin-bottom:6px}
+.sec-s{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r);padding:18px;border:1px solid #ebe6da}
+.card h3{color:var(--navy);font-size:1.02rem;margin:6px 0 4px}
+.card p{color:var(--mut);font-size:.9rem}
+.ic{font-size:1.6rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#dfe3e8;display:block}
+.trust{background:var(--navy);color:#fff}
+.trust .sec-t{color:#fff}.trust .sec-s{color:#c3cfdc}
+.trust .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.trust .card h3{color:var(--gold)}.trust .card p{color:#d6dee8}
+.big{font-size:1.8rem;font-weight:800;color:#fff}
+.contact a.line{display:flex;gap:12px;align-items:center;padding:14px;background:#fff;border:1px solid #ebe6da;border-radius:12px;text-decoration:none;margin-bottom:10px;word-break:break-word}
+.contact a.line span:first-child{font-size:1.3rem}
+footer{background:#0a1d30;color:#9fb0c2;font-size:.82rem;padding:22px 0 90px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.1);z-index:30}
+.sticky .btn{flex:1;padding:12px 8px;font-size:.88rem}
+@media(min-width:820px){
+ .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}
+ .grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}
+ .photos{grid-template-columns:repeat(3,1fr)}
+ .contact-g{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+ .sticky{display:none}footer{padding-bottom:22px}
+}
+.hide-m{display:none}@media(min-width:560px){.hide-m{display:inline-flex}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#top">
+  <img src="https://centreimmobilier33-gironde.declic.immo/images/logo.png" alt="Declic Immo 33" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+  <span><b>Declic Immo 33</b><small>Agence immobilière</small></span>
+ </a>
+ <div style="display:flex;gap:8px">
+  <a class="btn btn-ghost hide-m" href="tel:+33643447424">📞 06 43 44 74 24</a>
+  <a class="btn btn-gold" href="#qualif">Mon projet</a>
+ </div>
+</div></header>
+<template id="logoSvg"><svg width="40" height="40" viewBox="0 0 40 40" aria-label="Declic Immo 33"><rect width="40" height="40" rx="10" fill="#0f2a44"/><path d="M8 21 20 10l12 11" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v11h16V19" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="28.5" text-anchor="middle" font-family="Arial" font-weight="800" font-size="8" fill="#c9a24b">33</text></svg></template>
+
+<div class="hero" id="top" style="background-image:url('https://assets.adaptimmo.com/photos-agences/17012/agence_33058_grande.jpg?fit=max&h=800&nc=1797494022&q=90&w=800&s=fb7909ed9309ac4a6fcd0c2296da49a0')">
+ <div class="wrap">
+  <div>
+   <div class="chips" style="margin-bottom:14px"><span class="chip">📍 Bouliac · Bordeaux</span><span class="chip">Réseau Declic Immo</span></div>
+   <h1>Acheter, vendre ou louer à Bordeaux&nbsp;: <em>votre projet qualifié en 1&nbsp;minute.</em></h1>
+   <p class="lead">Répondez à 4 questions rapides. Votre conseiller vous rappelle au créneau de votre choix, avec un dossier déjà préparé — pas d'appel inutile, des réponses concrètes.</p>
+   <div class="chips"><span class="chip">✓ Estimation offerte</span><span class="chip">✓ Rappel au bon créneau</span><span class="chip">✓ Réponse via WhatsApp</span></div>
+  </div>
+
+  <div class="q" id="qualif">
+   <h2>Votre projet immobilier</h2>
+   <p class="sub">Gratuit, sans engagement · 1 minute</p>
+   <div class="bar"><i id="bar"></i></div>
+   <div class="stepl" id="stepl">Étape 1 / 4</div>
+
+   <div class="step on" data-s="1">
+    <span class="lbl">Vous souhaitez…</span>
+    <div class="opts" data-k="projet">
+     <button type="button" class="opt" data-v="Acheter"><span>🔑</span>Acheter</button>
+     <button type="button" class="opt" data-v="Vendre"><span>🏷️</span>Vendre</button>
+     <button type="button" class="opt" data-v="Louer"><span>🏠</span>Louer</button>
+     <button type="button" class="opt" data-v="Estimer"><span>📊</span>Faire estimer</button>
+    </div>
+    <span class="lbl">Type de bien</span>
+    <div class="opts" data-k="type">
+     <button type="button" class="opt" data-v="Maison">Maison / Villa</button>
+     <button type="button" class="opt" data-v="Appartement">Appartement</button>
+     <button type="button" class="opt" data-v="Terrain">Terrain</button>
+     <button type="button" class="opt" data-v="Local pro">Local / Bureau</button>
+    </div>
+    <div class="err" id="e1"></div>
+   </div>
+
+   <div class="step" data-s="2">
+    <label class="lbl" for="secteur">Secteur recherché / du bien</label>
+    <select id="secteur">
+     <option value="">— Choisir un secteur —</option>
+     <option>Bouliac</option><option>Bordeaux centre</option><option>Bordeaux Bastide / rive droite</option>
+     <option>Floirac</option><option>Cenon</option><option>Lormont</option><option>Latresne</option>
+     <option>Carignan-de-Bordeaux</option><option>Créon / Entre-deux-Mers</option><option>Autre secteur Gironde</option>
+    </select>
+    <label class="lbl" for="budget" id="budgetLbl">Budget</label>
+    <select id="budget"></select>
+    <div class="row2">
+     <div><label class="lbl" for="surface">Surface (m²)</label><input id="surface" type="number" inputmode="numeric" min="5" max="5000" placeholder="ex : 90"></div>
+     <div><label class="lbl" for="pieces">Pièces</label><select id="pieces"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    </div>
+    <div class="err" id="e2"></div>
+   </div>
+
+   <div class="step" data-s="3">
+    <span class="lbl">Votre délai</span>
+    <div class="opts" data-k="delai">
+     <button type="button" class="opt" data-v="Immédiat">Immédiat</button>
+     <button type="button" class="opt" data-v="Moins de 3 mois">&lt; 3 mois</button>
+     <button type="button" class="opt" data-v="3 à 6 mois">3 à 6 mois</button>
+     <button type="button" class="opt" data-v="Je me renseigne">Je me renseigne</button>
+    </div>
+    <div id="finWrap">
+     <span class="lbl" id="finLbl">Financement</span>
+     <div class="opts" data-k="fin" id="finOpts"></div>
+    </div>
+    <div class="err" id="e3"></div>
+   </div>
+
+   <div class="step" data-s="4">
+    <div class="row2">
+     <div><label class="lbl" for="nom">Nom *</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
+     <div><label class="lbl" for="tel">Téléphone *</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+    </div>
+    <label class="lbl" for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="facultatif">
+    <div class="row2">
+     <div><label class="lbl" for="jour">Jour de rappel *</label><select id="jour"></select></div>
+     <div><label class="lbl" for="creneau">Créneau *</label><select id="creneau"><option value="">—</option><option>9h – 12h</option><option>12h – 14h</option><option>14h – 17h</option><option>17h – 19h</option></select></div>
+    </div>
+    <label class="lbl" for="msg">Précisions (facultatif)</label><textarea id="msg" rows="2" placeholder="Jardin, proche tram, travaux…"></textarea>
+    <label class="check"><input type="checkbox" id="rgpd"> J'accepte d'être recontacté(e) par Declic Immo 33 au sujet de mon projet.</label>
+    <div class="err" id="e4"></div>
+   </div>
+
+   <div class="step" data-s="5" id="done"></div>
+
+   <div class="nav-btns" id="navb">
+    <button type="button" class="btn btn-ghost" id="prev" style="display:none">← Retour</button>
+    <button type="button" class="btn btn-navy" id="next">Continuer →</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section id="services"><div class="wrap">
+ <h2 class="sec-t">Nos services</h2>
+ <p class="sec-s">Un accompagnement complet, de l'estimation à la signature, sur Bordeaux et la rive droite.</p>
+ <div class="grid g4">
+  <div class="card"><div class="ic">🏷️</div><h3>Vente</h3><p>Estimation, mise en valeur, diffusion et suivi des visites jusqu'à l'acte.</p></div>
+  <div class="card"><div class="ic">🔑</div><h3>Achat</h3><p>Recherche ciblée selon votre budget, votre secteur et vos critères.</p></div>
+  <div class="card"><div class="ic">🏠</div><h3>Location</h3><p>Maisons et appartements, accompagnement locataires et propriétaires.</p></div>
+  <div class="card"><div class="ic">📊</div><h3>Estimation</h3><p>Avis de valeur basé sur le marché local réel. Offert et sans engagement.</p></div>
+ </div>
+ <div class="photos">
+  <img loading="lazy" alt="Bien proposé par Declic Immo 33" src="https://assets.adaptimmo.com/photos-biens/33058/3305818046_2.jpg?fit=crop&h=497&q=80&w=706&s=8a32718de3971b4ae5dbca15331fd553" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=70'">
+  <img loading="lazy" alt="Bien proposé par Declic Immo 33" src="https://assets.adaptimmo.com/photos-biens/33058/3305817689_6.jpg?fit=crop&h=497&q=80&w=706&s=6b6536d65c951bbe0cd1b47a76af42e6" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=70'">
+  <img loading="lazy" alt="Maison en Gironde" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&q=70" onerror="this.style.display='none'">
+ </div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+ <h2 class="sec-t">Pourquoi Declic Immo 33&nbsp;?</h2>
+ <p class="sec-s">Une agence de proximité, ancrée à Bouliac, adossée au réseau Declic Immo.</p>
+ <div class="grid g3">
+  <div class="card"><div class="big">67</div><h3>biens en portefeuille</h3><p>Maisons, appartements, terrains et locaux pros actuellement proposés.</p></div>
+  <div class="card"><div class="big">📍</div><h3>Expertise locale</h3><p>Bouliac, Bordeaux, Floirac, Cenon, Latresne : nous connaissons chaque quartier.</p></div>
+  <div class="card"><div class="big">⏱️</div><h3>Rappel qualifié</h3><p>Votre conseiller vous appelle au créneau choisi, votre dossier déjà en main.</p></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap contact-g">
+ <div>
+  <h2 class="sec-t">Nous contacter</h2>
+  <p class="sec-s">Une question rapide ? Écrivez-nous directement.</p>
+  <a class="line" href="tel:+33643447424"><span>📞</span><span><b>06 43 44 74 24</b><br><small>Appel direct</small></span></a>
+  <a class="line" href="https://wa.me/33643447424?text=Bonjour%20Declic%20Immo%2033%2C%20j'ai%20un%20projet%20immobilier." target="_blank" rel="noopener"><span>💬</span><span><b>WhatsApp</b><br><small>Réponse rapide</small></span></a>
+  <a class="line" href="mailto:centredeclicimmo33@declic.immo"><span>✉️</span><span><b>centredeclicimmo33@declic.immo</b></span></a>
+  <a class="line" href="https://www.google.com/maps/search/?api=1&query=C%C3%B4te%20de%20Bouliac%2033270%20Bordeaux" target="_blank" rel="noopener"><span>📍</span><span><b>Côte de Bouliac</b><br><small>33270 Bordeaux</small></span></a>
+ </div>
+ <div>
+  <h2 class="sec-t">Suivez-nous</h2>
+  <p class="sec-s">Nouveaux biens et actualités du marché bordelais.</p>
+  <a class="line" href="https://www.instagram.com/declicimmo33" target="_blank" rel="noopener"><span>📸</span><span><b>Instagram</b><br><small>@declicimmo33</small></span></a>
+  <a class="line" href="https://www.facebook.com/declicimmo33" target="_blank" rel="noopener"><span>👍</span><span><b>Facebook</b><br><small>declicimmo33</small></span></a>
+  <a class="line" href="https://centreimmobilier33-gironde.declic.immo/fr/biens-p-r70-7-1.html" target="_blank" rel="noopener"><span>🏘️</span><span><b>Voir nos biens</b><br><small>Site de l'agence</small></span></a>
+  <a class="btn btn-gold" href="#qualif" style="width:100%;margin-top:6px">Qualifier mon projet en 1 min</a>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Declic Immo 33 – Agence Immobilière · Côte de Bouliac, 33270 Bordeaux · 06 43 44 74 24</footer>
+
+<div class="sticky">
+ <a class="btn btn-navy" href="tel:+33643447424">📞 Appeler</a>
+ <a class="btn btn-wa" href="https://wa.me/33643447424" target="_blank" rel="noopener">💬 WhatsApp</a>
+ <a class="btn btn-gold" href="#qualif">Mon projet</a>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const WA='33643447424', D={};let step=1;const N=4;
+$('#yr').textContent=new Date().getFullYear();
+const BUD={
+ buy:['Moins de 150 000 €','150 000 – 250 000 €','250 000 – 400 000 €','400 000 – 600 000 €','Plus de 600 000 €'],
+ sell:['Je ne sais pas (à estimer)','Moins de 200 000 €','200 000 – 350 000 €','350 000 – 500 000 €','Plus de 500 000 €'],
+ rent:['Moins de 700 €/mois','700 – 1 000 €/mois','1 000 – 1 500 €/mois','Plus de 1 500 €/mois']};
+const FIN={
+ buy:['Accord bancaire obtenu','Apport, prêt à faire','Achat comptant','Pas encore étudié'],
+ sell:['Bien libre','Bien occupé / loué','Vente avant rachat','Succession / divorce'],
+ rent:['CDI / revenus stables','Garant disponible','Visale / autre garantie','À constituer']};
+const mode=()=>D.projet==='Acheter'?'buy':D.projet==='Louer'?'rent':'sell';
+// option buttons (delegation, supports dynamic groups)
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.parentElement;
+ g.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');D[g.dataset.k]=b.dataset.v;
+ if(g.dataset.k==='projet'){D.fin=null;fillDyn();}});
+function fillDyn(){const m=mode();
+ $('#budgetLbl').textContent=m==='buy'?'Budget d\'achat':m==='rent'?'Loyer maximum':'Valeur estimée du bien';
+ $('#budget').innerHTML='<option value="">— Choisir —</option>'+BUD[m].map(x=>`<option>${x}</option>`).join('');
+ $('#finLbl').textContent=m==='buy'?'Financement':m==='rent'?'Votre dossier':'Situation du bien';
+ $('#finOpts').innerHTML=FIN[m].map(x=>`<button type="button" class="opt" data-v="${x}">${x}</button>`).join('');}
+// callback days: next 6 working days
+(function(){const j=$('#jour');let h='<option value="">—</option>',d=new Date(),n=0;
+ while(n<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;
+  h+=`<option>${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</option>`;n++;}j.innerHTML=h;})();
+function err(i,m){$('#e'+i).textContent=m||'';}
+function mark(el,bad){el.classList.toggle('inv',!!bad);return !bad;}
+function validate(s){err(s);
+ if(s===1){if(!D.projet)return err(1,'Choisissez votre projet.'),false;if(!D.type)return err(1,'Choisissez le type de bien.'),false;}
+ if(s===2){const a=mark($('#secteur'),!$('#secteur').value),b=mark($('#budget'),!$('#budget').value);
+  const sv=$('#surface').value,c=mark($('#surface'),sv&&(+sv<5||+sv>5000));
+  if(!a||!b)return err(2,'Secteur et budget sont requis.'),false;if(!c)return err(2,'Surface invalide.'),false;}
+ if(s===3){if(!D.delai)return err(3,'Indiquez votre délai.'),false;if(!D.fin)return err(3,'Précisez : '+$('#finLbl').textContent.toLowerCase()+'.'),false;}
+ if(s===4){const nom=$('#nom').value.trim(),tel=$('#tel').value.replace(/[\s.\-()]/g,''),em=$('#email').value.trim();
+  const ok=[mark($('#nom'),nom.length<2),mark($('#tel'),!/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)),
+   mark($('#email'),em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)),mark($('#jour'),!$('#jour').value),mark($('#creneau'),!$('#creneau').value)];
+  if(ok.includes(false))return err(4,'Vérifiez les champs en rouge (téléphone français valide).'),false;
+  if(!$('#rgpd').checked)return err(4,'Merci d\'accepter d\'être recontacté(e).'),false;}
+ return true;}
+['#secteur','#budget','#surface','#nom','#tel','#email','#jour','#creneau'].forEach(s=>$(s).addEventListener('input',e=>e.target.classList.remove('inv')));
+function show(){ $$('.step').forEach(x=>x.classList.toggle('on',+x.dataset.s===step));
+ $('#bar').style.width=Math.min(step,N)/N*100+'%';
+ $('#stepl').textContent=step<=N?`Étape ${step} / ${N}`:'Demande prête ✓';
+ $('#prev').style.display=step>1&&step<=N?'':'none';
+ $('#next').textContent=step===N?'Valider ma demande':'Continuer →';
+ $('#navb').style.display=step>N?'none':'flex';}
+function score(){let p=0;const d=D.delai,f=D.fin;
+ if(d==='Immédiat')p+=3;else if(d==='Moins de 3 mois')p+=2;else if(d==='3 à 6 mois')p+=1;
+ if(/Accord|comptant|libre|CDI|Garant|avant rachat/.test(f))p+=2;else if(/Apport|occupé|Succession|Visale/.test(f))p+=1;
+ return p>=4?['s-hot','🔥 Projet prioritaire','Rappel prioritaire au créneau choisi.']:p>=2?['s-warm','⭐ Projet qualifié','Un conseiller prépare votre dossier.']:['s-cold','📘 Projet en réflexion','Nous vous envoyons des infos utiles.'];}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function finish(){
+ const r={Projet:D.projet+' · '+D.type,Secteur:$('#secteur').value,[$('#budgetLbl').textContent]:$('#budget').value,
+  Surface:($('#surface').value?$('#surface').value+' m²':'—')+($('#pieces').value?' · '+$('#pieces').value+' p.':''),
+  Délai:D.delai,[$('#finLbl').textContent]:D.fin,Nom:$('#nom').value.trim(),Téléphone:$('#tel').value.trim(),
+  Email:$('#email').value.trim()||'—',Rappel:$('#jour').value+', '+$('#creneau').value};
+ const sc=score(),msg=$('#msg').value.trim();
+ const txt='Bonjour Declic Immo 33 👋\nNouvelle demande ('+sc[1].replace(/^\S+\s/,'')+') :\n'+
+  Object.entries(r).map(([k,v])=>'• '+k+' : '+v).join('\n')+(msg?'\n• Précisions : '+msg:'');
+ try{localStorage.setItem('declic33_lead',JSON.stringify({...r,score:sc[1],msg,date:new Date().toISOString()}));}catch(e){}
+ $('#done').innerHTML=`<div class="done-ic">✓</div><h2>Merci ${esc(r.Nom)} !</h2>
+  <p class="sub">Dernière étape : envoyez votre dossier à l'agence en 1 clic.</p>
+  <div class="score ${sc[0]}">${sc[1]}<span style="font-weight:500;font-size:.82rem">— ${sc[2]}</span></div>
+  <div class="recap">${Object.entries(r).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}${msg?`<div><span>Précisions</span><b>${esc(msg)}</b></div>`:''}</div>
+  <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}">💬 Envoyer via WhatsApp</a>
+  <a class="btn btn-ghost" style="width:100%;margin-top:8px" href="mailto:centredeclicimmo33@declic.immo?subject=${encodeURIComponent('Demande '+D.projet+' – '+r.Secteur)}&body=${encodeURIComponent(txt)}">✉️ Envoyer par email</a>
+  <button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px" id="edit">Modifier ma demande</button>`;
+ $('#edit').onclick=()=>{step=N;show();};}
+$('#next').onclick=()=>{if(!validate(step))return;if(step===1&&!$('#budget').options.length)fillDyn();
+ step++;if(step>N)finish();show();$('#qualif').scrollIntoView({behavior:'smooth',block:'start'});};
+$('#prev').onclick=()=>{step--;show();};
+fillDyn();show();
+})();
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(declic-immo-33-707a)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

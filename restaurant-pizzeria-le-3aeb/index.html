@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Cascades Dei Sapori – Pizzeria au feu de bois | Réservation & Traiteur</title>
+<meta name="description" content="Restaurant Pizzeria Les Cascades Dei Sapori : cuisine italienne authentique, pizzas au feu de bois. Réservez votre table ou demandez un devis traiteur en ligne.">
+<style>
+:root{--g:#00a86b;--g2:#00d084;--r:#c8372d;--ink:#221d18;--mut:#6b6259;--bg:#fbf7f1;--card:#fff;--line:#eadfd2;--rad:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:70px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand b{font-family:Georgia,serif;font-size:1.05rem;line-height:1.1}.brand small{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;background:var(--r);color:#fff}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.green{background:var(--g)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{position:relative;min-height:70vh;display:flex;align-items:flex-end;color:#fff;background:#3a2a1e linear-gradient(135deg,#5a2d1e,#1d3b2c)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:42px;padding-top:80px}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:.8rem;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3.3rem);line-height:1.1;margin-bottom:10px}
+.hero p{max-width:560px;opacity:.95;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.2rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.card .ph{height:170px;background:linear-gradient(135deg,#e9c9a0,#c8372d)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:16px}
+.card h3{font-size:1.08rem;margin-bottom:4px}
+.price{display:inline-block;margin-top:10px;font-weight:800;color:var(--r)}
+.note{font-size:.78rem;color:var(--mut);margin-top:14px}
+/* booking */
+#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.bk{grid-template-columns:1.4fr 1fr}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 6px;font-weight:700;font-size:.86rem;cursor:pointer;color:var(--ink)}
+.tabs button.on{border-color:var(--r);background:#fdeceb;color:var(--r)}
+.tabs span{display:block;font-size:1.3rem}
+.f{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.f .full{grid-column:1/-1}
+label{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+.err input,.err select{border-color:var(--r)}
+.em{color:var(--r);font-size:.78rem;margin-top:3px;display:none}.err .em{display:block}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer}
+.step input{text-align:center;font-weight:800}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+.slots button.on{background:var(--g);border-color:var(--g);color:#fff}
+.recap{background:var(--bg);border:1.5px dashed var(--line);border-radius:var(--rad);padding:18px;align-self:start;position:sticky;top:80px}
+.recap h3{margin-bottom:10px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+.recap dt{color:var(--mut)}.recap dd{font-weight:700;text-align:right}
+.tot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-weight:800}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok.show{display:block}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ok pre{white-space:pre-wrap;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:inherit;font-size:.88rem;margin:14px 0}
+.ok .cta{justify-content:center}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.info .card{padding:18px}
+.soc{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+footer{background:var(--ink);color:#d8cfc4;padding:28px 0;font-size:.85rem;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line);z-index:30}
+.bar .btn{padding:12px 8px}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:0}}
+@media(max-width:520px){.f{grid-template-columns:1fr}.nav .btn{display:none}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">
+    <img src="https://www.dei-sapori.com/wp-content/uploads/dei-sapori-logo-color.png" alt="Logo Dei Sapori" onerror="this.replaceWith(document.getElementById('lg').content.cloneNode(true))">
+    <span><b>Les Cascades<br>Dei Sapori</b><small>Pizzeria · Feu de bois</small></span>
+  </a>
+  <a class="btn" href="#reserver">Réserver</a>
+</div></header>
+<template id="lg"><svg width="44" height="44" viewBox="0 0 64 64" aria-label="Dei Sapori"><circle cx="32" cy="32" r="30" fill="#c8372d"/><circle cx="32" cy="32" r="24" fill="#f4c27a"/><circle cx="24" cy="26" r="4" fill="#c8372d"/><circle cx="39" cy="24" r="3.5" fill="#c8372d"/><circle cx="36" cy="40" r="4" fill="#c8372d"/><path d="M20 40c3-2 6-2 8 0" stroke="#00a86b" stroke-width="3" fill="none" stroke-linecap="round"/><text x="32" y="36" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="14" fill="#221d18">DS</text></svg></template>
+
+<section class="hero" id="top">
+  <img src="https://www.dei-sapori.com/wp-content/uploads/dei-sapori-hero.webp" alt="Pizzas au feu de bois Dei Sapori" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🇮🇹 Authentique cuisine italienne · fatta in casa</span>
+    <h1>Pizzas au feu de bois,<br>saveurs d'Italie</h1>
+    <p>Restaurant Pizzeria Les Cascades Dei Sapori, près des Cascades du Sautadet. Réservez votre table ou demandez un devis traiteur en 1 minute, sans intermédiaire ni commission.</p>
+    <div class="cta"><a class="btn" href="#reserver">📅 Réserver une table</a><a class="btn alt" href="#reserver" onclick="setType('traiteur')">🍕 Devis traiteur</a></div>
+  </div>
+</section>
+
+<section id="carte"><div class="wrap">
+  <h2>Nos spécialités & formules</h2>
+  <p class="sub">Pâte maison, produits italiens, cuisson au feu de bois.</p>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="https://www.dei-sapori.com/wp-content/smush-webp/dsc04462-scaled.jpg.webp" alt="Pizza" loading="lazy" onerror="this.remove()"></div><div class="bd"><h3>Pizzas au feu de bois</h3><p>Margherita, regina, 4 fromaggi… pâte maturée, cuites au four à bois.</p><span class="price">≈ 12 – 18 €</span></div></div>
+    <div class="card"><div class="ph"><img src="https://www.dei-sapori.com/wp-content/smush-webp/dsc04567-scaled.jpg.webp" alt="Cuisine italienne" loading="lazy" onerror="this.remove()"></div><div class="bd"><h3>Cuisine italienne maison</h3><p>Pâtes fraîches, antipasti, desserts italiens et sélection de vins d'Italie.</p><span class="price">≈ 14 – 22 €</span></div></div>
+    <div class="card"><div class="ph"><img src="https://www.dei-sapori.com/wp-content/uploads/a4c27e60d860816120a5edc0585136244950246a.webp" alt="Traiteur italien" loading="lazy" onerror="this.remove()"></div><div class="bd"><h3>Traiteur & événements</h3><p>Pizza party, buffet italien, anniversaires, mariages, comités d'entreprise.</p><span class="price">Sur devis</span></div></div>
+  </div>
+  <p class="note">Tarifs indicatifs pour la démo, à ajuster selon la carte du restaurant.</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Réservation & devis en ligne</h2>
+  <p class="sub">Choisissez, validez : votre demande est prête à être envoyée directement au restaurant.</p>
+  <div class="bk">
+    <div>
+      <div id="formBox">
+        <div class="tabs" role="tablist">
+          <button type="button" data-t="table" class="on"><span>🍽️</span>Table</button>
+          <button type="button" data-t="groupe"><span>🎉</span>Groupe</button>
+          <button type="button" data-t="traiteur"><span>🍕</span>Traiteur</button>
+        </div>
+        <form id="bf" novalidate class="f">
+          <div class="full"><label for="formule">Formule / prestation</label><select id="formule"></select></div>
+          <div id="fDate"><label for="date">Date</label><input type="date" id="date"><div class="em" id="dateErr">Choisissez une date valide.</div></div>
+          <div><label for="nb">Nombre de convives</label><div class="step"><button type="button" data-d="-1" aria-label="moins">−</button><input id="nb" type="number" inputmode="numeric" value="2" min="1"><button type="button" data-d="1" aria-label="plus">+</button></div><div class="em" id="nbErr"></div></div>
+          <div class="full" id="fSlot"><label>Créneau</label><div class="slots" id="slots"></div><div class="em">Sélectionnez un créneau.</div></div>
+          <div class="full hide" id="fLieu"><label for="lieu">Lieu de la prestation (ville)</label><input id="lieu" placeholder="ex : Nîmes, Uzès…"><div class="em">Indiquez le lieu.</div></div>
+          <div id="fNom"><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="em">Indiquez votre nom.</div></div>
+          <div id="fTel"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="em">Numéro invalide (10 chiffres).</div></div>
+          <div class="full" id="fMail"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><div class="em">Email invalide.</div></div>
+          <div class="full"><label for="msg">Remarques (allergies, poussette, anniversaire…)</label><textarea id="msg" rows="2"></textarea></div>
+          <div class="full"><button class="btn green" style="width:100%" type="submit">Valider ma demande</button></div>
+        </form>
+      </div>
+      <div class="ok" id="ok">
+        <div class="ic">✓</div>
+        <h3>Demande prête !</h3>
+        <p>Envoyez-la au restaurant en un clic. Vous recevrez une confirmation par retour.</p>
+        <pre id="okTxt"></pre>
+        <div class="cta">
+          <a class="btn" id="sendMail" href="#">✉️ Envoyer par email</a>
+          <a class="btn green" id="sendWa" href="#" target="_blank" rel="noopener">💬 Partager via WhatsApp</a>
+          <button class="btn alt" type="button" id="copy">📋 Copier</button>
+          <button class="btn alt" type="button" id="edit">✏️ Modifier</button>
+        </div>
+      </div>
+    </div>
+    <aside class="recap" aria-live="polite">
+      <h3>🧾 Récapitulatif</h3>
+      <dl id="rc"></dl>
+      <div class="tot"><span>Estimation</span><span id="est">–</span></div>
+      <p class="note">Estimation indicative, confirmée par le restaurant.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="infos"><div class="wrap">
+  <h2>Infos pratiques</h2>
+  <div class="info">
+    <div class="card"><h3>📍 Adresse</h3><p>693 Route de Donnât<br>30200 Nîmes</p><a class="btn alt" style="margin-top:10px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=693+Route+de+Donn%C3%A2t+30200">Itinéraire</a></div>
+    <div class="card"><h3>🕖 Horaires</h3><p><b>Mardi → vendredi : le soir</b><br>Autres jours / midi : nous consulter.</p><p class="note">Réservation en ligne sur les créneaux d'ouverture.</p></div>
+    <div class="card"><h3>📞 Contact</h3><p><a href="mailto:restaurant@campinglescascades.com">restaurant@campinglescascades.com</a></p>
+      <div class="soc"><a class="btn" href="mailto:restaurant@campinglescascades.com">✉️ Email</a><a class="btn alt" href="https://www.instagram.com/deisapori_" target="_blank" rel="noopener">Instagram</a><a class="btn alt" href="https://www.facebook.com/ristorantepizzeriadeisapori" target="_blank" rel="noopener">Facebook</a></div></div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Restaurant Pizzeria Les Cascades Dei Sapori · 693 Route de Donnât, 30200 Nîmes · <a href="https://www.dei-sapori.com/" target="_blank" rel="noopener">dei-sapori.com</a></footer>
+
+<div class="bar"><a class="btn" href="#reserver">📅 Réserver</a><a class="btn alt" href="mailto:restaurant@campinglescascades.com">✉️ Email</a></div>
+
+<script>
+const EMAIL='restaurant@campinglescascades.com';
+const CFG={
+ table:{label:'Table',min:1,max:12,dateLbl:'Date',open:[2,3,4,5],slots:['19:00','19:30','20:00','20:30','21:00','21:30'],
+  f:[['Dîner à la carte',17],['Pizza + boisson + dessert',24],['Menu dégustation italien',32]]},
+ groupe:{label:'Groupe',min:8,max:60,dateLbl:'Date',open:[2,3,4,5],slots:['19:00','19:30','20:00','20:30'],
+  f:[['Menu groupe pizza',22],['Menu groupe antipasti + pizza + dessert',29],['Privatisation (sur devis)',0]]},
+ traiteur:{label:'Traiteur',min:10,max:300,dateLbl:"Date de l'événement",open:[0,1,2,3,4,5,6],slots:['Midi','Soir'],
+  f:[['Pizza party au feu de bois',0],['Buffet italien',0],['Apéritif dînatoire',0],['Mariage / événement',0]]}
+};
+let type='table',slot='';
+const $=id=>document.getElementById(id);
+const DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function setType(t){
+  type=t;slot='';const c=CFG[t];
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('formule').innerHTML=c.f.map((x,i)=>`<option value="${i}">${x[0]}${x[1]?' – ≈ '+x[1]+' €/pers.':' – sur devis'}</option>`).join('');
+  $('fDate').querySelector('label').textContent=c.dateLbl;
+  const n=+$('nb').value||0;$('nb').value=Math.min(c.max,Math.max(c.min,n));$('nb').min=c.min;$('nb').max=c.max;
+  $('fLieu').classList.toggle('hide',t!=='traiteur');
+  const d=new Date();if(t!=='table')d.setDate(d.getDate()+2);$('date').min=iso(d);
+  renderSlots();clearErr();upd();
+}
+function renderSlots(){
+  $('slots').innerHTML=CFG[type].slots.map(s=>`<button type="button" class="${s===slot?'on':''}">${s}</button>`).join('');
+  $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{slot=b.textContent;renderSlots();$('fSlot').classList.remove('err');upd();});
+}
+function fmtDate(v){if(!v)return'';const d=new Date(v+'T12:00');return DAYS[d.getDay()]+' '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}
+function data(){const c=CFG[type],fo=c.f[+$('formule').value]||c.f[0];
+  return{type:c.label,formule:fo[0],pp:fo[1],date:$('date').value,nb:+$('nb').value||0,slot,lieu:$('lieu').value.trim(),
+   nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),msg:$('msg').value.trim()};}
+function upd(){
+  const d=data(),rows=[['Type',d.type],['Formule',d.formule],['Date',fmtDate(d.date)||'—'],['Convives',d.nb||'—'],[type==='traiteur'?'Service':'Créneau',d.slot||'—']];
+  if(type==='traiteur')rows.push(['Lieu',d.lieu||'—']);
+  rows.push(['Nom',d.nom||'—']);
+  $('rc').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${String(r[1]).replace(/</g,'&lt;')}</dd>`).join('');
+  $('est').textContent=d.pp?'≈ '+(d.pp*d.nb)+' €':'Sur devis';
+}
+function clearErr(){document.querySelectorAll('#bf .err').forEach(e=>e.classList.remove('err'));}
+function validate(){
+  clearErr();const d=data(),c=CFG[type];let ok=true;const bad=id=>{$(id).classList.add('err');ok=false;};
+  if(!d.date||d.date<$('date').min){$('dateErr').textContent=d.date?'Date trop proche ou passée.':'Choisissez une date.';bad('fDate');}
+  else{const wd=new Date(d.date+'T12:00').getDay();if(!c.open.includes(wd)){$('dateErr').textContent='Fermé le '+DAYS[wd]+' (ouvert mardi → vendredi soir).';bad('fDate');}}
+  if(!d.nb||d.nb<c.min||d.nb>c.max){$('nbErr').textContent=`Entre ${c.min} et ${c.max} personnes`+(type==='table'&&d.nb>c.max?' (au-delà : onglet Groupe).':'.');$('nb').parentNode.parentNode.classList.add('err');ok=false;}
+  if(!d.slot)bad('fSlot');
+  if(type==='traiteur'&&d.lieu.length<2)bad('fLieu');
+  if(d.nom.length<2)bad('fNom');
+  if(!/^(\+33|0)[1-9](\d{8})$/.test(d.tel.replace(/[\s.\-]/g,'')))bad('fTel');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail))bad('fMail');
+  if(!ok){const f=document.querySelector('#bf .err');f&&f.scrollIntoView({behavior:'smooth',block:'center'});}
+  return ok;
+}
+function text(d){
+  return[`Demande ${d.type==='Traiteur'?'de devis traiteur':'de réservation ('+d.type.toLowerCase()+')'} – Dei Sapori`,
+  `Formule : ${d.formule}`,`Date : ${fmtDate(d.date)}`,`${type==='traiteur'?'Service':'Créneau'} : ${d.slot}`,`Convives : ${d.nb}`,
+  type==='traiteur'?`Lieu : ${d.lieu}`:null,`Estimation : ${d.pp?'≈ '+d.pp*d.nb+' €':'sur devis'}`,'',
+  `Nom : ${d.nom}`,`Téléphone : ${d.tel}`,`Email : ${d.mail}`,d.msg?`Remarques : ${d.msg}`:null].filter(x=>x!==null).join('\n');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setType(b.dataset.t));
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const c=CFG[type];$('nb').value=Math.min(c.max,Math.max(c.min,(+$('nb').value||0)+ +b.dataset.d));upd();});
+$('bf').addEventListener('input',e=>{const p=e.target.closest('.err');if(p)p.classList.remove('err');upd();});
+$('bf').addEventListener('change',upd);
+$('bf').onsubmit=e=>{e.preventDefault();if(!validate())return;const d=data(),t=text(d);
+  $('okTxt').textContent=t;
+  $('sendMail').href=`mailto:${EMAIL}?subject=${encodeURIComponent((type==='traiteur'?'Devis traiteur':'Réservation')+' – '+d.nom+' – '+fmtDate(d.date))}&body=${encodeURIComponent(t)}`;
+  $('sendWa').href='https://wa.me/?text='+encodeURIComponent(t);
+  $('formBox').classList.add('hide');$('ok').classList.add('show');$('ok').scrollIntoView({behavior:'smooth',block:'start'});};
+$('edit').onclick=()=>{$('ok').classList.remove('show');$('formBox').classList.remove('hide');};
+$('copy').onclick=async()=>{const t=$('okTxt').textContent;try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}$('copy').textContent='✓ Copié';setTimeout(()=>$('copy').textContent='📋 Copier',1800);};
+$('yr').textContent=new Date().getFullYear();
+setType('table');
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(restaurant-pizzeria-le-3aeb)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

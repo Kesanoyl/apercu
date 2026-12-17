@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Ford — Réparation & entretien auto à Aix-en-Provence | Devis express</title>
+<meta name="description" content="Garage Ford, 32 parc d’activité du grand pont, 13880 Aix-en-Provence. Entretien, freinage, pneus, diagnostic. Devis express en ligne et sur WhatsApp.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#24364a;--txt:#e8eef5;--mut:#9fb0c3;--acc:#f5a623;--acc2:#2f80ed;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:.95rem;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.b-call{background:var(--acc);color:#1a1200}
+.b-wa{background:var(--ok);color:#06210f}
+.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.nav .btn{padding:9px 14px;font-size:.85rem}
+.hide-sm{display:none}
+.hero{position:relative;padding:48px 0 40px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,32,.75),var(--bg)),url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70") center/cover,#16212d}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(245,166,35,.15);color:var(--acc);border:1px solid rgba(245,166,35,.4);padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);max-width:620px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.cta .btn{flex:1 1 200px;padding:15px 18px;font-size:1rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:.9rem}
+section{padding:44px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2rem);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:1.05rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card p{color:var(--mut);font-size:.92rem}
+.ico{width:34px;height:34px;border-radius:9px;background:rgba(47,128,237,.15);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex:none}
+/* devis */
+#devis{background:linear-gradient(180deg,var(--bg),#122030)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step{margin-bottom:18px}
+.step label.t{display:block;font-weight:700;margin-bottom:8px}
+.step label.t b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#1a1200;align-items:center;justify-content:center;font-size:.8rem;margin-right:6px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chip{background:#0f1a26;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;cursor:pointer;font-size:.9rem;text-align:left;color:var(--txt);font-family:inherit}
+.chip small{display:block;color:var(--mut);font-size:.75rem}
+.chip.on{border-color:var(--acc);background:rgba(245,166,35,.1)}
+input,select,textarea{width:100%;background:#0f1a26;border:1.5px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc2)}
+.row{display:grid;gap:10px;grid-template-columns:1fr}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#0f1a26;color:var(--txt);font-size:1.3rem;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:800;font-size:1.2rem}
+.err{color:#ff6b6b;font-size:.82rem;margin-top:4px;display:none}
+.bad .err{display:block}.bad input,.bad .chips{border-color:#ff6b6b}
+.result{border:1.5px dashed var(--acc);border-radius:14px;padding:16px;margin:6px 0 16px;background:rgba(245,166,35,.06)}
+.price{font-size:2rem;font-weight:900;color:var(--acc)}
+.result ul{list-style:none;color:var(--mut);font-size:.88rem;margin-top:6px}
+.note{font-size:.78rem;color:var(--mut);margin-top:8px}
+.actions{display:grid;gap:10px;grid-template-columns:1fr}
+.actions .btn{padding:15px}
+.recap{display:none;margin-top:16px;background:#0f1a26;border:1px solid var(--ok);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.88rem;color:var(--txt)}
+.recap.show{display:block}
+.eng li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.eng li:last-child{border:0}
+.photo{border-radius:var(--r);overflow:hidden;min-height:220px;background:#16212d}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r);filter:grayscale(.3)}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--mut);font-size:.88rem}
+.sticky{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:rgba(15,23,32,.97);border-top:1px solid var(--line);z-index:30}
+.sticky .btn{padding:13px 8px}
+@media(min-width:720px){
+.hide-sm{display:inline-flex}.grid{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.chips{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}
+.sticky{display:none}footer{padding-bottom:26px}.hero{padding:80px 0 60px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="brand" aria-label="Garage Ford">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="1" y="1" width="46" height="46" rx="12" fill="#16212d" stroke="#f5a623" stroke-width="2"/>
+      <path d="M33 13.5a12 12 0 1 0 1.8 15.5H26v-4.5h13" fill="none" stroke="#f5a623" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 32V17h9M17 24.5h7" fill="none" stroke="#e8eef5" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>Garage Ford<small>Aix-en-Provence</small></div>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class="btn b-wa hide-sm" href="tel:+33442071092" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn b-call" href="tel:+33442071092">📞 Appeler</a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="hero-bg"></div><div class="wrap">
+  <span class="tag">🔧 Garage indépendant · Aix-en-Provence</span>
+  <h1>Votre voiture réparée <span>sérieusement</span>, avec un devis clair avant toute intervention.</h1>
+  <p class="lead">Entretien, freinage, pneus, diagnostic, embrayage : estimez votre réparation en 30 secondes et envoyez votre demande directement au garage.</p>
+  <div class="cta">
+    <a class="btn b-call" href="tel:+33442071092">📞 Urgence : 04 42 07 10 92</a>
+    <a class="btn b-wa" href="tel:+33442071092" target="_blank" rel="noopener">💬 Devis WhatsApp</a>
+    <a class="btn b-ghost" href="#devis">🧮 Calculer mon devis</a>
+  </div>
+  <div class="facts"><span>📍 32 parc d’activité du grand pont, 13880 Aix-en-Provence</span><span>✉️ sasfontdelaurent@outlook.com</span></div>
+</div></section>
+
+<section id="devis"><div class="wrap">
+  <h2>Devis express en ligne</h2>
+  <p class="sub">3 étapes, fourchette estimative instantanée, envoi direct au garage.</p>
+  <div class="calc" id="calc">
+    <div class="step" id="s-type"><label class="t"><b>1</b>Type d’intervention</label>
+      <div class="chips" id="types"></div><div class="err">Choisissez une intervention.</div></div>
+    <div class="row">
+      <div class="step"><label class="t" for="veh"><b>2</b>Type de véhicule</label>
+        <select id="veh"><option value="1">Citadine</option><option value="1.15" selected>Berline / compacte</option><option value="1.3">SUV / 4x4</option><option value="1.4">Utilitaire</option></select></div>
+      <div class="step"><label class="t" for="urg"><b>3</b>Délai souhaité</label>
+        <select id="urg"><option value="1">Pas pressé (sous 1 semaine)</option><option value="1.1" selected>Rapide (sous 48h)</option><option value="1.25">Urgent (véhicule immobilisé)</option></select></div>
+    </div>
+    <div class="step" id="s-qty" style="display:none"><label class="t">Quantité <span id="qlab" style="color:var(--mut);font-weight:500"></span></label>
+      <div class="qty"><button type="button" id="qm" aria-label="moins">−</button><output id="q">1</output><button type="button" id="qp" aria-label="plus">+</button></div></div>
+
+    <div class="result" aria-live="polite">
+      <div style="color:var(--mut);font-size:.85rem">Estimation indicative (pièces + main-d’œuvre)</div>
+      <div class="price" id="price">— €</div>
+      <ul id="detail"><li>Sélectionnez une intervention pour voir la fourchette.</li></ul>
+      <p class="note">Tarif ferme confirmé par le garage après contrôle du véhicule. Aucun travaux sans votre accord.</p>
+    </div>
+
+    <div class="row">
+      <div class="step" id="s-name"><label class="t" for="nm">Votre nom</label><input id="nm" autocomplete="name" placeholder="Ex : Martin Dupont"><div class="err">Indiquez votre nom.</div></div>
+      <div class="step" id="s-tel"><label class="t" for="tl">Votre téléphone</label><input id="tl" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err">Numéro invalide (10 chiffres).</div></div>
+      <div class="step"><label class="t" for="car">Marque / modèle / année <span style="color:var(--mut);font-weight:500">(optionnel)</span></label><input id="car" placeholder="Ex : Ford Focus 2017"></div>
+      <div class="step"><label class="t" for="msg">Précisions <span style="color:var(--mut);font-weight:500">(optionnel)</span></label><input id="msg" placeholder="Bruit au freinage, voyant allumé…"></div>
+    </div>
+    <div class="actions">
+      <button class="btn b-wa" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
+      <button class="btn b-ghost" id="sendMail" type="button">✉️ Envoyer par email</button>
+    </div>
+    <a class="btn b-call" href="tel:+33442071092" style="width:100%;margin-top:10px">📞 Ou appeler directement : 04 42 07 10 92</a>
+    <div class="recap" id="recap"></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Toutes marques, véhicules particuliers et utilitaires.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section><div class="wrap grid g2">
+  <div><h2>Nos engagements</h2><p class="sub">Ce que vous pouvez attendre du garage.</p>
+    <ul class="eng">
+      <li>✅<div><b>Devis gratuit et détaillé</b><br><span style="color:var(--mut)">Pièces et main-d’œuvre clairement séparées.</span></div></li>
+      <li>🤝<div><b>Aucune intervention sans accord</b><br><span style="color:var(--mut)">Vous validez chaque travail supplémentaire.</span></div></li>
+      <li>🔩<div><b>Pièces de qualité</b><br><span style="color:var(--mut)">Pièces d’origine ou équivalentes, au choix.</span></div></li>
+      <li>🛡️<div><b>Travail garanti</b><br><span style="color:var(--mut)">Interventions couvertes selon les conditions du garage.</span></div></li>
+      <li>📲<div><b>Réponse rapide</b><br><span style="color:var(--mut)">Par téléphone ou WhatsApp.</span></div></li>
+    </ul></div>
+  <div class="photo"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=70" alt="Mécanicien au travail dans un garage" loading="lazy" onerror="this.parentNode.innerHTML='<svg viewBox=&quot;0 0 400 260&quot; width=&quot;100%&quot; height=&quot;100%&quot;><rect width=&quot;400&quot; height=&quot;260&quot; fill=&quot;#16212d&quot;/><circle cx=&quot;200&quot; cy=&quot;130&quot; r=&quot;48&quot; fill=&quot;none&quot; stroke=&quot;#f5a623&quot; stroke-width=&quot;10&quot;/><circle cx=&quot;200&quot; cy=&quot;130&quot; r=&quot;14&quot; fill=&quot;#f5a623&quot;/></svg>'"></div>
+</div></section>
+
+<section id="zone"><div class="wrap grid g2">
+  <div><h2>Zone desservie</h2>
+    <p class="sub">Garage situé au <b>32 parc d’activité du grand pont, 13880 Aix-en-Provence</b>. Nous accueillons les automobilistes d’Aix-en-Provence et de ses alentours.</p>
+    <div class="card"><p>📞 <a href="tel:+33442071092"><b>+33 4 42 07 10 92</b></a><br>✉️ <a href="mailto:sasfontdelaurent@outlook.com">sasfontdelaurent@outlook.com</a><br>📍 <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=32+parc+d%27activit%C3%A9+du+grand+pont+13880">Itinéraire Google Maps</a></p></div>
+  </div>
+  <iframe loading="lazy" title="Carte Garage Ford" src="https://maps.google.com/maps?q=32%20parc%20d%27activit%C3%A9%20du%20grand%20pont%2013880&z=13&output=embed"></iframe>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:var(--txt)">Garage Ford</b> — 32 parc d’activité du grand pont 13880 Aix-en-Provence · +33 4 42 07 10 92 · sasfontdelaurent@outlook.com<br>
+  <small>Estimations indicatives, non contractuelles. Garage indépendant : le nom du garage ne vaut pas représentation officielle d’un constructeur. © 2026</small>
+</div></footer>
+
+<div class="sticky">
+  <a class="btn b-call" href="tel:+33442071092">📞 Appeler</a>
+  <a class="btn b-wa" href="tel:+33442071092" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+const PHONE='33442071092', MAIL='sasfontdelaurent@outlook.com';
+// [id, label, icône, min, max, unité quantité (null = pas de quantité), description]
+const S=[
+ ['vid','Vidange + filtres','🛢️',89,169,null,'Huile adaptée, filtre à huile, contrôle des niveaux.'],
+ ['frein','Plaquettes de frein','🛑',90,180,'essieu(x)','Remplacement plaquettes, contrôle disques et liquide.'],
+ ['disq','Disques + plaquettes','⚙️',190,380,'essieu(x)','Remplacement complet du freinage par essieu.'],
+ ['pneu','Pneus montés','🛞',70,160,'pneu(s)','Montage, équilibrage, valve. Prix par pneu.'],
+ ['diag','Diagnostic électronique','💻',49,90,null,'Lecture des codes défaut, voyant moteur.'],
+ ['distri','Kit distribution','⛓️',450,900,null,'Courroie, galets et pompe à eau si nécessaire.'],
+ ['embr','Embrayage','🔧',600,1200,null,'Kit embrayage complet, main-d’œuvre incluse.'],
+ ['clim','Recharge climatisation','❄️',69,129,null,'Contrôle étanchéité et recharge du gaz.'],
+ ['revis','Révision complète','📋',150,320,null,'Points de contrôle selon préconisations constructeur.']
+];
+const $=id=>document.getElementById(id);
+let sel=null,qty=1;
+$('types').innerHTML=S.map(s=>`<button type="button" class="chip" data-id="${s[0]}">${s[2]} ${s[1]}<small>dès ${s[3]} €</small></button>`).join('');
+$('svc').innerHTML=S.map(s=>`<div class="card"><h3><span class="ico">${s[2]}</span>${s[1]}</h3><p>${s[6]}</p></div>`).join('');
+$('types').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+  sel=S.find(s=>s[0]===b.dataset.id);qty=sel[5]==='pneu(s)'?4:1;$('s-type').classList.remove('bad');calc()});
+$('qm').onclick=()=>{if(qty>1){qty--;calc()}};
+$('qp').onclick=()=>{const max=sel&&sel[5]==='pneu(s)'?6:2;if(qty<max){qty++;calc()}};
+['veh','urg'].forEach(i=>$(i).onchange=calc);
+const r5=n=>Math.round(n/5)*5, txt=id=>{const o=$(id);return o.options[o.selectedIndex].text};
+function est(){const k=+$('veh').value*+$('urg').value;return[r5(sel[3]*k*qty),r5(sel[4]*k*qty)]}
+function calc(){
+  if(!sel){$('price').textContent='— €';return}
+  $('s-qty').style.display=sel[5]?'block':'none';$('q').textContent=qty;$('qlab').textContent=sel[5]?'('+sel[5]+')':'';
+  const[a,b]=est();$('price').textContent=a+' € – '+b+' €';
+  $('detail').innerHTML=`<li>🔧 ${sel[1]}${sel[5]?' × '+qty+' '+sel[5]:''}</li><li>🚗 ${txt('veh')}</li><li>⏱️ ${txt('urg')}</li>`;
+}
+function validate(){
+  let ok=true;const tel=$('tl').value.replace(/[\s.\-]/g,'');
+  const t=[[ 's-type',!!sel],['s-name',$('nm').value.trim().length>=2],['s-tel',/^(\+33|0033|0)[1-9]\d{8}$/.test(tel)]];
+  t.forEach(([id,v])=>{$(id).classList.toggle('bad',!v);if(!v)ok=false});
+  if(!ok){const f=document.querySelector('.bad');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}
+  return ok;
+}
+['nm','tl'].forEach(i=>$(i).addEventListener('input',()=>$(i).parentNode.classList.remove('bad')));
+function message(){const[a,b]=est();
+  return `Bonjour Garage Ford, je souhaite un devis :\n`+
+  `• Intervention : ${sel[1]}${sel[5]?' × '+qty+' '+sel[5]:''}\n`+
+  `• Véhicule : ${txt('veh')}${$('car').value.trim()?' — '+$('car').value.trim():''}\n`+
+  `• Délai : ${txt('urg')}\n• Estimation en ligne : ${a} – ${b} €\n`+
+  ($('msg').value.trim()?`• Précisions : ${$('msg').value.trim()}\n`:'')+
+  `• Nom : ${$('nm').value.trim()}\n• Tél : ${$('tl').value.trim()}`}
+function showRecap(m,how){const r=$('recap');r.textContent='✅ Demande prête ('+how+') :\n\n'+m;r.classList.add('show')}
+$('sendWa').onclick=()=>{if(!validate())return;const m=message();showRecap(m,'WhatsApp');
+  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(m),'_blank')};
+$('sendMail').onclick=()=>{if(!validate())return;const m=message();showRecap(m,'email');
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de devis — '+sel[1])+'&body='+encodeURIComponent(m)};
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-ford-eb9c)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>

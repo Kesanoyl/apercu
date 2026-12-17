@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martin Bocquet Ostéopathe – Carouge | Prise de rendez-vous en ligne</title>
+<meta name="description" content="Martin Bocquet, ostéopathe CDS-GDK à Carouge (Genève). Prenez rendez-vous en ligne 24/7.">
+<style>
+:root{--p:#1f5f5b;--p2:#2c7a74;--l:#e8f3f1;--a:#d9534f;--t:#1d2a2a;--m:#5f6f6e;--b:#dbe6e4;--bg:#f7faf9;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.5}
+a{color:var(--p)}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:10}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--t)}
+.brand b{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--m);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--p);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--p2)}.btn.o{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn.wa{background:#25d366;color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,var(--p),#15403d);color:#fff;padding:44px 0 56px}
+.hero .w{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.15}
+.hero p{opacity:.9;margin:12px 0 20px;max-width:520px}
+.hero img{width:100%;height:240px;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 30px #0004}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tags span{background:#ffffff22;border-radius:20px;padding:4px 12px;font-size:13px}
+.notice{background:#fff4e5;border:1px solid #f3d19c;color:#7a4b00;border-radius:12px;padding:12px 14px;font-size:14px;margin:-28px auto 0;position:relative}
+section{padding:40px 0}h2{font-size:24px;margin-bottom:6px}.sub{color:var(--m);margin-bottom:20px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:var(--r);padding:18px}
+.svc h3{font-size:16px}.svc .meta{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;color:var(--p)}
+.svc p{color:var(--m);font-size:14px;margin-top:4px}
+.note{font-size:12px;color:var(--m);margin-top:12px}
+/* booking */
+#rdv .card{padding:0;overflow:hidden}
+.steps{display:flex;background:var(--l);font-size:12px}
+.steps div{flex:1;text-align:center;padding:10px 4px;color:var(--m);font-weight:600;border-bottom:3px solid transparent}
+.steps div.on{color:var(--p);border-color:var(--p)}.steps div.ok{color:var(--p2)}
+.pane{padding:18px;display:none}.pane.on{display:block}
+.pane h3{font-size:17px;margin-bottom:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--p2)}.opt.sel{border-color:var(--p);background:var(--l)}
+.opt small{display:block;color:var(--m)}.opt .pr{font-weight:700;color:var(--p);white-space:nowrap;margin-left:10px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-h button{background:var(--l);border:0;border-radius:8px;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--p)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dn{font-size:12px;color:var(--m);font-weight:600}
+.cal button{aspect-ratio:1;border:1.5px solid var(--b);background:#fff;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--t)}
+.cal button:disabled{background:transparent;border-color:transparent;color:#bbb;cursor:default;font-weight:400}
+.cal button.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:14px}
+.slots button{padding:11px 0;border:1.5px solid var(--b);background:#fff;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--p)}
+.slots button:disabled{text-decoration:line-through;color:#bbb;cursor:not-allowed;background:#f3f3f3}
+.slots button.sel{background:var(--p);color:#fff;border-color:var(--p)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--b);border-radius:10px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+.err{color:var(--a);font-size:13px;min-height:18px}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--b);background:#fcfdfd}
+.recap{background:var(--l);border-radius:12px;padding:14px;font-size:15px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.recap span{color:var(--m)}
+.ok-ico{width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.phone{background:#e5ddd5;border-radius:16px;padding:14px;margin:16px 0}
+.phone .top{font-size:13px;font-weight:700;color:#075e54;margin-bottom:8px}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;margin:8px 0 8px auto;max-width:92%;box-shadow:0 1px 1px #0002;white-space:pre-line}
+.bub.in{background:#fff;border-radius:10px 10px 10px 2px;margin-left:0}
+.bub time{display:block;text-align:right;font-size:11px;color:#777}
+.ctc{display:grid;gap:12px}.ctc .card div{margin:6px 0}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r)}
+footer{background:#15403d;color:#cfe3e0;font-size:13px;padding:22px 0;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #0003;z-index:20}
+@media(min-width:760px){.hero .w{grid-template-columns:1.1fr .9fr}.hero img{height:320px}.grid.c2{grid-template-columns:1fr 1fr}.grid.c4{grid-template-columns:repeat(4,1fr)}.ctc{grid-template-columns:1fr 1fr}#rdv .wrap{max-width:640px;margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="#">
+<svg width="42" height="42" viewBox="0 0 48 48" aria-label="Logo Martin Bocquet Ostéopathe"><circle cx="24" cy="24" r="23" fill="#1f5f5b"/><path d="M24 9c-2 4 2 6 0 10s2 6 0 10 2 6 0 10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#9fd3cc"><ellipse cx="19" cy="14" rx="3" ry="1.6"/><ellipse cx="29" cy="19" rx="3" ry="1.6"/><ellipse cx="19" cy="24" rx="3" ry="1.6"/><ellipse cx="29" cy="29" rx="3" ry="1.6"/><ellipse cx="19" cy="34" rx="3" ry="1.6"/></g></svg>
+<span><b>Martin Bocquet</b><small>Ostéopathe CDS-GDK · Carouge</small></span></a>
+<a class="btn" href="#rdv">Prendre RDV</a>
+</div></header>
+
+<div class="hero"><div class="w">
+<div>
+<div class="tags"><span>✓ Ostéopathe CDS-GDK</span><span>📍 Carouge – Genève</span><span>🕑 Réservation 24/7</span></div>
+<h1>Votre rendez-vous d'ostéopathie en 30 secondes, même à 23h.</h1>
+<p>Cabinet d'Ostéopathie de Carouge – Arcade de l'Arbre Blanc. Choisissez votre consultation, votre date et votre créneau : confirmation immédiate et rappel WhatsApp la veille.</p>
+<a class="btn" href="#rdv" style="background:#fff;color:var(--p)">📅 Réserver maintenant</a>
+</div>
+<img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=75" alt="Séance d'ostéopathie" onerror="this.style.display='none'">
+</div></div>
+
+<div class="w"><div class="notice">ℹ️ <b>Congé exceptionnel jusqu'au 4 janvier 2027</b> : remplacement assuré par <b>Aurélie Neyroud</b> et <b>Margot Faïta</b>. Le module ci-dessous vous propose automatiquement la bonne praticienne.</div></div>
+
+<section id="tarifs"><div class="w">
+<h2>Consultations & tarifs</h2>
+<p class="sub">Durée et tarif affichés avant de réserver – aucune surprise.</p>
+<div class="grid c4" id="svcGrid"></div>
+<p class="note">* Tarifs et durées indicatifs pour la démo – à remplacer par ceux de la page « Tarifs et assurances » du cabinet. Ostéopathie remboursée par la plupart des assurances complémentaires (selon votre contrat).</p>
+</div></section>
+
+<section id="rdv" style="background:#fff"><div class="w"><div class="wrap">
+<h2>Prendre rendez-vous en ligne</h2>
+<p class="sub">4 étapes · confirmation instantanée · rappel WhatsApp anti-oubli.</p>
+<div class="card">
+<div class="steps" id="steps"><div>1. Soin</div><div>2. Date</div><div>3. Créneau</div><div>4. Vous</div></div>
+
+<div class="pane" data-s="0"><h3>Quelle consultation ?</h3><div id="svcList"></div></div>
+
+<div class="pane" data-s="1"><h3>Choisissez une date</h3>
+<div class="cal-h"><button id="prev" aria-label="Mois précédent">‹</button><b id="mName"></b><button id="next" aria-label="Mois suivant">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="note">Cabinet fermé le dimanche. Jours grisés : passés ou complets.</p></div>
+
+<div class="pane" data-s="2"><h3 id="slotTitle">Créneaux disponibles</h3>
+<div id="pracBox"></div>
+<div class="slots" id="slots"></div></div>
+
+<div class="pane" data-s="3"><h3>Vos coordonnées</h3>
+<div class="recap" id="recap1"></div>
+<label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name" placeholder="Ex. Claire Dupont">
+<label for="ph">Téléphone mobile (WhatsApp) *</label><input id="ph" type="tel" autocomplete="tel" placeholder="+41 79 123 45 67">
+<label for="em">Email (facultatif)</label><input id="em" type="email" autocomplete="email" placeholder="vous@exemple.ch">
+<label for="ms">Motif / remarque (facultatif)</label><textarea id="ms" rows="2" placeholder="Ex. douleurs lombaires depuis 1 semaine"></textarea>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="cg" style="width:auto;margin-top:4px" checked> Je souhaite recevoir la confirmation et un rappel WhatsApp la veille.</label>
+<div class="err" id="err"></div></div>
+
+<div class="pane" data-s="4" style="text-align:center"><div class="ok-ico">✓</div><h3>Rendez-vous confirmé !</h3>
+<div class="recap" id="recap2" style="text-align:left"></div>
+<div class="phone" style="text-align:left"><div class="top">💬 WhatsApp · Cabinet M. Bocquet (simulation)</div><div id="chat"></div></div>
+<div style="display:grid;gap:10px"><a class="btn wa" id="waBtn" target="_blank" rel="noopener">Envoyer la confirmation au cabinet sur WhatsApp</a>
+<button class="btn o" id="icsBtn">📆 Ajouter à mon agenda</button>
+<button class="btn o" id="again">Prendre un autre rendez-vous</button></div></div>
+
+<div class="nav" id="nav"><button class="btn o" id="back">← Retour</button><button class="btn" id="go">Continuer →</button></div>
+</div></div></div></section>
+
+<section id="contact"><div class="w">
+<h2>Cabinet & contact</h2><p class="sub">Cabinet d'Ostéopathie de Carouge – Arcade de l'Arbre Blanc</p>
+<div class="ctc">
+<div class="card">
+<div>📍 <b>28 Rue de la Gabelle, 1227 Carouge</b> (Genève)</div>
+<div>📞 <a href="tel:+41764031823">+41 76 403 18 23</a></div>
+<div>💬 <a href="https://wa.me/41764031823" target="_blank" rel="noopener">WhatsApp : +41 76 403 18 23</a></div>
+<div>✉️ <a href="mailto:martin@bocquet-osteopathe.ch">martin@bocquet-osteopathe.ch</a></div>
+<div>🌐 <a href="https://www.bocquet-osteopathe.ch/accueil" target="_blank" rel="noopener">bocquet-osteopathe.ch</a> · <a href="https://www.larbreblanc.ch" target="_blank" rel="noopener">larbreblanc.ch</a></div>
+<div>🕑 Consultations sur rendez-vous – réservation en ligne 24h/24, 7j/7</div>
+<a class="btn" href="#rdv" style="margin-top:10px">Prendre rendez-vous</a>
+</div>
+<iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=6.136%2C46.180%2C6.150%2C46.188&layer=mapnik&marker=46.184%2C6.143"></iframe>
+</div></div></section>
+
+<footer>© 2026 Martin Bocquet Ostéopathe · Carouge · Démo module de réservation & rappels WhatsApp</footer>
+<a class="fab" href="https://wa.me/41764031823" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+const SV=[
+ {id:'a',n:'Consultation adulte',d:50,p:130,t:'Douleurs dos, nuque, articulations, tensions, maux de tête.'},
+ {id:'s',n:'Sportif / post-traumatique',d:50,p:130,t:'Entorses, récupération, prévention des blessures.'},
+ {id:'g',n:'Femme enceinte',d:50,p:130,t:'Inconforts de grossesse, préparation et post-partum.'},
+ {id:'b',n:'Nourrisson & enfant',d:40,p:110,t:'Suivi des tout-petits et des enfants en croissance.'}];
+const RET=new Date(2027,0,5), PR=['Aurélie Neyroud','Margot Faïta'];
+const S={s:0,svc:null,date:null,time:null,prac:null},$=i=>document.getElementById(i);
+const fD=d=>d.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+$('svcGrid').innerHTML=SV.map(s=>`<div class="card svc"><h3>${s.n}</h3><p>${s.t}</p><div class="meta"><span>⏱ ${s.d} min</span><span>CHF ${s.p}.–*</span></div></div>`).join('');
+$('svcList').innerHTML=SV.map(s=>`<button class="opt" data-id="${s.id}"><span><b>${s.n}</b><small>⏱ ${s.d} min · ${s.t}</small></span><span class="pr">CHF ${s.p}.–</span></button>`).join('');
+$('svcList').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.svc=SV.find(x=>x.id==b.dataset.id);S.time=null;
+ document.querySelectorAll('#svcList .opt').forEach(o=>o.classList.toggle('sel',o===b));go(1)};
+// pseudo-random deterministic availability
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
+function slotsFor(d){const dow=d.getDay();if(dow===0)return[];
+ const end=dow===6?12*60:19*60, st=8*60, step=S.svc?S.svc.d+10:60, out=[];
+ for(let m=st;m+(S.svc?S.svc.d:50)<=end;m+=step){if(dow!==6&&m>=12*60&&m<13*60+30&&m+step>12*60){if(m<13*60+30){m=13*60+30-step;continue}}
+  const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  out.push({t,busy:hash(d.toDateString()+t+(S.prac||''))%3===0})}
+ if(+d===+today){const now=new Date();out.forEach(o=>{const[h,mi]=o.t.split(':');if(h*60+ +mi<=now.getHours()*60+now.getMinutes()+60)o.busy=true})}
+ return out}
+function cal(){const y=view.getFullYear(),m=view.getMonth();
+ $('mName').textContent=view.toLocaleDateString('fr-CH',{month:'long',year:'numeric'});
+ $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+ let h=['Lu','Ma','Me','Je','Ve','Sa','Di'].map(x=>`<div class="dn">${x}</div>`).join('');
+ const off=(new Date(y,m,1).getDay()+6)%7;h+='<div></div>'.repeat(off);
+ const max=new Date(today);max.setDate(max.getDate()+90);
+ for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const d=new Date(y,m,i);
+  const ok=d>=today&&d<=max&&slotsFor(d).some(s=>!s.busy);
+  h+=`<button ${ok?'':'disabled'} data-d="${d.getTime()}" class="${S.date&&+S.date===+d?'sel':''}">${i}</button>`}
+ $('cal').innerHTML=h}
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.date=new Date(+b.dataset.d);S.time=null;
+ S.prac=S.date<RET?PR[0]:'Martin Bocquet';cal();go(2)};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};
+function slots(){$('slotTitle').textContent='Créneaux du '+fD(S.date);
+ $('pracBox').innerHTML=S.date<RET?`<p class="note" style="margin:0 0 8px">Pendant le congé de M. Bocquet, choisissez votre remplaçante :</p>`+PR.map(p=>`<button class="opt ${S.prac===p?'sel':''}" data-p="${p}" style="padding:10px 14px"><b>${p}</b><span class="pr">Ostéopathe</span></button>`).join(''):`<p class="note" style="margin:0">Praticien : <b>Martin Bocquet</b>, ostéopathe CDS-GDK</p>`;
+ $('slots').innerHTML=slotsFor(S.date).map(s=>`<button ${s.busy?'disabled':''} class="${S.time===s.t?'sel':''}">${s.t}</button>`).join('')||'<p>Aucun créneau.</p>'}
+$('pracBox').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.prac=b.dataset.p;S.time=null;slots()};
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.time=b.textContent;slots();go(3)};
+function recap(){return `<div><span>Soin</span><b>${S.svc.n}</b></div><div><span>Date</span><b>${fD(S.date)}</b></div><div><span>Heure</span><b>${S.time} (${S.svc.d} min)</b></div><div><span>Praticien·ne</span><b>${S.prac}</b></div><div><span>Tarif</span><b>CHF ${S.svc.p}.–</b></div><div><span>Lieu</span><b>28 Rue de la Gabelle, Carouge</b></div>`}
+function validate(){const n=$('fn').value.trim(),p=$('ph').value.replace(/[\s.\-()]/g,''),m=$('em').value.trim();
+ if(n.length<3)return'Merci d\'indiquer votre nom et prénom.';
+ if(!/^(\+|00)?\d{9,14}$/.test(p))return'Numéro de téléphone invalide (ex. +41 79 123 45 67).';
+ if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return'Adresse email invalide.';return''}
+function confirmRdv(){const e=validate();$('err').textContent=e;if(e)return;
+ const n=$('fn').value.trim(),fn=n.split(' ')[0],ds=fD(S.date),cg=$('cg').checked;
+ $('recap2').innerHTML=recap()+`<div><span>Patient·e</span><b>${n.replace(/</g,'&lt;')}</b></div>`;
+ const eve=new Date(S.date);eve.setDate(eve.getDate()-1);
+ $('chat').innerHTML=cg?`<div class="bub in">Bonjour ${fn.replace(/</g,'&lt;')} 👋\nVotre RDV « ${S.svc.n} » avec ${S.prac} est confirmé :\n📅 ${ds} à ${S.time}\n📍 28 Rue de la Gabelle, 1227 Carouge<time>maintenant</time></div>
+ <div class="bub in">⏰ Rappel : votre séance est demain à ${S.time}. Répondez 1 pour confirmer, 2 pour déplacer.<time>${eve.toLocaleDateString('fr-CH')} · 18:00 (auto)</time></div><div class="bub">1 ✅<time>réponse patient</time></div>
+ <div class="bub in">Merci ! À demain 🙂<time>auto</time></div>`:`<div class="bub in">Rappels WhatsApp désactivés à votre demande. Confirmation affichée ci-dessus.<time>maintenant</time></div>`;
+ const msg=`Bonjour, je confirme mon rendez-vous :\n• ${S.svc.n} (${S.svc.d} min, CHF ${S.svc.p}.–)\n• ${ds} à ${S.time}\n• Avec : ${S.prac}\nNom : ${n}\nTél : ${$('ph').value.trim()}`+($('em').value.trim()?`\nEmail : ${$('em').value.trim()}`:'')+($('ms').value.trim()?`\nMotif : ${$('ms').value.trim()}`:'');
+ $('waBtn').href='https://wa.me/41764031823?text='+encodeURIComponent(msg);go(4)}
+$('icsBtn').onclick=()=>{const[h,m]=S.time.split(':'),s=new Date(S.date);s.setHours(h,m);const e=new Date(s.getTime()+S.svc.d*6e4);
+ const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+ const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bocquet Osteo//FR\r\nBEGIN:VEVENT\r\nUID:${Date.now()}@bocquet-osteopathe.ch\r\nDTSTAMP:${f(new Date())}\r\nDTSTART:${f(s)}\r\nDTEND:${f(e)}\r\nSUMMARY:Ostéopathie – ${S.svc.n} (${S.prac})\r\nLOCATION:28 Rue de la Gabelle\\, 1227 Carouge\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Rappel RDV ostéopathe\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rdv-osteopathe.ics';a.click()};
+$('again').onclick=()=>{Object.assign(S,{svc:null,date:null,time:null,prac:null});document.querySelectorAll('#svcList .opt').forEach(o=>o.classList.remove('sel'));['fn','ph','em','ms'].forEach(i=>$(i).value='');go(0)};
+function go(n){S.s=n;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.s===n));
+ [...$('steps').children].forEach((d,i)=>{d.className=i===n?'on':i<n?'ok':'';if(i<n)d.textContent=d.textContent.replace(/^(\d)\./,'✓')});
+ [...$('steps').children].forEach((d,i)=>{if(i>=n)d.textContent=(i+1)+'. '+['Soin','Date','Créneau','Vous'][i]});
+ $('steps').style.display=n===4?'none':'flex';$('nav').style.display=n===4?'none':'flex';
+ $('back').style.visibility=n===0?'hidden':'visible';
+ $('go').textContent=n===3?'Confirmer le RDV ✓':'Continuer →';
+ $('go').disabled=(n===0&&!S.svc)||(n===1&&!S.date)||(n===2&&!S.time);
+ if(n===1)cal();if(n===2)slots();if(n===3){$('recap1').innerHTML=recap();$('err').textContent=''}
+ if(document.readyState==='complete')$('rdv').scrollIntoView({behavior:'smooth',block:'start'})}
+$('back').onclick=()=>go(S.s-1);
+$('go').onclick=()=>S.s===3?confirmRdv():go(S.s+1);
+go(0);
+</script>
+
+<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.9;">Aperçu personnalisé</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(martin-bocquet-osteopa-3a1a)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>
