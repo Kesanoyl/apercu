@@ -2,289 +2,474 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jiovanni Pizzeria – Cestas | Réservation & commande directe</title>
-<meta name="description" content="Pizzeria Jiovanni à Cestas Bourg : pizzas, pâtes, burgers, tacos. Réservez votre table ou demandez un devis traiteur en ligne, sans commission.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jiovanni Pizzeria — Click & Collect à Cestas</title>
+<meta name="description" content="Commandez vos pizzas, tacos et burgers en Click & Collect chez Jiovanni Pizzeria, 5 Place du Souvenir à Cestas.">
+<meta name="theme-color" content="#cd4036">
 <style>
-:root{--red:#cd4036;--green:#3a8b51;--dark:#1f1b18;--cream:#fbf6ef;--grey:#6b6560;--line:#e7ded3}
+:root{--red:#cd4036;--red2:#a92f27;--green:#3a8b51;--ink:#1f1a17;--mut:#6b625c;--bg:#fbf7f2;--card:#fff;--line:#ece3d9;--gold:#f2b544;--r:16px;--sh:0 8px 28px rgba(60,30,10,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--dark);line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-header{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(205,64,54,.15)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line)}
+.btn-sm{padding:8px 13px;font-size:.86rem}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#1f1a17,#3b2a22);color:#fff;font-size:.84rem;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 44px 10px 18px}
+#promo b{color:var(--gold)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.1);padding:3px 9px;border-radius:999px;font-size:.78rem}
+#promo a{color:#fff;font-weight:700}
+#promo .x{position:absolute;right:10px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand b{font-family:Georgia,serif;font-size:1.3rem;letter-spacing:.5px}
-.brand small{display:block;font-size:.7rem;color:var(--grey);letter-spacing:2px;text-transform:uppercase}
-.hbtn{background:var(--red);color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600;font-size:.9rem}
-.hero{position:relative;color:#fff;background:#2a1d18 url('https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/acc01.jpg') center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.55),rgba(20,12,8,.85))}
-.hero .wrap{position:relative;padding:56px 18px 48px}
-.flag{display:flex;height:5px;width:90px;margin-bottom:16px}.flag i{flex:1}
-.hero h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin-bottom:12px}
-.hero p{max-width:560px;opacity:.92;margin-bottom:22px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
-.b-red{background:var(--red);color:#fff}.b-green{background:#25d366;color:#fff}.b-white{background:#fff;color:var(--dark)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:.85rem}
-.badges span{background:rgba(255,255,255,.14);padding:5px 10px;border-radius:20px}
-section{padding:46px 0}
-h2{font-family:Georgia,serif;font-size:1.7rem;margin-bottom:6px}
-.sub{color:var(--grey);margin-bottom:22px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.card img{width:100%;height:150px;object-fit:cover;display:block;background:#f1e6da}
-.card .in{padding:14px}
-.card h3{font-size:1.05rem;margin-bottom:4px}
-.card p{font-size:.9rem;color:var(--grey)}
-.price{display:inline-block;margin-top:8px;font-weight:700;color:var(--red)}
-.note{font-size:.78rem;color:var(--grey);margin-top:10px}
-#resa{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bk{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:860px){.bk{grid-template-columns:1.4fr 1fr}}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
-.tab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-weight:600;font-size:.88rem}
-.tab span{display:block;font-size:1.4rem}
-.tab.on{border-color:var(--red);background:#fdf0ee;color:var(--red)}
-label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cnt{display:flex;align-items:center;gap:10px}
-.cnt button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
-.cnt output{min-width:40px;text-align:center;font-weight:700;font-size:1.2rem}
-.slots{display:flex;flex-wrap:wrap;gap:7px}
-.slot{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-weight:600;font-size:.9rem}
-.slot.on{background:var(--green);border-color:var(--green);color:#fff}
-.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.err{color:var(--red);font-size:.82rem;margin-top:4px;min-height:1em}
-.bad{border-color:var(--red)!important}
-.recap{background:var(--cream);border:1.5px dashed var(--red);border-radius:14px;padding:18px;align-self:start;position:sticky;top:80px}
-.recap h3{font-family:Georgia,serif;margin-bottom:10px}
-.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
-.recap dt{color:var(--grey)}.recap dd{font-weight:600}
-.recap .btn{width:100%;margin-top:10px}
-.ok{display:none;background:#e9f6ed;border:1.5px solid var(--green);color:#1d5c30;border-radius:12px;padding:14px;margin-top:12px;font-size:.92rem}
-.ok.show{display:block}
-.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.info .card{padding:18px}
-.hours td{padding:3px 0}.hours td:last-child{text-align:right;font-weight:600}
-.hours tr.today{color:var(--red)}
-footer{background:var(--dark);color:#cfc7bf;padding:26px 0 90px;font-size:.85rem;text-align:center}
-footer a{color:#fff}
-.mbar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);z-index:30}
-.mbar a{padding:11px 4px;text-align:center;text-decoration:none;font-weight:700;font-size:.85rem}
-.mbar a:nth-child(2){background:var(--red);color:#fff}
-@media(min-width:860px){.mbar{display:none}footer{padding-bottom:26px}}
+.brand img,.brand svg{width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.brand strong{font-family:Georgia,serif;font-size:1.2rem;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:.74rem}
+.kbtn{position:relative;background:var(--ink);color:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:.84rem;white-space:nowrap}
+.kbtn .n{position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--ink);min-width:22px;height:22px;border-radius:11px;font-size:.75rem;display:grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{padding:28px 0 18px}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+.tag{display:inline-block;background:#fdeceb;color:var(--red);font-weight:700;font-size:.78rem;padding:5px 12px;border-radius:999px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin:12px 0}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero p.lead{color:var(--mut);font-size:1.02rem;max-width:520px}
+.perks{display:grid;gap:8px;margin:16px 0 20px}
+.perks div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.94rem}
+.perks i{font-style:normal;width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#cd4036,#f2b544);box-shadow:var(--sh)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .badge{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:14px;padding:10px 14px;font-size:.84rem;box-shadow:var(--sh)}
+.hero-img .badge b{color:var(--green)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:5rem}
+/* section */
+section{padding:30px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:64px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex-shrink:0;padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.9rem}
+.cats button.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;gap:12px}
+.item{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 2px 10px rgba(60,30,10,.05);border:1px solid var(--line)}
+.item .ic{width:58px;height:58px;border-radius:14px;background:#fdf1e6;display:grid;place-items:center;font-size:1.9rem;flex-shrink:0}
+.item .bd{flex:1;min-width:0}
+.item h3{font-size:1rem}
+.item p{color:var(--mut);font-size:.84rem;margin:2px 0 8px}
+.item select{padding:7px 10px;font-size:.84rem;margin-bottom:8px;border-radius:10px}
+.item .ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--red)}
+.add{background:var(--red);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.86rem}
+.qty{display:inline-flex;align-items:center;gap:4px;background:#f6ede4;border-radius:999px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:50%;background:#fff;font-weight:800;font-size:1rem}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+/* cart bar + drawer */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none}
+#bar button{width:100%;max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:var(--green);color:#fff;padding:15px 20px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px rgba(58,139,81,.4)}
+.ov{position:fixed;inset:0;background:rgba(20,12,8,.5);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex;animation:f .2s}
+@keyframes f{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet .hd h3{font-family:Georgia,serif;font-size:1.35rem}
+.close{width:34px;height:34px;border-radius:50%;background:#f3ece5;font-size:1.2rem}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.line small{color:var(--mut);display:block}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;padding:14px 0}
+.fld{margin-bottom:11px}
+.fld label{font-weight:600;font-size:.86rem;display:block;margin-bottom:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.opts label{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.86rem;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:flex-start}
+.opts input{width:auto;margin-top:3px;accent-color:var(--red)}
+.opts label:has(input:checked){border-color:var(--red);background:#fdf3f2}
+.pay{background:#f1f8f3;color:var(--green);border-radius:12px;padding:10px 12px;font-size:.86rem;font-weight:600;margin-bottom:12px}
+/* confirmation */
+.okbox{text-align:center;padding:6px 0 14px}
+.okbox .num{font-size:1.7rem;font-weight:900;color:var(--red);letter-spacing:1px}
+.mgr{background:#0b141a;border-radius:18px;padding:14px;color:#e9edef;margin-top:6px}
+.mgr .t{font-size:.76rem;text-transform:uppercase;letter-spacing:1px;color:#8696a0;margin-bottom:8px;text-align:left}
+.notif{background:#1f2c34;border-radius:14px;padding:12px;text-align:left;font-size:.86rem}
+.notif .top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:#8696a0}
+.notif .top b{color:#25d366}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-line;line-height:1.45}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .acts .btn{flex:1}
+.conn{font-size:.76rem;color:#8696a0;margin-top:8px}
+.done{background:#25d366!important;color:#0b141a!important}
+/* cuisine */
+#cuisine{background:#17120f;color:#f5efe9;border-radius:26px;margin:0 10px;padding:26px 0}
+#cuisine .sub{color:#b8aca2}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kstats div{background:#251d18;border-radius:14px;padding:12px;text-align:center}
+.kstats b{display:block;font-size:1.5rem}
+.kstats small{color:#b8aca2;font-size:.74rem}
+.prod{background:#2a201a;border:1px dashed #5b4a3e;border-radius:14px;padding:10px 12px;font-size:.84rem;color:#e7d8c8;margin-bottom:14px}
+.orders{display:grid;gap:12px}
+.ord{background:#fff;color:var(--ink);border-radius:16px;padding:14px;border-left:6px solid var(--gold);animation:pop .35s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.ord.prep{border-left-color:var(--red)}.ord.ready{border-left-color:var(--green);opacity:.92}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ord .oh b{font-size:1.05rem}
+.st{font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff4d9;color:#8a5a00}
+.prep .st{background:#fdeceb;color:var(--red)}.ready .st{background:#e6f4ea;color:var(--green)}
+.ord ul{list-style:none;margin:8px 0;font-size:.9rem}
+.ord .meta{font-size:.82rem;color:var(--mut)}
+.ord .ab{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .ab .btn{flex:1;min-width:110px}
+.empty{text-align:center;color:#b8aca2;padding:26px;border:1.5px dashed #4a3c32;border-radius:16px}
+/* roi + contact */
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.roi b{display:block;font-size:1.6rem;color:var(--red);font-family:Georgia,serif}
+.roi h3{font-size:1rem;margin:2px 0 4px}
+.roi p{color:var(--mut);font-size:.88rem}
+.contact{display:grid;gap:12px}
+.cbox{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line);font-size:.94rem}
+.cbox p{margin-bottom:6px}
+.cbox .cta{margin-top:12px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:24px 18px 10px}
+/* assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;padding:11px 15px;border-radius:999px;font-weight:700;font-size:.86rem;box-shadow:var(--sh)}
+body.hasCart #botBtn{bottom:84px}
+#bot{position:fixed;right:14px;bottom:72px;z-index:55;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+body.hasCart #bot{bottom:142px}
+#bot.open{display:block;animation:up .25s}
+#bot .bh{background:var(--red);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bb{padding:12px;max-height:300px;overflow-y:auto;font-size:.88rem}
+.msg{background:#f4ede6;border-radius:12px 12px 12px 3px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--red);color:#fff;border-radius:12px 12px 3px 12px;margin-left:30px}
+.qs{display:grid;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.84rem;font-weight:600}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;font-size:.88rem;z-index:90;transition:transform .3s;white-space:nowrap}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media(min-width:760px){
+ .hero .wrap{grid-template-columns:1.1fr 1fr}
+ .grid{grid-template-columns:1fr 1fr}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr}
+ .orders{grid-template-columns:1fr 1fr}
+ .ov{align-items:center}.sheet{border-radius:22px}
+ #cuisine{margin:0 auto;max-width:1140px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#top" aria-label="Jiovanni Pizzeria">
-    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#cd4036"/>
-      <path d="M32 10 L52 46 Q32 54 12 46 Z" fill="#f6c65b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M14 44 Q32 52 50 44" fill="none" stroke="#b5762e" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="30" cy="28" r="3.2" fill="#cd4036"/><circle cx="37" cy="37" r="3.2" fill="#cd4036"/><circle cx="25" cy="39" r="3.2" fill="#cd4036"/>
-      <path d="M34 22 q3-3 5 0 q-3 2-5 0z" fill="#3a8b51"/>
-    </svg>
-    <div><b>Jiovanni</b><small>Pizzeria · Cestas</small></div>
+
+<div id="promo">
+ <div class="wrap">
+  <span>✨ Aperçu personnalisé conçu pour <b>Jiovanni Pizzeria</b></span>
+  <div class="chips"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct écran cuisine / WhatsApp</span></div>
+  <a href="#carte">Tester la commande ↓</a>
+  <a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Jiovanni%20Pizzeria" style="opacity:.8;font-weight:500">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" id="top">
+   <span id="logoBox"><img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/logo.jpg" alt="Logo Jiovanni Pizzeria" onerror="this.parentNode.innerHTML=window.LOGO_SVG"></span>
+   <span><strong>Jiovanni</strong><small>Pizzeria · Cestas Bourg</small></span>
   </a>
-  <a class="hbtn" href="#resa">Réserver</a>
-</div></header>
+  <button class="kbtn" onclick="goKitchen()">📟 Écran Cuisine <span class="n" id="kCount">0</span></button>
+ </div>
+</header>
 
-<div class="hero" id="top"><div class="wrap">
-  <div class="flag"><i style="background:#3a8b51"></i><i style="background:#fff"></i><i style="background:#cd4036"></i></div>
-  <h1>Pizzeria Jiovanni,<br>la qualité au meilleur prix à Cestas</h1>
-  <p>Pizzas à l'italienne avec des produits frais, pâtes, burgers et tacos maison. Sur place, à emporter, livraison gratuite le soir à Cestas & Canéjan — depuis plus de 10 ans à Cestas Bourg.</p>
-  <div class="ctas">
-    <a class="btn b-red" href="#resa">📅 Réserver / Commander</a>
-    <a class="btn b-white" href="tel:+33556215293">📞 05 56 21 52 93</a>
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">🛍️ Click & Collect · Retrait 15-20 min</span>
+   <h1>Votre pizza <em>prête à l'heure</em>, sans attendre au téléphone.</h1>
+   <p class="lead">Pizzas à l'italienne, tacos maison, burgers et pâtes — commandez en 30 secondes, payez au comptoir au 5 Place du Souvenir à Cestas.</p>
+   <div class="perks">
+    <div><i>💸</i>0 % de commission : chaque euro reste à la pizzeria</div>
+    <div><i>📱</i>Vraie carte + panier pensé pour le mobile</div>
+    <div><i>📟</i>Commande reçue en direct en cuisine / WhatsApp</div>
+   </div>
+   <div class="cta">
+    <a class="btn btn-red" href="#carte">🍕 Commander maintenant</a>
+    <button class="btn btn-ghost" onclick="goKitchen()">📟 Voir l'écran Cuisine / Commandes reçues</button>
+   </div>
   </div>
-  <div class="badges"><span>✅ 0 % commission plateforme</span><span>🛵 Livraison gratuite le soir</span><span>🕚 Ouvert 7j/7</span></div>
-</div></div>
-
-<section><div class="wrap">
-  <h2>Nos spécialités</h2>
-  <p class="sub">Sur place, à emporter ou en livraison. Carte complète au restaurant.</p>
-  <div class="grid">
-    <div class="card"><img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/acc02.jpg" alt="Pizza" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=70'"><div class="in"><h3>🍕 Pizzas à l'italienne</h3><p>Pâte maison, produits frais, recettes classiques et créations.</p><span class="price">Tarif indicatif dès ~9 €</span></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=70" alt="Pâtes" onerror="this.onerror=null;this.style.display='none'"><div class="in"><h3>🍝 Pâtes</h3><p>Bolognaise, carbonara, recettes du moment.</p><span class="price">Voir la carte</span></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=70" alt="Burger" onerror="this.onerror=null;this.style.display='none'"><div class="in"><h3>🍔 Burgers & sandwichs</h3><p>Généreux, faits minute.</p><span class="price">Voir la carte</span></div></div>
-    <div class="card"><img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/tacos1.jpg" alt="Tacos" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=70'"><div class="in"><h3>🌮 Tacos maison</h3><p>Viandes au choix, sauce fromagère.</p><span class="price">Voir la carte</span></div></div>
-    <div class="card"><div class="in"><h3>🎉 Formule groupe / Traiteur</h3><p>Anniversaires, comités d'entreprise, associations : plateaux de pizzas à partager, livrés ou à emporter.</p><span class="price">Sur devis</span></div></div>
+  <div class="hero-img">
+   <div class="fallback">🍕</div>
+   <img src="https://pizzeria-jiovanni-cestas.fr/wp-content/uploads/sites/211/2019/10/acc01.jpg" alt="Pizza Jiovanni" style="position:relative" onerror="this.remove()">
+   <div class="badge">⏱ Prête en <b>15-20 min</b> · Depuis 2010 à Cestas</div>
   </div>
-  <p class="note">Tarifs indicatifs pour la démo — à remplacer par les prix réels de la carte Jiovanni.</p>
-</div></section>
+ </div>
+</div>
 
-<section id="resa"><div class="wrap">
-  <h2>Réservez en 30 secondes</h2>
-  <p class="sub">Table, commande à emporter ou devis traiteur — envoyé directement au restaurant, sans intermédiaire.</p>
-  <div class="bk">
-    <form id="f" novalidate>
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab on" data-t="table"><span>🍽️</span>Table</button>
-        <button type="button" class="tab" data-t="emporter"><span>🥡</span>À emporter</button>
-        <button type="button" class="tab" data-t="traiteur"><span>🎉</span>Traiteur</button>
-      </div>
-      <div id="fTraiteur" hidden>
-        <label for="presta">Prestation</label>
-        <select id="presta">
-          <option>Plateaux pizzas à partager</option>
-          <option>Anniversaire / fête de famille</option>
-          <option>Repas d'entreprise / CE</option>
-          <option>Association / club sportif</option>
-          <option>Autre (préciser)</option>
-        </select>
-      </div>
-      <div class="row">
-        <div><label for="date">Date</label><input type="date" id="date"><div class="err" id="eDate"></div></div>
-        <div><label id="lPers">Convives</label>
-          <div class="cnt"><button type="button" id="m">−</button><output id="pers">2</output><button type="button" id="p">+</button></div>
-        </div>
-      </div>
-      <label id="lSlot">Créneau</label>
-      <div class="slots" id="slots"><span class="note">Choisissez d'abord une date.</span></div>
-      <div class="err" id="eSlot"></div>
-      <label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"><div class="err" id="eNom"></div>
-      <label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err" id="eTel"></div>
-      <label for="msg" id="lMsg">Remarque (allergie, chaise bébé…)</label><textarea id="msg" rows="3" placeholder="Facultatif"></textarea>
-    </form>
-    <aside class="recap" aria-live="polite">
-      <h3>Récapitulatif</h3>
-      <dl id="rc"></dl>
-      <button class="btn b-green" id="sendWa" type="button">💬 Envoyer sur WhatsApp</button>
-      <button class="btn b-white" id="sendMail" type="button" style="border:1.5px solid var(--line)">✉️ Envoyer par email</button>
-      <div class="ok" id="ok"></div>
-      <p class="note">Le restaurant confirme votre demande par message. Un rappel automatique peut être envoyé la veille.</p>
-    </aside>
+<section id="carte">
+ <div class="wrap">
+  <h2>Notre carte à emporter</h2>
+  <p class="sub">Choisissez, ajustez les quantités, validez : la cuisine reçoit tout instantanément.</p>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="menu"></div>
+  <p class="note">Prix indicatifs pour la démo — remplacés par votre carte exacte (40 pizzas, tacos, burgers…) à la mise en ligne. Supplément tacos : 0,50 €/pièce.</p>
+ </div>
+</section>
+
+<section>
+ <div id="cuisine">
+  <div class="wrap">
+   <h2>📟 Espace Cuisine — Commandes reçues</h2>
+   <p class="sub">Ce que voit votre équipe sur la tablette du comptoir, en temps réel.</p>
+   <div class="kstats">
+    <div><b id="sW">0</b><small>En attente</small></div>
+    <div><b id="sP">0</b><small>En préparation</small></div>
+    <div><b id="sR">0</b><small>Prêtes</small></div>
+   </div>
+   <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec un « ding » sonore pendant le rush.</div>
+   <div class="orders" id="orders"></div>
+   <div style="text-align:center;margin-top:14px"><button class="btn btn-sm" style="color:#b8aca2;border:1px solid #4a3c32" onclick="resetDemo()">↺ Vider les commandes de démo</button></div>
   </div>
-</div></section>
+ </div>
+</section>
 
-<section><div class="wrap">
-  <h2>Infos pratiques</h2>
-  <div class="info">
-    <div class="card"><h3>📍 Adresse</h3><p>5 Place du Souvenir<br>33610 Cestas (près de Bordeaux)</p>
-      <a class="price" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=5+Place+du+Souvenir+33610+Cestas">Itinéraire →</a></div>
-    <div class="card"><h3>🕚 Horaires — 7j/7</h3>
-      <table class="hours" width="100%" id="hours">
-        <tr data-d="1"><td>Lundi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="2"><td>Mardi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="3"><td>Mercredi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="4"><td>Jeudi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="5"><td>Vendredi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="6"><td>Samedi</td><td>11h–14h · 18h–22h</td></tr>
-        <tr data-d="0"><td>Dimanche</td><td>18h–22h</td></tr>
-      </table></div>
-    <div class="card"><h3>📞 Contact</h3>
-      <p><a href="tel:+33556215293">05 56 21 52 93</a><br><a href="mailto:boujuvincent.pro@gmail.com">boujuvincent.pro@gmail.com</a></p>
-      <p style="margin-top:8px"><a href="https://www.instagram.com/pizzajiovanni" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/jiovanni.cestas" target="_blank" rel="noopener">Facebook</a></p></div>
+<section>
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Jiovanni Pizzeria</h2>
+  <p class="sub">Un outil à vous, pas une plateforme qui se sert au passage.</p>
+  <div class="roi">
+   <div><b>0 %</b><h3>Commission & zéro abonnement plateforme</h3><p>Sur une commande de 30 €, UberEats/Deliveroo garde 7 à 9 €. Ici, 100 % reste dans votre caisse.</p></div>
+   <div><b>−50 %</b><h3>Moins d'appels pendant le rush</h3><p>Plus besoin de noter au téléphone entre 19h et 21h : la commande arrive écrite, claire, sans erreur.</p></div>
+   <div><b>+15 %</b><h3>Panier moyen & clients du soir</h3><p>Boissons et desserts proposés au panier, commandes captées 24/7 pour le soir et le week-end.</p></div>
   </div>
-</div></section>
+ </div>
+</section>
 
-<footer>© Pizzeria Jiovanni · 5 Place du Souvenir, 33610 Cestas · <a href="tel:+33556215293">05 56 21 52 93</a><br>Démo de module de réservation sans commission</footer>
+<section id="contact">
+ <div class="wrap">
+  <h2>Jiovanni Pizzeria, Cestas</h2>
+  <p class="sub">Sur place, à emporter — livraison gratuite le soir sur Cestas & Canéjan.</p>
+  <div class="contact">
+   <div class="cbox">
+    <p>📍 <b>5 Place du Souvenir, 33610 Cestas</b></p>
+    <p>🕐 Lun–Sam : 11h–14h & 18h–22h<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dimanche : 18h–22h</p>
+    <p>📞 <a href="tel:+33556215293">05 56 21 52 93</a></p>
+    <p>✉️ <a href="mailto:boujuvincent.pro@gmail.com">boujuvincent.pro@gmail.com</a></p>
+    <div class="cta">
+     <a class="btn btn-red btn-sm" href="tel:+33556215293">📞 Appeler</a>
+     <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=5+Place+du+Souvenir+33610+Cestas" target="_blank" rel="noopener">🗺 Itinéraire</a>
+    </div>
+   </div>
+   <div class="cbox">
+    <p><b>Suivez-nous</b></p>
+    <p>📸 <a href="https://www.instagram.com/pizzajiovanni" target="_blank" rel="noopener">Instagram @pizzajiovanni</a></p>
+    <p>👍 <a href="https://www.facebook.com/jiovanni.cestas" target="_blank" rel="noopener">Facebook Jiovanni Cestas</a></p>
+    <p style="color:var(--mut);font-size:.86rem;margin-top:10px">Ce module se branche sur votre site actuel <a href="https://pizzeria-jiovanni-cestas.fr/" target="_blank" rel="noopener">pizzeria-jiovanni-cestas.fr</a> sans le refaire.</p>
+    <div class="cta"><a class="btn btn-green btn-sm" href="mailto:yliesmess@gmail.com?subject=Je%20veux%20le%20Click%20%26%20Collect%20Jiovanni">✅ Je veux ce module</a></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-<nav class="mbar">
-  <a href="tel:+33556215293">📞 Appeler</a>
-  <a href="#resa">📅 Réserver</a>
-  <a href="tel:+33556215293" target="_blank" rel="noopener">💬 WhatsApp</a>
-</nav>
+<footer>© Jiovanni Pizzeria · Cestas — Aperçu de démonstration Click & Collect · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<div id="bar"><button onclick="openCart()"><span id="barQ">🛒 Panier (0)</span><span id="barT">Commander · 0,00 €</span></button></div>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+ <div class="sheet">
+  <div class="hd"><h3>🛒 Votre commande</h3><button class="close" onclick="closeOv('cartOv')">×</button></div>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+  <form id="orderForm" autocomplete="on">
+   <div class="fld"><label>Retrait</label></div>
+   <div class="opts">
+    <label><input type="radio" name="when" value="asap" checked> ⚡ Dès que possible<br><small style="font-weight:400">15-20 min</small></label>
+    <label><input type="radio" name="when" value="slot"> 🕐 Créneau précis</label>
+   </div>
+   <div class="fld" id="slotFld" style="display:none"><select id="slot"></select></div>
+   <div class="fld"><label for="nm">Nom</label><input id="nm" required placeholder="Ex : Julie M." autocomplete="name"></div>
+   <div class="fld"><label for="tl">Téléphone</label><input id="tl" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,17}" autocomplete="tel"></div>
+   <div class="fld"><label for="rq">Remarque (facultatif)</label><textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite, allergie…"></textarea></div>
+   <div class="pay">💳 Paiement au comptoir au retrait (CB / espèces) — aucune carte demandée en ligne.</div>
+   <button class="btn btn-red" style="width:100%" type="submit">Valider ma commande · <span id="total2">0,00 €</span></button>
+  </form>
+ </div>
+</div>
+
+<div class="ov" id="okOv" onclick="if(event.target===this)closeOv('okOv')">
+ <div class="sheet" id="okBody"></div>
+</div>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+ <div class="bh"><b>💬 Assistant Jiovanni</b><button onclick="toggleBot()" style="color:#fff;font-size:1.2rem">×</button></div>
+ <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions 24h/24, même pendant le rush. Que souhaitez-vous savoir ?</div></div>
+ <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
 
 <script>
-(function(){
-  var WA='33556215293', MAIL='boujuvincent.pro@gmail.com';
-  var $=function(id){return document.getElementById(id)};
-  var type='table', slot='', pers=2;
-  var LBL={table:'Réservation de table',emporter:'Commande à emporter',traiteur:'Demande de devis traiteur'};
-  var MAX={table:20,emporter:30,traiteur:200};
-  var dIn=$('date');
-  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  var now=new Date(); dIn.min=iso(now);
-  var mx=new Date(); mx.setDate(mx.getDate()+90); dIn.max=iso(mx);
-  var tr=document.querySelector('#hours tr[data-d="'+now.getDay()+'"]'); if(tr)tr.className='today';
+window.LOGO_SVG='<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="Jiovanni"><rect width="48" height="48" rx="12" fill="#cd4036"/><path d="M24 8 L40 36 Q24 42 8 36 Z" fill="#f2b544"/><path d="M24 8 L40 36 Q24 42 8 36 Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="22" cy="24" r="2.6" fill="#cd4036"/><circle cx="28" cy="31" r="2.6" fill="#cd4036"/><circle cx="18" cy="32" r="2.2" fill="#3a8b51"/><text x="24" y="20" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#1f1a17">J</text></svg>';
+const MENU=[
+ {c:'Pizzas',i:'🍕',id:'p1',n:'Margherita',d:'Sauce tomate, mozzarella, basilic, olives',p:9},
+ {c:'Pizzas',i:'🍕',id:'p2',n:'Reine',d:'Tomate, mozzarella, jambon, champignons frais',p:11},
+ {c:'Pizzas',i:'🧀',id:'p3',n:'4 Fromages',d:'Mozzarella, chèvre, roquefort, emmental',p:12.5},
+ {c:'Pizzas',i:'🌶️',id:'p4',n:'Orientale',d:'Tomate, mozzarella, merguez, poivrons, œuf',p:12},
+ {c:'Pizzas',i:'🥔',id:'p5',n:'Savoyarde',d:'Crème, pommes de terre, lardons, reblochon',p:13},
+ {c:'Pizzas',i:'🥟',id:'p6',n:'Calzone',d:'Chausson tomate, jambon, mozzarella, œuf',p:12},
+ {c:'Tacos',i:'🌯',id:'t1',n:'Tacos M — 1 viande',d:'Cheddar, frites maison, sauce au choix',p:7.5,o:['Poulet mariné','Merguez','Bœuf haché','Kebab']},
+ {c:'Tacos',i:'🌯',id:'t2',n:'Tacos L — 2 viandes',d:'Cheddar, frites maison, 2 sauces au choix',p:9.5,o:['Poulet + Kebab','Bœuf + Merguez','Poulet + Bœuf','Kebab + Merguez']},
+ {c:'Tacos',i:'➕',id:'t3',n:'Supplément tacos',d:'Mozzarella, emmental, chorizo, lardons…',p:.5,o:['Mozzarella','Emmental','Chorizo','Lardons']},
+ {c:'Burgers',i:'🍔',id:'b1',n:'Burger Classic',d:'Steak haché, cheddar, salade, tomate, frites',p:8.5},
+ {c:'Burgers',i:'🥓',id:'b2',n:'Cheese Bacon',d:'Double cheddar, bacon, oignons, frites maison',p:9.5},
+ {c:'Pâtes',i:'🍝',id:'a1',n:'Pâtes Carbonara',d:'Crème, lardons, parmesan, jaune d\'œuf',p:10},
+ {c:'Pâtes',i:'🍝',id:'a2',n:'Pâtes Bolognaise',d:'Sauce tomate maison mijotée au bœuf',p:9.5},
+ {c:'Sandwichs',i:'🥙',id:'s1',n:'Sandwich Kebab',d:'Pain maison, kebab, salade, tomate, oignon, frites',p:7},
+ {c:'Sandwichs',i:'🥪',id:'s2',n:'Panini',d:'Jambon-fromage ou poulet-curry',p:5.5,o:['Jambon-fromage','Poulet-curry']},
+ {c:'Boissons & Desserts',i:'🥤',id:'d1',n:'Boisson 33 cl',d:'Coca, Coca zéro, Orangina, Ice Tea, eau',p:2,o:['Coca','Coca zéro','Orangina','Ice Tea','Eau']},
+ {c:'Boissons & Desserts',i:'🍰',id:'d2',n:'Tiramisu maison',d:'Recette italienne, mascarpone & café',p:4}
+];
+const CATS=[...new Set(MENU.map(m=>m.c))];
+const €=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat=CATS[0], cart={};
+const LS='jiovanni_cc_orders';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
+let orders=load();
 
-  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
-    b.classList.add('on'); type=b.dataset.t;
-    $('fTraiteur').hidden=type!=='traiteur';
-    $('lPers').textContent=type==='table'?'Convives':'Personnes';
-    $('lSlot').textContent=type==='table'?'Créneau':(type==='emporter'?'Heure de retrait':'Heure souhaitée');
-    $('lMsg').textContent=type==='table'?'Remarque (allergie, chaise bébé…)':(type==='emporter'?'Votre commande (pizzas, tailles…)':'Détails de l\'événement (lieu, livraison, budget…)');
-    if(type==='traiteur'&&pers<10)pers=10;
-    if(pers>MAX[type])pers=MAX[type];
-    $('pers').textContent=pers; buildSlots(); recap();
-  }});
-  $('m').onclick=function(){if(pers>1){pers--;$('pers').textContent=pers;recap()}};
-  $('p').onclick=function(){if(pers<MAX[type]){pers++;$('pers').textContent=pers;recap()}};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 
-  function parseD(v){var a=v.split('-');return new Date(+a[0],a[1]-1,+a[2])}
-  function buildSlots(){
-    var box=$('slots'); box.innerHTML=''; var v=dIn.value;
-    if(!v){box.innerHTML='<span class="note">Choisissez d\'abord une date.</span>';slot='';return}
-    var d=parseD(v), sun=d.getDay()===0, list=[];
-    if(!sun)['11:30','12:00','12:30','13:00','13:30'].forEach(function(s){list.push(s)});
-    ['18:30','19:00','19:30','20:00','20:30','21:00','21:30'].forEach(function(s){list.push(s)});
-    var isToday=v===iso(new Date()), n=new Date(), cur=n.getHours()*60+n.getMinutes()+30;
-    var keep=false;
-    list.forEach(function(s){
-      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.textContent=s.replace(':','h');
-      var p=s.split(':'), m=+p[0]*60+ +p[1];
-      if(isToday&&m<cur)b.disabled=true;
-      if(s===slot&&!b.disabled){b.classList.add('on');keep=true}
-      b.onclick=function(){slot=s;document.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('eSlot').textContent='';recap()};
-      box.appendChild(b);
-    });
-    if(!keep)slot='';
-    if(!box.querySelector('.slot:not(:disabled)'))box.innerHTML='<span class="note">Plus de créneau disponible ce jour-là, choisissez une autre date.</span>';
-  }
-  dIn.onchange=function(){$('eDate').textContent='';dIn.classList.remove('bad');buildSlots();recap()};
-  ['nom','tel','msg','presta'].forEach(function(id){$(id).addEventListener('input',function(){$(id).classList.remove('bad');var e=$('e'+id.charAt(0).toUpperCase()+id.slice(1));if(e)e.textContent='';recap()})});
+function renderCats(){
+ document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function keyOf(id){const s=document.getElementById('opt_'+id);return id+(s?'|'+s.value:'')}
+function renderMenu(){
+ document.getElementById('menu').innerHTML=MENU.filter(m=>m.c===cat).map(m=>{
+  const opt=m.o?`<select id="opt_${m.id}" onchange="renderMenuBtn('${m.id}')">${m.o.map(o=>`<option>${o}</option>`).join('')}</select>`:'';
+  return `<div class="item"><div class="ic">${m.i}</div><div class="bd"><h3>${m.n}</h3><p>${m.d}</p>${opt}<div class="ft"><span class="price">${€(m.p)}</span><span id="ctl_${m.id}"></span></div></div></div>`;
+ }).join('');
+ MENU.filter(m=>m.c===cat).forEach(m=>renderMenuBtn(m.id));
+}
+function renderMenuBtn(id){
+ const k=keyOf(id),q=cart[k]?cart[k].q:0,el=document.getElementById('ctl_'+id);if(!el)return;
+ el.innerHTML=q?`<span class="qty"><button onclick="chg('${k}',-1)">−</button><span>${q}</span><button onclick="chg('${k}',1)">+</button></span>`:`<button class="add" onclick="addItem('${id}')">+ Ajouter</button>`;
+}
+function addItem(id){
+ const m=MENU.find(x=>x.id===id),k=keyOf(id),opt=k.split('|')[1]||'';
+ cart[k]=cart[k]||{id,n:m.n,opt,p:m.p,q:0};cart[k].q++;
+ toast('✅ '+m.n+(opt?' ('+opt+')':'')+' ajouté');refresh();
+}
+function chg(k,d){if(!cart[k])return;cart[k].q+=d;if(cart[k].q<=0)delete cart[k];refresh()}
+function totals(){let q=0,t=0;Object.values(cart).forEach(l=>{q+=l.q;t+=l.q*l.p});return{q,t}}
+function refresh(){
+ const {q,t}=totals();
+ document.getElementById('bar').style.display=q?'block':'none';
+ document.body.classList.toggle('hasCart',q>0);
+ document.getElementById('barQ').textContent='🛒 Panier ('+q+')';
+ document.getElementById('barT').textContent='Commander · '+€(t);
+ document.getElementById('total').textContent=€(t);
+ document.getElementById('total2').textContent=€(t);
+ const L=Object.entries(cart);
+ document.getElementById('lines').innerHTML=L.length?L.map(([k,l])=>`<div class="line"><div><b>${l.n}</b>${l.opt?`<small>${l.opt}</small>`:''}<small>${€(l.p)} / unité</small></div><span class="qty"><button onclick="chg('${k}',-1)">−</button><span>${l.q}</span><button onclick="chg('${k}',1)">+</button></span><b style="min-width:62px;text-align:right">${€(l.p*l.q)}</b></div>`).join('')+(L.some(([,l])=>l.id.startsWith('d'))?'':`<div class="line" style="background:#fff8ec;border-radius:12px;padding:10px;border:0;margin-top:8px"><span>🥤 Une boisson avec ça ? <small>+2,00 €</small></span><button class="add" onclick="upsell()">+ Ajouter</button></div>`):'<p style="color:var(--mut);padding:10px 0">Votre panier est vide.</p>';
+ MENU.filter(m=>m.c===cat).forEach(m=>renderMenuBtn(m.id));
+}
+function upsell(){const k='d1|Coca';cart[k]=cart[k]||{id:'d1',n:'Boisson 33 cl',opt:'Coca',p:2,q:0};cart[k].q++;refresh();toast('🥤 Boisson ajoutée')}
+function openCart(){buildSlots();document.getElementById('cartOv').classList.add('open')}
+function closeOv(id){document.getElementById(id).classList.remove('open')}
 
-  function fmtDate(v){if(!v)return'—';return parseD(v).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function data(){return{t:LBL[type],pr:type==='traiteur'?$('presta').value:'',d:fmtDate(dIn.value),h:slot?slot.replace(':','h'):'—',p:pers,n:$('nom').value.trim(),tel:$('tel').value.trim(),m:$('msg').value.trim()}}
-  function recap(){
-    var x=data(), h='<dt>Type</dt><dd>'+x.t+'</dd>';
-    if(x.pr)h+='<dt>Prestation</dt><dd>'+esc(x.pr)+'</dd>';
-    h+='<dt>Date</dt><dd>'+x.d+'</dd><dt>Heure</dt><dd>'+x.h+'</dd><dt>Personnes</dt><dd>'+x.p+'</dd>';
-    h+='<dt>Nom</dt><dd>'+(x.n?esc(x.n):'—')+'</dd><dt>Tél.</dt><dd>'+(x.tel?esc(x.tel):'—')+'</dd>';
-    if(x.m)h+='<dt>Note</dt><dd>'+esc(x.m)+'</dd>';
-    $('rc').innerHTML=h; $('ok').classList.remove('show');
-  }
-  function validate(){
-    var ok=true;
-    function bad(id,eid,msg){ok=false;$(eid).textContent=msg;if(id)$(id).classList.add('bad')}
-    if(!dIn.value)bad('date','eDate','Choisissez une date.');
-    else if(dIn.value<dIn.min||dIn.value>dIn.max)bad('date','eDate','Date hors période de réservation.');
-    if(!slot)bad(null,'eSlot','Choisissez un créneau.');
-    if($('nom').value.trim().length<2)bad('nom','eNom','Indiquez votre nom.');
-    var t=$('tel').value.replace(/[\s.\-()]/g,'');
-    if(!/^(\+33|0033|0)[1-9]\d{8}$/.test(t)&&!/^\+\d{9,15}$/.test(t))bad('tel','eTel','Numéro invalide (ex : 06 12 34 56 78).');
-    if(type==='emporter'&&!$('msg').value.trim()){ok=false;$('msg').classList.add('bad');$('msg').placeholder='Indiquez votre commande'}
-    if(!ok){var f=document.querySelector('.bad')||$('slots');f.scrollIntoView({behavior:'smooth',block:'center'})}
-    return ok;
-  }
-  function text(){
-    var x=data(), l=['🍕 *'+x.t+' – Pizzeria Jiovanni*'];
-    if(x.pr)l.push('Prestation : '+x.pr);
-    l.push('📅 '+x.d+' à '+x.h,'👥 '+x.p+' personne(s)','👤 '+x.n,'📞 '+x.tel);
-    if(x.m)l.push('📝 '+x.m);
-    return l.join('\n');
-  }
-  function done(via){
-    $('ok').innerHTML='✅ Demande prête ! '+(via==='wa'?'WhatsApp s\'est ouvert : appuyez sur Envoyer.':'Votre messagerie s\'est ouverte : appuyez sur Envoyer.')+'<br>Le restaurant vous confirme rapidement. Besoin urgent : <a href="tel:+33556215293">05 56 21 52 93</a>.';
-    $('ok').classList.add('show');
-  }
-  $('sendWa').onclick=function(){if(!validate())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text()),'_blank');done('wa')};
-  $('sendMail').onclick=function(){if(!validate())return;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(data().t+' – '+data().d+' '+data().h)+'&body='+encodeURIComponent(text().replace(/\*/g,''));done('mail')};
-  recap();
-})();
+/* créneaux selon horaires réels */
+function windowsFor(d){const day=d.getDay();return day===0?[[18,22]]:[[11,14],[18,22]]}
+function buildSlots(){
+ const sel=document.getElementById('slot'),out=[],now=new Date(),min=new Date(now.getTime()+20*60000);
+ for(let off=0;off<2&&out.length<16;off++){
+  const d=new Date(now);d.setDate(d.getDate()+off);
+  windowsFor(d).forEach(([a,b])=>{for(let h=a*60;h<=b*60-15;h+=15){const s=new Date(d);s.setHours(0,h,0,0);if(s>min&&out.length<16)out.push((off?'Demain ':'Aujourd\'hui ')+String(Math.floor(h/60)).padStart(2,'0')+'h'+String(h%60).padStart(2,'0'))}});
+ }
+ sel.innerHTML=out.map(o=>`<option>${o}</option>`).join('');
+}
+document.querySelectorAll('input[name=when]').forEach(r=>r.addEventListener('change',()=>{document.getElementById('slotFld').style.display=document.querySelector('input[name=when]:checked').value==='slot'?'block':'none'}));
+
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const {q,t}=totals();if(!q){toast('Ajoutez au moins un article 🍕');return}
+ const asap=document.querySelector('input[name=when]:checked').value==='asap';
+ const now=new Date(),eta=new Date(now.getTime()+18*60000);
+ const hhmm=d=>String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');
+ const num=101+orders.reduce((m,o)=>Math.max(m,o.seq-101+1),0);
+ const o={seq:num,id:'#CMD-'+num,name:document.getElementById('nm').value.trim(),tel:document.getElementById('tl').value.trim(),rq:document.getElementById('rq').value.trim(),
+  when:asap?'Dès que possible (vers '+hhmm(eta)+')':document.getElementById('slot').value,items:Object.values(cart).map(l=>({n:l.n,opt:l.opt,q:l.q,p:l.p})),total:t,at:hhmm(now),status:'wait'};
+ orders.unshift(o);save(orders);cart={};refresh();renderOrders();closeOv('cartOv');e.target.reset();document.getElementById('slotFld').style.display='none';
+ showConfirm(o);
+});
+function recap(o){return `🍕 Nouvelle commande ${o.id}\n👤 ${o.name} · ${o.tel}\n⏱ Retrait : ${o.when}\n`+o.items.map(i=>`• ${i.q}× ${i.n}${i.opt?' ('+i.opt+')':''}`).join('\n')+`\n💶 Total : ${€(o.total)} — paiement au comptoir`+(o.rq?`\n📝 ${o.rq}`:'')}
+function showConfirm(o){
+ document.getElementById('okBody').innerHTML=`
+ <div class="hd"><h3>Commande envoyée ✅</h3><button class="close" onclick="closeOv('okOv')">×</button></div>
+ <div class="okbox"><div style="color:var(--mut);font-size:.88rem">Votre numéro de commande</div><div class="num">${o.id}</div><div style="font-size:.9rem">Retrait : <b>${esc(o.when)}</b><br>5 Place du Souvenir, Cestas · ${€(o.total)} au comptoir</div></div>
+ <div class="mgr"><div class="t">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+  <div class="notif"><div class="top"><b>● WhatsApp Pro</b> · Jiovanni Pizzeria · à l'instant</div><div class="bubble">${esc(recap(o))}</div></div>
+  <div class="acts"><button class="btn btn-green btn-sm" id="cf1" onclick="mgrConfirm(${o.seq})">✅ Confirmer en 1 clic</button><button class="btn btn-sm" style="background:#2a3942;color:#e9edef" onclick="closeOv('okOv');goKitchen()">📟 Écran cuisine</button></div>
+  <div class="conn">Copie aussi envoyée par email à boujuvincent.pro@gmail.com · Connectable à votre WhatsApp pro en 2 min.</div>
+ </div>`;
+ document.getElementById('okOv').classList.add('open');
+}
+function mgrConfirm(seq){
+ setStatus(seq,'prep');const b=document.getElementById('cf1');
+ if(b){b.textContent='✔ Confirmée — client prévenu (prête dans 15 min)';b.classList.add('done');b.disabled=true}
+ toast('📲 Le client reçoit : « Commande confirmée, prête dans 15 min »');
+}
+function setStatus(seq,s){const o=orders.find(x=>x.seq===seq);if(!o)return;o.status=s;save(orders);renderOrders()}
+function waRecap(seq){
+ const o=orders.find(x=>x.seq===seq);if(!o)return;
+ let d=o.tel.replace(/\D/g,'');if(/^0[67]\d{8}$/.test(d))d='33'+d.slice(1);else if(!/^33[67]\d{8}$/.test(d))d='';
+ const msg=`Bonjour ${o.name}, ici Jiovanni Pizzeria 🍕\nVotre commande ${o.id} `+(o.status==='ready'?'est PRÊTE ✅ Vous pouvez venir la récupérer au 5 Place du Souvenir, Cestas.':'est bien reçue, retrait : '+o.when+'.')+`\nTotal : ${€(o.total)} à régler au comptoir.`;
+ window.open('https://wa.me/'+d+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+const ST={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderOrders(){
+ const c=s=>orders.filter(o=>o.status===s).length;
+ document.getElementById('sW').textContent=c('wait');document.getElementById('sP').textContent=c('prep');document.getElementById('sR').textContent=c('ready');
+ document.getElementById('kCount').textContent=c('wait')+c('prep');
+ document.getElementById('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status==='prep'?'prep':o.status==='ready'?'ready':''}">
+  <div class="oh"><b>${o.id}</b><span class="st">${ST[o.status]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · <a href="tel:${esc(o.tel.replace(/[^0-9+]/g,''))}">${esc(o.tel)}</a> · reçue à ${o.at}</div>
+  <div class="meta">⏱ Retrait : <b style="color:var(--ink)">${esc(o.when)}</b></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}${i.opt?' <small style="color:var(--mut)">('+esc(i.opt)+')</small>':''}</li>`).join('')}</ul>
+  ${o.rq?`<div class="meta" style="background:#fff8ec;padding:6px 9px;border-radius:8px">📝 ${esc(o.rq)}</div>`:''}
+  <div class="meta" style="margin-top:6px"><b style="color:var(--ink)">Total ${€(o.total)}</b> · paiement au comptoir</div>
+  <div class="ab">
+   ${o.status==='wait'?`<button class="btn btn-sm btn-ghost" onclick="setStatus(${o.seq},'prep');toast('Commande acceptée — prête dans 15 min')">✅ Accepter 15 min</button>`:''}
+   ${o.status!=='ready'?`<button class="btn btn-sm btn-red" onclick="setStatus(${o.seq},'ready');toast('🔥 ${o.id} prête !')">🔥 Prête</button>`:''}
+   <button class="btn btn-sm btn-green" onclick="waRecap(${o.seq})">📲 Récap WhatsApp</button>
+  </div></div>`).join(''):'<div class="empty">Aucune commande pour l\'instant.<br>Passez une commande test depuis la carte ⬆️ : elle apparaîtra ici en direct.</div>';
+}
+function goKitchen(){document.getElementById('cuisine').scrollIntoView({behavior:'smooth',block:'start'})}
+function resetDemo(){if(confirm('Vider les commandes de démo ?')){orders=[];save(orders);renderOrders()}}
+window.addEventListener('storage',e=>{if(e.key===LS){orders=load();renderOrders();toast('🔔 Nouvelle commande reçue !')}});
+
+/* assistant */
+const FAQ=[
+ ['🕐 Horaires & adresse ?','Nous sommes au <b>5 Place du Souvenir, 33610 Cestas</b>. Ouvert du lundi au samedi 11h–14h et 18h–22h, le dimanche 18h–22h. Livraison gratuite le soir sur Cestas & Canéjan.'],
+ ['🍕 Carte & allergènes ?','Plus de 40 pizzas, tacos maison, burgers, pâtes et sandwichs. Pour une allergie (gluten, lactose, fruits à coque…), indiquez-la dans la <b>remarque</b> de commande : le pizzaiolo l\'adapte ou vous rappelle.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », comptez <b>15 à 20 min</b>. Vous pouvez aussi choisir un créneau précis. Paiement au comptoir, sans attente.'],
+ ['📞 Parler au gérant','Bien sûr ! Appelez le <a href="tel:+33556215293"><b>05 56 21 52 93</b></a> ou écrivez à <a href="mailto:boujuvincent.pro@gmail.com">boujuvincent.pro@gmail.com</a>.']
+];
+document.getElementById('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const bb=document.getElementById('bb');bb.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[i][0]}</div>`);setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+function toggleBot(){document.getElementById('bot').classList.toggle('open')}
+
+renderCats();renderMenu();refresh();renderOrders();
 </script>
-
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(jiovanni-pizzeria-a150)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
-</div>
 </body>
 </html>
