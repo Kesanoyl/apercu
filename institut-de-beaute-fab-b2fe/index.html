@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut de Beauté Fabienne — Le Grau-du-Roi | Prise de RDV en ligne</title>
+<meta name="description" content="Institut de Beauté Fabienne, 22 Rue Mireille, Le Grau-du-Roi. Réservez vos soins en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#c98b8b;--rose-d:#a86868;--nude:#f7efe9;--cream:#fffaf6;--ink:#2e2426;--mute:#7a6a6c;--gold:#b89a6a;--ok:#2f9e6a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:#fff;font-size:13px;padding:10px 44px 10px 14px;position:relative;text-align:center}
+#topbar b{color:#f3c9c9}
+#topbar .tb-actions{margin-top:6px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#topbar .tb-btn{background:var(--rose);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none}
+#topbar .tb-link{color:#ddd;font-size:12px;align-self:center}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:#fff;font-size:22px;line-height:1;padding:4px 8px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee2da}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .t1{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;line-height:1}
+.brand .t2{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rose);color:#fff;padding:12px 20px;border-radius:40px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--rose-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #e5d6cc}
+.btn.sm{padding:8px 14px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:44px 0 36px;background:linear-gradient(160deg,#f7e6e0,#fffaf6 60%)}
+.hero-grid{display:grid;gap:26px}
+.hero h1{font-size:40px}
+.hero h1 em{color:var(--rose-d);font-style:italic}
+.hero p.lead{color:var(--mute);margin:12px 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{background:#fff;border:1px solid #eedcd3;border-radius:20px;padding:6px 12px;font-size:13px}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#ecd8d0;box-shadow:0 20px 40px -20px rgba(120,60,60,.4)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:48px 0}
+.sec-t{font-size:32px;text-align:center}
+.sec-s{text-align:center;color:var(--mute);margin:6px auto 26px;max-width:560px}
+/* booking */
+#rdv{background:#fff}
+.booking{display:grid;gap:22px}
+.card{background:var(--cream);border:1px solid #efe1d8;border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:4px;background:#eadad1}
+.steps span.on{background:var(--rose)}
+.step h3{font-size:24px;margin-bottom:4px}
+.step .hint{color:var(--mute);font-size:14px;margin-bottom:14px}
+.step{display:none}.step.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px;font-weight:600}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #eadbd2;border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:.15s}
+.svc:hover,.svc.sel{border-color:var(--rose);background:#fdf3f1}
+.svc small{display:block;color:var(--mute);font-size:12px}
+.svc b{color:var(--rose-d);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#fff;border:1.5px solid #eadbd2;border-radius:10px;padding:8px 2px;text-align:center;font-size:12px}
+.day b{display:block;font-size:17px}
+.day.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.slot{background:#fff;border:1.5px solid #eadbd2;border-radius:10px;padding:10px 0;font-weight:600;font-size:14px}
+.slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid #e3d3c9;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mute)}
+.check input{width:auto;margin-top:3px}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:6px;border-left:4px solid var(--rose)}
+.err{color:#c0392b;font-size:13px;margin-top:8px;min-height:18px}
+.done{text-align:center;padding:10px 0}
+.done .ic{font-size:44px}
+/* gérant */
+#gerant{display:none}
+#gerant.on{display:block;animation:f .4s}
+.g-title{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--rose-d);font-weight:700;margin-bottom:10px}
+.phone{background:#0b141a;border-radius:24px;padding:14px;color:#e9edef;max-width:380px;margin:0 auto}
+.wa-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #222d34;margin-bottom:10px;font-size:14px}
+.wa-h .av{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:700;color:#0b141a}
+.bub{background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;margin:0 0 10px auto;max-width:94%;white-space:pre-line}
+.bub.in{background:#202c33;border-radius:10px 10px 10px 2px;margin:0 auto 10px 0}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#9fb3ba;margin-top:4px}
+.g-btn{width:100%;background:#25d366;color:#0b141a;font-weight:700;padding:12px;border-radius:12px;margin-top:4px}
+.g-btn.ok{background:#e9edef;color:#2f9e6a}
+.g-note{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+.placeholder{border:2px dashed #e6d2c8;border-radius:var(--r);padding:28px 18px;text-align:center;color:var(--mute);font-size:14px}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal div{border-radius:14px;overflow:hidden;aspect-ratio:1;background:#ecd8d0}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* roi */
+.roi{display:grid;gap:14px}
+.roi .card{background:#fff;text-align:left}
+.roi .n{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--rose-d);font-weight:700}
+.roi h3{font-size:21px;margin:2px 0 6px}
+.roi p{color:var(--mute);font-size:14px}
+/* contact */
+#contact{background:var(--ink);color:#f4ebe6}
+#contact .sec-s{color:#c9b8b2}
+.ct{display:grid;gap:12px}
+.ct a,.ct div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border-radius:14px;padding:14px;text-decoration:none;font-size:15px}
+.ct .i{font-size:22px}
+footer{background:#221a1c;color:#a99893;text-align:center;font-size:12px;padding:18px}
+/* widget */
+#chatBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;padding:13px 18px;border-radius:40px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#chat{position:fixed;right:14px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.on{display:block;animation:f .25s}
+.ch-h{background:var(--rose);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.ch-h button{background:none;color:#fff;font-size:20px}
+.ch-b{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.msg{background:var(--nude);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.msg.me{background:var(--ink);color:#fff;margin-left:30px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{background:#fff;border:1px solid var(--rose);color:var(--rose-d);border-radius:20px;padding:6px 10px;font-size:12.5px}
+@media(min-width:820px){
+ .hero-grid{grid-template-columns:1.1fr 1fr;align-items:center}
+ .hero h1{font-size:54px}
+ .booking{grid-template-columns:1.15fr 1fr;align-items:start}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ .ct{grid-template-columns:repeat(3,1fr)}
+ #topbar{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Institut de Beauté Fabienne</b> — ✓ Prise de RDV 24h/24 même hors ouverture • ✓ Moins d’appels manqués et de lapins • ✓ Fiche complète reçue en 1 clic côté gérant
+  <div class="tb-actions"><a href="#rdv" class="tb-btn">Tester la prise de RDV ↓</a><a class="tb-link" href="mailto:yliesmess@gmail.com?subject=Démo%20Institut%20de%20Beauté%20Fabienne">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="nav">
+  <a href="#" class="brand" aria-label="Institut de Beauté Fabienne">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a3a0"/><stop offset="1" stop-color="#a86868"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="30" fill="url(#lg)"/>
+      <circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+      <path d="M32 13c3 4 3 8 0 12-3-4-3-8 0-12z M32 25c4-3 8-3 11 0-4 3-8 3-11 0z M32 25c-4-3-8-3-11 0 4 3 8 3 11 0z" fill="#fff" opacity=".9"/>
+      <text x="32" y="50" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700" fill="#fff">F</text>
+    </svg>
+    <span><span class="t1">Fabienne</span><br><span class="t2">Institut de Beauté</span></span>
+  </a>
+  <a href="#rdv" class="btn sm">Prendre RDV</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="pill" style="display:inline-block;margin-bottom:12px">📍 Le Grau-du-Roi · près de Nîmes</div>
+    <h1>Votre moment de beauté,<br><em>réservé en 30 secondes.</em></h1>
+    <p class="lead">Soins du visage, épilations, beauté des mains et des pieds, maquillage… Choisissez votre soin et votre créneau en ligne, à toute heure — même le soir et le dimanche.</p>
+    <div class="pills"><span class="pill">🕐 Réservation 24h/24</span><span class="pill">📲 Confirmation WhatsApp</span><span class="pill">🔔 Rappel la veille</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="#rdv" class="btn">📅 Réserver mon soin</a>
+      <a href="https://wa.me/33756150046?text=Bonjour%20Fabienne%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn ghost">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=75" alt="Soin du visage en institut" onerror="this.style.display='none'"></div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 class="sec-t">Réservez votre soin en ligne</h2>
+  <p class="sec-s">Testez le parcours complet comme une cliente : prestation → date → créneau → coordonnées. À droite, voyez ce que l’institut reçoit instantanément.</p>
+  <div class="booking">
+    <div class="card">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <div class="step on" data-s="1">
+        <h3>1. Choisissez votre soin</h3>
+        <p class="hint">Prestations et tarifs indicatifs pour la démo — remplacés par votre vraie carte.</p>
+        <div id="svcList"></div>
+      </div>
+
+      <div class="step" data-s="2">
+        <h3>2. Date & créneau</h3>
+        <p class="hint" id="svcHint"></p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div class="step" data-s="3">
+        <h3>3. Vos coordonnées</h3>
+        <div class="recap" id="recap"></div>
+        <label for="fn">Prénom & nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Julie Martin">
+        <label for="ft">Téléphone mobile *</label><input id="ft" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <label for="fm">Note (facultatif)</label><textarea id="fm" rows="2" placeholder="Première visite, allergie, préférence…"></textarea>
+        <label class="check"><input type="checkbox" id="fr" checked> Recevoir un rappel WhatsApp/SMS la veille du RDV</label>
+      </div>
+
+      <div class="step" data-s="4">
+        <div class="done">
+          <div class="ic">🌸</div>
+          <h3>Demande envoyée !</h3>
+          <p class="hint" id="doneTxt"></p>
+          <button class="btn ghost sm" onclick="resetB()">Nouvelle réservation</button>
+        </div>
+      </div>
+
+      <div class="err" id="err"></div>
+      <div class="nav-btns" id="navB">
+        <button class="btn ghost sm" id="bPrev" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+        <button class="btn sm" id="bNext" onclick="go(1)">Continuer →</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="placeholder" id="gPh">👀 <b>Aperçu côté gérant</b><br>Terminez une réservation de test : la notification que reçoit l’institut s’affichera ici en direct.</div>
+      <div id="gerant">
+        <div class="g-title">Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <div class="phone">
+          <div class="wa-h"><div class="av">F</div><div><b>Réservations · Institut Fabienne</b><br><span style="font-size:11px;color:#9fb3ba">Notification automatique</span></div></div>
+          <div class="bub in" id="gMsg"></div>
+          <div class="bub" id="gRem" style="opacity:.75"></div>
+          <button class="g-btn" id="gBtn" onclick="confirmG()">✅ Confirmer en 1 clic</button>
+        </div>
+        <p class="g-note">En 1 clic, la cliente reçoit sa confirmation WhatsApp et le créneau est bloqué dans votre agenda. Copie également envoyée par email.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2 class="sec-t">Un institut où l’on prend soin de vous</h2>
+  <p class="sec-s">22 Rue Mireille, au cœur du Grau-du-Roi.</p>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=70" alt="Beauté des mains" loading="lazy" onerror="this.style.display='none'"></div>
+    <div><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=70" alt="Soin relaxant" loading="lazy" onerror="this.style.display='none'"></div>
+    <div><img src="https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?auto=format&fit=crop&w=600&q=70" alt="Produits de soin" loading="lazy" onerror="this.style.display='none'"></div>
+  </div>
+</div></section>
+
+<section style="background:var(--nude)"><div class="wrap">
+  <h2 class="sec-t">Ce que ça change concrètement pour Institut de Beauté Fabienne</h2>
+  <p class="sec-s">Moins de téléphone pendant les soins, plus de créneaux remplis.</p>
+  <div class="roi">
+    <div class="card"><div class="n">⏱ 3-5 h</div><h3>gagnées chaque semaine</h3><p>Plus besoin de décrocher en plein soin : la cliente choisit seule son créneau, vous recevez une fiche complète (soin, durée, prix, téléphone) prête à confirmer.</p></div>
+    <div class="card"><div class="n">🌙 24/7</div><h3>clientes captées le soir & le week-end</h3><p>Une grande partie des réservations beauté se fait après 19 h ou le dimanche. Ces demandes ne tombent plus sur un répondeur — et le rappel J-1 réduit fortement les lapins.</p></div>
+    <div class="card"><div class="n">0 %</div><h3>d’abonnement, zéro commission</h3><p>Pas de plateforme qui prélève sur chaque RDV ni de frais mensuels imposés : le site et l’outil vous appartiennent, vos clientes restent les vôtres.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="sec-t">Nous contacter</h2>
+  <p class="sec-s">Institut de Beauté Fabienne — Le Grau-du-Roi</p>
+  <div class="ct">
+    <a href="https://wa.me/33756150046?text=Bonjour%20Fabienne%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener"><span class="i">💬</span><span><b>WhatsApp / Appel</b><br>+33 7 56 15 00 46</span></a>
+    <a href="mailto:fabienne.institut.grauduroi@gmail.com"><span class="i">✉️</span><span><b>Email</b><br>fabienne.institut.grauduroi@gmail.com</span></a>
+    <a href="https://www.openstreetmap.org/node/8755575151" target="_blank" rel="noopener"><span class="i">📍</span><span><b>Adresse</b><br>22 Rue Mireille, 30240 Le Grau-du-Roi</span></a>
+  </div>
+  <p style="text-align:center;margin-top:18px"><a class="btn" href="tel:+33756150046">📞 Appeler l’institut</a></p>
+</div></section>
+
+<footer>© Institut de Beauté Fabienne · 22 Rue Mireille, 30240 Le Grau-du-Roi · Maquette de démonstration personnalisée</footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="ch-h">💬 Assistant Institut Fabienne <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="ch-b" id="chB"><div class="msg">Bonjour 🌸 Je réponds à toute heure. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">💅 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter Fabienne</button>
+  </div>
+</div>
+
+<script>
+const SV=[
+ {c:'Visage',n:'Soin visage hydratant',d:60,p:55},
+ {c:'Visage',n:'Soin éclat express',d:30,p:35},
+ {c:'Épilations',n:'Épilation sourcils',d:15,p:12},
+ {c:'Épilations',n:'Demi-jambes',d:20,p:20},
+ {c:'Épilations',n:'Maillot + aisselles',d:30,p:30},
+ {c:'Mains & pieds',n:'Pose vernis semi-permanent',d:45,p:35},
+ {c:'Mains & pieds',n:'Beauté des pieds',d:45,p:38},
+ {c:'Regard & maquillage',n:'Teinture cils',d:20,p:18},
+ {c:'Regard & maquillage',n:'Maquillage événement',d:45,p:45}
+];
+const B={s:1,svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const JRS=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function fmtD(d){return JRS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]}
+function renderSvc(){let h='',cat='';SV.forEach((s,i)=>{if(s.c!==cat){cat=s.c;h+=`<div class="cat">${cat}</div>`}h+=`<button class="svc${B.svc===i?' sel':''}" onclick="pickSvc(${i})"><span>${s.n}<small>⏱ ${s.d} min</small></span><b>${s.p} €</b></button>`});$('svcList').innerHTML=h}
+function pickSvc(i){B.svc=i;renderSvc();setTimeout(()=>go(1),180)}
+function renderDays(){const t=new Date();let h='';for(let k=0;k<14&&h.split('class="day').length<=7;k++){const d=new Date(t);d.setDate(t.getDate()+k);const closed=d.getDay()===0||d.getDay()===1;const key=d.toDateString();h+=`<button class="day${B.day===key?' sel':''}" ${closed?'disabled title="Fermé"':''} onclick="pickDay('${key}')">${JRS[d.getDay()]}<b>${d.getDate()}</b></button>`}$('days').innerHTML=h}
+function hash(s){let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))%997;return x}
+function renderSlots(){if(!B.day){$('slots').innerHTML='<p class="hint" style="grid-column:1/-1;margin:0">Sélectionnez un jour ci-dessus.</p>';return}const all=['09:00','09:30','10:30','11:30','14:00','15:00','16:00','17:30'];const hs=hash(B.day);let h='';all.forEach((t,i)=>{const taken=(hs+i*7)%5===0;h+=`<button class="slot${B.slot===t?' sel':''}" ${taken?'disabled title="Déjà réservé"':''} onclick="pickSlot('${t}')">${t}</button>`});$('slots').innerHTML=h}
+function pickDay(k){B.day=k;B.slot=null;renderDays();renderSlots();$('err').textContent=''}
+function pickSlot(t){B.slot=t;renderSlots();$('err').textContent='';setTimeout(()=>go(1),200)}
+function show(){document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.s===B.s));document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<B.s));$('bPrev').style.visibility=B.s>1&&B.s<4?'visible':'hidden';$('navB').style.display=B.s===4?'none':'flex';$('bNext').textContent=B.s===3?'Confirmer ma demande ✓':'Continuer →';
+ if(B.s===2){const s=SV[B.svc];$('svcHint').textContent=`${s.n} · ${s.d} min · ${s.p} € — choisissez un jour puis un horaire disponible.`;renderDays();renderSlots()}
+ if(B.s===3){const s=SV[B.svc];$('recap').innerHTML=`<b>${s.n}</b> — ${s.p} €<br>📅 ${fmtD(new Date(B.day))} à ${B.slot} · ⏱ ${s.d} min`}}
+function go(n){$('err').textContent='';if(n>0){if(B.s===1&&B.svc===null)return $('err').textContent='Choisissez une prestation.';if(B.s===2&&(!B.day||!B.slot))return $('err').textContent='Choisissez un jour et un créneau.';if(B.s===3)return submit()}B.s=Math.max(1,Math.min(4,B.s+n));show()}
+function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function submit(){const n=$('fn').value.trim(),t=$('ft').value.trim();if(n.length<2)return $('err').textContent='Indiquez votre nom.';if(t.replace(/\D/g,'').length<10)return $('err').textContent='Indiquez un numéro de mobile valide.';
+ const s=SV[B.svc],d=new Date(B.day),note=$('fm').value.trim(),now=new Date(),hm=now.toTimeString().slice(0,5);
+ const veille=new Date(d);veille.setDate(d.getDate()-1);
+ $('gMsg').innerHTML=`🔔 <b>Nouvelle réservation en ligne</b>\n👤 ${esc(n)}\n📞 ${esc(t)}\n💆 ${s.n}\n📅 ${fmtD(d)} à ${B.slot}\n⏱ ${s.d} min · 💶 ${s.p} €${note?'\n📝 '+esc(note):''}\n🌐 Reçue à ${hm} via votre site<span class="tm">${hm}</span>`;
+ $('gRem').innerHTML=$('fr').checked?`⏰ <b>Rappel auto programmé (J-1)</b>\nEnvoi le ${fmtD(veille)} à 18:00 à ${esc(n.split(' ')[0])} :\n« Bonjour ${esc(n.split(' ')[0])} 🌸 petit rappel : votre ${s.n.toLowerCase()} demain à ${B.slot} à l’Institut Fabienne, 22 Rue Mireille. Répondez 1 pour confirmer, 2 pour décaler. »<span class="tm">programmé ✓</span>`:`ℹ️ La cliente a refusé le rappel automatique.<span class="tm">${hm}</span>`;
+ const gb=$('gBtn');gb.className='g-btn';gb.textContent='✅ Confirmer en 1 clic';gb.disabled=false;
+ $('gPh').style.display='none';$('gerant').classList.add('on');
+ $('doneTxt').innerHTML=`Merci ${esc(n.split(' ')[0])} ! Votre demande pour <b>${s.n}</b> le <b>${fmtD(d)} à ${B.slot}</b> est transmise à l’institut. Vous recevrez la confirmation par WhatsApp/SMS.`;
+ B.s=4;show();if(innerWidth<820)setTimeout(()=>$('gerant').scrollIntoView({behavior:'smooth',block:'start'}),350)}
+function confirmG(){const b=$('gBtn');b.className='g-btn ok';b.textContent='✔ RDV confirmé · cliente prévenue par WhatsApp · agenda bloqué';b.disabled=true}
+function resetB(){Object.assign(B,{s:1,svc:null,day:null,slot:null});['fn','ft','fm'].forEach(i=>$(i).value='');renderSvc();show()}
+renderSvc();show();
+const A=[
+ ()=>'Quelques exemples de notre carte :<br>• Soin visage hydratant — 60 min · 55 €<br>• Vernis semi-permanent — 45 min · 35 €<br>• Épilation sourcils — 15 min · 12 €<br><small>(tarifs de démo, remplacés par la vraie carte)</small>',
+ ()=>'📍 22 Rue Mireille, 30240 Le Grau-du-Roi.<br>Les horaires d’ouverture seront affichés ici. La réservation en ligne, elle, reste ouverte 24h/24 ✨',
+ ()=>{setTimeout(()=>{toggleChat();location.hash='';document.getElementById('rdv').scrollIntoView({behavior:'smooth'})},900);return 'Je vous emmène au module de réservation 📅 — 30 secondes suffisent !'},
+ ()=>'Vous pouvez joindre Fabienne directement :<br>💬 <a href="https://wa.me/33756150046" target="_blank" rel="noopener"><b>WhatsApp +33 7 56 15 00 46</b></a><br>✉️ <a href="mailto:fabienne.institut.grauduroi@gmail.com">fabienne.institut.grauduroi@gmail.com</a>'
+];
+const Q=['Tarifs & durées ?','Horaires & adresse ?','Je veux prendre RDV','Contacter Fabienne'];
+function toggleChat(){$('chat').classList.toggle('on')}
+function ask(i){const b=$('chB');b.insertAdjacentHTML('beforeend',`<div class="msg me">${Q[i]}</div>`);setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${A[i]()}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+</script>
+</body>
+</html>
