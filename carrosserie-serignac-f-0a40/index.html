@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie Sérignac Fondeyre — Carrosserie & peinture à Toulouse</title>
+<meta name="description" content="Carrosserie Sérignac Fondeyre, 34 Avenue de Fondeyre 31200 Toulouse. Réparation carrosserie, débosselage, peinture. Estimation de devis express en ligne.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#2a313c;--txt:#e8ecf1;--mut:#9aa4b2;--acc:#e63946;--acc2:#ff6b35;--ok:#22c55e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#1f2937,#111827);border-bottom:1px solid var(--line);font-size:13px;color:#cbd5e1;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chip{background:#ffffff12;border:1px solid #ffffff1f;border-radius:20px;padding:2px 9px;font-size:12px}
+#promo .go{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:5px 11px;font-weight:600;cursor:pointer;text-decoration:none;font-size:12px}
+#promo .rep{font-size:12px;color:var(--mut);text-decoration:underline}
+#promo .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#cbd5e1;font-size:20px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#0d1117ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .n1{font-weight:800;letter-spacing:.5px;font-size:15px;line-height:1.1}
+.brand .n2{font-size:11px;color:var(--acc2);letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn-red{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 20px #e6394640}
+.btn-ghost{background:#ffffff10;border:1px solid var(--line);color:#fff}
+.hcall{padding:9px 13px;font-size:14px}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:480px;display:flex;align-items:center;background:radial-gradient(ellipse at 70% 30%,#3b1219 0%,#0d1117 60%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d111766,#0d1117 95%)}
+.hero .wrap{position:relative;z-index:2;padding-top:50px;padding-bottom:50px}
+.tag{display:inline-block;background:#e639462a;color:#ff9aa2;border:1px solid #e6394660;border-radius:20px;padding:4px 12px;font-size:13px;margin-bottom:14px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;font-weight:800;max-width:700px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#cbd5e1;font-size:17px;max-width:560px;margin:14px 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.addr{margin-top:18px;color:var(--mut);font-size:14px}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(24px,5vw,34px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:14px}
+/* calculateur */
+#devis{background:#0a0e14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr}}
+.step{margin-bottom:18px}
+.step label.t{display:block;font-weight:700;margin-bottom:8px;font-size:14px}
+.step label.t i{font-style:normal;color:var(--acc2);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.opts.o3{grid-template-columns:repeat(3,1fr)}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 10px;font-size:14px;cursor:pointer;text-align:center;height:100%}
+.opt span small{display:block;color:var(--mut);font-size:11px}
+.opt input:checked+span{border-color:var(--acc);background:#e639461a}
+input[type=text],input[type=tel],select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer}
+.qty output{font-size:20px;font-weight:800;min-width:30px;text-align:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:#cbd5e1;margin-top:8px}
+.result{position:sticky;top:76px;align-self:start}
+.price{background:linear-gradient(135deg,#1c2230,#161b22);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.price .lbl{color:var(--mut);font-size:13px}
+.price .val{font-size:38px;font-weight:900;margin:4px 0;background:linear-gradient(90deg,#fff,#ffb4a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .det{font-size:13px;color:var(--mut)}
+.price .delay{margin-top:10px;display:inline-block;background:#22c55e1f;color:#86efac;border-radius:20px;padding:3px 10px;font-size:12px}
+.note{font-size:11px;color:#6b7280;margin-top:10px}
+#send{width:100%;margin-top:14px;font-size:16px;padding:15px}
+.err{color:#fca5a5;font-size:13px;margin-top:6px;display:none}
+/* gérant */
+#gerant{display:none;margin-top:18px;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gh{font-weight:800;font-size:15px;margin-bottom:4px;color:#fde68a}
+.gs{font-size:12px;color:var(--mut);margin-bottom:10px}
+.phone{background:#0b141a;border:1px solid #233138;border-radius:18px;padding:12px;max-width:420px}
+.phone .top{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #233138;margin-bottom:10px;font-size:13px}
+.phone .top .av{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:800;color:#0b141a}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:11px 12px;font-size:13.5px;line-height:1.55}
+.bubble b{color:#fff}
+.bubble .hot{display:inline-block;background:#e63946;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:4px}
+.bubble .tm{text-align:right;font-size:10px;color:#9fd5c8;margin-top:4px}
+.mail{margin-top:10px;background:#fff;color:#111;border-radius:10px;padding:10px 12px;font-size:12.5px}
+.mail .h{color:#555;font-size:11px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts .btn{padding:10px 14px;font-size:14px}
+#conf.ok{background:var(--ok);box-shadow:none}
+.conn{font-size:12px;color:#86efac;margin-top:8px}
+/* zone */
+.zone{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+@media(min-width:760px){.zone{grid-template-columns:1fr 1fr}}
+.zone iframe{width:100%;height:260px;border:0;border-radius:14px;filter:grayscale(.4) invert(.9) hue-rotate(180deg)}
+ul.g{list-style:none}
+ul.g li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:#cbd5e1}
+ul.g li::before{content:"✓ ";color:var(--ok);font-weight:800}
+/* roi */
+.roi .card{border-top:3px solid var(--acc)}
+.roi .big{font-size:28px;font-weight:900;color:#fff;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer .f{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){footer .f{grid-template-columns:1.2fr 1fr 1fr}}
+footer a{text-decoration:none;color:#fff}
+/* barre mobile */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#0d1117f2;border-top:1px solid var(--line)}
+.bar .btn{padding:13px 8px;font-size:15px}
+@media(min-width:900px){.bar{left:auto;right:18px;bottom:18px;width:380px;border-radius:14px;border:1px solid var(--line)}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Carrosserie Sérignac Fondeyre</b> —</span>
+    <span class="chips"><span class="chip">✓ Devis déjà qualifiés avant de rappeler</span><span class="chip">✓ Gain de temps énorme au téléphone à l'atelier</span><span class="chip">✓ Clients locaux captés 24h/24 sur mobile</span></span>
+    <a href="#devis" class="go">Tester le devis express ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20site%20Carrosserie%20S%C3%A9rignac%20Fondeyre" class="rep">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Carrosserie Sérignac Fondeyre">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#ff6b35"/></linearGradient></defs>
+        <path d="M32 3 L58 14 V32 C58 47 46 57 32 61 C18 57 6 47 6 32 V14 Z" fill="#161b22" stroke="url(#lg)" stroke-width="3"/>
+        <path d="M14 38 C16 31 20 28 26 27 L31 22 H41 L46 27 C50 28 52 31 52 35 V38 Z" fill="url(#lg)"/>
+        <circle cx="22" cy="39" r="4" fill="#0d1117" stroke="#fff" stroke-width="2"/>
+        <circle cx="44" cy="39" r="4" fill="#0d1117" stroke="#fff" stroke-width="2"/>
+        <text x="32" y="53" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="10" fill="#fff" letter-spacing="1">SF</text>
+      </svg>
+      <span><span class="n1">SÉRIGNAC FONDEYRE</span><br><span class="n2">Carrosserie · Toulouse</span></span>
+    </a>
+    <a href="tel:+33561473939" class="btn btn-red hcall">📞 <span>05 61 47 39 39</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Fondeyre · Toulouse Nord (31200)</span>
+    <h1>Votre carrosserie remise à neuf, <span>sans perdre de temps.</span></h1>
+    <p>Rayure, bosse, pare-chocs, peinture : obtenez une estimation en 30 secondes, puis la Carrosserie Sérignac Fondeyre vous rappelle avec un devis précis.</p>
+    <div class="ctas">
+      <a href="#devis" class="btn btn-red">⚡ Estimer ma réparation</a>
+      <a href="tel:+33561473939" class="btn btn-ghost">📞 Appeler l'atelier</a>
+    </div>
+    <div class="addr">34 Avenue de Fondeyre, 31200 Toulouse · <a href="mailto:fondeyre@serignac.fr">fondeyre@serignac.fr</a></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Carrosserie et peinture pour particuliers et professionnels.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">🔨</div><h3>Débosselage & redressage</h3><p>Bosses, chocs de parking, impacts de grêle : remise en forme des éléments.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Peinture & retouches</h3><p>Rayures, éclats, raccords de teinte sur un ou plusieurs éléments.</p></div>
+      <div class="card"><div class="ic">🚗</div><h3>Remplacement d'éléments</h3><p>Pare-chocs, ailes, portières, rétroviseurs après sinistre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express en 30 secondes</h2>
+    <p class="sub">Indiquez votre besoin : vous obtenez une fourchette indicative, l'atelier reçoit votre demande complète.</p>
+    <div class="calc">
+      <form id="f" onsubmit="return envoyer(event)">
+        <div class="step"><label class="t"><i>1</i>Type d'intervention</label>
+          <div class="opts o3" id="types"></div>
+        </div>
+        <div class="step"><label class="t"><i>2</i>Nombre d'éléments touchés</label>
+          <div class="qty"><button type="button" onclick="q(-1)">−</button><output id="qv">1</output><button type="button" onclick="q(1)">+</button><span style="color:var(--mut);font-size:13px">(portière, aile, capot…)</span></div>
+        </div>
+        <div class="step"><label class="t"><i>3</i>Taille des dégâts</label>
+          <div class="opts o3">
+            <label class="opt"><input type="radio" name="sz" value="1" checked><span>Léger<small>&lt; 10 cm</small></span></label>
+            <label class="opt"><input type="radio" name="sz" value="1.35"><span>Moyen<small>10–30 cm</small></span></label>
+            <label class="opt"><input type="radio" name="sz" value="1.8"><span>Important<small>&gt; 30 cm</small></span></label>
+          </div>
+        </div>
+        <div class="step"><label class="t"><i>4</i>Délai souhaité</label>
+          <div class="opts o3">
+            <label class="opt"><input type="radio" name="ur" value="0" checked><span>Flexible<small>sous 2 semaines</small></span></label>
+            <label class="opt"><input type="radio" name="ur" value="1"><span>Rapide<small>cette semaine</small></span></label>
+            <label class="opt"><input type="radio" name="ur" value="2"><span>🚨 Urgent<small>au plus vite</small></span></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="assur"> Prise en charge par mon assurance (sinistre déclaré)</label>
+        </div>
+        <div class="step"><label class="t"><i>5</i>Vos coordonnées</label>
+          <div class="row2"><input type="text" id="nom" placeholder="Votre prénom" autocomplete="given-name"><input type="tel" id="tel" placeholder="06 12 34 56 78" autocomplete="tel"></div>
+          <input type="text" id="veh" placeholder="Véhicule (ex : Clio 4, 2018)" style="margin-top:8px">
+          <div class="err" id="err">Merci d'indiquer votre prénom et un numéro valide.</div>
+        </div>
+      </form>
+
+      <div class="result">
+        <div class="price">
+          <div class="lbl">Estimation indicative</div>
+          <div class="val" id="pv">—</div>
+          <div class="det" id="pd"></div>
+          <div class="delay" id="pdl"></div>
+          <div class="note">Fourchette donnée à titre indicatif (démo). Le devis définitif est établi par l'atelier après examen du véhicule.</div>
+          <button class="btn btn-red" id="send" form="f" type="submit">📩 Envoyer ma demande à l'atelier</button>
+        </div>
+
+        <div id="gerant">
+          <div class="gh">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+          <div class="gs">Fiche client déjà qualifiée — plus besoin de 10 minutes de questions au téléphone.</div>
+          <div class="phone">
+            <div class="top"><div class="av">SF</div><div><b>Nouvelle demande — Site web</b><br><span style="color:#8aa;font-size:11px">Notification instantanée</span></div></div>
+            <div class="bubble" id="bub"></div>
+            <div class="mail" id="mail"></div>
+            <div class="acts">
+              <button class="btn btn-red" id="conf" type="button" onclick="confirmer()">✅ Confirmer en 1 clic</button>
+              <a class="btn btn-ghost" id="rappel" href="#">📞 Rappeler</a>
+            </div>
+            <div class="conn">🔗 Connectable à votre WhatsApp pro en 2 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Garanties & zone d'intervention</h2>
+    <p class="sub">Un atelier de proximité au nord de Toulouse.</p>
+    <div class="zone">
+      <ul class="g">
+        <li>Estimation en ligne gratuite et sans engagement</li>
+        <li>Rappel avec devis détaillé avant toute intervention</li>
+        <li>Accompagnement pour les dossiers d'assurance</li>
+        <li>Toulouse Fondeyre, Sept Deniers, Minimes, Lalande, Borderouge, Blagnac, Aucamville, Fenouillet</li>
+        <li>Atelier : 34 Avenue de Fondeyre, 31200 Toulouse</li>
+      </ul>
+      <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=1.418%2C43.625%2C1.448%2C43.640&amp;layer=mapnik&amp;marker=43.6325%2C1.433"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Carrosserie Sérignac Fondeyre</h2>
+    <p class="sub">Un site qui travaille pour l'atelier, même quand vous avez les mains dans la peinture.</p>
+    <div class="grid3">
+      <div class="card"><div class="big">⏱ −5 h / sem.</div><h3>Temps gagné au téléphone</h3><p>Type de dégât, taille, véhicule, urgence, assurance : tout arrive déjà renseigné. Vous rappelez seulement pour chiffrer.</p></div>
+      <div class="card"><div class="big">🌙 24h/24</div><h3>Clients captés le soir & le week-end</h3><p>Le conducteur qui cherche « carrosserie Toulouse » sur son mobile à 21h laisse sa demande au lieu d'appeler un concurrent demain.</p></div>
+      <div class="card"><div class="big">0 €</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme intermédiaire : les demandes arrivent directement chez vous, sans frais par contact.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f">
+    <div><b style="color:#fff">Carrosserie Sérignac Fondeyre</b><br>34 Avenue de Fondeyre<br>31200 Toulouse</div>
+    <div>📞 <a href="tel:+33561473939">05 61 47 39 39</a><br>✉️ <a href="mailto:fondeyre@serignac.fr">fondeyre@serignac.fr</a></div>
+    <div><a href="#devis">⚡ Estimer ma réparation</a><br><span style="font-size:12px">© 2026 · Aperçu de démonstration</span></div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="tel:+33561473939" class="btn btn-red">📞 Appel atelier</a>
+  <a href="#devis" class="btn btn-ghost">⚡ Devis express</a>
+</div>
+
+<script>
+const TYPES=[
+ {id:'ray',n:'Rayure / retouche',ic:'✏️',min:90,max:180},
+ {id:'bos',n:'Bosse / débosselage',ic:'🔨',min:120,max:260},
+ {id:'pc',n:'Pare-chocs',ic:'🛡️',min:250,max:550},
+ {id:'pei',n:'Peinture élément',ic:'🎨',min:220,max:420},
+ {id:'gre',n:'Dégâts de grêle',ic:'🌨️',min:350,max:900},
+ {id:'sin',n:'Sinistre / accident',ic:'💥',min:600,max:1800}
+];
+const box=document.getElementById('types');
+TYPES.forEach((t,i)=>{box.insertAdjacentHTML('beforeend',`<label class="opt"><input type="radio" name="ty" value="${t.id}" ${i==1?'checked':''}><span>${t.ic} ${t.n}</span></label>`)});
+let qty=1;
+function q(d){qty=Math.min(8,Math.max(1,qty+d));document.getElementById('qv').textContent=qty;calc()}
+const URG=['Flexible (sous 2 semaines)','Rapide (cette semaine)','URGENT (au plus vite)'];
+const SZ={'1':'Léger (< 10 cm)','1.35':'Moyen (10–30 cm)','1.8':'Important (> 30 cm)'};
+const r=n=>Math.round(n/10)*10;
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+let cur={};
+function calc(){
+  const t=TYPES.find(x=>x.id==val('ty')),s=+val('sz'),u=+val('ur');
+  const f=1+(qty-1)*.75,uf=[1,1.05,1.12][u];
+  const mn=r(t.min*s*f*uf),mx=r(t.max*s*f*uf);
+  cur={t,s,u,mn,mx};
+  document.getElementById('pv').textContent=`${mn} € – ${mx} €`;
+  document.getElementById('pd').textContent=`${t.n} · ${qty} élément${qty>1?'s':''} · ${SZ[val('sz')].split(' ')[0]}`;
+  document.getElementById('pdl').textContent=['Prise en charge planifiée','Créneau cette semaine','Rappel prioritaire'][u];
+}
+document.getElementById('f').addEventListener('change',calc);
+calc();
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function envoyer(e){
+  e.preventDefault();
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.trim(),veh=document.getElementById('veh').value.trim()||'Non précisé';
+  const ok=nom.length>1&&tel.replace(/\D/g,'').length>=9;
+  document.getElementById('err').style.display=ok?'none':'block';
+  if(!ok)return false;
+  calc();
+  const as=document.getElementById('assur').checked;
+  const h=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('bub').innerHTML=`🔔 <b>Nouvelle demande de devis</b>${cur.u==2?'<span class="hot">URGENT</span>':''}<br>
+  👤 <b>${esc(nom)}</b> · 📱 ${esc(tel)}<br>
+  🚗 Véhicule : ${esc(veh)}<br>
+  🔧 ${cur.t.n} · ${qty} élément${qty>1?'s':''}<br>
+  📏 Dégâts : ${SZ[val('sz')]}<br>
+  ⏳ Délai : ${URG[cur.u]}<br>
+  🧾 Assurance : ${as?'Oui, sinistre déclaré':'Non / à préciser'}<br>
+  💶 Estimation affichée au client : <b>${cur.mn} – ${cur.mx} €</b>
+  <div class="tm">${h} ✓✓</div>`;
+  document.getElementById('mail').innerHTML=`<div class="h">À : fondeyre@serignac.fr · ${h}</div><b>Objet : [Devis site] ${esc(nom)} — ${cur.t.n}${cur.u==2?' — URGENT':''}</b><br>Fiche complète + photo du dégât en pièce jointe (option).`;
+  document.getElementById('rappel').href='tel:'+tel.replace(/[^\d+]/g,'');
+  const c=document.getElementById('conf');c.classList.remove('ok');c.textContent='✅ Confirmer en 1 clic';c.disabled=false;
+  const g=document.getElementById('gerant');g.style.display='block';
+  document.getElementById('send').textContent='✔ Demande envoyée — modifier & renvoyer';
+  setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'center'}),80);
+  return false;
+}
+function confirmer(){
+  const c=document.getElementById('conf');
+  c.classList.add('ok');c.disabled=true;
+  c.textContent='✔ Confirmé — SMS envoyé au client';
+}
+</script>
+</body>
+</html>
