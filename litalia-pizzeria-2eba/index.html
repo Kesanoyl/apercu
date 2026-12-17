@@ -2,297 +2,476 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Litalia Pizzeria – Réservation & commande directe | Bordeaux Bastide</title>
-<meta name="description" content="Pizzeria familiale à Bordeaux Bastide, pâte romaine faite maison. Réservez votre table, commandez à emporter ou demandez un devis traiteur en direct.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Litalia Pizzeria Bastide — Click & Collect direct, 0 % commission</title>
+<meta name="description" content="Commandez vos pizzas romaines faites maison chez Litalia Bordeaux Bastide en Click & Collect : retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#af3c2d">
 <style>
-:root{--red:#af3c2d;--red2:#8e2f23;--cream:#f9f5e8;--ink:#2b2420;--muted:#6f655d;--line:#e6dfcc;--green:#25D366;--blue:#2ea3f2}
+:root{--red:#af3c2d;--red2:#8e2f23;--cream:#f9f5e8;--ink:#2a1f1a;--mut:#7a6d64;--blue:#2ea3f2;--grey:#abb8c3;--green:#2f8f4e;--card:#fff;--r:16px;--sh:0 6px 24px rgba(60,30,20,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+/* bandeau */
+#promo{background:var(--ink);color:#f3e9da;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 40px 9px 16px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.09);border-radius:20px;padding:2px 9px;white-space:nowrap}
+#promo a.go{background:var(--red);color:#fff;text-decoration:none;padding:4px 11px;border-radius:20px;font-weight:600}
+#promo a.me{color:#f3c9a8;text-decoration:none}
+#promo .x{position:absolute;right:8px;top:6px;font-size:20px;color:#fff;width:28px;height:28px;border-radius:50%}
+#promo .x:hover{background:rgba(255,255,255,.12)}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(249,245,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eadfca}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img,.brand svg{height:42px;width:auto}
-.brand b{font-family:Georgia,serif;font-size:1.25rem;color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;background:var(--red);color:#fff}
-.btn:hover{background:var(--red2)}
-.btn.sm{padding:8px 14px;font-size:.9rem}
-.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
-.btn.wa{background:var(--green);color:#fff}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{position:relative;color:#fff;background:#3a2a22}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
-.hero .wrap{position:relative;padding:64px 18px 56px}
-.hero h1{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;max-width:640px}
-.hero p{margin:14px 0 22px;max-width:560px;font-size:1.05rem}
-.hero .row{display:flex;flex-wrap:wrap;gap:10px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.badges span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:20px;font-size:.85rem}
-section{padding:48px 0}
-h2{font-family:Georgia,serif;color:var(--red);font-size:1.8rem;margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:24px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
-.card h3 em{font-style:normal;color:var(--red);white-space:nowrap}
-.card p{color:var(--muted);font-size:.93rem;margin-top:4px}
-.note{font-size:.8rem;color:var(--muted);margin-top:12px}
-/* booking */
-#reserver{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.book{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:860px){.book{grid-template-columns:1.4fr 1fr}}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--cream);padding:5px;border-radius:12px;margin-bottom:18px}
-.tabs button{border:0;background:transparent;padding:10px 4px;border-radius:9px;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted)}
-.tabs button.on{background:var(--red);color:#fff}
-.f{margin-bottom:14px}
-.f label,.lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red)}
-.f .err{display:none;color:#c0392b;font-size:.82rem;margin-top:4px}
-.f.bad input,.f.bad select{border-color:#c0392b}.f.bad .err{display:block}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.opt{border:1.5px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-size:.9rem;background:#fff}
-.opt b{display:block}.opt small{color:var(--muted)}
-.opt.on{border-color:var(--red);background:#fbefec}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
-.stepper output{min-width:40px;text-align:center;font-weight:800;font-size:1.2rem}
-.slots{display:flex;flex-wrap:wrap;gap:6px}
-.slots button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-size:.9rem;cursor:pointer}
-.slots button.on{background:var(--red);border-color:var(--red);color:#fff}
-.slots .empty{color:var(--muted);font-size:.9rem}
-.recap{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:78px}
-.recap h3{font-family:Georgia,serif;color:var(--red);margin-bottom:10px}
-.recap dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
-.recap dt{color:var(--muted)}.recap dd{font-weight:600;word-break:break-word}
-.recap .est{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-weight:700}
-.recap .acts{display:grid;gap:8px;margin-top:14px}
-.ok{display:none;margin-top:12px;background:#e8f7ee;border:1px solid #b7e4c7;color:#1e6b3a;padding:12px;border-radius:10px;font-size:.9rem}
-.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-table{width:100%;border-collapse:collapse;font-size:.93rem}
-td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
-.about{display:grid;gap:18px;grid-template-columns:1fr;align-items:center}
-@media(min-width:760px){.about{grid-template-columns:1fr 1fr}}
-.about img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:#e9dfc8}
-footer{background:var(--ink);color:#d9d0c2;padding:28px 0 90px;font-size:.9rem}
-footer a{color:#fff}
-.fab{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:#fff;border-top:1px solid var(--line);z-index:20}
-.fab a{padding:10px 4px;font-size:.85rem}
-@media(min-width:860px){.fab{display:none}footer{padding-bottom:28px}}
+.brand img,.brand svg{height:40px;width:auto;max-width:130px}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:30px;padding:8px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.kbtn .cnt{background:var(--red);border-radius:20px;min-width:22px;padding:0 6px;text-align:center;font-size:12px;line-height:20px}
+.kbtn.pulse{animation:pulse .9s 3}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 6px rgba(175,60,45,.25)}}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--red2)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:54px 16px 46px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,52px);max-width:640px}
+.hero p{max-width:560px;margin:12px 0 22px;font-size:16px;opacity:.95}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--red);font-weight:700;padding:13px 22px;border-radius:40px;text-decoration:none;box-shadow:var(--sh)}
+.cta.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none;margin-left:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{background:rgba(0,0,0,.25);padding:6px 12px;border-radius:20px;font-size:13px}
+/* sections */
+section{padding:44px 0}
+.st{font-size:clamp(24px,5vw,34px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+/* menu */
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cart{position:sticky;top:78px}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:5;padding-top:6px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:8px 15px;border-radius:30px;background:#fff;border:1px solid #e6d9c2;font-size:14px;font-weight:600}
+.cats button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.it{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:12px;box-shadow:0 1px 0 #eadfca;transition:transform .15s}
+.it:active{transform:scale(.99)}
+.it .em{flex:0 0 56px;height:56px;border-radius:12px;background:#fbeee6;display:grid;place-items:center;font-size:28px}
+.it h3{font-family:inherit;font-size:16px}
+.it p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.it .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.it .pr{font-weight:700;color:var(--red)}
+.badge{font-size:11px;background:#fff3d6;color:#8a5a00;border-radius:10px;padding:1px 7px;margin-left:6px;font-weight:600}
+.add{background:var(--red);color:#fff;border-radius:30px;padding:7px 14px;font-size:14px;font-weight:600}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#f6ece4;border-radius:30px}
+.qty button{width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:700;color:var(--red)}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* cart */
+.cart{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.cart h3{font-size:20px;margin-bottom:10px}
+.cl{list-style:none;max-height:260px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eadfca;font-size:14px}
+.cl li .n{flex:1}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:12px 0 4px}
+.save{font-size:12px;color:var(--green);margin-bottom:12px}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e0d3bd;border-radius:10px;font:inherit;font-size:16px;background:#fffdf8}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot label.opt{margin:0;border:1.5px solid #e0d3bd;border-radius:10px;padding:10px;font-weight:600;font-size:13px;text-align:center;cursor:pointer}
+.slot input{display:none}
+.slot input:checked+span{color:var(--red)}
+.slot label.opt:has(input:checked){border-color:var(--red);background:#fdf1ec}
+.pay{font-size:13px;background:#f2f8ee;color:#2b5d34;border-radius:10px;padding:8px 10px;margin-top:10px}
+.big{width:100%;margin-top:14px;background:var(--red);color:#fff;border-radius:12px;padding:14px;font-weight:700;font-size:16px}
+.big:disabled{opacity:.45;cursor:not-allowed}
+/* mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:40;background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(175,60,45,.4)}
+@media(max-width:899px){#bar.show{display:flex}}
+/* manager preview */
+#mgr{display:none;margin-top:18px}
+#mgr.show{display:block;animation:up .4s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ok{background:#eaf6ee;border:1px solid #bfe3ca;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.ok b{font-size:17px}
+.mgr{background:#0f1a14;color:#e9f3ec;border-radius:16px;padding:14px}
+.mgr .ttl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#9ed3b0;margin-bottom:10px}
+.notif{background:#1f2c25;border-radius:12px;padding:12px;font-size:13px;margin-bottom:10px}
+.notif .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:700}
+.notif .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px}
+.notif pre{white-space:pre-wrap;font-family:inherit;color:#cfe3d6}
+.conf{width:100%;background:#25d366;color:#05351a;border-radius:10px;padding:12px;font-weight:800}
+.conf.done{background:#cfe9d8;color:#1d5e33}
+.mgr small{display:block;color:#9ab;margin-top:8px;font-size:12px}
+/* roi */
+.roi{display:grid;gap:14px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 1px 0 #eadfca}
+.roi .k{font-size:30px;font-weight:800;color:var(--red);font-family:Georgia,serif}
+.roi h3{font-family:inherit;font-size:16px;margin:4px 0}
+.roi p{font-size:14px;color:var(--mut)}
+/* about / contact */
+.about{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.about{grid-template-columns:1fr 1fr}}
+.about img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:#eadfca}
+.ct{background:var(--ink);color:#f3e9da;border-radius:var(--r);padding:22px}
+.ct h3{color:#fff;font-size:22px;margin-bottom:10px}
+.ct table{width:100%;font-size:14px;border-collapse:collapse;margin:10px 0}
+.ct td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ct td:last-child{text-align:right}
+.ctb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctb a{background:rgba(255,255,255,.1);padding:9px 14px;border-radius:30px;text-decoration:none;font-size:14px}
+.ctb a.p{background:var(--red);color:#fff}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 16px 10px}
+/* kitchen drawer */
+#kit{position:fixed;inset:0;z-index:60;display:none}
+#kit.open{display:block}
+#kit .ov{position:absolute;inset:0;background:rgba(20,12,8,.55)}
+#kit .pn{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:#141414;color:#eee;display:flex;flex-direction:column;animation:sl .25s}
+@keyframes sl{from{transform:translateX(40px);opacity:.4}}
+#kit .top{padding:16px;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#kit .top h3{font-family:inherit;font-size:18px}
+#kit .top p{font-size:12px;color:#9a9a9a;margin-top:3px}
+#kit .cl2{font-size:24px;width:36px;height:36px;border-radius:50%;background:#262626;color:#fff;flex:0 0 auto}
+.stats{display:flex;gap:8px;padding:10px 16px;font-size:12px;flex-wrap:wrap}
+.stats span{background:#222;border-radius:20px;padding:4px 10px}
+#orders{flex:1;overflow:auto;padding:6px 16px 20px}
+.od{background:#1f1f1f;border-radius:12px;padding:13px;margin-bottom:12px;border-left:5px solid #e0a800}
+.od.prep{border-color:var(--blue)}
+.od.ready{border-color:#25d366;opacity:.85}
+.od .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.od .h b{font-size:17px}
+.stt{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#3b3210;color:#ffd54a}
+.prep .stt{background:#0f2a3c;color:#7cc8ff}
+.ready .stt{background:#0f3320;color:#6fe3a0}
+.od ul{list-style:none;font-size:14px;margin:6px 0}
+.od .meta{font-size:12px;color:#aaa}
+.od .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.od .acts button{background:#2b2b2b;color:#fff;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600}
+.od .acts button.a{background:var(--blue);color:#04263b}
+.od .acts button.r{background:#e8542f}
+.od .acts button.w{background:#25d366;color:#05351a}
+.noo{color:#888;text-align:center;padding:40px 10px;font-size:14px}
+#kit .foot{padding:10px 16px;border-top:1px solid #2a2a2a;font-size:12px;color:#9a9a9a;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#kit .foot button{color:#f88;font-size:12px;text-decoration:underline}
+/* assistant */
+#asb{position:fixed;right:14px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:30px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:var(--sh)}
+#asb .l{display:none}
+@media(min-width:600px){#asb .l{display:inline}}
+#asp{position:fixed;right:14px;bottom:70px;z-index:55;width:min(340px,calc(100% - 28px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:none;overflow:hidden}
+#asp.open{display:block;animation:up .25s}
+#asp .hd{background:var(--red);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#asp .bd{padding:12px;max-height:50vh;overflow:auto;font-size:14px}
+.msg{background:#f6efe6;border-radius:12px 12px 12px 4px;padding:9px 11px;margin-bottom:8px}
+.msg.u{background:var(--red);color:#fff;border-radius:12px 12px 4px 12px;margin-left:30px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{border:1px solid #e6d9c2;border-radius:10px;padding:8px 10px;text-align:left;font-size:13px;background:#fffdf8}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:30px;font-size:14px;z-index:80;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#">
-    <img src="https://www.litalia.fr/wp-content/uploads/2024/12/Logo_Litalia_1.svg" alt="Litalia Pizzeria" onerror="this.replaceWith(document.getElementById('logoFb').content.cloneNode(true))">
-  </a>
-  <a class="btn sm" href="#reserver">Réserver</a>
-</div></header>
-<template id="logoFb"><svg viewBox="0 0 190 48" xmlns="http://www.w3.org/2000/svg" aria-label="Litalia Pizzeria"><circle cx="24" cy="24" r="21" fill="#af3c2d"/><path d="M24 9 L37 33 Q24 39 11 33 Z" fill="#f9f5e8"/><circle cx="21" cy="24" r="2.6" fill="#af3c2d"/><circle cx="27" cy="29" r="2.4" fill="#af3c2d"/><circle cx="20" cy="31" r="1.8" fill="#4c8b3c"/><text x="54" y="28" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#af3c2d">Litalia</text><text x="55" y="42" font-family="system-ui,sans-serif" font-size="9.5" letter-spacing="2.4" fill="#6f655d">PIZZERIA · BORDEAUX</text></svg></template>
 
-<div class="hero">
-  <img src="https://www.litalia.fr/wp-content/uploads/2024/12/IM-2.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=70';this.onerror=function(){this.remove()}">
+<div id="promo">
   <div class="wrap">
-    <h1>Pizzas romaines faites maison, au cœur de la Bastide</h1>
-    <p>Petite pizzeria familiale tenue par Katherine & Marion depuis 2012. Réservez votre table, commandez à emporter ou demandez un devis traiteur — <b>en direct, sans commission</b>.</p>
-    <div class="row">
-      <a class="btn" href="#reserver">Réserver / Commander</a>
-      <a class="btn ghost" href="tel:+33557547061">📞 05 57 54 70 61</a>
-    </div>
-    <div class="badges"><span>📍 12 Av. Thiers, Bordeaux</span><span>🍕 Pâte romaine maison</span><span>👨‍👩‍👧 Familial depuis 2012</span></div>
+    <span>Aperçu personnalisé conçu pour <b>Litalia Pizzeria</b> —</span>
+    <span class="chips"><span>✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 secondes</span><span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span></span>
+    <a class="go" href="#carte">Tester la commande ↓</a>
+    <a class="me" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20Litalia">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
   </div>
 </div>
 
-<section id="carte"><div class="wrap">
-  <h2>Nos spécialités & formules</h2>
-  <p class="sub">Pizzas romaines fines et croustillantes, préparées par nos soins avec amour.</p>
-  <div class="grid">
-    <div class="card"><h3>Margherita <em>dès 11 €</em></h3><p>Sauce tomate, mozzarella fior di latte, basilic frais, huile d'olive.</p></div>
-    <div class="card"><h3>Pizza du moment <em>dès 14 €</em></h3><p>Recette de saison avec produits italiens sélectionnés.</p></div>
-    <div class="card"><h3>Formule midi <em>dès 15 €</em></h3><p>Pizza + boisson ou dessert, du mardi au vendredi midi.</p></div>
-    <div class="card"><h3>Desserts maison <em>dès 6 €</em></h3><p>Tiramisu, panna cotta… selon l'inspiration du jour.</p></div>
-    <div class="card"><h3>Traiteur & événements <em>sur devis</em></h3><p>Anniversaires, apéros d'entreprise, fêtes de famille : assortiment de pizzas à partager.</p></div>
-    <div class="card"><h3>Privatisation <em>sur devis</em></h3><p>Groupes et soirées privées dans notre cadre chaleureux.</p></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Litalia Pizzeria">
+      <img src="https://www.litalia.fr/wp-content/uploads/2024/12/Logo_Litalia_1.svg" alt="Litalia" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+      <span><small>Pizzeria familiale · Bastide</small></span>
+    </a>
+    <button class="kbtn" id="kOpen" aria-label="Voir l’écran cuisine">📟 <span>Écran Cuisine</span> <span class="cnt" id="kCnt">0</span></button>
   </div>
-  <p class="note">Tarifs indicatifs pour la démonstration — la carte complète et les prix définitifs sont fixés par le restaurant.</p>
-</div></section>
+</header>
+<template id="logoTpl"><svg viewBox="0 0 150 44" role="img" aria-label="Litalia"><circle cx="22" cy="22" r="19" fill="#af3c2d"/><path d="M22 7 L35 31 Q22 37 9 31 Z" fill="#f4c46a"/><circle cx="19" cy="21" r="2.6" fill="#af3c2d"/><circle cx="26" cy="27" r="2.6" fill="#af3c2d"/><circle cx="17" cy="29" r="2" fill="#2f8f4e"/><text x="48" y="29" font-family="Georgia,serif" font-size="23" font-style="italic" fill="#af3c2d" font-weight="700">Litalia</text></svg></template>
 
-<section id="reserver"><div class="wrap">
-  <h2>Réservez en 30 secondes</h2>
-  <p class="sub">Table, commande à emporter ou devis traiteur — envoyé directement au restaurant.</p>
-  <div class="book">
-    <form id="form" novalidate>
-      <div class="tabs" role="tablist">
-        <button type="button" data-mode="table" class="on">🍽️ Table</button>
-        <button type="button" data-mode="emporter">🥡 À emporter</button>
-        <button type="button" data-mode="traiteur">🎉 Traiteur</button>
-      </div>
-      <div class="f"><span class="lbl" id="optLbl">Formule</span><div class="opts" id="opts"></div></div>
-      <div class="two">
-        <div class="f" id="fDate"><label for="date">Date</label><input type="date" id="date"><div class="err" id="dateErr">Choisissez une date d'ouverture.</div></div>
-        <div class="f"><span class="lbl" id="nbLbl">Convives</span><div class="stepper"><button type="button" id="minus" aria-label="moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="plus">+</button></div></div>
-      </div>
-      <div class="f" id="fSlot"><span class="lbl">Créneau</span><div class="slots" id="slots"><span class="empty">Choisissez d'abord une date.</span></div><div class="err">Choisissez un créneau.</div></div>
-      <div class="two">
-        <div class="f" id="fName"><label for="name">Nom</label><input id="name" autocomplete="name" placeholder="Votre nom"><div class="err">Nom requis.</div></div>
-        <div class="f" id="fTel"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><div class="err">Numéro invalide.</div></div>
-      </div>
-      <div class="f" id="fMail"><label for="mail">Email <small>(facultatif)</small></label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr"><div class="err">Email invalide.</div></div>
-      <div class="f"><label for="msg">Message <small>(allergies, occasion, adresse de livraison traiteur…)</small></label><textarea id="msg" rows="3"></textarea></div>
-    </form>
-    <aside class="recap">
-      <h3>Récapitulatif</h3>
-      <dl id="recap"></dl>
-      <div class="est" id="est"></div>
-      <div class="acts">
-        <button class="btn wa" id="sendWa" type="button">Envoyer sur WhatsApp</button>
-        <button class="btn ghost" id="sendMail" type="button">Envoyer par email</button>
-        <a class="btn ghost" href="tel:+33557547061">📞 Ou appeler</a>
-      </div>
-      <div class="ok" id="ok"></div>
-    </aside>
+<section class="hero" style="padding:0">
+  <img class="bg" src="https://www.litalia.fr/wp-content/uploads/2024/12/IM-2.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=70';this.onerror=function(){this.remove()}">
+  <div class="wrap">
+    <span class="tag">🍕 Pâte romaine maison · farine italienne Stagioni</span>
+    <h1>Vos pizzas Litalia, prêtes à emporter en 15-20 min.</h1>
+    <p>Commandez en 30 secondes depuis votre téléphone, passez récupérer au 12 Avenue Thiers et réglez au comptoir. Sans appel, sans attente, sans plateforme.</p>
+    <a class="cta" href="#carte">Commander maintenant →</a><a class="cta alt" href="tel:+33557547061">📞 05 57 54 70 61</a>
+    <div class="pills"><span>⏱ Retrait express 15-20 min</span><span>💶 Paiement au comptoir</span><span>👩‍🍳 Faite maison depuis 2012</span></div>
   </div>
-</div></section>
+</section>
 
-<section><div class="wrap about">
-  <img src="https://www.litalia.fr/wp-content/uploads/2024/12/normal_litalia_marion_et_katherine.jpg" alt="Katherine et Marion, fondatrices de Litalia" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=70';this.onerror=function(){this.style.display='none'}">
-  <div>
-    <h2>Une histoire de famille</h2>
-    <p>Nous sommes deux sœurs jumelles, Katherine et Marion. Notre première pizzeria a ouvert en 2012, suivie d'une deuxième en 2018. Deux de nos enfants, Sacha et Ernest, nous ont rejoints dans l'aventure. Nous vous accueillons en famille pour déguster de bonnes pizzas romaines préparées par nos soins.</p>
-  </div>
-</div></section>
-
-<section id="infos" style="padding-top:0"><div class="wrap info">
-  <div class="card">
-    <h3>Horaires – Bordeaux Bastide</h3>
-    <table>
-      <tr><td>Mardi – Jeudi</td><td>11:00–14:00 · 18:30–21:30</td></tr>
-      <tr><td>Vendredi</td><td>11:00–14:00 · 19:00–22:00</td></tr>
-      <tr><td>Samedi</td><td>19:00–22:00</td></tr>
-      <tr><td>Dimanche – Lundi</td><td>Fermé</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h3>Nous trouver</h3>
-    <p style="color:var(--ink);margin:6px 0 12px">12 Avenue Thiers<br>33100 Bordeaux (Bastide)</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <a class="btn sm" href="tel:+33557547061">📞 Appeler</a>
-      <a class="btn sm wa" href="tel:+33557547061" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn sm ghost" href="mailto:contact@litalia.fr">✉️ Email</a>
-      <a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&query=12+Avenue+Thiers+33100+Bordeaux" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+<section id="carte">
+  <div class="wrap">
+    <h2 class="st">La carte à emporter</h2>
+    <p class="sub">Choisissez, ajustez les quantités, validez : la cuisine reçoit votre commande immédiatement.</p>
+    <div class="layout">
+      <div>
+        <div class="cats" id="cats"></div>
+        <div class="items" id="items"></div>
+        <p class="note">ℹ️ Démo : intitulés et prix indicatifs inspirés des pizzas romaines Litalia — remplacés par votre carte exacte à la mise en ligne. Allergènes disponibles sur demande au comptoir.</p>
+      </div>
+      <aside class="cart" id="panier">
+        <h3>🛒 Votre commande</h3>
+        <ul class="cl" id="cl"></ul>
+        <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+        <div class="save" id="save"></div>
+        <form id="f" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slot">
+            <label class="opt"><input type="radio" name="mode" value="asap" checked><span>⚡ Dès que possible<br><small>15-20 min</small></span></label>
+            <label class="opt"><input type="radio" name="mode" value="slot"><span>🕒 Horaire précis<br><small>choisir un créneau</small></span></label>
+          </div>
+          <select id="slotSel" style="display:none;margin-top:8px" aria-label="Créneau"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Julie M." autocomplete="name">
+          <label for="ph">Téléphone</label>
+          <input id="ph" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{9,}">
+          <label for="rq">Remarque (facultatif)</label>
+          <textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite, allergie…"></textarea>
+          <div class="pay">💶 Paiement au comptoir au retrait (CB, espèces, tickets resto)</div>
+          <button class="big" id="sub" type="submit" disabled>Valider ma commande</button>
+        </form>
+        <div id="mgr"></div>
+      </aside>
     </div>
   </div>
-</div></section>
+</section>
 
-<footer><div class="wrap">
-  <b style="color:#fff">Litalia Pizzeria</b> · 12 Avenue Thiers, 33100 Bordeaux · <a href="tel:+33557547061">05 57 54 70 61</a> · <a href="mailto:contact@litalia.fr">contact@litalia.fr</a><br>
-  <a href="https://instagram.com/litalia.pizzeria" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/573967395955183" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.litalia.fr/" target="_blank" rel="noopener">litalia.fr</a>
-</div></footer>
+<section style="background:#fff">
+  <div class="wrap">
+    <h2 class="st">Ce que ça change concrètement pour Litalia Pizzeria</h2>
+    <p class="sub">Un canal de commande à vous, branché directement sur la cuisine.</p>
+    <div class="roi">
+      <div><div class="k">0 %</div><h3>Commission & abonnement plateforme</h3><p>Sur une commande de 30 €, ce sont ~8 € gardés à chaque fois au lieu des 25-30 % prélevés par Deliveroo/UberEats.</p></div>
+      <div><div class="k">−70 %</div><h3>D’appels pendant le rush</h3><p>Plus besoin de décrocher à 19h30 avec la pâte dans les mains : la commande arrive écrite, claire, avec l’heure de retrait.</p></div>
+      <div><div class="k">+15 %</div><h3>Panier moyen & clients du soir</h3><p>Le client voit toute la carte (desserts, boissons) et commande même hors horaires pour le service suivant, le soir ou le week-end.</p></div>
+    </div>
+  </div>
+</section>
 
-<nav class="fab">
-  <a class="btn" href="tel:+33557547061">📞 Appeler</a>
-  <a class="btn wa" href="tel:+33557547061" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn ghost" href="#reserver">Réserver</a>
-</nav>
+<section id="contact">
+  <div class="wrap about">
+    <div>
+      <h2 class="st">Katherine & Marion, sœurs jumelles et pizzaïolas</h2>
+      <p class="sub">Depuis 2012, avec Sacha et Ernest, elles préparent chaque matin une pâte romaine à base de farine italienne Stagioni, généreusement garnie d’ingrédients frais.</p>
+      <img src="https://www.litalia.fr/wp-content/uploads/2024/12/normal_litalia_marion_et_katherine.jpg" alt="Katherine et Marion, Litalia Pizzeria" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=900&q=70';this.onerror=function(){this.style.display='none'}">
+    </div>
+    <div class="ct">
+      <h3>Litalia — Bordeaux Bastide</h3>
+      <p>📍 12 Avenue Thiers, 33100 Bordeaux</p>
+      <table>
+        <tr><td>Mardi – Jeudi</td><td>11:00–14:00 · 18:30–21:30</td></tr>
+        <tr><td>Vendredi</td><td>11:00–14:00 · 19:00–22:00</td></tr>
+        <tr><td>Samedi</td><td>19:00–22:00</td></tr>
+        <tr><td>Dimanche, Lundi</td><td>Fermé</td></tr>
+      </table>
+      <div class="ctb">
+        <a class="p" href="tel:+33557547061">📞 05 57 54 70 61</a>
+        <a href="mailto:contact@litalia.fr">✉️ contact@litalia.fr</a>
+        <a href="https://instagram.com/litalia.pizzeria" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/573967395955183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.openstreetmap.org/node/4217607348" target="_blank" rel="noopener">🗺 Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Litalia Pizzeria · Aperçu Click & Collect réalisé pour Litalia · <a href="mailto:yliesmess@gmail.com">Une question sur cette démo ?</a></footer>
+
+<div id="bar"><span id="barTxt">0 article</span><span>Voir le panier →</span></div>
+
+<div id="kit" aria-hidden="true">
+  <div class="ov"></div>
+  <div class="pn">
+    <div class="top">
+      <div><h3>📟 Espace Cuisine — Commandes reçues</h3><p>En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine.</p></div>
+      <button class="cl2" id="kClose" aria-label="Fermer">×</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="orders"></div>
+    <div class="foot"><span>🔄 Mise à jour en direct · sauvegardé sur cet appareil</span><button id="reset">Vider la démo</button></div>
+  </div>
+</div>
+
+<button id="asb" aria-label="Assistant">💬 <span class="l">Assistant 24/7</span></button>
+<div id="asp" role="dialog" aria-label="Assistant Litalia">
+  <div class="hd"><span>💬 Assistant Litalia 24/7</span><button onclick="asp.classList.remove('open')" style="color:#fff;font-size:18px">×</button></div>
+  <div class="bd" id="asBody"><div class="msg">Bonjour 👋 Je réponds tout de suite, même quand l’équipe est au four. Une question ?</div></div>
+  <div class="qs" id="asQ"></div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const PHONE='33557547061', MAIL='contact@litalia.fr';
-// Horaires : [ouverture, fermeture] en minutes ; créneaux toutes les 30 min jusqu'à 30 min avant fermeture
-const H={2:[[660,840],[1110,1290]],3:[[660,840],[1110,1290]],4:[[660,840],[1110,1290]],5:[[660,840],[1140,1320]],6:[[1140,1320]]};
-const MODES={
-  table:{lbl:'Formule',nb:'Convives',min:1,max:20,def:2,opts:[['Repas à la carte','Pizzas & desserts',0],['Formule midi','dès 15 € / pers.',15],['Groupe / anniversaire','à partir de 8 pers.',0]]},
-  emporter:{lbl:'Votre commande',nb:'Nombre de pizzas',min:1,max:30,def:2,opts:[['Margherita','dès 11 €',11],['Pizza du moment','dès 14 €',14],['Assortiment du chef','dès 13 € / pizza',13]]},
-  traiteur:{lbl:'Prestation',nb:'Convives',min:10,max:300,def:20,opts:[['Apéro pizzas à partager','sur devis',0],['Buffet pizzas + desserts','sur devis',0],['Privatisation du restaurant','sur devis',0]]}
-};
-const S={mode:'table',opt:0,nb:2,slot:''};
-const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,'0');
-const fmtM=m=>pad(Math.floor(m/60))+':'+pad(m%60);
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=new Date();today.setHours(0,0,0,0);
-$('date').min=iso(today);
-const maxD=new Date(today);maxD.setDate(maxD.getDate()+(S.mode==='traiteur'?365:90));$('date').max=iso(new Date(today.getTime()+365*864e5));
-function parseD(v){if(!v)return null;const[a,b,c]=v.split('-').map(Number);return new Date(a,b-1,c)}
-function frDate(d){return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+const MENU=[
+ {c:"Pizzas base tomate",items:[
+  {id:"marg",n:"Margherita",d:"Tomate San Marzano, mozzarella fior di latte, basilic",p:10.5,e:"🍕"},
+  {id:"regi",n:"Regina",d:"Tomate, mozzarella, jambon blanc, champignons frais",p:12.5,e:"🍕",b:"Best-seller"},
+  {id:"diav",n:"Diavola",d:"Tomate, mozzarella, spianata piquante, olives",p:13,e:"🌶️"},
+  {id:"calz",n:"Calzone",d:"Chausson : tomate, mozzarella, jambon, œuf",p:13.5,e:"🥟"}]},
+ {c:"Pizzas base crème",items:[
+  {id:"4fro",n:"Quattro Formaggi",d:"Crème, mozzarella, gorgonzola, parmesan, chèvre",p:14,e:"🧀"},
+  {id:"tart",n:"Tartufo",d:"Crème truffée, mozzarella, jambon cru, roquette",p:15.5,e:"🍄",b:"Signature"},
+  {id:"salm",n:"Salmone",d:"Crème, mozzarella, saumon fumé, aneth, citron",p:15,e:"🐟"},
+  {id:"vege",n:"Ortolana",d:"Crème, légumes grillés, burrata, pesto",p:14,e:"🥬",b:"Végé"}]},
+ {c:"Desserts",items:[
+  {id:"tira",n:"Tiramisu maison",d:"Mascarpone, café, biscuits savoiardi",p:6,e:"🍰"},
+  {id:"nute",n:"Pizza Nutella",d:"Petite pizza sucrée, Nutella, noisettes",p:7.5,e:"🍫"},
+  {id:"pann",n:"Panna cotta",d:"Coulis de fruits rouges",p:5.5,e:"🍮"}]},
+ {c:"Boissons",items:[
+  {id:"cola",n:"Coca-Cola 33 cl",d:"Bien frais",p:3,e:"🥤"},
+  {id:"sanp",n:"San Pellegrino 50 cl",d:"Eau pétillante italienne",p:3.5,e:"💧"},
+  {id:"bier",n:"Bière Peroni 33 cl",d:"Blonde italienne (à consommer avec modération)",p:4.5,e:"🍺"}]}
+];
+const ALL={};MENU.forEach(c=>c.items.forEach(i=>ALL[i.id]=i));
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cart={};let cat=0;
+const LS='litalia_cmd_v1';
+let orders=JSON.parse(localStorage.getItem(LS)||'[]');
+const saveO=()=>{localStorage.setItem(LS,JSON.stringify(orders));renderK()};
 
-function renderOpts(){
-  const M=MODES[S.mode];$('optLbl').textContent=M.lbl;$('nbLbl').textContent=M.nb;
-  $('opts').innerHTML=M.opts.map((o,i)=>`<div class="opt${i===S.opt?' on':''}" data-i="${i}" role="button" tabindex="0"><b>${o[0]}</b><small>${o[1]}</small></div>`).join('');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function renderCats(){
+  $('#cats').innerHTML=MENU.map((c,i)=>`<button class="${i===cat?'on':''}" data-i="${i}">${c.c}</button>`).join('');
 }
-$('opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;S.opt=+o.dataset.i;renderOpts();update()});
-$('opts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  S.mode=b.dataset.mode;S.opt=0;const M=MODES[S.mode];S.nb=M.def;
-  renderOpts();renderSlots();update();
+function renderItems(){
+  $('#items').innerHTML=MENU[cat].items.map(i=>{
+    const q=cart[i.id]||0;
+    return `<div class="it"><div class="em">${i.e}</div><div style="flex:1">
+      <h3>${i.n}${i.b?`<span class="badge">${i.b}</span>`:''}</h3><p>${i.d}</p>
+      <div class="row"><span class="pr">${eur(i.p)}</span>${q?`<span class="qty"><button data-m="${i.id}" aria-label="Retirer">−</button><span>${q}</span><button data-a="${i.id}" aria-label="Ajouter">+</button></span>`:`<button class="add" data-a="${i.id}">+ Ajouter</button>`}</div>
+    </div></div>`}).join('');
+}
+function total(){return Object.entries(cart).reduce((s,[k,q])=>s+ALL[k].p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){
+  const ks=Object.keys(cart);
+  $('#cl').innerHTML=ks.length?ks.map(k=>`<li><span class="n">${ALL[k].n}</span><span class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-a="${k}">+</button></span><b>${eur(ALL[k].p*cart[k])}</b></li>`).join(''):'<li class="empty">Votre panier est vide — ajoutez une pizza 🍕</li>';
+  const t=total(),n=count();
+  $('#tot').textContent=eur(t);
+  $('#save').textContent=t?`💡 Commandée ici : ~${eur(t*.28)} de commission plateforme économisés pour la pizzeria`:'';
+  $('#sub').disabled=!n;
+  $('#sub').textContent=n?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+  $('#bar').classList.toggle('show',n>0);
+  $('#barTxt').textContent=`🛒 ${n} article${n>1?'s':''} · ${eur(t)}`;
+}
+function refresh(){renderItems();renderCart()}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]'),c=e.target.closest('#cats button');
+  if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;refresh();if(cart[a.dataset.a]===1)toast('✓ '+ALL[a.dataset.a].n+' ajoutée')}
+  if(m){const k=m.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];refresh()}
+  if(c){cat=+c.dataset.i;renderCats();renderItems()}
 });
-$('minus').onclick=()=>{const M=MODES[S.mode];S.nb=Math.max(M.min,S.nb-(S.nb>20?5:1));update()};
-$('plus').onclick=()=>{const M=MODES[S.mode];S.nb=Math.min(M.max,S.nb+(S.nb>=20?5:1));update()};
+$('#bar').onclick=()=>$('#panier').scrollIntoView({behavior:'smooth'});
 
-function slotsFor(d){
-  const r=H[d.getDay()];if(!r)return[];
-  const now=new Date(),isToday=iso(d)===iso(now),nowM=now.getHours()*60+now.getMinutes()+30;
-  const out=[];r.forEach(([a,b])=>{for(let m=a;m<=b-30;m+=30){if(!isToday||m>=nowM)out.push(fmtM(m))}});return out;
+/* créneaux */
+function slots(){
+  const now=new Date(),out=[];
+  const svc=[[11*60+30,14*60],[19*60,22*60]];
+  const start=now.getHours()*60+now.getMinutes()+20;
+  svc.forEach(([a,b])=>{for(let t=a;t<=b-15;t+=15){if(t>=start)out.push(t)}});
+  const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  const opts=out.length?out.map(t=>`<option>Aujourd’hui ${fmt(t)}</option>`):svc.flatMap(([a,b])=>{const r=[];for(let t=a;t<=b-15;t+=15)r.push(`<option>Prochain service ${fmt(t)}</option>`);return r});
+  $('#slotSel').innerHTML=opts.join('');
 }
-function renderSlots(){
-  const d=parseD($('date').value),box=$('slots');S.slot='';
-  if(!d){box.innerHTML='<span class="empty">Choisissez d\'abord une date.</span>';return}
-  if(S.mode==='traiteur'){ // traiteur : moment souhaité, pas lié aux horaires de salle
-    box.innerHTML=['Midi','Après-midi','Soirée'].map(s=>`<button type="button">${s}</button>`).join('');return}
-  const sl=slotsFor(d);
-  box.innerHTML=sl.length?sl.map(s=>`<button type="button">${s}</button>`).join(''):'<span class="empty">Fermé ou complet ce jour-là (ouvert mar.–sam.). Choisissez une autre date.</span>';
-}
-$('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  [...$('slots').children].forEach(x=>x.classList.toggle('on',x===b));S.slot=b.textContent;$('fSlot').classList.remove('bad');update()});
-$('date').addEventListener('change',()=>{$('fDate').classList.remove('bad');renderSlots();update()});
-['name','tel','mail','msg'].forEach(id=>$(id).addEventListener('input',()=>{$(id).closest('.f').classList.remove('bad');update()}));
+slots();
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{$('#slotSel').style.display=r.value==='slot'&&r.checked?'block':'none'});
 
-function telOk(v){const d=v.replace(/[^\d+]/g,'');return /^(\+33|0033|0)[1-9]\d{8}$/.test(d)||/^\+\d{9,15}$/.test(d)}
-function mailOk(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function pickupLabel(){
+  const m=document.querySelector('input[name=mode]:checked').value;
+  if(m==='slot')return $('#slotSel').value;
+  const d=new Date(Date.now()+18*60000);
+  return 'Dès que possible (~'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+')';
+}
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
 
-function data(){
-  const M=MODES[S.mode],o=M.opts[S.opt],d=parseD($('date').value);
-  return{type:{table:'Réservation de table',emporter:'Commande à emporter',traiteur:'Demande de devis traiteur'}[S.mode],
-    opt:o[0],price:o[2],nbLbl:M.nb,nb:S.nb,date:d?frDate(d):'',slot:S.slot,
-    name:$('name').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),msg:$('msg').value.trim()};
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  if(!count())return;
+  const o={num:nextNum(),at:Date.now(),name:$('#nm').value.trim(),phone:$('#ph').value.trim(),rq:$('#rq').value.trim(),pickup:pickupLabel(),items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),total:total(),st:'wait'};
+  orders.unshift(o);saveO();
+  showMgr(o);
+  cart={};refresh();$('#rq').value='';
+  const kb=$('#kOpen');kb.classList.remove('pulse');void kb.offsetWidth;kb.classList.add('pulse');
+};
+function recap(o){
+  return `🍕 Litalia – Commande #CMD-${o.num}\n👤 ${o.name} · ${o.phone}\n⏱ Retrait : ${o.pickup}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (à régler au comptoir)`+(o.rq?`\n📝 ${o.rq}`:'')+`\n📍 12 Avenue Thiers, Bordeaux`;
 }
-function update(){
-  $('nb').textContent=S.nb;
-  const x=data(),row=(k,v)=>`<dt>${k}</dt><dd>${v?esc(String(v)):'<span style="color:#b3a99c">—</span>'}</dd>`;
-  $('recap').innerHTML=row('Type',x.type)+row(S.mode==='emporter'?'Pizza':'Formule',x.opt)+row(x.nbLbl,x.nb)+row('Date',x.date)+row(S.mode==='traiteur'?'Moment':'Heure',x.slot)+row('Nom',x.name)+row('Tél.',x.tel)+(x.mail?row('Email',x.mail):'')+(x.msg?row('Message',x.msg):'');
-  $('est').textContent=x.price?`Estimation indicative : à partir de ${x.price*x.nb} €`:(S.mode==='traiteur'?'Devis personnalisé envoyé sous 24 h':'Règlement sur place');
-  $('ok').style.display='none';
+function showMgr(o){
+  const box=$('#mgr');
+  box.innerHTML=`<div class="ok">✅ <b>Commande #CMD-${o.num} envoyée !</b><br>Retrait : ${esc(o.pickup)} · 12 Avenue Thiers. Paiement au comptoir.</div>
+  <div class="mgr"><div class="ttl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+   <div class="notif"><div class="hd"><span class="ic" style="background:#25d366">💬</span>WhatsApp · Litalia Commandes <span style="margin-left:auto;font-weight:400;color:#9ab">maintenant</span></div><pre>${esc(recap(o))}</pre></div>
+   <div class="notif"><div class="hd"><span class="ic" style="background:#2ea3f2">✉️</span>Email → contact@litalia.fr</div><pre>Objet : Nouvelle commande #CMD-${o.num} – ${eur(o.total)} – ${esc(o.pickup)}</pre></div>
+   <button class="conf" id="confBtn">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+   <small>📲 Connectable à votre WhatsApp pro en 2 min · le client reçoit automatiquement la confirmation par SMS/WhatsApp.</small></div>`;
+  box.classList.add('show');
+  $('#confBtn').onclick=function(){setSt(o.num,'prep');this.classList.add('done');this.textContent='✔️ Confirmée — le client est prévenu : prête à '+hm(Date.now()+15*60000);this.disabled=true};
+  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function validate(){
-  let ok=true;const bad=(id,c)=>{$(id).classList.toggle('bad',c);if(c)ok=false};
-  const d=parseD($('date').value);
-  bad('fDate',!d||d<today);
-  bad('fSlot',!S.slot);
-  bad('fName',$('name').value.trim().length<2);
-  bad('fTel',!telOk($('tel').value));
-  bad('fMail',!mailOk($('mail').value.trim()));
-  if(!ok){const f=document.querySelector('.f.bad');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}
-  return ok;
-}
-function text(){
-  const x=data();
-  return [`Bonjour Litalia 👋`,`*${x.type}*`,`• ${S.mode==='emporter'?'Pizza':'Formule'} : ${x.opt}`,`• ${x.nbLbl} : ${x.nb}`,`• Date : ${x.date}`,`• ${S.mode==='traiteur'?'Moment':'Heure'} : ${x.slot}`,`• Nom : ${x.name}`,`• Tél : ${x.tel}`,x.mail?`• Email : ${x.mail}`:'',x.msg?`• Message : ${x.msg}`:'',`Merci de me confirmer 🙏`].filter(Boolean).join('\n');
-}
-function done(via){$('ok').innerHTML=`✅ Demande prête ! Envoyez le message ${via} qui vient de s'ouvrir — Litalia vous confirme rapidement au <b>${esc($('tel').value.trim())}</b>.`;$('ok').style.display='block'}
-$('sendWa').onclick=()=>{if(!validate())return;window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text()),'_blank');done('WhatsApp')};
-$('sendMail').onclick=()=>{if(!validate())return;const x=data();location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(x.type+' – '+x.name+' – '+x.date)+'&body='+encodeURIComponent(text().replace(/\*/g,''));done('email')};
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
-renderOpts();update();
+/* cuisine */
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;if(st==='prep')o.eta=Date.now()+15*60000;saveO()}
+function waLink(o){
+  const d=o.phone.replace(/[^\d]/g,'');let n='';
+  if(/^0[67]\d{8}$/.test(d))n='33'+d.slice(1);else if(/^33[67]\d{8}$/.test(d))n=d;
+  return 'https://wa.me/'+n+'?text='+encodeURIComponent(recap(o)+(o.st==='ready'?'\n\n✅ Votre commande est prête, à tout de suite !':'\n\n👍 Commande bien reçue, merci !'));
+}
+function renderK(){
+  const w=orders.filter(o=>o.st==='wait').length,p=orders.filter(o=>o.st==='prep').length,r=orders.filter(o=>o.st==='ready').length;
+  $('#kCnt').textContent=w+p;
+  $('#stats').innerHTML=`<span>🟡 En attente : ${w}</span><span>🔵 En préparation : ${p}</span><span>🟢 Prêtes : ${r}</span><span>💶 CA démo : ${eur(orders.reduce((s,o)=>s+o.total,0))}</span>`;
+  $('#orders').innerHTML=orders.length?orders.map(o=>{
+    const cls=o.st==='prep'?'prep':o.st==='ready'?'ready':'';
+    const lab=o.st==='wait'?'En attente':o.st==='prep'?'En préparation · prête '+hm(o.eta):'Prête ✔';
+    return `<div class="od ${cls}"><div class="h"><b>#CMD-${o.num}</b><span class="stt">${lab}</span></div>
+    <div class="meta">Reçue à ${hm(o.at)} · ⏱ ${esc(o.pickup)}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+    ${o.rq?`<div class="meta" style="color:#ffcf8a">📝 ${esc(o.rq)}</div>`:''}
+    <div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)} · <b style="color:#fff">${eur(o.total)}</b> au comptoir</div>
+    <div class="acts">
+      ${o.st==='wait'?`<button class="a" data-k="prep" data-n="${o.num}">✅ Accepter 15 min</button>`:''}
+      ${o.st!=='ready'?`<button class="r" data-k="ready" data-n="${o.num}">🔥 Prête</button>`:''}
+      <a href="${waLink(o)}" target="_blank" rel="noopener"><button class="w">📲 Récap WhatsApp</button></a>
+    </div></div>`}).join(''):'<div class="noo">Aucune commande pour l’instant.<br>Passez une commande test depuis la carte : elle apparaît ici en direct 👇</div>';
+}
+$('#orders').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){setSt(+b.dataset.n,b.dataset.k);toast(b.dataset.k==='ready'?'🔥 Client prévenu : commande prête':'✅ Acceptée — prête dans 15 min')}});
+const kit=$('#kit');
+$('#kOpen').onclick=()=>{kit.classList.add('open');kit.setAttribute('aria-hidden','false')};
+const closeK=()=>{kit.classList.remove('open');kit.setAttribute('aria-hidden','true')};
+$('#kClose').onclick=closeK;kit.querySelector('.ov').onclick=closeK;
+$('#reset').onclick=()=>{if(confirm('Vider toutes les commandes de démo ?')){orders=[];saveO()}};
+window.addEventListener('storage',e=>{if(e.key===LS){orders=JSON.parse(e.newValue||'[]');renderK()}});
+setInterval(renderK,30000);
+
+/* assistant */
+const asp=$('#asp');
+const FAQ=[
+ ["🕒 Horaires & adresse ?","Nous sommes au <b>12 Avenue Thiers, 33100 Bordeaux (Bastide)</b>.<br>Mar–Jeu : 11h–14h / 18h30–21h30<br>Ven : 11h–14h / 19h–22h<br>Sam : 19h–22h · Fermé dim. & lun."],
+ ["🌾 Carte & allergènes ?","Notre pâte romaine est faite maison chaque matin (farine italienne Stagioni). Gluten, lait et œufs sont présents dans la plupart des recettes : indiquez toute allergie dans la <b>remarque</b> de commande, l’équipe adapte si possible."],
+ ["⏱ Délai de retrait ?","En « Dès que possible », comptez <b>15 à 20 min</b>. Vous pouvez aussi choisir un horaire précis. Le paiement se fait au comptoir au retrait."],
+ ["👩‍🍳 Parler au gérant","Bien sûr ! 📞 <a href='tel:+33557547061'><b>05 57 54 70 61</b></a> ou ✉️ <a href='mailto:contact@litalia.fr'>contact@litalia.fr</a>. Pendant le service, laissez un message : on vous rappelle rapidement."]
+];
+$('#asQ').innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join('');
+$('#asQ').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const f=FAQ[b.dataset.q],bd=$('#asBody');
+  bd.insertAdjacentHTML('beforeend',`<div class="msg u">${f[0]}</div><div class="msg">${f[1]}</div>`);bd.scrollTop=bd.scrollHeight};
+$('#asb').onclick=()=>asp.classList.toggle('open');
+
+renderCats();refresh();renderK();
 </script>
-
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(litalia-pizzeria-2eba)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
-</div>
 </body>
 </html>
