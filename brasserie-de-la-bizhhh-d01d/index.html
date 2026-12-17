@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasserie de la Bizhhh — Rennes · Réservez votre table en direct</title>
+<meta name="description" content="Brasserie de la Bizhhh, 54 Rue Nationale, Rennes. Réservez votre table en ligne, en direct, sans commission.">
+<style>
+:root{--bg:#faf6ef;--ink:#1f1a17;--muted:#6b615a;--brand:#7a1f2b;--brand2:#a8323f;--gold:#c9a24a;--card:#fff;--line:#e8dfd2;--ok:#1f8a4c;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{background:var(--brand2)}
+.btn-o{background:transparent;border:2px solid currentColor}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+/* Bandeau */
+#promo{background:#1f1a17;color:#f3e9d8;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo a{color:var(--gold);font-weight:700;margin-left:6px}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-family:Georgia,serif;font-weight:700;font-size:17px;line-height:1.05}
+.logo small{display:block;font-family:system-ui;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav a{text-decoration:none;font-size:14px;margin-left:16px;color:var(--muted)}
+nav .btn{padding:9px 16px;font-size:14px;color:#fff;margin-left:16px}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+/* Hero */
+.hero{position:relative;color:#fff;min-height:560px;display:flex;align-items:flex-end;background:#3a1a1e url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=70') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,10,.25),rgba(20,10,10,.85))}
+.hero .wrap{position:relative;padding-bottom:48px;padding-top:80px}
+.tag{display:inline-block;background:var(--gold);color:#1f1a17;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(34px,7vw,58px);margin:14px 0 10px}
+.hero p{max-width:560px;font-size:17px;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:30px}
+.sec-t h2{font-size:clamp(26px,5vw,36px)}
+.sec-t p{color:var(--muted);margin-top:6px}
+/* Carte */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mcard img{width:100%;height:170px;object-fit:cover;display:block;background:#e8dfd2}
+.mcard div{padding:16px}
+.mcard h3{font-size:19px;margin-bottom:6px}
+.mcard p{color:var(--muted);font-size:14px}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;font-style:italic}
+/* Réservation */
+#resa{background:#f1e8da}
+.resa-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.resa-grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(60,30,20,.06)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:70px;padding:11px 8px;border:1px solid var(--line);background:#fffdf9;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.seg button.on,.slot.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cov{display:flex;align-items:center;gap:12px}
+.cov button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.cov b{font-size:22px;min-width:30px;text-align:center}
+.err{color:#b3261e;font-size:13px;margin-top:10px;min-height:18px}
+#submit{width:100%;margin-top:16px;padding:15px}
+.small{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+/* Aperçu gérant */
+#preview{display:none;margin-top:18px;border:2px dashed var(--gold);border-radius:18px;padding:16px;background:#fffaf0;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+#preview h3{font-size:18px;margin-bottom:4px}
+.wa-card{background:#e5ddd5;border-radius:14px;padding:12px;margin-top:10px}
+.wa-head{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-12px -12px 10px;padding:10px 12px;border-radius:14px 14px 0 0;font-size:14px}
+.bubble{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:14px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble time{display:block;text-align:right;font-size:11px;color:#888;margin-top:4px}
+.conf{display:none;margin-top:10px;background:#e7f6ec;color:var(--ok);padding:10px;border-radius:10px;font-weight:700;font-size:14px}
+/* Panneau salle */
+.panel h3{font-size:20px}
+.panel table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.panel th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 4px}
+.panel td{border-bottom:1px solid var(--line);padding:9px 4px;vertical-align:middle}
+.st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st.w{background:#fff1d6;color:#8a5a00}.st.c{background:#e7f6ec;color:var(--ok)}
+.cbtn{background:var(--ok);color:#fff;border:0;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stats div{flex:1;background:#f7f1e7;border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px;color:var(--brand)}
+.stats span{font-size:11.5px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:16px;font-size:14px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;margin-top:10px}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.roi .ic{font-size:30px}
+.roi h3{font-size:19px;margin:8px 0 6px}
+.roi p{color:var(--muted);font-size:14.5px}
+/* Contact */
+#contact{background:#1f1a17;color:#f3e9d8}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ct a{color:var(--gold)}
+.ct .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+footer{background:#140f0d;color:#9b8f84;text-align:center;font-size:12.5px;padding:18px}
+/* Assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--brand);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.msg{background:#f4ede2;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--brand);color:#fff;margin-left:40px}
+.msg a{color:var(--brand);font-weight:700}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Brasserie de la Bizhhh</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <a href="#resa">Tester la réservation ↓</a>
+  <a href="mailto:yliesmess@gmail.com?subject=Site%20Brasserie%20de%20la%20Bizhhh" style="opacity:.8;font-weight:500">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Brasserie de la Bizhhh">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#7a1f2b"/>
+        <circle cx="24" cy="24" r="19.5" fill="none" stroke="#c9a24a" stroke-width="1"/>
+        <path d="M17 14h11v13a5.5 5.5 0 0 1-11 0z" fill="#f3e9d8"/>
+        <path d="M17 18h11v9a5.5 5.5 0 0 1-11 0z" fill="#c9a24a"/>
+        <path d="M28 17h2.5a3 3 0 0 1 0 6H28" fill="none" stroke="#f3e9d8" stroke-width="1.8"/>
+        <circle cx="19.5" cy="13.5" r="2.2" fill="#fff"/><circle cx="23" cy="12.6" r="2.6" fill="#fff"/><circle cx="26.3" cy="13.6" r="2" fill="#fff"/>
+        <text x="24" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="6" fill="#c9a24a" letter-spacing="1">BIZHHH</text>
+      </svg>
+      <span>Brasserie de la Bizhhh<small>Rennes · Brasserie</small></span>
+    </a>
+    <nav>
+      <a href="#carte">La carte</a>
+      <a href="#salle">Côté salle</a>
+      <a href="#contact">Contact</a>
+      <a href="#resa" class="btn btn-p">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">📍 54 Rue Nationale · Rennes</span>
+    <h1>Brasserie de la Bizhhh</h1>
+    <p>Une vraie brasserie de quartier : cuisine maison, bonne ambiance et une table qui vous attend. Réservez en 30 secondes, directement auprès de l'équipe.</p>
+    <div class="cta">
+      <a href="#resa" class="btn btn-p">📅 Réserver une table</a>
+      <a href="#carte" class="btn btn-o">Voir la carte</a>
+    </div>
+    <div class="pills">
+      <span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>⚡ Confirmation rapide</span>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-t"><h2>La carte</h2><p>Esprit brasserie, produits frais, assiettes généreuses.</p></div>
+    <div class="menu">
+      <div class="mcard"><img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=700&q=70" alt="Plat du jour" loading="lazy" onerror="this.style.display='none'"><div><h3>Formule du midi</h3><p>Plat du jour maison, entrée ou dessert — idéal pour la pause déjeuner.</p></div></div>
+      <div class="mcard"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=700&q=70" alt="Grillade" loading="lazy" onerror="this.style.display='none'"><div><h3>Viandes &amp; grillades</h3><p>Les classiques de brasserie, servis avec frites ou légumes de saison.</p></div></div>
+      <div class="mcard"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=70" alt="Boissons au bar" loading="lazy" onerror="this.style.display='none'"><div><h3>Bar &amp; apéritifs</h3><p>Bières, vins et softs à partager entre amis, en salle ou en terrasse.</p></div></div>
+    </div>
+    <p class="note">Rubriques indicatives pour la démo — vos vrais plats et prix seront intégrés (+ QR code menu à poser sur les tables).</p>
+  </div>
+</section>
+
+<section id="resa">
+  <div class="wrap">
+    <div class="sec-t"><h2>Réserver une table</h2><p>En direct avec la brasserie — sans plateforme, sans frais.</p></div>
+    <div class="resa-grid">
+      <div class="box">
+        <form id="f" novalidate>
+          <div class="row">
+            <div><label for="date">Date</label><input type="date" id="date" required></div>
+            <div><label>Couverts</label>
+              <div class="cov"><button type="button" onclick="cov(-1)" aria-label="Moins">−</button><b id="covn">2</b><button type="button" onclick="cov(1)" aria-label="Plus">+</button></div>
+            </div>
+          </div>
+          <label>Service</label>
+          <div class="seg" id="svc"><button type="button" class="on" data-v="midi">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+          <label>Créneau horaire</label>
+          <div class="slots" id="slots"></div>
+          <label>Préférence</label>
+          <div class="seg" id="zone"><button type="button" class="on" data-v="Salle">🍽️ Salle</button><button type="button" data-v="Terrasse">☀️ Terrasse</button><button type="button" data-v="Peu importe">🤷 Peu importe</button></div>
+          <div class="row">
+            <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Martin" required></div>
+            <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          </div>
+          <label for="msg">Une précision ? <span style="font-weight:400;color:var(--muted)">(allergie, anniversaire, poussette…)</span></label>
+          <textarea id="msg" rows="2" placeholder="Facultatif"></textarea>
+          <div class="err" id="err"></div>
+          <button class="btn btn-p" id="submit" type="submit">Envoyer ma demande de réservation</button>
+          <p class="small">🔒 Vos coordonnées vont uniquement à la Brasserie de la Bizhhh.</p>
+        </form>
+
+        <div id="preview" aria-live="polite">
+          <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <p style="font-size:13px;color:var(--muted)">Dès qu'un client réserve, même à 23h ou en plein coup de feu, vous recevez ceci sur votre WhatsApp :</p>
+          <div class="wa-card">
+            <div class="wa-head">🟢 <b>Réservations Bizhhh</b> <span style="opacity:.75;font-size:12px">· maintenant</span></div>
+            <div class="bubble" id="bubble"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-ok" id="pconf">✅ Confirmer en 1 clic</button>
+            <a class="btn btn-wa" id="pwa" target="_blank" rel="noopener">Tester sur WhatsApp</a>
+          </div>
+          <div class="conf" id="confok"></div>
+        </div>
+      </div>
+
+      <div class="box panel" id="salle">
+        <h3>📟 Gestion réservations côté salle</h3>
+        <p style="font-size:13px;color:var(--muted)">Votre tableau de bord : toutes les demandes au même endroit, confirmées d'un geste.</p>
+        <div class="stats">
+          <div><b id="s1">0</b><span>reçues</span></div>
+          <div><b id="s2">0</b><span>à confirmer</span></div>
+          <div><b id="s3">0</b><span>couverts</span></div>
+        </div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Quand</th><th>Client</th><th>Cvts</th><th>Statut</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <button class="link" onclick="resetAll()">Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Brasserie de la Bizhhh</h2></div>
+    <div class="roi">
+      <div><div class="ic">⏱️</div><h3>Moins d'appels en plein service</h3><p>Les clients réservent seuls en ligne : vous ne décrochez plus le téléphone pendant le coup de feu du midi ou du soir.</p></div>
+      <div><div class="ic">🌙</div><h3>Des tables remplies le soir &amp; le week-end</h3><p>Les gens cherchent « brasserie Rennes » le soir sur leur canapé. Votre site capte ces réservations même quand vous êtes fermés.</p></div>
+      <div><div class="ic">💶</div><h3>0 % commission, zéro abonnement</h3><p>Aucune plateforme ne prend sa part sur vos couverts. Le client est le vôtre, ses coordonnées aussi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap ct">
+    <div>
+      <h2 style="font-size:28px;margin-bottom:10px">Brasserie de la Bizhhh</h2>
+      <p>📍 54 Rue Nationale, 35650 Rennes</p>
+      <p>📞 <a href="tel:+33685811697">+33 6 85 81 16 97</a></p>
+      <p>✉️ <a href="mailto:mickael.legendre35@gmail.com">mickael.legendre35@gmail.com</a></p>
+      <p>👍 <a href="https://www.facebook.com/brasseriedelabizhhh/" target="_blank" rel="noopener">Facebook</a></p>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/33685811697?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-o" style="color:var(--gold)" href="tel:+33685811697">📞 Appeler</a>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:8px">Venir nous voir</h3>
+      <p style="opacity:.85">Retrouvez-nous rue Nationale. Itinéraire en un clic :</p>
+      <div class="cta"><a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&query=54+Rue+Nationale+35650+Rennes" target="_blank" rel="noopener">🗺️ Ouvrir dans Maps</a></div>
+      <p style="opacity:.7;font-size:13px;margin-top:14px">Ravi de vous ? Laissez-nous un avis Google ⭐⭐⭐⭐⭐</p>
+    </div>
+  </div>
+</section>
+<footer>© Brasserie de la Bizhhh · Rennes — Démo de site personnalisée · <a href="mailto:yliesmess@gmail.com" style="color:#c9a24a">Me répondre →</a></footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">💬 Assistant Bizhhh <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions sur la Brasserie de la Bizhhh, à toute heure.</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">📍 Horaires &amp; adresse</button>
+    <button onclick="ask(1)">🥗 Carte &amp; allergies</button>
+    <button onclick="ask(2)">📅 Réserver une table</button>
+    <button onclick="ask(3)">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const WA='33685811697',KEY='bizhhh_resas';
+const SLOTS={midi:['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45'],soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30']};
+const FULL={midi:['12:30'],soir:['20:00']};
+let st={svc:'midi',zone:'Salle',slot:null,cov:2},last=null;
+const $=id=>document.getElementById(id);
+const d=$('date'),today=new Date();
+const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+d.min=iso(today);d.value=iso(today);
+function cov(n){st.cov=Math.max(1,Math.min(20,st.cov+n));$('covn').textContent=st.cov}
+function seg(id,key,cb){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;cb&&cb()})}
+function drawSlots(){st.slot=null;$('slots').innerHTML='';SLOTS[st.svc].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='slot'+(FULL[st.svc].includes(t)?' full':'');b.textContent=t;
+  b.onclick=()=>{if(b.classList.contains('full'))return;document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.slot=t};$('slots').appendChild(b)})}
+seg('svc','svc',drawSlots);seg('zone','zone');drawSlots();
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const fdate=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(){if(localStorage.getItem(KEY+'_seed'))return;const t=new Date();t.setDate(t.getDate()+1);
+  save([{id:1,date:iso(today),svc:'soir',slot:'19:30',cov:4,zone:'Terrasse',nom:'Le Goff',tel:'06 •• •• •• 21',msg:'Anniversaire 🎂',ok:true},
+        {id:2,date:iso(t),svc:'midi',slot:'12:15',cov:2,zone:'Salle',nom:'Durand',tel:'07 •• •• •• 48',msg:'',ok:false}]);
+  try{localStorage.setItem(KEY+'_seed','1')}catch(e){}}
+function render(){const a=load();const tb=$('tb');
+  $('s1').textContent=a.length;$('s2').textContent=a.filter(r=>!r.ok).length;$('s3').textContent=a.reduce((s,r)=>s+r.cov,0);
+  if(!a.length){tb.innerHTML='<tr><td colspan="4" class="empty">Aucune réservation pour l\'instant.</td></tr>';return}
+  tb.innerHTML=a.slice().reverse().map(r=>`<tr><td><b>${fdate(r.date)}</b><br>${r.slot} · ${r.zone}</td><td>${esc(r.nom)}<br><span style="color:var(--muted);font-size:12px">${esc(r.tel)}</span>${r.msg?`<br><span style="font-size:12px">📝 ${esc(r.msg)}</span>`:''}</td><td><b>${r.cov}</b></td><td>${r.ok?'<span class="st c">✅ Confirmée</span>':`<button class="cbtn" onclick="confirmR(${r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('')}
+function confirmR(id){const a=load();const r=a.find(x=>x.id===id);if(!r)return;r.ok=true;save(a);render();
+  if(last&&last.id===id)showConf(r)}
+function showConf(r){$('pconf').style.display='none';const c=$('confok');c.style.display='block';
+  c.innerHTML=`✅ Réservation confirmée ! ${esc(r.nom)} reçoit automatiquement : « Votre table pour ${r.cov} le ${fdate(r.date)} à ${r.slot} est confirmée. À tout à l'heure à la Brasserie de la Bizhhh ! »`}
+$('f').onsubmit=e=>{e.preventDefault();const nom=$('nom').value.trim(),tel=$('tel').value.trim(),err=$('err');
+  if(!d.value)return err.textContent='Choisissez une date.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  err.textContent='';
+  const r={id:Date.now(),date:d.value,svc:st.svc,slot:st.slot,cov:st.cov,zone:st.zone,nom,tel,msg:$('msg').value.trim(),ok:false};
+  const a=load();a.push(r);save(a);render();last=r;
+  const txt=`🔔 Nouvelle réservation\n📅 ${fdate(r.date)} — ${r.svc==='midi'?'Midi':'Soir'} ${r.slot}\n👥 ${r.cov} couvert${r.cov>1?'s':''} · ${r.zone}\n👤 ${r.nom} — ${r.tel}${r.msg?`\n📝 ${r.msg}`:''}`;
+  $('bubble').innerHTML=esc(txt)+`<time>${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ✓✓</time>`;
+  $('pwa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Bonjour, je souhaite réserver :\n'+txt.replace('🔔 Nouvelle réservation\n',''))}`;
+  $('pconf').style.display='';$('confok').style.display='none';
+  $('pconf').onclick=()=>confirmR(r.id);
+  const p=$('preview');p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'center'});
+  $('submit').textContent='✅ Demande envoyée — en faire une autre';$('f').reset();d.value=iso(today);st.cov=2;$('covn').textContent=2;drawSlots()};
+function resetAll(){localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_seed');seed();render();$('preview').style.display='none'}
+/* Assistant */
+const QA=[
+ ['Horaires & adresse ?','📍 54 Rue Nationale, 35650 Rennes. <a href="https://www.google.com/maps/search/?api=1&query=54+Rue+Nationale+35650+Rennes" target="_blank" rel="noopener">Itinéraire →</a><br>Service le midi et le soir — pour les horaires du jour, écrivez-nous sur <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a>.'],
+ ['La carte, et pour les allergies ?','🥗 Cuisine de brasserie maison : formule du midi, viandes & grillades, bar. <a href="#carte" onclick="toggleBot()">Voir la carte →</a><br>Allergie ou régime particulier ? Notez-le dans le champ « précision » de la réservation, l\'équipe en tiendra compte.'],
+ ['Je veux réserver une table','📅 Parfait ! Choisissez date, service, couverts et créneau : c\'est direct et sans frais. <a href="#resa" onclick="toggleBot()">Réserver maintenant →</a>'],
+ ['Je voudrais parler au gérant','👤 Bien sûr : <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33685811697">appeler</a> · <a href="mailto:mickael.legendre35@gmail.com">e-mail</a>.']];
+function toggleBot(){const b=$('bot');b.style.display=b.style.display==='block'?'none':'block'}
+function ask(i){const bb=$('bb');bb.insertAdjacentHTML('beforeend',`<div class="msg me">${QA[i][0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="msg">${QA[i][1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+seed();render();
+</script>
+</body>
+</html>
