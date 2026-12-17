@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie de l'Ombre — Rennes · Réservez votre table</title>
+<meta name="description" content="Brasserie de l'Ombre à Rennes (Les Noës). Réservez votre table en ligne 24h/24, midi et soir, salle ou terrasse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110f;--bg2:#1d1916;--card:#241f1b;--line:#3a322b;--gold:#c9a24a;--gold2:#e3c57a;--cream:#f4ecdf;--muted:#b3a796;--green:#2fae66;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#2a2218,#3a2e1c);border-bottom:1px solid var(--line);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold2)}
+#promo .pb{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+#promo .pb span{background:#ffffff10;border-radius:20px;padding:2px 9px}
+#promo .pa{display:inline-flex;gap:12px;align-items:center;margin-top:3px}
+#promo .go{background:var(--gold);color:#1a140c;font-weight:700;text-decoration:none;border-radius:20px;padding:4px 12px}
+#promo .rep{color:var(--muted);font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:#14110fe8;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%}
+.brand strong{font-family:"Playfair Display",serif;font-size:18px;display:block}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a140c;font-weight:700;border:0;border-radius:40px;padding:13px 22px;cursor:pointer;text-decoration:none;font-size:15px;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#06341a}
+.btn.sm{padding:8px 14px;font-size:13px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+/* Hero */
+.hero{position:relative;min-height:76vh;display:flex;align-items:center;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg))}
+.hero .wrap{position:relative;z-index:2;padding-top:50px;padding-bottom:60px}
+.kicker{color:var(--gold2);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(36px,8vw,66px);margin:10px 0 14px}
+.hero p{max-width:560px;color:#e5dccd;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chips span{background:#00000066;border:1px solid #c9a24a55;border-radius:30px;padding:6px 12px;font-size:13px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:34px}
+.sec-t h2{font-size:clamp(28px,5vw,40px)}
+.sec-t p{color:var(--muted);margin-top:8px}
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gal img:hover{transform:scale(1.05)}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:span 2}}
+/* Booking */
+#reserver{background:var(--bg2)}
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:880px){.book{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step{font-size:12px;color:var(--gold2);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+input,select,textarea{width:100%;background:#17130f;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:70px;background:#17130f;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:11px 8px;cursor:pointer;font:inherit;font-size:14px;transition:.15s}
+.seg button.on,.slot.on{background:var(--gold);color:#1a140c;border-color:var(--gold);font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cov{display:flex;align-items:center;gap:12px}
+.cov button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#17130f;color:var(--cream);font-size:22px;cursor:pointer}
+.cov b{font-size:24px;min-width:40px;text-align:center}
+.err{color:#ff8a7a;font-size:13px;min-height:18px;margin-top:8px}
+.summary{background:#17130f;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted);margin-top:14px}
+.ok-box{display:none;background:#163a26;border:1px solid var(--green);border-radius:12px;padding:14px;margin-top:14px}
+/* Manager preview */
+.mgr h3{font-size:20px;margin-bottom:4px}
+.mgr .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;border:6px solid #2b2b2b;max-width:360px;margin:0 auto}
+.phone .top{display:flex;align-items:center;gap:8px;color:#e9edef;font-size:13px;margin-bottom:10px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.bubble{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:14px;white-space:pre-line}
+.bubble small{display:block;text-align:right;color:#9fc7bd;font-size:11px;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:30px 10px}
+.mail{background:#fff;color:#222;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.mail b{color:#000}
+.conf{margin-top:12px;width:100%}
+.confirmed{background:var(--green)!important;color:#fff!important}
+.tag{display:inline-block;font-size:11px;background:#c9a24a22;color:var(--gold2);border:1px solid #c9a24a55;border-radius:20px;padding:2px 9px;margin-top:10px}
+/* Dashboard */
+.dash{margin-top:22px}
+.dash-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dash-h h3{font-size:22px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:#17130f;border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st{font-size:12px;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.st.w{background:#c9a24a22;color:var(--gold2)}.st.c{background:#2fae6622;color:#6fe0a0}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:block;background:#17130f;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px}.tbl td{display:flex;justify-content:space-between;border:0;padding:5px 6px}.tbl td::before{content:attr(data-l);color:var(--muted);font-size:12px}}
+/* ROI */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{font-size:30px}
+.card h3{font-size:20px;margin:8px 0 6px}
+.card p{color:var(--muted);font-size:14px}
+.card .big{color:var(--gold2);font-weight:700;font-size:26px;font-family:"Playfair Display",serif}
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.contact ul{list-style:none}
+.contact li{padding:10px 0;border-bottom:1px solid var(--line)}
+.contact li a{color:var(--gold2);text-decoration:none}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:260px}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;filter:grayscale(.4) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:26px 0 100px;color:var(--muted);font-size:13px;text-align:center}
+/* Chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--gold);color:#1a140c;border:0;border-radius:40px;padding:13px 18px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px #0008;font-size:14px}
+#chat{position:fixed;right:16px;bottom:76px;z-index:60;width:min(350px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px #000a;display:none;overflow:hidden}
+#chat.open{display:block}
+#chat .ch{background:#2a2218;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .ch b{font-size:14px}#chat .ch small{display:block;color:#6fe0a0;font-size:11px}
+#chat .ch button{background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+#msgs{max-height:300px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:14px}
+.m.b{background:#17130f;border:1px solid var(--line)}
+.m.u{background:var(--gold);color:#1a140c;align-self:flex-end}
+.m a{color:var(--gold2)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{background:#17130f;border:1px solid var(--line);color:var(--cream);border-radius:20px;padding:7px 11px;font-size:12px;cursor:pointer}
+.qs button:hover{border-color:var(--gold)}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--green);color:#fff;padding:12px 18px;border-radius:30px;z-index:80;font-weight:600;transition:.35s;font-size:14px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>Aperçu personnalisé conçu pour <b>Brasserie de l'Ombre</b></div>
+  <div class="pb"><span>✅ 0 % commission (réservation directe sans plateforme)</span><span>🌙 Tables réservées 24h/24 même pendant le service</span><span>📲 Demandes reçues instantanément côté salle</span></div>
+  <div class="pa"><a class="go" href="#reserver">Tester la réservation ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo Brasserie de l'Ombre">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <span id="logoWrap"><img src="https://www.brasseriedelombre.com/img/logoFB.png" alt="Logo Brasserie de l'Ombre" onerror="this.replaceWith(document.getElementById('svgLogo').content.cloneNode(true))"></span>
+      <span><strong>Brasserie de l'Ombre</strong><small>Rennes · Les Noës</small></span>
+    </a>
+    <nav><a href="#galerie">La brasserie</a><a href="#reserver">Réserver</a><a href="#contact">Accès</a><a class="btn sm" href="#reserver">Réserver une table</a></nav>
+  </div>
+</header>
+<template id="svgLogo"><svg viewBox="0 0 64 64" aria-label="Logo BO"><circle cx="32" cy="32" r="31" fill="#1d1916" stroke="#c9a24a" stroke-width="2"/><path d="M20 22h20v4a10 10 0 0 1-20 0z" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M40 23h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M30 36v8M24 44h12" stroke="#c9a24a" stroke-width="2"/><text x="32" y="56" text-anchor="middle" font-family="Georgia" font-size="9" fill="#e3c57a" font-weight="700">B·O</text></svg></template>
+
+<section class="hero">
+  <img class="bgimg" src="https://www.brasseriedelombre.com/img/featured/1.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=70'">
+  <div class="wrap">
+    <div class="kicker">Brasserie · Rennes</div>
+    <h1>Brasserie de l'Ombre</h1>
+    <p>Une table conviviale aux Noës, à Rennes. Midi ou soir, en salle ou en terrasse : réservez en 30 secondes, sans appeler, sans attendre.</p>
+    <div class="chips"><span>📍 2 ter Les Noës, Rennes</span><span>🍽️ Service midi & soir</span><span>🌿 Salle & terrasse</span></div>
+    <div class="ctas"><a class="btn" href="#reserver">📅 Réserver une table</a><a class="btn ghost" href="tel:+33626764311">📞 06 26 76 43 11</a></div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="sec-t"><h2>L'ambiance de l'Ombre</h2><p>Une brasserie où l'on prend le temps.</p></div>
+    <div class="gal">
+      <figure><img loading="lazy" src="https://www.brasseriedelombre.com/img/featured/1.jpg" alt="Brasserie de l'Ombre" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&q=70'"></figure>
+      <figure><img loading="lazy" src="https://www.brasseriedelombre.com/img/featured/2.jpg" alt="Brasserie de l'Ombre" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=70'"></figure>
+      <figure><img loading="lazy" src="https://www.brasseriedelombre.com/img/featured/3.jpg" alt="Brasserie de l'Ombre" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900&q=70'"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <div class="sec-t"><div class="kicker">Réservation directe · 0 % commission</div><h2>Réservez votre table</h2><p>Testez-le vraiment : la demande arrive aussitôt côté salle (à droite).</p></div>
+    <div class="book">
+      <form class="panel" id="bookForm" novalidate>
+        <div class="step">1 · Date</div>
+        <input type="date" id="fDate" required>
+        <div class="step">2 · Service</div>
+        <div class="seg" id="segService"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+        <div class="step">3 · Nombre de couverts</div>
+        <div class="cov"><button type="button" id="cMinus">−</button><b id="cVal">2</b><button type="button" id="cPlus">+</button><span style="color:var(--muted);font-size:13px">personnes</span></div>
+        <div class="step">4 · Créneau horaire</div>
+        <div class="slots" id="slots"></div>
+        <div class="step">5 · Préférence</div>
+        <div class="seg" id="segZone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤷 Peu importe</button></div>
+        <div class="step">6 · Vos coordonnées</div>
+        <input id="fName" placeholder="Nom *" autocomplete="name" style="margin-bottom:10px">
+        <div class="row"><input id="fTel" type="tel" placeholder="Téléphone *" autocomplete="tel"><input id="fMail" type="email" placeholder="Email (optionnel)" autocomplete="email"></div>
+        <textarea id="fNote" rows="2" placeholder="Allergies, anniversaire, chaise bébé…" style="margin-top:10px"></textarea>
+        <div class="summary" id="summary"></div>
+        <div class="err" id="err"></div>
+        <button class="btn" style="width:100%;margin-top:6px" type="submit">✅ Envoyer ma demande de réservation</button>
+        <div class="ok-box" id="okBox"></div>
+      </form>
+
+      <div class="panel mgr" id="mgr">
+        <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="sub">Notification WhatsApp sur le 06 26 76 43 11 + copie email, à la seconde où le client valide.</div>
+        <div class="phone">
+          <div class="top"><i>📟</i><div><b>Réservations — Brasserie de l'Ombre</b><br><span style="color:#8696a0;font-size:11px">WhatsApp pro · en ligne</span></div></div>
+          <div id="notif"><div class="empty">⏳ Remplissez le formulaire à gauche…<br>la demande apparaîtra ici en direct.</div></div>
+        </div>
+        <div id="mailPrev"></div>
+        <button class="btn conf" id="confBtn" style="display:none">✅ Confirmer en 1 clic</button>
+        <div style="text-align:center"><span class="tag">⚡ Le client reçoit sa confirmation automatiquement</span></div>
+      </div>
+    </div>
+
+    <div class="panel dash">
+      <div class="dash-h">
+        <h3>📟 Gestion réservations côté salle</h3>
+        <div class="stats" id="stats"></div>
+      </div>
+      <table class="tbl"><thead><tr><th>Date</th><th>Service · Heure</th><th>Couverts</th><th>Zone</th><th>Client</th><th>Statut</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)"><span>💾 Sauvegardé sur cet appareil (démo localStorage)</span><button class="btn ghost sm" id="resetBtn" type="button">Réinitialiser la démo</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Brasserie de l'Ombre</h2></div>
+    <div class="cards">
+      <div class="card"><div class="ic">⏱️</div><div class="big">≈ 1 h / jour</div><h3>Temps gagné en service</h3><p>Plus besoin de décrocher en plein coup de feu : les réservations s'enregistrent seules, vous confirmez d'un clic entre deux tables.</p></div>
+      <div class="card"><div class="ic">🌙</div><div class="big">24h/24</div><h3>Clients captés le soir & le week-end</h3><p>Ceux qui cherchent une table à 23h ou le dimanche réservent chez vous au lieu de passer à la brasserie d'à côté.</p></div>
+      <div class="card"><div class="ic">💶</div><div class="big">0 %</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de frais par couvert comme sur les plateformes : chaque réservation est 100 % à vous, avec le contact du client.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg2)">
+  <div class="wrap contact">
+    <div>
+      <h2 style="font-size:32px;margin-bottom:14px">Nous trouver</h2>
+      <ul>
+        <li>📍 <a href="https://www.openstreetmap.org/node/6495311382" target="_blank" rel="noopener">2 ter Les Noës, 35380 Rennes</a></li>
+        <li>📞 <a href="tel:+33626764311">+33 6 26 76 43 11</a></li>
+        <li>💬 <a href="https://wa.me/33626764311?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        <li>✉️ <a href="mailto:contact@brasseriedelombre.com">contact@brasseriedelombre.com</a></li>
+        <li>👍 <a href="https://www.facebook.com/pages" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <div class="ctas" style="margin-top:18px"><a class="btn" href="#reserver">📅 Réserver</a><a class="btn wa" href="https://wa.me/33626764311" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    </div>
+    <div class="map"><iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.90%2C48.08%2C-1.80%2C48.14&layer=mapnik"></iframe></div>
+  </div>
+</section>
+
+<footer>© 2026 Brasserie de l'Ombre · Rennes — Démo de refonte mobile-first avec réservation directe · <a href="mailto:yliesmess@gmail.com">Me répondre →</a></footer>
+
+<button id="chatBtn" aria-label="Ouvrir l'assistant">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="ch"><div><b>Assistant Brasserie de l'Ombre</b><small>● Répond 24h/24</small></div><button id="chatX" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Comment puis-je vous aider ?</div></div>
+  <div class="qs">
+    <button data-q="h">🕒 Horaires & adresse</button>
+    <button data-q="c">🍽️ Carte & allergies</button>
+    <button data-q="r">📅 Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='bdo_resas_v1';
+const SLOTS={Midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:15','13:30'],Soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30']};
+const st={service:'Midi',zone:'Salle',cov:2,slot:null,current:null};
+const fDate=$('#fDate');
+const today=new Date();const iso=d=>d.toISOString().slice(0,10);
+fDate.min=iso(today);fDate.value=iso(new Date(today.getTime()+864e5));
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=v=>{if(!v)return'—';const d=new Date(v+'T12:00');return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
+
+function seed(){if(localStorage.getItem(KEY))return;const t=new Date(today.getTime()+864e5);save([
+ {id:1,date:iso(t),service:'Soir',slot:'20:00',cov:4,zone:'Terrasse',name:'Martin L.',tel:'06 •• •• •• 21',note:'Anniversaire',status:'c',ts:Date.now()-36e5},
+ {id:2,date:iso(t),service:'Midi',slot:'12:30',cov:2,zone:'Salle',name:'Sophie R.',tel:'07 •• •• •• 58',note:'',status:'w',ts:Date.now()-9e5}])}
+
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';
+  const taken=load().filter(r=>r.date===fDate.value&&r.service===st.service).map(r=>r.slot);
+  SLOTS[st.service].forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=h;
+    const full=(i===3&&st.service==='Soir'&&new Date(fDate.value).getDay()%6===5);
+    if(full){b.classList.add('full');b.disabled=true;b.title='Complet'}
+    if(taken.includes(h))b.title='Déjà demandé — encore des places';
+    if(st.slot===h)b.classList.add('on');
+    b.onclick=()=>{st.slot=h;renderSlots();sum()};box.appendChild(b)});
+}
+function sum(){$('#summary').innerHTML=`📋 <b style="color:var(--cream)">${fmtDate(fDate.value)}</b> · ${st.service} · ${st.slot||'<i>choisissez un créneau</i>'} · ${st.cov} pers. · ${st.zone}`}
+function seg(id,key){$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;if(key==='service'){st.slot=null;renderSlots()}sum()})}
+seg('#segService','service');seg('#segZone','zone');
+$('#cMinus').onclick=()=>{st.cov=Math.max(1,st.cov-1);$('#cVal').textContent=st.cov;sum()};
+$('#cPlus').onclick=()=>{st.cov=Math.min(20,st.cov+1);$('#cVal').textContent=st.cov;sum()};
+fDate.onchange=()=>{st.slot=null;renderSlots();sum()};
+
+$('#bookForm').onsubmit=e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const name=$('#fName').value.trim(),tel=$('#fTel').value.trim(),mail=$('#fMail').value.trim(),note=$('#fNote').value.trim();
+  if(!fDate.value||fDate.value<fDate.min)return err.textContent='⚠️ Choisissez une date à partir d\'aujourd\'hui.';
+  if(!st.slot)return err.textContent='⚠️ Choisissez un créneau horaire.';
+  if(name.length<2)return err.textContent='⚠️ Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='⚠️ Indiquez un téléphone valide.';
+  if(mail&&!/^\S+@\S+\.\S+$/.test(mail))return err.textContent='⚠️ Email invalide.';
+  const r={id:Date.now(),date:fDate.value,service:st.service,slot:st.slot,cov:st.cov,zone:st.zone,name,tel,mail,note,status:'w',ts:Date.now()};
+  const a=load();a.unshift(r);save(a);st.current=r.id;
+  const ok=$('#okBox');ok.style.display='block';
+  ok.innerHTML=`🎉 <b>Merci ${esc(name)} !</b> Votre demande pour <b>${st.cov} pers.</b> le <b>${fmtDate(r.date)} à ${r.slot}</b> est bien envoyée. Vous recevrez la confirmation par SMS/WhatsApp.`;
+  showNotif(r);renderTable();renderSlots();toast('📲 Demande transmise à la salle');
+  if(innerWidth<880)setTimeout(()=>$('#mgr').scrollIntoView({behavior:'smooth',block:'start'}),700);
+};
+
+function waText(r){return `🍽️ NOUVELLE RÉSERVATION\n📅 ${fmtDate(r.date)} · ${r.service} ${r.slot}\n👥 ${r.cov} couvert${r.cov>1?'s':''} · ${r.zone}\n👤 ${r.name}\n📞 ${r.tel}${r.note?'\n📝 '+r.note:''}`}
+function showNotif(r){
+  const t=new Date(r.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('#notif').innerHTML=`<div class="bubble">${esc(waText(r))}<small>${t} ✓✓</small></div>`;
+  $('#mailPrev').innerHTML=`<div class="mail">✉️ <b>contact@brasseriedelombre.com</b><br>Objet : <b>Réservation ${esc(r.name)} — ${r.cov} pers. ${fmtDate(r.date)} ${r.slot}</b></div>`;
+  const b=$('#confBtn');b.style.display='flex';b.className='btn conf'+(r.status==='c'?' confirmed':'');
+  b.textContent=r.status==='c'?'✅ Confirmée — client prévenu':'✅ Confirmer en 1 clic';
+  b.onclick=()=>confirmR(r.id);
+}
+function confirmR(id){
+  const a=load();const r=a.find(x=>x.id===id);if(!r)return;r.status='c';save(a);renderTable();
+  if(st.current===id)showNotif(r);
+  toast('✅ Réservation confirmée — SMS envoyé à '+r.name);
+}
+window.__conf=confirmR;
+function renderTable(){
+  const a=load().sort((x,y)=>(x.date+x.slot).localeCompare(y.date+y.slot));
+  const tb=$('#tbody');
+  tb.innerHTML=a.length?a.map(r=>`<tr><td data-l="Date">${fmtDate(r.date)}</td><td data-l="Service">${r.service} · <b>${r.slot}</b></td><td data-l="Couverts">👥 ${r.cov}</td><td data-l="Zone">${r.zone}</td><td data-l="Client">${esc(r.name)}<br><small style="color:var(--muted)">${esc(r.tel)}${r.note?' · '+esc(r.note):''}</small></td><td data-l="Statut"><span class="st ${r.status}">${r.status==='c'?'✅ Confirmée':'⏳ En attente'}</span></td><td>${r.status==='w'?`<button class="btn sm" onclick="__conf(${r.id})">✅ Confirmer en 1 clic</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" style="color:var(--muted);text-align:center">Aucune réservation pour le moment.</td></tr>';
+  const w=a.filter(r=>r.status==='w').length,cov=a.reduce((s,r)=>s+r.cov,0);
+  $('#stats').innerHTML=`<span>📋 ${a.length} réservations</span><span>👥 ${cov} couverts</span><span>⏳ ${w} à confirmer</span><span>💶 0 € de commission</span>`;
+}
+$('#resetBtn').onclick=()=>{localStorage.removeItem(KEY);seed();renderTable();renderSlots();toast('Démo réinitialisée')};
+
+/* Chat */
+const chat=$('#chat'),msgs=$('#msgs');
+$('#chatBtn').onclick=()=>chat.classList.toggle('open');$('#chatX').onclick=()=>chat.classList.remove('open');
+const A={
+ h:['Horaires & adresse','📍 2 ter Les Noës, 35380 Rennes.<br>🍽️ Service le midi et le soir — pour les horaires du jour, appelez le <a href="tel:+33626764311">06 26 76 43 11</a>.'],
+ c:['Carte & allergies','Notre carte de brasserie évolue selon le marché. Une allergie ? Indiquez-la dans le champ « Allergies » de la réservation, ou <a href="https://wa.me/33626764311?text=Bonjour%2C%20question%20allerg%C3%A8nes" target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a>.'],
+ r:['Réserver une table','Parfait ! Choisissez date, service, couverts et créneau ici : <a href="#reserver" onclick="document.getElementById(\'chat\').classList.remove(\'open\')">📅 Réserver maintenant</a> — 30 secondes, 0 appel.'],
+ g:['Parler au gérant','Bien sûr 👤 <a href="https://wa.me/33626764311?text=Bonjour%2C%20je%20souhaite%20parler%20au%20g%C3%A9rant" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33626764311">Appeler</a> · <a href="mailto:contact@brasseriedelombre.com">Email</a>']
+};
+$$('.qs button').forEach(b=>b.onclick=()=>{const [q,a]=A[b.dataset.q];
+  msgs.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);
+  setTimeout(()=>{msgs.insertAdjacentHTML('beforeend',`<div class="m b">${a}</div>`);msgs.scrollTop=1e5},400);msgs.scrollTop=1e5});
+
+seed();renderSlots();sum();renderTable();
+})();
+</script>
+</body>
+</html>
