@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdoul Express — Aperçu de la nouvelle boutique</title>
+<meta name="description" content="Abdoul Express : aperçu de refonte de la boutique en ligne — commande simple, panier clair, rapide sur mobile.">
+<style>
+:root{
+  --navy:#16324f; --navy-2:#24496f; --orange:#f26b1d; --orange-2:#ff8a3d; --sun:#ffd166;
+  --cream:#fff8f1; --white:#ffffff; --text:#1d2733; --muted:#4f5d6b; --line:#ead9c8; --green:#1f8a5b;
+  --radius:18px; --shadow:0 10px 30px rgba(22,50,79,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.65;color:var(--text);background:var(--cream);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--navy-2)}
+.wrap{width:min(1150px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.2;color:var(--navy)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.6rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:640px}
+section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;padding:0 1.6rem;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn-main{background:var(--orange);color:#fff;box-shadow:0 8px 20px rgba(242,107,29,.35)}
+.btn-main:hover{background:#d9580f}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.tag{display:inline-block;background:#ffe9d9;color:#a3420a;font-weight:700;font-size:.9rem;padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,248,241,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.35rem;color:var(--navy);text-decoration:none}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--orange-2));display:grid;place-items:center;color:#fff;font-size:1.3rem;font-weight:900}
+.logo span em{font-style:normal;color:var(--orange)}
+.menu{display:flex;gap:.4rem;list-style:none;align-items:center}
+.menu a{display:block;padding:.6rem 1rem;border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600}
+.menu a:hover{background:#ffe9d9}
+.cart-btn{position:relative;background:var(--navy);color:#fff;border:0;border-radius:999px;min-height:48px;padding:0 1.1rem;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.5rem}
+.cart-count{background:var(--orange);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.9rem}
+.burger{display:none;background:none;border:2px solid var(--navy);border-radius:12px;width:52px;height:48px;cursor:pointer;color:var(--navy);font-size:1.5rem}
+.right{display:flex;gap:.6rem;align-items:center}
+
+/* Hero */
+.hero{padding:150px 0 90px;background:radial-gradient(circle at 85% 20%,#ffe1c8 0,transparent 45%),radial-gradient(circle at 10% 90%,#fff0c2 0,transparent 40%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{margin-bottom:2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem}
+.trust{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:2rem;color:var(--muted);font-weight:600}
+.trust div{display:flex;align-items:center;gap:.4rem}
+.phone-mock{justify-self:center;width:min(320px,100%);aspect-ratio:9/17;background:var(--navy);border-radius:42px;padding:14px;box-shadow:0 30px 60px rgba(22,50,79,.25);position:relative}
+.screen{background:#fff;border-radius:30px;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.screen-top{background:linear-gradient(135deg,var(--orange),var(--orange-2));color:#fff;padding:1.2rem 1rem 1rem;font-weight:800}
+.screen-top small{display:block;font-weight:500;opacity:.9;font-size:.85rem}
+.screen-search{margin:-14px .8rem .6rem;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:.6rem .8rem;color:var(--muted);font-size:.85rem}
+.screen-items{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem .8rem}
+.mini{background:var(--cream);border-radius:14px;padding:.7rem;text-align:center;font-size:.8rem;font-weight:700;color:var(--navy)}
+.mini b{display:block;font-size:1.8rem}
+.screen-bar{margin-top:auto;background:var(--navy);color:#fff;text-align:center;padding:.9rem;font-weight:700;font-size:.9rem}
+.badge-float{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:.7rem 1rem;font-weight:700;font-size:.9rem;color:var(--navy)}
+.bf1{left:-40px;top:22%}.bf2{right:-36px;bottom:20%}
+.bf2 span{color:var(--green)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.card{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+.step-num{width:56px;height:56px;border-radius:50%;background:#ffe9d9;color:var(--orange);display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin-bottom:1rem}
+.card h3{font-size:1.3rem;margin-bottom:.4rem}
+.card p{color:var(--muted)}
+
+/* Shop */
+#boutique{background:#fff}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:2rem 0 1rem}
+.chip{min-height:50px;padding:0 1.3rem;border-radius:999px;border:2px solid var(--line);background:var(--cream);font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{flex:1;min-width:220px;max-width:360px}
+.search input{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);padding:0 1rem;font:inherit;background:var(--cream)}
+.demo-note{background:#fff6dc;border-left:5px solid var(--sun);padding:.9rem 1.1rem;border-radius:10px;color:#6b5200;font-size:.98rem;margin-bottom:1.5rem}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem}
+.product{background:var(--cream);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.p-visual{height:150px;display:grid;place-items:center;font-size:4rem}
+.p-body{padding:1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.p-cat{font-size:.85rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.p-name{font-weight:800;color:var(--navy);font-size:1.15rem}
+.p-price{font-size:1.3rem;font-weight:800;color:var(--text);margin-top:auto}
+.add{min-height:52px;border-radius:14px;border:0;background:var(--orange);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:.6rem}
+.add:hover{background:#d9580f}
+.add.ok{background:var(--green)}
+.empty{display:none;text-align:center;color:var(--muted);padding:2rem}
+
+/* Delivery */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.benefit{background:#fff;border-radius:var(--radius);padding:1.6rem;text-align:center;border:1px solid var(--line)}
+.benefit .ico{font-size:2.4rem;margin-bottom:.5rem}
+.benefit h3{font-size:1.15rem;margin-bottom:.3rem}
+.benefit p{color:var(--muted);font-size:1rem}
+
+/* Diagnostic band */
+.band{background:var(--navy);color:#fff;border-radius:28px;padding:3rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.band h2{color:#fff}
+.band p{color:#d6e2ee}
+.band ul{list-style:none;display:grid;gap:.8rem}
+.band li{background:rgba(255,255,255,.08);border-radius:14px;padding:.9rem 1.1rem;display:flex;gap:.7rem}
+.band li b{color:var(--sun)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:start}
+form{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);border:1px solid var(--line);display:grid;gap:1.1rem}
+label{font-weight:700;color:var(--navy);display:grid;gap:.4rem}
+input,select,textarea{font:inherit;min-height:54px;border-radius:12px;border:2px solid var(--line);padding:.7rem 1rem;background:var(--cream);color:var(--text);width:100%}
+textarea{min-height:130px;resize:vertical}
+.out{display:none;background:#eaf7f0;border:2px solid #bfe5d0;border-radius:14px;padding:1rem;white-space:pre-wrap;font-size:1rem;color:#14513a}
+.out.show{display:block}
+.err{color:#b3261e;font-weight:700;font-size:.98rem;min-height:1.2em}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(22,50,79,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.close{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.4rem;cursor:pointer}
+.lines{flex:1;overflow:auto;padding:1rem 1.4rem;display:grid;gap:.8rem;align-content:start}
+.line{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;background:var(--cream);border-radius:14px;padding:.8rem}
+.line .em{font-size:2rem}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800;cursor:pointer}
+.drawer-foot{padding:1.2rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.8rem}
+.total{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:800;color:var(--navy)}
+
+footer{background:var(--navy);color:#c9d6e3;padding:2.5rem 0;font-size:1rem;text-align:center}
+footer a{color:var(--sun)}
+footer small{display:block;margin-top:.6rem;opacity:.8}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-grid,.contact-grid,.band{grid-template-columns:1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .phone-mock{width:min(280px,80%)}
+  .bf1{left:-10px}.bf2{right:-10px}
+}
+@media (max-width:820px){
+  .burger{display:block}
+  .menu{position:fixed;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:1rem 4%;gap:.3rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu a{padding:1rem;font-size:1.15rem;background:#fff;border:1px solid var(--line)}
+  .cart-btn .label{display:none}
+}
+@media (max-width:560px){
+  section{padding:60px 0}
+  .hero{padding:120px 0 60px}
+  .benefits{grid-template-columns:1fr}
+  .band{padding:2rem 1.3rem}
+  form{padding:1.3rem}
+  .cta-row .btn{width:100%}
+  .logo{font-size:1.15rem}
+  .badge-float{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Abdoul Express — accueil">
+      <div class="logo-mark" aria-hidden="true">A</div>
+      <span>Abdoul <em>Express</em></span>
+    </a>
+    <div class="right">
+      <ul class="menu" id="menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#boutique">Boutique</a></li>
+        <li><a href="#livraison">Livraison</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="cart-btn" id="openCart" aria-label="Ouvrir le panier">🛒 <span class="label">Panier</span> <span class="cart-count" id="count">0</span></button>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag reveal">Site + application — même boutique, même panier</span>
+      <h1 class="reveal">Abdoul Express,<br>vos achats <em>en quelques clics.</em></h1>
+      <p class="lead reveal">Une boutique claire, rapide sur téléphone, où vos clients trouvent un produit, l'ajoutent au panier et commandent sans se perdre.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-main" href="#boutique">Voir la boutique →</a>
+        <a class="btn btn-ghost" href="#contact">Poser une question</a>
+      </div>
+      <div class="trust reveal">
+        <div>⚡ Pages rapides</div>
+        <div>🔒 Commande sécurisée HTTPS</div>
+        <div>📱 Pensé pour mobile</div>
+      </div>
+    </div>
+    <div class="phone-mock reveal-side" aria-hidden="true">
+      <div class="screen">
+        <div class="screen-top">Abdoul Express<small>Bonjour 👋 que cherchez-vous ?</small></div>
+        <div class="screen-search">🔍 Rechercher un produit…</div>
+        <div class="screen-items">
+          <div class="mini"><b>🛍️</b>Nouveautés</div>
+          <div class="mini"><b>🏷️</b>Promos</div>
+          <div class="mini"><b>📦</b>Mes commandes</div>
+          <div class="mini"><b>🚚</b>Suivi livraison</div>
+        </div>
+        <div class="screen-bar">Panier · Commander</div>
+      </div>
+      <div class="badge-float bf1">🛒 Ajouté au panier</div>
+      <div class="badge-float bf2"><span>✔</span> Commande confirmée</div>
+    </div>
+  </div>
+</section>
+
+<section id="etapes">
+  <div class="wrap">
+    <h2 class="reveal">Commander, c'est 3 étapes</h2>
+    <p class="lead reveal">Pas de menus compliqués : chaque client sait toujours où il en est.</p>
+    <div class="steps">
+      <div class="card reveal"><div class="step-num">1</div><h3>Je choisis</h3><p>Catégories simples, recherche immédiate, gros boutons.</p></div>
+      <div class="card reveal"><div class="step-num">2</div><h3>Je vérifie mon panier</h3><p>Quantités modifiables et total toujours visible.</p></div>
+      <div class="card reveal"><div class="step-num">3</div><h3>Je valide</h3><p>Un formulaire court, une confirmation claire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="boutique">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <h2 class="reveal">La boutique</h2>
+        <p class="lead reveal">Essayez : filtrez, cherchez, ajoutez au panier.</p>
+      </div>
+      <label class="search reveal" for="q"><span class="sr" style="position:absolute;left:-9999px">Rechercher</span>
+        <input id="q" type="search" placeholder="🔍 Rechercher un produit…">
+      </label>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie" id="filters"></div>
+    <p class="demo-note">ℹ️ Produits et prix <strong>d'exemple</strong> pour la démonstration — ils seront remplacés par le vrai catalogue Abdoul Express.</p>
+    <div class="products" id="products"></div>
+    <p class="empty" id="empty">Aucun produit trouvé. Essayez un autre mot.</p>
+  </div>
+</section>
+
+<section id="livraison">
+  <div class="wrap">
+    <h2 class="reveal">Ce que vos clients voient tout de suite</h2>
+    <p class="lead reveal">Les réponses aux questions qu'ils se posent avant d'acheter.</p>
+    <div class="benefits">
+      <div class="benefit reveal"><div class="ico">🚚</div><h3>Livraison</h3><p>Délais et zones affichés clairement.</p></div>
+      <div class="benefit reveal"><div class="ico">💳</div><h3>Paiement</h3><p>Moyens de paiement listés avant la commande.</p></div>
+      <div class="benefit reveal"><div class="ico">📦</div><h3>Suivi</h3><p>Statut de la commande consultable.</p></div>
+      <div class="benefit reveal"><div class="ico">💬</div><h3>Contact</h3><p>Une question ? Un formulaire simple.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <h2>Site et application : on remet tout d'aplomb</h2>
+        <p>Votre demande parle de diagnostiquer et corriger les problèmes du site et de l'application. Voici comment je procède, par écrit et étape par étape :</p>
+      </div>
+      <ul>
+        <li><b>1.</b> Diagnostic écrit : liste des bugs constatés et leur cause.</li>
+        <li><b>2.</b> Correction des blocages (panier, commande, affichage mobile).</li>
+        <li><b>3.</b> Mise à niveau du design, comme sur cet aperçu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="reveal">Une question avant de commander ?</h2>
+      <p class="lead reveal">Écrivez-nous en quelques mots. Le message est préparé automatiquement, avec le contenu de votre panier si vous en avez un.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Votre prénom
+        <input id="fname" autocomplete="given-name" required>
+      </label>
+      <label>Votre email
+        <input id="femail" type="email" autocomplete="email" required>
+      </label>
+      <label>Sujet
+        <select id="fsubject">
+          <option>Question sur un produit</option>
+          <option>Suivi de ma commande</option>
+          <option>Livraison</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Votre message
+        <textarea id="fmsg" required></textarea>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main" type="submit">Préparer mon message</button>
+      <div class="out" id="out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:#fff">Abdoul Express</strong> — boutique en ligne
+    <small>Aperçu de refonte préparé par Ylies · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></small>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 style="font-size:1.4rem;margin:0">🛒 Mon panier</h2>
+    <button class="close" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="lines" id="lines"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+    <button class="btn btn-main" id="checkout">Commander</button>
+    <p id="checkoutMsg" style="color:var(--green);font-weight:700;font-size:1rem" aria-live="polite"></p>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var products=[
+    {id:1,cat:"Mode",name:"T-shirt coton",price:14.9,em:"👕",bg:"#ffe3d1"},
+    {id:2,cat:"Mode",name:"Sneakers urbaines",price:49,em:"👟",bg:"#e3ecf7"},
+    {id:3,cat:"Maison",name:"Lot de 6 verres",price:12.5,em:"🥛",bg:"#fff0c2"},
+    {id:4,cat:"Maison",name:"Lampe de chevet",price:24,em:"💡",bg:"#e5f4ec"},
+    {id:5,cat:"High-tech",name:"Écouteurs sans fil",price:29.9,em:"🎧",bg:"#e3ecf7"},
+    {id:6,cat:"High-tech",name:"Chargeur rapide",price:15,em:"🔌",bg:"#ffe3d1"},
+    {id:7,cat:"Beauté",name:"Coffret soin visage",price:22,em:"🧴",bg:"#fde4ec"},
+    {id:8,cat:"Beauté",name:"Parfum 50 ml",price:35,em:"🌸",bg:"#fff0c2"}
+  ];
+  var cats=["Tout"].concat(products.map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  var state={cat:"Tout",q:"",cart:{}};
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return n.toFixed(2).replace(".",",")+" €"};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
+
+  // Filters
+  $("filters").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c==="Tout")+'" data-cat="'+c+'">'+c+'</button>'}).join("");
+  $("filters").addEventListener("click",function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    state.cat=b.dataset.cat;
+    [].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});
+    render();
+  });
+  $("q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
+
+  function render(){
+    var list=products.filter(function(p){
+      return (state.cat==="Tout"||p.cat===state.cat)&&(!state.q||(p.name+" "+p.cat).toLowerCase().indexOf(state.q)>-1);
+    });
+    $("products").innerHTML=list.map(function(p){
+      return '<article class="product"><div class="p-visual" style="background:'+p.bg+'" aria-hidden="true">'+p.em+'</div>'+
+        '<div class="p-body"><span class="p-cat">'+p.cat+'</span><span class="p-name">'+p.name+'</span>'+
+        '<span class="p-price">'+fmt(p.price)+'</span>'+
+        '<button class="add" data-id="'+p.id+'">Ajouter au panier</button></div></article>';
+    }).join("");
+    $("empty").style.display=list.length?"none":"block";
+  }
+  $("products").addEventListener("click",function(e){
+    var b=e.target.closest(".add"); if(!b) return;
+    var id=+b.dataset.id;
+    state.cart[id]=(state.cart[id]||0)+1;
+    b.textContent="✔ Ajouté"; b.classList.add("ok");
+    setTimeout(function(){b.textContent="Ajouter au panier";b.classList.remove("ok")},1200);
+    updateCart();
+  });
+
+  function cartItems(){
+    return Object.keys(state.cart).map(function(id){
+      var p=products.filter(function(x){return x.id===+id})[0];
+      return {p:p,q:state.cart[id]};
+    }).filter(function(i){return i.q>0});
+  }
+  function updateCart(){
+    var items=cartItems(), total=0, count=0;
+    items.forEach(function(i){total+=i.p.price*i.q;count+=i.q});
+    $("count").textContent=count;
+    $("total").textContent=fmt(total);
+    $("lines").innerHTML=items.length?items.map(function(i){
+      return '<div class="line"><span class="em" aria-hidden="true">'+i.p.em+'</span><div><strong>'+i.p.name+'</strong><br><span style="color:var(--muted)">'+fmt(i.p.price*i.q)+'</span></div>'+
+        '<div class="qty"><button data-id="'+i.p.id+'" data-d="-1" aria-label="Retirer un">−</button><span>'+i.q+'</span><button data-id="'+i.p.id+'" data-d="1" aria-label="Ajouter un">+</button></div></div>';
+    }).join(""):'<p style="color:var(--muted);text-align:center;padding:2rem 0">Votre panier est vide.</p>';
+    $("checkoutMsg").textContent="";
+  }
+  $("lines").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-id]"); if(!b) return;
+    var id=+b.dataset.id; state.cart[id]=Math.max(0,(state.cart[id]||0)+(+b.dataset.d));
+    if(!state.cart[id]) delete state.cart[id];
+    updateCart();
+  });
+
+  // Drawer
+  function openCart(o){
+    $("drawer").classList.toggle("open",o);$("overlay").classList.toggle("open",o);
+    $("drawer").setAttribute("aria-hidden",!o);
+    if(o) $("closeCart").focus();
+  }
+  $("openCart").onclick=function(){openCart(true)};
+  $("closeCart").onclick=function(){openCart(false)};
+  $("overlay").onclick=function(){openCart(false)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){openCart(false);toggleMenu(false)}});
+  $("checkout").onclick=function(){
+    if(!cartItems().length){$("checkoutMsg").style.color="#b3261e";$("checkoutMsg").textContent="Ajoutez d'abord un produit.";return}
+    $("checkoutMsg").style.color="var(--green)";
+    $("checkoutMsg").textContent="✔ Démonstration : ici le client passerait au paiement sécurisé.";
+  };
+
+  // Mobile menu
+  function toggleMenu(o){
+    $("menu").classList.toggle("open",o);
+    $("burger").setAttribute("aria-expanded",o);
+    $("burger").textContent=o?"✕":"☰";
+  }
+  $("burger").onclick=function(){toggleMenu(!$("menu").classList.contains("open"))};
+  $("menu").addEventListener("click",function(e){if(e.target.tagName==="A") toggleMenu(false)});
+
+  // Contact form
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=$("fname").value.trim(), m=$("femail").value.trim(), t=$("fmsg").value.trim();
+    if(!n||!t){$("err").textContent="Merci d'indiquer votre prénom et votre message.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$("err").textContent="Merci de vérifier votre adresse email.";return}
+    $("err").textContent="";
+    var items=cartItems();
+    var txt="Sujet : "+$("fsubject").value+"\nDe : "+n+" ("+m+")\n\n"+t;
+    if(items.length){
+      txt+="\n\nMon panier :\n"+items.map(function(i){return "- "+i.q+" × "+i.p.name+" ("+fmt(i.p.price*i.q)+")"}).join("\n");
+    }
+    $("out").textContent="✔ Message prêt (démonstration) :\n\n"+txt;
+    $("out").classList.add("show");
+  });
+
+  render(); updateCart();
+
+  // Animations (contenu visible par défaut si CDN bloqué)
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.addEventListener("load",function(){
+    if(reduce||!window.gsap||!window.ScrollTrigger) return;
+    try{
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from("#accueil .reveal",{y:30,opacity:0,duration:.8,stagger:.12,ease:"power3.out"});
+      gsap.from(".reveal-side",{x:40,opacity:0,rotate:3,duration:1,ease:"power3.out",delay:.2});
+      gsap.to(".bf1",{y:-10,duration:2,repeat:-1,yoyo:true,ease:"sine.inOut"});
+      gsap.to(".bf2",{y:10,duration:2.4,repeat:-1,yoyo:true,ease:"sine.inOut"});
+      gsap.utils.toArray("section:not(#accueil) .reveal").forEach(function(el){
+        gsap.from(el,{y:30,opacity:0,duration:.7,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+      });
+      ScrollTrigger.batch(".product",{start:"top 92%",once:true,onEnter:function(b){gsap.from(b,{y:24,opacity:0,stagger:.08,duration:.5})}});
+    }catch(err){document.querySelectorAll(".reveal,.reveal-side").forEach(function(el){el.style.opacity=1})}
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/ScrollTrigger.min.js" defer></script>
+</body>
+</html>
