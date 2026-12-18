@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Gabin Photographie – By Patrick Babou</title>
+<meta name="description" content="Studio Gabin Photographie, by Patrick Babou. Portrait artistique en noir et blanc : l’art de révéler l’essentiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF9F7;
+    --paper:#F2EEE8;
+    --sand:#E7E0D6;
+    --ink:#1B1A18;
+    --ink-soft:#4A4640;
+    --bronze:#9C7B52;
+    --bronze-dark:#755A36;
+    --line:rgba(27,26,24,.12);
+    --radius:4px;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --max:1200px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.75;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0 0 1.1em}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-dark);font-weight:500;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--bronze)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:200}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(250,249,247,.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s;
+  }
+  .site-header.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,0,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+  .brand strong{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.01em}
+  .brand span{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze-dark);margin-top:6px}
+  .menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+  .menu a{
+    display:block;padding:10px 16px;text-decoration:none;font-size:17px;letter-spacing:.04em;position:relative;
+  }
+  .menu a::after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:1px;background:var(--bronze);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+  .menu .cta-link{background:var(--ink);color:var(--ivory);border-radius:999px;padding:10px 22px;margin-left:8px}
+  .menu .cta-link::after{display:none}
+  .menu .cta-link:hover{background:var(--bronze-dark)}
+  .burger{
+    display:none;width:52px;height:52px;border:1px solid var(--line);background:transparent;border-radius:50%;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  }
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .3s, opacity .3s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:140px 0 90px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(42px,6vw,78px);margin-bottom:28px}
+  .hero h1 em{font-style:italic;color:var(--bronze-dark)}
+  .hero .lead{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,27px);line-height:1.5;color:var(--ink-soft);max-width:30ch;margin-bottom:38px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;
+    border-radius:999px;font-family:var(--sans);font-size:17px;font-weight:500;letter-spacing:.03em;text-decoration:none;
+    cursor:pointer;border:1px solid var(--ink);transition:background .3s, color .3s, transform .3s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:var(--ivory)}
+  .btn-dark:hover{background:var(--bronze-dark);border-color:var(--bronze-dark)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+  .hero-photo{position:relative;justify-self:end;width:100%;max-width:470px}
+  .hero-photo .frame{position:relative;aspect-ratio:683/1024;overflow:hidden;background:linear-gradient(160deg,var(--sand),var(--paper));border-radius:var(--radius);cursor:zoom-in}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .hero-photo::before{content:"";position:absolute;inset:28px -28px -28px 28px;border:1px solid var(--bronze);border-radius:var(--radius);z-index:-1;opacity:.55}
+  .caption{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px;letter-spacing:.08em;color:var(--ink-soft)}
+  .caption b{font-weight:500;color:var(--ink);letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+  .scroll-hint{display:flex;align-items:center;gap:12px;margin-top:56px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .scroll-hint i{display:block;width:1px;height:44px;background:linear-gradient(var(--bronze),transparent);animation:drip 2.4s infinite var(--ease);transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+  /* ---------- Manifesto ---------- */
+  .manifesto{background:var(--ink);color:var(--ivory);padding:120px 0;text-align:center}
+  .manifesto blockquote{margin:0 auto;max-width:880px;font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.3;font-style:italic;font-weight:400}
+  .manifesto blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--bronze);margin-bottom:22px;font-style:normal}
+  .manifesto p.sub{max-width:640px;margin:36px auto 0;color:rgba(250,249,247,.78);font-size:18px}
+  .manifesto .sign{margin-top:28px;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:#C9AE86}
+
+  /* ---------- Sections ---------- */
+  section{position:relative}
+  .section{padding:120px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(36px,4.6vw,60px);max-width:16ch}
+  .section-head p{max-width:42ch;color:var(--ink-soft);margin:0}
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
+  .gallery .col{display:grid;gap:24px}
+  .shot{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);background:linear-gradient(160deg,var(--sand),var(--paper));cursor:zoom-in}
+  .shot button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+  .shot button:focus-visible{outline:3px solid var(--bronze);outline-offset:-3px}
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease), filter .6s}
+  .shot:hover img{transform:scale(1.04)}
+  .shot.tall{aspect-ratio:683/1024}
+  .shot.wide{aspect-ratio:3/2}
+  .shot figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:22px 24px;
+    background:linear-gradient(transparent,rgba(20,18,16,.72));color:#fff;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none;
+  }
+  .shot figcaption span{font-family:var(--serif);font-size:24px;font-style:italic}
+  .shot figcaption small{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+  .zoom-ico{
+    position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;
+    background:rgba(250,249,247,.92);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.35s var(--ease);pointer-events:none;
+  }
+  .shot:hover .zoom-ico,.shot button:focus-visible ~ .zoom-ico{opacity:1;transform:scale(1)}
+  .gallery-note{margin-top:28px;font-size:16px;color:var(--ink-soft);text-align:center}
+
+  /* ---------- About ---------- */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .about-photo{position:relative;aspect-ratio:1200/799;overflow:hidden;border-radius:var(--radius);background:linear-gradient(160deg,var(--sand),var(--ivory))}
+  .about-photo img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-size:clamp(36px,4.4vw,56px);margin-bottom:26px}
+  .about .quote{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2vw,26px);line-height:1.5;border-left:2px solid var(--bronze);padding-left:24px;margin:0 0 28px;color:var(--ink)}
+  .about p{color:var(--ink-soft)}
+
+  /* ---------- Prestations ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:40px 34px;transition:transform .4s var(--ease), box-shadow .4s}
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 24px 48px -32px rgba(0,0,0,.3)}
+  .pillar .num{font-family:var(--serif);font-size:20px;color:var(--bronze-dark);font-style:italic;margin-bottom:18px;display:block}
+  .pillar h3{font-size:30px;margin-bottom:14px}
+  .pillar p{color:var(--ink-soft);margin:0;font-size:17px}
+
+  /* Planner */
+  .planner{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .planner-form{padding:48px 44px}
+  .planner-form h3{font-size:36px;margin-bottom:10px}
+  .planner-form > p{color:var(--ink-soft)}
+  fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+  legend{font-weight:500;font-size:17px;margin-bottom:12px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{
+    display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:1px solid var(--line);border-radius:999px;
+    font-size:17px;cursor:pointer;transition:background .25s, color .25s, border-color .25s;user-select:none;
+  }
+  .chip span:hover{border-color:var(--bronze)}
+  .chip input:checked + span{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  .chip input:focus-visible + span{outline:3px solid var(--bronze);outline-offset:2px}
+  .planner-out{background:var(--ink);color:var(--ivory);padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .planner-out .eyebrow{color:#C9AE86}
+  .planner-out .eyebrow::before{background:#C9AE86}
+  .summary{font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);line-height:1.45;font-style:italic;margin:0}
+  .summary b{font-style:normal;font-weight:500;color:#E2CBA6}
+  .price-note{font-size:16px;color:rgba(250,249,247,.75);border-top:1px solid rgba(250,249,247,.18);padding-top:20px;margin:0}
+  .btn-light{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+  .btn-light:hover{background:#E2CBA6;border-color:#E2CBA6}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--paper)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .contact-photo{aspect-ratio:1024/678;overflow:hidden;border-radius:var(--radius);background:linear-gradient(160deg,var(--sand),var(--ivory));margin-top:36px}
+  .contact-photo img{width:100%;height:100%;object-fit:cover}
+  .contact h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:22px}
+  .contact-intro{color:var(--ink-soft);max-width:40ch}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 40px}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-weight:500;margin-bottom:8px;font-size:17px}
+  .field label small{font-weight:400;color:var(--ink-soft);font-size:15px}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--ivory);
+    border:1px solid rgba(27,26,24,.22);border-radius:var(--radius);padding:15px 16px;min-height:56px;transition:border-color .25s, box-shadow .25s;
+  }
+  .field textarea{min-height:170px;resize:vertical;line-height:1.6}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 4px rgba(156,123,82,.18)}
+  .field.invalid input,.field.invalid textarea{border-color:#B3261E}
+  .err{display:none;color:#B3261E;font-size:15px;margin-top:6px}
+  .field.invalid .err{display:block}
+  .form-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:8px}
+  .form-foot p{margin:0;font-size:15px;color:var(--ink-soft)}
+  .success{display:none;text-align:center;padding:24px 8px}
+  .success:focus{outline:none}
+  .success.show{display:block;animation:fadeUp .6s var(--ease)}
+  .success .check{width:76px;height:76px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--bronze)}
+  .success h3{font-size:36px;margin-bottom:12px}
+  .success p{color:var(--ink-soft);max-width:36ch;margin:0 auto 28px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--ivory)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+  .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+  .foot nav a{text-decoration:none;font-size:17px;padding:6px 0}
+  .foot nav a:hover{color:var(--bronze-dark)}
+  .legal{margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--ink-soft)}
+  .legal a{color:var(--bronze-dark)}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(14,13,12,.96);display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;transition:opacity .35s, visibility .35s;padding:72px 16px 96px;
+  }
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox figure{margin:0;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+  .lightbox img{max-height:calc(100vh - 190px);max-width:100%;width:auto;object-fit:contain;border-radius:2px;transform:scale(.97);transition:transform .45s var(--ease), opacity .3s}
+  .lightbox.open img{transform:none}
+  .lightbox figcaption{color:#EDE6DB;margin-top:18px;font-family:var(--serif);font-size:22px;font-style:italic;text-align:center}
+  .lb-btn{
+    position:absolute;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);
+    color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.18)}
+  .lb-close{top:16px;right:16px}
+  .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;top:30px;left:24px;color:#C9AE86;font-size:14px;letter-spacing:.2em}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.contact-grid,.planner{grid-template-columns:1fr}
+    .hero{padding:120px 0 72px}
+    .hero-grid{gap:56px}
+    .hero-photo{justify-self:center;max-width:420px}
+    .pillars{grid-template-columns:1fr}
+    .about-grid{gap:44px}
+    .contact-grid{gap:40px}
+    .section{padding:90px 0}
+  }
+  @media (max-width:820px){
+    .burger{display:flex}
+    .menu{
+      position:fixed;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);
+      padding:12px 24px 28px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(0,0,0,.25);
+      transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s var(--ease);
+    }
+    .menu.open{transform:none;opacity:1;visibility:visible}
+    .menu a{padding:16px 4px;font-size:20px;border-bottom:1px solid var(--line)}
+    .menu a::after{display:none}
+    .menu .cta-link{margin:18px 0 0;text-align:center;border-bottom:0}
+  }
+  @media (max-width:640px){
+    body{font-size:17.5px}
+    .wrap{padding:0 20px}
+    .gallery{grid-template-columns:1fr;gap:18px}
+    .gallery .col{gap:18px}
+    .hero-photo::before{inset:16px -10px -16px 16px}
+    .btns .btn{flex:1 1 100%}
+    .manifesto{padding:90px 0}
+    .planner-form,.planner-out,.card{padding:32px 22px}
+    .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
+    .lb-prev{left:calc(50% - 70px)}
+    .lb-next{right:calc(50% - 70px)}
+    .shot figcaption span{font-size:21px}
+    .section-head{margin-bottom:40px}
+    .form-foot .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#galerie">Aller à la galerie</a>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#accueil" class="brand" aria-label="Studio Gabin Photographie — retour à l’accueil">
+      <strong>Studio Gabin</strong>
+      <span>By Patrick Babou</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#prestations">Prestations</a></li>
+      <li><a href="#contact" class="cta-link">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow" data-hero>Studio Gabin Photographie</span>
+        <h1 data-hero>Portrait&nbsp;: l’art de révéler <em>l’essentiel</em></h1>
+        <p class="lead" data-hero>« Il existe dans chaque visage une part d’invisible, une vérité silencieuse que les mots ne savent pas toujours exprimer. »</p>
+        <div class="btns" data-hero>
+          <a href="#galerie" class="btn btn-dark">Voir la galerie</a>
+          <a href="#contact" class="btn btn-ghost">Réserver une séance</a>
+        </div>
+        <div class="scroll-hint" data-hero aria-hidden="true"><i></i>Découvrir</div>
+      </div>
+      <div class="hero-photo" data-hero-photo>
+        <div class="frame" role="button" tabindex="0" aria-label="Agrandir le portrait de Chloris P." data-open="0">
+          <img src="https://patrick-babou.fr/wp-content/uploads/2026/10/PB_001-1-683x1024.jpg" alt="Portrait en noir et blanc de Chloris P., par Patrick Babou" width="683" height="1024" fetchpriority="high" onerror="this.style.display='none'">
+        </div>
+        <div class="caption"><b>Portrait</b><span>Chloris P.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTE -->
+  <section class="manifesto" aria-label="Le noir et blanc">
+    <div class="wrap">
+      <blockquote data-reveal>J’aime particulièrement le noir et blanc pour sa capacité à nous affranchir du superflu.</blockquote>
+      <p class="sub" data-reveal>En retirant la couleur, il ne retire rien à l’émotion. Il invite le regard à s’attarder sur l’essentiel&nbsp;: la lumière qui effleure un visage, la profondeur d’une ombre, la délicatesse d’un geste, l’intensité d’une présence.</p>
+      <div class="sign" data-reveal>— Patrick Babou</div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section class="section" id="galerie">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Galerie</span>
+          <h2 data-reveal>Une vérité silencieuse, en lumière et en ombre</h2>
+        </div>
+        <p data-reveal>Un regard, une hésitation, une expression fugitive peuvent parfois en dire davantage qu’une pose parfaitement maîtrisée.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot tall" data-reveal-img>
+          <button type="button" data-open="0" aria-label="Agrandir : Portrait — Chloris P.">
+            <img src="https://patrick-babou.fr/wp-content/uploads/2026/10/PB_001-1-683x1024.jpg" alt="Portrait de Chloris P." width="683" height="1024" loading="lazy" onerror="this.style.display='none'">
+          </button>
+          <span class="zoom-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1A18" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span>
+          <figcaption><span>Chloris P.</span><small>Portrait</small></figcaption>
+        </figure>
+        <div class="col">
+          <figure class="shot wide" data-reveal-img>
+            <button type="button" data-open="1" aria-label="Agrandir : Lumière et monochrome">
+              <img src="https://patrick-babou.fr/wp-content/uploads/2026/07/Contact-1024x678.jpg" alt="Photographie du Studio Gabin" width="1024" height="678" loading="lazy" onerror="this.style.display='none'">
+            </button>
+            <span class="zoom-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1A18" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span>
+            <figcaption><span>Lumière &amp; monochrome</span><small>Studio Gabin</small></figcaption>
+          </figure>
+          <figure class="shot wide" data-reveal-img>
+            <button type="button" data-open="2" aria-label="Agrandir : Patrick">
+              <img src="https://patrick-babou.fr/wp-content/uploads/2026/07/A-propos-1200x799.jpg" alt="Photographie de Patrick Babou" width="1200" height="799" loading="lazy" onerror="this.style.display='none'">
+            </button>
+            <span class="zoom-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1A18" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span>
+            <figcaption><span>Raconter une histoire</span><small>Patrick</small></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="gallery-note">Cliquez sur une photo pour l’admirer en plein écran.</p>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section about" id="patrick" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-photo" data-reveal-img>
+        <img src="https://patrick-babou.fr/wp-content/uploads/2026/07/A-propos-1200x799.jpg" alt="Patrick Babou, photographe du Studio Gabin" width="1200" height="799" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>Le photographe</span>
+        <h2 id="about-title" data-reveal>Patrick</h2>
+        <p class="quote" data-reveal>« Je ne prends pas de photos pour des photographes, mais je raconte des histoires pour ceux qui les découvrent. »</p>
+        <p data-reveal>Je crois que les plus belles images ne se contentent pas de montrer un moment&nbsp;: elles racontent une histoire, transmettent une émotion et deviennent des souvenirs intemporels.</p>
+        <p data-reveal>Être photographe, pour moi, c’est une manière simple de narrer les histoires qui demeurent silencieuses entre les mots.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATIONS -->
+  <section class="section" id="prestations">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Prestations</span>
+          <h2 data-reveal>La séance de portrait artistique</h2>
+        </div>
+        <p data-reveal>Un espace de liberté et de confiance. Une parenthèse hors du quotidien, pour vous regarder autrement.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar" data-reveal>
+          <span class="num">01</span>
+          <h3>Une rencontre</h3>
+          <p>Le portrait est une rencontre avec la part insaisissable de l’autre. Le temps de suspendre le jugement que l’on porte sur son apparence.</p>
+        </article>
+        <article class="pillar" data-reveal>
+          <span class="num">02</span>
+          <h3>La lumière &amp; le monochrome</h3>
+          <p>La lumière et les nuances de noir et blanc créent des ambiances qui touchent le spectateur, sans rien retirer à l’émotion.</p>
+        </article>
+        <article class="pillar" data-reveal>
+          <span class="num">03</span>
+          <h3>La composition</h3>
+          <p>L’agencement des éléments dans l’image évoque une atmosphère particulière et renforce l’émotion ressentie.</p>
+        </article>
+      </div>
+
+      <!-- Module interactif : préparer sa demande -->
+      <div class="planner" id="planner" data-reveal>
+        <form class="planner-form" id="plannerForm" onsubmit="return false">
+          <h3>Préparez votre séance</h3>
+          <p>Trois choix simples. Votre message est rédigé pour vous.</p>
+
+          <fieldset>
+            <legend>1. Votre envie</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="envie" value="un portrait artistique" checked><span>Portrait artistique</span></label>
+              <label class="chip"><input type="radio" name="envie" value="offrir une séance de portrait"><span>Offrir une séance</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Le rendu souhaité</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="rendu" value="en noir et blanc" checked><span>Noir &amp; blanc</span></label>
+              <label class="chip"><input type="radio" name="rendu" value="en couleur"><span>Couleur</span></label>
+              <label class="chip"><input type="radio" name="rendu" value="selon vos conseils"><span>Vos conseils</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Votre disponibilité</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="dispo" value="en semaine" checked><span>En semaine</span></label>
+              <label class="chip"><input type="radio" name="dispo" value="le week-end"><span>Le week-end</span></label>
+              <label class="chip"><input type="radio" name="dispo" value="à convenir"><span>À convenir</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="planner-out" aria-live="polite">
+          <div>
+            <span class="eyebrow">Votre demande</span>
+            <p class="summary" id="summary">Je souhaite <b>un portrait artistique</b>, <b>en noir et blanc</b>, plutôt <b>en semaine</b>.</p>
+          </div>
+          <p class="price-note">Chaque séance est unique&nbsp;: Patrick vous répond personnellement avec une proposition adaptée.</p>
+          <button type="button" class="btn btn-light" id="useSummary">Utiliser ce message&nbsp;→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Contact</span>
+        <h2 data-reveal>Parlons de votre portrait</h2>
+        <p class="contact-intro" data-reveal>Se laisser photographier, c’est accepter de se regarder autrement. Écrivez quelques mots&nbsp;: Patrick vous répond personnellement.</p>
+        <div class="contact-photo" data-reveal-img>
+          <img src="https://patrick-babou.fr/wp-content/uploads/2026/07/Contact-1024x678.jpg" alt="Studio Gabin Photographie" width="1024" height="678" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="card" data-reveal>
+        <form id="contactForm" novalidate>
+          <div class="field" id="f-name">
+            <label for="cf-name">Votre nom <small>(obligatoire)</small></label>
+            <input type="text" id="cf-name" name="cf-name" autocomplete="name" required>
+            <div class="err">Merci d’indiquer votre nom.</div>
+          </div>
+          <div class="field" id="f-email">
+            <label for="cf-email">Votre e-mail <small>(obligatoire)</small></label>
+            <input type="email" id="cf-email" name="cf-email" autocomplete="email" inputmode="email" required>
+            <div class="err">Merci d’indiquer une adresse e-mail valide.</div>
+          </div>
+          <div class="field">
+            <label for="cf-subject">Sujet</label>
+            <input type="text" id="cf-subject" name="cf-subject" placeholder="Ex. : séance portrait">
+          </div>
+          <div class="field" id="f-msg">
+            <label for="cf-message">Votre message</label>
+            <textarea id="cf-message" name="cf-message" placeholder="Parlez-moi de votre envie, de vos disponibilités…"></textarea>
+            <div class="err">Écrivez quelques mots pour Patrick.</div>
+          </div>
+          <div class="form-foot">
+            <p>Réponse personnelle, sans engagement.</p>
+            <button type="submit" class="btn btn-dark">Envoyer le message</button>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+          <div class="check"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#755A36" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Merci <span id="successName"></span></h3>
+          <p>Votre message est bien parti. Patrick vous répondra personnellement très prochainement.</p>
+          <button type="button" class="btn btn-ghost" id="again">Envoyer un autre message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#accueil" class="brand"><strong>Studio Gabin</strong><span>By Patrick Babou</span></a>
+      <nav aria-label="Pied de page">
+        <a href="#accueil">Accueil</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#prestations">Prestations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© Patrick Babou — Tous droits réservés</span>
+      <span>Maquette de refonte préparée par <a href="mailto:yliesmess@gmail.com">Ylies</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran" aria-hidden="true">
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure>
+    <img id="lbImg" src="" alt="" onerror="this.style.display='none'">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header & menu ---------- */
+  var header = document.querySelector('.site-header');
+  var burger = $('burger'), menu = $('menu');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('open')){ setMenu(false); burger.focus(); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 820) setMenu(false); });
+
+  /* Lien actif dans le menu */
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    ['accueil','galerie','prestations','contact'].forEach(function(id){ var s = $(id); if(s) io.observe(s); });
+  }
+
+  /* ---------- Lightbox ---------- */
+  var photos = [
+    {src:'https://patrick-babou.fr/wp-content/uploads/2026/10/PB_001-1-683x1024.jpg', cap:'Portrait — Chloris P.', alt:'Portrait de Chloris P.'},
+    {src:'https://patrick-babou.fr/wp-content/uploads/2026/07/Contact-1024x678.jpg', cap:'Lumière & monochrome — Studio Gabin', alt:'Photographie du Studio Gabin'},
+    {src:'https://patrick-babou.fr/wp-content/uploads/2026/07/A-propos-1200x799.jpg', cap:'Raconter une histoire — Patrick', alt:'Photographie de Patrick Babou'}
+  ];
+  var lb = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap'), lbCount = $('lbCount'), lbClose = $('lbClose');
+  var current = 0, lastFocus = null;
+
+  function show(i){
+    current = (i + photos.length) % photos.length;
+    var p = photos[current];
+    lbImg.style.display = '';
+    lbImg.src = p.src; lbImg.alt = p.alt;
+    lbCap.textContent = p.cap;
+    lbCount.textContent = (current + 1) + ' / ' + photos.length;
+  }
+  function openLb(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ lbClose.focus(); }, 50);
+  }
+  function closeLb(){
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    var i = parseInt(el.getAttribute('data-open'), 10);
+    el.addEventListener('click', function(){ openLb(i); });
+    if(el.tagName !== 'BUTTON'){
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(i); }
+      });
+    }
+  });
+  lbClose.addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(current - 1); });
+  $('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(current + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    else if(e.key === 'ArrowLeft') show(current - 1);
+    else if(e.key === 'ArrowRight') show(current + 1);
+    else if(e.key === 'Tab'){
+      var f = lb.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  /* Balayage sur mobile */
+  var tx = null;
+  lb.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  /* ---------- Module : préparer sa séance ---------- */
+  var pf = $('plannerForm'), summary = $('summary');
+  function val(name){ var c = pf.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ''; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function dispoPhrase(d, html){
+    if(d === 'à convenir') return html ? '<b>date à convenir ensemble</b>' : 'date à convenir ensemble';
+    return html ? 'plutôt <b>' + esc(d) + '</b>' : 'plutôt ' + d;
+  }
+  function updateSummary(){
+    summary.innerHTML = 'Je souhaite <b>' + esc(val('envie')) + '</b>, <b>' + esc(val('rendu')) + '</b>, ' + dispoPhrase(val('dispo'), true) + '.';
+  }
+  pf.addEventListener('change', updateSummary); updateSummary();
+
+  /* ---------- Formulaire de contact ---------- */
+  var form = $('contactForm'), success = $('success');
+  var nameEl = $('cf-name'), emailEl = $('cf-email'), subjEl = $('cf-subject'), msgEl = $('cf-message');
+
+  function setErr(id, bad){ $(id).classList.toggle('invalid', bad); }
+  function clearErrs(){ ['f-name','f-email','f-msg'].forEach(function(id){ setErr(id, false); }); }
+  function showForm(){ success.classList.remove('show'); form.style.display = ''; }
+
+  $('useSummary').addEventListener('click', function(){
+    var envie = val('envie');
+    var subj = envie.indexOf('offrir') === 0 ? 'Offrir une séance portrait' : 'Demande de séance portrait artistique';
+    var msg = 'Bonjour Patrick,\n\nJe souhaite ' + envie + ', ' + val('rendu') + ', ' + dispoPhrase(val('dispo'), false) + '.\n\n' +
+              'Pourriez-vous me faire une proposition ?\n\nMerci et à bientôt.';
+    showForm();
+    subjEl.value = subj;
+    msgEl.value = msg;
+    setErr('f-msg', false);
+    $('contact').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    setTimeout(function(){ try{ nameEl.focus({preventScroll:true}); }catch(err){ nameEl.focus(); } }, reduce ? 0 : 700);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = nameEl.value.trim(), email = emailEl.value.trim(), msg = msgEl.value.trim();
+    var okName = name.length > 1,
+        okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),
+        okMsg = msg.length > 2;
+    setErr('f-name', !okName); setErr('f-email', !okEmail); setErr('f-msg', !okMsg);
+    if(!okName){ nameEl.focus(); return; }
+    if(!okEmail){ emailEl.focus(); return; }
+    if(!okMsg){ msgEl.focus(); return; }
+    $('successName').textContent = name.split(/\s+/)[0] + '\u00a0!';
+    form.style.display = 'none';
+    success.classList.add('show');
+    try{ success.focus({preventScroll:true}); }catch(err){ success.focus(); }
+  });
+  [nameEl, emailEl, msgEl].forEach(function(el){
+    el.addEventListener('input', function(){ var f = el.closest('.field'); if(f) f.classList.remove('invalid'); });
+  });
+  $('again').addEventListener('click', function(){
+    form.reset();
+    clearErrs();
+    showForm();
+    nameEl.focus();
+  });
+
+  /* ---------- Animations GSAP (contenu visible par défaut si CDN bloqué) ---------- */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('[data-hero]', {y:36, opacity:0, duration:1.1, ease:'power3.out', stagger:.12, delay:.1});
+    gsap.from('[data-hero-photo]', {y:50, opacity:0, duration:1.4, ease:'power3.out', delay:.25});
+    gsap.fromTo('[data-hero-photo] img', {scale:1.12}, {scale:1, duration:1.8, ease:'power2.out', delay:.25});
+    gsap.to('[data-hero-photo] .frame', {
+      yPercent:-4, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}
+    });
+
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+    });
+    gsap.utils.toArray('[data-reveal-img]').forEach(function(el){
+      var img = el.querySelector('img');
+      gsap.from(el, {y:50, opacity:0, duration:1.2, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+      if(img) gsap.from(img, {scale:1.15, duration:1.6, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 90%', once:true},
+        onComplete:function(){ gsap.set(img, {clearProps:'transform'}); }});
+    });
+
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  }
+})();
+</script>
+</body>
+</html>
