@@ -517,12 +517,12 @@ footer a{color:#fff}
             <p class="err">Merci d'écrire quelques mots.</p>
           </div>
           <p class="form-note">Les champs marqués d'un <span class="req">*</span> sont obligatoires.</p>
-          <button type="submit" class="btn btn-primary">Préparer mon message</button>
+          <button type="submit" class="btn btn-primary">Envoyer ma demande d'essai</button>
         </form>
         <div class="success" id="success" role="status" aria-live="polite">
-          <p><strong>Merci&nbsp;! Votre message est prêt et copié.</strong></p>
-          <p id="success-detail">Dans le futur site, il sera envoyé directement à Isabelle. En attendant, ouvrez le formulaire officiel et collez-le.</p>
-          <a class="btn btn-primary" href="https://www.kyzimi.org/contact/" target="_blank" rel="noopener">Ouvrir le formulaire Kyzimi</a>
+          <p><strong>Merci&nbsp;! Votre demande est bien prise en compte.</strong></p>
+          <p id="success-detail">Aperçu de démonstration : une fois votre nouveau site mis en ligne, ce message partira directement dans la boîte mail d'Isabelle sans quitter la page.</p>
+          <button type="button" class="btn btn-ghost" id="reset-form">Envoyer un autre message</button>
         </div>
       </div>
     </div>
@@ -556,7 +556,7 @@ footer a{color:#fff}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Association Kyzimi Yoga · <a href="https://www.kyzimi.org/contact/" target="_blank" rel="noopener">Contact</a></span>
+      <span>© 2026 Association Kyzimi Yoga · <a href="#contact">Contact</a></span>
       <span>Maquette de refonte préparée par <a href="mailto:yliesmess@gmail.com">Ylies</a></span>
     </div>
   </div>
@@ -625,8 +625,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var txt = 'Bonjour Isabelle,\n\nJe souhaiterais faire un cours d\'essai';
     if (sel.length) {
       txt += ' pour :\n' + sel.map(function (b) { return '• ' + b.getAttribute('data-label'); }).join('\n');
-      var total = TARIFS.adhesion + TARIFS.forfait[sel.length];
-      txt += '\n\n(Formule envisagée : adhésion ' + TARIFS.adhesion + ' € + ' + sel.length + ' cours / semaine, soit ' + total + ' € selon le calculateur.)';
+      var total = TARIFS.adhesion;
+      sel.forEach(function (b) {
+        var c = TARIFS.cours[b.value];
+        if (c) total += c.prix;
+      });
+      txt += '\n\n(Formule envisagée : adhésion ' + TARIFS.adhesion + ' € + ' + sel.length + ' cours / semaine, soit ' + fmt(total) + ' au total.)';
     } else {
       txt += '.';
     }
@@ -640,20 +644,8 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- Formulaire ---------- */
   var form = document.getElementById('form');
   var success = document.getElementById('success');
+  var resetBtn = document.getElementById('reset-form');
   function check(id, ok) { document.getElementById(id).classList.toggle('invalid', !ok); return ok; }
-  function copyText(t) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallbackCopy(t); });
-    }
-    return Promise.resolve(fallbackCopy(t));
-  }
-  function fallbackCopy(t) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
-    } catch (e) { return false; }
-  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nom = document.getElementById('nom').value.trim();
@@ -666,15 +658,18 @@ document.addEventListener('DOMContentLoaded', function () {
       var first = form.querySelector('.invalid input, .invalid textarea'); if (first) first.focus();
       return;
     }
-    var full = 'Nom : ' + nom + '\nE-mail : ' + email + '\n\n' + m;
-    copyText(full).then(function (copied) {
-      document.getElementById('success-detail').textContent = copied
-        ? 'Dans le futur site, il sera envoyé directement à Isabelle. En attendant, ouvrez le formulaire officiel et collez-le (appui long ou Ctrl+V).'
-        : 'Dans le futur site, il sera envoyé directement à Isabelle. En attendant, ouvrez le formulaire officiel et recopiez votre message.';
-      success.classList.add('show');
-      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    document.getElementById('success-detail').textContent =
+      'Merci ' + nom + ' ! Aperçu de démonstration : une fois votre nouveau site mis en ligne, ce message (avec votre e-mail ' + email + ') partira directement dans la boîte mail d\'Isabelle sans quitter la page.';
+    success.classList.add('show');
+    success.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   });
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      success.classList.remove('show');
+      document.getElementById('nom').focus();
+    });
+  }
   ['nom', 'email', 'message'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () {
       this.closest('.field').classList.remove('invalid');
