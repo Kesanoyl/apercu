@@ -584,11 +584,14 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- Calculateur de formule ---------- */
-  // ⚠ Maquette : seule l'adhésion (15 €) est confirmée. Les montants des cours
-  // sont des exemples à remplacer par les vrais tarifs de l'association.
+  // Tarifs officiels de l'association Kyzimi (saison 2026-2027, repris de kyzimi.org)
   var TARIFS = {
     adhesion: 15,
-    forfait: { 1: 180, 2: 290, 3: 380 } // forfait annuel selon le nombre de cours / semaine (exemple)
+    cours: {
+      lundi: { prix: 300, detail: "Yoga de l'Énergie · Lundi — 300 € l'année (33 cours d'1h30)" },
+      mercredi: { prix: 300, detail: "Yoga de l'Énergie · Mercredi — 300 € l'année (33 cours d'1h30)" },
+      mardi: { prix: 300, detail: "Yoga Nidra · Mardi — 300 € la saison (ou 15 € la séance / 36 € les 3)" }
+    }
   };
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.choices input[type="checkbox"]'));
   var summary = document.getElementById('summary');
@@ -600,14 +603,17 @@ document.addEventListener('DOMContentLoaded', function () {
       summary.innerHTML = '<p class="empty-msg">Cochez au moins un cours ci-dessus pour voir votre total.</p>';
       return;
     }
-    var n = sel.length;
-    var cours = TARIFS.forfait[n];
-    var total = TARIFS.adhesion + cours;
-    summary.innerHTML =
-      '<div class="row"><span>Adhésion à l\'association</span><span>' + fmt(TARIFS.adhesion) + '</span></div>' +
-      '<div class="row"><span>' + n + ' cours / semaine (forfait année)</span><span>' + fmt(cours) + '</span></div>' +
-      '<div class="row total"><span>Total</span><span>' + fmt(total) + '</span></div>' +
-      '<p class="hint">Montant des cours donné à titre d\'exemple dans cette maquette : Isabelle renseignera ses tarifs réels.</p>';
+    var rows = '<div class="row"><span>Adhésion annuelle à l\'association</span><span>' + fmt(TARIFS.adhesion) + '</span></div>';
+    var total = TARIFS.adhesion;
+    sel.forEach(function (b) {
+      var c = TARIFS.cours[b.value];
+      if (!c) return;
+      total += c.prix;
+      rows += '<div class="row"><span>' + c.detail + '</span><span>' + fmt(c.prix) + '</span></div>';
+    });
+    summary.innerHTML = rows +
+      '<div class="row total"><span>Total saison</span><span>' + fmt(total) + '</span></div>' +
+      '<p class="hint">Le Yoga Nidra peut aussi se régler à la séance (15 €) ou par 3 cours (36 €).</p>';
   }
   boxes.forEach(function (b) { b.addEventListener('change', renderSummary); });
   renderSummary();
