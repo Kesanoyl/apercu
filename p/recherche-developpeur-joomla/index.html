@@ -1,596 +1,392 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>planeur.net — Le portail du vol à voile (aperçu de refonte)</title>
-<meta name="description" content="planeur.net : magazine, petites annonces vélivoles, vidéos Gliding TV et tout pour devenir pilote de planeur. Plus de 150 000 visites par mois.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<title>planeur.net — Aperçu : des liens d'articles qui fonctionnent à nouveau</title>
+<meta name="description" content="Aperçu préparé pour Frédéric (planeur.net) : réparation du routage Joomla 5.4.12, menu « Tous les articles par section » fonctionnel et URLs propres sans « Clients ».">
 <style>
   :root{
-    --sky-50:#f2f8fd; --sky-100:#e1eef9; --sky-200:#c4def3; --sky-500:#2f7fc1; --sky-700:#1b5a8f; --sky-900:#0f3354;
-    --sun:#f2a541; --sun-dark:#a8620a; --sand:#fff8ee;
-    --ink:#16263a; --muted:#44556a; --line:#d7e3ee; --white:#fff;
-    --radius:18px; --shadow:0 10px 30px rgba(15,51,84,.10);
-    --font:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sky:#e8f3fb; --sky2:#cfe6f6; --blue:#0f4c81; --blue2:#1b6fb5; --sun:#f4a52b; --sun2:#fff3dc;
+    --ink:#14263a; --muted:#4a5d72; --white:#fff; --ok:#1d7a46; --okbg:#e5f5ec; --ko:#b3261e; --kobg:#fdeceb;
+    --radius:18px; --shadow:0 10px 30px rgba(15,76,129,.12);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-  body{margin:0;font-family:var(--font);font-size:18px;line-height:1.7;color:var(--ink);background:var(--white);overflow-x:hidden}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--white);overflow-x:hidden}
   img{max-width:100%;display:block}
-  a{color:var(--sky-700)}
-  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--sky-900);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
-  .skip:focus{left:8px}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--sky-900);margin:0 0 .5em}
-  h2{font-size:clamp(1.8rem,4vw,2.5rem)}
-  h3{font-size:1.3rem}
-  p{margin:0 0 1em}
-  .eyebrow{display:inline-block;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-dark);margin-bottom:.6rem}
-  .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+  a{color:var(--blue2)}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{line-height:1.25;color:var(--blue)}
+  h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:.6rem}
+  h3{font-size:1.25rem;margin-bottom:.4rem}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+  section{padding:88px 0;scroll-margin-top:80px}
+  .tag{display:inline-block;background:var(--sun2);color:#8a5300;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;text-align:center}
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sky2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--blue);text-decoration:none}
+  .logo svg{width:38px;height:38px}
+  .links{display:flex;gap:6px;list-style:none}
+  .links a{display:block;padding:10px 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+  .links a:hover{background:var(--sky)}
+  .links .cta{background:var(--blue);color:#fff}
+  .links .cta:hover{background:var(--blue2)}
+  .burger{display:none;background:none;border:2px solid var(--sky2);border-radius:12px;width:52px;height:52px;cursor:pointer;color:var(--blue);font-size:1.6rem;line-height:1}
+  @media (max-width:860px){
+    .burger{display:block}
+    .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--sky2);box-shadow:var(--shadow);display:none}
+    .links.open{display:flex}
+    .links a{padding:14px 16px;font-size:1.1rem}
+  }
+
+  /* HERO */
+  .hero{padding:150px 0 90px;background:linear-gradient(180deg,var(--sky) 0%,#f7fbfe 70%,#fff 100%);position:relative;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:18px}
+  .hero h1 span{color:var(--blue2)}
+  .hero p{font-size:1.18rem;color:var(--muted);margin-bottom:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none;border:none;cursor:pointer;transition:transform .2s,background .2s}
   .btn:hover{transform:translateY(-2px)}
-  .btn-sun{background:var(--sun);color:#2a1a00;box-shadow:0 8px 20px rgba(242,165,65,.35)}
-  .btn-sun:hover{background:#f5b45e}
-  .btn-sky{background:var(--sky-700);color:#fff}
-  .btn-sky:hover{background:var(--sky-900)}
-  .btn-ghost{background:#fff;color:var(--sky-900);border-color:var(--sky-200)}
-  .btn-ghost:hover{border-color:var(--sky-500)}
+  .btn-main{background:var(--blue);color:#fff}
+  .btn-main:hover{background:var(--blue2)}
+  .btn-soft{background:#fff;color:var(--blue);border:2px solid var(--sky2)}
+  .sky-art{position:relative;aspect-ratio:1/1;max-width:440px;margin-inline:auto;width:100%}
+  .sky-art .sun{position:absolute;top:8%;right:10%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd47a,var(--sun));box-shadow:0 0 60px rgba(244,165,43,.5)}
+  .cloud{position:absolute;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(15,76,129,.08)}
+  .c1{width:46%;height:12%;top:52%;left:2%}
+  .c2{width:34%;height:9%;top:30%;left:48%}
+  .c3{width:28%;height:8%;top:76%;left:56%}
+  .glider{position:absolute;top:34%;left:8%;width:80%}
+  .hill{position:absolute;bottom:0;left:-5%;right:-5%;height:22%;background:#cfe8c9;border-radius:50% 50% 0 0}
 
-  header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sky-900);font-weight:800;font-size:1.25rem;min-width:0}
-  .brand img{height:44px;width:auto;max-width:140px;object-fit:contain}
-  .brand .txt{font-family:var(--serif)}
-  .menu{display:flex;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
-  .menu a{display:block;padding:10px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.02rem}
-  .menu a:hover{background:var(--sky-50);color:var(--sky-700)}
-  .menu a.cta{background:var(--sky-700);color:#fff;padding:10px 18px}
-  .menu a.cta:hover{background:var(--sky-900)}
-  .burger{display:none;min-height:52px;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font:inherit;font-weight:800;color:var(--sky-900);padding:0 14px;gap:10px;align-items:center}
-  .burger .bars{width:22px;height:2px;background:currentColor;position:relative;display:inline-block}
-  .burger .bars::before,.burger .bars::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor}
-  .burger .bars::before{top:-7px}.burger .bars::after{top:7px}
+  /* PROBLEM */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  .card{background:#fff;border:1px solid var(--sky2);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .url{font-family:Consolas,"Courier New",monospace;font-size:.98rem;padding:12px 14px;border-radius:10px;word-break:break-all;margin:12px 0}
+  .bad .url{background:var(--kobg);color:var(--ko)}
+  .good .url{background:var(--okbg);color:var(--ok)}
+  .pill{display:inline-block;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px}
+  .bad .pill{background:var(--kobg);color:var(--ko)}
+  .good .pill{background:var(--okbg);color:var(--ok)}
+  mark{background:#ffd9d6;color:var(--ko);padding:0 3px;border-radius:4px}
+  blockquote{margin-top:30px;background:var(--sun2);border-left:6px solid var(--sun);padding:20px 24px;border-radius:12px;font-style:italic;color:#5a3d00}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-weight:700}
 
-  @media (max-width:900px){
-    .burger{display:inline-flex}
-    .menu{position:fixed;left:0;right:0;top:76px;flex-direction:column;align-items:stretch;background:#fff;padding:14px 20px 24px;gap:8px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
-    .menu.open{display:flex}
-    .menu a{font-size:1.15rem;padding:16px 18px;border:1px solid var(--line)}
-    .menu a.cta{text-align:center;border-color:transparent}
-  }
+  /* MODULE */
+  .alt{background:var(--sky)}
+  .demo{margin-top:34px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:280px 1fr}
+  .side{background:var(--blue);color:#fff;padding:22px}
+  .side h3{color:#fff;font-size:1.05rem;margin-bottom:12px}
+  .side button{display:block;width:100%;text-align:left;background:transparent;color:#dbeafe;border:none;border-radius:10px;padding:12px 14px;font-size:1.02rem;font-weight:600;cursor:pointer;min-height:48px}
+  .side button:hover{background:rgba(255,255,255,.1)}
+  .side button[aria-pressed="true"]{background:#fff;color:var(--blue)}
+  .main{padding:26px}
+  .mode{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+  .mode button{min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--sky2);background:#fff;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .mode button[aria-pressed="true"].m-ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+  .mode button[aria-pressed="true"].m-ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+  .list{display:grid;gap:12px}
+  .art{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--sky2);border-radius:14px;padding:14px 16px;transition:transform .25s,opacity .25s}
+  .art strong{display:block;font-size:1.05rem}
+  .art small{font-family:Consolas,monospace;font-size:.88rem;color:var(--muted);word-break:break-all}
+  .art button{min-height:46px;padding:8px 16px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.98rem;cursor:pointer}
+  .result{margin-top:18px;padding:16px 18px;border-radius:12px;font-weight:600;display:none}
+  .result.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .result.ko{display:block;background:var(--kobg);color:var(--ko)}
+  .note{font-size:.95rem;color:var(--muted);margin-top:14px}
+  @media (max-width:860px){.demo{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:8px}.side h3{width:100%;margin:0}.side button{width:auto;flex:1 1 140px}}
 
-  .hero{position:relative;padding:130px 0 80px;background:linear-gradient(180deg,#cfe6f8 0%,#eaf4fc 55%,#fff 100%);overflow:hidden}
-  .clouds{position:absolute;inset:0;pointer-events:none}
-  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85}
-  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
-  .c1{width:180px;height:46px;top:120px;left:6%}
-  .c1::before{width:80px;height:80px;top:-40px;left:30px}.c1::after{width:60px;height:60px;top:-26px;left:92px}
-  .c2{width:240px;height:56px;top:240px;right:4%}
-  .c2::before{width:100px;height:100px;top:-52px;left:40px}.c2::after{width:76px;height:76px;top:-34px;left:126px}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);margin-bottom:.35em}
-  .hero h1 em{font-style:normal;color:var(--sky-500)}
-  .hero .lead{font-size:1.2rem;color:#33475e}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 30px}
-  .stats{display:flex;flex-wrap:wrap;gap:14px}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 4px 14px rgba(15,51,84,.06)}
-  .stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--sky-900);line-height:1.2}
-  .stat span{font-size:.95rem;color:var(--muted)}
-  .hero-photo{position:relative}
-  .hero-photo .frame{border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(15,51,84,.22);background:linear-gradient(135deg,var(--sky-200),var(--sky-100));aspect-ratio:490/300;border:6px solid #fff}
-  .hero-photo .frame img{width:100%;height:100%;object-fit:cover}
-  .tag-float{position:absolute;left:-14px;bottom:-22px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);font-weight:800;color:var(--sky-900);display:flex;gap:10px;align-items:center;max-width:90%}
-  .tag-float .dot{width:12px;height:12px;border-radius:50%;background:var(--sun);flex:none}
-  .glider{position:absolute;top:96px;right:12%;width:150px;opacity:.7;color:var(--sky-700)}
-  @media (max-width:900px){
-    .hero{padding:110px 0 64px}
-    .hero-grid{grid-template-columns:1fr;gap:40px}
-    .glider{display:none}
-    .tag-float{left:10px}
-  }
-  @media (max-width:420px){
-    .hero-actions .btn{width:100%}
-    .stat{flex:1 1 100%}
-  }
-
-  section{padding:80px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-  .sec-head p{margin:0}
-
-  .mag-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .feature img{width:100%;aspect-ratio:490/220;object-fit:cover;background:var(--sky-100)}
-  .feature .body{padding:26px}
-  .meta{font-size:.95rem;color:var(--muted);margin-bottom:.6em}
-  .pill{display:inline-block;background:var(--sky-50);color:var(--sky-700);border:1px solid var(--sky-200);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:800}
-  .forum{padding:26px}
-  .forum ul{list-style:none;margin:0;padding:0}
-  .forum li{border-top:1px solid var(--line)}
-  .forum li:first-child{border-top:0}
-  .forum a{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;text-decoration:none;color:var(--ink);font-weight:600}
-  .forum a:hover{color:var(--sky-700)}
-  .forum a::before{content:"›";color:var(--sun-dark);font-weight:800;font-size:1.3rem;line-height:1.3}
-  @media (max-width:900px){.mag-grid{grid-template-columns:1fr}}
-
-  .ads{background:var(--sky-50)}
-  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-  .chip{min-height:50px;padding:10px 20px;border-radius:999px;border:2px solid var(--sky-200);background:#fff;font:inherit;font-weight:800;color:var(--sky-900);cursor:pointer;font-size:1rem}
-  .chip[aria-pressed="true"]{background:var(--sky-700);border-color:var(--sky-700);color:#fff}
-  .search{margin-bottom:26px;max-width:520px}
-  .search input{width:100%;min-height:54px;border:2px solid var(--sky-200);border-radius:14px;padding:0 16px;font:inherit;font-size:1.05rem;background:#fff}
-  .ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .ad{display:flex;flex-direction:column;padding:22px;gap:8px}
-  .ad .type{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--sun-dark)}
-  .ad h3{font-size:1.18rem;margin:0}
-  .ad .price{font-family:var(--serif);font-size:1.4rem;color:var(--sky-700);font-weight:700}
-  .ad p{color:var(--muted);font-size:1rem;margin:0}
-  .ad .more{margin-top:auto;padding-top:10px;font-weight:800;text-decoration:none}
-  .ad .more:hover{text-decoration:underline}
-  .ad[hidden]{display:none}
-  .empty{padding:24px;background:#fff;border-radius:16px;border:1px dashed var(--sky-200);color:var(--muted);display:none;margin-top:10px}
-  @media (max-width:1000px){.ad-grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:640px){.ad-grid{grid-template-columns:1fr}}
-
-  .sell{margin-top:46px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
-  .sell-info{background:var(--sky-900);color:#e8f2fb;border-radius:var(--radius);padding:30px}
-  .sell-info h3{color:#fff;font-size:1.6rem}
-  .sell-info ul{padding-left:1.2em;margin:0}
-  .sell-info li{margin-bottom:.4em}
-  .sell-info .big{font-family:var(--serif);font-size:2.6rem;color:var(--sun);line-height:1}
-  .form{padding:28px}
-  .form label{display:block;font-weight:800;margin:0 0 6px;color:var(--sky-900)}
-  .form .row{margin-bottom:18px}
-  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .form input,.form select,.form textarea{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:1.05rem;background:#fff;color:var(--ink)}
-  .form textarea{min-height:120px;resize:vertical}
-  .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--sky-500)}
-  .hint{font-size:1rem;color:var(--muted)}
-  .preview{margin-top:18px;background:var(--sand);border:1px solid #f1dcb9;border-radius:14px;padding:16px;white-space:pre-wrap;font-size:1rem;display:none;overflow-wrap:anywhere}
-  .preview.show{display:block}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-  .status{font-weight:800;color:var(--sky-700);margin-top:10px;min-height:1.6em}
-  @media (max-width:900px){.sell{grid-template-columns:1fr}}
-  @media (max-width:520px){.form .two{grid-template-columns:1fr;gap:0}.form{padding:22px}.actions .btn{width:100%}}
-
-  .tv-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-  .thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .thumbs a{display:block;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--sky-200),var(--sky-100));aspect-ratio:10/7;position:relative;box-shadow:var(--shadow)}
-  .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-  .thumbs a:hover img{transform:scale(1.06)}
-  .thumbs a::after{content:"▶";position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--sky-900);display:grid;place-items:center;font-size:.95rem;padding-left:3px}
-  @media (max-width:900px){.tv-grid{grid-template-columns:1fr}}
-
-  .pilot{background:linear-gradient(180deg,var(--sand),#fff)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .step{padding:28px}
-  .step .num{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#2a1a00;display:grid;place-items:center;font-weight:800;font-size:1.3rem;margin-bottom:14px}
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .step .num{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#fff;font-weight:800;font-size:1.3rem;display:grid;place-items:center;margin-bottom:14px}
   .step p{color:var(--muted)}
-  .step a{font-weight:800}
-  .pilot-photo{margin-top:30px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--sky-100)}
-  .pilot-photo img{width:100%;aspect-ratio:490/180;object-fit:cover}
-  @media (max-width:900px){.steps{grid-template-columns:1fr}}
 
-  .contact{background:var(--sky-900);color:#e5f0fa}
-  .contact h2{color:#fff}
-  .contact .lead{color:#cfe1f1}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-  .contact .form{background:#fff;color:var(--ink);border-radius:var(--radius)}
-  .links{display:grid;gap:12px;margin-top:20px}
-  .links a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px;color:#fff;text-decoration:none;font-weight:700;min-height:56px}
-  .links a:hover{background:rgba(255,255,255,.16)}
-  @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+  /* OFFER */
+  .offer{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:34px}
+  .price{font-size:3rem;font-weight:800;color:var(--blue);line-height:1}
+  .price small{font-size:1.05rem;color:var(--muted);font-weight:600}
+  .checks{list-style:none;margin:18px 0 0;display:grid;gap:10px}
+  .checks li{padding-left:34px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-weight:800;display:grid;place-items:center;font-size:.9rem}
 
-  footer{background:#0b2540;color:#a9c0d6;padding:34px 0;font-size:.98rem}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-  footer a{color:#dbe9f5}
-  footer .maq{font-size:.9rem;opacity:.85}
+  /* FORM */
+  form{display:grid;gap:16px}
+  label{font-weight:700;display:block;margin-bottom:6px}
+  input,textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid var(--sky2);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{border-color:var(--blue2);outline:none}
+  textarea{min-height:140px;resize:vertical}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+  .chk input{width:24px;height:24px;flex:none;margin-top:4px}
+  #formMsg{font-weight:600;color:var(--ok)}
 
-  .reveal{opacity:1}
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  footer{background:var(--blue);color:#dbeafe;padding:36px 0;font-size:.98rem;text-align:center}
+  footer a{color:#fff}
+
+  @media (max-width:860px){
+    section{padding:64px 0}
+    .hero{padding:120px 0 60px}
+    .hero .grid,.compare,.offer{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .sky-art{max-width:320px}
+    .btn{width:100%}
   }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+  .glider{animation:float 6s ease-in-out infinite}
 </style>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="#accueil" aria-label="planeur.net — accueil">
-      <img src="https://www.planeur.net/templates/planeur/images/logo-planeur-net.png" alt="" onerror="this.style.display='none'">
-      <span class="txt">planeur.net</span>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a href="#accueil" class="logo" aria-label="planeur.net — accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8f3fb"/><path d="M4 20 L36 17 L36 19 L22 21 L21 27 L19 27 L19 21 L4 21Z" fill="#0f4c81"/></svg>
+      planeur.net
     </a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span> Menu</button>
-    <ul class="menu" id="menu">
-      <li><a href="#magazine">Magazine</a></li>
-      <li><a href="#annonces">Petites annonces</a></li>
-      <li><a href="#videos">Vidéos</a></li>
-      <li><a href="#pilote">Devenir pilote</a></li>
-      <li><a href="#contact" class="cta">Contact</a></li>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
+    <ul class="links" id="menu">
+      <li><a href="#probleme">Le problème</a></li>
+      <li><a href="#demo">Articles par section</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#contact" class="cta">Me contacter</a></li>
     </ul>
-  </div>
+  </nav>
 </header>
 
-<main id="contenu">
-  <section class="hero" id="accueil">
-    <div class="clouds" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div></div>
-    <svg class="glider" viewBox="0 0 200 60" aria-hidden="true"><path d="M2 30 Q100 22 198 30 L198 32 Q100 28 2 32 Z M92 26 L112 26 L118 34 L86 34 Z M150 30 L170 18 L174 18 L160 31 Z" fill="currentColor"/></svg>
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <span class="eyebrow reveal">Le portail du vol à voile</span>
-        <h1 class="reveal">Toute la communauté vélivole, <em>au même endroit.</em></h1>
-        <p class="lead reveal">Magazine, petites annonces de planeurs, vidéos Gliding TV et conseils pour devenir pilote. Simple, clair, à jour.</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-sun" href="#annonces">Voir les annonces</a>
-          <a class="btn btn-ghost" href="#vendre">Vendre mon planeur</a>
-        </div>
-        <div class="stats reveal">
-          <div class="stat"><b>150 000+</b><span>visites par mois</span></div>
-          <div class="stat"><b>100+</b><span>annonces en ligne</span></div>
-          <div class="stat"><b>18 mois</b><span>de diffusion par annonce</span></div>
-        </div>
-      </div>
-      <div class="hero-photo reveal">
-        <div class="frame"><img src="https://www.planeur.net/images/website/edito/edito_064.jpg" alt="Planeur en vol — planeur.net" onerror="this.style.display='none'"></div>
-        <div class="tag-float"><span class="dot"></span>Life is so simple</div>
+<main>
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="tag">Aperçu préparé pour Frédéric — planeur.net</span>
+      <h1>Vos articles s'ouvrent à nouveau, <span>en un clic.</span></h1>
+      <p>Joomla 5.4.12 : je remets d'aplomb le menu « Tous les articles par section », je supprime le « Clients » parasite des URL et je vérifie chaque lien — sans rien casser de votre contenu.</p>
+      <div class="btns">
+        <a href="#demo" class="btn btn-main">Voir la démonstration</a>
+        <a href="#contact" class="btn btn-soft">Écrire un message</a>
       </div>
     </div>
-  </section>
+    <div class="sky-art reveal" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud c2"></div>
+      <svg class="glider" viewBox="0 0 300 90">
+        <path d="M10 44 Q150 30 290 40 L290 46 Q160 48 150 50 L10 50Z" fill="#0f4c81"/>
+        <path d="M95 47 Q150 38 205 46 Q170 58 120 56Z" fill="#1b6fb5"/>
+        <path d="M120 49 Q135 44 150 46 L148 51Z" fill="#cfe6f6"/>
+        <path d="M200 47 L245 44 L250 26 L256 26 L252 47 L205 52Z" fill="#0f4c81"/>
+      </svg>
+      <div class="cloud c1"></div>
+      <div class="cloud c3"></div>
+      <div class="hill"></div>
+    </div>
+  </div>
+</section>
 
-  <section class="mag" id="magazine">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Magazine</span>
-          <h2>Les derniers articles</h2>
-        </div>
-        <a class="btn btn-ghost" href="https://www.planeur.net/">Tous les articles par section</a>
+<!-- PROBLEME -->
+<section id="probleme">
+  <div class="wrap">
+    <span class="tag">Ce que vous avez constaté</span>
+    <h2>Un alias « Clients » a détourné le routage</h2>
+    <p class="lead">Quand un élément de menu parent est créé ou modifié par inadvertance, Joomla peut l'utiliser comme chemin pour <strong>tous</strong> les articles. Résultat : des liens qui ne mènent plus nulle part.</p>
+
+    <div class="compare">
+      <div class="card bad reveal">
+        <span class="pill">Aujourd'hui</span>
+        <h3>Liens d'articles HS</h3>
+        <div class="url">https://www.planeur.net/<mark>clients</mark>/categorie/article</div>
+        <p>Le menu « Tous les articles par section_v2 » s'ouvre, mais les articles des catégories ne s'ouvrent pas.</p>
       </div>
-      <div class="mag-grid">
-        <article class="card feature reveal">
-          <img src="https://www.planeur.net/images/stories/articles/2026/261210.jpg" alt="[EAS] Newsletter octobre-novembre 2026" onerror="this.style.display='none'">
-          <div class="body">
-            <span class="pill">À la une</span>
-            <h3 style="margin-top:12px">[EAS] Newsletter — October-November 2026</h3>
-            <p class="meta">Écrit par www.planeur.net · Publié le 16 décembre 2026</p>
-            <p>Europe Air Sports (EAS) est la voix de l'aviation sportive et de loisir en Europe. Fondée en 1988, affiliée à la FAI depuis 1994, elle défend sur le long terme les intérêts des pilotes et des aéronefs légers.</p>
-            <a class="btn btn-sky" href="https://www.planeur.net/">Lire l'article</a>
-          </div>
-        </article>
-        <aside class="card forum reveal" aria-label="En direct des forums">
-          <span class="eyebrow">En direct des forums volavoile.net</span>
-          <ul>
-            <li><a href="https://www.volavoile.net/">[FFVP] Championnat de France : le calendrier 2027</a></li>
-            <li><a href="https://www.volavoile.net/">[2027] FAI — EGC2027 — 24<sup>es</sup> Championnats d'Europe de vol à voile à Vinon</a></li>
-            <li><a href="https://www.volavoile.net/">17<sup>e</sup> coupe internationale des 100 Châteaux</a></li>
-            <li><a href="https://www.volavoile.net/">[DGAC] Séminaire Visibilité électronique i-conspicuity</a></li>
-            <li><a href="https://www.volavoile.net/">Wassmer, Breguet, Siren et Bertin. Comment démêler tout ça ?</a></li>
-          </ul>
-        </aside>
+      <div class="card good reveal">
+        <span class="pill">Après correction</span>
+        <h3>Chemins SEF propres</h3>
+        <div class="url">https://www.planeur.net/categorie/article</div>
+        <p>Chaque catégorie est rattachée au bon élément de menu : les articles s'ouvrent depuis le menu d'origine.</p>
       </div>
     </div>
-  </section>
 
-  <section class="ads" id="annonces">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Les Petites Annonces vélivoles</span>
-          <h2>Acheter un planeur en 2 clics</h2>
-          <p class="lead">Monoplaces, biplaces et offres d'emploi dans les clubs. Filtrez d'un geste.</p>
+    <blockquote class="reveal">« Je vois « Clients » dans mes URL, alors que je ne pense pas l'avoir vu avant. Je me demande si un élément de menu parent (alias « Clients ») a été modifié ou créé par inadvertance. »
+      <cite>— Frédéric, planeur.net</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="alt" id="demo">
+  <div class="wrap">
+    <span class="tag">Démonstration interactive</span>
+    <h2>Testez : avant / après la réparation</h2>
+    <p class="lead">Choisissez une section dans le menu de gauche, puis cliquez sur un article. Basculez entre « Avant » et « Après » pour voir la différence.</p>
+
+    <div class="demo reveal">
+      <div class="side" role="group" aria-label="Sections">
+        <h3>Tous les articles par section</h3>
+        <button type="button" data-sec="0" aria-pressed="true">Section A</button>
+        <button type="button" data-sec="1" aria-pressed="false">Section B</button>
+        <button type="button" data-sec="2" aria-pressed="false">Section C</button>
+      </div>
+      <div class="main">
+        <div class="mode" role="group" aria-label="Mode">
+          <button type="button" class="m-ko" data-mode="ko" aria-pressed="true">Avant (alias « Clients »)</button>
+          <button type="button" class="m-ok" data-mode="ok" aria-pressed="false">Après réparation</button>
         </div>
+        <div class="list" id="list"></div>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+        <p class="note">Les titres ci-dessus sont des emplacements d'exemple : dans la version finale, ce sont vos vraies sections et vos vrais articles de planeur.net.</p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="filters" role="group" aria-label="Filtrer les annonces">
-        <button class="chip" type="button" data-f="all" aria-pressed="true">Tout voir</button>
-        <button class="chip" type="button" data-f="mono" aria-pressed="false">Monoplaces</button>
-        <button class="chip" type="button" data-f="bi" aria-pressed="false">Biplaces</button>
-        <button class="chip" type="button" data-f="job" aria-pressed="false">Offres d'emploi</button>
+<!-- METHODE -->
+<section id="methode">
+  <div class="wrap">
+    <span class="tag">Réponse à vos 3 questions</span>
+    <h2>Une méthode simple, sans risque</h2>
+    <div class="steps">
+      <div class="card step reveal">
+        <div class="num">1</div>
+        <h3>Sauvegarde & diagnostic</h3>
+        <p>Sauvegarde complète, puis repérage de l'élément de menu « Clients » (corbeille comprise) et de son influence sur le routage.</p>
       </div>
-      <div class="search">
-        <label for="q" class="sr-only">Rechercher une annonce</label>
-        <input id="q" type="search" placeholder="Rechercher : Pégase, Fayence, DG…" autocomplete="off">
+      <div class="card step reveal">
+        <div class="num">2</div>
+        <h3>Réparation des chemins</h3>
+        <p>Correction de l'alias, reconstruction des chemins de catégories et de menus, vérification du routeur SEF et du cache.</p>
       </div>
+      <div class="card step reveal">
+        <div class="num">3</div>
+        <h3>Contrôle des liens</h3>
+        <p>Menu d'origine « Tous les articles par section » restauré, chaque catégorie testée, et un compte rendu écrit et clair.</p>
+      </div>
+    </div>
 
-      <div class="ad-grid" id="adGrid">
-        <article class="card ad reveal" data-cat="mono" data-k="pegase centrair lfnt avignon pujaut">
-          <span class="type">Monoplace</span>
-          <h3>Pégase</h3>
-          <div class="price">15 000 €</div>
-          <p>Année 1989, 4 628 h. Verrière en parfait état, pneu neuf, vario ILEC SB-8, radio 8.33, ballasts opérationnels. Vendu sans remorque — LFNT.</p>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170/ad/monoplaces-2/pegase-357">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="bi" data-k="dg 500 22 biplace performance volets remorque cobra">
-          <span class="type">Biplace</span>
-          <h3>DG 500/22 — biplace de performance 22 m à volets</h3>
-          <div class="price">89 000 €</div>
-          <p>Vendu avec remorque Cobra.</p>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="bi" data-k="janus b biplace classique">
-          <span class="type">Biplace</span>
-          <h3>Janus B</h3>
-          <p>Un grand classique qui vole à merveille.</p>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="mono" data-k="alexander schleicher ka 8b ka8">
-          <span class="type">Monoplace</span>
-          <h3>Alexander Schleicher Ka 8B</h3>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="mono" data-k="apis m apis-m vends">
-          <span class="type">Monoplace</span>
-          <h3>Vends Apis-M</h3>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="job" data-k="fayence chef pilote adjoint offre emploi">
-          <span class="type">Offre d'emploi</span>
-          <h3>FAYENCE — Poste chef pilote adjoint</h3>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170/ad/offres-17/fayence-poste-chef-pilote-adjoint-358">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="job" data-k="instructeur saisonnier fayence 2027 offre emploi">
-          <span class="type">Offre d'emploi</span>
-          <h3>Instructeur saisonnier — FAYENCE 2027</h3>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
-        <article class="card ad reveal" data-cat="job" data-k="fayence mecanicien aeronautique offre emploi">
-          <span class="type">Offre d'emploi</span>
-          <h3>FAYENCE — Mécanicien aéronautique</h3>
-          <a class="more" href="https://www.planeur.net/petites-annonces-mainmenuleft-170">Voir l'annonce →</a>
-        </article>
+    <div class="offer">
+      <div class="card reveal">
+        <span class="tag">Intervention à prix fixe</span>
+        <div class="price">150 € <small>tout compris</small></div>
+        <ul class="checks">
+          <li>Liens d'articles de nouveau fonctionnels</li>
+          <li>« Clients » retiré des URL</li>
+          <li>Menu d'origine réparé (plus besoin de la v2)</li>
+          <li>Tout se fait par écrit, à votre rythme</li>
+          <li>Paiement à validation, une fois que tout fonctionne</li>
+        </ul>
       </div>
-      <p class="empty" id="empty">Aucune annonce ne correspond. Essayez un autre mot, ou <a href="#vendre">déposez la vôtre</a>.</p>
-
-      <div class="sell" id="vendre">
-        <div class="sell-info reveal">
-          <span class="eyebrow" style="color:var(--sun)">Vendre un planeur en 3 clics</span>
-          <h3>Votre annonce vue par toute la communauté</h3>
-          <div class="big">20 €</div>
-          <p style="margin-top:6px">pour 18 mois de diffusion</p>
-          <ul>
-            <li>Jusqu'à 4 photos</li>
-            <li>Plus de 150 000 visites par mois</li>
-            <li>Paiement par Paypal, chèque ou virement bancaire</li>
-          </ul>
-        </div>
-        <form class="card form reveal" id="sForm" novalidate>
-          <h3>Préparer mon annonce</h3>
-          <p class="hint" style="margin-bottom:18px">Remplissez ces quelques champs : votre texte d'annonce est prêt à copier.</p>
-          <div class="two">
-            <div class="row">
-              <label for="sType">Catégorie</label>
-              <select id="sType">
-                <option>Monoplace</option>
-                <option>Biplace</option>
-                <option>Offre d'emploi</option>
-              </select>
-            </div>
-            <div class="row">
-              <label for="sModel">Modèle ou titre</label>
-              <input id="sModel" placeholder="Ex : Pégase">
-            </div>
+      <div class="card reveal" id="contact">
+        <h3>Écrivez-moi en 1 minute</h3>
+        <form id="form" novalidate>
+          <div>
+            <label for="nom">Votre prénom</label>
+            <input id="nom" name="nom" value="Frédéric" autocomplete="given-name">
           </div>
-          <div class="two">
-            <div class="row">
-              <label for="sYear">Année</label>
-              <input id="sYear" inputmode="numeric" placeholder="Ex : 1989">
-            </div>
-            <div class="row">
-              <label for="sPrice">Prix (€)</label>
-              <input id="sPrice" inputmode="numeric" placeholder="Ex : 15000">
-            </div>
+          <div>
+            <label for="besoin">Ce que vous souhaitez</label>
+            <select id="besoin">
+              <option>Réparer les liens d'articles (Joomla 5.4.12)</option>
+              <option>Réparer les liens + petit rafraîchissement du site</option>
+              <option>J'ai d'abord une question</option>
+            </select>
           </div>
-          <div class="row">
-            <label for="sDesc">Description</label>
-            <textarea id="sDesc" placeholder="Heures de vol, état, instruments, remorque…"></textarea>
+          <div>
+            <label for="msg">Votre message</label>
+            <textarea id="msg">Bonjour Ylies, les liens de mes articles sur planeur.net sont toujours HS. Je peux vous envoyer des captures de la configuration du menu.</textarea>
           </div>
-          <div class="actions">
-            <button type="submit" class="btn btn-sun">Générer mon annonce</button>
-            <button type="button" class="btn btn-ghost" id="sCopy" hidden>Copier le texte</button>
-          </div>
-          <div class="preview" id="sPreview" aria-live="polite"></div>
-          <div class="status" id="sStatus" role="status"></div>
+          <label class="chk"><input type="checkbox" id="caps"> Je peux fournir des captures d'écran (menu, configuration SEF)</label>
+          <button type="submit" class="btn btn-main">Préparer mon e-mail</button>
+          <p id="formMsg" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
-  </section>
-
-  <section class="tv" id="videos">
-    <div class="wrap tv-grid">
-      <div class="reveal">
-        <span class="eyebrow">Gliding TV</span>
-        <h2>Les plus belles vidéos de vol à voile</h2>
-        <p class="lead">Une sélection des plus belles vidéos de vol à voile disponibles sur Internet. De belles images avec de la bonne zic'.</p>
-        <a class="btn btn-sky" href="https://www.youtube.com/GlidingTV">Regarder Gliding TV</a>
-      </div>
-      <div class="thumbs reveal">
-        <a href="https://www.youtube.com/GlidingTV" aria-label="Vidéo Gliding TV 1"><img src="https://www.planeur.net/images/stories/divers/youtube1.jpg" alt="" onerror="this.style.display='none'"></a>
-        <a href="https://www.youtube.com/GlidingTV" aria-label="Vidéo Gliding TV 2"><img src="https://www.planeur.net/images/stories/divers/youtube2.jpg" alt="" onerror="this.style.display='none'"></a>
-        <a href="https://www.youtube.com/GlidingTV" aria-label="Vidéo Gliding TV 3"><img src="https://www.planeur.net/images/stories/divers/youtube3.jpg" alt="" onerror="this.style.display='none'"></a>
-        <a href="https://www.youtube.com/GlidingTV" aria-label="Vidéo Gliding TV 4"><img src="https://www.planeur.net/images/stories/divers/youtube4.jpg" alt="" onerror="this.style.display='none'"></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="pilot" id="pilote">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Pratique</span>
-          <h2>Comment devenir pilote ?</h2>
-          <p class="lead">Trois étapes simples pour passer du rêve au premier vol.</p>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="card step reveal">
-          <div class="num">1</div>
-          <h3>Découvrir le vol à voile</h3>
-          <p>Comprendre comment un planeur vole sans moteur, porté par les courants.</p>
-          <a href="https://www.planeur.net/">Le Vol à Voile →</a>
-        </div>
-        <div class="card step reveal">
-          <div class="num">2</div>
-          <h3>Trouver un club</h3>
-          <p>Les clubs de la Fédération Française de Vol en Planeur vous accueillent partout en France.</p>
-          <a href="https://www.ffvp.fr/">Trouver un club (FFVP) →</a>
-        </div>
-        <div class="card step reveal">
-          <div class="num">3</div>
-          <h3>Rejoindre la communauté</h3>
-          <p>Newsletter, album photos, forums volavoile.net et la page Facebook 122.65 Mhz.</p>
-          <a href="https://www.volavoile.net/">Forums volavoile.net →</a>
-        </div>
-      </div>
-      <div class="pilot-photo reveal"><img src="https://www.planeur.net/images/website/edito/edito_046.jpg" alt="Le vol à voile — planeur.net" onerror="this.style.display='none'"></div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap contact-grid">
-      <div class="reveal">
-        <span class="eyebrow" style="color:var(--sun)">Contactez-nous !</span>
-        <h2>Une question, un document à partager ?</h2>
-        <p class="lead">Devenir partenaire, déposer un document en téléchargement, signaler une info : écrivez-nous, on vous répond.</p>
-        <div class="links">
-          <a href="https://www.planeur.net/contact-mainmenu-197">✉️ Formulaire de contact planeur.net</a>
-          <a href="https://www.volavoile.net/">💬 Forums volavoile.net</a>
-          <a href="https://www.youtube.com/GlidingTV">▶️ Gliding TV sur YouTube</a>
-        </div>
-      </div>
-      <form class="card form reveal" id="cForm" novalidate>
-        <h3>Préparer mon message</h3>
-        <div class="row">
-          <label for="cSubject">Sujet</label>
-          <select id="cSubject">
-            <option>Devenir partenaire</option>
-            <option>Déposer un document à télécharger</option>
-            <option>Question sur une petite annonce</option>
-            <option>Proposer un article</option>
-            <option>Autre demande</option>
-          </select>
-        </div>
-        <div class="row">
-          <label for="cName">Votre nom</label>
-          <input id="cName" autocomplete="name" placeholder="Prénom Nom">
-        </div>
-        <div class="row">
-          <label for="cMsg">Votre message</label>
-          <textarea id="cMsg" placeholder="Écrivez simplement votre demande…"></textarea>
-        </div>
-        <div class="actions">
-          <button type="submit" class="btn btn-sky">Copier et ouvrir le formulaire</button>
-        </div>
-        <div class="status" id="cStatus" role="status"></div>
-      </form>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© planeur.net — Le portail du vol à voile · <a href="https://www.planeur.net/">www.planeur.net</a></span>
-    <span class="maq">Aperçu de refonte préparé par <a href="mailto:yliesmess@gmail.com">Ylies</a></span>
+    <p>Aperçu non contractuel préparé pour planeur.net · Maquette réalisée par <a href="mailto:yliesmess@gmail.com">Ylies</a></p>
   </div>
 </footer>
+
+<script>
+(function(){
+  // Menu mobile
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var o=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',o);
+    burger.textContent=o?'✕':'☰';
+    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰';
+  });});
+
+  // Démo avant / après
+  var sections=[
+    {slug:'section-a',arts:[['Article 1 de la section A','article-1'],['Article 2 de la section A','article-2'],['Article 3 de la section A','article-3']]},
+    {slug:'section-b',arts:[['Article 1 de la section B','article-1'],['Article 2 de la section B','article-2']]},
+    {slug:'section-c',arts:[['Article 1 de la section C','article-1'],['Article 2 de la section C','article-2'],['Article 3 de la section C','article-3']]}
+  ];
+  var sec=0,mode='ko',list=document.getElementById('list'),res=document.getElementById('result');
+  function url(a){return 'https://www.planeur.net/'+(mode==='ko'?'clients/':'')+sections[sec].slug+'/'+a[1];}
+  function render(){
+    list.innerHTML='';res.className='result';res.textContent='';
+    sections[sec].arts.forEach(function(a){
+      var d=document.createElement('div');d.className='art';
+      var t=document.createElement('div');
+      var s=document.createElement('strong');s.textContent=a[0];
+      var u=document.createElement('small');u.textContent=url(a);
+      t.appendChild(s);t.appendChild(u);
+      var b=document.createElement('button');b.type='button';b.textContent='Ouvrir';
+      b.addEventListener('click',function(){
+        if(mode==='ko'){res.className='result ko';res.textContent='✗ Page introuvable : le chemin passe par « clients/ » et l\'article ne s\'ouvre pas.';}
+        else{res.className='result ok';res.textContent='✓ « '+a[0]+' » s\'ouvre correctement.';}
+      });
+      d.appendChild(t);d.appendChild(b);list.appendChild(d);
+    });
+  }
+  document.querySelectorAll('[data-sec]').forEach(function(b){b.addEventListener('click',function(){
+    sec=+b.dataset.sec;
+    document.querySelectorAll('[data-sec]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    render();
+  });});
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
+    mode=b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    render();
+  });});
+  render();
+
+  // Formulaire -> mailto
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom=document.getElementById('nom').value.trim()||'Frédéric';
+    var besoin=document.getElementById('besoin').value;
+    var msg=document.getElementById('msg').value.trim();
+    var caps=document.getElementById('caps').checked?'\n\nJe peux fournir des captures d\'écran (menu, configuration SEF).':'';
+    var body='Besoin : '+besoin+'\n\n'+msg+caps+'\n\n'+nom+' — planeur.net';
+    var href='mailto:yliesmess@gmail.com?subject='+encodeURIComponent('planeur.net — '+besoin)+'&body='+encodeURIComponent(body);
+    document.getElementById('formMsg').textContent='Votre messagerie va s\'ouvrir avec le message prêt à envoyer.';
+    window.location.href=href;
+  });
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
-  function closeMenu(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}
-  burger.addEventListener('click',function(){
-    var open=menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded',open?'true':'false');
+  if(!window.gsap||!window.ScrollTrigger)return; // contenu visible par défaut
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.from(el,{opacity:0,y:30,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
   });
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();burger.focus();}});
-
-  var chips=document.querySelectorAll('.chip'), ads=document.querySelectorAll('#adGrid .ad'), q=document.getElementById('q'), empty=document.getElementById('empty'), cur='all';
-  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-  function apply(){
-    var term=norm(q.value.trim()), n=0;
-    ads.forEach(function(ad){
-      var okCat=cur==='all'||ad.dataset.cat===cur;
-      var okTxt=!term||norm(ad.dataset.k+' '+ad.textContent).indexOf(term)>-1;
-      var show=okCat&&okTxt; ad.hidden=!show;
-      if(show){n++;ad.style.opacity='1';ad.style.transform='none';}
-    });
-    empty.style.display=n?'none':'block';
-  }
-  chips.forEach(function(c){c.addEventListener('click',function(){
-    chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
-    c.setAttribute('aria-pressed','true');cur=c.dataset.f;apply();
-  });});
-  q.addEventListener('input',apply);
-
-  function fallback(text){
-    var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';
-    document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-    document.body.removeChild(t);return ok;
-  }
-  function copy(text){
-    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback(text);});}
-    return Promise.resolve(fallback(text));
-  }
-
-  var sForm=document.getElementById('sForm'), sPrev=document.getElementById('sPreview'), sCopy=document.getElementById('sCopy'), sStatus=document.getElementById('sStatus'), lastAd='';
-  sForm.addEventListener('submit',function(e){
-    e.preventDefault();
-    var mEl=document.getElementById('sModel'), model=mEl.value.trim();
-    if(!model){sStatus.textContent='Indiquez au moins le modèle ou le titre.';mEl.focus();return;}
-    var type=document.getElementById('sType').value, year=document.getElementById('sYear').value.trim(),
-        price=document.getElementById('sPrice').value.replace(/[^\d]/g,''), desc=document.getElementById('sDesc').value.trim();
-    var lines=[type+' — '+model];
-    if(year) lines.push('Année : '+year);
-    if(price) lines.push('Prix : '+Number(price).toLocaleString('fr-FR')+' €');
-    if(desc) lines.push('', desc);
-    lines.push('','Pour plus de renseignements / photos, n\'hésitez pas à me contacter !');
-    lastAd=lines.join('\n');
-    sPrev.textContent=lastAd;sPrev.classList.add('show');sCopy.hidden=false;
-    sStatus.textContent='Votre annonce est prête : 20 € pour 18 mois, jusqu\'à 4 photos.';
-  });
-  sCopy.addEventListener('click',function(){
-    copy(lastAd).then(function(ok){sStatus.textContent=ok?'Texte copié ✓ Collez-le dans « Ajouter une annonce ».':'Sélectionnez le texte ci-dessus pour le copier.';});
-  });
-
-  var cForm=document.getElementById('cForm'), cStatus=document.getElementById('cStatus');
-  cForm.addEventListener('submit',function(e){
-    e.preventDefault();
-    var mEl=document.getElementById('cMsg'), msg=mEl.value.trim();
-    if(!msg){cStatus.textContent='Écrivez votre message avant de continuer.';mEl.focus();return;}
-    var name=document.getElementById('cName').value.trim();
-    var text='Sujet : '+document.getElementById('cSubject').value+'\n\n'+msg+(name?'\n\n'+name:'');
-    var win=window.open('about:blank','_blank');
-    copy(text).then(function(ok){
-      cStatus.textContent=ok?'Message copié ✓ Le formulaire planeur.net s\'ouvre : il suffit de coller.':'Copiez votre message, puis collez-le dans le formulaire planeur.net.';
-      if(win){win.opener=null;win.location.href='https://www.planeur.net/contact-mainmenu-197';}
-      else{window.location.href='https://www.planeur.net/contact-mainmenu-197';}
-    });
-  });
-
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!window.gsap) return;
-  try{
-    if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.hero .reveal',{y:28,opacity:0,duration:.9,ease:'power3.out',stagger:.1,clearProps:'transform,opacity'});
-    gsap.to('.c1',{x:40,duration:14,repeat:-1,yoyo:true,ease:'sine.inOut'});
-    gsap.to('.c2',{x:-50,duration:18,repeat:-1,yoyo:true,ease:'sine.inOut'});
-    gsap.fromTo('.glider',{x:-60,y:10},{x:40,y:-10,duration:10,repeat:-1,yoyo:true,ease:'sine.inOut'});
-    if(window.ScrollTrigger){
-      gsap.utils.toArray('section:not(.hero) .reveal').forEach(function(el){
-        gsap.from(el,{y:30,opacity:0,duration:.8,ease:'power2.out',clearProps:'transform,opacity',
-          scrollTrigger:{trigger:el,start:'top 90%',once:true}});
-      });
-    }
-  }catch(err){document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity='1';el.style.transform='none';});}
 })();
 </script>
 </body>
