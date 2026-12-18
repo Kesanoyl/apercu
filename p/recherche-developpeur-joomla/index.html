@@ -3,390 +3,550 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>planeur.net — Aperçu : des liens d'articles qui fonctionnent à nouveau</title>
-<meta name="description" content="Aperçu préparé pour Frédéric (planeur.net) : réparation du routage Joomla 5.4.12, menu « Tous les articles par section » fonctionnel et URLs propres sans « Clients ».">
+<title>Diagnostic technique gratuit — planeur.net (Joomla 5.4.12)</title>
+<meta name="description" content="Diagnostic des liens d'articles cassés et de l'alias « Clients » sur planeur.net (Joomla 5.4.12) : causes probables, checklist de correction pas à pas et option d'intervention.">
+<meta name="robots" content="noindex">
 <style>
   :root{
-    --sky:#e8f3fb; --sky2:#cfe6f6; --blue:#0f4c81; --blue2:#1b6fb5; --sun:#f4a52b; --sun2:#fff3dc;
-    --ink:#14263a; --muted:#4a5d72; --white:#fff; --ok:#1d7a46; --okbg:#e5f5ec; --ko:#b3261e; --kobg:#fdeceb;
-    --radius:18px; --shadow:0 10px 30px rgba(15,76,129,.12);
+    --bg:#f5f8fc;
+    --card:#ffffff;
+    --ink:#14233a;
+    --muted:#52627a;
+    --line:#dfe7f1;
+    --sky:#2f7fd8;
+    --sky-dark:#1d5fae;
+    --sky-soft:#e7f1fd;
+    --green:#1f9d6b;
+    --green-soft:#e4f6ee;
+    --red:#c9473d;
+    --red-soft:#fdecea;
+    --amber:#b7791f;
+    --amber-soft:#fdf4e3;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(20,35,58,.07);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--white);overflow-x:hidden}
-  img{max-width:100%;display:block}
-  a{color:var(--blue2)}
-  :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-  h1,h2,h3{line-height:1.25;color:var(--blue)}
-  h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:.6rem}
-  h3{font-size:1.25rem;margin-bottom:.4rem}
-  .lead{font-size:1.15rem;color:var(--muted);max-width:720px}
-  section{padding:88px 0;scroll-margin-top:80px}
-  .tag{display:inline-block;background:var(--sun2);color:#8a5300;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  a{color:var(--sky-dark)}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em}
+  code{background:#eef3f9;border:1px solid var(--line);padding:.05em .4em;border-radius:6px;word-break:break-word}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 
-  /* NAV */
-  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sky2)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--blue);text-decoration:none}
-  .logo svg{width:38px;height:38px}
-  .links{display:flex;gap:6px;list-style:none}
-  .links a{display:block;padding:10px 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
-  .links a:hover{background:var(--sky)}
-  .links .cta{background:var(--blue);color:#fff}
-  .links .cta:hover{background:var(--blue2)}
-  .burger{display:none;background:none;border:2px solid var(--sky2);border-radius:12px;width:52px;height:52px;cursor:pointer;color:var(--blue);font-size:1.6rem;line-height:1}
-  @media (max-width:860px){
-    .burger{display:block}
-    .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--sky2);box-shadow:var(--shadow);display:none}
-    .links.open{display:flex}
-    .links a{padding:14px 16px;font-size:1.1rem}
+  /* Navigation */
+  .nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(1.4) blur(8px);
+    -webkit-backdrop-filter:saturate(1.4) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px;overflow-x:auto;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .brand{font-weight:800;white-space:nowrap;margin-right:auto;color:var(--ink);text-decoration:none;font-size:17px}
+  .brand span{color:var(--sky)}
+  .nav a.lnk{
+    white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:17px;
+    padding:8px 12px;border-radius:10px;transition:background .2s,color .2s;
+  }
+  .nav a.lnk:hover,.nav a.lnk:focus-visible{background:var(--sky-soft);color:var(--sky-dark)}
+
+  /* Hero */
+  header.hero{
+    background:
+      radial-gradient(900px 380px at 85% -10%,rgba(47,127,216,.18),transparent 70%),
+      radial-gradient(700px 300px at 0% 110%,rgba(31,157,107,.12),transparent 70%),
+      linear-gradient(180deg,#ffffff,#f5f8fc);
+    padding:64px 0 48px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-soft);color:var(--green);
+    font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;
+  }
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:18px 0 14px;letter-spacing:-.02em}
+  h1 .soft{color:var(--sky-dark)}
+  .lead{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:720px;margin:0 0 26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:17px;font-weight:600}
+  .tag b{color:var(--sky-dark)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:18px;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .2s ease,box-shadow .2s ease,background .2s;
+  }
+  .btn-main{background:var(--sky);color:#fff;box-shadow:0 8px 20px rgba(47,127,216,.28)}
+  .btn-main:hover{background:var(--sky-dark);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--sky);transform:translateY(-2px)}
+
+  /* Sections */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .num{
+    flex:0 0 auto;width:46px;height:46px;border-radius:14px;
+    display:grid;place-items:center;font-weight:800;font-size:20px;
+    background:var(--sky);color:#fff;box-shadow:0 6px 16px rgba(47,127,216,.25);
+  }
+  h2{font-size:clamp(25px,3.6vw,33px);line-height:1.2;margin:0;letter-spacing:-.01em}
+  h3{font-size:21px;margin:0 0 8px;line-height:1.3}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .muted{color:var(--muted)}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{position:relative;padding-left:30px;margin:10px 0}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:12px;border-radius:4px;background:var(--sky);opacity:.85}
+  blockquote{
+    margin:18px 0 0;padding:16px 20px;border-left:4px solid var(--amber);
+    background:var(--amber-soft);border-radius:0 14px 14px 0;font-style:italic;color:#5c4212;
+  }
+  blockquote footer{font-style:normal;font-weight:700;margin-top:6px;font-size:16px}
+
+  /* Schéma avant / après */
+  .schema{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .flow{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:#fff}
+  .flow.ok{border-top:6px solid var(--green)}
+  .flow.ko{border-top:6px solid var(--red)}
+  .flow h3{display:flex;align-items:center;gap:10px}
+  .badge{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+  .ok .badge{background:var(--green-soft);color:var(--green)}
+  .ko .badge{background:var(--red-soft);color:var(--red)}
+  .step{
+    background:#f7fafd;border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px;margin:0;font-size:17px;
+  }
+  .arrow{text-align:center;color:var(--muted);font-size:20px;line-height:1;margin:6px 0}
+  .url{
+    display:block;margin-top:4px;padding:8px 10px;border-radius:8px;background:#0f1d33;color:#dbe8ff;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;
+  }
+  .url .hl-ok{color:#7ee2b0;font-weight:700}
+  .url .hl-ko{color:#ff9d94;font-weight:700}
+  .result{margin-top:10px;font-weight:700;font-size:17px}
+  .ok .result{color:var(--green)}
+  .ko .result{color:var(--red)}
+  .note{font-size:16px;color:var(--muted);margin-top:14px}
+
+  .cause{display:flex;gap:16px;align-items:flex-start}
+  .cause .ico{
+    flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    font-weight:800;font-size:18px;
+  }
+  .prob-hi .ico{background:var(--red-soft);color:var(--red)}
+  .prob-mid .ico{background:var(--amber-soft);color:var(--amber)}
+  .prob-lo .ico{background:var(--sky-soft);color:var(--sky-dark)}
+  .likely{display:inline-block;font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+  .prob-hi .likely{background:var(--red-soft);color:var(--red)}
+  .prob-mid .likely{background:var(--amber-soft);color:var(--amber)}
+  .prob-lo .likely{background:var(--sky-soft);color:var(--sky-dark)}
+  .causes{display:grid;gap:16px;margin-top:22px}
+
+  /* Checklist */
+  .progress-box{position:sticky;top:72px;z-index:10;margin-bottom:22px}
+  .progress-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:8px;flex-wrap:wrap}
+  .bar{height:14px;background:#e9eff6;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sky),var(--green));transform-origin:left center;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .reset{background:none;border:none;color:var(--muted);font-size:16px;text-decoration:underline;cursor:pointer;padding:6px;font-family:inherit}
+  .phase{margin-top:30px}
+  .phase-title{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-dark);margin:0 0 12px}
+  .check{
+    display:flex;gap:16px;align-items:flex-start;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;
+    cursor:pointer;transition:border-color .25s,background .25s,transform .2s;
+  }
+  .check:hover{border-color:#b9d3f1}
+  .check input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:2px solid #b8c6d8;background:#fff;
+    display:grid;place-items:center;margin-top:2px;transition:background .25s,border-color .25s;
+  }
+  .box svg{width:18px;height:18px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+  .check input:focus-visible + .box{outline:3px solid rgba(47,127,216,.45);outline-offset:2px}
+  .check.done{background:#f3fbf7;border-color:#bfe6d4}
+  .check.done .box{background:var(--green);border-color:var(--green)}
+  .check.done .box svg{opacity:1;transform:scale(1)}
+  .check.done .ctitle{color:var(--green)}
+  .ctitle{font-weight:700;font-size:18px;display:block;margin-bottom:4px}
+  .cdesc{color:var(--muted);font-size:17px;display:block}
+  .cdesc b{color:var(--ink)}
+  .warn{
+    display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);border:1px solid #f1dcb0;
+    border-radius:16px;padding:16px 20px;margin-top:8px;color:#5c4212;font-size:17px;
+  }
+  .done-msg{
+    display:none;margin-top:18px;background:var(--green-soft);border:1px solid #bfe6d4;color:#11553a;
+    border-radius:16px;padding:18px 20px;font-weight:600;
+  }
+  .done-msg.show{display:block}
+
+  /* Offre */
+  .offer{
+    background:linear-gradient(160deg,#ffffff 0%,#eef6ff 100%);
+    border:1px solid #cfe1f6;border-radius:24px;padding:32px;box-shadow:var(--shadow);
+  }
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+  .price strong{font-size:44px;line-height:1;color:var(--sky-dark);letter-spacing:-.02em}
+  .price span{color:var(--muted);font-weight:600}
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin:10px 0 24px}
+  .offer-grid div{display:flex;gap:10px;align-items:flex-start}
+  .offer-grid div::before{content:"✓";color:var(--green);font-weight:800;flex:0 0 auto}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}
+  .steps3 .s{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps3 .s b{display:block;color:var(--sky-dark);font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+  footer.site{padding:34px 0 46px;color:var(--muted);font-size:16px;border-top:1px solid var(--line);background:#fff}
+  footer.site p{margin:6px 0}
+
+  /* Animations douces — contenu visible par défaut */
+  .js-anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js-anim .reveal.in{opacity:1;transform:none}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .js-anim .pill{animation:floaty 5s ease-in-out infinite}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1!important;transform:none!important}
   }
 
-  /* HERO */
-  .hero{padding:150px 0 90px;background:linear-gradient(180deg,var(--sky) 0%,#f7fbfe 70%,#fff 100%);position:relative;overflow:hidden}
-  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .hero h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:18px}
-  .hero h1 span{color:var(--blue2)}
-  .hero p{font-size:1.18rem;color:var(--muted);margin-bottom:28px}
-  .btns{display:flex;flex-wrap:wrap;gap:14px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none;border:none;cursor:pointer;transition:transform .2s,background .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-main{background:var(--blue);color:#fff}
-  .btn-main:hover{background:var(--blue2)}
-  .btn-soft{background:#fff;color:var(--blue);border:2px solid var(--sky2)}
-  .sky-art{position:relative;aspect-ratio:1/1;max-width:440px;margin-inline:auto;width:100%}
-  .sky-art .sun{position:absolute;top:8%;right:10%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd47a,var(--sun));box-shadow:0 0 60px rgba(244,165,43,.5)}
-  .cloud{position:absolute;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(15,76,129,.08)}
-  .c1{width:46%;height:12%;top:52%;left:2%}
-  .c2{width:34%;height:9%;top:30%;left:48%}
-  .c3{width:28%;height:8%;top:76%;left:56%}
-  .glider{position:absolute;top:34%;left:8%;width:80%}
-  .hill{position:absolute;bottom:0;left:-5%;right:-5%;height:22%;background:#cfe8c9;border-radius:50% 50% 0 0}
-
-  /* PROBLEM */
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-  .card{background:#fff;border:1px solid var(--sky2);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-  .url{font-family:Consolas,"Courier New",monospace;font-size:.98rem;padding:12px 14px;border-radius:10px;word-break:break-all;margin:12px 0}
-  .bad .url{background:var(--kobg);color:var(--ko)}
-  .good .url{background:var(--okbg);color:var(--ok)}
-  .pill{display:inline-block;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px}
-  .bad .pill{background:var(--kobg);color:var(--ko)}
-  .good .pill{background:var(--okbg);color:var(--ok)}
-  mark{background:#ffd9d6;color:var(--ko);padding:0 3px;border-radius:4px}
-  blockquote{margin-top:30px;background:var(--sun2);border-left:6px solid var(--sun);padding:20px 24px;border-radius:12px;font-style:italic;color:#5a3d00}
-  blockquote cite{display:block;margin-top:8px;font-style:normal;font-weight:700}
-
-  /* MODULE */
-  .alt{background:var(--sky)}
-  .demo{margin-top:34px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:280px 1fr}
-  .side{background:var(--blue);color:#fff;padding:22px}
-  .side h3{color:#fff;font-size:1.05rem;margin-bottom:12px}
-  .side button{display:block;width:100%;text-align:left;background:transparent;color:#dbeafe;border:none;border-radius:10px;padding:12px 14px;font-size:1.02rem;font-weight:600;cursor:pointer;min-height:48px}
-  .side button:hover{background:rgba(255,255,255,.1)}
-  .side button[aria-pressed="true"]{background:#fff;color:var(--blue)}
-  .main{padding:26px}
-  .mode{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
-  .mode button{min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--sky2);background:#fff;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink)}
-  .mode button[aria-pressed="true"].m-ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
-  .mode button[aria-pressed="true"].m-ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-  .list{display:grid;gap:12px}
-  .art{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--sky2);border-radius:14px;padding:14px 16px;transition:transform .25s,opacity .25s}
-  .art strong{display:block;font-size:1.05rem}
-  .art small{font-family:Consolas,monospace;font-size:.88rem;color:var(--muted);word-break:break-all}
-  .art button{min-height:46px;padding:8px 16px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.98rem;cursor:pointer}
-  .result{margin-top:18px;padding:16px 18px;border-radius:12px;font-weight:600;display:none}
-  .result.ok{display:block;background:var(--okbg);color:var(--ok)}
-  .result.ko{display:block;background:var(--kobg);color:var(--ko)}
-  .note{font-size:.95rem;color:var(--muted);margin-top:14px}
-  @media (max-width:860px){.demo{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:8px}.side h3{width:100%;margin:0}.side button{width:auto;flex:1 1 140px}}
-
-  /* STEPS */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-  .step .num{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#fff;font-weight:800;font-size:1.3rem;display:grid;place-items:center;margin-bottom:14px}
-  .step p{color:var(--muted)}
-
-  /* OFFER */
-  .offer{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:34px}
-  .price{font-size:3rem;font-weight:800;color:var(--blue);line-height:1}
-  .price small{font-size:1.05rem;color:var(--muted);font-weight:600}
-  .checks{list-style:none;margin:18px 0 0;display:grid;gap:10px}
-  .checks li{padding-left:34px;position:relative}
-  .checks li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-weight:800;display:grid;place-items:center;font-size:.9rem}
-
-  /* FORM */
-  form{display:grid;gap:16px}
-  label{font-weight:700;display:block;margin-bottom:6px}
-  input,textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid var(--sky2);border-radius:12px;background:#fff;color:var(--ink)}
-  input:focus,textarea:focus,select:focus{border-color:var(--blue2);outline:none}
-  textarea{min-height:140px;resize:vertical}
-  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-  .chk input{width:24px;height:24px;flex:none;margin-top:4px}
-  #formMsg{font-weight:600;color:var(--ok)}
-
-  footer{background:var(--blue);color:#dbeafe;padding:36px 0;font-size:.98rem;text-align:center}
-  footer a{color:#fff}
-
-  @media (max-width:860px){
-    section{padding:64px 0}
-    .hero{padding:120px 0 60px}
-    .hero .grid,.compare,.offer{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr}
-    .sky-art{max-width:320px}
+  @media (max-width:760px){
+    body{font-size:17.5px}
+    .grid2,.schema,.offer-grid,.steps3{grid-template-columns:1fr}
+    header.hero{padding:44px 0 36px}
+    section{padding:44px 0}
+    .card,.offer{padding:20px}
+    .brand{display:none}
+    .nav .wrap{gap:4px}
+    .nav a.lnk{padding:8px 10px}
+    .progress-box{top:66px}
     .btn{width:100%}
+    .price strong{font-size:38px}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(1deg)}}
-  .glider{animation:float 6s ease-in-out infinite}
 </style>
 </head>
 <body>
 
-<header>
-  <nav class="wrap nav" aria-label="Navigation principale">
-    <a href="#accueil" class="logo" aria-label="planeur.net — accueil">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8f3fb"/><path d="M4 20 L36 17 L36 19 L22 21 L21 27 L19 27 L19 21 L4 21Z" fill="#0f4c81"/></svg>
-      planeur.net
-    </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
-    <ul class="links" id="menu">
-      <li><a href="#probleme">Le problème</a></li>
-      <li><a href="#demo">Articles par section</a></li>
-      <li><a href="#methode">Méthode</a></li>
-      <li><a href="#contact" class="cta">Me contacter</a></li>
-    </ul>
-  </nav>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="#top">Diagnostic <span>planeur.net</span></a>
+    <a class="lnk" href="#compris">1. Résumé</a>
+    <a class="lnk" href="#causes">2. Causes</a>
+    <a class="lnk" href="#checklist">3. Checklist</a>
+    <a class="lnk" href="#aide">4. Mon aide</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap reveal">
+    <span class="pill">Diagnostic gratuit — sans engagement</span>
+    <h1>Diagnostic technique gratuit —<br><span class="soft">planeur.net sous Joomla 5.4.12</span></h1>
+    <p class="lead">Bonjour Frédéric, j'ai lu votre annonce avec attention. Voici ce que je pense qu'il se passe avec les liens de vos articles, et un plan clair pour les remettre en état <strong>sans rien casser</strong>. Vous pouvez le suivre vous-même, ou me le confier.</p>
+    <div class="hero-meta">
+      <span class="tag">CMS : <b>Joomla 5.4.12</b></span>
+      <span class="tag">SEF : <b>activé</b></span>
+      <span class="tag">Indice clé : <b>« Clients » dans les URL</b></span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-main" href="#checklist">Voir le plan de correction</a>
+      <a class="btn btn-ghost" href="#causes">Comprendre la cause</a>
+    </div>
+  </div>
 </header>
 
 <main>
-<!-- HERO -->
-<section class="hero" id="accueil">
-  <div class="wrap grid">
-    <div class="reveal">
-      <span class="tag">Aperçu préparé pour Frédéric — planeur.net</span>
-      <h1>Vos articles s'ouvrent à nouveau, <span>en un clic.</span></h1>
-      <p>Joomla 5.4.12 : je remets d'aplomb le menu « Tous les articles par section », je supprime le « Clients » parasite des URL et je vérifie chaque lien — sans rien casser de votre contenu.</p>
-      <div class="btns">
-        <a href="#demo" class="btn btn-main">Voir la démonstration</a>
-        <a href="#contact" class="btn btn-soft">Écrire un message</a>
-      </div>
-    </div>
-    <div class="sky-art reveal" aria-hidden="true">
-      <div class="sun"></div>
-      <div class="cloud c2"></div>
-      <svg class="glider" viewBox="0 0 300 90">
-        <path d="M10 44 Q150 30 290 40 L290 46 Q160 48 150 50 L10 50Z" fill="#0f4c81"/>
-        <path d="M95 47 Q150 38 205 46 Q170 58 120 56Z" fill="#1b6fb5"/>
-        <path d="M120 49 Q135 44 150 46 L148 51Z" fill="#cfe6f6"/>
-        <path d="M200 47 L245 44 L250 26 L256 26 L252 47 L205 52Z" fill="#0f4c81"/>
-      </svg>
-      <div class="cloud c1"></div>
-      <div class="cloud c3"></div>
-      <div class="hill"></div>
-    </div>
-  </div>
-</section>
 
-<!-- PROBLEME -->
-<section id="probleme">
+<!-- 1. RÉSUMÉ -->
+<section id="compris">
   <div class="wrap">
-    <span class="tag">Ce que vous avez constaté</span>
-    <h2>Un alias « Clients » a détourné le routage</h2>
-    <p class="lead">Quand un élément de menu parent est créé ou modifié par inadvertance, Joomla peut l'utiliser comme chemin pour <strong>tous</strong> les articles. Résultat : des liens qui ne mènent plus nulle part.</p>
+    <div class="sec-head reveal"><div class="num">1</div><h2>Ce que j'ai compris</h2></div>
 
-    <div class="compare">
-      <div class="card bad reveal">
-        <span class="pill">Aujourd'hui</span>
-        <h3>Liens d'articles HS</h3>
-        <div class="url">https://www.planeur.net/<mark>clients</mark>/categorie/article</div>
-        <p>Le menu « Tous les articles par section_v2 » s'ouvre, mais les articles des catégories ne s'ouvrent pas.</p>
-      </div>
-      <div class="card good reveal">
-        <span class="pill">Après correction</span>
-        <h3>Chemins SEF propres</h3>
-        <div class="url">https://www.planeur.net/categorie/article</div>
-        <p>Chaque catégorie est rattachée au bon élément de menu : les articles s'ouvrent depuis le menu d'origine.</p>
-      </div>
-    </div>
-
-    <blockquote class="reveal">« Je vois « Clients » dans mes URL, alors que je ne pense pas l'avoir vu avant. Je me demande si un élément de menu parent (alias « Clients ») a été modifié ou créé par inadvertance. »
-      <cite>— Frédéric, planeur.net</cite>
-    </blockquote>
-  </div>
-</section>
-
-<!-- DEMO -->
-<section class="alt" id="demo">
-  <div class="wrap">
-    <span class="tag">Démonstration interactive</span>
-    <h2>Testez : avant / après la réparation</h2>
-    <p class="lead">Choisissez une section dans le menu de gauche, puis cliquez sur un article. Basculez entre « Avant » et « Après » pour voir la différence.</p>
-
-    <div class="demo reveal">
-      <div class="side" role="group" aria-label="Sections">
-        <h3>Tous les articles par section</h3>
-        <button type="button" data-sec="0" aria-pressed="true">Section A</button>
-        <button type="button" data-sec="1" aria-pressed="false">Section B</button>
-        <button type="button" data-sec="2" aria-pressed="false">Section C</button>
-      </div>
-      <div class="main">
-        <div class="mode" role="group" aria-label="Mode">
-          <button type="button" class="m-ko" data-mode="ko" aria-pressed="true">Avant (alias « Clients »)</button>
-          <button type="button" class="m-ok" data-mode="ok" aria-pressed="false">Après réparation</button>
-        </div>
-        <div class="list" id="list"></div>
-        <div class="result" id="result" role="status" aria-live="polite"></div>
-        <p class="note">Les titres ci-dessus sont des emplacements d'exemple : dans la version finale, ce sont vos vraies sections et vos vrais articles de planeur.net.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- METHODE -->
-<section id="methode">
-  <div class="wrap">
-    <span class="tag">Réponse à vos 3 questions</span>
-    <h2>Une méthode simple, sans risque</h2>
-    <div class="steps">
-      <div class="card step reveal">
-        <div class="num">1</div>
-        <h3>Sauvegarde & diagnostic</h3>
-        <p>Sauvegarde complète, puis repérage de l'élément de menu « Clients » (corbeille comprise) et de son influence sur le routage.</p>
-      </div>
-      <div class="card step reveal">
-        <div class="num">2</div>
-        <h3>Réparation des chemins</h3>
-        <p>Correction de l'alias, reconstruction des chemins de catégories et de menus, vérification du routeur SEF et du cache.</p>
-      </div>
-      <div class="card step reveal">
-        <div class="num">3</div>
-        <h3>Contrôle des liens</h3>
-        <p>Menu d'origine « Tous les articles par section » restauré, chaque catégorie testée, et un compte rendu écrit et clair.</p>
-      </div>
-    </div>
-
-    <div class="offer">
+    <div class="grid2">
       <div class="card reveal">
-        <span class="tag">Intervention à prix fixe</span>
-        <div class="price">150 € <small>tout compris</small></div>
-        <ul class="checks">
-          <li>Liens d'articles de nouveau fonctionnels</li>
-          <li>« Clients » retiré des URL</li>
-          <li>Menu d'origine réparé (plus besoin de la v2)</li>
-          <li>Tout se fait par écrit, à votre rythme</li>
-          <li>Paiement à validation, une fois que tout fonctionne</li>
+        <h3>Les symptômes</h3>
+        <ul class="clean">
+          <li>Depuis quelques jours ou semaines, <strong>les liens vers les articles semblent tous HS</strong>.</li>
+          <li>Le menu d'origine <strong>« Tous les articles par section »</strong> ne fonctionne plus, et vous n'avez pas réussi à le corriger.</li>
+          <li>Le menu <strong>« Tous les articles par section_v2 »</strong> s'ouvre bien, mais <strong>les articles dans les catégories ne s'ouvrent pas</strong>.</li>
         </ul>
       </div>
-      <div class="card reveal" id="contact">
-        <h3>Écrivez-moi en 1 minute</h3>
-        <form id="form" novalidate>
-          <div>
-            <label for="nom">Votre prénom</label>
-            <input id="nom" name="nom" value="Frédéric" autocomplete="given-name">
-          </div>
-          <div>
-            <label for="besoin">Ce que vous souhaitez</label>
-            <select id="besoin">
-              <option>Réparer les liens d'articles (Joomla 5.4.12)</option>
-              <option>Réparer les liens + petit rafraîchissement du site</option>
-              <option>J'ai d'abord une question</option>
-            </select>
-          </div>
-          <div>
-            <label for="msg">Votre message</label>
-            <textarea id="msg">Bonjour Ylies, les liens de mes articles sur planeur.net sont toujours HS. Je peux vous envoyer des captures de la configuration du menu.</textarea>
-          </div>
-          <label class="chk"><input type="checkbox" id="caps"> Je peux fournir des captures d'écran (menu, configuration SEF)</label>
-          <button type="submit" class="btn btn-main">Préparer mon e-mail</button>
-          <p id="formMsg" role="status" aria-live="polite"></p>
-        </form>
+      <div class="card reveal">
+        <h3>Votre contexte</h3>
+        <ul class="clean">
+          <li>Site : <strong>planeur.net</strong>, sous <strong>Joomla 5.4.12</strong>.</li>
+          <li>Les URL explicites (SEF) sont <strong>activées</strong>.</li>
+          <li>Vos questions : comment restaurer des liens qui marchent, et comment <strong>vérifier / régénérer</strong> les liens entre catégories et éléments de menu.</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="reveal">
+      « Je vois "Clients" dans mes URL, alors que je ne pense pas l'avoir vu avant. Je me demande si un élément de menu parent (alias "Clients") a été modifié ou créé par inadvertance, ce qui aurait changé le routage de tous les articles. »
+      <footer>— Frédéric, dans son annonce</footer>
+    </blockquote>
+    <p class="note reveal">👉 Votre intuition est très bonne : c'est exactement la première piste que je vérifierais. Je vous explique pourquoi juste en dessous.</p>
+  </div>
+</section>
+
+<!-- 2. CAUSES -->
+<section id="causes" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">2</div><h2>Les causes probables, en clair</h2></div>
+
+    <div class="card reveal" style="box-shadow:none;background:var(--sky-soft);border-color:#cfe1f6">
+      <p style="margin:0"><strong>Comment Joomla fabrique l'adresse d'un article :</strong> quand les URL explicites sont activées, Joomla cherche <em>l'élément de menu qui correspond le mieux</em> à l'article (en général celui de sa catégorie). Il construit ensuite l'adresse à partir des <strong>alias</strong> de ce menu et de ses <strong>parents</strong>. Si un élément de menu « Clients » est devenu parent, a été déplacé, ou « capte » vos catégories, <strong>toutes les adresses d'articles changent d'un coup</strong> — et certaines ne mènent plus nulle part.</p>
+    </div>
+
+    <div class="schema">
+      <div class="flow ok reveal">
+        <h3>Avant <span class="badge">OK</span></h3>
+        <p class="step">Clic sur un article dans <strong>« Tous les articles par section »</strong></p>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <p class="step">Joomla trouve le bon menu → sa catégorie → l'article
+          <span class="url">planeur.net/<span class="hl-ok">rubrique</span>/<span class="hl-ok">categorie</span>/mon-article</span>
+        </p>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <p class="result">✓ L'article s'affiche</p>
+      </div>
+      <div class="flow ko reveal">
+        <h3>Aujourd'hui <span class="badge">HS</span></h3>
+        <p class="step">Clic sur un article dans <strong>« …par section_v2 »</strong></p>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <p class="step">Joomla passe par un menu parent <strong>« Clients »</strong> qui n'a rien à voir
+          <span class="url">planeur.net/<span class="hl-ko">clients</span>/<span class="hl-ko">…</span>/mon-article</span>
+        </p>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <p class="result">✗ Page introuvable (404) ou mauvaise page</p>
+      </div>
+    </div>
+    <p class="note reveal">Schéma simplifié : les adresses ci-dessus illustrent le principe, pas vos URL exactes. Je n'ai pas accès à votre administration, donc ce sont des hypothèses à confirmer — par ordre de probabilité.</p>
+
+    <div class="causes">
+      <div class="card cause prob-hi reveal">
+        <div class="ico">A</div>
+        <div>
+          <span class="likely">Très probable</span>
+          <h3>Un élément de menu « Clients » mal placé</h3>
+          <p style="margin:0">Créé, déplacé ou modifié par inadvertance (parfois dans un menu caché, ou dans la <strong>corbeille</strong> — un élément à la corbeille garde son alias réservé). S'il est devenu <strong>parent</strong> de vos menus d'articles, ou s'il pointe vers la même catégorie que vos articles, Joomla le préfère et bâtit toutes les URL avec « clients ».</p>
+        </div>
+      </div>
+      <div class="card cause prob-mid reveal">
+        <div class="ico">B</div>
+        <div>
+          <span class="likely">Possible</span>
+          <h3>Un réglage du routage des articles modifié</h3>
+          <p style="margin:0">Dans <em>Contenu → Options → onglet Intégration</em>, l'option <strong>« Supprimer les ID des URL »</strong> ou le type de routeur a pu changer (par exemple après une mise à jour). Si deux articles ou catégories partagent le même alias, les adresses sans ID ne fonctionnent plus. Une catégorie nommée « Clients » peut aussi être en cause.</p>
+        </div>
+      </div>
+      <div class="card cause prob-lo reveal">
+        <div class="ico">C</div>
+        <div>
+          <span class="likely">À écarter</span>
+          <h3>Un arbre de menus / catégories désynchronisé ou un cache ancien</h3>
+          <p style="margin:0">Après des déplacements ou des suppressions, l'arborescence interne peut se décaler. Bonne nouvelle pour votre 2<sup>e</sup> question : Joomla a un bouton <strong>« Reconstruire »</strong> dans <em>Menus → Tous les éléments</em> et dans <em>Contenu → Catégories</em>. Il recalcule les chemins proprement. Une extension SEO tierce ou le cache peuvent aussi garder d'anciennes adresses.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- 3. CHECKLIST -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">3</div><h2>Checklist de correction, pas à pas</h2></div>
+    <p class="muted reveal" style="margin-top:-6px">Cochez au fur et à mesure : votre progression est gardée sur cet appareil. Une étape à la fois, et on teste entre chaque changement.</p>
+
+    <div class="progress-box">
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="progress-label">0 étape sur 0 terminée</span>
+          <button class="reset" type="button" id="reset">Tout décocher</button>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <p class="phase-title">Étape 0 — Sécurité d'abord</p>
+      <label class="check"><input type="checkbox" data-id="s1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Faire une sauvegarde complète (fichiers + base de données)</span>
+        <span class="cdesc">Avec <b>Akeeba Backup</b> si vous l'avez, ou depuis l'espace de votre hébergeur. On ne touche à rien avant d'avoir cette copie.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="s2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Noter 2 ou 3 articles « témoins » et leur adresse actuelle</span>
+        <span class="cdesc">Ouvrez-les depuis votre menu et copiez l'URL affichée (celle avec « clients »). Ils serviront à vérifier chaque correction.</span></span></label>
+    </div>
+
+    <div class="phase">
+      <p class="phase-title">Étape 1 — Trouver le « Clients » coupable</p>
+      <label class="check"><input type="checkbox" data-id="m1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Rechercher « clients » dans tous les éléments de menu</span>
+        <span class="cdesc"><b>Menus → Tous les éléments de menu</b>. Dans les filtres, choisissez <b>Menu : Tous</b> et <b>Statut : Tous</b> (y compris « À la corbeille »), puis tapez <code>clients</code> dans la recherche.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="m2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Ouvrir cet élément et regarder 3 choses</span>
+        <span class="cdesc">Son <b>type</b> (vers quelle catégorie ou page il pointe), son <b>élément parent</b>, et sa <b>date de création / modification</b> (onglet « Publication »). Si la date correspond au début du problème, on tient la piste.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="m3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Vérifier les parents de vos menus d'articles</span>
+        <span class="cdesc">Ouvrez <b>« Tous les articles par section »</b> et <b>« …_v2 »</b> : dans le champ <b>Élément parent</b>, ils ne doivent pas être rangés sous « Clients ». Remettez-les à leur place d'origine (souvent « Racine du menu »).</span></span></label>
+      <label class="check"><input type="checkbox" data-id="m4"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Neutraliser « Clients » s'il ne sert à rien</span>
+        <span class="cdesc"><b>Dépubliez-le d'abord</b> (ne le supprimez pas tout de suite), puis testez vos articles témoins. Si tout revient, vous pourrez le mettre à la corbeille puis <b>vider la corbeille</b> pour libérer son alias.</span></span></label>
+    </div>
+
+    <div class="phase">
+      <p class="phase-title">Étape 2 — Contrôler le routage des articles</p>
+      <label class="check"><input type="checkbox" data-id="r1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Relire les réglages de routage</span>
+        <span class="cdesc"><b>Contenu → Articles → bouton Options → onglet Intégration</b>, partie « Routage URL ». Notez la valeur du <b>type de routeur</b> et de <b>« Supprimer les ID des URL »</b>. Si l'une a changé récemment, remettez l'ancienne valeur et testez.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="r2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Chercher une catégorie ou un alias en double</span>
+        <span class="cdesc">Dans <b>Contenu → Catégories</b>, cherchez <code>clients</code> (statut « Tous »). Vérifiez aussi que la catégorie de vos articles témoins est bien <b>publiée</b> et a un alias unique.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="r3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Vérifier qu'aucune extension SEO ne réécrit les adresses</span>
+        <span class="cdesc"><b>Système → Extensions</b> : regardez si une extension de type SEF / SEO / redirection a été installée ou mise à jour récemment. Si oui, désactivez-la temporairement le temps d'un test.</span></span></label>
+    </div>
+
+    <div class="phase">
+      <p class="phase-title">Étape 3 — Régénérer les chemins (votre 2<sup>e</sup> question)</p>
+      <label class="check"><input type="checkbox" data-id="g1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Reconstruire les menus</span>
+        <span class="cdesc"><b>Menus → Tous les éléments de menu</b> → bouton <b>« Reconstruire »</b> dans la barre d'outils. Joomla recalcule les chemins de chaque élément.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="g2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Reconstruire les catégories</span>
+        <span class="cdesc"><b>Contenu → Catégories</b> → bouton <b>« Reconstruire »</b>. Même principe pour l'arborescence des catégories.</span></span></label>
+    </div>
+
+    <div class="phase">
+      <p class="phase-title">Étape 4 — Vider les caches et tester</p>
+      <label class="check"><input type="checkbox" data-id="t1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Vider le cache Joomla</span>
+        <span class="cdesc"><b>Système → Nettoyer le cache</b> → tout sélectionner → Supprimer. Puis <b>Système → Cache expiré</b>. Si votre hébergeur a un cache serveur, videz-le aussi.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="t2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Tester dans une fenêtre de navigation privée</span>
+        <span class="cdesc">Ouvrez vos articles témoins depuis les deux menus. L'adresse ne doit plus contenir « clients » et la page doit s'afficher.</span></span></label>
+      <label class="check"><input type="checkbox" data-id="t3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="ctitle">Garder un seul menu « Tous les articles par section »</span>
+        <span class="cdesc">Une fois l'original réparé, dépubliez le <b>_v2</b> pour éviter que deux menus se disputent les mêmes catégories (cela peut recréer le problème).</span></span></label>
+    </div>
+
+    <div class="warn reveal">
+      <span aria-hidden="true" style="font-size:22px">⚠️</span>
+      <span><strong>Un seul changement à la fois, puis test.</strong> Si quelque chose empire, revenez simplement en arrière sur le dernier réglage — ou restaurez la sauvegarde de l'étape 0.</span>
+    </div>
+
+    <div class="done-msg" id="done-msg" role="status">
+      🎉 Bravo, toutes les étapes sont faites ! Si vos articles s'ouvrent à nouveau, le problème est réglé. Sinon, écrivez-moi : votre checklist cochée m'indique déjà ce qui a été écarté, on gagnera du temps.
+    </div>
+  </div>
+</section>
+
+<!-- 4. OFFRE -->
+<section id="aide" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">4</div><h2>Si vous préférez que je m'en occupe</h2></div>
+
+    <div class="offer reveal">
+      <p style="margin:0 0 4px;font-size:19px">Pas le temps, ou pas envie de toucher aux réglages ? Je peux faire ce diagnostic et la correction pour vous, proprement.</p>
+      <div class="price"><strong>150 €</strong><span>forfait fixe — pas de surprise</span></div>
+
+      <div class="offer-grid">
+        <div>Sauvegarde complète avant toute intervention</div>
+        <div>Recherche de la vraie cause (pas un simple contournement)</div>
+        <div>Liens d'articles rétablis dans vos menus</div>
+        <div>Nettoyage de l'élément « Clients » et du menu _v2 si besoin</div>
+        <div>Court compte rendu écrit de ce qui a été changé</div>
+        <div>Échange 100 % par écrit, à votre rythme</div>
+      </div>
+
+      <div class="steps3">
+        <div class="s"><b>1. Vous m'écrivez</b>Une ou deux captures de vos menus suffisent pour démarrer.</div>
+        <div class="s"><b>2. Accès temporaire</b>Un compte administrateur provisoire, à supprimer juste après.</div>
+        <div class="s"><b>3. Vous vérifiez</b>Vous testez vos articles, puis vous validez.</div>
+      </div>
+
+      <div class="btns">
+        <a class="btn btn-main" href="mailto:yliesmess@gmail.com?subject=planeur.net%20%E2%80%94%20liens%20d'articles%20Joomla&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20que%20vous%20vous%20occupiez%20du%20probl%C3%A8me%20de%20liens%20d'articles%20sur%20planeur.net.%0A%0AFr%C3%A9d%C3%A9ric">✉️ M'écrire par e-mail</a>
+        <a class="btn btn-ghost" href="#checklist">Je préfère essayer seul</a>
+      </div>
+      <p class="note" style="margin-bottom:0">Adresse : <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a> — je réponds par écrit, sans appel ni visio.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <p>Aperçu non contractuel préparé pour planeur.net · Maquette réalisée par <a href="mailto:yliesmess@gmail.com">Ylies</a></p>
+    <p>Diagnostic préparé pour <strong>planeur.net</strong> à partir des informations publiques de votre annonce. Les causes indiquées sont des hypothèses à confirmer dans votre administration Joomla.</p>
+    <p>Aucun accès à votre site n'a été utilisé pour réaliser cette page.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  // Menu mobile
-  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
-  burger.addEventListener('click',function(){
-    var o=menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded',o);
-    burger.textContent=o?'✕':'☰';
-    burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
-  });
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
-    menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰';
-  });});
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Démo avant / après
-  var sections=[
-    {slug:'section-a',arts:[['Article 1 de la section A','article-1'],['Article 2 de la section A','article-2'],['Article 3 de la section A','article-3']]},
-    {slug:'section-b',arts:[['Article 1 de la section B','article-1'],['Article 2 de la section B','article-2']]},
-    {slug:'section-c',arts:[['Article 1 de la section C','article-1'],['Article 2 de la section C','article-2'],['Article 3 de la section C','article-3']]}
-  ];
-  var sec=0,mode='ko',list=document.getElementById('list'),res=document.getElementById('result');
-  function url(a){return 'https://www.planeur.net/'+(mode==='ko'?'clients/':'')+sections[sec].slug+'/'+a[1];}
-  function render(){
-    list.innerHTML='';res.className='result';res.textContent='';
-    sections[sec].arts.forEach(function(a){
-      var d=document.createElement('div');d.className='art';
-      var t=document.createElement('div');
-      var s=document.createElement('strong');s.textContent=a[0];
-      var u=document.createElement('small');u.textContent=url(a);
-      t.appendChild(s);t.appendChild(u);
-      var b=document.createElement('button');b.type='button';b.textContent='Ouvrir';
-      b.addEventListener('click',function(){
-        if(mode==='ko'){res.className='result ko';res.textContent='✗ Page introuvable : le chemin passe par « clients/ » et l\'article ne s\'ouvre pas.';}
-        else{res.className='result ok';res.textContent='✓ « '+a[0]+' » s\'ouvre correctement.';}
+  /* Animations d'apparition (uniquement si JS + IntersectionObserver + pas de réduction des mouvements) */
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('js-anim');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       });
-      d.appendChild(t);d.appendChild(b);list.appendChild(d);
-    });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    /* Filet de sécurité : tout afficher après 2,5 s quoi qu'il arrive */
+    setTimeout(function(){
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    },2500);
   }
-  document.querySelectorAll('[data-sec]').forEach(function(b){b.addEventListener('click',function(){
-    sec=+b.dataset.sec;
-    document.querySelectorAll('[data-sec]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
-    render();
-  });});
-  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
-    mode=b.dataset.mode;
-    document.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
-    render();
-  });});
-  render();
 
-  // Formulaire -> mailto
-  document.getElementById('form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var nom=document.getElementById('nom').value.trim()||'Frédéric';
-    var besoin=document.getElementById('besoin').value;
-    var msg=document.getElementById('msg').value.trim();
-    var caps=document.getElementById('caps').checked?'\n\nJe peux fournir des captures d\'écran (menu, configuration SEF).':'';
-    var body='Besoin : '+besoin+'\n\n'+msg+caps+'\n\n'+nom+' — planeur.net';
-    var href='mailto:yliesmess@gmail.com?subject='+encodeURIComponent('planeur.net — '+besoin)+'&body='+encodeURIComponent(body);
-    document.getElementById('formMsg').textContent='Votre messagerie va s\'ouvrir avec le message prêt à envoyer.';
-    window.location.href=href;
-  });
-})();
-</script>
+  /* Checklist + progression */
+  var KEY = 'planeur-joomla-checklist-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var label = document.getElementById('progress-label');
+  var bar = document.getElementById('bar');
+  var fill = document.getElementById('bar-fill');
+  var doneMsg = document.getElementById('done-msg');
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ saved = {}; }
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  if(!window.gsap||!window.ScrollTrigger)return; // contenu visible par défaut
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach(function(el){
-    gsap.from(el,{opacity:0,y:30,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  function update(){
+    var n = 0, state = {};
+    boxes.forEach(function(b){
+      var row = b.closest('.check');
+      if(b.checked){ n++; state[b.dataset.id] = 1; row.classList.add('done'); }
+      else { row.classList.remove('done'); }
+    });
+    var total = boxes.length;
+    var pct = total ? n / total : 0;
+    label.textContent = n + (n > 1 ? ' étapes' : ' étape') + ' sur ' + total + (n > 1 ? ' terminées' : ' terminée') + ' — ' + Math.round(pct * 100) + ' %';
+    fill.style.transform = 'scaleX(' + pct + ')';
+    bar.setAttribute('aria-valuenow', Math.round(pct * 100));
+    doneMsg.classList.toggle('show', n === total && total > 0);
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  boxes.forEach(function(b){
+    if(saved[b.dataset.id]) b.checked = true;
+    b.addEventListener('change', update);
   });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    update();
+  });
+  update();
 })();
 </script>
 </body>
