@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyzimi — Association de yoga | Aperçu de la refonte</title>
+<meta name="description" content="Aperçu de la refonte du site de l'association de yoga Kyzimi : planning des cours, réservation d'un cours d'essai et référencement local optimisé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;--card:#fff;--ink:#23302b;--muted:#5f6d66;--sage:#6f8f7a;--sage-d:#4e6b58;
+  --sand:#efe6d8;--terra:#c97b5a;--line:#e5ddcf;--ok:#3f8f5f;--bad:#c0503f;--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo-bar{background:var(--ink);color:#fff;font-size:.82rem;text-align:center;padding:8px 14px}
+.demo-bar b{color:#f3c9a8}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:1.35rem;font-weight:700;text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--sage-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 .95rem Inter,sans-serif;padding:13px 22px;border-radius:999px;text-decoration:none;transition:.2s}
+.btn-p{background:var(--sage-d);color:#fff}
+.btn-p:hover{background:var(--ink);transform:translateY(-1px)}
+.btn-g{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn-g:hover{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+/* hero */
+.hero{padding:70px 0 60px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.tag{display:inline-block;background:var(--sand);color:var(--sage-d);font-weight:600;font-size:.8rem;padding:6px 14px;border-radius:999px;margin-bottom:18px;letter-spacing:.02em}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:540px;margin-bottom:28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proofs{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.proofs div b{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:var(--sage-d)}
+.proofs div span{font-size:.85rem;color:var(--muted)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:440px;margin-left:auto;width:100%}
+.hero-art svg{width:100%;height:100%}
+.float{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(35,48,43,.12);font-size:.85rem;animation:fl 5s ease-in-out infinite}
+.float b{display:block;font-size:.95rem}
+.f1{top:8%;left:-4%}.f2{bottom:10%;right:-2%;animation-delay:1.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+/* sections */
+section{padding:70px 0}
+.sec-h{text-align:center;max-width:640px;margin:0 auto 40px}
+.sec-h h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+.sec-h p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+/* planning */
+.planning{background:var(--sand)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font:500 .9rem Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.book-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+.slots{display:grid;gap:12px}
+.slot{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;background:#fff;border:2px solid transparent;border-radius:14px;padding:16px;cursor:pointer;transition:.2s;text-align:left;font:inherit;color:inherit;width:100%}
+.slot:hover{border-color:var(--sage)}
+.slot.sel{border-color:var(--sage-d);box-shadow:0 0 0 4px rgba(111,143,122,.18)}
+.slot.full{opacity:.5;cursor:not-allowed}
+.slot .d{font-weight:700;font-size:.9rem}
+.slot .d small{display:block;font-weight:500;color:var(--muted)}
+.slot h4{font-size:1rem}
+.slot .meta{font-size:.84rem;color:var(--muted)}
+.slot .right{text-align:right}
+.lvl{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sand);color:var(--sage-d);white-space:nowrap}
+.places{font-size:.78rem;font-weight:600}
+.places.low{color:var(--terra)}
+.empty{text-align:center;color:var(--muted);padding:30px;background:#fff;border-radius:14px}
+.panel{background:#fff;border-radius:var(--r);padding:26px;position:sticky;top:84px;border:1px solid var(--line)}
+.panel h3{font-size:1.3rem;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--sage)}
+.recap{background:var(--bg);border-radius:12px;padding:14px;margin:16px 0;font-size:.9rem;border:1px dashed var(--line)}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.recap span:first-child{color:var(--muted)}
+.err{color:var(--bad);font-size:.82rem;min-height:1.1em;margin-top:6px}
+.success{text-align:center;padding:10px 0}
+.success .big{font-size:2.6rem}
+/* SEO */
+.seo-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;max-width:900px;margin:0 auto}
+.toggle{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px;margin:0 auto 26px}
+.toggle button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font:600 .9rem Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.toggle button.on{background:var(--ink);color:#fff}
+.seo-top{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+.gauge{position:relative;width:180px;height:180px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .val b{font-family:Fraunces,serif;font-size:2.8rem;display:block;line-height:1}
+.gauge .val small{color:var(--muted);font-size:.8rem}
+.checks{list-style:none;display:grid;gap:9px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
+.checks .s{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:#fff;font-weight:700;margin-top:1px}
+.s.ok{background:var(--ok)}.s.ko{background:var(--bad)}
+.serp{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.serp .lbl{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.g-res{font-family:Arial,sans-serif;background:var(--bg);padding:16px;border-radius:12px}
+.g-res .u{font-size:.82rem;color:#3c4043}
+.g-res .t{color:#1a0dab;font-size:1.15rem;margin:3px 0}
+.g-res .ds{font-size:.88rem;color:#4d5156}
+/* offer */
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:st}
+.step{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--line)}
+.step::before{counter-increment:st;content:counter(st);font-family:Fraunces,serif;font-size:2.4rem;color:var(--terra);display:block;line-height:1;margin-bottom:8px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+.cta-band{background:var(--ink);color:#fff;border-radius:24px;padding:44px 30px;text-align:center;margin-top:40px}
+.cta-band h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
+.cta-band p{opacity:.8;margin-bottom:22px}
+.cta-band .btn-p{background:var(--terra)}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer a.btn{padding:9px 16px;font-size:.85rem}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .hero-grid,.book-grid,.seo-top{grid-template-columns:1fr}
+  .hero-art{max-width:320px;margin:0 auto}
+  .cards,.offer{grid-template-columns:1fr}
+  .panel{position:static}
+}
+@media (max-width:720px){
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:18px 20px;gap:14px;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .nav .btn-p{display:none}
+  .hero{padding:44px 0}
+  section{padding:54px 0}
+  .slot{grid-template-columns:70px 1fr}
+  .slot .right{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .f1{left:0}.f2{right:0}
+  .toggle button{padding:9px 14px;font-size:.82rem}
+  .seo-box{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Aperçu de refonte proposé pour <b>kyzimi.org</b> — prototype de démonstration, contenus à valider avec l'association</div>
+
+<header>
+  <nav class="wrap nav">
+    <a href="#top" class="logo">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6f8f7a"/><path d="M20 9c3 5 3 9 0 13-3-4-3-8 0-13zM9 21c5 0 8 2 11 6-5 1-9-1-11-6zm22 0c-2 5-6 7-11 6 3-4 6-6 11-6z" fill="#faf7f2"/></svg>
+      Kyzimi
+    </a>
+    <ul id="menu">
+      <li><a href="#cours">Les cours</a></li>
+      <li><a href="#planning">Planning</a></li>
+      <li><a href="#seo">Référencement</a></li>
+      <li><a href="#offre">La refonte</a></li>
+    </ul>
+    <a href="#planning" class="btn btn-p">Cours d'essai</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">🧘 Association de yoga</span>
+      <h1>Respirer, s'ancrer,<br><em>se retrouver</em> ensemble.</h1>
+      <p class="lead">Des cours de yoga accessibles à tous, dans un cadre associatif bienveillant. Consultez le planning et réservez votre cours d'essai en 30 secondes, depuis votre téléphone.</p>
+      <div class="ctas">
+        <a href="#planning" class="btn btn-p">Réserver un cours d'essai →</a>
+        <a href="#cours" class="btn btn-g">Découvrir les cours</a>
+      </div>
+      <div class="proofs">
+        <div><b>&lt; 2 s</b><span>chargement mobile visé</span></div>
+        <div><b>95+</b><span>score SEO technique visé</span></div>
+        <div><b>30 s</b><span>pour réserver un essai</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe6d8"/><stop offset="1" stop-color="#dfe8e0"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="190" fill="url(#g1)"/>
+        <circle cx="200" cy="150" r="70" fill="#f3c9a8" opacity=".7"/>
+        <path d="M40 300 Q200 230 360 300 L360 400 L40 400Z" fill="#6f8f7a" opacity=".35"/>
+        <g fill="#23302b">
+          <circle cx="200" cy="140" r="18"/>
+          <path d="M200 160 L200 235" stroke="#23302b" stroke-width="14" stroke-linecap="round"/>
+          <path d="M200 180 Q160 150 130 110" stroke="#23302b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path d="M200 180 Q240 150 270 110" stroke="#23302b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path d="M200 235 Q150 250 135 285 Q175 290 200 270 Q225 290 265 285 Q250 250 200 235Z"/>
+        </g>
+      </svg>
+      <div class="float f1"><b>Hatha doux</b>Mardi 18h30 · 3 places</div>
+      <div class="float f2"><b>✓ Essai réservé</b>Confirmation envoyée</div>
+    </div>
+  </div>
+</section>
+
+<section id="cours">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2>Un yoga pour chaque moment de vie</h2>
+      <p>Des pratiques présentées clairement, pour que chaque visiteur trouve son cours sans hésiter.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic">🌿</div><h3>Hatha yoga</h3><p>Postures tenues, respiration consciente et relaxation finale. Idéal pour débuter et retrouver souplesse et calme.</p></div>
+      <div class="card reveal"><div class="ic">🌊</div><h3>Vinyasa</h3><p>Enchaînements fluides synchronisés au souffle, pour gagner en énergie, en tonus et en concentration.</p></div>
+      <div class="card reveal"><div class="ic">🌙</div><h3>Yin &amp; relaxation</h3><p>Postures longues au sol, méditation guidée et yoga nidra pour relâcher les tensions et mieux dormir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planning" class="planning">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2>Planning &amp; cours d'essai</h2>
+      <p>Filtrez par niveau, choisissez un créneau et obtenez votre récapitulatif immédiatement. <small>(Créneaux d'exemple, à remplacer par vos horaires réels.)</small></p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="tous">Tous</button>
+      <button class="chip" data-f="Débutant">Débutant</button>
+      <button class="chip" data-f="Tous niveaux">Tous niveaux</button>
+      <button class="chip" data-f="Intermédiaire">Intermédiaire</button>
+    </div>
+    <div class="book-grid">
+      <div class="slots" id="slots"></div>
+      <aside class="panel" id="panel">
+        <div id="formView">
+          <h3>Réserver mon essai</h3>
+          <p class="hint">Premier cours offert pour découvrir l'association.</p>
+          <div class="recap" id="recap"></div>
+          <form id="bookForm" novalidate>
+            <label for="nom">Prénom et nom</label>
+            <input id="nom" autocomplete="name" placeholder="Ex. Camille Martin">
+            <label for="mail">E-mail</label>
+            <input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+            <label for="exp">Votre pratique</label>
+            <select id="exp">
+              <option>Je n'ai jamais pratiqué</option>
+              <option>J'ai déjà pratiqué un peu</option>
+              <option>Je pratique régulièrement</option>
+            </select>
+            <div class="err" id="err" role="alert"></div>
+            <button class="btn btn-p" style="width:100%;margin-top:10px" type="submit">Confirmer ma réservation</button>
+          </form>
+        </div>
+        <div id="okView" class="success" hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="seo">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2>D'un site Jimdo vieillissant à un site trouvé sur Google</h2>
+      <p>Comparez l'état typique d'un site créé il y a 10 ans et ce que la refonte apporte concrètement au référencement local.</p>
+    </div>
+    <div class="seo-box reveal">
+      <div style="text-align:center"><div class="toggle" role="tablist">
+        <button id="tBefore" class="on" role="tab" type="button">Avant (site actuel)</button>
+        <button id="tAfter" role="tab" type="button">Après la refonte</button>
+      </div></div>
+      <div class="seo-top">
+        <div class="gauge">
+          <svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" stroke="#efe6d8" stroke-width="14" fill="none"/><circle id="arc" cx="90" cy="90" r="78" stroke="#c0503f" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490" style="transition:stroke-dashoffset 1s ease,stroke .5s"/></svg>
+          <div class="val"><div><b id="score">0</b><small>score SEO estimé / 100</small></div></div>
+        </div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <div class="serp">
+        <div class="lbl">Aperçu dans Google — recherche « cours de yoga association »</div>
+        <div class="g-res">
+          <div class="u">kyzimi.org</div>
+          <div class="t" id="serpT"></div>
+          <div class="ds" id="serpD"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offre" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2>La refonte en 3 étapes, sans prise de tête</h2>
+      <p>Tout se fait par écrit, vous validez chaque étape. Vos textes et photos actuels sont récupérés.</p>
+    </div>
+    <div class="offer">
+      <div class="step reveal"><h3>Récupération &amp; modernisation</h3><p>Reprise des contenus Jimdo, nouveau design responsive aux couleurs de l'asso, textes réécrits clairement.</p></div>
+      <div class="step reveal"><h3>Référencement local</h3><p>Balises title et description, données structurées, fiche Google Business Profile, sitemap et Search Console.</p></div>
+      <div class="step reveal"><h3>Autonomie</h3><p>Planning et actualités faciles à mettre à jour, guide écrit fourni. Mise en ligne sur votre domaine kyzimi.org.</p></div>
+    </div>
+    <div class="cta-band reveal">
+      <h2>Ce prototype vous plaît ?</h2>
+      <p>Prix fixe annoncé à l'avance, livraison en quelques jours, ajustements inclus.</p>
+      <a class="btn btn-p" href="mailto:yliesmess@gmail.com?subject=Refonte%20du%20site%20Kyzimi">Discuter de mon site par e-mail</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Prototype de refonte réalisé pour l'association Kyzimi · Contenus indicatifs</span>
+    <a class="btn btn-g" href="mailto:yliesmess@gmail.com?subject=Site%20Kyzimi">✉ Me contacter</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Menu mobile
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){menu.classList.toggle('open')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+
+  // Planning (créneaux d'exemple)
+  var cours=[
+    {id:1,j:'Lundi',h:'12h15',t:'Yoga du midi',type:'Hatha',lvl:'Tous niveaux',dur:'45 min',pl:6},
+    {id:2,j:'Mardi',h:'18h30',t:'Hatha doux',type:'Hatha',lvl:'Débutant',dur:'1h15',pl:3},
+    {id:3,j:'Mercredi',h:'19h00',t:'Vinyasa flow',type:'Vinyasa',lvl:'Intermédiaire',dur:'1h15',pl:0},
+    {id:4,j:'Jeudi',h:'09h30',t:'Yoga & respiration',type:'Hatha',lvl:'Débutant',dur:'1h',pl:8},
+    {id:5,j:'Jeudi',h:'20h00',t:'Yin & yoga nidra',type:'Yin',lvl:'Tous niveaux',dur:'1h15',pl:2},
+    {id:6,j:'Samedi',h:'10h00',t:'Vinyasa du week-end',type:'Vinyasa',lvl:'Intermédiaire',dur:'1h30',pl:5}
+  ];
+  var filtre='tous',choix=null;
+  var slotsEl=document.getElementById('slots'),recap=document.getElementById('recap');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function render(){
+    var list=cours.filter(function(c){return filtre==='tous'||c.lvl===filtre});
+    if(!list.length){slotsEl.innerHTML='<div class="empty">Aucun cours pour ce niveau.</div>';return}
+    slotsEl.innerHTML=list.map(function(c){
+      var full=c.pl===0;
+      return '<button type="button" class="slot'+(full?' full':'')+(choix&&choix.id===c.id?' sel':'')+'" data-id="'+c.id+'"'+(full?' disabled':'')+'>'+
+        '<div class="d">'+c.j+'<small>'+c.h+'</small></div>'+
+        '<div><h4>'+esc(c.t)+'</h4><div class="meta">'+c.type+' · '+c.dur+'</div></div>'+
+        '<div class="right"><span class="lvl">'+c.lvl+'</span><br><span class="places'+(c.pl<=3?' low':'')+'">'+(full?'Complet':c.pl+' place'+(c.pl>1?'s':'')+' libre'+(c.pl>1?'s':''))+'</span></div>'+
+      '</button>';
+    }).join('');
+  }
+  function renderRecap(){
+    if(!choix){recap.innerHTML='<div><span>Créneau</span><span>Choisissez un cours</span></div>';return}
+    recap.innerHTML='<div><span>Cours</span><b>'+esc(choix.t)+'</b></div><div><span>Quand</span><span>'+choix.j+' · '+choix.h+'</span></div><div><span>Durée</span><span>'+choix.dur+'</span></div><div><span>Tarif</span><b style="color:var(--ok)">Essai offert</b></div>';
+  }
+  slotsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.slot');if(!b||b.disabled)return;
+    choix=cours.find(function(c){return c.id==b.dataset.id});
+    render();renderRecap();document.getElementById('err').textContent='';
+    if(window.innerWidth<900)document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});
+    filtre=b.dataset.f;render();
+  });
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom=document.getElementById('nom').value.trim(),mail=document.getElementById('mail').value.trim(),err=document.getElementById('err');
+    if(!choix){err.textContent='Choisissez d\'abord un créneau dans le planning.';return}
+    if(nom.length<2){err.textContent='Indiquez votre prénom et nom.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){err.textContent='Adresse e-mail invalide.';return}
+    err.textContent='';
+    choix.pl=Math.max(0,choix.pl-1);
+    var ok=document.getElementById('okView');
+    ok.innerHTML='<div class="big">🙏</div><h3>Merci '+esc(nom.split(' ')[0])+' !</h3><p class="hint" style="margin:8px 0 14px">Votre essai est réservé. Sur le site final, une confirmation sera envoyée à <b>'+esc(mail)+'</b>.</p>'+
+      '<div class="recap" style="text-align:left"><div><span>Cours</span><b>'+esc(choix.t)+'</b></div><div><span>Quand</span><span>'+choix.j+' · '+choix.h+'</span></div><div><span>Profil</span><span>'+esc(document.getElementById('exp').value)+'</span></div></div>'+
+      '<p class="hint">Pensez à une tenue souple et une bouteille d\'eau.</p><button class="btn btn-g" id="again" type="button">Réserver un autre cours</button>';
+    document.getElementById('formView').hidden=true;ok.hidden=false;render();
+    document.getElementById('again').onclick=function(){choix=null;document.getElementById('bookForm').reset();renderRecap();render();ok.hidden=true;document.getElementById('formView').hidden=false};
+  });
+  render();renderRecap();
+
+  // Référencement avant / après
+  var etats={
+    before:{score:38,color:'#c0503f',
+      t:'Accueil - kyzimi',
+      d:'Bienvenue sur notre site. Site créé avec Jimdo…',
+      items:[[0,'Design peu adapté aux smartphones (Google indexe d\'abord la version mobile)'],[0,'Titre de page générique, sans mot-clé « yoga » ni ville'],[0,'Méta-description absente : Google affiche un extrait au hasard'],[0,'Images lourdes, chargement lent'],[0,'Aucune fiche Google Business Profile reliée'],[1,'Nom de domaine propre kyzimi.org déjà en place']]},
+    after:{score:96,color:'#3f8f5f',
+      t:'Cours de yoga associatif — Hatha, Vinyasa, Yin | Kyzimi',
+      d:'Association de yoga ouverte à tous les niveaux. Planning des cours, tarifs adhérents et cours d\'essai offert à réserver en ligne.',
+      items:[[1,'Site 100 % responsive, rapide sur mobile'],[1,'Titres et descriptions optimisés par page (yoga + ville)'],[1,'Données structurées « Organisation » et « Événement » pour les cours'],[1,'Images compressées au format moderne, chargement < 2 s visé'],[1,'Fiche Google Business Profile créée ou mise à jour'],[1,'Sitemap envoyé dans Google Search Console']]}
+  };
+  var arc=document.getElementById('arc'),sc=document.getElementById('score'),raf;
+  function show(k){
+    var s=etats[k];
+    document.getElementById('tBefore').classList.toggle('on',k==='before');
+    document.getElementById('tAfter').classList.toggle('on',k==='after');
+    arc.style.stroke=s.color;arc.style.strokeDashoffset=490-490*s.score/100;
+    var start=+sc.textContent||0,t0=performance.now();cancelAnimationFrame(raf);
+    (function step(t){var p=Math.min(1,Math.max(0,(t-t0)/900));sc.textContent=Math.round(start+(s.score-start)*p);if(p<1)raf=requestAnimationFrame(step)})(t0);
+    document.getElementById('checks').innerHTML=s.items.map(function(i){return '<li><span class="s '+(i[0]?'ok':'ko')+'">'+(i[0]?'✓':'✕')+'</span><span>'+esc(i[1])+'</span></li>'}).join('');
+    document.getElementById('serpT').textContent=s.t;document.getElementById('serpD').textContent=s.d;
+  }
+  document.getElementById('tBefore').onclick=function(){show('before')};
+  document.getElementById('tAfter').onclick=function(){show('after')};
+  show('before');
+
+  // Apparition au scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
