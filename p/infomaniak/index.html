@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit de reprise — Marketplace circuits courts</title>
+<meta name="description" content="Maquette interactive : audit, reste à faire, devis transparent et passation sécurisée pour reprendre votre marketplace circuits courts.">
+<style>
+:root{
+  --bg:#f5f7f4;--card:#fff;--ink:#17231c;--muted:#56665c;--line:#dfe6e0;
+  --green:#1f7a4d;--green-2:#e5f3ea;--amber:#b86a00;--amber-2:#fff3df;
+  --red:#b3261e;--red-2:#fde8e6;--blue:#1d5fa8;--blue-2:#e5eefa;
+  --radius:16px;--shadow:0 6px 24px rgba(23,35,28,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg)}
+a{color:var(--green)}
+button,input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Bandeau démo */
+.demo{background:#17231c;color:#fff;font-size:15px;text-align:center;padding:8px 14px}
+.demo strong{color:#9be3b8}
+
+/* Header */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1f7a4d,#4fb47c);display:grid;place-items:center;color:#fff;font-size:20px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:600;min-height:46px}
+.tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fd3ab;outline-offset:2px}
+
+main{padding:24px 0 40px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:760px}
+
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.two{grid-template-columns:1.3fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:15px}
+.bar{height:12px;border-radius:99px;background:#e8ede9;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:100%;background:var(--green);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+
+.pill{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.p-done{background:var(--green-2);color:var(--green)}
+.p-todo{background:var(--blue-2);color:var(--blue)}
+.p-bug{background:var(--red-2);color:var(--red)}
+.p-part{background:var(--amber-2);color:var(--amber)}
+.p-high{background:var(--red-2);color:var(--red)}
+.p-mid{background:var(--amber-2);color:var(--amber)}
+.p-low{background:#eef1ef;color:var(--muted)}
+
+.risk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.risk:first-of-type{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:7px;flex:0 0 12px}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters input,.filters select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+.filters input{flex:1 1 220px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s ease,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:15px}
+
+/* Liste fonctionnalités */
+.feat{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;transition:border-color .2s,background .2s}
+.feat.sel{border-color:var(--green);background:#f3faf6}
+.feat input[type=checkbox]{width:24px;height:24px;accent-color:var(--green);cursor:pointer}
+.feat .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.feat .est{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+.feat .est small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+.sticky{position:sticky;top:130px}
+.quote-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin-top:12px}
+.note{font-size:15px;color:var(--muted)}
+label.rate{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:16px}
+label.rate input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+
+/* Checklist */
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;cursor:pointer}
+.check input{width:24px;height:24px;margin-top:2px;accent-color:var(--green);flex:0 0 24px;cursor:pointer}
+.check.done{background:#f3faf6;border-color:#bfe2cd}
+.check.done .t{text-decoration:line-through;color:var(--muted)}
+.check .who{font-size:14px;color:var(--muted)}
+.group-title{margin:22px 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+
+/* Timeline */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding:0 0 22px 56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--green-2);color:var(--green);font-weight:800;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:19px;top:42px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.cur::before{background:var(--green);color:#fff}
+
+.cta{background:linear-gradient(135deg,#17231c,#24533a);color:#fff;border-radius:var(--radius);padding:24px;margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta p{margin:6px 0 0;color:#d4eadc;max-width:640px}
+.cta .btn{background:#9be3b8;border-color:#9be3b8;color:#17231c}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#17231c;color:#fff;padding:12px 18px;border-radius:12px;transition:transform .3s,opacity .3s;z-index:50;font-size:16px;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+footer{color:var(--muted);font-size:15px;text-align:center;padding:20px 18px 34px}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .sticky{position:static}
+}
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  .head{padding:10px 14px}
+  .brand small{display:none}
+  .head .btn{display:none}
+  .kpi .v{font-size:26px}
+  .feat{grid-template-columns:auto 1fr;}
+  .feat .est{grid-column:2;text-align:left}
+  .feat .est small{display:inline;margin-left:6px}
+  .filters select{flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note"><strong>Maquette de démonstration</strong> — toutes les données affichées sont <strong>fictives</strong>. Elles seront remplacées par le vrai état de votre projet après l'audit.</div>
+
+<header>
+  <div class="head">
+    <div class="brand"><span class="logo" aria-hidden="true">🌱</span><span>Cockpit de reprise<small>Marketplace circuits courts · web + app mobile</small></span></div>
+    <a class="btn sm" href="mailto:yliesmess@gmail.com?subject=Reprise%20marketplace%20circuits%20courts">Me contacter</a>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-tab="audit">📊 Audit</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="reste">🧩 Reste à faire</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="devis">🧾 Devis clair</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="passation">🔐 Passation & migration</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- AUDIT -->
+<section class="panel on" id="audit" role="tabpanel">
+  <h1>Votre projet, enfin lisible.</h1>
+  <p class="lead">Un tableau de bord unique pour savoir <strong>où en est réellement</strong> votre marketplace, ce qu'il reste à faire, combien ça coûte — avant de vous engager. Pas de devis surprise ajouté en cours de route.</p>
+
+  <div class="grid kpis">
+    <div class="card kpi"><div class="l">Avancement estimé</div><div class="v" id="k-progress">—</div><div class="bar"><i id="b-progress"></i></div></div>
+    <div class="card kpi"><div class="l">Fonctions terminées</div><div class="v" id="k-done">—</div></div>
+    <div class="card kpi"><div class="l">Bugs bloquants</div><div class="v" id="k-bugs" style="color:var(--red)">—</div></div>
+    <div class="card kpi"><div class="l">Reste estimé</div><div class="v" id="k-rest">—</div></div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h2>Avancement par module</h2>
+      <p class="note">Calculé automatiquement à partir de la liste « Reste à faire ».</p>
+      <div id="modules"></div>
+    </div>
+    <div class="card">
+      <h2>Points de vigilance</h2>
+      <div class="risk"><span class="dot" style="background:var(--red)"></span><div><strong>Accès hébergement détenus par le dev actuel</strong><br><span class="note">Le serveur est chez Infomaniak au nom du prestataire : à transférer à votre nom en priorité.</span></div></div>
+      <div class="risk"><span class="dot" style="background:var(--red)"></span><div><strong>Code source & dépôt Git</strong><br><span class="note">Vérifier que vous avez l'historique complet (pas seulement un export ZIP).</span></div></div>
+      <div class="risk"><span class="dot" style="background:var(--amber)"></span><div><strong>Clés API (paiement, email, cartes)</strong><br><span class="note">À régénérer après la passation pour fermer tout ancien accès.</span></div></div>
+      <div class="risk"><span class="dot" style="background:var(--green)"></span><div><strong>Stack React / Node.js / TypeScript</strong><br><span class="note">Technologie standard et reprenable, aucun blocage technique attendu.</span></div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><h3 style="margin:0">Ma méthode en 4 étapes, comme vous l'avez décrite</h3><p>1. Accès en lecture → 2. Audit écrit du front, du back et de l'app → 3. Devis du reste à faire, validé ensemble → 4. Passation sécurisée sans faille, puis migration si besoin.</p></div>
+    <button class="btn" data-go="reste">Voir le reste à faire →</button>
+  </div>
+</section>
+
+<!-- RESTE A FAIRE -->
+<section class="panel" id="reste" role="tabpanel">
+  <h1>Reste à faire avant ouverture</h1>
+  <p class="lead">Cochez ce que vous voulez inclure : le devis se met à jour en direct. Chaque ligne a un statut et une estimation en heures.</p>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="Rechercher (ex : paiement, producteur…)" aria-label="Rechercher">
+    <select id="fModule" aria-label="Module"><option value="">Tous les modules</option></select>
+    <select id="fStatus" aria-label="Statut">
+      <option value="">Tous les statuts</option>
+      <option value="todo">À faire</option>
+      <option value="part">Partiel</option>
+      <option value="bug">Bug</option>
+      <option value="done">Terminé</option>
+    </select>
+    <button class="btn ghost" id="selPrio">Sélectionner le prioritaire</button>
+  </div>
+  <div id="list" aria-live="polite"></div>
+</section>
+
+<!-- DEVIS -->
+<section class="panel" id="devis" role="tabpanel">
+  <h1>Devis transparent</h1>
+  <p class="lead">Chaque euro est relié à une ligne précise. Rien n'est ajouté sans votre accord écrit.</p>
+  <div class="grid two">
+    <div class="card">
+      <h2>Lignes sélectionnées</h2>
+      <div id="quoteLines"></div>
+      <label class="rate">Taux horaire (exemple) <input id="rate" type="number" min="10" max="200" value="35" inputmode="numeric"> €/h</label>
+      <p class="note">Taux indicatif modifiable pour la démonstration — le vrai devis sera fixé après l'audit, au forfait.</p>
+    </div>
+    <div class="card sticky">
+      <h2>Récapitulatif</h2>
+      <div class="quote-line"><span>Audit de reprise (forfait)</span><strong>190 €</strong></div>
+      <div class="quote-line"><span>Développements (<span id="qh">0</span> h)</span><strong id="qdev">0 €</strong></div>
+      <div class="total"><span>Total estimé</span><span id="qtotal">190 €</span></div>
+      <p class="note">Délai estimé : <strong id="qdays">—</strong></p>
+      <div style="display:grid;gap:10px;margin-top:14px">
+        <button class="btn" id="copyQuote">📋 Copier le récapitulatif</button>
+        <a class="btn ghost" id="mailQuote" href="mailto:yliesmess@gmail.com">✉️ Envoyer par email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSATION -->
+<section class="panel" id="passation" role="tabpanel">
+  <h1>Passation & migration sans faille</h1>
+  <p class="lead">La checklist pour récupérer <strong>tout</strong> chez votre prestataire actuel avant de vous séparer, puis migrer l'hébergement sereinement. Votre progression est mémorisée sur cet appareil.</p>
+  <div class="grid two">
+    <div>
+      <div class="card" style="margin-bottom:14px"><strong>Progression :</strong> <span id="ckCount">0</span> / <span id="ckTotal">0</span><div class="bar"><i id="b-check"></i></div></div>
+      <div id="checklist"></div>
+      <button class="btn ghost sm" id="resetCk" style="margin-top:8px">Réinitialiser la checklist</button>
+    </div>
+    <div class="card sticky">
+      <h2>Plan de migration</h2>
+      <p class="note">Zéro coupure visible pour vos utilisateurs.</p>
+      <ol class="steps" id="steps">
+        <li class="cur"><strong>Inventaire</strong><br><span class="note">Domaine, base de données, fichiers, emails, DNS.</span></li>
+        <li><strong>Transfert de propriété</strong><br><span class="note">Compte Infomaniak à votre nom, ou nouvel hébergement.</span></li>
+        <li><strong>Copie & test</strong><br><span class="note">Environnement de recette, tests complets web + app.</span></li>
+        <li><strong>Bascule DNS</strong><br><span class="note">De nuit, avec retour arrière possible.</span></li>
+        <li><strong>Fermeture des anciens accès</strong><br><span class="note">Mots de passe et clés API régénérés.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><h3 style="margin:0">Une première base, adaptée à votre projet réel</h3><p>Cette maquette montre la méthode. Après lecture de votre code et de vos accès, je remplis ce cockpit avec vos vraies données et on fixe ensemble un devis ferme. Réponse par écrit, rapide.</p></div>
+    <a class="btn" href="mailto:yliesmess@gmail.com?subject=Reprise%20marketplace%20circuits%20courts">Écrire à yliesmess@gmail.com</a>
+  </div>
+</section>
+
+</main>
+
+<footer>Maquette interactive — données fictives à titre d'illustration. Contact : <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var FEATURES=[
+ {id:1,t:"Inscription & connexion acheteurs",m:"Web",s:"done",p:"high",h:0},
+ {id:2,t:"Espace producteur : ajout de produits",m:"Espace producteurs",s:"done",p:"high",h:0},
+ {id:3,t:"Catalogue par point de retrait / espace",m:"Web",s:"done",p:"high",h:0},
+ {id:4,t:"Panier multi-producteurs",m:"Web",s:"part",p:"high",h:10},
+ {id:5,t:"Paiement en ligne + reversement producteurs",m:"Paiement",s:"bug",p:"high",h:14},
+ {id:6,t:"Emails de confirmation de commande",m:"Back-office",s:"bug",p:"high",h:4},
+ {id:7,t:"Gestion des créneaux de retrait",m:"Espace producteurs",s:"part",p:"high",h:8},
+ {id:8,t:"Tableau de bord ventes producteur",m:"Espace producteurs",s:"todo",p:"mid",h:12},
+ {id:9,t:"Modération admin des produits",m:"Back-office",s:"part",p:"mid",h:6},
+ {id:10,t:"Notifications push app mobile",m:"App mobile",s:"todo",p:"mid",h:8},
+ {id:11,t:"Publication stores (iOS / Android)",m:"App mobile",s:"todo",p:"high",h:10},
+ {id:12,t:"Optimisation vitesse & SEO",m:"Web",s:"todo",p:"mid",h:6},
+ {id:13,t:"Pages légales (CGV, RGPD, cookies)",m:"Web",s:"todo",p:"high",h:4},
+ {id:14,t:"Export comptable CSV",m:"Back-office",s:"todo",p:"low",h:5},
+ {id:15,t:"Avis & notes clients",m:"Web",s:"todo",p:"low",h:7},
+ {id:16,t:"Profil producteur avec photos",m:"Espace producteurs",s:"done",p:"mid",h:0}
+];
+var CHECKS=[
+ {g:"🔑 Accès & propriété",items:[
+  ["Code source complet sur un dépôt Git à votre nom","Prestataire actuel"],
+  ["Accès administrateur Infomaniak (ou transfert du compte)","Prestataire actuel"],
+  ["Nom de domaine enregistré à votre nom","Vous"],
+  ["Comptes développeur Apple / Google à votre nom","Vous"]]},
+ {g:"🗄️ Données",items:[
+  ["Sauvegarde complète de la base de données","Prestataire actuel"],
+  ["Fichiers médias (photos produits, logos)","Prestataire actuel"],
+  ["Fichier des variables d'environnement (.env) documenté","Prestataire actuel"]]},
+ {g:"🛡️ Sécurité après départ",items:[
+  ["Régénérer les clés API (paiement, email, cartes)","Moi"],
+  ["Changer tous les mots de passe admin & base de données","Moi"],
+  ["Supprimer les comptes et clés SSH de l'ancien prestataire","Moi"]]}
+];
+var LBL={done:"Terminé",todo:"À faire",part:"Partiel",bug:"Bug"};
+var PLBL={high:"Prioritaire",mid:"Important",low:"Optionnel"};
+var sel={};
+FEATURES.forEach(function(f){ if(f.s!=="done" && f.p==="high") sel[f.id]=true; });
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},2200);}
+function eur(n){return Math.round(n).toLocaleString("fr-FR")+" €";}
+
+/* Onglets */
+var tabs=document.querySelectorAll(".tab");
+function go(id){
+  tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===id?"true":"false");});
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===id);});
+  window.scrollTo({top:0});
+  if(id==="audit") animateBars();
+}
+tabs.forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab);});});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go);});});
+
+/* Audit */
+function weight(f){return f.s==="done"?1:f.s==="part"?0.5:0;}
+function renderAudit(){
+  var done=FEATURES.filter(function(f){return f.s==="done";}).length;
+  var prog=FEATURES.reduce(function(a,f){return a+weight(f);},0)/FEATURES.length;
+  var rest=FEATURES.reduce(function(a,f){return a+f.h;},0);
+  $("k-progress").textContent=Math.round(prog*100)+" %";
+  $("b-progress").dataset.v=prog;
+  $("k-done").textContent=done+" / "+FEATURES.length;
+  $("k-bugs").textContent=FEATURES.filter(function(f){return f.s==="bug";}).length;
+  $("k-rest").textContent=rest+" h";
+  var mods={};
+  FEATURES.forEach(function(f){(mods[f.m]=mods[f.m]||[]).push(f);});
+  $("modules").innerHTML=Object.keys(mods).map(function(m){
+    var arr=mods[m],v=arr.reduce(function(a,f){return a+weight(f);},0)/arr.length;
+    var col=v>=.7?"var(--green)":v>=.4?"var(--amber)":"var(--red)";
+    return '<div style="margin:14px 0"><div style="display:flex;justify-content:space-between"><strong>'+esc(m)+'</strong><span>'+Math.round(v*100)+' %</span></div><div class="bar"><i data-v="'+v+'" style="background:'+col+'"></i></div></div>';
+  }).join("");
+  animateBars();
+}
+function animateBars(){
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#audit .bar>i").forEach(function(i){
+      i.style.transform="scaleX(0)";
+      requestAnimationFrame(function(){requestAnimationFrame(function(){i.style.transform="scaleX("+(i.dataset.v||0)+")";});});
+    });
+  });
+}
+
+/* Liste */
+var mods=[];FEATURES.forEach(function(f){if(mods.indexOf(f.m)<0)mods.push(f.m);});
+$("fModule").innerHTML+=mods.map(function(m){return '<option>'+esc(m)+'</option>';}).join("");
+function renderList(){
+  var q=$("q").value.trim().toLowerCase(),fm=$("fModule").value,fs=$("fStatus").value;
+  var rows=FEATURES.filter(function(f){
+    return (!q||f.t.toLowerCase().indexOf(q)>-1||f.m.toLowerCase().indexOf(q)>-1)&&(!fm||f.m===fm)&&(!fs||f.s===fs);
+  });
+  if(!rows.length){$("list").innerHTML='<div class="card empty">Aucune ligne ne correspond à ces filtres.</div>';return;}
+  $("list").innerHTML=rows.map(function(f){
+    var dis=f.s==="done";
+    return '<label class="feat'+(sel[f.id]?' sel':'')+'"><input type="checkbox" data-id="'+f.id+'"'+(sel[f.id]?' checked':'')+(dis?' disabled':'')+' aria-label="Inclure au devis : '+esc(f.t)+'">'+
+      '<div><strong>'+esc(f.t)+'</strong><div class="meta"><span class="pill p-'+f.s+'">'+LBL[f.s]+'</span><span class="pill p-'+f.p+'">'+PLBL[f.p]+'</span><span class="pill p-low">'+esc(f.m)+'</span></div></div>'+
+      '<div class="est">'+(dis?'✓':f.h+' h')+'<small>'+(dis?'livré':'estimé')+'</small></div></label>';
+  }).join("");
+}
+$("list").addEventListener("change",function(e){
+  var id=e.target.dataset.id;if(!id)return;
+  if(e.target.checked)sel[id]=true;else delete sel[id];
+  e.target.closest(".feat").classList.toggle("sel",e.target.checked);
+  renderQuote();
+});
+["q","fModule","fStatus"].forEach(function(id){$(id).addEventListener("input",renderList);});
+$("selPrio").addEventListener("click",function(){
+  sel={};FEATURES.forEach(function(f){if(f.s!=="done"&&f.p==="high")sel[f.id]=true;});
+  renderList();renderQuote();toast("Lignes prioritaires sélectionnées");
+});
+
+/* Devis */
+function quoteText(){
+  var rate=Math.max(0,+$("rate").value||0),h=0,lines=[];
+  FEATURES.forEach(function(f){if(sel[f.id]){h+=f.h;lines.push("- "+f.t+" ("+f.h+" h)");}});
+  return {h:h,dev:h*rate,lines:lines,total:190+h*rate};
+}
+function renderQuote(){
+  var r=quoteText(),rate=+$("rate").value||0;
+  var html=FEATURES.filter(function(f){return sel[f.id];}).map(function(f){
+    return '<div class="quote-line"><span>'+esc(f.t)+'</span><strong>'+eur(f.h*rate)+'</strong></div>';
+  }).join("");
+  $("quoteLines").innerHTML=html||'<p class="empty">Aucune ligne sélectionnée. Allez dans « Reste à faire ».</p>';
+  $("qh").textContent=r.h;$("qdev").textContent=eur(r.dev);$("qtotal").textContent=eur(r.total);
+  var days=Math.max(1,Math.ceil(r.h/6));
+  $("qdays").textContent=r.h?("≈ "+days+" jour"+(days>1?"s":"")+" ouvré"+(days>1?"s":"")):"audit seul : 48–72 h";
+  var body="Bonjour,\n\nVoici ma sélection (maquette, données fictives) :\n"+r.lines.join("\n")+"\n\nTotal estimé : "+eur(r.total)+"\n\nCordialement";
+  $("mailQuote").href="mailto:yliesmess@gmail.com?subject="+encodeURIComponent("Devis reprise marketplace")+"&body="+encodeURIComponent(body);
+}
+$("rate").addEventListener("input",renderQuote);
+$("copyQuote").addEventListener("click",function(){
+  var r=quoteText();
+  var txt="Devis estimatif (maquette)\nAudit de reprise : 190 €\n"+r.lines.join("\n")+"\nDéveloppements : "+eur(r.dev)+"\nTotal estimé : "+eur(r.total);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast("Récapitulatif copié ✓");},function(){toast("Copie impossible sur ce navigateur");});}
+  else toast("Copie non disponible ici");
+});
+
+/* Checklist */
+var KEY="reprise-checklist-v1",state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}
+function renderChecks(){
+  var total=0,done=0,html="";
+  CHECKS.forEach(function(g,gi){
+    html+='<div class="group-title">'+esc(g.g)+'</div>';
+    g.items.forEach(function(it,ii){
+      var k=gi+"-"+ii,on=!!state[k];total++;if(on)done++;
+      html+='<label class="check'+(on?' done':'')+'"><input type="checkbox" data-k="'+k+'"'+(on?' checked':'')+'><div><div class="t">'+esc(it[0])+'</div><div class="who">Responsable : '+esc(it[1])+'</div></div></label>';
+    });
+  });
+  $("checklist").innerHTML=html;$("ckCount").textContent=done;$("ckTotal").textContent=total;
+  var b=$("b-check");requestAnimationFrame(function(){b.style.transform="scaleX("+(total?done/total:0)+")";});
+  var stepIdx=Math.min(4,Math.floor(done/total*5));
+  document.querySelectorAll("#steps li").forEach(function(li,i){li.classList.toggle("cur",i<=stepIdx);});
+}
+$("checklist").addEventListener("change",function(e){
+  var k=e.target.dataset.k;if(!k)return;
+  if(e.target.checked)state[k]=1;else delete state[k];
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(err){}
+  renderChecks();
+  if(e.target.checked)toast("Étape validée ✓");
+});
+$("resetCk").addEventListener("click",function(){state={};try{localStorage.removeItem(KEY);}catch(e){}renderChecks();toast("Checklist réinitialisée");});
+
+renderAudit();renderList();renderQuote();renderChecks();
+})();
+</script>
+
+<div id="flashdeals-preview-banner" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 13px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.92;">Aperçu proposé par Ylies — non officiel</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Retour%20sur%20l'aper%C3%A7u%20(infomaniak)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>
