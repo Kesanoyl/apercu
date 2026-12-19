@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIVANCE — Prévention santé pour les entreprises</title>
+<meta name="description" content="ORIVANCE accompagne les entreprises avec des parcours de prévention santé concrets pour leurs équipes. Contact : contact@orivance-prevention.fr">
+<link rel="icon" href="https://orivance-prevention.fr/orivance-symbole.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petrol:#0f4c5c;
+    --petrol-dark:#0a3540;
+    --teal:#2a8c8c;
+    --mint:#e6f2ef;
+    --sand:#f7f2ea;
+    --cream:#fffdf9;
+    --coral:#e07a5f;
+    --coral-dark:#c4613f;
+    --ink:#1d2b30;
+    --muted:#4d5f65;
+    --line:#dde6e3;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(15,76,92,.10);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:18px;line-height:1.7;color:var(--ink);background:var(--cream);overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--petrol)}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;color:var(--petrol-dark);margin:0 0 .6em}
+  h1{font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:600}
+  h2{font-size:clamp(1.7rem,3.8vw,2.5rem);font-weight:600}
+  h3{font-size:1.3rem;font-weight:600}
+  p{margin:0 0 1em}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+  section{padding:96px 0;scroll-margin-top:80px}
+  .eyebrow{display:inline-block;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  .lead{font-size:1.18rem;color:var(--muted);max-width:640px}
+  .center{text-align:center}
+  .center .lead{margin-left:auto;margin-right:auto}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1.05rem;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(224,122,95,.35)}
+  .btn-primary:hover{background:var(--coral-dark)}
+  .btn-ghost{background:transparent;color:var(--petrol);border-color:var(--petrol)}
+  .btn-ghost:hover{background:var(--petrol);color:#fff}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,253,249,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  header.scrolled{border-color:var(--line);box-shadow:0 4px 18px rgba(15,76,92,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--petrol-dark)}
+  .brand img{width:42px;height:42px}
+  .brand span{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.45rem;letter-spacing:.06em}
+  .menu{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+  .menu a{display:block;padding:10px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500;font-size:1.02rem}
+  .menu a:hover{background:var(--mint);color:var(--petrol)}
+  .menu .btn{min-height:48px;padding:10px 22px;margin-left:8px;color:#fff}
+  .menu .btn:hover{background:var(--coral-dark);color:#fff}
+  .burger{display:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .burger span{display:block;width:24px;height:2.5px;background:var(--petrol-dark);border-radius:2px;transition:transform .25s,opacity .25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{padding:150px 0 90px;background:
+    radial-gradient(900px 500px at 90% 10%,rgba(42,140,140,.14),transparent 60%),
+    radial-gradient(700px 400px at 0% 100%,rgba(224,122,95,.12),transparent 60%),var(--sand)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-note{margin-top:22px;font-size:1rem;color:var(--muted)}
+  .hero-note a{font-weight:600}
+  .hero-visual{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
+  .orb{position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#fff,var(--mint));box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+  .orb::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgba(42,140,140,.3)}
+  .orb img{width:48%;height:auto}
+  .orb .fallback{font-family:Fraunces,Georgia,serif;font-size:4.5rem;color:var(--petrol);font-weight:600}
+  .chip{position:absolute;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);font-weight:600;font-size:.98rem;display:flex;align-items:center;gap:10px;color:var(--petrol-dark)}
+  .chip i{font-style:normal;font-size:1.3rem}
+  .chip.c1{top:6%;left:-6%}
+  .chip.c2{bottom:12%;right:-6%}
+  .chip.c3{bottom:-2%;left:8%}
+
+  /* Pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:0 2px 0 rgba(15,76,92,.03);transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .icon{width:60px;height:60px;border-radius:16px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:18px}
+  .card p{color:var(--muted);margin:0}
+
+  /* Parcours */
+  #parcours{background:var(--mint)}
+  .steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+  .step{background:#fff;border-radius:var(--radius);padding:30px 26px;position:relative;counter-increment:s;box-shadow:0 2px 0 rgba(15,76,92,.04)}
+  .step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--petrol);color:#fff;font-weight:700;font-size:1.15rem;margin-bottom:16px}
+  .step p{color:var(--muted);margin:0}
+
+  /* Entreprises + Diagnostic */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .checks{list-style:none;padding:0;margin:26px 0 0}
+  .checks li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .checks li:last-child{border-bottom:0}
+  .checks b{color:var(--petrol-dark)}
+  .tick{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-top:3px}
+
+  .diag{background:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .diag h3{font-size:1.45rem}
+  .diag .q{font-weight:600;margin:22px 0 10px;color:var(--petrol-dark)}
+  .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .opt{min-height:50px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:var(--cream);font:inherit;font-size:1rem;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+  .opt:hover{border-color:var(--teal)}
+  .opt[aria-pressed="true"]{border-color:var(--petrol);background:var(--petrol);color:#fff}
+  .result{margin-top:26px;padding:24px;border-radius:18px;background:var(--sand);border-left:5px solid var(--coral);display:none}
+  .result.show{display:block}
+  .result h4{font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin:0 0 8px;color:var(--petrol-dark)}
+  .result ul{margin:10px 0 18px;padding-left:22px}
+  .result li{margin-bottom:4px}
+
+  /* Partenaires */
+  #partenaires{background:var(--sand)}
+  .partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .partner{background:#fff;border-radius:var(--radius);padding:30px;text-align:center;border:1px solid var(--line)}
+  .partner .icon{margin:0 auto 16px}
+  .partner p{color:var(--muted);margin:0;font-size:1rem}
+
+  /* About */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .about-card{background:linear-gradient(160deg,var(--petrol),var(--teal));color:#fff;border-radius:28px;padding:44px;position:relative;overflow:hidden}
+  .about-card::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);right:-80px;bottom:-80px}
+  .about-card img{width:80px;height:80px;margin-bottom:20px;filter:brightness(0) invert(1)}
+  .about-card p{font-family:Fraunces,Georgia,serif;font-size:1.45rem;line-height:1.45;margin:0;position:relative;z-index:1}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .value{background:var(--mint);border-radius:16px;padding:18px 20px}
+  .value b{display:block;color:var(--petrol-dark);margin-bottom:2px}
+  .value span{color:var(--muted);font-size:1rem}
+
+  /* Contact */
+  #contact{background:var(--petrol-dark);color:#eaf3f1}
+  #contact h2{color:#fff}
+  #contact .lead{color:#c5dbd7}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .mail-box{margin-top:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px}
+  .mail-box small{display:block;color:#a9c7c2;font-size:.95rem}
+  .mail-box a{color:#fff;font-weight:600;font-size:1.15rem;word-break:break-all}
+  form{background:#fff;color:var(--ink);border-radius:24px;padding:34px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:600;margin:0 0 6px;font-size:1rem;color:var(--petrol-dark)}
+  .field{margin-bottom:18px}
+  input,select,textarea{width:100%;min-height:54px;padding:12px 16px;font:inherit;font-size:1.05rem;border:2px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink)}
+  textarea{min-height:130px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none}
+  form .btn{width:100%;margin-top:6px}
+  .form-msg{margin-top:16px;padding:16px;border-radius:14px;background:var(--mint);color:var(--petrol-dark);font-weight:500;display:none}
+  .form-msg.show{display:block}
+  .form-msg.err{background:#fdecea;color:#8a2c1a}
+
+  footer{background:#082a33;color:#9fbcb7;padding:36px 0;font-size:.98rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+  footer a{color:#d6e8e4}
+  .foot .brand span{color:#fff;font-size:1.2rem}
+  .foot .brand img{width:32px;height:32px;filter:brightness(0) invert(1)}
+  .maker{font-size:.9rem;opacity:.85}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid,.split,.about,.contact-grid{grid-template-columns:1fr;gap:44px}
+    .steps{grid-template-columns:1fr 1fr}
+    .pillars,.partner-grid{grid-template-columns:1fr 1fr}
+    .hero-visual{max-width:340px}
+  }
+  @media (max-width:860px){
+    .burger{display:flex}
+    .menu{position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:var(--cream);padding:18px 22px 26px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,76,92,.12);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility .25s}
+    .menu.open{transform:none;opacity:1;visibility:visible}
+    .menu a{padding:16px 14px;font-size:1.15rem;border-bottom:1px solid var(--line);border-radius:0}
+    .menu .btn{margin:12px 0 0;border-radius:999px;border-bottom:0;min-height:56px}
+  }
+  @media (max-width:640px){
+    body{font-size:17px}
+    section{padding:72px 0}
+    .hero{padding:120px 0 70px}
+    .pillars,.partner-grid,.steps,.values,.row{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%}
+    .chip{font-size:.88rem;padding:10px 14px}
+    .chip.c1{left:0}.chip.c2{right:0}
+    .diag,form{padding:24px}
+    .about-card{padding:32px}
+    .about-card p{font-size:1.25rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#accueil" aria-label="ORIVANCE — retour à l'accueil">
+      <img src="https://orivance-prevention.fr/orivance-symbole.svg" alt="" onerror="this.style.display='none'">
+      <span>ORIVANCE</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#entreprises">Entreprises</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a class="btn btn-primary" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow anim">Prévention santé · Entreprises</span>
+        <h1 class="anim">Prendre soin de vos équipes, <em>avant</em> que la fatigue ne s'installe.</h1>
+        <p class="lead anim">ORIVANCE accompagne les entreprises avec des parcours de prévention santé simples, concrets et adaptés à leur réalité de terrain.</p>
+        <div class="hero-actions anim">
+          <a class="btn btn-primary" href="#diagnostic">Trouver mon parcours →</a>
+          <a class="btn btn-ghost" href="#contact">Nous écrire</a>
+        </div>
+        <p class="hero-note anim">Une question ? <a href="mailto:contact@orivance-prevention.fr">contact@orivance-prevention.fr</a></p>
+      </div>
+      <div class="hero-visual anim-visual" aria-hidden="true">
+        <div class="orb">
+          <img src="https://orivance-prevention.fr/orivance-symbole.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">O</span>
+        </div>
+        <div class="chip c1"><i>🌿</i> Bien-être au travail</div>
+        <div class="chip c2"><i>🤝</i> Équipes engagées</div>
+        <div class="chip c3"><i>🛡️</i> Prévention durable</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉSENTATION -->
+  <section id="presentation">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Présentation d'ORIVANCE</span>
+        <h2 class="reveal">La prévention, version claire et humaine</h2>
+        <p class="lead reveal">Pas de jargon, pas de dispositif lourd : une démarche progressive, pensée pour les dirigeants, les RH et les salariés.</p>
+      </div>
+      <div class="pillars">
+        <article class="card reveal">
+          <div class="icon">🔎</div>
+          <h3>Comprendre</h3>
+          <p>Identifier les besoins réels de vos équipes et les situations à risque, poste par poste.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🧭</div>
+          <h3>Agir</h3>
+          <p>Mettre en place des actions de prévention concrètes : ateliers, sensibilisations, accompagnement.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🌱</div>
+          <h3>Durer</h3>
+          <p>Suivre les effets dans le temps et ancrer de bonnes habitudes dans la culture de l'entreprise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="wrap">
+      <span class="eyebrow reveal">Parcours de prévention</span>
+      <h2 class="reveal">4 étapes, un seul interlocuteur</h2>
+      <p class="lead reveal">Un chemin lisible du premier échange jusqu'au suivi, pour savoir à tout moment où vous en êtes.</p>
+      <ol class="steps">
+        <li class="step reveal"><h3>Premier échange</h3><p>On écoute votre contexte, vos priorités et vos contraintes.</p></li>
+        <li class="step reveal"><h3>État des lieux</h3><p>On repère ensemble les besoins de prévention de vos équipes.</p></li>
+        <li class="step reveal"><h3>Actions sur mesure</h3><p>Ateliers et interventions adaptés à vos métiers et à votre rythme.</p></li>
+        <li class="step reveal"><h3>Suivi & bilan</h3><p>Un point clair sur ce qui a changé et les prochaines étapes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ENTREPRISES + DIAGNOSTIC -->
+  <section id="entreprises">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow reveal">Entreprises</span>
+        <h2 class="reveal">Une prévention qui s'adapte à votre entreprise</h2>
+        <p class="lead reveal">TPE, PME ou grande structure : chaque parcours est construit à partir de votre terrain, pas d'un modèle tout fait.</p>
+        <ul class="checks">
+          <li class="reveal"><span class="tick">✓</span><div><b>Pour les dirigeants</b><br>Une démarche claire pour protéger la santé de vos équipes.</div></li>
+          <li class="reveal"><span class="tick">✓</span><div><b>Pour les RH</b><br>Un appui concret pour vos actions de qualité de vie au travail.</div></li>
+          <li class="reveal"><span class="tick">✓</span><div><b>Pour les salariés</b><br>Des conseils utiles, applicables dès le lendemain.</div></li>
+        </ul>
+      </div>
+
+      <div class="diag reveal" id="diagnostic">
+        <span class="eyebrow">Outil express · 30 secondes</span>
+        <h3>Quel parcours pour votre entreprise ?</h3>
+        <p style="color:var(--muted);margin:0">Répondez à 2 questions, on vous propose une piste.</p>
+
+        <p class="q" id="q1">1. Taille de votre équipe</p>
+        <div class="opts" role="group" aria-labelledby="q1" data-group="size">
+          <button type="button" class="opt" aria-pressed="false" data-v="tpe">Moins de 10</button>
+          <button type="button" class="opt" aria-pressed="false" data-v="pme">10 à 249</button>
+          <button type="button" class="opt" aria-pressed="false" data-v="ge">250 et plus</button>
+        </div>
+
+        <p class="q" id="q2">2. Votre priorité du moment</p>
+        <div class="opts" role="group" aria-labelledby="q2" data-group="need">
+          <button type="button" class="opt" aria-pressed="false" data-v="stress">Stress & charge mentale</button>
+          <button type="button" class="opt" aria-pressed="false" data-v="tms">Postures & gestes</button>
+          <button type="button" class="opt" aria-pressed="false" data-v="hygiene">Sommeil & hygiène de vie</button>
+          <button type="button" class="opt" aria-pressed="false" data-v="global">Démarche globale</button>
+        </div>
+
+        <div class="result" id="result" aria-live="polite">
+          <h4 id="r-title"></h4>
+          <p id="r-text" style="margin:0"></p>
+          <ul id="r-list"></ul>
+          <a class="btn btn-primary" href="#contact" id="r-cta">Recevoir ma proposition</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTENAIRES -->
+  <section id="partenaires">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Partenaires</span>
+        <h2 class="reveal">Un réseau pour aller plus loin</h2>
+        <p class="lead reveal">ORIVANCE s'entoure d'acteurs engagés pour proposer une prévention complète. Cet espace accueillera vos partenaires.</p>
+      </div>
+      <div class="partner-grid">
+        <div class="partner reveal"><div class="icon">🩺</div><h3>Professionnels de santé</h3><p>Expertises complémentaires selon les besoins.</p></div>
+        <div class="partner reveal"><div class="icon">🏢</div><h3>Réseaux d'entreprises</h3><p>Pour faire connaître la prévention au plus près du terrain.</p></div>
+        <div class="partner reveal"><div class="icon">🤲</div><h3>Acteurs de l'accompagnement</h3><p>Pour orienter chaque salarié vers la bonne ressource.</p></div>
+      </div>
+      <p class="center reveal" style="margin-top:34px"><a class="btn btn-ghost" href="#contact">Devenir partenaire</a></p>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="wrap about">
+      <div class="about-card reveal">
+        <img src="https://orivance-prevention.fr/orivance-symbole.svg" alt="Symbole ORIVANCE" onerror="this.style.display='none'">
+        <p>« Prévenir plutôt que réparer : une santé au travail qui avance avec les équipes. »</p>
+      </div>
+      <div>
+        <span class="eyebrow reveal">À propos</span>
+        <h2 class="reveal">ORIVANCE, une jeune activité tournée vers l'humain</h2>
+        <p class="lead reveal">Notre conviction : la santé des équipes se construit au quotidien, avec des actions simples et régulières. ORIVANCE est né pour rendre la prévention accessible à toutes les entreprises.</p>
+        <div class="values">
+          <div class="value reveal"><b>Écoute</b><span>Partir de votre réalité.</span></div>
+          <div class="value reveal"><b>Clarté</b><span>Des étapes simples, sans jargon.</span></div>
+          <div class="value reveal"><b>Concret</b><span>Des actions utiles au quotidien.</span></div>
+          <div class="value reveal"><b>Durée</b><span>Un suivi dans le temps.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow reveal" style="color:#8fd3cb">Contact</span>
+        <h2 class="reveal">Parlons de vos équipes</h2>
+        <p class="lead reveal">Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous rapidement pour un premier échange.</p>
+        <div class="mail-box reveal">
+          <small>Écrire directement</small>
+          <a href="mailto:contact@orivance-prevention.fr">contact@orivance-prevention.fr</a>
+        </div>
+      </div>
+
+      <form id="form" class="reveal" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Nom et prénom *</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-company">Entreprise *</label><input id="f-company" name="company" autocomplete="organization" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-size">Taille de l'équipe</label>
+            <select id="f-size" name="size">
+              <option value="">— Choisir —</option>
+              <option value="Moins de 10">Moins de 10</option>
+              <option value="10 à 249">10 à 249</option>
+              <option value="250 et plus">250 et plus</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Votre message *</label><textarea id="f-msg" name="message" required placeholder="Ex. : nous souhaitons sensibiliser nos équipes au stress et aux bonnes postures."></textarea></div>
+        <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+        <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#accueil">
+      <img src="https://orivance-prevention.fr/orivance-symbole.svg" alt="" onerror="this.style.display='none'">
+      <span>ORIVANCE</span>
+    </a>
+    <div>© 2027 ORIVANCE · <a href="mailto:contact@orivance-prevention.fr">contact@orivance-prevention.fr</a></div>
+    <div class="maker">Maquette de départ préparée par <a href="mailto:yliesmess@gmail.com">Ylies</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14/dist/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* Header ombre au scroll */
+  var header = document.querySelector('header');
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 10); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Menu mobile */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* Diagnostic express */
+  var choice = { size: null, need: null };
+  var labels = { tpe: 'moins de 10 personnes', pme: '10 à 249 personnes', ge: '250 personnes et plus' };
+  var needs = {
+    stress: { t: 'Parcours « Équilibre & charge mentale »', l: ['Échange pour cerner les sources de tension', 'Atelier de sensibilisation au stress', 'Repères simples pour managers et salariés'] },
+    tms: { t: 'Parcours « Postures & gestes au quotidien »', l: ['Observation des postes de travail', 'Atelier gestes et postures', 'Conseils d\'aménagement faciles à appliquer'] },
+    hygiene: { t: 'Parcours « Énergie & hygiène de vie »', l: ['Sensibilisation sommeil et récupération', 'Atelier alimentation et activité physique', 'Petits rituels santé à partager en équipe'] },
+    global: { t: 'Parcours « Prévention globale »', l: ['État des lieux complet de vos besoins', 'Plan d\'actions progressif sur plusieurs mois', 'Suivi et bilan réguliers'] }
+  };
+  var result = document.getElementById('result');
+  document.querySelectorAll('.opts').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest('.opt'); if (!btn) return;
+      group.querySelectorAll('.opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      choice[group.dataset.group] = btn.dataset.v;
+      render();
+    });
+  });
+  function render() {
+    if (!choice.size || !choice.need) return;
+    var n = needs[choice.need];
+    document.getElementById('r-title').textContent = n.t;
+    var rythme = choice.size === 'tpe' ? 'un format court et souple, compatible avec une petite équipe' :
+                 choice.size === 'pme' ? 'un déploiement par étapes, service par service' :
+                 'un déploiement par sites ou par équipes, avec des relais internes';
+    document.getElementById('r-text').textContent = 'Pour une équipe de ' + labels[choice.size] + ', nous recommandons ' + rythme + ' :';
+    var ul = document.getElementById('r-list'); ul.innerHTML = '';
+    n.l.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+    result.classList.add('show');
+    var sizeSel = document.getElementById('f-size');
+    sizeSel.value = { tpe: 'Moins de 10', pme: '10 à 249', ge: '250 et plus' }[choice.size];
+    var msg = document.getElementById('f-msg');
+    if (!msg.value || msg.dataset.auto === '1') { msg.value = 'Bonjour, le ' + n.t.replace('Parcours ', 'parcours ') + ' nous intéresse. Pouvez-vous nous en dire plus ?'; msg.dataset.auto = '1'; }
+    if (window.gsap && !reduce) gsap.fromTo(result, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power2.out' });
+  }
+  document.getElementById('f-msg').addEventListener('input', function () { this.dataset.auto = '0'; });
+
+  /* Formulaire : ouvre la messagerie avec la demande pré-remplie */
+  var form = document.getElementById('form');
+  var fm = document.getElementById('form-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim());
+    if (!f.name.value.trim() || !f.company.value.trim() || !emailOk || !f.message.value.trim()) {
+      fm.className = 'form-msg show err';
+      fm.textContent = 'Merci de remplir les champs marqués d\'une * (avec un e-mail valide).';
+      return;
+    }
+    var body = 'Nom : ' + f.name.value + '\nEntreprise : ' + f.company.value + '\nE-mail : ' + f.email.value +
+               '\nTaille de l\'équipe : ' + (f.size.value || 'non précisée') + '\n\n' + f.message.value;
+    window.location.href = 'mailto:contact@orivance-prevention.fr?subject=' +
+      encodeURIComponent('Demande de prévention — ' + f.company.value) + '&body=' + encodeURIComponent(body);
+    fm.className = 'form-msg show';
+    fm.textContent = 'Merci ' + f.name.value.split(' ')[0] + ' ! Votre messagerie s\'ouvre avec votre demande prête à envoyer.';
+  });
+
+  /* Animations douces (contenu visible par défaut si GSAP bloqué) */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('load', function () {
+    if (reduce || !window.gsap) return;
+    try {
+      gsap.from('.anim', { y: 26, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1 });
+      gsap.from('.anim-visual', { scale: .9, opacity: 0, duration: 1.1, ease: 'power3.out', delay: .2 });
+      gsap.to('.chip', { y: -8, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .5 });
+      if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.reveal').forEach(function (el) {
+          gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        });
+      }
+    } catch (err) {
+      document.querySelectorAll('.anim,.anim-visual,.reveal').forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+  });
+});
+</script>
+
+<div id="flashdeals-preview-banner" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 13px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
+  <span style="opacity:.92;">Aperçu proposé par Ylies — non officiel</span>
+  <a href="mailto:yliesmess@gmail.com?subject=Retour%20sur%20l'aper%C3%A7u%20(orivance-prevention)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre →</a>
+  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+</div>
+</body>
+</html>
