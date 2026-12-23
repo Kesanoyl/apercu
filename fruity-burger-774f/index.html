@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fruity burger — Click & Collect à Aubagne | Commandez sans attendre</title>
+<meta name="description" content="Fruity burger, 15 Avenue des Goums 13400 Aubagne. Commandez vos burgers en Click & Collect, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#1a0f0a">
+<style>
+:root{--bg:#fff8f0;--ink:#1a0f0a;--muted:#6f5a4e;--brand:#ff5a1f;--brand2:#ffb703;--green:#2a9d5c;--card:#fff;--line:#f0dfcf;--r:18px;--sh:0 10px 30px rgba(26,15,10,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--ink);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--brand2)}
+#promo .pl{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+#promo a,#promo button.go{color:var(--brand2);font-weight:700;text-decoration:underline;font-size:13px}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px;color:#fff;opacity:.7;width:30px;height:30px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo strong{font-size:20px;letter-spacing:-.5px;line-height:1}
+.logo strong span{color:var(--brand)}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.kbtn{background:var(--ink);color:#fff;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .n{background:var(--brand);border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#2b130a,#7a2a0c 60%,#ff5a1f)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .in{position:relative;padding:54px 0 46px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,54px);line-height:1.05;letter-spacing:-1.5px;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--brand2)}
+.hero p{margin:14px 0 22px;max-width:520px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{background:rgba(0,0,0,.35);padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(255,90,31,.4)}
+.b2{background:#fff;color:var(--ink)}
+.bwa{background:#25d366;color:#fff}
+/* Section */
+section{padding:46px 0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.8px;line-height:1.15;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:22px}
+/* Carte */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:64px;background:var(--bg);z-index:30}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:84px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:12px;box-shadow:0 2px 10px rgba(26,15,10,.05);border:1px solid var(--line);animation:fade .3s}
+.item .em{width:64px;height:64px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#fff1e0,#ffe0c2)}
+.item h3{font-size:16px;line-height:1.2}
+.item p{font-size:13px;color:var(--muted);margin:3px 0 8px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;font-size:16px}
+.add{background:var(--brand);color:#fff;padding:8px 13px;border-radius:11px;font-weight:800;font-size:13px}
+.add.ok{background:var(--green)}
+.badge{font-size:10px;background:var(--brand2);color:var(--ink);padding:2px 7px;border-radius:6px;font-weight:800;margin-left:4px;vertical-align:middle}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Panier */
+#cart{background:#fff;border-radius:22px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px}
+#cart h3{font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.line{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .nm{flex:1;font-weight:600}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:9px;background:#f6ebe0;font-weight:800;font-size:16px}
+.empty{color:var(--muted);font-size:14px;padding:16px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:14px 0 4px}
+.save{font-size:12px;color:var(--green);font-weight:700;background:#e8f7ee;padding:7px 10px;border-radius:9px;margin:6px 0 12px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdfb}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:#fffdfb}
+.slots button.on{border-color:var(--brand);background:#fff1e8;color:var(--brand)}
+.pay{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.submit{width:100%;margin-top:14px;padding:15px;font-size:16px}
+.submit:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* Mobile bar */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:800;box-shadow:var(--sh)}
+#mbar.show{display:flex}
+@media(min-width:900px){#mbar{display:none!important}}
+/* Aperçu gérant */
+#mgr{display:none;margin-top:26px;background:linear-gradient(135deg,#0f2a1d,#123d2a);color:#fff;border-radius:24px;padding:20px;box-shadow:var(--sh);animation:fade .4s}
+#mgr.show{display:block}
+#mgr h3{font-size:18px;margin-bottom:4px}
+#mgr .ok1{background:#fff;color:var(--ink);border-radius:16px;padding:14px;margin:14px 0}
+.wa{background:#e5ddd5;border-radius:16px;padding:12px;margin-top:12px}
+.wa .top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#075e54;margin-bottom:8px}
+.wa .bub{background:#dcf8c6;color:#111;border-radius:12px 12px 12px 3px;padding:10px 12px;font-size:13px;white-space:pre-line;max-width:95%}
+.wa .bub small{display:block;text-align:right;color:#667;font-size:11px;margin-top:4px}
+.mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mact .btn{padding:11px 15px;font-size:14px}
+.confirmed{background:var(--green)!important;color:#fff!important}
+/* Cuisine */
+#kitchen{background:#141014;color:#f4ece6}
+#kitchen .sub{color:#b7a89f}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.kstats div{background:#221b20;border-radius:14px;padding:12px;text-align:center}
+.kstats b{display:block;font-size:24px}
+.kstats span{font-size:12px;color:#b7a89f}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.ord{background:#221b20;border-radius:18px;padding:14px;border-left:5px solid var(--brand2);animation:fade .35s}
+.ord.prep{border-color:var(--brand)}
+.ord.ready{border-color:var(--green);opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .oh b{font-size:18px}
+.st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#3a2f1a;color:var(--brand2)}
+.prep .st{background:#3d1e12;color:#ff9b70}
+.ready .st{background:#163824;color:#6be29d}
+.ord ul{list-style:none;font-size:14px;margin:8px 0;padding:8px 0;border-top:1px solid #362c33;border-bottom:1px solid #362c33}
+.ord .meta{font-size:13px;color:#cdbfb6}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:30%;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:800;background:#342a31;color:#fff;text-decoration:none;text-align:center}
+.ord .acts .a1{background:#2a9d5c}.ord .acts .a2{background:#ff5a1f}.ord .acts .a3{background:#25d366}
+.kempty{background:#221b20;border:2px dashed #3a2f37;border-radius:18px;padding:28px;text-align:center;color:#b7a89f}
+.prodnote{margin-top:16px;font-size:13px;background:#221b20;border-radius:12px;padding:12px;color:#d9ccc3}
+.kclear{font-size:12px;color:#b7a89f;text-decoration:underline;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.roi i{font-style:normal;font-size:30px}
+.roi h3{font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact{background:#fff;border-radius:24px;padding:22px;border:1px solid var(--line);display:grid;gap:16px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr;align-items:center}}
+.contact ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.contact a{font-weight:700;text-decoration:none;color:var(--brand)}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 18px 10px}
+/* Assistant */
+#bot{position:fixed;right:12px;bottom:12px;z-index:50}
+#botbtn{width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;font-size:26px;box-shadow:0 10px 24px rgba(255,90,31,.45)}
+#botbtn small{position:absolute;right:66px;bottom:18px;background:var(--ink);color:#fff;font-size:11px;padding:5px 9px;border-radius:8px;white-space:nowrap;font-weight:700}
+#botp{display:none;position:absolute;right:0;bottom:72px;width:min(330px,calc(100vw - 24px));background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.22);overflow:hidden;animation:fade .25s}
+#botp.show{display:block}
+#botp .bh{background:var(--ink);color:#fff;padding:13px 15px;font-weight:800;display:flex;justify-content:space-between}
+#botp .bb{padding:12px;max-height:300px;overflow-y:auto;font-size:14px}
+.msg{background:#f6ebe0;padding:9px 12px;border-radius:12px 12px 12px 3px;margin-bottom:8px}
+.msg.me{background:var(--brand);color:#fff;margin-left:30px;border-radius:12px 12px 3px 12px}
+.faq{display:grid;gap:6px;padding:0 12px 12px}
+.faq button{text-align:left;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:13px;font-weight:700}
+.faq button:hover{border-color:var(--brand)}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:99;transition:transform .3s}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pl">
+    <span>✨ Aperçu personnalisé conçu pour <b>Fruity burger</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <button class="go" onclick="go('menu')">Tester la carte ↓</button>
+    <a href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20Fruity%20burger">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="logo" aria-label="Fruity burger">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb703"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="#1a0f0a"/>
+        <path d="M14 30c0-9 8-15 18-15s18 6 18 15z" fill="url(#lg)"/>
+        <circle cx="25" cy="22" r="1.4" fill="#fff8f0"/><circle cx="33" cy="20" r="1.4" fill="#fff8f0"/><circle cx="40" cy="24" r="1.4" fill="#fff8f0"/>
+        <path d="M12 34h40l-4 4-4-3-4 3-4-3-4 3-4-3-4 3-4-3z" fill="#7bd67b"/>
+        <rect x="13" y="38" width="38" height="6" rx="3" fill="#8a3b12"/>
+        <path d="M14 47h36c0 4-3 6-7 6H21c-4 0-7-2-7-6z" fill="url(#lg)"/>
+        <path d="M44 10c3-3 7-3 9-1-2 3-6 4-9 1z" fill="#7bd67b"/>
+      </svg>
+      <div><strong>Fruity<span> burger</span></strong><small>Aubagne • Click & Collect</small></div>
+    </a>
+    <button class="kbtn" onclick="go('kitchen')">📟 <span class="hide-s">Cuisine</span> <span class="n" id="kcount">0</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap in">
+    <span class="tag">🍔 15 Avenue des Goums • 13400 Aubagne</span>
+    <h1>Vos burgers <em>prêts quand vous arrivez.</em></h1>
+    <p>Commandez en 30 secondes, récupérez au comptoir chez Fruity burger. Sans attente, sans appli, paiement sur place.</p>
+    <div class="chips"><span>⚡ Retrait 15-20 min</span><span>💳 Paiement au comptoir</span><span>📱 Commande directe</span></div>
+    <div class="cta">
+      <button class="btn b1" onclick="go('menu')">🍔 Commander maintenant</button>
+      <a class="btn b2" href="tel:+33698808647">📞 Appeler</a>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>La carte Fruity burger</h2>
+    <p class="sub">Ajoutez vos envies, choisissez votre heure de retrait, c'est envoyé directement en cuisine.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div class="grid" id="grid"></div>
+      <aside id="cart">
+        <h3>🛍️ Mon panier <span id="ccount" style="font-size:13px;color:var(--muted)">0 article</span></h3>
+        <div id="lines"></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <div class="save">✅ Commande directe au restaurant — 0 % commission plateforme</div>
+        <form id="form" autocomplete="on">
+          <label>⏱️ Retrait</label>
+          <div class="slots">
+            <button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" data-s="later">🕒 Choisir<br><small>une heure</small></button>
+          </div>
+          <select id="hour" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Sarah" autocomplete="name">
+          <label for="ph">Téléphone</label>
+          <input id="ph" required type="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9+ .]{10,}">
+          <label for="rq">Remarque (facultatif)</label>
+          <textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+          <button class="btn b1 submit" id="sub" disabled>Valider ma commande</button>
+          <p class="pay">💳 Paiement au comptoir lors du retrait (CB / espèces)</p>
+        </form>
+      </aside>
+    </div>
+
+    <div id="mgr">
+      <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p style="font-size:14px;opacity:.85">Voici exactement ce qui arrive sur le téléphone de Fruity burger dès qu'un client valide.</p>
+      <div class="ok1" id="okc"></div>
+      <div class="wa">
+        <div class="top"><span style="background:#25d366;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center">✓</span> WhatsApp • Nouvelle commande Click & Collect</div>
+        <div class="bub" id="wamsg"></div>
+      </div>
+      <div class="mact">
+        <button class="btn b2" id="conf" onclick="confirmMgr()">✅ Confirmer en 1 clic</button>
+        <a class="btn bwa" id="walink" target="_blank" rel="noopener">📲 Envoyer sur WhatsApp</a>
+        <button class="btn" style="background:rgba(255,255,255,.15);color:#fff" onclick="go('kitchen')">📟 Voir l'écran cuisine</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2>📟 Voir l'écran Cuisine / Commandes reçues</h2>
+    <p class="sub">Ce que l'équipe voit en live sur la tablette cuisine. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="kstats">
+      <div><b id="s1">0</b><span>En attente</span></div>
+      <div><b id="s2">0</b><span>En préparation</span></div>
+      <div><b id="s3">0</b><span>Prêtes</span></div>
+    </div>
+    <div class="kgrid" id="orders"></div>
+    <p class="prodnote">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec sonnerie, même en plein rush.</p>
+    <button class="kclear" onclick="clearOrders()">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Fruity burger</h2>
+    <p class="sub">Un outil simple, pensé pour le rush du midi et du soir.</p>
+    <div class="roi">
+      <div><i>💸</i><h3>0 % commission</h3><p>Sur un burger à 12 €, les plateformes prélèvent souvent 25-30 %. Ici, chaque euro reste dans votre caisse. Zéro abonnement imposé.</p></div>
+      <div><i>📵</i><h3>Moins d'appels pendant le rush</h3><p>Les clients commandent seuls, sans erreur de prise de note. Votre équipe reste aux fourneaux, le ticket arrive déjà clair.</p></div>
+      <div><i>📈</i><h3>Panier moyen en hausse</h3><p>Frites, boissons et desserts proposés en un clic. Et vous captez les commandes du soir et du week-end, même quand le téléphone sonne occupé.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Fruity burger</h2>
+        <p class="sub" style="margin:0">Burgers à emporter à Aubagne — commandez en ligne, récupérez sur place.</p>
+      </div>
+      <ul>
+        <li>📍 <a href="https://www.google.com/maps/search/?api=1&query=15+Avenue+des+Goums+13400+Aubagne" target="_blank" rel="noopener">15 Avenue des Goums, 13400 Aubagne</a></li>
+        <li>📞 <a href="tel:+33698808647">06 98 80 86 47</a></li>
+        <li>💬 <a href="https://wa.me/33698808647?text=Bonjour%20Fruity%20burger%20!" target="_blank" rel="noopener">WhatsApp direct</a></li>
+        <li>✉️ <a href="mailto:frityburger@gmail.com">frityburger@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Fruity burger — Aubagne • Démo Click & Collect conçue pour Fruity burger — <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a></footer>
+
+<div id="mbar" onclick="go('cart')"><span id="mtxt">🛍️ 0 article</span><span id="mtot">Voir panier →</span></div>
+
+<div id="bot">
+  <div id="botp">
+    <div class="bh"><span>💬 Assistant Fruity burger</span><button onclick="toggleBot()" aria-label="Fermer" style="color:#fff;font-size:18px">×</button></div>
+    <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions 24h/24. Que voulez-vous savoir ?</div></div>
+    <div class="faq" id="faq"></div>
+  </div>
+  <button id="botbtn" onclick="toggleBot()" aria-label="Assistant 24/7">💬<small>Assistant 24/7</small></button>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {id:'b1',c:'Burgers',n:'Le Fruity Classic',d:'Steak haché, cheddar, salade, tomate, oignons, sauce maison',p:8.5,e:'🍔',t:'Best-seller'},
+ {id:'b2',c:'Burgers',n:'Double Cheese',d:'Double steak, double cheddar fondu, cornichons, sauce burger',p:10.5,e:'🧀'},
+ {id:'b3',c:'Burgers',n:'Le Chicken Crispy',d:'Filet de poulet pané croustillant, salade, sauce blanche',p:9,e:'🐔'},
+ {id:'b4',c:'Burgers',n:'Le Montagnard',d:'Steak, raclette fondue, oignons caramélisés, bacon de dinde',p:11,e:'🏔️',t:'Nouveau'},
+ {id:'b5',c:'Burgers',n:'Le Veggie',d:'Galette végétale, avocat, tomate, roquette, sauce yaourt',p:9.5,e:'🥑'},
+ {id:'m1',c:'Menus',n:'Menu Classic',d:'Fruity Classic + frites + boisson 33 cl',p:11.5,e:'🍟',t:'Top'},
+ {id:'m2',c:'Menus',n:'Menu Double',d:'Double Cheese + frites + boisson 33 cl',p:13.5,e:'🥤'},
+ {id:'m3',c:'Menus',n:'Menu Enfant',d:'Cheeseburger ou nuggets + petite frite + jus + surprise',p:7,e:'🧒'},
+ {id:'s1',c:'Accompagnements',n:'Frites maison',d:'Portion généreuse, croustillantes',p:3,e:'🍟'},
+ {id:'s2',c:'Accompagnements',n:'Nuggets x6',d:'Poulet pané, sauce au choix',p:4.5,e:'🍗'},
+ {id:'s3',c:'Accompagnements',n:'Onion rings x6',d:'Rondelles d\'oignon panées',p:3.5,e:'🧅'},
+ {id:'d1',c:'Boissons',n:'Soda 33 cl',d:'Coca, Fanta, Ice Tea, Oasis',p:2,e:'🥤'},
+ {id:'d2',c:'Boissons',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5,e:'💧'},
+ {id:'d3',c:'Boissons',n:'Milkshake',d:'Vanille, chocolat ou fraise',p:4,e:'🥛'},
+ {id:'x1',c:'Desserts',n:'Tiramisu maison',d:'Café ou spéculoos',p:3.5,e:'🍰'},
+ {id:'x2',c:'Desserts',n:'Cookie géant',d:'Pépites de chocolat, servi tiède',p:2.5,e:'🍪'}
+];
+const CATS=['Tout',...new Set(MENU.map(m=>m.c))];
+const WA='33698808647', KEY='fruity_orders_v1';
+let cart={}, cat='Tout', slot='asap', lastOrder=null;
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+function renderCats(){
+  $('#cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderCats();renderGrid()});
+function renderGrid(){
+  $('#grid').innerHTML=MENU.filter(m=>cat==='Tout'||m.c===cat).map(m=>`
+   <div class="item"><div class="em">${m.e}</div><div style="flex:1">
+    <h3>${m.n}${m.t?`<span class="badge">${m.t}</span>`:''}</h3><p>${m.d}</p>
+    <div class="row"><span class="price">${eur(m.p)}</span><button class="add" data-id="${m.id}">+ Ajouter</button></div>
+   </div></div>`).join('');
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;
+  cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();
+  b.classList.add('ok');b.textContent='✓ Ajouté';setTimeout(()=>{b.classList.remove('ok');b.textContent='+ Ajouter'},900);
+});
+function cartItems(){return Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({...MENU.find(m=>m.id===id),q}))}
+function cartTotal(){return cartItems().reduce((s,i)=>s+i.p*i.q,0)}
+function renderCart(){
+  const it=cartItems(),n=it.reduce((s,i)=>s+i.q,0),t=cartTotal();
+  $('#lines').innerHTML=it.length?it.map(i=>`<div class="line"><span class="nm">${i.n}</span>
+    <div class="qty"><button data-m="${i.id}" aria-label="Retirer">−</button><b>${i.q}</b><button data-p="${i.id}" aria-label="Ajouter">+</button></div>
+    <b style="min-width:62px;text-align:right">${eur(i.p*i.q)}</b></div>`).join(''):'<p class="empty">Votre panier est vide.<br>Ajoutez un burger pour commencer 🍔</p>';
+  $('#total').textContent=eur(t);
+  $('#ccount').textContent=n+' article'+(n>1?'s':'');
+  $('#sub').disabled=!n;
+  $('#sub').textContent=n?`Valider ma commande • ${eur(t)}`:'Valider ma commande';
+  $('#mbar').classList.toggle('show',n>0);
+  $('#mtxt').textContent=`🛍️ ${n} article${n>1?'s':''} • ${eur(t)}`;
+}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p)cart[b.dataset.p]++;if(b.dataset.m){cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m]}renderCart()});
+
+/* Créneaux */
+function fillHours(){
+  const s=$('#hour'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);let o='';
+  for(let i=0;i<12;i++){const h=d.toTimeString().slice(0,5);o+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+  s.innerHTML=o;
+}
+document.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;
+  $('#hour').style.display=slot==='later'?'block':'none';if(slot==='later')fillHours();
+});
+
+/* Commandes */
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function nextNum(){const o=load();return o.length?Math.max(...o.map(x=>x.num))+1:101}
+function pickupLabel(){
+  if(slot==='later')return 'à '+$('#hour').value;
+  const d=new Date(Date.now()+18*60000);return 'dès que possible (~'+d.toTimeString().slice(0,5)+')';
+}
+function recap(o){
+  return `🍔 NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.name} • ${o.phone}\n⏱️ Retrait ${o.pickup}\n\n${o.items.map(i=>`${i.q}× ${i.n} — ${eur(i.p*i.q)}`).join('\n')}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.note?`\n📝 ${o.note}`:''}`;
+}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!cartItems().length)return;
+  const name=$('#nm').value.trim(),phone=$('#ph').value.trim();
+  if(!name||phone.replace(/\D/g,'').length<10){toast('Merci d\'indiquer nom et téléphone valides');return}
+  const o={num:nextNum(),name,phone,note:$('#rq').value.trim(),pickup:pickupLabel(),
+    items:cartItems().map(({n,p,q})=>({n,p,q})),total:cartTotal(),status:'wait',at:new Date().toTimeString().slice(0,5)};
+  const all=load();all.unshift(o);save(all);lastOrder=o;
+  showMgr(o);renderOrders();
+  cart={};renderCart();$('#rq').value='';
+  toast(`✅ Commande #CMD-${o.num} envoyée en cuisine`);
+});
+function showMgr(o){
+  $('#okc').innerHTML=`<b style="font-size:17px">✅ Merci ${esc(o.name)} ! Commande #CMD-${o.num} reçue</b><p style="font-size:14px;color:var(--muted);margin-top:4px">Retrait ${esc(o.pickup)} au 15 Avenue des Goums, Aubagne • Total ${eur(o.total)} à régler au comptoir.</p>`;
+  $('#wamsg').innerHTML=esc(recap(o))+`<small>${o.at} ✓✓</small>`;
+  $('#walink').href=`https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}`;
+  const c=$('#conf');c.classList.remove('confirmed');c.textContent='✅ Confirmer en 1 clic';c.disabled=false;
+  $('#mgr').classList.add('show');setTimeout(()=>go('mgr'),80);
+}
+function confirmMgr(){
+  if(!lastOrder)return;setStatus(lastOrder.num,'prep');
+  const c=$('#conf');c.classList.add('confirmed');c.textContent='✔ Confirmée — client prévenu (prête dans 15 min)';c.disabled=true;
+}
+function setStatus(num,st){const all=load();const o=all.find(x=>x.num===num);if(o){o.status=st;save(all);renderOrders()}}
+const LBL={wait:'🟡 En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderOrders(){
+  const all=load(),c={wait:0,prep:0,ready:0};all.forEach(o=>c[o.status]++);
+  $('#s1').textContent=c.wait;$('#s2').textContent=c.prep;$('#s3').textContent=c.ready;
+  $('#kcount').textContent=c.wait+c.prep;
+  $('#orders').innerHTML=all.length?all.map(o=>`
+   <div class="ord ${o.status==='wait'?'':o.status}">
+    <div class="oh"><b>#CMD-${o.num}</b><span class="st">${LBL[o.status]}</span></div>
+    <div class="meta">👤 ${esc(o.name)} • ${esc(o.phone)}<br>⏱️ Retrait ${esc(o.pickup)} • reçue à ${o.at}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+    ${o.note?`<div class="meta">📝 ${esc(o.note)}</div>`:''}
+    <div class="meta" style="margin-top:4px"><b style="color:#fff">${eur(o.total)}</b> • paiement comptoir</div>
+    <div class="acts">
+     ${o.status==='wait'?`<button class="a1" data-a="prep" data-n="${o.num}">✅ Accepter 15 min</button>`:''}
+     ${o.status!=='ready'?`<button class="a2" data-a="ready" data-n="${o.num}">🔥 Prête</button>`:''}
+     <a class="a3" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a>
+    </div>
+   </div>`).join(''):'<div class="kempty">📭 Aucune commande pour l\'instant.<br>Passez une commande test dans la carte ci-dessus : elle s\'affichera ici en direct.</div>';
+}
+$('#orders').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;
+  setStatus(+b.dataset.n,b.dataset.a);toast(b.dataset.a==='prep'?'Commande acceptée — prête dans 15 min':'Commande prête 🎉 client prévenu')});
+function clearOrders(){if(confirm('Effacer les commandes de démo ?')){save([]);renderOrders();$('#mgr').classList.remove('show')}}
+window.addEventListener('storage',e=>{if(e.key===KEY)renderOrders()});
+
+/* Assistant */
+const FAQ=[
+ ['📍 Adresse & horaires ?','Fruity burger est au 15 Avenue des Goums, 13400 Aubagne. Pour les horaires du jour, le plus simple : <a href="tel:+33698808647" style="color:var(--brand);font-weight:700">appelez le 06 98 80 86 47</a>.'],
+ ['🥗 Carte & allergènes ?','Toute la carte est en ligne ci-dessus (burgers, menus, accompagnements, desserts). Allergie ou intolérance ? Indiquez-la dans « Remarque » ou demandez-nous la liste des allergènes au comptoir.'],
+ ['⏱️ Délai de retrait ?','En « Dès que possible », votre commande est prête en 15-20 min environ. Vous pouvez aussi choisir une heure précise. Paiement au comptoir (CB / espèces).'],
+ ['💬 Parler au gérant','Bien sûr ! Écrivez-nous directement : <a href="https://wa.me/33698808647?text=Bonjour%20Fruity%20burger%20!" target="_blank" rel="noopener" style="color:#128c7e;font-weight:700">WhatsApp</a> ou par mail : <a href="mailto:frityburger@gmail.com" style="color:var(--brand);font-weight:700">frityburger@gmail.com</a>.']
+];
+$('#faq').innerHTML=FAQ.map((f,i)=>`<button data-i="${i}">${f[0]}</button>`).join('');
+$('#faq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.i],bb=$('#bb');
+  bb.insertAdjacentHTML('beforeend',`<div class="msg me">${f[0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="msg">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight});
+function toggleBot(){$('#botp').classList.toggle('show');const s=$('#botbtn small');if(s)s.remove()}
+
+renderCats();renderGrid();renderCart();renderOrders();
+</script>
+</body>
+</html>
