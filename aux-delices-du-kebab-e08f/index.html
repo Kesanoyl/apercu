@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aux délices du Kebab — Click & Collect à Verviers</title>
+<meta name="description" content="Aux délices du Kebab, 3 Grand'Place 4800 Verviers : commandez vos pitas, dürüms et mitraillettes en ligne et récupérez-les au comptoir.">
+<meta name="theme-color" content="#1a0f0a">
+<style>
+:root{--bg:#140c08;--card:#21150f;--card2:#2b1c14;--line:#3a281d;--txt:#f7efe6;--mut:#c2ad9c;--acc:#f28c28;--acc2:#e2462c;--ok:#3cc46b;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#3a1a0a,#5a240e);font-size:13px;padding:9px 40px 9px 14px;position:relative;border-bottom:1px solid #6b3115}
+#promo b{color:#ffc78a}
+#promo .pb{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+#promo .pb span{opacity:.92}
+#promo a.go{background:var(--acc);color:#1a0f0a;font-weight:700;padding:3px 10px;border-radius:20px;text-decoration:none}
+#promo a.me{color:#ffc78a}
+#promo .x{position:absolute;right:8px;top:6px;background:none;color:#fff;font-size:20px;width:28px;height:28px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(20,12,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .n{font-weight:800;letter-spacing:.3px;line-height:1.05}
+.brand .n small{display:block;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:600;position:relative;white-space:nowrap}
+.kbtn .cnt{background:var(--acc2);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:4px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 40px;background:radial-gradient(circle at 80% 10%,#5a2a10 0,transparent 55%),linear-gradient(180deg,#1f120b,#140c08)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(242,140,40,.16);color:#ffb469;border:1px solid rgba(242,140,40,.4);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;margin:14px 0 12px;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 24px rgba(226,70,44,.35)}
+.btn.g{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.btn.w{background:var(--wa);color:#08311a}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills div{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:7px 12px;border-radius:12px;font-size:13px}
+/* menu */
+section{padding:40px 0}
+h2{font-size:clamp(22px,5.5vw,32px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:20px;white-space:nowrap;font-size:14px}
+.cats button.on{background:var(--acc);color:#1a0f0a;border-color:var(--acc);font-weight:700}
+.layout{display:grid;gap:20px;margin-top:14px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px}.cart{position:sticky;top:80px;align-self:start}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:transform .15s,border-color .15s}
+.item:hover{border-color:#5a3b28}
+.item .ic{font-size:30px;width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--card2);border-radius:14px}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15px;font-weight:700}
+.item p{font-size:12.5px;color:var(--mut)}
+.item .pr{font-weight:800;color:#ffb469;margin-top:2px}
+.add{background:var(--acc);color:#1a0f0a;font-weight:700;padding:8px 12px;border-radius:12px;font-size:13px;white-space:nowrap}
+.add.done{background:var(--ok);color:#06240f}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* cart */
+.cart{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.cart h3{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.empty{color:var(--mut);font-size:14px;padding:18px 0;text-align:center}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .nm{flex:1}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:9px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:12px 0}
+form label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:58px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.slots input{width:auto}
+.pay{background:rgba(60,196,107,.1);border:1px solid rgba(60,196,107,.35);color:#9be8b5;border-radius:12px;padding:9px 12px;font-size:13px;margin-top:12px}
+.submit{width:100%;margin-top:14px;justify-content:center}
+.submit:disabled{opacity:.45;cursor:not-allowed}
+/* confirmation + aperçu gérant */
+#result{display:none;margin-top:22px}
+.okbox{background:linear-gradient(135deg,#123b22,#0f2a19);border:1px solid #2c7a47;border-radius:20px;padding:18px;text-align:center}
+.okbox .num{font-size:28px;font-weight:900;color:#7ff0a8;letter-spacing:1px}
+.mgr{margin-top:16px;background:#0b141a;border:1px solid #23343d;border-radius:20px;padding:16px}
+.mgr h4{font-size:15px;margin-bottom:10px}
+.wa-card{background:#1f2c33;border-radius:14px;padding:12px;font-size:13.5px}
+.wa-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.wa-head i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-line;line-height:1.45}
+.bubble small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:4px}
+.mgr .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mgr .row .btn{padding:10px 14px;font-size:14px}
+.confirmed{background:var(--ok)!important;color:#06240f!important}
+/* kitchen */
+#kitchen{background:#0e0907;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9be8b5}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.stats b{font-size:17px;margin-right:4px}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.orders{grid-template-columns:repeat(3,1fr)}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid #f2c228;border-radius:14px;padding:14px;animation:in .4s ease}
+.ord.prep{border-left-color:var(--acc)}
+.ord.ready{border-left-color:var(--ok);opacity:.85}
+@keyframes in{from{transform:translateY(-10px);opacity:0}}
+.ord .top{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.st{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:#4a3d0c;color:#ffe27a}
+.prep .st{background:#4d2a0c;color:#ffb469}
+.ready .st{background:#123b22;color:#7ff0a8}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.ord .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{font-size:12.5px;padding:7px 10px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.ord .acts .a1{background:#f2c228;color:#2b2200;border:0}
+.ord .acts .a2{background:var(--acc);color:#1a0f0a;border:0}
+.ord .acts .a3{background:var(--wa);color:#08311a;border:0}
+.prodnote{margin-top:14px;font-size:13px;color:#9be8b5;background:rgba(60,196,107,.08);border:1px dashed rgba(60,196,107,.35);padding:10px 12px;border-radius:12px}
+/* roi */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .e{font-size:28px}
+.roi h3{font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--mut)}
+/* contact */
+.contact{display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cbox p{margin:6px 0;font-size:15px}
+iframe{width:100%;height:220px;border:0;border-radius:14px;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px 10px;border-top:1px solid var(--line)}
+/* barre panier mobile */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:40;display:none;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:16px;padding:13px 16px;font-weight:800;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:899px){#mbar.show{display:flex}}
+/* assistant */
+#bot{position:fixed;right:12px;bottom:12px;z-index:50}
+#botBtn{background:#2b1c14;border:1px solid #5a3b28;color:var(--txt);border-radius:30px;padding:12px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#botBtn span{display:none}
+@media(min-width:600px){#botBtn span{display:inline}}
+#botPanel{display:none;position:absolute;right:0;bottom:58px;width:min(330px,calc(100vw - 24px));background:#1b110c;border:1px solid #5a3b28;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#botPanel.open{display:block;animation:in .25s}
+.bh{background:linear-gradient(135deg,var(--acc),var(--acc2));padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+.bh button{background:none;color:#fff;font-size:18px}
+.bmsgs{max-height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.bm{background:var(--card2);padding:9px 11px;border-radius:12px 12px 12px 3px;max-width:92%}
+.bm.u{align-self:flex-end;background:var(--acc);color:#1a0f0a;border-radius:12px 12px 3px 12px}
+.bq{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.bq button{background:var(--bg);border:1px solid var(--line);color:var(--txt);text-align:left;padding:8px 10px;border-radius:10px;font-size:13px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:#123b22;border:1px solid #2c7a47;color:#cfffe0;padding:10px 16px;border-radius:12px;z-index:60;transition:transform .3s;font-size:14px;font-weight:600}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pb">
+    <b>Aperçu Click & Collect personnalisé conçu pour Aux délices du Kebab</b>
+    <span>✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span>
+    <span>📱 Vraie carte + panier mobile en 30 secondes</span>
+    <span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <a class="go" href="#carte">Tester la commande ↓</a>
+    <a class="me" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Aux%20d%C3%A9lices%20du%20Kebab">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-label="Logo Aux délices du Kebab">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f28c28"/><stop offset="1" stop-color="#e2462c"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="#1a0f0a" stroke="url(#lg)" stroke-width="3"/>
+        <rect x="30.5" y="8" width="3" height="48" rx="1.5" fill="#c2ad9c"/>
+        <path d="M20 16h24l-3 8H23z" fill="url(#lg)"/>
+        <path d="M18 25h28l-3 8H21z" fill="#f2a64a"/>
+        <path d="M19 34h26l-3 8H22z" fill="url(#lg)"/>
+        <path d="M22 43h20l-3 6H25z" fill="#f2a64a"/>
+        <circle cx="32" cy="8" r="3" fill="#f28c28"/>
+      </svg>
+      <span class="n">Aux délices<br>du Kebab<small>Verviers · Grand'Place</small></span>
+    </a>
+    <a class="kbtn" href="#kitchen">📟 Écran Cuisine<span class="cnt" id="kcount">0</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🔥 Commande à emporter · Paiement au comptoir</span>
+    <h1>Votre kebab <em>prêt en 15 min</em>,<br>sans attendre au comptoir.</h1>
+    <p>Pitas, dürüms, assiettes et mitraillettes faits minute au 3 Grand'Place à Verviers. Choisissez, commandez en 30 secondes, passez récupérer.</p>
+    <div class="cta">
+      <a class="btn p" href="#carte">🛒 Commander maintenant</a>
+      <a class="btn w" href="https://wa.me/32465966068?text=Bonjour%20Aux%20d%C3%A9lices%20du%20Kebab%2C%20je%20souhaite%20passer%20commande%20%3A" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills"><div>⏱️ Retrait 15-20 min</div><div>💶 0 % commission</div><div>📍 Grand'Place, Verviers</div></div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="sub">Ajoutez vos plats, ajustez les quantités, validez : la cuisine reçoit votre commande immédiatement.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div>
+        <div class="grid" id="menu"></div>
+        <p class="note">Carte de démonstration : noms et prix seront remplacés par votre vraie carte avant la mise en ligne.</p>
+      </div>
+      <aside class="cart" id="panier">
+        <h3>🛒 Votre panier <small id="ccount" style="font-size:13px;color:var(--mut)">0 article</small></h3>
+        <div id="lines"><p class="empty">Votre panier est vide.<br>Ajoutez un kebab pour commencer 🌯</p></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="f" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible (15-20 min)</label>
+            <label><input type="radio" name="slot" value="time"> 🕒 Heure précise</label>
+          </div>
+          <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+          <label for="tl">Téléphone</label>
+          <input id="tl" required type="tel" placeholder="Ex : 0470 12 34 56" autocomplete="tel" pattern="[0-9+ .\-]{8,}">
+          <label for="rm">Remarque (sauce, sans oignons…)</label>
+          <textarea id="rm" placeholder="Ex : sauce samouraï, sans oignons"></textarea>
+          <div class="pay">💶 Paiement sur place au comptoir (cash ou carte). Aucun frais.</div>
+          <button class="btn p submit" id="sb" type="submit" disabled>Valider ma commande</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="result">
+      <div class="okbox">
+        <div>✅ Commande envoyée en cuisine !</div>
+        <div class="num" id="rnum">#CMD-101</div>
+        <div id="rinfo" style="color:#cfe9d8;font-size:14px"></div>
+      </div>
+      <div class="mgr">
+        <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+        <div class="wa-card">
+          <div class="wa-head"><i>💬</i> WhatsApp · Nouvelle commande en ligne</div>
+          <div class="bubble" id="rmsg"></div>
+        </div>
+        <div class="row">
+          <button class="btn p" id="cfm">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+          <a class="btn g" href="#kitchen">📟 Voir l'écran Cuisine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <div class="khead">
+      <h2>📟 Espace Cuisine / Commandes reçues</h2>
+      <span class="live">En direct</span>
+    </div>
+    <p class="sub">Ce que voit votre équipe sur la tablette en cuisine. Passez une commande au-dessus : elle apparaît ici instantanément.</p>
+    <div class="stats">
+      <div><b id="sW">0</b>En attente</div>
+      <div><b id="sP">0</b>En préparation</div>
+      <div><b id="sR">0</b>Prêtes</div>
+      <div><b id="sT">0 €</b>CA du jour</div>
+    </div>
+    <div class="orders" id="orders"></div>
+    <p class="prodnote">📲 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine, avec une sonnerie, même en plein rush.</p>
+    <button class="btn g" style="margin-top:12px;font-size:13px;padding:9px 14px" onclick="resetK()">↺ Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Aux délices du Kebab</h2>
+    <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+    <div class="roi">
+      <div><span class="e">💶</span><h3>0 % de commission</h3><p>UberEats/Deliveroo prennent jusqu'à 30 % par commande. Ici, chaque euro du panier reste dans votre caisse. Aucun abonnement par commande.</p></div>
+      <div><span class="e">📵</span><h3>Moins d'appels pendant le rush</h3><p>Plus besoin de décrocher en pleine préparation : la commande arrive écrite, avec sauces et remarques, zéro erreur de prise de note.</p></div>
+      <div><span class="e">📈</span><h3>Panier moyen en hausse</h3><p>Frites, boissons et suppléments proposés à chaque commande, et des clients captés le soir et le week-end, même quand le comptoir est plein.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <div class="cbox">
+        <p>📍 <b>3 Grand'Place, 4800 Verviers</b></p>
+        <p>📞 <a href="tel:+32465966068">+32 465 96 60 68</a></p>
+        <p>💬 <a href="https://wa.me/32465966068" target="_blank" rel="noopener">Commander / écrire sur WhatsApp</a></p>
+        <p>👍 Retrouvez-nous sur Facebook : « Aux délices du Kebab »</p>
+        <div class="cta">
+          <a class="btn p" href="#carte">🛒 Commander</a>
+          <a class="btn g" href="https://www.google.com/maps/search/?api=1&query=3+Grand'Place+4800+Verviers" target="_blank" rel="noopener">🧭 Itinéraire</a>
+        </div>
+      </div>
+      <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=5.858%2C50.586%2C5.870%2C50.593&layer=mapnik&marker=50.5895%2C5.8640"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Aux délices du Kebab · 3 Grand'Place, 4800 Verviers · +32 465 96 60 68<br>
+  Démo Click & Collect conçue sur mesure · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a>
+</footer>
+
+<a id="mbar" href="#panier"><span id="mbarT">🛒 0 article</span><span id="mbarP">0,00 € →</span></a>
+
+<div id="bot">
+  <div id="botPanel">
+    <div class="bh">💬 Assistant 24/7 <button onclick="tb()" aria-label="Fermer">×</button></div>
+    <div class="bmsgs" id="bmsgs"><div class="bm">Bonjour 👋 Je réponds tout de suite à vos questions sur Aux délices du Kebab. Choisissez une question :</div></div>
+    <div class="bq" id="bq"></div>
+  </div>
+  <button id="botBtn" onclick="tb()">💬 <span>Assistant 24/7</span></button>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Sandwichs",i:"🥙",n:"Pita Kebab",d:"Viande kebab, crudités, sauce au choix",p:7.5},
+ {c:"Sandwichs",i:"🌯",n:"Dürüm Kebab",d:"Galette roulée, viande, salade, tomate, oignons",p:8.5},
+ {c:"Sandwichs",i:"🥙",n:"Pita Poulet",d:"Poulet mariné grillé, crudités, sauce",p:7.5},
+ {c:"Sandwichs",i:"🌯",n:"Dürüm Mixte",d:"Kebab + poulet, crudités, sauce",p:9},
+ {c:"Mitraillettes",i:"🥖",n:"Mitraillette Kebab",d:"Demi-baguette, kebab, frites, sauce",p:9},
+ {c:"Mitraillettes",i:"🥖",n:"Mitraillette Fricadelle",d:"Baguette, fricadelles, frites, crudités",p:7.5},
+ {c:"Assiettes",i:"🍽️",n:"Assiette Kebab",d:"Kebab, frites, salade, pain, 2 sauces",p:13.5},
+ {c:"Assiettes",i:"🍽️",n:"Assiette Mixte",d:"Kebab + poulet, frites, salade, pain",p:14.5},
+ {c:"Frites & Snacks",i:"🍟",n:"Frites (moyen)",d:"Frites fraîches, 1 sauce",p:3.5},
+ {c:"Frites & Snacks",i:"🍗",n:"Nuggets x6",d:"Avec sauce au choix",p:4.5},
+ {c:"Frites & Snacks",i:"🧆",n:"Falafels x5",d:"Végétarien, sauce blanche",p:5},
+ {c:"Boissons",i:"🥤",n:"Canette 33 cl",d:"Coca-Cola, Fanta, Sprite…",p:2},
+ {c:"Boissons",i:"🧃",n:"Ayran",d:"Boisson lactée traditionnelle",p:2},
+ {c:"Desserts",i:"🍯",n:"Baklava x3",d:"Pâtisserie au miel et pistaches",p:4}
+];
+const cats=["Tout",...new Set(MENU.map(m=>m.c))];
+let cat="Tout",cart={};
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderCats(){$("cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ $("menu").innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat==="Tout"||o.m.c===cat).map(({m,i})=>`
+  <div class="item"><div class="ic">${m.i}</div><div class="t"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>
+  <button class="add" id="a${i}" onclick="add(${i})">+ Ajouter</button></div>`).join("");
+}
+function add(i){cart[i]=(cart[i]||0)+1;renderCart();const b=$("a"+i);if(b){b.textContent="✓ Ajouté";b.classList.add("done");setTimeout(()=>{b.textContent="+ Ajouter";b.classList.remove("done")},900)}}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+function totals(){let n=0,t=0;for(const i in cart){n+=cart[i];t+=cart[i]*MENU[i].p}return{n,t}}
+function renderCart(){
+ const k=Object.keys(cart),{n,t}=totals();
+ $("lines").innerHTML=k.length?k.map(i=>`<div class="line"><span class="nm">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p*cart[i])}</small></span>
+  <div class="q"><button type="button" onclick="chg(${i},-1)" aria-label="Moins">−</button><b>${cart[i]}</b><button type="button" onclick="chg(${i},1)" aria-label="Plus">+</button></div></div>`).join("")
+  :'<p class="empty">Votre panier est vide.<br>Ajoutez un kebab pour commencer 🌯</p>';
+ $("total").textContent=eur(t);
+ $("ccount").textContent=n+(n>1?" articles":" article");
+ $("sb").disabled=!n;
+ $("sb").textContent=n?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("mbarT").textContent=`🛒 ${n} article${n>1?"s":""}`;$("mbarP").textContent=eur(t)+" →";
+ $("mbar").classList.toggle("show",n>0);
+}
+/* créneaux */
+(function(){const s=$("time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ for(let k=0;k<16;k++){const h=d.toTimeString().slice(0,5);s.insertAdjacentHTML("beforeend",`<option>${h}</option>`);d.setMinutes(d.getMinutes()+15)}})();
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$("time").style.display=document.querySelector('input[name=slot]:checked').value==="time"?"block":"none"});
+
+/* commandes / cuisine */
+const KEY="adk_orders_v1";
+let orders=JSON.parse(localStorage.getItem(KEY)||"[]");
+const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function pickup(){
+ if(document.querySelector('input[name=slot]:checked').value==="time")return $("time").value;
+ const d=new Date(Date.now()+18*60000);return "Dès que possible (~"+d.toTimeString().slice(0,5)+")";
+}
+function recap(o){return `🛎️ Nouvelle commande #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pickup}\n\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join("\n")}${o.rm?`\n\n📝 ${o.rm}`:""}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)`}
+$("f").onsubmit=e=>{
+ e.preventDefault();const{t}=totals();if(!t)return;
+ const o={num:nextNum(),name:$("nm").value.trim(),tel:$("tl").value.trim(),rm:$("rm").value.trim(),pickup:pickup(),
+  items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i]})),total:t,status:"wait",at:new Date().toTimeString().slice(0,5)};
+ orders.unshift(o);save();renderK();
+ $("rnum").textContent="#CMD-"+o.num;
+ $("rinfo").innerHTML=`Merci ${esc(o.name)} ! Retrait : <b>${esc(o.pickup)}</b> · ${eur(o.total)} à régler au comptoir<br>3 Grand'Place, 4800 Verviers`;
+ $("rmsg").innerHTML=esc(recap(o))+`<small>${o.at} ✓✓</small>`;
+ const c=$("cfm");c.classList.remove("confirmed");c.textContent="✅ Confirmer en 1 clic (prête dans 15 min)";c.dataset.num=o.num;
+ $("result").style.display="block";
+ cart={};renderCart();$("f").reset();$("time").style.display="none";
+ setTimeout(()=>$("result").scrollIntoView({behavior:"smooth",block:"start"}),60);
+ toast("🛎️ Nouvelle commande #CMD-"+o.num+" reçue en cuisine");
+};
+$("cfm").onclick=function(){const o=orders.find(x=>x.num==this.dataset.num);if(o&&o.status==="wait"){o.status="prep";save();renderK()}
+ this.classList.add("confirmed");this.textContent="✔ Confirmée : le client est prévenu (prête dans 15 min)";toast("Client notifié : commande acceptée ✅")};
+function setSt(n,s){const o=orders.find(x=>x.num===n);if(!o)return;o.status=s;save();renderK();toast(s==="prep"?`#CMD-${n} acceptée · prête dans 15 min`:`🔥 #CMD-${n} prête ! Client prévenu`)}
+function renderK(){
+ const lab={wait:"En attente",prep:"En préparation",ready:"Prête"},cls={wait:"",prep:"prep",ready:"ready"};
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${cls[o.status]}">
+  <div class="top"><span>#CMD-${o.num}</span><span class="st">${lab[o.status]}</span></div>
+  <ul>${o.items.map(x=>`<li>${x.q}× ${esc(x.n)}</li>`).join("")}</ul>
+  ${o.rm?`<div class="meta">📝 ${esc(o.rm)}</div>`:""}
+  <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)}</div>
+  <div class="meta">🕒 Retrait : <b style="color:var(--txt)">${esc(o.pickup)}</b> · reçue à ${o.at}</div>
+  <div class="meta">💶 <b style="color:#ffb469">${eur(o.total)}</b> · paiement au comptoir</div>
+  <div class="acts">
+   ${o.status==="wait"?`<button class="a1" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>`:""}
+   ${o.status!=="ready"?`<button class="a2" onclick="setSt(${o.num},'ready')">🔥 Prête</button>`:""}
+   <a class="a3" target="_blank" rel="noopener" href="https://wa.me/32465966068?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a>
+  </div></div>`).join(""):'<p class="empty" style="grid-column:1/-1">Aucune commande pour l\'instant. Passez une commande test dans la carte ci-dessus 👆</p>';
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $("sW").textContent=c("wait");$("sP").textContent=c("prep");$("sR").textContent=c("ready");
+ $("sT").textContent=eur(orders.reduce((a,o)=>a+o.total,0)).replace(",00","");
+ $("kcount").textContent=c("wait")+c("prep");
+}
+function resetK(){if(confirm("Effacer les commandes de démonstration ?")){orders=[];save();renderK()}}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||"[]");renderK()}});
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+
+/* assistant */
+const FAQ=[
+ ["📍 Où êtes-vous et quels sont vos horaires ?","Nous sommes au <b>3 Grand'Place, 4800 Verviers</b>. Pour les horaires du jour, le plus simple est d'écrire sur <a href='https://wa.me/32465966068' target='_blank' rel='noopener'>WhatsApp</a> ou d'appeler le <a href='tel:+32465966068'>+32 465 96 60 68</a>."],
+ ["🥙 Carte & allergènes ?","Toute la carte est en ligne avec les prix. Pour les allergènes (gluten du pain, sésame, lait des sauces…), précisez-le dans la remarque de commande ou demandez-nous directement : on vous répond avant de préparer."],
+ ["⏱️ En combien de temps ma commande est prête ?","En général <b>15 à 20 minutes</b> en « Dès que possible ». Vous pouvez aussi choisir une heure précise. Paiement au comptoir au moment du retrait."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Écrivez directement sur <a href='https://wa.me/32465966068?text=Bonjour%2C%20j%27aimerais%20parler%20au%20g%C3%A9rant' target='_blank' rel='noopener'>WhatsApp</a> ou appelez le <a href='tel:+32465966068'>+32 465 96 60 68</a>."]
+];
+$("bq").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const m=$("bmsgs");m.insertAdjacentHTML("beforeend",`<div class="bm u">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="bm">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+function tb(){$("botPanel").classList.toggle("open")}
+
+renderCats();renderMenu();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/aux-delices-du-kebab-e08f';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
