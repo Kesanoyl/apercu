@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM2T — Menuisier créateur à Angers | Estimation express</title>
+<meta name="description" content="AM2T, menuiserie sur mesure à Angers : dressings, placards, pose de cuisine, salle de bain, parquet, agencement pro. Estimation express en 30 secondes.">
+<style>
+:root{--g:#00d084;--b:#0693e3;--v:#3858e9;--dk:#1b1f24;--wood:#8a5a32;--cream:#f7f3ec;--tx:#2a2e33;--mu:#6b7280;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--cream);line-height:1.5}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--dk);color:#fff;font-size:.82rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--g)}
+#promo .bn{display:inline-block;margin:6px 6px 0;background:var(--g);color:#06251a;border:0;border-radius:20px;padding:4px 12px;font-weight:700;font-size:.78rem;cursor:pointer;text-decoration:none}
+#promo .rep{color:#cbd5e1;font-size:.76rem}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+/* header */
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand .nm{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+.brand .sb{font-size:.72rem;color:var(--mu);display:block;margin-top:-3px}
+.cta-top{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.97)}
+.bw{background:#25d366;color:#fff}
+.bc{background:var(--dk);color:#fff}
+.bg{background:var(--g);color:#06251a}
+.bo{background:#fff;color:var(--dk);border:2px solid var(--dk)}
+.hide-sm{display:none}
+@media(min-width:700px){.hide-sm{display:inline-flex}}
+/* hero */
+.hero{position:relative;color:#fff;background:#3b2a1d url('https://menuiserie-am2t.fr/wp-content/uploads/2020/04/the-wild-forest-wandverkleidung-eiche-1-4.jpg?w=960') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.55),rgba(20,16,12,.85))}
+.hero .wrap{position:relative;padding:54px 18px 60px}
+.tag{display:inline-block;background:rgba(0,208,132,.18);color:var(--g);border:1px solid var(--g);border-radius:20px;font-size:.78rem;padding:3px 10px;font-weight:600}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:14px 0 12px}
+.hero p{max-width:600px;color:#e5e7eb}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:.85rem;color:#d1d5db}
+.stats b{display:block;font-size:1.5rem;color:#fff}
+/* sections */
+section{padding:50px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:8px}
+.lead{color:var(--mu);margin-bottom:24px}
+/* calculateur */
+#devis{background:#fff}
+.grid2{display:grid;gap:22px}
+@media(min-width:900px){.grid2{grid-template-columns:1.1fr 1fr}}
+.card{background:#fff;border:1px solid #e7e2d9;border-radius:var(--r);padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.step{font-size:.75rem;font-weight:700;color:var(--wood);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.chips{grid-template-columns:repeat(3,1fr)}}
+.chip{border:2px solid #e5e0d6;background:var(--cream);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:.85rem;font-weight:600;transition:.15s}
+.chip span{display:block;font-size:1.4rem}
+.chip.on{border-color:var(--g);background:#e9fbf3}
+label.f{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #ddd6ca;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+input[type=range]{padding:0;accent-color:var(--wood)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;border:2px solid #e5e0d6;background:#fff;border-radius:10px;padding:9px 6px;font-weight:600;font-size:.82rem;cursor:pointer}
+.seg button.on{border-color:var(--wood);background:#f6ece2}
+.est{margin-top:18px;background:linear-gradient(135deg,#1b1f24,#2b3440);color:#fff;border-radius:12px;padding:16px}
+.est .p{font-size:1.8rem;font-weight:800;color:var(--g)}
+.est small{color:#cbd5e1;font-size:.75rem}
+.err{color:#c0392b;font-size:.82rem;margin-top:6px;min-height:1em}
+/* aperçu gérant */
+.gerant{background:#eef6f2;border:2px dashed var(--g);border-radius:var(--r);padding:18px}
+.gerant h3{font-size:1.05rem;margin-bottom:4px}
+.gerant .s{font-size:.8rem;color:var(--mu);margin-bottom:12px}
+.wa{background:#e5ddd5;border-radius:12px;padding:10px;font-size:.86rem}
+.wa .top{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-10px -10px 10px;padding:9px 12px;border-radius:12px 12px 0 0;font-weight:600}
+.wa .bub{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line}
+.wa .tm{text-align:right;font-size:.7rem;color:#888;margin-top:4px}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;background:#fde68a;color:#7c4a03}
+.badge.hot{background:#fecaca;color:#991b1b}
+.mail{background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.8rem;border:1px solid #ddd}
+.ok{display:none;margin-top:10px;background:#d1fae5;color:#065f46;border-radius:10px;padding:10px;font-weight:600;font-size:.88rem}
+.empty{color:var(--mu);font-size:.88rem;text-align:center;padding:26px 8px}
+/* réalisations */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:800px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal figure{border-radius:12px;overflow:hidden;background:#d9cbb8;aspect-ratio:4/3;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.78rem;padding:16px 8px 6px;font-weight:600}
+.avis{display:grid;gap:12px;margin-top:22px}
+@media(min-width:800px){.avis{grid-template-columns:repeat(2,1fr)}}
+.avis blockquote{background:#fff;border-left:4px solid var(--g);padding:14px;border-radius:10px;font-size:.92rem}
+.avis cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:.82rem;color:var(--mu)}
+/* ROI */
+#roi{background:var(--dk);color:#fff}
+#roi .lead{color:#9ca3af}
+.c3{display:grid;gap:14px}
+@media(min-width:800px){.c3{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#252b33;border-radius:var(--r);padding:20px;border-top:4px solid var(--g)}
+.rc .i{font-size:1.8rem}
+.rc h3{margin:8px 0 6px;font-size:1.05rem}
+.rc p{color:#cbd5e1;font-size:.9rem}
+.gar{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gar span{background:#252b33;border:1px solid #3a424d;border-radius:20px;padding:6px 12px;font-size:.82rem}
+/* contact */
+#contact .card{text-align:center}
+#contact .acts{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:16px auto 0}
+footer{text-align:center;font-size:.78rem;color:var(--mu);padding:24px 18px 90px}
+/* sticky mobile */
+.mbar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.1);z-index:30}
+.mbar .btn{flex:1;padding:12px 6px;font-size:.88rem}
+@media(min-width:900px){.mbar{display:none}footer{padding-bottom:24px}}
+/* chat */
+#chatBtn{position:fixed;right:14px;bottom:76px;z-index:40;background:var(--dk);color:#fff;border:0;border-radius:24px;padding:10px 14px;font-weight:700;font-size:.85rem;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+@media(min-width:900px){#chatBtn{bottom:20px}}
+#chat{position:fixed;right:14px;bottom:130px;width:min(330px,calc(100% - 28px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:41;display:none;overflow:hidden}
+@media(min-width:900px){#chat{bottom:74px}}
+#chat .h{background:#075e54;color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .h button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#chat .b{padding:12px;max-height:300px;overflow:auto;font-size:.86rem}
+#chat .m{background:#f1f5f9;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+#chat .m.u{background:#dcf8c6;margin-left:30px}
+#chat .q{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--g);color:#065f46;border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:.82rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>AM2T</b> — Devis déjà qualifiés avant de rappeler • Gain de temps énorme au téléphone sur chantier/atelier • Clients locaux captés 24h/24 sur mobile
+  <br><a href="#devis" class="bn">Tester l'estimation express ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20AM2T">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="https://menuiserie-am2t.fr/wp-content/uploads/2020/04/cropped-logotypodetoure-copie.png" alt="Logo AM2T" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+      <span><span class="nm">AM2T</span><span class="sb">Menuisier créateur · Angers</span></span>
+    </a>
+    <div class="cta-top">
+      <a class="btn bc hide-sm" href="tel:+33609166484">📞 06 09 16 64 84</a>
+      <a class="btn bw" href="https://wa.me/33609166484?text=Bonjour%20AM2T%2C%20j%27ai%20un%20projet%20de%20menuiserie" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</header>
+<template id="logoSvg"><svg width="44" height="40" viewBox="0 0 44 40" aria-label="AM2T"><rect width="44" height="40" rx="9" fill="#1b1f24"/><path d="M8 30 L16 10 L24 30 M11 23 H21" stroke="#00d084" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 12 h10 M32 12 v18" stroke="#c89a6a" stroke-width="3" stroke-linecap="round"/></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">🪵 Menuiserie sur mesure · Angers & Grand Ouest</span>
+    <h1>Votre dressing, cuisine ou agencement sur mesure — estimé en 30 secondes.</h1>
+    <p>Fabrication de mobilier contemporain, dressings, placards, pose de cuisine, salle de bain et parquet. De l'étude du projet à la réalisation, avec notre équipe d'architectes et décorateurs.</p>
+    <div class="acts">
+      <a href="#devis" class="btn bg">⚡ Estimer mon projet</a>
+      <a href="tel:+33609166484" class="btn bo" style="background:transparent;color:#fff;border-color:#fff">📞 Appeler l'atelier</a>
+    </div>
+    <div class="stats">
+      <div><b>14</b>cuisines en 2025</div>
+      <div><b>12</b>dressings / placards</div>
+      <div><b>5</b>commerces agencés</div>
+      <div><b>100 %</b>clients satisfaits ⭐</div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Estimation express de votre projet</h2>
+    <p class="lead">3 clics, une fourchette indicative immédiate — AM2T vous rappelle avec un devis précis.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="step">1. Type de projet</div>
+        <div class="chips" id="types"></div>
+
+        <div class="step">2. Dimensions</div>
+        <label class="f" id="qLbl">Largeur : <b id="qVal"></b></label>
+        <input type="range" id="qty">
+
+        <label class="f">Finition souhaitée</label>
+        <div class="seg" id="fin">
+          <button data-k="1" class="on">Mélaminé</button>
+          <button data-k="1.3">Laqué / satiné</button>
+          <button data-k="1.6">Bois massif / chêne</button>
+        </div>
+
+        <label class="f">Délai</label>
+        <div class="seg" id="del">
+          <button data-k="1" class="on">Pas pressé</button>
+          <button data-k="1.1">Sous 1 mois</button>
+          <button data-k="1.2" data-hot="1">Urgent</button>
+        </div>
+
+        <div class="est">
+          <small>Fourchette estimative (fourniture + pose, TTC)</small>
+          <div class="p" id="price">—</div>
+          <small id="estNote">Indicatif, affiné gratuitement après visite ou photos.</small>
+        </div>
+
+        <div class="step">3. Vos coordonnées (rappel sous 24 h)</div>
+        <div class="row">
+          <div><label class="f">Prénom / Nom</label><input id="nom" placeholder="Ex : Julie Martin"></div>
+          <div><label class="f">Téléphone</label><input id="tel" type="tel" placeholder="06 ..."></div>
+        </div>
+        <label class="f">Commune</label>
+        <input id="ville" placeholder="Ex : Angers, Avrillé, Trélazé…">
+        <label class="f">Précisions (optionnel)</label>
+        <textarea id="msg" rows="2" placeholder="Ex : dressing sous pente, 2 portes coulissantes…"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn bg" style="width:100%;margin-top:8px" onclick="send()">Envoyer ma demande à AM2T →</button>
+      </div>
+
+      <div class="gerant" id="gerant">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="s">Fiche projet qualifiée, envoyée en 10 s sur le WhatsApp d'AM2T (+ copie email).</p>
+        <div id="gOut"><div class="empty">Remplissez le calculateur et cliquez sur « Envoyer » :<br>la fiche prospect apparaît ici en direct ⚡</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Quelques réalisations</h2>
+    <p class="lead">Pour particuliers et professionnels : boutiques, cabinets médicaux, salons de coiffure, cuisines, dressings.</p>
+    <div class="gal">
+      <figure><img loading="lazy" src="https://menuiserie-am2t.fr/wp-content/uploads/2020/04/cuisine-finitions-blanc-satinc3a9-avec-plans-de-travail-chc3aane-brut-2-2.jpg?w=1024" alt="Cuisine blanc satiné plan chêne" onerror="this.remove()"><figcaption>Cuisine blanc satiné & chêne brut</figcaption></figure>
+      <figure><img loading="lazy" src="https://menuiserie-am2t.fr/wp-content/uploads/2020/04/bibliothc3a8que-sur-mesure-finition-blanc-satinc3a9.jpg?w=1024" alt="Bibliothèque sur mesure" onerror="this.remove()"><figcaption>Bibliothèque sur mesure</figcaption></figure>
+      <figure><img loading="lazy" src="https://menuiserie-am2t.fr/wp-content/uploads/2020/04/realisationsneiwaam2t.jpg?w=770" alt="Concept store Neiwa" onerror="this.remove()"><figcaption>Concept store mode (Neiwa)</figcaption></figure>
+      <figure><img loading="lazy" src="https://menuiserie-am2t.fr/wp-content/uploads/2020/04/atelier-et-si-1024x684-1.jpg" alt="Atelier AM2T" onerror="this.remove()"><figcaption>L'atelier</figcaption></figure>
+    </div>
+    <div class="avis">
+      <blockquote>⭐⭐⭐⭐⭐ « Un super travail — que de bons retours de nos clients sur l'ameublement de notre boutique, les meubles sont fonctionnels, originaux et durables. Je recommande ! »<cite>Jean-Baptiste</cite></blockquote>
+      <blockquote>⭐⭐⭐⭐⭐ « Très professionnel — artisan à l'écoute, aimable et de bons conseils. Prestation conforme au devis initial sur les tarifs et délais. »<cite>Joseph</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour AM2T</h2>
+    <p class="lead">Moins de temps au téléphone, plus de projets signés.</p>
+    <div class="c3">
+      <div class="rc"><div class="i">⏱️</div><h3>Des heures gagnées chaque semaine</h3><p>Fini les appels « c'est combien un dressing ? » en pleine découpe à l'atelier. Chaque demande arrive déjà chiffrée, avec dimensions, finition et délai.</p></div>
+      <div class="rc"><div class="i">🌙</div><h3>Clients captés le soir & week-end</h3><p>Les particuliers rêvent de leur cuisine le dimanche soir sur leur mobile. L'estimation répond à leur place, 24h/24 — avant qu'ils n'appellent un concurrent.</p></div>
+      <div class="rc"><div class="i">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme de mise en relation qui revend vos leads. Les demandes arrivent directement sur votre WhatsApp, et les devis en attente sont relancés automatiquement.</p></div>
+    </div>
+    <div class="gar">
+      <span>📍 Angers & région Grand Ouest</span>
+      <span>🛠️ Fabrication en atelier</span>
+      <span>📐 De l'étude à la réalisation</span>
+      <span>📄 Devis respecté (tarifs & délais)</span>
+      <span>🤝 Architectes & décorateurs partenaires</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="card">
+      <h2>Un projet ? Parlons-en.</h2>
+      <p class="lead" style="margin-bottom:0">AM2T — 11 Rue de l'Artisanat, 49130 Angers</p>
+      <div class="acts">
+        <a class="btn bc" href="tel:+33609166484">📞 Appeler : 06 09 16 64 84</a>
+        <a class="btn bw" href="https://wa.me/33609166484?text=Bonjour%20AM2T%2C%20j%27ai%20un%20projet%20de%20menuiserie" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+        <a class="btn bo" href="mailto:am2t.menuisier@gmail.com?subject=Projet%20menuiserie">✉️ am2t.menuisier@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© AM2T — Menuisier créateur, Angers · <a href="https://menuiserie-am2t.fr/" target="_blank" rel="noopener">menuiserie-am2t.fr</a><br>Démo de calculateur — fourchettes indicatives à ajuster selon vos tarifs réels.</footer>
+
+<div class="mbar">
+  <a class="btn bc" href="tel:+33609166484">📞 Appeler</a>
+  <a class="btn bw" href="https://wa.me/33609166484" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn bg" href="#devis">⚡ Estimer</a>
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="h">Assistant AM2T <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="b" id="chatB">
+    <div class="m">Bonjour 👋 Je réponds à vos questions sur vos projets de menuiserie. Choisissez une question :</div>
+    <div id="qs"></div>
+  </div>
+</div>
+
+<script>
+// Fourchettes indicatives (démo) — base €/unité min-max, à caler sur les tarifs AM2T
+const T=[
+ {ic:'🚪',n:'Dressing / placard',u:'m de largeur',min:1,max:6,def:2.5,st:.5,lo:550,hi:950},
+ {ic:'🍳',n:'Pose de cuisine',u:'m linéaires',min:2,max:10,def:4,st:.5,lo:180,hi:320},
+ {ic:'🛁',n:'Salle de bain',u:'m²',min:3,max:15,def:6,st:1,lo:450,hi:850},
+ {ic:'🪵',n:'Pose de parquet',u:'m²',min:10,max:120,def:30,st:5,lo:30,hi:60},
+ {ic:'📚',n:'Meuble sur mesure',u:'m de largeur',min:.5,max:5,def:2,st:.5,lo:600,hi:1100},
+ {ic:'🏪',n:'Agencement pro',u:'m² de local',min:15,max:200,def:50,st:5,lo:90,hi:220}
+];
+let cur=T[0],fin=1,del=1,hot=false,finN='Mélaminé',delN='Pas pressé',last=null;
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n/50)*50).toLocaleString('fr-FR');
+
+$('types').innerHTML=T.map((t,i)=>`<div class="chip${i?'':' on'}" data-i="${i}"><span>${t.ic}</span>${t.n}</div>`).join('');
+$('types').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cur=T[c.dataset.i];setRange();};
+function setRange(){const q=$('qty');q.min=cur.min;q.max=cur.max;q.step=cur.st;q.value=cur.def;calc();}
+function seg(id,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b);calc();};}
+seg('fin',b=>{fin=+b.dataset.k;finN=b.textContent});
+seg('del',b=>{del=+b.dataset.k;delN=b.textContent;hot=!!b.dataset.hot});
+$('qty').oninput=calc;
+function calc(){const q=+$('qty').value;
+  $('qLbl').innerHTML=(cur.u.startsWith('m²')?'Surface':'Dimension')+' : <b>'+q.toLocaleString('fr-FR')+' '+cur.u+'</b>';
+  const a=cur.lo*q*fin*del,b=cur.hi*q*fin*del;
+  last={q,a:fmt(a),b:fmt(b)};$('price').textContent=last.a+' € – '+last.b+' €';}
+setRange();
+
+function send(){
+  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),ville=$('ville').value.trim()||'Angers',msg=$('msg').value.trim();
+  if(nom.length<2){$('err').textContent='Indiquez votre nom pour être rappelé.';return}
+  if(tel.replace(/\D/g,'').length<10){$('err').textContent='Indiquez un numéro de téléphone valide (10 chiffres).';return}
+  $('err').textContent='';
+  const h=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const score=hot?'<span class="badge hot">🔥 URGENT · priorité haute</span>':(del>1?'<span class="badge">⏳ Sous 1 mois</span>':'<span class="badge">🟢 Projet à planifier</span>');
+  const txt=`🆕 Nouvelle demande — Site AM2T
+👤 ${esc(nom)} · 📞 ${esc(tel)}
+📍 ${esc(ville)}
+🛠️ ${cur.n} — ${last.q.toLocaleString('fr-FR')} ${cur.u}
+🎨 Finition : ${esc(finN)}
+⏱️ Délai : ${esc(delN)}
+💶 Estimation affichée au client : ${last.a} € – ${last.b} €${msg?'\n📝 « '+esc(msg)+' »':''}`;
+  $('gOut').innerHTML=`<div class="wa"><div class="top">🟢 WhatsApp · AM2T (06 09 16 64 84)</div>
+    <div style="margin-bottom:6px">${score}</div><div class="bub">${txt}<div class="tm">${h} ✓✓</div></div></div>
+    <div class="mail">✉️ <b>Copie email → am2t.menuisier@gmail.com</b><br>Objet : [Devis ${cur.n}] ${esc(nom)} – ${esc(ville)} – ${last.a}–${last.b} €<br><span style="color:#6b7280">Relance automatique J+3 si devis non signé ✔</span></div>
+    <button class="btn bg" id="cf" style="width:100%;margin-top:10px" onclick="confirmer()">✅ Confirmer en 1 clic (SMS de rappel au client)</button>
+    <div class="ok" id="okBox"></div>`;
+  window._p={nom};
+  if(innerWidth<900)$('gerant').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function confirmer(){$('cf').style.display='none';const o=$('okBox');o.style.display='block';
+  o.innerHTML=`✔ Confirmé ! ${esc(window._p.nom)} a reçu : « Bonjour, AM2T a bien reçu votre projet, nous vous rappelons sous 24 h pour fixer une visite. » — Demande ajoutée à votre suivi des devis.`;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// Assistant 24/7
+const FAQ=[
+ ['Quel délai pour un dressing sur mesure ?','Cela dépend du projet : étude, fabrication à l\'atelier puis pose. Faites une estimation express, AM2T vous rappelle avec un délai précis.'],
+ ['Intervenez-vous hors d\'Angers ?','Oui, AM2T intervient à Angers et dans la région du Grand Ouest, pour les particuliers comme pour les professionnels.'],
+ ['Faites-vous l\'agencement de commerces ?','Oui : boutiques, cabinets médicaux, salons de coiffure, bureaux… vitrines, comptoirs d\'accueil, étagères, verrières sur mesure.'],
+ ['Posez-vous les cuisines achetées ailleurs ?','AM2T assure la pose de cuisines, placards et salles de bains, en partenariat avec des cuisinistes. Décrivez votre projet dans l\'estimation express.']
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button class="q" onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('chatB');
+  $('qs').insertAdjacentHTML('beforebegin',`<div class="m u">${FAQ[i][0]}</div><div class="m">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight;}
+function toggleChat(){const c=$('chat');c.style.display=c.style.display==='block'?'none':'block';}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/am2t-e2bb';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
