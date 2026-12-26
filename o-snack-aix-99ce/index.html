@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O Snack Aix — Click & Collect à Aix-en-Provence</title>
+<meta name="description" content="O Snack Aix, Rue du Maréchal Joffre à Aix-en-Provence : commandez en ligne et retirez sur place, sans commission.">
+<meta name="theme-color" content="#16110d">
+<style>
+:root{--bg:#16110d;--bg2:#211912;--card:#2a2018;--line:#3b2e23;--txt:#fbf3ea;--mut:#bfae9c;--or:#ff6a1f;--ye:#ffc23a;--gr:#2fbf71;--rd:#ef4444;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:transparent}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ff6a1f,#ff8f3a);color:#1a0f07;font-size:13.5px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 44px 9px 18px}
+#promo b{font-weight:800}
+#promo .lk{font-weight:700;text-decoration:underline;white-space:nowrap}
+#promo .go{background:#1a0f07;color:#fff;padding:4px 11px;border-radius:99px;font-weight:700;font-size:12.5px}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;font-size:20px;border-radius:50%}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,17,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-3px}
+.kbtn{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.badge{background:var(--rd);color:#fff;border-radius:99px;font-size:11.5px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px;font-weight:800}
+.badge.z{background:#4a3a2c}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 36px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,13,.35),var(--bg) 92%)}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,194,58,.14);color:var(--ye);border:1px solid rgba(255,194,58,.35);padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:700}
+h1{font-size:clamp(30px,7.5vw,52px);line-height:1.07;margin:14px 0 12px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--mut);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--or);color:#fff;box-shadow:0 8px 24px rgba(255,106,31,.35)}
+.btn.s{background:var(--card);border:1px solid var(--line)}
+.btn.g{background:#25d366;color:#08240f}
+section{padding:34px 0}
+h2{font-size:clamp(23px,5.5vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:14.5px}
+/* carte */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.cats button.on{background:var(--txt);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.item{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;align-items:center;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.emo{flex:0 0 64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 30%,#4a3524,#2a1d14)}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15.5px;line-height:1.25}
+.item p{font-size:12.5px;color:var(--mut);margin:2px 0 6px}
+.item .pr{font-weight:800;color:var(--ye)}
+.add{background:var(--or);color:#fff;padding:9px 13px;border-radius:12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--card);font-size:18px;font-weight:700}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* barre panier */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;max-width:560px;margin:0 auto;background:var(--or);color:#fff;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s}
+#bar.show{transform:none}
+#bar .c{background:rgba(0,0,0,.22);border-radius:99px;padding:2px 10px;margin-right:8px}
+/* drawer / modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;background:var(--bg2);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:8px 18px 24px}
+.sheet.on{transform:none}
+.grab{width:42px;height:5px;background:var(--line);border-radius:9px;margin:4px auto 12px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh h3{font-size:20px}
+.cl{width:34px;height:34px;border-radius:50%;background:var(--card);font-size:18px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:14px 0}
+.tot span:last-child{color:var(--ye)}
+fieldset{border:0;margin-top:6px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:11px;font-size:13.5px;text-align:left;background:var(--bg)}
+.opt.on{border-color:var(--or);background:rgba(255,106,31,.12)}
+.opt b{display:block;font-size:14px}
+.pay{margin-top:12px;background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.35);color:#9be8bd;border-radius:12px;padding:10px 12px;font-size:13px}
+.err{color:#ff9a9a;font-size:13px;margin-top:8px;min-height:18px}
+/* confirmation + gérant */
+.ok{text-align:center;padding:6px 0 10px}
+.ok .num{font-size:28px;font-weight:900;color:var(--ye);letter-spacing:1px}
+.mgr{margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f1d17}
+.mgr .hd{background:#075e54;padding:10px 14px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.mgr .bd{padding:14px;background:#0b141a}
+.bub{background:#005c4b;border-radius:12px 12px 12px 3px;padding:11px 13px;font-size:13.5px;white-space:pre-line;max-width:94%}
+.bub small{display:block;text-align:right;color:#9fd3c7;font-size:11px;margin-top:4px}
+.conf{width:100%;margin-top:12px;background:var(--gr);color:#04220f;padding:13px;border-radius:12px;font-weight:800}
+.conf.done{background:#1f3a2b;color:#8ff0b7}
+.mut{color:var(--mut);font-size:12.5px}
+/* cuisine */
+#kitchen{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.kh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--mut)}
+.prod{font-size:13px;background:rgba(255,194,58,.1);border:1px solid rgba(255,194,58,.3);color:#ffe0a0;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.orders{display:grid;gap:12px}
+@media(min-width:760px){.orders{grid-template-columns:1fr 1fr}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ye);border-radius:var(--r);padding:14px;animation:fi .35s}
+.ord.prep{border-left-color:var(--or)}.ord.ready{border-left-color:var(--gr)}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .id{font-weight:900;font-size:17px}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,194,58,.16);color:var(--ye)}
+.prep .st{background:rgba(255,106,31,.16);color:#ff9d68}.ready .st{background:rgba(47,191,113,.16);color:#7ee3aa}
+.ord ul{list-style:none;margin:10px 0;font-size:14px}
+.ord li{display:flex;justify-content:space-between;padding:3px 0}
+.ord .meta{font-size:13px;color:var(--mut)}
+.ord .rm{font-size:13px;background:var(--bg);border-radius:9px;padding:7px 9px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.acts button,.acts a{flex:1 1 auto;padding:10px;border-radius:11px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;background:var(--bg);border:1px solid var(--line)}
+.acts .a1{background:var(--gr);color:#04220f;border:0}.acts .a2{background:var(--or);color:#fff;border:0}.acts .a3{background:#25d366;color:#08240f;border:0}
+.acts button:disabled{opacity:.35;cursor:default}
+.empty{text-align:center;padding:28px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--mut)}
+/* roi + contact */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .i{font-size:28px}.rc h3{font-size:17px;margin:6px 0 4px}.rc p{font-size:14px;color:var(--mut)}
+.rc b{color:var(--ye)}
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1.2fr 1fr}}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cc p{margin:6px 0;font-size:15px}
+.cc .ctas{margin-top:14px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;text-align:center;font-size:12.5px;color:var(--mut)}
+/* assistant */
+#botBtn{position:fixed;right:14px;bottom:86px;z-index:50;background:var(--txt);color:var(--bg);padding:10px 14px;border-radius:99px;font-weight:700;font-size:13.5px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#bot{position:fixed;right:14px;bottom:140px;z-index:55;width:min(340px,calc(100vw - 28px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;overflow:hidden}
+#bot.on{display:block;animation:fi .25s}
+#bot .bh{background:var(--or);color:#fff;padding:11px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .msgs{padding:12px;max-height:250px;overflow-y:auto;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+.m{background:var(--card);border-radius:12px 12px 12px 3px;padding:9px 11px;max-width:92%}
+.m.u{align-self:flex-end;background:var(--or);color:#fff;border-radius:12px 12px 3px 12px}
+#bot .qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+#bot .qs button{text-align:left;border:1px solid var(--line);background:var(--bg);padding:8px 11px;border-radius:10px;font-size:13px}
+#toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-30px);background:var(--gr);color:#04220f;font-weight:800;padding:10px 16px;border-radius:99px;z-index:80;opacity:0;transition:.3s;font-size:14px;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>👋 <b>Aperçu Click & Collect personnalisé conçu pour O Snack Aix</b> — ✅ 0 % commission UberEats/Deliveroo • 📱 Vraie carte + panier mobile en 30 s • 📟 Commandes en direct sur écran cuisine / WhatsApp</span>
+  <a href="#carte" class="go">Tester la commande ↓</a>
+  <a class="lk" href="mailto:yliesmess@gmail.com?subject=O%20Snack%20Aix%20-%20Click%20%26%20Collect">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#promo').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" aria-label="O Snack Aix">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc23a"/><stop offset="1" stop-color="#ff6a1f"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="22" fill="url(#lg)"/>
+      <circle cx="24" cy="24" r="14.5" fill="none" stroke="#16110d" stroke-width="5"/>
+      <path d="M24 9.5 L33 34 A14.5 14.5 0 0 1 15 34 Z" fill="#16110d" opacity=".0"/>
+      <path d="M16 13 l16 0 l-8 22 z" fill="#fff4e0" stroke="#16110d" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="21.5" cy="18" r="2" fill="#ef4444"/><circle cx="26.5" cy="17" r="1.7" fill="#ef4444"/><circle cx="24" cy="24" r="1.8" fill="#ef4444"/>
+    </svg>
+    <div><strong>O Snack <span style="color:var(--or)">Aix</span></strong><small>Snack • Pizzas • À emporter</small></div>
+  </a>
+  <a href="#kitchen" class="kbtn">📟 <span class="hide-s">Écran Cuisine</span> <span id="kBadge" class="badge z">0</span></a>
+</div></header>
+
+<div class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Rue du Maréchal Joffre · Aix-en-Provence</span>
+    <h1>Commandez en ligne,<br><em>récupérez au comptoir.</em></h1>
+    <p>La carte d'O Snack Aix dans votre poche : choisissez, validez, passez prendre votre commande chaude. Paiement sur place, sans application à télécharger.</p>
+    <div class="chips"><span>⚡ Prête en 15-20 min</span><span>💶 Paiement au comptoir</span><span>🚫 0 % commission</span><span>📲 Confirmation WhatsApp</span></div>
+    <div class="ctas"><a href="#carte" class="btn p">🍕 Voir la carte & commander</a><a href="#kitchen" class="btn s">📟 Voir l’écran Cuisine / Commandes reçues</a></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Touchez « + Ajouter », ajustez les quantités : le total se met à jour en direct.</p>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="menu"></div>
+  <p class="note">ℹ️ Carte d'exemple pour la démo : les vrais produits, prix et allergènes d'O Snack Aix sont intégrés en 48 h à la mise en ligne.</p>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="kh">
+    <div><h2>📟 Espace Cuisine — Commandes reçues</h2><p class="sub" style="margin:0">Ce que voit votre équipe derrière le comptoir, en temps réel.</p></div>
+    <button class="btn s" style="padding:9px 14px;font-size:13px" onclick="resetDemo()">↺ Vider la démo</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sW" style="color:var(--ye)">0</b><span>En attente</span></div>
+    <div class="stat"><b id="sP" style="color:#ff9d68">0</b><span>En préparation</span></div>
+    <div class="stat"><b id="sR" style="color:#7ee3aa">0</b><span>Prêtes</span></div>
+  </div>
+  <div class="prod">🔔 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec une sonnerie.</div>
+  <div class="orders" id="orders"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour O Snack Aix</h2>
+  <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+  <div class="roi">
+    <div class="rc"><div class="i">💶</div><h3>0 % commission</h3><p>Sur un ticket de 20 €, les plateformes prélèvent souvent <b>25 à 30 %</b>. Ici, <b>100 % du panier</b> reste dans votre caisse. Pas d'abonnement mensuel.</p></div>
+    <div class="rc"><div class="i">📵</div><h3>Moins d'appels pendant le rush</h3><p>Plus besoin de prendre les commandes au téléphone en pleine coupe : elles arrivent <b>écrites, complètes et sans erreur</b> sur votre écran.</p></div>
+    <div class="rc"><div class="i">📈</div><h3>Panier moyen en hausse</h3><p>Boissons, desserts et menus mis en avant : le client ajoute en un clic. Et vous captez les commandes <b>du soir et du week-end</b>, même quand la ligne sonne occupé.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+    <div class="cc">
+      <p>🏪 <b>O Snack Aix</b></p>
+      <p>📍 Rue du Maréchal Joffre, 13627 Aix-en-Provence</p>
+      <p>📞 <a href="tel:+33767781017">+33 7 67 78 10 17</a></p>
+      <div class="ctas">
+        <a class="btn g" href="https://wa.me/33767781017?text=Bonjour%20O%20Snack%20Aix%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn s" href="tel:+33767781017">📞 Appeler</a>
+        <a class="btn s" href="https://www.google.com/maps/search/?api=1&query=O+Snack+Rue+du+Mar%C3%A9chal+Joffre+Aix-en-Provence" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+    <div class="cc">
+      <p><b>Vous êtes le gérant ?</b></p>
+      <p class="mut" style="font-size:14px">Cette démo peut devenir votre vrai site Click & Collect avec votre carte réelle, livré en 48 h — 240 €, sans commission ni abonnement.</p>
+      <div class="ctas"><a class="btn p" href="mailto:yliesmess@gmail.com?subject=O%20Snack%20Aix%20-%20Je%20veux%20mon%20Click%20%26%20Collect">✉️ Je suis intéressé</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> O Snack Aix · Aix-en-Provence — Aperçu de démonstration Click & Collect</footer>
+
+<button id="bar" onclick="openCart()"><span><span class="c" id="barN">0</span>Voir mon panier</span><span id="barT">0,00 €</span></button>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant O Snack Aix</span><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="msgs" id="msgs"><div class="m">Bonjour 👋 Une question avant de commander ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+
+<div class="sheet" id="cart" role="dialog" aria-label="Panier">
+  <div class="grab"></div>
+  <div class="sh"><h3>🛒 Mon panier</h3><button class="cl" onclick="closeAll()" aria-label="Fermer">×</button></div>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="cTot">0,00 €</span></div>
+  <form id="form" novalidate>
+    <label class="f">⏱️ Retrait</label>
+    <div class="opts">
+      <button type="button" class="opt on" data-m="asap"><b>⚡ Dès que possible</b>15-20 min</button>
+      <button type="button" class="opt" data-m="slot"><b>🕒 Horaire précis</b>Choisir un créneau</button>
+    </div>
+    <select id="slot" style="display:none;margin-top:8px" aria-label="Créneau"></select>
+    <label class="f" for="nm">Votre prénom / nom</label>
+    <input id="nm" autocomplete="name" placeholder="Ex : Sofiane">
+    <label class="f" for="tl">Téléphone</label>
+    <input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+    <label class="f" for="rq">Remarque (facultatif)</label>
+    <textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+    <div class="pay">💶 Paiement au comptoir lors du retrait (CB ou espèces) — aucun paiement en ligne.</div>
+    <div class="err" id="err"></div>
+    <button class="btn p" style="width:100%" type="submit" id="sub">Valider ma commande</button>
+  </form>
+</div>
+
+<div class="sheet" id="done" role="dialog" aria-label="Commande confirmée">
+  <div class="grab"></div>
+  <div class="sh"><h3>✅ Commande envoyée</h3><button class="cl" onclick="closeAll()" aria-label="Fermer">×</button></div>
+  <div class="ok"><div class="mut">Votre numéro de commande</div><div class="num" id="dNum"></div><div class="mut" id="dWhen"></div></div>
+  <div style="font-weight:800;margin-top:6px">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+  <div class="mgr">
+    <div class="hd"><span>🟢 WhatsApp · O Snack Aix</span><span id="dTime"></span></div>
+    <div class="bd"><div class="bub" id="dMsg"></div>
+      <button class="conf" id="dConf" onclick="confirmMgr()">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+      <p class="mut" style="margin-top:8px;color:#8aa">Le client reçoit aussitôt : « Votre commande est acceptée, prête dans 15 min ».</p>
+    </div>
+  </div>
+  <div class="ctas" style="margin-top:14px">
+    <a class="btn g" id="dWa" target="_blank" rel="noopener" style="flex:1">📲 Envoyer aussi au snack par WhatsApp</a>
+    <a class="btn s" href="#kitchen" onclick="closeAll()" style="flex:1">📟 Voir l’écran Cuisine</a>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const WA='33767781017';
+const MENU=[
+ {c:'🍔 Burgers',items:[
+  {id:'b1',n:'Cheese Burger',d:'Steak haché, cheddar, salade, tomate, sauce maison',p:7.5,e:'🍔'},
+  {id:'b2',n:'Double Cheese',d:'Double steak, double cheddar, oignons, cornichons',p:9.5,e:'🍔'},
+  {id:'b3',n:'Chicken Burger',d:'Filet de poulet croustillant, salade, sauce blanche',p:8,e:'🍗'}]},
+ {c:'🥙 Tacos & Kebab',items:[
+  {id:'t1',n:'Tacos 1 viande',d:'Viande au choix, frites, sauce fromagère',p:7,e:'🌯'},
+  {id:'t2',n:'Tacos 2 viandes',d:'2 viandes au choix, frites, sauce fromagère',p:9,e:'🌯'},
+  {id:'t3',n:'Kebab classique',d:'Pain maison, viande, crudités, sauce au choix',p:7,e:'🥙'}]},
+ {c:'🍕 Pizzas',items:[
+  {id:'p1',n:'Margherita',d:'Sauce tomate, mozzarella, origan, olives',p:9,e:'🍕'},
+  {id:'p2',n:'Reine',d:'Tomate, mozzarella, jambon, champignons',p:11,e:'🍕'},
+  {id:'p3',n:'4 Fromages',d:'Mozzarella, chèvre, emmental, gorgonzola',p:12,e:'🧀'}]},
+ {c:'🍟 Menus & Sides',items:[
+  {id:'m1',n:'Formule menu',d:'+ frites + boisson 33 cl avec votre sandwich',p:3,e:'🎁'},
+  {id:'m2',n:'Frites maison',d:'Portion généreuse, sel de Guérande',p:3,e:'🍟'},
+  {id:'m3',n:'Nuggets x6',d:'Poulet pané + sauce au choix',p:5,e:'🍗'}]},
+ {c:'🥤 Boissons & Desserts',items:[
+  {id:'d1',n:'Canette 33 cl',d:'Coca, Fanta, Ice Tea, Oasis…',p:2,e:'🥤'},
+  {id:'d2',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5,e:'💧'},
+  {id:'d3',n:'Tiramisu maison',d:'Le dessert qui fait revenir',p:3.5,e:'🍰'}]}
+];
+const ALL={};MENU.forEach(g=>g.items.forEach(i=>ALL[i.id]=i));
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart={},cat=0,mode='asap',lastId=null;
+const LS='osnackaix_orders',LN='osnackaix_next';
+let orders=[];try{orders=JSON.parse(localStorage.getItem(LS))||[]}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(orders))}catch(e){}};
+
+function renderCats(){
+ $('#cats').innerHTML=MENU.map((g,i)=>`<button class="${i===cat?'on':''}" onclick="setCat(${i})">${g.c}</button>`).join('');
+}
+function setCat(i){cat=i;renderCats();renderMenu()}
+function renderMenu(){
+ $('#menu').innerHTML=MENU[cat].items.map(i=>{
+  const q=cart[i.id]||0;
+  const ctl=q?`<div class="qty"><button onclick="chg('${i.id}',-1)" aria-label="Moins">−</button><span>${q}</span><button onclick="chg('${i.id}',1)" aria-label="Plus">+</button></div>`
+   :`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`;
+  return `<div class="item"><div class="emo">${i.e}</div><div class="t"><h3>${i.n}</h3><p>${i.d}</p><span class="pr">${eur(i.p)}</span></div>${ctl}</div>`;
+ }).join('');
+}
+function chg(id,d){
+ cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];
+ renderMenu();renderCart();
+ if(d>0&&navigator.vibrate)navigator.vibrate(15);
+}
+const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+ALL[id].p*q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function renderCart(){
+ const n=count(),t=total();
+ $('#barN').textContent=n;$('#barT').textContent=eur(t);
+ $('#bar').classList.toggle('show',n>0&&!$('#cart').classList.contains('on')&&!$('#done').classList.contains('on'));
+ $('#cTot').textContent=eur(t);
+ $('#lines').innerHTML=n?Object.entries(cart).map(([id,q])=>`<div class="line"><span>${ALL[id].e} ${ALL[id].n}<br><small class="mut">${eur(ALL[id].p)} / unité</small></span><span style="display:flex;align-items:center;gap:10px"><div class="qty"><button onclick="chg('${id}',-1)">−</button><span>${q}</span><button onclick="chg('${id}',1)">+</button></div><b style="min-width:62px;text-align:right">${eur(ALL[id].p*q)}</b></span></div>`).join('')
+  :'<div class="empty">Votre panier est vide 🍽️<br><a href="#carte" onclick="closeAll()" style="color:var(--or)">Voir la carte</a></div>';
+}
+function slots(){
+ const d=new Date();d.setMinutes(d.getMinutes()+30);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);
+ const o=[];for(let i=0;i<12;i++){const h=new Date(d.getTime()+i*15*60000);o.push(h.toTimeString().slice(0,5).replace(':','h'))}
+ $('#slot').innerHTML=o.map(s=>`<option>${s}</option>`).join('');
+}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;
+ $('#slot').style.display=mode==='slot'?'block':'none';if(mode==='slot')slots();
+});
+function openSheet(id){closeAll(true);$('#ov').classList.add('on');$(id).classList.add('on');renderCart()}
+function openCart(){openSheet('#cart')}
+function closeAll(keep){['#cart','#done'].forEach(s=>$(s).classList.remove('on'));if(keep!==true)$('#ov').classList.remove('on');renderCart()}
+const hm=d=>d.toTimeString().slice(0,5).replace(':','h');
+function msgFor(o){
+ return `🔔 NOUVELLE COMMANDE ${o.id}\n👤 ${o.name} — ${o.tel}\n⏱️ Retrait : ${o.when}\n\n${o.items.map(i=>`• ${i.q}× ${i.n} (${eur(i.p*i.q)})`).join('\n')}\n\n💶 Total : ${eur(o.total)} — à régler au comptoir${o.rq?`\n📝 ${o.rq}`:''}`;
+}
+$('#form').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#nm').value.trim(),tel=$('#tl').value.trim(),err=$('#err');
+ if(!count()){err.textContent='Ajoutez au moins un article à votre panier.';return}
+ if(name.length<2){err.textContent='Indiquez votre prénom pour l’appel au comptoir.';$('#nm').focus();return}
+ if(tel.replace(/\D/g,'').length<9){err.textContent='Numéro de téléphone invalide (pour vous prévenir quand c’est prêt).';$('#tl').focus();return}
+ err.textContent='';
+ let next=+localStorage.getItem(LN)||101;
+ const now=new Date();
+ const when=mode==='asap'?`Dès que possible (vers ${hm(new Date(now.getTime()+18*60000))})`:`à ${$('#slot').value}`;
+ const o={id:'#CMD-'+next,name,tel,rq:$('#rq').value.trim(),when,at:hm(now),st:'wait',
+  items:Object.entries(cart).map(([id,q])=>({n:ALL[id].n,p:ALL[id].p,q})),total:total()};
+ try{localStorage.setItem(LN,next+1)}catch(x){}
+ orders.unshift(o);save();lastId=o.id;
+ cart={};$('#form').reset();renderMenu();renderKitchen();
+ $('#dNum').textContent=o.id;$('#dWhen').textContent='Retrait '+when+' · '+eur(o.total)+' à régler au comptoir';
+ $('#dTime').textContent=o.at;
+ $('#dMsg').innerHTML=esc(msgFor(o))+`<small>${o.at} ✓✓</small>`;
+ $('#dConf').className='conf';$('#dConf').textContent='✅ Confirmer en 1 clic (prête dans 15 min)';
+ $('#dWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msgFor(o))}`;
+ openSheet('#done');toast('Commande '+o.id+' reçue en cuisine 📟');
+};
+function confirmMgr(){
+ const o=orders.find(x=>x.id===lastId);if(o&&o.st==='wait'){o.st='prep';save();renderKitchen()}
+ const b=$('#dConf');b.className='conf done';b.textContent='✔️ Confirmée — client prévenu : prête dans 15 min';
+}
+function setSt(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;save();renderKitchen();toast(st==='prep'?id+' acceptée · 15 min ⏱️':st==='ready'?id+' prête ! 🔥':id+' remise au client ✅')}
+function custWa(o){
+ let d=o.tel.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);
+ const t=o.st==='ready'?`Bonjour ${o.name}, votre commande ${o.id} est PRÊTE 🔥 Vous pouvez passer la récupérer chez O Snack Aix, Rue du Maréchal Joffre. Total : ${eur(o.total)} à régler au comptoir.`
+  :`Bonjour ${o.name}, O Snack Aix a bien reçu votre commande ${o.id} :\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\nTotal : ${eur(o.total)} — retrait ${o.when}. Merci !`;
+ return `https://wa.me/${d}?text=${encodeURIComponent(t)}`;
+}
+function renderKitchen(){
+ const live=orders.filter(o=>o.st!=='done');
+ const c={wait:0,prep:0,ready:0};live.forEach(o=>c[o.st]++);
+ $('#sW').textContent=c.wait;$('#sP').textContent=c.prep;$('#sR').textContent=c.ready;
+ const b=$('#kBadge');b.textContent=c.wait+c.prep;b.className='badge'+(c.wait+c.prep?'':' z');
+ const L={wait:'⏳ En attente',prep:'👨‍🍳 En préparation',ready:'✅ Prête'};
+ $('#orders').innerHTML=live.length?live.map(o=>`<div class="ord ${o.st}">
+  <div class="top"><span class="id">${o.id}</span><span class="st">${L[o.st]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)}<br>⏱️ Retrait ${esc(o.when)} · reçue à ${o.at}</div>
+  <ul>${o.items.map(i=>`<li><span><b>${i.q}×</b> ${esc(i.n)}</span><span>${eur(i.p*i.q)}</span></li>`).join('')}<li style="border-top:1px solid var(--line);margin-top:4px;padding-top:6px"><b>Total (au comptoir)</b><b style="color:var(--ye)">${eur(o.total)}</b></li></ul>
+  ${o.rq?`<div class="rm">📝 ${esc(o.rq)}</div>`:''}
+  <div class="acts">
+   <button class="a1" onclick="setSt('${o.id}','prep')" ${o.st!=='wait'?'disabled':''}>✅ Accepter 15 min</button>
+   <button class="a2" onclick="setSt('${o.id}','ready')" ${o.st==='ready'?'disabled':''}>🔥 Prête</button>
+   <a class="a3" href="${custWa(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a>
+   ${o.st==='ready'?`<button onclick="setSt('${o.id}','done')">📦 Remise</button>`:''}
+  </div></div>`).join('')
+  :'<div class="empty">Aucune commande pour l’instant.<br>👉 <a href="#carte" style="color:var(--or)">Passez une commande test</a> : elle apparaîtra ici instantanément.</div>';
+}
+function resetDemo(){if(!confirm('Vider toutes les commandes de démonstration ?'))return;orders=[];save();try{localStorage.removeItem(LN)}catch(e){}renderKitchen()}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+/* assistant */
+const FAQ=[
+ ['📍 Adresse & horaires ?',"Nous sommes Rue du Maréchal Joffre, 13627 Aix-en-Provence. Les horaires d'ouverture exacts seront affichés ici dès leur validation par le gérant — en attendant, un message WhatsApp au +33 7 67 78 10 17 suffit."],
+ ['🍕 Carte & allergènes ?',"Toute la carte est en ligne avec les prix. Pour une allergie (gluten, lait, fruits à coque…), indiquez-la dans la case « Remarque » de votre commande : l'équipe en tient compte en cuisine."],
+ ['⏱️ Délai de retrait ?',"En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir un horaire précis. Le paiement se fait au comptoir, CB ou espèces."],
+ ['💬 Parler au gérant',`Bien sûr ! <a href="https://wa.me/${WA}?text=Bonjour%20O%20Snack%20Aix%20!" target="_blank" rel="noopener" style="color:var(--ye);font-weight:700">Écrire sur WhatsApp →</a> ou <a href="tel:+33767781017" style="color:var(--ye);font-weight:700">appeler</a>.`]
+];
+$('#qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const m=$('#msgs');m.insertAdjacentHTML('beforeend',`<div class="m u">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+function toggleBot(){$('#bot').classList.toggle('on')}
+window.addEventListener('storage',e=>{if(e.key===LS){try{orders=JSON.parse(e.newValue)||[]}catch(x){}renderKitchen()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#bot').classList.remove('on')}});
+$('#yr').textContent=new Date().getFullYear();
+renderCats();renderMenu();renderCart();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/o-snack-aix-99ce';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
