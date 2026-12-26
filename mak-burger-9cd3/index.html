@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mak Burger — Click &amp; Collect Aix-en-Provence</title>
+<meta name="description" content="Mak Burger, Rue du Maréchal Joffre à Aix-en-Provence : commandez vos burgers en Click & Collect, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#14110f">
+<style>
+:root{--bg:#14110f;--bg2:#1d1916;--card:#241f1b;--line:#3a322b;--tx:#f6efe6;--mut:#b5a898;--y:#ffb627;--r:#e63c2f;--g:#2fbf71;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--y);border-color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#2a1f0a,#3a1712);border-bottom:1px solid #5a3a1a;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--y)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chip{background:#ffffff14;border-radius:99px;padding:2px 10px;font-size:12px}
+#promo .acts{display:flex;gap:10px;align-items:center}
+#promo .go{background:var(--y);color:#1a1200;font-weight:700;border-radius:99px;padding:4px 12px;font-size:12px;text-decoration:none}
+#promo .x{position:absolute;right:8px;top:8px;background:#ffffff1a;width:28px;height:28px;border-radius:50%;font-size:16px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:#14110fe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.5px;font-weight:900}
+.brand small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:-3px}
+.kbtn{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.badge{background:var(--r);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 6px}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 38px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14110f55,#14110f 92%)}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:#ffb62722;color:var(--y);border:1px solid #ffb62755;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--y)}
+.lead{color:var(--mut);max-width:560px;font-size:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-y{background:var(--y);color:#1a1200}
+.btn-o{border:1px solid var(--line);background:#ffffff0a}
+.btn-g{background:var(--g);color:#05200f}
+.pills{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mut)}
+.pills span{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+/* Menu */
+section{padding:34px 0}
+h2{font-size:clamp(24px,5.5vw,34px);font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.layout{display:grid;gap:22px}
+@media(min-width:920px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:80px}#mbar{display:none!important}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:14px;font-weight:700;white-space:nowrap}
+.cat.on{background:var(--y);color:#1a1200;border-color:var(--y)}
+.grid{display:grid;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;background:var(--bg2);display:grid;place-items:center;font-size:30px}
+.item h3{font-size:16px;font-weight:800}
+.item p{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:900;color:var(--y)}
+.add{background:var(--y);color:#1a1200;font-weight:800;border-radius:10px;padding:7px 12px;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);font-weight:900;font-size:16px}
+.qty b{min-width:18px;text-align:center}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* Cart */
+#cartBox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+#cartBox h3{font-size:18px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .n{flex:1}
+.empty{color:var(--mut);font-size:14px;padding:16px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:14px 0}
+.tot span:last-child{color:var(--y)}
+.f{display:grid;gap:10px}
+.f label{font-size:12px;color:var(--mut);font-weight:700;display:block;margin-bottom:4px}
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot button{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.slot button.on{border-color:var(--y);background:#ffb6271a;color:var(--y)}
+.pay{font-size:12px;color:var(--mut);background:var(--bg2);border-radius:10px;padding:8px 10px}
+.err{color:#ff7b6e;font-size:13px;min-height:1px}
+#mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--y);color:#1a1200;border-radius:16px;padding:14px 18px;font-weight:900;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 30px #0008}
+/* Confirmation & aperçu gérant */
+#done{display:none;margin-top:22px}
+.ok{background:linear-gradient(135deg,#123522,#0f241a);border:1px solid #2fbf7155;border-radius:20px;padding:18px;margin-bottom:14px}
+.ok h3{font-size:20px}
+.ok .num{font-size:28px;font-weight:900;color:var(--g)}
+.mgr{background:var(--bg2);border:1px dashed var(--y);border-radius:20px;padding:18px}
+.mgr h4{font-size:15px;color:var(--y);margin-bottom:12px}
+.wa{background:#0b141a;border-radius:16px;overflow:hidden;max-width:420px}
+.wa .top{background:#202c33;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+.wa .av{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:900;color:#06301a}
+.wa .msg{background:#005c4b;margin:12px;padding:10px 12px;border-radius:10px 10px 2px 10px;font-size:13.5px;white-space:pre-line;color:#e9edef}
+.wa .msg small{display:block;text-align:right;color:#a7c7bf;font-size:11px;margin-top:4px}
+.mail{margin-top:10px;font-size:12px;color:var(--mut);background:var(--card);border-radius:12px;padding:10px 12px;max-width:420px}
+.mgr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.confirmed{background:var(--g)!important;color:#05200f!important}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:720px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.roi b{font-size:30px;color:var(--y);display:block;font-weight:900}
+.roi h3{font-size:16px;margin:4px 0}
+.roi p{color:var(--mut);font-size:14px}
+.contact{display:grid;gap:12px}
+@media(min-width:720px){.contact{grid-template-columns:1.2fr 1fr}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.cbox p{margin:6px 0;color:var(--mut)}
+.cbox p b{color:var(--tx)}
+.photo{border-radius:var(--rad);overflow:hidden;min-height:200px;background:linear-gradient(135deg,#3a1712,#2a1f0a)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+/* Cuisine */
+#kitchen{position:fixed;inset:0;z-index:60;background:#0d0b0a;display:none;flex-direction:column}
+#kitchen.open{display:flex}
+.khead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px}
+.khead h3{font-size:18px}
+.kstats{display:flex;gap:8px;padding:12px 18px;flex-wrap:wrap;font-size:13px}
+.kstats span{background:var(--card);border-radius:99px;padding:5px 12px}
+.kinfo{margin:0 18px;font-size:12.5px;color:var(--y);background:#ffb62714;border:1px solid #ffb62740;border-radius:12px;padding:9px 12px}
+.klist{flex:1;overflow:auto;padding:14px 18px 30px;display:grid;gap:12px;align-content:start}
+@media(min-width:800px){.klist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--r);border-radius:14px;padding:14px;animation:pop .4s}
+.ord.prep{border-left-color:var(--y)}.ord.ready{border-left-color:var(--g);opacity:.85}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.ord .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .h b{font-size:18px}
+.st{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#e63c2f33;color:#ff8a7f}
+.prep .st{background:#ffb62733;color:var(--y)}.ready .st{background:#2fbf7133;color:#6fe3a4}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord li{padding:2px 0}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.ord .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--line);text-decoration:none}
+.ord .acts .a1{background:var(--y);color:#1a1200;border-color:var(--y)}
+.ord .acts .a2{background:var(--r);color:#fff;border-color:var(--r)}
+.ord .acts .a3{background:#25d366;color:#06301a;border-color:#25d366}
+.kempty{color:var(--mut);text-align:center;padding:40px 10px}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:84px;z-index:50}
+@media(min-width:920px){#bot{bottom:18px}}
+#botBtn{background:#2a2420;border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 24px #0007}
+#botPanel{display:none;position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #000a}
+#botPanel.open{display:block}
+.bh{background:var(--card);padding:12px 14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between}
+.bbody{max-height:300px;overflow:auto;padding:12px;display:grid;gap:8px;font-size:13.5px}
+.bm{background:var(--card);border-radius:12px 12px 12px 2px;padding:9px 11px}
+.bm.u{background:#ffb62722;justify-self:end;border-radius:12px 12px 2px 12px}
+.bq{display:grid;gap:6px;padding:0 12px 12px}
+.bq button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;font-size:13px}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--g);color:#05200f;font-weight:800;padding:10px 16px;border-radius:12px;z-index:80;font-size:14px;animation:pop .3s}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Mak Burger</b></span>
+  <span class="chips"><span class="chip">0 % commission UberEats/Deliveroo</span><span class="chip">Carte + panier mobile en 30 s</span><span class="chip">Commandes en direct cuisine / WhatsApp</span></span>
+  <span class="acts"><a class="go" href="#carte">Tester la carte ↓</a><a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Mak%20Burger">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffb627"/><path d="M14 28c0-9 8-14 18-14s18 5 18 14z" fill="#e63c2f"/><circle cx="24" cy="21" r="1.4" fill="#ffd98a"/><circle cx="32" cy="18" r="1.4" fill="#ffd98a"/><circle cx="40" cy="21" r="1.4" fill="#ffd98a"/><rect x="12" y="31" width="40" height="5" rx="2.5" fill="#2fbf71"/><rect x="13" y="37" width="38" height="6" rx="3" fill="#4a2a17"/><path d="M14 45h36c0 4-3 6-7 6H21c-4 0-7-2-7-6z" fill="#e63c2f"/><text x="32" y="30" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#fff">MAK</text></svg>
+    <span><strong>MAK BURGER</strong><small>Aix-en-Provence · Click &amp; Collect</small></span>
+  </a>
+  <button class="kbtn" onclick="openK()">📟 <span class="hide-s">Écran Cuisine</span> <span class="badge" id="kCount">0</span></button>
+</div></header>
+
+<div class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍔 Rue du Maréchal Joffre · Aix-en-Provence</span>
+    <h1>Ton burger prêt<br>en <em>15-20 min</em>.<br>Zéro attente.</h1>
+    <p class="lead">Commande en ligne chez Mak Burger, passe le récupérer au comptoir et paie sur place. Sans appli, sans frais, sans attendre au téléphone.</p>
+    <div class="ctas">
+      <a class="btn btn-y" href="#carte">🛒 Commander à emporter</a>
+      <a class="btn btn-o" href="tel:+33672808786">📞 06 72 80 87 86</a>
+    </div>
+    <div class="pills"><span>✅ Paiement au comptoir</span><span>⏱️ Retrait express</span><span>📲 Confirmation WhatsApp</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Choisis, ajoute, valide : ta commande arrive directement en cuisine.</p>
+  <div class="layout">
+    <div>
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="menu"></div>
+      <p class="note">ℹ️ Carte de démonstration (produits et prix indicatifs) — remplacée par votre vraie carte, vos photos et vos prix à la mise en ligne.</p>
+    </div>
+    <aside id="cartBox">
+      <h3>🛒 Ta commande <span id="cartN" style="color:var(--mut);font-size:14px"></span></h3>
+      <div id="cartList"></div>
+      <div class="tot"><span>Total</span><span id="cartTot">0,00 €</span></div>
+      <form class="f" id="form" novalidate>
+        <div><label>Retrait</label>
+          <div class="slot"><button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" data-s="time">🕒 Heure précise<br><small>choisir</small></button></div>
+        </div>
+        <select id="time" style="display:none" aria-label="Heure de retrait"></select>
+        <div><label for="nm">Prénom / Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Sofiane"></div>
+        <div><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="rq">Remarque (optionnel)</label><textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part, allergie…"></textarea></div>
+        <div class="pay">💳 Paiement au comptoir lors du retrait (CB / espèces)</div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-y" type="submit" style="width:100%">Valider ma commande</button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="done">
+    <div class="ok"><h3>✅ Commande envoyée en cuisine !</h3><div class="num" id="dNum"></div><p id="dTxt" style="color:#bfe9d1;font-size:14px"></p></div>
+    <div class="mgr">
+      <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+      <div class="wa"><div class="top"><div class="av">MB</div><div><b>Mak Burger · Commandes</b><br><small style="color:#8696a0">nouvelle commande en ligne</small></div></div><div class="msg" id="waMsg"></div></div>
+      <div class="mail">📧 + copie Email &amp; affichage sur la tablette cuisine — <b id="mailSub"></b></div>
+      <div class="acts">
+        <button class="btn btn-g" id="confBtn">✅ Confirmer en 1 clic</button>
+        <button class="btn btn-o" onclick="openK()">📟 Voir l'écran Cuisine</button>
+        <a class="btn btn-o" id="waReal" target="_blank" rel="noopener">📲 Tester sur le WhatsApp de Mak Burger</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Mak Burger</h2>
+  <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+  <div class="roi">
+    <div><b>0 %</b><h3>de commission</h3><p>UberEats/Deliveroo prennent 25-30 % par commande. Ici, chaque euro reste chez vous. Zéro abonnement plateforme.</p></div>
+    <div><b>−70 %</b><h3>d'appels pendant le rush</h3><p>Les clients commandent seuls, même le soir et le week-end. Vous restez au grill, pas au téléphone.</p></div>
+    <div><b>+15 %</b><h3>de panier moyen</h3><p>Menus, suppléments et boissons proposés au bon moment : le client ajoute naturellement plus.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+    <div class="cbox">
+      <p><b>📍 Adresse :</b> Rue du Maréchal Joffre, 13627 Aix-en-Provence</p>
+      <p><b>📞 Téléphone / WhatsApp :</b> <a href="tel:+33672808786">+33 6 72 80 87 86</a></p>
+      <p><b>🕒 Horaires :</b> affichés ici à la mise en ligne</p>
+      <div class="ctas" style="margin-bottom:0">
+        <a class="btn btn-g" href="https://wa.me/33672808786?text=Bonjour%20Mak%20Burger%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-o" href="tel:+33672808786">📞 Appeler</a>
+        <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Mak+Burger+Rue+du+Mar%C3%A9chal+Joffre+Aix-en-Provence" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+    <div class="photo"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=70" alt="Burger Mak Burger" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© Mak Burger · Aix-en-Provence — Aperçu de démonstration · <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a></div></footer>
+
+<button id="mbar" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})"><span id="mbN">0 article</span><span>Voir le panier · <span id="mbT">0,00 €</span></span></button>
+
+<div id="kitchen" role="dialog" aria-label="Écran cuisine">
+  <div class="khead"><h3>📟 Espace Cuisine — Commandes reçues</h3><button class="kbtn" onclick="closeK()">✕ Fermer</button></div>
+  <div class="kstats" id="kStats"></div>
+  <div class="kinfo">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine, avec sonnerie.</div>
+  <div class="klist" id="kList"></div>
+  <div style="padding:0 18px 18px"><button class="kbtn" onclick="if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}">🗑️ Réinitialiser la démo</button></div>
+</div>
+
+<div id="bot">
+  <div id="botPanel">
+    <div class="bh">💬 Assistant Mak Burger <button onclick="toggleBot()" aria-label="Fermer">✕</button></div>
+    <div class="bbody" id="bBody"><div class="bm">Salut 👋 Je réponds 24/7. Une question ?</div></div>
+    <div class="bq" id="bQ"></div>
+  </div>
+  <button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+</div>
+
+<script>
+const MENU=[
+ {c:"Burgers",i:"🍔",n:"Mak Classic",d:"Steak 150 g, cheddar, salade, tomate, oignons, sauce maison",p:8.5},
+ {c:"Burgers",i:"🧀",n:"Double Cheese",d:"2 steaks, double cheddar fondu, cornichons, ketchup-moutarde",p:10.9},
+ {c:"Burgers",i:"🔥",n:"Mak Spicy",d:"Steak, pepper jack, jalapeños, oignons frits, sauce piquante",p:10.5},
+ {c:"Burgers",i:"🐔",n:"Chicken Crispy",d:"Filet de poulet pané, cheddar, salade, sauce blanche",p:9.5},
+ {c:"Menus",i:"🍟",n:"Menu Classic",d:"Mak Classic + frites + boisson 33 cl",p:11.9},
+ {c:"Menus",i:"⭐",n:"Menu Double Cheese",d:"Double Cheese + frites + boisson 33 cl",p:13.9},
+ {c:"Menus",i:"🧒",n:"Menu Kids",d:"Cheeseburger + petites frites + jus + surprise",p:7.5},
+ {c:"Sides",i:"🍟",n:"Frites maison",d:"Portion généreuse, sel de Guérande",p:3.5},
+ {c:"Sides",i:"🍗",n:"Tenders x5",d:"Poulet croustillant + sauce au choix",p:6},
+ {c:"Sides",i:"🧅",n:"Onion rings x6",d:"Panure dorée, sauce barbecue",p:4},
+ {c:"Boissons",i:"🥤",n:"Soda 33 cl",d:"Coca, Coca zéro, Fanta, Ice Tea",p:2},
+ {c:"Boissons",i:"💧",n:"Eau 50 cl",d:"Plate ou gazeuse",p:1.5},
+ {c:"Desserts",i:"🍫",n:"Cookie fondant",d:"Chocolat, servi tiède",p:2.5},
+ {c:"Desserts",i:"🍦",n:"Milkshake",d:"Vanille, chocolat ou fraise",p:4.5}
+];
+const MB_WA="33672808786";
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat="Tout",slot="asap",orders=[];
+try{orders=JSON.parse(localStorage.getItem("mak_orders")||"[]")}catch(e){orders=[]}
+const save=()=>localStorage.setItem("mak_orders",JSON.stringify(orders));
+
+function renderCats(){
+  const cs=["Tout",...new Set(MENU.map(m=>m.c))];
+  $("#cats").innerHTML=cs.map(c=>`<button class="cat ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+$("#cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;renderCats();renderMenu()};
+
+function renderMenu(){
+  $("#menu").innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat==="Tout"||o.m.c===cat).map(({m,i})=>{
+    const q=cart[i]||0;
+    return `<div class="item"><div class="ico">${m.i}</div><div style="flex:1"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${eur(m.p)}</span>${q?`<span class="qty"><button data-a="-" data-i="${i}" aria-label="Retirer">−</button><b>${q}</b><button data-a="+" data-i="${i}" aria-label="Ajouter">+</button></span>`:`<button class="add" data-a="+" data-i="${i}">+ Ajouter</button>`}</div></div></div>`;
+  }).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const i=+b.dataset.i;cart[i]=(cart[i]||0)+(b.dataset.a==="+"?1:-1);
+  if(cart[i]<=0)delete cart[i];
+  renderMenu();renderCart();
+});
+const total=()=>Object.entries(cart).reduce((s,[i,q])=>s+MENU[i].p*q,0);
+const count=()=>Object.values(cart).reduce((s,q)=>s+q,0);
+function renderCart(){
+  const ks=Object.keys(cart);
+  $("#cartList").innerHTML=ks.length?ks.map(i=>`<div class="cl"><span class="n">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p*cart[i])}</small></span><span class="qty"><button data-a="-" data-i="${i}">−</button><b>${cart[i]}</b><button data-a="+" data-i="${i}">+</button></span></div>`).join(""):`<div class="empty">Ton panier est vide.<br>Ajoute un burger 🍔</div>`;
+  const n=count(),t=total();
+  $("#cartTot").textContent=eur(t);
+  $("#cartN").textContent=n?n+" article"+(n>1?"s":""):"";
+  $("#mbN").textContent=n+" article"+(n>1?"s":"");$("#mbT").textContent=eur(t);
+  $("#mbar").style.display=n?"flex":"none";
+}
+
+function fillTimes(){
+  const d=new Date();d.setMinutes(d.getMinutes()+30);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);
+  let h="";for(let k=0;k<12;k++){const t=new Date(d.getTime()+k*9e5);const s=t.toTimeString().slice(0,5).replace(":","h");h+=`<option>${s}</option>`}
+  $("#time").innerHTML=h;
+}
+document.querySelectorAll(".slot button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".slot button").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;
+  $("#time").style.display=slot==="time"?"block":"none";if(slot==="time")fillTimes();
+});
+
+function pickupLabel(){
+  if(slot==="time")return $("#time").value;
+  const t=new Date(Date.now()+18*6e4);return "Dès que possible (~"+t.toTimeString().slice(0,5).replace(":","h")+")";
+}
+function recap(o){
+  return `🍔 NOUVELLE COMMANDE ${o.id}\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join("\n")}\n💶 Total : ${eur(o.total)} (à payer au comptoir)\n⏱️ Retrait : ${o.pickup}\n👤 ${o.name} · ${o.phone}${o.note?`\n📝 ${o.note}`:""}`;
+}
+$("#form").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("#nm").value.trim(),phone=$("#ph").value.trim(),err=$("#err");
+  if(!count()){err.textContent="Ajoute au moins un article à ta commande.";return}
+  if(name.length<2){err.textContent="Indique ton prénom pour le retrait.";$("#nm").focus();return}
+  if(phone.replace(/\D/g,"").length<9){err.textContent="Numéro de téléphone invalide.";$("#ph").focus();return}
+  err.textContent="";
+  const last=orders.reduce((m,o)=>Math.max(m,+o.id.split("-")[1]),100);
+  const o={id:"#CMD-"+(last+1),items:Object.entries(cart).map(([i,q])=>({n:MENU[i].n,q})),total:total(),pickup:pickupLabel(),name,phone,note:$("#rq").value.trim(),status:"wait",at:Date.now()};
+  orders.unshift(o);save();renderK();
+  $("#dNum").textContent=o.id;
+  $("#dTxt").textContent=`Merci ${name} ! Retrait : ${o.pickup} · ${eur(o.total)} à régler au comptoir, Rue du Maréchal Joffre.`;
+  $("#waMsg").innerHTML=esc(recap(o))+`<small>${new Date().toTimeString().slice(0,5)} ✓✓</small>`;
+  $("#mailSub").textContent=`« Nouvelle commande ${o.id} — ${eur(o.total)} »`;
+  $("#waReal").href=`https://wa.me/${MB_WA}?text=${encodeURIComponent(recap(o))}`;
+  const cb=$("#confBtn");cb.textContent="✅ Confirmer en 1 clic";cb.classList.remove("confirmed");cb.disabled=false;cb.dataset.id=o.id;
+  $("#done").style.display="block";
+  cart={};renderMenu();renderCart();$("#rq").value="";
+  toast("🔔 Commande "+o.id+" reçue en cuisine");
+  setTimeout(()=>$("#done").scrollIntoView({behavior:"smooth",block:"start"}),80);
+};
+$("#confBtn").onclick=function(){
+  const o=orders.find(x=>x.id===this.dataset.id);if(o&&o.status==="wait"){o.status="prep";save();renderK()}
+  this.textContent="✔️ Confirmée — client prévenu : prête dans 15 min";this.classList.add("confirmed");this.disabled=true;
+};
+
+function waClient(o){
+  let p=o.phone.replace(/\D/g,"");if(p.startsWith("0"))p="33"+p.slice(1);
+  const st=o.status==="ready"?"est PRÊTE 🔥 Tu peux venir la récupérer !":"est acceptée ✅ Elle sera prête dans 15 min.";
+  return `https://wa.me/${p}?text=${encodeURIComponent(`Bonjour ${o.name}, ta commande ${o.id} chez Mak Burger ${st}\n${o.items.map(x=>`${x.q}× ${x.n}`).join(", ")}\nTotal : ${eur(o.total)} à régler au comptoir.\n📍 Rue du Maréchal Joffre, Aix-en-Provence`)}`;
+}
+const ST={wait:"🔴 En attente",prep:"🟡 En préparation",ready:"🟢 Prête"};
+function renderK(){
+  const w=orders.filter(o=>o.status==="wait").length,p=orders.filter(o=>o.status==="prep").length,r=orders.filter(o=>o.status==="ready").length;
+  $("#kCount").textContent=w+p;
+  $("#kStats").innerHTML=`<span>🔴 En attente : <b>${w}</b></span><span>🟡 En préparation : <b>${p}</b></span><span>🟢 Prêtes : <b>${r}</b></span><span>💶 CA du jour : <b>${eur(orders.reduce((s,o)=>s+o.total,0))}</b></span>`;
+  $("#kList").innerHTML=orders.length?orders.map((o,k)=>`<div class="ord ${o.status}"><div class="h"><b>${o.id}</b><span class="st">${ST[o.status]}</span></div><div class="meta">⏱️ Retrait : <b style="color:var(--tx)">${esc(o.pickup)}</b> · reçue à ${new Date(o.at).toTimeString().slice(0,5)}</div><ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join("")}</ul>${o.note?`<div class="meta">📝 ${esc(o.note)}</div>`:""}<div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)} · <b style="color:var(--y)">${eur(o.total)}</b> au comptoir</div><div class="acts">${o.status==="wait"?`<button class="a1" data-k="${k}" data-s="prep">✅ Accepter 15 min</button>`:""}${o.status!=="ready"?`<button class="a2" data-k="${k}" data-s="ready">🔥 Prête</button>`:""}<a class="a3" href="${waClient(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join(""):`<div class="kempty">Aucune commande pour l'instant.<br>Passe une commande test depuis la carte : elle s'affichera ici en direct 🍔</div>`;
+}
+$("#kList").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;orders[+b.dataset.k].status=b.dataset.s;save();renderK();toast(b.dataset.s==="ready"?"🔥 Commande prête !":"✅ Commande acceptée — 15 min")};
+function openK(){renderK();$("#kitchen").classList.add("open");document.body.style.overflow="hidden"}
+function closeK(){$("#kitchen").classList.remove("open");document.body.style.overflow=""}
+window.addEventListener("storage",e=>{if(e.key==="mak_orders"){try{orders=JSON.parse(e.newValue||"[]")}catch(x){}renderK()}});
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+
+const FAQ=[
+ ["📍 Adresse & horaires ?","Mak Burger se trouve Rue du Maréchal Joffre, 13627 Aix-en-Provence. Les horaires d'ouverture seront affichés ici ; en attendant, appelez le 06 72 80 87 86."],
+ ["🥜 Carte & allergènes ?","Toute la carte est juste au-dessus ↑. Pour une allergie, indiquez-la dans « Remarque » au moment de commander : l'équipe la voit directement en cuisine."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir au retrait."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Écrivez directement sur WhatsApp : <a href='https://wa.me/33672808786' target='_blank' rel='noopener' style='color:var(--y)'>ouvrir WhatsApp →</a> ou appelez le <a href='tel:+33672808786' style='color:var(--y)'>06 72 80 87 86</a>."]
+];
+$("#bQ").innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join("");
+$("#bQ").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const f=FAQ[b.dataset.q],bb=$("#bBody");
+  bb.insertAdjacentHTML("beforeend",`<div class="bm u">${f[0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="bm">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight};
+function toggleBot(){$("#botPanel").classList.toggle("open")}
+
+if(innerWidth<420)document.querySelector(".hide-s").textContent="Cuisine";
+renderCats();renderMenu();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/mak-burger-9cd3';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
