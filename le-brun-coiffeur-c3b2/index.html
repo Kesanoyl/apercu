@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le brun coiffeur — Coiffeur & Barbier Paris 13e | Réservation en ligne</title>
+<meta name="description" content="Le brun coiffeur, 22 Rue Le Brun 75013 Paris. Coupe homme, femme, barbe. Réservez votre rendez-vous en ligne 24h/24.">
+<style>
+:root{--bg:#14110f;--card:#1e1a17;--line:#2f2924;--gold:#c9a36a;--gold2:#e4c99a;--txt:#f3ede6;--mut:#a89d91;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:var(--gold);color:#1a140e}.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn-wa{background:var(--ok);color:#06280f}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2a2017,#3a2b1c);border-bottom:1px solid var(--gold);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold2)}
+#promo .bn{display:inline-block;margin:6px 6px 0;padding:5px 12px;border-radius:999px;background:var(--gold);color:#1a140e;font-weight:700;text-decoration:none;font-size:12px}
+#promo .rep{color:var(--mut);font-size:12px}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-size:19px;line-height:1}.logo .n small{display:block;font-family:system-ui;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:3px}
+header .btn{padding:9px 16px;font-size:13px}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:60px 0 44px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg))}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-block;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:1px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin-bottom:12px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#d8cfc5;max-width:540px;margin-bottom:22px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{font-size:12.5px;background:rgba(0,0,0,.45);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+section{padding:58px 0}
+.sec-t{text-align:center;margin-bottom:28px}.sec-t h2{font-size:clamp(26px,5vw,36px)}.sec-t p{color:var(--mut);margin-top:6px}
+/* booking */
+.book{display:grid;gap:20px}
+@media(min-width:900px){.book{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps div.on{background:var(--gold)}
+.st-l{font-size:12px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.step h3{font-size:22px;margin-bottom:14px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#191512;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--txt);cursor:pointer;font-size:15px}
+.svc button small{display:block;color:var(--mut);font-size:12.5px}
+.svc button b{color:var(--gold2);font-size:16px;white-space:nowrap;margin-left:10px}
+.svc button.sel,.days button.sel,.slots button.sel{border-color:var(--gold);background:#2a2118}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days button{min-width:62px;background:#191512;border:1px solid var(--line);border-radius:12px;padding:10px 6px;color:var(--txt);cursor:pointer;text-align:center}
+.days button small{display:block;font-size:11px;color:var(--mut);text-transform:capitalize}.days button b{font-size:19px}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.slots button{background:#191512;border:1px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);cursor:pointer;font-size:14px}
+.slots button:disabled{text-decoration:line-through;opacity:.3;cursor:not-allowed}
+.form{display:grid;gap:10px}
+.form input,.form textarea{width:100%;background:#191512;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--txt);font-size:16px;font-family:inherit}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--gold)}
+.recap{background:#191512;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.err{color:#ff8a7a;font-size:13px;min-height:18px}
+.done{text-align:center;padding:14px 0}.done .ic{font-size:46px}
+/* gérant */
+.mgr h3{font-size:19px;margin-bottom:4px}.mgr .sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;border:6px solid #262220;max-width:380px;margin:0 auto}
+.wa-h{display:flex;align-items:center;gap:8px;color:#e9edef;font-size:13px;border-bottom:1px solid #1f2c33;padding-bottom:9px;margin-bottom:10px}
+.wa-h i{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;color:#1a140e;font-weight:800;font-size:12px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line;animation:pop .35s}
+.bub.rem{background:#202c33}
+.bub .t{display:block;text-align:right;font-size:10.5px;color:#9fb3ae;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:30px 8px}
+.cbtn{width:100%;margin-top:6px}
+.cbtn.ok{background:var(--ok);color:#06280f}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+/* services gallery */
+.gal{display:grid;gap:14px}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3;background:#2a2118}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Georgia,serif;font-size:18px}
+/* roi */
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .e{font-size:28px}.card h3{font-size:19px;margin:8px 0 6px;color:var(--gold2)}.card p{color:var(--mut);font-size:14.5px}
+/* contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact .panel p{margin-bottom:8px}
+.contact iframe{width:100%;height:100%;min-height:240px;border:0;border-radius:var(--r);filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;text-align:center;color:var(--mut);font-size:13px}
+/* bot */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--gold);color:#1a140e;border:0;border-radius:999px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;font-size:14px}
+#bot{position:fixed;right:14px;bottom:70px;z-index:50;width:min(340px,calc(100vw - 28px));background:var(--card);border:1px solid var(--gold);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;flex-direction:column;max-height:70vh}
+#bot.open{display:flex}
+#bot .bh{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:700}
+#bot .bh button{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+#bot .bm{padding:12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;font-size:14px}
+#bot .m{background:#191512;border-radius:12px;padding:9px 11px;max-width:92%}
+#bot .m.u{align-self:flex-end;background:#3a2b1c}
+#bot .q{padding:10px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+#bot .q button{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu personnalisé conçu pour Le brun coiffeur</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant<br>
+  <a class="bn" href="#rdv">Tester la prise de RDV ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Le%20brun%20coiffeur">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Le brun coiffeur">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c9a36a" stroke-width="2"/>
+      <circle cx="32" cy="32" r="25" fill="#1e1a17" stroke="#c9a36a" stroke-width=".8" stroke-dasharray="2 3"/>
+      <text x="32" y="39" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" fill="#e4c99a">LB</text>
+      <g stroke="#c9a36a" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <circle cx="25" cy="50" r="2.6"/><circle cx="39" cy="50" r="2.6"/><path d="M27 48 L36 41 M37 48 L28 41"/>
+      </g>
+      <path d="M22 16 h20" stroke="#c9a36a" stroke-width="1.4"/><path d="M24 13 v3 M28 13 v3 M32 13 v3 M36 13 v3 M40 13 v3" stroke="#c9a36a" stroke-width="1"/>
+    </svg>
+    <span class="n">Le brun<small>Coiffeur · Paris 13e</small></span>
+  </a>
+  <a class="btn btn-gold" href="#rdv">Prendre RDV</a>
+</div></header>
+
+<section class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="Salon de coiffure" onerror="this.style.display='none'">
+  <div class="wrap">
+    <span class="tag">COIFFEUR & BARBIER · 22 RUE LE BRUN</span>
+    <h1>Votre coupe à Paris 13e,<br><em>réservée en 30 secondes.</em></h1>
+    <p>Coupe, barbe, couleur : choisissez votre prestation et votre créneau en ligne, à toute heure — même quand le salon est fermé.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#rdv">📅 Réserver mon créneau</a>
+      <a class="btn btn-wa" href="https://wa.me/33758598312?text=Bonjour%20Le%20brun%20coiffeur%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="pills"><span>⏰ Réservation 24h/24</span><span>✅ Confirmation immédiate</span><span>🔔 Rappel la veille</span><span>📍 Métro Les Gobelins</span></div>
+  </div>
+</section>
+
+<section id="rdv"><div class="wrap">
+  <div class="sec-t"><h2>Prendre rendez-vous</h2><p>4 étapes, sans appel, sans création de compte.</p></div>
+  <div class="book">
+    <div class="panel">
+      <div class="steps"><div></div><div></div><div></div><div></div></div>
+      <div class="step" data-s="1">
+        <div class="st-l">Étape 1/4</div><h3>Choisissez votre prestation</h3>
+        <div class="svc" id="svc"></div>
+        <p class="note">Tarifs et durées indicatifs pour la démo — ajustés avec vos vrais prix à la livraison.</p>
+      </div>
+      <div class="step" data-s="2" hidden>
+        <div class="st-l">Étape 2/4</div><h3>Date & créneau</h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <div class="step" data-s="3" hidden>
+        <div class="st-l">Étape 3/4</div><h3>Vos coordonnées</h3>
+        <div class="recap" id="recap"></div>
+        <div class="form">
+          <input id="fn" placeholder="Prénom et nom *" autocomplete="name">
+          <input id="ft" type="tel" placeholder="Téléphone mobile * (pour le rappel)" autocomplete="tel">
+          <textarea id="fm" rows="2" placeholder="Précision (facultatif) : longueur, dégradé, etc."></textarea>
+          <div class="err" id="err"></div>
+        </div>
+      </div>
+      <div class="step" data-s="4" hidden>
+        <div class="done"><div class="ic">✅</div><h3>Demande envoyée !</h3>
+        <p style="color:var(--mut);margin:8px 0 14px" id="doneTxt"></p>
+        <p style="font-size:13px;color:var(--gold2)">👉 Regardez à droite (ou juste en dessous sur mobile) : c’est ce que le salon reçoit.</p>
+        <button class="btn btn-ghost" style="margin-top:16px" onclick="reset()">Faire un autre test</button></div>
+      </div>
+      <div class="nav" id="nav">
+        <button class="btn btn-ghost" id="prev" onclick="go(-1)">← Retour</button>
+        <button class="btn btn-gold" id="next" onclick="go(1)">Continuer →</button>
+      </div>
+    </div>
+
+    <div class="panel mgr" id="mgr">
+      <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Sur votre WhatsApp au +33 7 58 59 83 12 — fiche complète, rappel client automatique la veille.</p>
+      <div class="phone">
+        <div class="wa-h"><i>LB</i><div><b>Réservations Le brun</b><br><span style="color:#8696a0;font-size:11px">notifications automatiques</span></div></div>
+        <div id="feed"><div class="empty">Testez la prise de RDV à gauche :<br>la notification apparaîtra ici en direct.</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sec-t"><h2>Le salon</h2><p>Coupe homme, femme & enfant, taille de barbe — au cœur du 13e.</p></div>
+  <div class="gal">
+    <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=70" alt="Coupe homme" loading="lazy" onerror="this.style.display='none'"><figcaption>Coupe & dégradé</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=70" alt="Taille de barbe" loading="lazy" onerror="this.style.display='none'"><figcaption>Barbe soignée</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70" alt="Coiffure femme" loading="lazy" onerror="this.style.display='none'"><figcaption>Coupe & couleur</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-t"><h2>Ce que ça change concrètement pour Le brun coiffeur</h2></div>
+  <div class="cards">
+    <div class="card"><div class="e">⏱️</div><h3>Moins de téléphone pendant les coupes</h3><p>Les clients réservent seuls : plus besoin de lâcher la tondeuse pour décrocher. Vous recevez une fiche claire (prestation, heure, téléphone).</p></div>
+    <div class="card"><div class="e">🌙</div><h3>Les clients du soir et du week-end captés</h3><p>Ceux qui cherchent « coiffeur Paris 13 » sur Google à 22h réservent directement chez vous, au lieu d’aller chez le concurrent qui a un site.</p></div>
+    <div class="card"><div class="e">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prélève sur chaque RDV. Site + réservation livré en 48h pour 190 €, et le rappel J-1 réduit les lapins.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <div class="sec-t"><h2>Nous trouver</h2></div>
+  <div class="contact">
+    <div class="panel">
+      <h3 style="font-size:22px;margin-bottom:10px">Le brun coiffeur</h3>
+      <p>📍 22 Rue Le Brun, 75013 Paris</p>
+      <p>📞 <a href="tel:+33758598312">+33 7 58 59 83 12</a></p>
+      <p style="color:var(--mut);font-size:13px">Horaires : à compléter avec le gérant.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-wa" href="https://wa.me/33758598312?text=Bonjour%20Le%20brun%20coiffeur%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+33758598312">📞 Appeler</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=22+Rue+Le+Brun+75013+Paris" target="_blank" rel="noopener">🧭 Itinéraire</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=2.3500%2C48.8340%2C2.3600%2C48.8390&layer=mapnik&marker=48.8365%2C2.3550"></iframe>
+  </div>
+</div></section>
+
+<footer>© Le brun coiffeur · 22 Rue Le Brun, 75013 Paris · Démo réalisée pour Le brun coiffeur — <a href="mailto:yliesmess@gmail.com">contact</a></footer>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+  <div class="bh">💬 Assistant Le brun <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bm" id="bm"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="q" id="bq"></div>
+</div>
+
+<script>
+const S=[
+ {n:"Coupe homme",d:30,p:20,i:"✂️"},
+ {n:"Coupe + barbe",d:45,p:28,i:"🧔"},
+ {n:"Taille de barbe",d:20,p:12,i:"🪒"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:15,i:"👦"},
+ {n:"Coupe femme + brushing",d:60,p:40,i:"💇‍♀️"},
+ {n:"Couleur",d:90,p:55,i:"🎨"}
+];
+const B={svc:null,day:null,slot:null},$=id=>document.getElementById(id);
+let step=1;
+$("svc").innerHTML=S.map((s,i)=>`<button data-i="${i}"><span>${s.i} ${s.n}<small>${s.d} min</small></span><b>${s.p} €</b></button>`).join("");
+$("svc").onclick=e=>{const b=e.target.closest("button");if(!b)return;B.svc=S[b.dataset.i];[...$("svc").children].forEach(x=>x.classList.toggle("sel",x===b));setTimeout(()=>go(1),180)};
+const days=[],now=new Date();
+for(let k=0;k<14;k++){const d=new Date(now);d.setDate(now.getDate()+k);days.push(d)}
+$("days").innerHTML=days.map((d,i)=>`<button data-i="${i}" ${d.getDay()===0?"disabled title='Fermé'":""}><small>${k0(d,i)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR",{month:"short"})}</small></button>`).join("");
+function k0(d,i){return i===0?"Auj.":i===1?"Demain":d.toLocaleDateString("fr-FR",{weekday:"short"})}
+$("days").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;B.day=days[b.dataset.i];B.slot=null;[...$("days").children].forEach(x=>x.classList.toggle("sel",x===b));renderSlots();upd()};
+function renderSlots(){
+  const d=B.day,seed=d.getDate()*7+d.getMonth();let h="";
+  for(let m=9*60+30;m<=19*60;m+=30){
+    const t=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+    const past=d.toDateString()===now.toDateString()&&m<=now.getHours()*60+now.getMinutes()+30;
+    const busy=((m/30+seed)*13)%5===0;
+    h+=`<button ${past||busy?"disabled":""}>${t}</button>`;
+  }
+  $("slots").innerHTML=h;
+}
+$("slots").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;B.slot=b.textContent;[...$("slots").children].forEach(x=>x.classList.toggle("sel",x===b));upd();setTimeout(()=>go(1),180)};
+const fd=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function upd(){
+  document.querySelectorAll(".step").forEach(s=>s.hidden=+s.dataset.s!==step);
+  document.querySelectorAll(".steps div").forEach((x,i)=>x.classList.toggle("on",i<step));
+  $("prev").style.visibility=step>1&&step<4?"visible":"hidden";
+  $("nav").style.display=step===4?"none":"flex";
+  const n=$("next");n.textContent=step===3?"Confirmer le RDV ✓":"Continuer →";
+  n.disabled=(step===1&&!B.svc)||(step===2&&!B.slot);
+  if(step===3)$("recap").innerHTML=`<b>${B.svc.i} ${B.svc.n}</b> · ${B.svc.d} min · <b style="color:var(--gold2)">${B.svc.p} €</b><br>📅 ${fd(B.day)} à <b>${B.slot}</b><br>📍 22 Rue Le Brun, 75013 Paris`;
+}
+function go(dir){
+  if(dir>0&&step===3){if(!submit())return}
+  step=Math.min(4,Math.max(1,step+dir));
+  if(step===2&&!B.day){const f=[...$("days").children].find(b=>!b.disabled);f.click()}
+  upd();
+  if(window.innerWidth<900&&step>1)document.querySelector("#rdv .panel").scrollIntoView({block:"start"});
+}
+function submit(){
+  const n=$("fn").value.trim(),t=$("ft").value.replace(/[^\d+]/g,"");
+  if(n.length<2){$("err").textContent="Merci d’indiquer votre nom.";return false}
+  if(t.replace(/\D/g,"").length<9){$("err").textContent="Merci d’indiquer un numéro valide.";return false}
+  $("err").textContent="";
+  const m=$("fm").value.trim(),ref="LB-"+Math.floor(1000+Math.random()*9000),h=new Date().toTimeString().slice(0,5);
+  const prev=new Date(B.day);prev.setDate(prev.getDate()-1);
+  $("doneTxt").innerHTML=`${n.split(" ")[0]}, votre <b>${B.svc.n}</b> est réservé(e) le <b>${fd(B.day)} à ${B.slot}</b>.<br>Vous recevrez un rappel la veille par WhatsApp/SMS.`;
+  const wa=`https://wa.me/${t.replace(/^\+/,"").replace(/^0/,"33")}?text=${encodeURIComponent(`Bonjour ${n.split(" ")[0]}, votre RDV chez Le brun coiffeur (${B.svc.n}) le ${fd(B.day)} à ${B.slot} est bien confirmé. À bientôt ! 22 Rue Le Brun, Paris 13e`)}`;
+  $("feed").innerHTML=`<div class="bub">🔔 <b>NOUVEAU RDV</b> · ${ref}
+👤 ${esc(n)}
+📞 ${esc($("ft").value)}
+${B.svc.i} ${B.svc.n} (${B.svc.d} min) — ${B.svc.p} €
+📅 ${fd(B.day)} à ${B.slot}${m?"\n📝 "+esc(m):""}
+🌐 Réservé via votre site, à ${h}<span class="t">${h} ✓✓</span></div>
+<button class="btn btn-gold cbtn" id="cf">✅ Confirmer en 1 clic</button>
+<div id="after"></div>`;
+  $("cf").onclick=function(){this.className="btn cbtn ok";this.textContent="✓ RDV confirmé — client prévenu";this.disabled=true;
+    $("after").innerHTML=`<div class="bub" style="margin-top:10px">📤 Message envoyé au client :
+« Bonjour ${esc(n.split(" ")[0])}, votre RDV du ${fd(B.day)} à ${B.slot} est confirmé. À bientôt chez Le brun coiffeur ! »<span class="t">${h} ✓✓</span></div>
+<div class="bub rem">⏰ <b>Rappel auto J-1 programmé</b>
+Envoi le ${fd(prev)} à 18:00 au client : « Rappel : RDV demain à ${B.slot}. Empêchement ? Répondez ANNULER pour libérer le créneau. »
+→ Moins de lapins, créneau revendu si annulation.<span class="t">programmé</span></div>
+<div class="bub rem">⭐ Après la séance : demande d’avis Google envoyée automatiquement.<span class="t">auto</span></div>
+<a href="${wa}" target="_blank" rel="noopener" style="display:block;text-align:center;color:#25d366;font-size:12.5px;margin-top:6px">Ouvrir la conversation WhatsApp avec ce client →</a>`};
+  if(window.innerWidth<900)setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth"}),900);
+  return true;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function reset(){B.svc=B.day=B.slot=null;step=1;["fn","ft","fm"].forEach(i=>$(i).value="");document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));$("slots").innerHTML="";upd()}
+upd();
+
+/* Assistant */
+const Q=[
+ ["💈 Tarifs & durées",()=>"Voici nos prestations :<br>"+S.map(s=>`${s.i} ${s.n} — ${s.d} min — <b>${s.p} €</b>`).join("<br>")+"<br><small style='color:var(--mut)'>(tarifs indicatifs démo)</small>"],
+ ["📍 Horaires & adresse",()=>"📍 22 Rue Le Brun, 75013 Paris (Paris 13e, proche Gobelins).<br>Les créneaux disponibles s’affichent en direct dans le module de réservation. <a href='https://www.google.com/maps/search/?api=1&query=22+Rue+Le+Brun+75013+Paris' target='_blank' rel='noopener' style='color:var(--gold2)'>Itinéraire →</a>"],
+ ["📅 Prendre RDV",()=>{setTimeout(()=>{location.hash="";document.getElementById("rdv").scrollIntoView({behavior:"smooth"});toggleBot()},900);return"Je vous emmène au module de réservation : prestation → date → créneau, en 30 secondes ✂️"}],
+ ["💬 Contacter le salon",()=>"Écrivez directement au salon :<br><a href='https://wa.me/33758598312?text=Bonjour%20Le%20brun%20coiffeur' target='_blank' rel='noopener' style='color:#25d366'>💬 WhatsApp</a> · <a href='tel:+33758598312' style='color:var(--gold2)'>📞 +33 7 58 59 83 12</a>"]
+];
+$("bq").innerHTML=Q.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("bq").onclick=e=>{const b=e.target.closest("button");if(!b)return;const q=Q[b.dataset.i];
+  $("bm").insertAdjacentHTML("beforeend",`<div class="m u">${q[0]}</div>`);
+  setTimeout(()=>{$("bm").insertAdjacentHTML("beforeend",`<div class="m">${q[1]()}</div>`);$("bm").scrollTop=1e5},350)};
+function toggleBot(){$("bot").classList.toggle("open")}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/le-brun-coiffeur-c3b2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
