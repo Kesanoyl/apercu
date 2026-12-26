@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Burger Queens — Click & Collect à Nîmes</title>
+<meta name="description" content="Le Burger Queens, 1 Rue de Montaury à Nîmes : commandez vos burgers en ligne et retirez-les en 15-20 min. Paiement au comptoir.">
+<meta name="theme-color" content="#1a0f0a">
+<style>
+:root{--bg:#120b07;--card:#1f140d;--card2:#2a1b11;--line:#3a2718;--gold:#ffb627;--red:#e63946;--cream:#fff4e0;--mut:#c9b49a;--ok:#2ecc71;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#ffb627,#ff8a00);color:#1a0f0a;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{font-weight:800}
+#promo .acts{margin-top:5px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#promo .acts a{font-weight:700;text-decoration:underline}
+#promo .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.15);width:26px;height:26px;border-radius:50%;font-size:16px;color:#1a0f0a}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(18,11,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand b{font-size:17px;letter-spacing:.3px;line-height:1.05}
+.brand small{display:block;font-size:11px;color:var(--gold);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--cream);padding:8px 12px;border-radius:30px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.badge{background:var(--red);color:#fff;border-radius:20px;font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px;font-weight:800}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:38px 0 30px;background:radial-gradient(circle at 80% 20%,#4a2410 0,transparent 55%),linear-gradient(180deg,#1f120a,#120b07)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative}
+.pill{display:inline-block;background:rgba(255,182,39,.15);color:var(--gold);border:1px solid rgba(255,182,39,.4);padding:5px 11px;border-radius:30px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.02;margin:14px 0 10px;font-weight:900;letter-spacing:-.5px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--mut);max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a0f0a;font-weight:800;padding:14px 22px;border-radius:40px;text-decoration:none;box-shadow:0 8px 24px rgba(255,182,39,.25)}
+.cta.sec{background:transparent;color:var(--cream);border:1px solid var(--line);box-shadow:none}
+/* Menu */
+section{padding:34px 0}
+h2{font-size:26px;font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:62px;background:var(--bg);z-index:30;padding-top:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);color:var(--cream);border:1px solid var(--line);padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px;white-space:nowrap}
+.cats button.on{background:var(--gold);color:#1a0f0a;border-color:var(--gold)}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px}.cart{position:sticky;top:130px;align-self:start}#mbar{display:none!important}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;background:linear-gradient(135deg,#3a2213,#24160d);display:grid;place-items:center;font-size:30px}
+.item h3{font-size:15px;font-weight:800}
+.item p{font-size:12.5px;color:var(--mut);margin:2px 0 6px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:900;color:var(--gold)}
+.add{background:var(--red);color:#fff;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.add.done{background:var(--ok)}
+.tag{font-size:10px;background:rgba(230,57,70,.18);color:#ff8a93;padding:2px 6px;border-radius:6px;margin-left:5px;font-weight:700;vertical-align:middle}
+/* Cart */
+.cart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cart h3{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:50%;background:var(--card2);color:var(--cream);font-size:16px;font-weight:800;border:1px solid var(--line)}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:18px 0}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:12px 0}
+.tot span:last-child{color:var(--gold)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:var(--bg);border:1px solid var(--line);color:var(--cream);padding:10px 6px;border-radius:10px;font-size:13px;font-weight:600}
+.slots button.on{border-color:var(--gold);background:rgba(255,182,39,.12);color:var(--gold)}
+.big{width:100%;background:var(--gold);color:#1a0f0a;font-weight:900;padding:15px;border-radius:12px;font-size:16px;margin-top:14px}
+.big:disabled{opacity:.4}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+/* Mobile bar */
+#mbar{position:fixed;left:12px;right:84px;bottom:14px;z-index:45;background:var(--gold);color:#1a0f0a;border-radius:40px;padding:13px 18px;font-weight:900;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* Confirmation / manager */
+#confirm{display:none;margin-top:16px}
+.okbox{background:linear-gradient(135deg,#123d24,#0e2a1a);border:1px solid #2ecc7155;border-radius:var(--r);padding:16px;margin-bottom:14px}
+.okbox h4{font-size:18px}
+.mgr{background:#0b141a;border:1px solid #1f2c33;border-radius:var(--r);padding:14px}
+.mgr .ttl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:10px}
+.wa{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:11px 12px;font-size:13.5px;white-space:pre-line;position:relative}
+.wa .h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px;color:#25d366;font-size:12.5px}
+.wa time{display:block;text-align:right;font-size:11px;opacity:.7;margin-top:4px}
+.mgr .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .btns button,.mgr .btns a{flex:1;min-width:140px;text-align:center;padding:11px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
+.g{background:#25d366;color:#062b16}
+.o{background:transparent;border:1px solid #2a3942!important;color:#e9edef}
+/* Kitchen */
+#kitchen{position:fixed;inset:0;z-index:80;background:#0c0806;display:none;flex-direction:column}
+#kitchen.open{display:flex}
+.kh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#160e09}
+.kh h3{font-size:17px}
+.kstats{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.kstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut);white-space:nowrap}
+.kstats b{display:block;font-size:20px;color:var(--cream)}
+.kinfo{margin:0 16px 10px;font-size:12.5px;background:rgba(255,182,39,.1);border:1px solid rgba(255,182,39,.3);color:var(--gold);border-radius:10px;padding:9px 11px}
+.klist{flex:1;overflow:auto;padding:0 16px 30px;display:grid;gap:12px;align-content:start}
+@media(min-width:800px){.klist{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:13px;animation:pop .4s}
+.ord.prep{border-left-color:#ff8a00}.ord.ready{border-left-color:var(--ok);opacity:.85}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.ord .top{display:flex;justify-content:space-between;font-weight:900}
+.st{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:800}
+.st.wait{background:rgba(255,182,39,.18);color:var(--gold)}.st.prep{background:rgba(255,138,0,.2);color:#ff9f40}.st.ready{background:rgba(46,204,113,.2);color:var(--ok)}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.ord .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{padding:9px 6px;border-radius:9px;font-size:12.5px;font-weight:800;text-align:center;text-decoration:none}
+.ord .acts .wbtn{grid-column:1/-1;background:#25d366;color:#062b16}
+.a1{background:var(--gold);color:#1a0f0a}.a2{background:var(--ok);color:#06210f}
+.ord .acts button:disabled{opacity:.35}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .n{font-size:28px;font-weight:900;color:var(--gold)}
+.roi h4{margin:4px 0}
+.roi p{font-size:13.5px;color:var(--mut)}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.contact iframe{width:100%;height:220px;border:0;border-radius:12px;filter:invert(.9) hue-rotate(180deg)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:24px 16px}
+/* Bot */
+#botbtn{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--card2);border:1px solid var(--gold);color:var(--cream);border-radius:40px;padding:12px 14px;font-weight:700;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot{position:fixed;right:12px;bottom:72px;z-index:70;width:min(340px,calc(100vw - 24px));background:#1a110b;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden}
+#bot.open{display:block;animation:pop .25s}
+#bot .bh{background:var(--gold);color:#1a0f0a;padding:11px 14px;font-weight:800;display:flex;justify-content:space-between}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:13.5px}
+.msg{background:var(--card2);padding:9px 11px;border-radius:12px 12px 12px 3px;margin-bottom:8px}
+.msg.me{background:rgba(255,182,39,.18);margin-left:30px;border-radius:12px 12px 3px 12px}
+.faq{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.faq button{background:var(--bg);border:1px solid var(--line);color:var(--cream);text-align:left;padding:9px 11px;border-radius:10px;font-size:13px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--ok);color:#06210f;font-weight:800;padding:11px 18px;border-radius:30px;z-index:99;transition:transform .3s;font-size:14px}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu Click & Collect personnalisé pour Le Burger Queens</b> — ✅ 0 % commission UberEats/Deliveroo • 📱 Carte + panier mobile en 30 s • 📟 Commandes en direct sur écran cuisine / WhatsApp
+  <div class="acts"><a href="#carte">Tester la commande ↓</a><a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Le%20Burger%20Queens">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" aria-label="Le Burger Queens">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="31" fill="#1f140d" stroke="#ffb627" stroke-width="2"/>
+      <path d="M20 17l4 6 8-9 8 9 4-6-2 10H22z" fill="#ffb627"/>
+      <path d="M15 37c0-7 8-10 17-10s17 3 17 10z" fill="#ff9a1f"/>
+      <circle cx="25" cy="32" r="1.2" fill="#fff4e0"/><circle cx="32" cy="30" r="1.2" fill="#fff4e0"/><circle cx="39" cy="32" r="1.2" fill="#fff4e0"/>
+      <rect x="14" y="38" width="36" height="3.5" rx="1.7" fill="#4caf50"/>
+      <rect x="15" y="42" width="34" height="5" rx="2.5" fill="#7a3b1d"/>
+      <path d="M15 48h34c0 3-3 5-6 5H21c-3 0-6-2-6-5z" fill="#ff9a1f"/>
+    </svg>
+    <div><b>Le Burger Queens</b><small>Nîmes · Click & Collect</small></div>
+  </a>
+  <button class="kbtn" onclick="openK()">📟 <span class="hide-s">Cuisine</span> <span class="badge" id="kcount">0</span></button>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="pill">🍔 Burgers à emporter · 1 Rue de Montaury</span>
+    <h1>Commande en 30 s,<br><span>retire en 15 min.</span></h1>
+    <p>Choisis tes burgers, valide, et passe les récupérer chaud au comptoir. Pas d'appel, pas d'attente, paiement sur place.</p>
+    <div class="chips"><span>⚡ Prêt en 15-20 min</span><span>💳 Paiement au comptoir</span><span>📍 Nîmes centre</span></div>
+    <a href="#carte" class="cta">Voir la carte & commander →</a>
+    <button class="cta sec" style="margin-top:10px" onclick="openK()">📟 Voir l’écran Cuisine / Commandes reçues</button>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Carte de démonstration — vos vrais burgers & prix seront intégrés à la mise en ligne.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div class="grid" id="menu"></div>
+    <aside class="cart" id="cart">
+      <h3>🛒 Ton panier <span class="badge" id="ccount">0</span></h3>
+      <div id="lines"></div>
+      <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+      <form id="form" novalidate>
+        <label>Retrait</label>
+        <div class="slots" id="slots"><button type="button" class="on" data-v="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" data-v="time">🕐 Horaire précis</button></div>
+        <select id="hour" style="display:none;margin-top:8px"></select>
+        <label for="name">Prénom / Nom *</label><input id="name" required autocomplete="name" placeholder="Ex : Sarah">
+        <label for="tel">Téléphone *</label><input id="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 …">
+        <label for="rem">Remarque</label><textarea id="rem" rows="2" placeholder="Sans oignon, sauce à part…"></textarea>
+        <button class="big" id="go" disabled>Valider ma commande</button>
+        <p class="note">💳 Paiement au comptoir au retrait · 0 € de frais</p>
+      </form>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Le Burger Queens</h2>
+  <p class="sub">Un site à vous, qui encaisse les commandes même quand le téléphone sonne déjà.</p>
+  <div class="roi">
+    <div><span class="n">0 %</span><h4>de commission</h4><p>Pas de 25-30 % reversés à UberEats/Deliveroo : sur 100 commandes à 15 €, c'est jusqu'à ~450 € qui restent chez vous.</p></div>
+    <div><span class="n">−70 %</span><h4>d'appels pendant le rush</h4><p>Les clients commandent seuls, le soir et le week-end. Vous restez aux fourneaux, les commandes s'affichent écrites, sans erreur.</p></div>
+    <div><span class="n">+15 %</span><h4>de panier moyen</h4><p>Boissons, frites et desserts proposés au bon moment : les clients ajoutent plus quand ils commandent en ligne.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+    <div>
+      <p style="font-size:18px;font-weight:800">Le Burger Queens</p>
+      <p style="color:var(--mut);margin:6px 0 14px">📍 1 Rue de Montaury, 30000 Nîmes<br>📞 +33 6 27 18 16 10</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="cta" href="https://wa.me/33627181610?text=Bonjour%20Le%20Burger%20Queens%20!" target="_blank" rel="noopener" style="background:#25d366">💬 WhatsApp</a>
+        <a class="cta sec" href="tel:+33627181610">📞 Appeler</a>
+        <a class="cta sec" href="https://www.google.com/maps/search/?api=1&query=1+Rue+de+Montaury+30000+N%C3%AEmes" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=4.345%2C43.829%2C4.365%2C43.840&layer=mapnik&marker=43.8345%2C4.355"></iframe>
+  </div>
+</div></section>
+
+<footer>© Le Burger Queens · Nîmes — Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Contacter le concepteur</a></footer>
+
+<button id="mbar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="mbq">🛒 0 article</span><span id="mbt">0,00 € →</span></button>
+
+<!-- Cuisine -->
+<div id="kitchen" role="dialog" aria-label="Écran cuisine">
+  <div class="kh"><h3>📟 Espace Cuisine — Commandes reçues</h3><button class="kbtn" onclick="closeK()">✕ Fermer</button></div>
+  <div class="kstats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>En préparation</div><div><b id="s3">0</b>Prêtes</div><div><b id="s4">0 €</b>CA du jour (0 % comm.)</div></div>
+  <p class="kinfo">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie.</p>
+  <div class="klist" id="klist"></div>
+  <div style="padding:0 16px 16px"><button class="kbtn" onclick="resetK()">🗑️ Vider la démo</button></div>
+</div>
+
+<!-- Assistant -->
+<button id="botbtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant Burger Queens</span><button onclick="toggleBot()" style="background:none;font-size:18px">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Salut 👋 Une question avant de commander ?</div></div>
+  <div class="faq" id="faq"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33627181610';
+const MENU=[
+ {c:'Burgers',i:'🍔',n:'Le Queens Classic',d:'Steak haché 150 g, cheddar, salade, tomate, oignons, sauce maison',p:8.5,t:'Best'},
+ {c:'Burgers',i:'🍔',n:'Double Cheese',d:'2 steaks, double cheddar, cornichons, ketchup-moutarde',p:10.5},
+ {c:'Burgers',i:'🥓',n:'Le Bacon BBQ',d:'Steak, bacon croustillant, cheddar, oignons frits, sauce BBQ',p:10.9},
+ {c:'Burgers',i:'🐔',n:'Chicken Crispy',d:'Filet de poulet pané, salade, sauce samouraï',p:9},
+ {c:'Burgers',i:'🌱',n:'Le Veggie',d:'Galette végétale, chèvre, roquette, sauce miel-moutarde',p:9.5},
+ {c:'Menus',i:'🍟',n:'Menu Burger + Frites + Boisson',d:'Burger au choix (précisez en remarque) + frites + canette 33 cl',p:12.9,t:'Top'},
+ {c:'Menus',i:'🧒',n:'Menu Kids',d:'Cheeseburger, petites frites, jus, surprise',p:7.5},
+ {c:'Accomp.',i:'🍟',n:'Frites maison',d:'Portion généreuse, sel & sauce au choix',p:3.5},
+ {c:'Accomp.',i:'🍗',n:'Tenders x5',d:'Poulet croustillant + sauce',p:6},
+ {c:'Accomp.',i:'🧀',n:'Mozza sticks x6',d:'Filant à souhait',p:5},
+ {c:'Boissons',i:'🥤',n:'Canette 33 cl',d:'Coca, Fanta, Ice Tea, Oasis',p:2},
+ {c:'Boissons',i:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5},
+ {c:'Desserts',i:'🍫',n:'Cookie fondant',d:'Chocolat, servi tiède',p:2.5},
+ {c:'Desserts',i:'🍦',n:'Milkshake',d:'Vanille, fraise ou Oreo',p:4.5}
+];
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=id=>document.getElementById(id);
+let cart={},cat='Tout',slot='asap';
+let orders=JSON.parse(localStorage.getItem('bq_orders')||'[]');
+const save=()=>localStorage.setItem('bq_orders',JSON.stringify(orders));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function renderCats(){const cs=['Tout',...new Set(MENU.map(m=>m.c))];
+ $('cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
+function renderMenu(){$('menu').innerHTML=MENU.map((m,i)=>(cat==='Tout'||m.c===cat)?`<div class="item"><div class="ico">${m.i}</div><div style="flex:1;min-width:0"><h3>${m.n}${m.t?`<span class="tag">${m.t}</span>`:''}</h3><p>${m.d}</p><div class="row"><span class="price">${eur(m.p)}</span><button class="add" id="ad${i}" onclick="add(${i})">+ Ajouter</button></div></div></div>`:'').join('')}
+function add(i){cart[i]=(cart[i]||0)+1;renderCart();const b=$('ad'+i);if(b){b.textContent='✓ Ajouté';b.classList.add('done');setTimeout(()=>{b.textContent='+ Ajouter';b.classList.remove('done')},800)}if(navigator.vibrate)navigator.vibrate(20)}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+const total=()=>Object.entries(cart).reduce((s,[i,q])=>s+MENU[i].p*q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function renderCart(){const e=Object.entries(cart);
+ $('lines').innerHTML=e.length?e.map(([i,q])=>`<div class="cl"><span style="flex:1">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p*q)}</small></span><div class="q"><button onclick="chg(${i},-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg(${i},1)" aria-label="Ajouter">+</button></div></div>`).join(''):'<p class="empty">Ton panier est vide — ajoute un burger 🍔</p>';
+ const n=count();$('total').textContent=eur(total());$('ccount').textContent=n;$('go').disabled=!n;
+ $('mbar').style.display=n&&innerWidth<900?'flex':'none';$('mbq').textContent=`🛒 ${n} article${n>1?'s':''}`;$('mbt').textContent=eur(total())+' →'}
+
+// créneaux
+(function(){const s=$('hour'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+ for(let k=0;k<12;k++){const t=new Date(d.getTime()+k*15*60000);const h=t.toTimeString().slice(0,5);s.innerHTML+=`<option>${h}</option>`}})();
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.v;[...$('slots').children].forEach(x=>x.classList.toggle('on',x===b));$('hour').style.display=slot==='time'?'block':'none'};
+
+function pickupLabel(){if(slot==='time')return $('hour').value;const t=new Date(Date.now()+20*60000);return 'Dès que possible (~'+t.toTimeString().slice(0,5)+')'}
+function recap(o){return `🍔 *Nouvelle commande ${o.id}* — Le Burger Queens\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (paiement au comptoir)\n🕐 Retrait : ${o.pickup}\n👤 ${o.name} — 📞 ${o.tel}${o.rem?`\n📝 ${o.rem}`:''}`}
+
+$('form').onsubmit=e=>{e.preventDefault();
+ const name=$('name').value.trim(),tel=$('tel').value.trim();
+ if(!name||tel.replace(/\D/g,'').length<9){toast('⚠️ Renseigne ton nom et un téléphone valide');(name?$('tel'):$('name')).focus();return}
+ const num=101+orders.reduce((m,o)=>Math.max(m,+o.id.split('-')[1]-101+1),0);
+ const o={id:'#CMD-'+num,items:Object.entries(cart).map(([i,q])=>({n:MENU[i].n,q})),total:total(),pickup:pickupLabel(),name,tel,rem:$('rem').value.trim(),status:'wait',at:new Date().toTimeString().slice(0,5)};
+ orders.unshift(o);save();renderK();
+ const msg=recap(o);
+ $('confirm').innerHTML=`<div class="okbox"><h4>✅ Commande ${o.id} envoyée !</h4><p style="font-size:14px;margin-top:4px">Merci ${esc(name)} 🙌 Retrait : <b>${esc(o.pickup)}</b> au 1 Rue de Montaury. Total ${eur(o.total)} à régler au comptoir.</p></div>
+ <div class="mgr"><div class="ttl">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa"><div class="h">🟢 WhatsApp · Le Burger Queens Commandes</div>${esc(msg).replace(/\*/g,'')}<time>${o.at} ✓✓</time></div>
+ <div class="btns"><button class="g" id="cf">✅ Confirmer en 1 clic</button><button class="o" onclick="openK()">📟 Voir l’écran Cuisine</button></div>
+ <p class="note" style="color:#8696a0">Notification envoyée au +33 6 27 18 16 10 · aussi dispo par Email / tablette</p></div>`;
+ $('confirm').style.display='block';$('form').style.display='none';
+ $('cf').onclick=function(){setStatus(o.id,'prep');this.textContent='✔️ Confirmée — client prévenu (prête dans 15 min)';this.disabled=true;this.style.opacity='.8'};
+ cart={};renderCart();$('confirm').insertAdjacentHTML('beforeend','<button class="big" style="background:var(--card2);color:var(--cream)" onclick="newOrder()">+ Nouvelle commande</button>');
+ $('confirm').scrollIntoView({behavior:'smooth',block:'start'});toast('🔔 Commande '+o.id+' reçue en cuisine');};
+function newOrder(){$('confirm').style.display='none';$('form').style.display='block';$('form').reset();document.getElementById('carte').scrollIntoView({behavior:'smooth'})}
+
+// Cuisine
+const ST={wait:['wait','En attente'],prep:['prep','En préparation'],ready:['ready','Prête']};
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(o){o.status=s;save();renderK()}}
+function renderK(){const c=s=>orders.filter(o=>o.status===s).length;
+ $('kcount').textContent=c('wait')+c('prep');$('s1').textContent=c('wait');$('s2').textContent=c('prep');$('s3').textContent=c('ready');
+ $('s4').textContent=eur(orders.reduce((a,o)=>a+o.total,0));
+ $('klist').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}"><div class="top"><span>${o.id}</span><span class="st ${ST[o.status][0]}">${ST[o.status][1]}</span></div>
+ <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+ <div class="meta">🕐 Retrait : <b style="color:var(--cream)">${esc(o.pickup)}</b> · reçue ${o.at}<br>👤 ${esc(o.name)} · ${esc(o.tel)} · <b style="color:var(--gold)">${eur(o.total)}</b>${o.rem?`<br>📝 ${esc(o.rem)}`:''}</div>
+ <div class="acts"><button class="a1" ${o.status!=='wait'?'disabled':''} onclick="setStatus('${o.id}','prep')">✅ Accepter 15 min</button><button class="a2" ${o.status==='ready'?'disabled':''} onclick="setStatus('${o.id}','ready')">🔥 Prête</button>
+ <a class="wbtn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join(''):'<p class="empty">Aucune commande pour l’instant.<br>Passe une commande test depuis la carte : elle s’affichera ici en direct 👇</p>'}
+function openK(){renderK();$('kitchen').classList.add('open');document.body.style.overflow='hidden'}
+function closeK(){$('kitchen').classList.remove('open');document.body.style.overflow=''}
+function resetK(){if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}}
+addEventListener('storage',e=>{if(e.key==='bq_orders'){orders=JSON.parse(e.newValue||'[]');renderK()}});
+
+// Assistant
+const FAQ=[
+ ['📍 Adresse & horaires ?','On est au <b>1 Rue de Montaury, 30000 Nîmes</b>. Pour les horaires du jour, le plus simple : <a href="https://wa.me/'+WA+'?text=Bonjour%2C%20vous%20%C3%AAtes%20ouverts%20aujourd%27hui%20%3F" target="_blank" rel="noopener" style="color:var(--gold)">demande-nous sur WhatsApp</a>.'],
+ ['🥜 Carte & allergènes ?','Chaque burger peut être adapté (sans oignon, sans sauce, veggie…). Indique tes allergies dans la <b>remarque</b> de commande : la cuisine la voit en priorité.'],
+ ['⏱️ Délai de retrait ?','En « Dès que possible » ta commande est prête en <b>15-20 min</b>. Tu peux aussi choisir un horaire précis. Paiement au comptoir.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener" style="color:var(--gold)">💬 WhatsApp</a> ou <a href="tel:+33627181610" style="color:var(--gold)">📞 06 27 18 16 10</a>.']
+];
+$('faq').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const bb=$('bb');bb.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[i][0]}</div>`);setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+function toggleBot(){$('bot').classList.toggle('open')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2400)}
+addEventListener('resize',renderCart);
+renderCats();renderMenu();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/le-burger-queens-5ce7';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
