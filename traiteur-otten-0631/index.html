@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traiteur Otten by Vincent — Configurateur de devis événementiel · Visé</title>
+<meta name="description" content="Buffets, réceptions et plats préparés à Visé depuis 2008. Composez votre demande de devis en 1 minute.">
+<style>
+:root{--navy:#2c2c52;--navy2:#1d1d3a;--gold:#c9a45c;--cream:#faf7f1;--ink:#23233a;--mut:#6b6b80;--ok:#1f9d55;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--navy2);color:#fff;font-size:13px;padding:10px 44px 10px 14px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:0}
+#promo b{color:var(--gold)}
+#promo .pill{background:var(--gold);color:var(--navy2);border-radius:99px;padding:5px 12px;font-weight:700;text-decoration:none;white-space:nowrap}
+#promo .reply{opacity:.8;text-decoration:underline;white-space:nowrap}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:32px;height:32px}
+/* header */
+header{background:#fff;border-bottom:1px solid #ece7dc;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand .nm{font-family:Georgia,serif;font-size:19px;color:var(--navy);line-height:1.1}
+.brand .nm small{display:block;font-family:inherit;font-size:11px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.hcta{background:var(--navy);color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:600;font-size:14px}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy) center/cover no-repeat;min-height:430px;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,29,58,.35),rgba(29,29,58,.92))}
+.hero .wrap{position:relative;padding-top:60px;padding-bottom:44px}
+.hero .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,50px);line-height:1.1;margin:14px 0 12px;font-weight:400}
+.hero p{max-width:600px;opacity:.92}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none;transition:.2s}
+.btn.gold{background:var(--gold);color:var(--navy2)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.stars{margin-top:16px;font-size:14px;opacity:.95}.stars span{color:var(--gold)}
+/* sections */
+section{padding:56px 0}
+.h2{font-family:Georgia,serif;font-size:clamp(25px,4.4vw,34px);color:var(--navy);font-weight:400;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* configurateur */
+.grid{display:grid;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 8px 30px rgba(44,44,82,.08);padding:22px}
+.step{margin-bottom:22px}
+.step h3{font-size:15px;color:var(--navy);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.step h3 i{font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #e2dccf;background:#fff;border-radius:12px;padding:10px 13px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.form-c .chip.on{box-shadow:0 0 0 3px rgba(201,164,92,.35)}
+.formules{display:grid;gap:10px}
+@media(min-width:560px){.formules{grid-template-columns:1fr 1fr}}
+.fm{border:1.5px solid #e2dccf;border-radius:14px;padding:13px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:var(--ink)}
+.fm b{display:block;color:var(--navy)}.fm small{color:var(--mut)}
+.fm.on{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+.counter{display:flex;align-items:center;gap:12px}
+.counter button{width:46px;height:46px;border-radius:12px;border:1.5px solid #e2dccf;background:#fff;font-size:22px;cursor:pointer;color:var(--navy)}
+.counter output{font-size:28px;font-weight:700;color:var(--navy);min-width:64px;text-align:center}
+input[type=range]{width:100%;accent-color:var(--navy);margin-top:10px}
+.row2{display:grid;gap:10px}@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input.t,select.t,textarea.t{width:100%;padding:13px;border:1.5px solid #e2dccf;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input.t:focus,textarea.t:focus,select.t:focus{outline:none;border-color:var(--navy)}
+.hint{font-size:12px;color:var(--mut);margin-top:5px}
+.err{color:#c0392b;font-size:13px;margin-top:6px;display:none}
+.recap{position:sticky;top:84px}
+.recap h3{font-family:Georgia,serif;font-weight:400;color:var(--navy);font-size:21px;margin-bottom:12px}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px}
+.recap dt{color:var(--mut)}.recap dd{font-weight:600;text-align:right}
+.recap .note{background:#f3efe6;border-radius:12px;padding:11px;font-size:13px;margin-top:14px;color:var(--navy)}
+.submit{width:100%;margin-top:14px;font-size:16px;padding:16px}
+/* aperçu gérant */
+#gerant{display:none;margin-top:30px;scroll-margin-top:80px}
+#gerant .ttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#gerant .live{background:#e8f7ee;color:var(--ok);font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.phone{max-width:390px;background:#0b141a;border-radius:28px;padding:12px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.phone .bar{display:flex;align-items:center;gap:10px;background:#202c33;color:#fff;padding:10px 12px;border-radius:18px 18px 0 0}
+.phone .av{width:36px;height:36px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:700}
+.phone .chat{background:#efeae2;padding:14px;border-radius:0 0 18px 18px;min-height:200px}
+.bub{background:#fff;border-radius:0 12px 12px 12px;padding:11px 12px;font-size:13.5px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:pop .35s ease}
+.bub .tm{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:4px}
+.bub.me{background:#d9fdd3;border-radius:12px 0 12px 12px;margin-top:10px;margin-left:30px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.gbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gbtns .btn{flex:1;padding:12px;font-size:14px}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.light{background:#fff;color:var(--navy);border:1px solid #ddd}
+.mail{background:#fff;border-radius:14px;padding:14px;font-size:13.5px;border:1px solid #e6e1d6}
+.mail .hd{border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px;color:var(--mut);font-size:12.5px}
+.mail .hd b{color:var(--ink)}
+.connect{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px}
+.confirmed{display:none;background:#e8f7ee;border:1px solid #b5e3c6;color:#14653a;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+/* ROI */
+.roi{display:grid;gap:16px}@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card .ic{font-size:30px}.roi .card b{display:block;font-size:26px;color:var(--navy);font-family:Georgia,serif;margin:6px 0 4px}
+.roi .card p{color:var(--mut);font-size:14.5px}
+/* histoire */
+.story{display:grid;gap:22px;align-items:center}@media(min-width:800px){.story{grid-template-columns:1fr 1fr}}
+.story img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:#e9e3d6}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .h2{color:#fff}
+.cgrid{display:grid;gap:12px}@media(min-width:760px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.cbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px;text-decoration:none;display:block}
+.cbox small{color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.cbox div{font-weight:600;margin-top:4px;word-break:break-word}
+footer{background:var(--navy2);color:rgba(255,255,255,.6);font-size:12.5px;text-align:center;padding:18px 18px 90px}
+/* widget */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:12px 16px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--navy);color:#fff;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#bot .bb{padding:12px;max-height:52vh;overflow:auto;font-size:14px}
+#bot .q{display:block;width:100%;text-align:left;border:1px solid #e2dccf;background:#faf7f1;border-radius:10px;padding:9px 11px;margin-top:7px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--navy)}
+#bot .a{background:#f0eefb;border-radius:12px;padding:10px;margin-top:9px;animation:pop .3s}
+#bot .u{background:var(--navy);color:#fff;border-radius:12px;padding:8px 10px;margin:9px 0 0 40px}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>✨ <b>Aperçu personnalisé conçu pour Traiteur Otten</b> — Demandes de devis qualifiées 24h/24 (convives, date, formule) • Zéro perte de temps au téléphone pour cadrer les événements • Fiche événement complète reçue instantanément</span>
+    <a href="#configurateur" class="pill">Tester le configurateur ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Traiteur%20Otten" class="reply">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="https://traiteurotten.be/assets/logo-Bq8uJaZy.webp" alt="Traiteur Otten" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span class="nm">Traiteur Otten<small>by Vincent · Visé</small></span>
+    </a>
+    <a href="#configurateur" class="hcta">Demander un devis</a>
+  </div>
+</header>
+<template id="logoSvg"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#2c2c52"/><circle cx="22" cy="22" r="17.5" fill="none" stroke="#c9a45c" stroke-width="1"/><path d="M12 27h20M14 27a8 8 0 0 1 16 0" fill="none" stroke="#c9a45c" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="17.5" r="1.4" fill="#c9a45c"/><text x="22" y="35" text-anchor="middle" font-family="Georgia" font-size="6.5" fill="#fff" letter-spacing="1">OTTEN</text></svg></template>
+
+<div class="hero" id="hero" style="background-image:url('https://traiteurotten.be/assets/facade-DCjTKEnr.webp')">
+  <div class="wrap">
+    <span class="tag">Traiteur à Visé depuis 2008</span>
+    <h1>Buffets, réceptions &amp; plats préparés<br>pour vos événements</h1>
+    <p>Cuisine faite le matin dans notre atelier de l’avenue Albert 1er. Composez votre événement en 1 minute : nous recevons votre fiche complète et revenons vers vous avec un devis précis.</p>
+    <div class="btns">
+      <a href="#configurateur" class="btn gold">🍽️ Composer mon devis en 1 min</a>
+      <a href="tel:+3243740907" class="btn ghost">📞 04 374 09 07</a>
+    </div>
+    <div class="stars"><span>★★★★★</span> 4,8 / 5 sur 21 avis Google</div>
+  </div>
+</div>
+
+<section id="configurateur">
+  <div class="wrap">
+    <h2 class="h2">Configurateur de devis événementiel</h2>
+    <p class="sub">4 étapes, aucun appel nécessaire. Commande au minimum 48 h à l’avance · retrait au magasin ou livraison en Basse-Meuse.</p>
+    <div class="grid">
+      <form class="card form-c" id="devisForm" novalidate>
+        <div class="step"><h3><i>1</i> Type d’événement</h3>
+          <div class="chips" data-group="type">
+            <button type="button" class="chip on">🎂 Anniversaire</button>
+            <button type="button" class="chip">💍 Mariage / Communion</button>
+            <button type="button" class="chip">🏢 Repas d’entreprise</button>
+            <button type="button" class="chip">🎄 Fêtes de fin d’année</button>
+            <button type="button" class="chip">🕊️ Funérailles</button>
+            <button type="button" class="chip">✨ Autre</button>
+          </div>
+        </div>
+        <div class="step"><h3><i>2</i> Nombre de convives</h3>
+          <div class="counter">
+            <button type="button" onclick="setG(g-5)" aria-label="moins">−</button>
+            <output id="gOut">30</output>
+            <button type="button" onclick="setG(g+5)" aria-label="plus">+</button>
+            <span style="color:var(--mut)">personnes</span>
+          </div>
+          <input type="range" id="gRange" min="5" max="300" step="5" value="30" oninput="setG(+this.value)">
+        </div>
+        <div class="step"><h3><i>3</i> Formule souhaitée</h3>
+          <div class="formules" data-group="formule">
+            <button type="button" class="fm on"><b>Buffet froid</b><small>Entrées froides, salades, charcuteries, desserts</small></button>
+            <button type="button" class="fm"><b>Buffet chaud</b><small>Potage, plats cuisinés, accompagnements</small></button>
+            <button type="button" class="fm"><b>Réception / apéritif</b><small>Zakouskis, verrines, pièces cocktail</small></button>
+            <button type="button" class="fm"><b>Menu à composer</b><small>Entrée · plat · dessert, sur mesure</small></button>
+          </div>
+          <div class="chips" data-group="opts" data-multi="1" style="margin-top:12px">
+            <button type="button" class="chip">🚚 Livraison Basse-Meuse</button>
+            <button type="button" class="chip">🏪 Retrait au magasin</button>
+            <button type="button" class="chip">🍰 Desserts</button>
+            <button type="button" class="chip">🥗 Option végétarienne</button>
+            <button type="button" class="chip">⚠️ Allergies à signaler</button>
+          </div>
+        </div>
+        <div class="step"><h3><i>4</i> Date &amp; coordonnées</h3>
+          <div class="row2">
+            <div><label class="f" for="date">Date de l’événement *</label><input class="t" type="date" id="date" required><div class="hint">Minimum 48 h à l’avance</div></div>
+            <div><label class="f" for="budget">Budget indicatif / pers.</label>
+              <select class="t" id="budget"><option>Je ne sais pas encore</option><option>Moins de 20 €</option><option>20 – 35 €</option><option>35 – 50 €</option><option>Plus de 50 €</option></select></div>
+            <div><label class="f" for="nom">Nom *</label><input class="t" id="nom" autocomplete="name" placeholder="Ex : Sophie Lambert" required></div>
+            <div><label class="f" for="tel">Téléphone *</label><input class="t" id="tel" type="tel" autocomplete="tel" placeholder="04xx xx xx xx" required></div>
+          </div>
+          <div style="margin-top:10px"><label class="f" for="msg">Précisions (lieu, allergies, horaire…)</label><textarea class="t" id="msg" rows="2" placeholder="Ex : salle à Visé, 2 convives sans gluten, service vers 19 h"></textarea></div>
+          <div class="err" id="err"></div>
+        </div>
+        <button class="btn navy submit" type="submit">Envoyer ma demande de devis →</button>
+        <p class="hint" style="text-align:center">Réponse personnalisée de Vincent · sans engagement</p>
+      </form>
+
+      <aside class="card recap">
+        <h3>Votre fiche événement</h3>
+        <dl id="recap"></dl>
+        <div class="note">💡 Ces informations arrivent <b>déjà structurées</b> chez le traiteur : plus besoin de 3 appels pour cadrer l’événement.</div>
+      </aside>
+    </div>
+
+    <div id="gerant">
+      <div class="ttl"><h2 class="h2" style="margin:0">Aperçu côté gérant : ce que VOUS recevez instantanément</h2><span class="live">● EN DIRECT</span></div>
+      <p class="sub">Voici exactement la notification que Vincent reçoit à la seconde où un client valide le configurateur — même un dimanche à 22 h.</p>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="row2" style="gap:20px;align-items:start">
+          <div>
+            <div class="phone">
+              <div class="bar"><div class="av">TO</div><div><b>Nouvelle demande de devis</b><div style="font-size:12px;opacity:.7">Assistant Traiteur Otten</div></div></div>
+              <div class="chat"><div class="bub" id="waMsg"></div><div id="waReply"></div>
+                <div class="gbtns"><button class="btn ok" id="confBtn" onclick="confirmer()">✅ Confirmer en 1 clic</button><a class="btn light" id="callBtn" href="#">📞 Rappeler</a></div>
+                <div class="confirmed" id="confirmed"></div>
+              </div>
+            </div>
+            <p class="connect">🔌 Connectable à votre WhatsApp pro en 2 min</p>
+          </div>
+          <div class="mail">
+            <div class="hd">De : <b>Configurateur traiteurotten.be</b><br>À : <b>traiteur.otten@skynet.be</b><br>Objet : <b id="mailObj"></b></div>
+            <div id="mailBody" style="white-space:pre-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap story">
+    <img src="https://traiteurotten.be/assets/histoire-Do1S3p7u.webp" alt="Traiteur Otten, maison familiale à Visé" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%232c2c52%22/><text x=%22200%22 y=%22160%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2228%22 fill=%22%23c9a45c%22>Traiteur Otten · 2008</text></svg>'">
+    <div>
+      <h2 class="h2">Une maison de Visé depuis 2008</h2>
+      <p>Ouverte par Martin Otten dans la maison familiale de l’avenue Albert 1er, reprise en 2023 par Vincent Pirson, son cuisinier depuis dix ans. Même adresse, même cuisine faite le matin pour le midi.</p>
+      <p style="margin-top:10px;color:var(--mut)">🎄 Menu des fêtes 2026 : Nouvel An à commander avant le dimanche 27 décembre, retrait le jeudi 31 décembre entre 9 h et 17 h.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="h2">Ce que ça change concrètement pour Traiteur Otten</h2>
+    <p class="sub">Un outil installé une fois, qui travaille pour vous chaque jour.</p>
+    <div class="roi">
+      <div class="card"><div class="ic">⏱️</div><b>≈ 3 h / semaine</b><p>gagnées : fini les appels à rallonge pour connaître la date, le nombre de convives et la formule. Vous recevez une fiche complète, prête à chiffrer.</p></div>
+      <div class="card"><div class="ic">🌙</div><b>Soirs &amp; week-ends</b><p>Le magasin est fermé dimanche et lundi ? Les demandes de devis continuent d’arriver 24h/24, au moment où vos clients organisent leur fête.</p></div>
+      <div class="card"><div class="ic">💶</div><b>0 % commission</b><p>Aucun abonnement plateforme, aucune commission sur vos commandes : les demandes arrivent directement chez vous, sur votre site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="h2">Nous contacter</h2>
+    <p class="sub" style="color:rgba(255,255,255,.75)">Mardi à samedi · commande 48 h à l’avance · retrait au magasin ou livraison en Basse-Meuse.</p>
+    <div class="cgrid">
+      <a class="cbox" href="tel:+3243740907"><small>Téléphone</small><div>📞 04 374 09 07</div></a>
+      <a class="cbox" href="mailto:traiteur.otten@skynet.be"><small>Email</small><div>✉️ traiteur.otten@skynet.be</div></a>
+      <a class="cbox" href="https://www.google.com/maps/search/?api=1&query=11+Avenue+Albert+1er+4600+Vis%C3%A9" target="_blank" rel="noopener"><small>Adresse</small><div>📍 11 Avenue Albert 1er, 4600 Visé</div></a>
+    </div>
+  </div>
+</section>
+<footer>© Traiteur Otten by Vincent · Visé — Démo de configurateur de devis réalisée pour Traiteur Otten · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">Assistant Traiteur Otten <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb">
+    <div class="a">Bonjour 👋 Je réponds à vos questions sur nos buffets et réceptions, même en dehors des heures d’ouverture.</div>
+    <div id="qs"></div>
+  </div>
+</div>
+
+<script>
+var g=30,sel={type:'🎂 Anniversaire',formule:'Buffet froid',opts:[]},ref='';
+var $=function(id){return document.getElementById(id)};
+function setG(v){g=Math.max(5,Math.min(300,v));$('gOut').textContent=g;$('gRange').value=g;upd()}
+document.querySelectorAll('[data-group]').forEach(function(grp){
+  var k=grp.dataset.group,multi=grp.dataset.multi;
+  grp.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var label=b.querySelector('b')?b.querySelector('b').textContent:b.textContent.trim();
+      if(multi){b.classList.toggle('on');sel[k]=[].map.call(grp.querySelectorAll('.on'),function(x){return x.textContent.trim()})}
+      else{grp.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sel[k]=label}
+      upd();
+    });
+  });
+});
+var d=$('date'),min=new Date();min.setDate(min.getDate()+2);
+d.min=min.toISOString().slice(0,10);
+var def=new Date();def.setDate(def.getDate()+21);d.value=def.toISOString().slice(0,10);
+['date','budget','nom','tel','msg'].forEach(function(i){$(i).addEventListener('input',upd)});
+function fmtDate(v){if(!v)return'—';var x=new Date(v+'T12:00');return x.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function upd(){
+  var rows=[['Événement',sel.type],['Convives',g+' pers.'],['Formule',sel.formule],['Options',sel.opts.length?sel.opts.join(', '):'—'],['Date',fmtDate(d.value)],['Budget',$('budget').value],['Client',$('nom').value||'—']];
+  $('recap').innerHTML=rows.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+}
+upd();
+$('devisForm').addEventListener('submit',function(e){
+  e.preventDefault();var er=$('err'),nom=$('nom').value.trim(),tel=$('tel').value.trim();
+  var msg='';
+  if(!d.value)msg='Merci d’indiquer la date de l’événement.';
+  else if(d.value<d.min)msg='Nos commandes se font au minimum 48 h à l’avance : choisissez une date à partir du '+fmtDate(d.min)+'.';
+  else if(nom.length<2)msg='Merci d’indiquer votre nom.';
+  else if(tel.replace(/\D/g,'').length<8)msg='Merci d’indiquer un numéro de téléphone valide.';
+  if(msg){er.textContent=msg;er.style.display='block';return}
+  er.style.display='none';
+  ref='EV-'+Math.floor(1000+Math.random()*9000);
+  var now=new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
+  var prec=$('msg').value.trim();
+  var body='🍽️ NOUVELLE DEMANDE DE DEVIS · '+ref+'\n\n'+
+    '👤 '+nom+' · '+tel+'\n'+
+    '🎉 '+sel.type+'\n'+
+    '👥 '+g+' convives\n'+
+    '📅 '+fmtDate(d.value)+'\n'+
+    '🥘 Formule : '+sel.formule+'\n'+
+    '➕ Options : '+(sel.opts.length?sel.opts.join(', '):'aucune')+'\n'+
+    '💶 Budget : '+$('budget').value+
+    (prec?'\n📝 '+prec:'');
+  $('waMsg').innerHTML=esc(body)+'<span class="tm">'+now+'</span>';
+  $('mailObj').textContent='Devis '+sel.type.replace(/^\S+\s/,'')+' · '+g+' pers. · '+fmtDate(d.value)+' ('+ref+')';
+  $('mailBody').textContent=body+'\n\n→ Répondre au client : '+tel;
+  $('callBtn').href='tel:'+tel.replace(/[^\d+]/g,'');
+  $('waReply').innerHTML='';$('confirmed').style.display='none';
+  var cb=$('confBtn');cb.disabled=false;cb.textContent='✅ Confirmer en 1 clic';cb.style.opacity=1;
+  $('gerant').style.display='block';
+  setTimeout(function(){$('gerant').scrollIntoView({behavior:'smooth'})},80);
+});
+function confirmer(){
+  var nom=$('nom').value.trim().split(' ')[0]||'';
+  var cb=$('confBtn');cb.disabled=true;cb.textContent='✔ Confirmé';cb.style.opacity=.7;
+  var t=new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
+  $('waReply').innerHTML='<div class="bub me">Bonjour '+esc(nom)+', merci pour votre demande ('+ref+') ! Votre date du '+esc(fmtDate(d.value))+' est bien notée pour '+g+' convives. Je vous envoie votre devis détaillé très vite. — Vincent, Traiteur Otten<span class="tm">'+t+' ✓✓</span></div>';
+  var c=$('confirmed');c.innerHTML='✅ <b>Demande confirmée</b> — le client a reçu l’accusé automatique, la date est bloquée dans votre agenda et la fiche '+ref+' est archivée.';c.style.display='block';
+}
+var faq=[
+  ['Combien de temps à l’avance commander ?','Nous préparons tout le matin dans notre atelier : merci de commander au minimum 48 h à l’avance. Pour un mariage ou une grande réception, prévoyez idéalement plusieurs semaines.'],
+  ['Livrez-vous ou faut-il venir chercher ?','Les deux ! Retrait au magasin, 11 Avenue Albert 1er à Visé (mardi à samedi), ou livraison en Basse-Meuse. Indiquez votre choix dans le configurateur.'],
+  ['Pouvez-vous gérer allergies et végétariens ?','Oui, signalez-le simplement dans le configurateur (option « Allergies » ou « Végétarien » + précisions) : Vincent adapte le menu.'],
+  ['Et le menu des fêtes 2026 ?','Nouvel An : commande avant le dimanche 27 décembre, retrait le jeudi 31 décembre entre 9 h et 17 h au magasin. Appelez le 04 374 09 07 ou déposez le bon de commande.']
+];
+function renderQs(){$('qs').innerHTML=faq.map(function(f,i){return'<button class="q" onclick="ask('+i+')">'+f[0]+'</button>'}).join('')+'<a class="q" href="#configurateur" onclick="toggleBot()" style="text-decoration:none;background:var(--navy);color:#fff">🍽️ Composer mon devis maintenant</a><a class="q" href="tel:+3243740907" style="text-decoration:none">📞 Appeler le 04 374 09 07</a>'}
+function ask(i){var bb=$('bb'),qs=$('qs');var u=document.createElement('div');u.className='u';u.textContent=faq[i][0];var a=document.createElement('div');a.className='a';a.textContent=faq[i][1];bb.insertBefore(u,qs);bb.insertBefore(a,qs);bb.scrollTop=bb.scrollHeight}
+function toggleBot(){var b=$('bot');b.style.display=b.style.display==='block'?'none':'block'}
+renderQs();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/traiteur-otten-0631';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
