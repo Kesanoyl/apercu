@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Look Pizza Tacos — Click & Collect Lunel</title>
+<meta name="description" content="Commandez en ligne chez Look Pizza Tacos à Lunel : pizzas, tacos, burgers halal faits maison. Click & Collect, paiement au comptoir.">
+<style>
+:root{--ink:#263238;--slate:#37474f;--blue:#178fe5;--sky:#3af;--orange:#c50;--bg:#f5f7f9;--card:#fff;--line:#e3e8ec;--ok:#1e9e5a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:var(--slate);color:#fff;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 44px 10px 16px}
+#promo b{color:#ffd29a}
+#promo .ben{opacity:.92}
+#promo .acts{display:flex;gap:10px;align-items:center}
+#promo .go{background:var(--orange);color:#fff;padding:5px 11px;border-radius:99px;font-weight:600;font-size:12px}
+#promo a.mail{color:#bfe3ff;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:17px}
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img,.brand svg{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.brand strong{font-size:18px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{font-size:11.5px;color:#6b7a83}
+.hcall{background:#25d366;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:8px 12px;border-radius:99px}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#263238,#37474f 55%,#178fe5)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero .wrap{position:relative;padding:38px 16px 34px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px;font-size:12px;margin-bottom:10px}
+.hero h1{font-size:clamp(27px,7vw,44px);line-height:1.08;letter-spacing:-.8px;max-width:640px}
+.hero h1 span{color:#ffb380}
+.hero p{margin:12px 0 18px;max-width:560px;opacity:.93}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pills span{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:10px;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(204,85,0,.35)}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-b{background:var(--blue);color:#fff}
+.btn-g{background:#25d366;color:#fff}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+/* tabs */
+.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--line);margin:18px 0 14px;position:sticky;top:70px;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.tabs button{flex:1;padding:11px 8px;border-radius:10px;font-weight:700;font-size:14px;color:#5a6a73}
+.tabs button.on{background:var(--slate);color:#fff}
+.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--orange);color:#fff;font-size:12px;margin-left:4px;line-height:20px}
+.cnt.zero{background:#b0bec5}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px}
+.cats button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.note{font-size:12px;color:#78909c;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;gap:12px;align-items:center;animation:fade .3s}
+.item .ico{width:58px;height:58px;flex:none;border-radius:14px;background:#fff3e8;display:grid;place-items:center;font-size:30px}
+.item h3{font-size:15.5px}
+.item p{font-size:12.5px;color:#6b7a83;margin-top:2px}
+.item .bot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px}
+.price{font-weight:800;color:var(--orange)}
+.add{background:var(--slate);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;background:#eef3f6;border-radius:10px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:8px;background:#fff;font-weight:800;font-size:16px}
+.qty b{min-width:16px;text-align:center}
+.item .info{flex:1;min-width:0}
+.badge{font-size:10.5px;background:#e3f2fd;color:#0b6bb5;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:middle}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* layout */
+.layout{display:grid;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.panel h2{font-size:18px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+.empty{color:#90a4ae;font-size:14px;padding:10px 0}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;border:1.5px solid #cfd8dc;border-radius:10px;padding:10px;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--orange);background:#fff5ee}
+.pay{font-size:12.5px;background:#f1f8e9;color:#33691e;padding:8px 10px;border-radius:10px;margin-top:10px}
+.full{width:100%;margin-top:12px}
+/* sticky cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--orange);color:#fff;border-radius:14px;padding:13px 16px;display:none;justify-content:space-between;font-weight:700;box-shadow:0 10px 28px rgba(204,85,0,.4);animation:fade .25s}
+#bar.show{display:flex}
+/* confirmation / gérant */
+#done{display:none;margin-top:14px}
+.okbox{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:var(--r);padding:14px;margin-bottom:12px}
+.okbox h3{color:#1b5e20}
+.mgr{border:2px dashed var(--blue);border-radius:var(--r);padding:14px;background:#f3f9ff}
+.mgr h3{font-size:15px;color:#0b5fa5;margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:10px}
+.wa .hd{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-10px -10px 10px;padding:9px 12px;border-radius:14px 14px 0 0;font-size:13px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble small{display:block;text-align:right;color:#6b7a83;font-size:11px;margin-top:4px}
+.mgr .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mgr .row .btn{flex:1;padding:11px;font-size:14px}
+.confirmed{background:var(--ok)!important}
+/* cuisine */
+#kitchen{display:none}
+.kd{background:#1f2a30;color:#e9eef1;border-radius:var(--r);padding:14px}
+.kd .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.kd h2{font-size:18px}
+.live{font-size:12px;color:#7cf0a7}
+.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee07a;margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.kd .prod{font-size:12.5px;color:#b0c4ce;background:rgba(255,255,255,.06);padding:8px 10px;border-radius:10px;margin:8px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:rgba(255,255,255,.07);border-radius:10px;padding:8px;text-align:center;font-size:11.5px}
+.stats b{display:block;font-size:20px}
+.ord{background:#fff;color:var(--ink);border-radius:14px;padding:12px;margin-bottom:10px;border-left:6px solid #ffb300;animation:fade .35s}
+.ord.prep{border-color:var(--blue)}.ord.ready{border-color:var(--ok);opacity:.85}
+.ord .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .h b{font-size:16px}
+.st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff3cd;color:#8a6100}
+.prep .st{background:#e3f2fd;color:#0b5fa5}.ready .st{background:#e8f5e9;color:#1b5e20}
+.ord ul{margin:8px 0 6px 18px;font-size:14px}
+.ord .meta{font-size:12.5px;color:#607d8b}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:92px;padding:9px 6px;border-radius:10px;font-weight:700;font-size:12.5px;text-align:center;text-decoration:none}
+.a1{background:#e3f2fd;color:#0b5fa5}.a2{background:#fff3e0;color:#c50}.a3{background:#e8f5e9;color:#1b5e20}
+.a1:disabled,.a2:disabled{opacity:.4}
+.kempty{text-align:center;padding:24px 10px;color:#90a4ae;font-size:14px}
+.kd .reset{font-size:12px;color:#90a4ae;text-decoration:underline}
+/* ROI */
+section.sec{padding:34px 0 6px}
+.sec h2{font-size:22px;letter-spacing:-.4px;margin-bottom:14px}
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.roi .n{font-size:26px;font-weight:800;color:var(--orange)}
+.roi h3{font-size:15.5px;margin:2px 0 4px}
+.roi p{font-size:13.5px;color:#5a6a73}
+.contact{display:grid;gap:12px}
+.contact .panel p{font-size:14px;margin:4px 0}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map{border-radius:var(--r);overflow:hidden;min-height:180px;background:#dfe7ec url() center/cover}
+.map img{width:100%;height:100%;object-fit:cover;display:block;min-height:180px}
+footer{text-align:center;font-size:12.5px;color:#78909c;padding:28px 16px 20px}
+/* assistant */
+#botBtn{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--slate);color:#fff;border-radius:99px;padding:13px 15px;font-weight:700;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#botBtn .t{display:none}
+#bot{position:fixed;right:12px;bottom:72px;z-index:55;width:min(350px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#bot.open{display:flex;animation:fade .25s}
+#bot .bh{background:var(--slate);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh small{display:block;opacity:.8;font-size:11.5px}
+#msgs{padding:12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;background:#f5f7f9}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px}
+.m.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.u{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#faq{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+#faq button{background:#eef3f6;padding:7px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-120px);background:#1f2a30;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:80;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw}
+#toast.show{transform:translate(-50%,0)}
+@media(min-width:760px){
+ body{padding-bottom:0}
+ .grid{grid-template-columns:1fr 1fr}
+ .layout{grid-template-columns:1.6fr 1fr;align-items:start}
+ #cartPanel{position:sticky;top:140px}
+ #bar{display:none!important}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr}
+ #botBtn .t{display:inline}
+ .hero .wrap{padding:60px 16px 54px}
+}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span><b>Aperçu personnalisé conçu pour Look Pizza Tacos</b></span>
+  <span class="ben">✅ Click & Collect direct (0 % commission UberEats/Deliveroo) • 📱 Vraie carte + panier mobile en 30 secondes • 📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+  <span class="acts"><a href="#commander" class="go">Tester la commande ↓</a><a class="mail" href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Look%20Pizza%20Tacos">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="brand">
+    <img src="https://cdn.website.dish.co/media/2e/43/118897/67042CA9-DBDB-4902-82EE-5D068311EAEB.jpg" alt="Logo Look Pizza Tacos" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+    <span><strong>Look Pizza Tacos</strong><small>Fait maison & halal • Lunel</small></span>
+  </a>
+  <a class="hcall" href="https://wa.me/33782404480?text=Bonjour%20Look%20Pizza%20Tacos%20!" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Look Pizza Tacos"><rect width="48" height="48" rx="12" fill="#37474f"/><path d="M24 9 L39 36 Q24 42 9 36 Z" fill="#c50"/><path d="M24 13 L35.5 34 Q24 38.5 12.5 34 Z" fill="#ffc46b"/><circle cx="22" cy="25" r="2.6" fill="#c50"/><circle cx="27" cy="31" r="2.3" fill="#c50"/><circle cx="19" cy="32" r="2" fill="#c50"/><text x="24" y="47" font-size="0">LPT</text></svg></template>
+
+<section class="hero">
+  <img class="bg" src="https://cdn.website.dish.co/media/5e/28/118937/E91AD3CA-58A6-4DDD-B020-DA1FA1F1E839.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1400&q=70';this.onerror=function(){this.remove()}">
+  <div class="wrap">
+    <span class="tag">🥙 Restauration rapide • Cuisine faite maison • Halal</span>
+    <h1>Commandez en 30 s, <span>récupérez chaud</span> sans attendre.</h1>
+    <p>Pizzas, tacos et spécialités maison de Look Pizza Tacos, 32 Av. du Général Sarrail à Lunel. Vous commandez, la cuisine reçoit tout de suite, vous payez au comptoir.</p>
+    <div class="pills"><span>⏱ Prête en 15-20 min</span><span>💳 Paiement au comptoir</span><span>0 % commission</span></div>
+    <div class="ctas"><a href="#commander" class="btn btn-o">🍕 Commander maintenant</a><button class="btn btn-w" onclick="showTab('k');goTo()">📟 Voir l’écran Cuisine</button></div>
+  </div>
+</section>
+
+<main class="wrap" id="commander">
+  <div class="tabs" role="tablist">
+    <button id="tabM" class="on" onclick="showTab('m')">🍕 Commander</button>
+    <button id="tabK" onclick="showTab('k')">📟 Écran Cuisine <span class="cnt zero" id="kCnt">0</span></button>
+  </div>
+
+  <div id="menuView" class="layout">
+    <div>
+      <div class="cats" id="cats"></div>
+      <p class="note">Carte de démonstration (exemples réalistes) — remplacée par votre vraie carte et vos prix à la mise en ligne.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <aside class="panel" id="cartPanel">
+      <h2>🧺 Votre commande</h2>
+      <div id="lines"><p class="empty">Votre panier est vide — ajoutez un plat 👈</p></div>
+      <div class="total"><span>Total</span><span id="tot">0,00 €</span></div>
+      <form id="form" novalidate>
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>15-20 min</label>
+          <label><input type="radio" name="slot" value="time"> 🕐 Horaire précis</label>
+        </div>
+        <select id="hour" style="display:none;margin-top:8px"></select>
+        <label for="nom">Nom *</label><input id="nom" required placeholder="Ex : Karim" autocomplete="given-name">
+        <label for="tel">Téléphone *</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel">
+        <label for="rem">Remarque (sauce, sans oignon, allergie…)</label><textarea id="rem" rows="2" placeholder="Ex : sauce algérienne, sans oignons"></textarea>
+        <div class="pay">💶 Paiement sur place au comptoir (CB / espèces) — aucune carte demandée en ligne.</div>
+        <button class="btn btn-o full" type="submit" id="sub">Valider ma commande</button>
+      </form>
+      <div id="done"></div>
+    </aside>
+  </div>
+
+  <div id="kitchen">
+    <div class="kd">
+      <div class="top"><h2>📟 Espace Cuisine — Commandes reçues</h2><span class="live">En direct</span></div>
+      <div class="prod">En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec une sonnerie. Ici : démo enregistrée sur cet appareil.</div>
+      <div class="stats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>En préparation</div><div><b id="s3">0</b>Prêtes</div></div>
+      <div id="orders"></div>
+      <button class="reset" onclick="resetOrders()">Vider la démo</button>
+    </div>
+  </div>
+</main>
+
+<section class="sec"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Look Pizza Tacos</h2>
+  <div class="roi">
+    <div><span class="n">0 %</span><h3>de commission sur vos commandes</h3><p>Sur 1 000 € de commandes, les plateformes prennent 250 à 300 €. En direct, tout reste dans votre caisse — pas d’abonnement caché.</p></div>
+    <div><span class="n">-50 %</span><h3>d’appels pendant le rush</h3><p>Les clients commandent seuls, le soir et le week-end, même quand la ligne est occupée. Plus d’erreurs de prise de commande au téléphone.</p></div>
+    <div><span class="n">+15 %</span><h3>de panier moyen</h3><p>Avec la carte sous les yeux, on ajoute plus facilement une boisson ou un dessert. Estimation habituelle en vente à emporter.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap contact">
+  <div class="panel">
+    <h2>📍 Look Pizza Tacos</h2>
+    <p>32 Avenue du Général Sarrail, 34400 Lunel</p>
+    <p>📞 <a href="tel:+33782404480">07 82 40 44 80</a></p>
+    <p>✉️ <a href="mailto:dollie34@live.fr">dollie34@live.fr</a></p>
+    <p>Salle climatisée • À emporter • Cuisine orientale faite maison</p>
+    <div class="ctas">
+      <a class="btn btn-g" href="https://wa.me/33782404480?text=Bonjour%20Look%20Pizza%20Tacos%2C%20je%20souhaite%20passer%20commande" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-b" href="tel:+33782404480">📞 Appeler</a>
+      <a class="btn btn-w" style="border:1px solid var(--line)" href="https://www.facebook.com/Look-pizza-tacos-107312741064232" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=32+Avenue+du+G%C3%A9n%C3%A9ral+Sarrail+34400+Lunel" target="_blank" rel="noopener">
+    <img src="https://cdn.website.dish.co/media/be/53/118918/CA83FE32-F0DF-49E2-8F4E-99AA4F7C684D.jpg" alt="Look Pizza Tacos à Lunel" onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=70';this.onerror=function(){this.remove()}">
+  </a>
+</div></section>
+
+<footer>© Look Pizza Tacos — Lunel • Démo Click & Collect préparée pour vous • <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a></footer>
+
+<button id="bar" onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})"><span id="barN">0 article</span><span>Voir le panier • <span id="barT">0,00 €</span></span></button>
+
+<button id="botBtn" onclick="toggleBot()">💬 <span class="t">Assistant 24/7</span></button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><div><b>💬 Assistant 24/7</b><small>Look Pizza Tacos • répond tout de suite</small></div><button onclick="toggleBot()" style="color:#fff;font-size:20px">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds à vos questions sur Look Pizza Tacos, même à minuit. Choisissez une question :</div></div>
+  <div id="faq"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Tacos",i:"🌯",items:[["Tacos 1 viande","Poulet, viande hachée ou cordon bleu, frites, sauce fromagère",7.5],["Tacos 2 viandes","2 viandes au choix, frites, sauce fromagère",9],["Tacos 3 viandes XL","Le gourmand, 3 viandes, frites, gratiné",11.5,"Best"]]},
+ {c:"Pizzas",i:"🍕",items:[["Margherita","Sauce tomate, mozzarella, origan",8],["Orientale","Tomate, mozzarella, merguez, poivrons, œuf",10.5,"Maison"],["4 Fromages","Crème, mozzarella, chèvre, bleu, emmental",11],["Poulet curry","Crème, poulet mariné, curry, oignons",11]]},
+ {c:"Burgers & Sandwichs",i:"🍔",items:[["Cheese burger","Steak halal, cheddar, salade, tomate",6.5],["Kebab galette","Viande kebab, crudités, sauce au choix",7],["Panini poulet","Poulet, fromage, crème",5.5]]},
+ {c:"Menus",i:"🍟",items:[["Menu Tacos","Tacos 1 viande + frites + boisson 33cl",10,"-1€"],["Menu Burger","Burger + frites + boisson 33cl",9]]},
+ {c:"Boissons",i:"🥤",items:[["Canette 33cl","Coca, Oasis, Ice Tea…",1.8],["Eau 50cl","Plate ou gazeuse",1.2],["Thé à la menthe","Fait maison",2]]},
+ {c:"Desserts",i:"🍰",items:[["Tiramisu maison","Spéculoos ou classique",3.5],["Cookie fondant","Chocolat au lait",2.5]]}
+];
+const ITEMS=[];MENU.forEach((g,gi)=>g.items.forEach((it,ii)=>ITEMS.push({id:gi+"-"+ii,cat:g.c,ico:g.i,n:it[0],d:it[1],p:it[2],b:it[3]})));
+const cart={};let curCat="Tous";
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+
+function renderCats(){$("#cats").innerHTML=["Tous",...MENU.map(g=>g.c)].map(c=>`<button class="${c===curCat?"on":""}" onclick="curCat='${c}';renderCats();renderGrid()">${c}</button>`).join("")}
+function renderGrid(){
+ $("#grid").innerHTML=ITEMS.filter(i=>curCat==="Tous"||i.cat===curCat).map(i=>{
+  const q=cart[i.id]||0;
+  return `<div class="item"><div class="ico">${i.ico}</div><div class="info"><h3>${i.n}${i.b?`<span class="badge">${i.b}</span>`:""}</h3><p>${i.d}</p><div class="bot"><span class="price">${eur(i.p)}</span>${q?`<div class="qty"><button onclick="chg('${i.id}',-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg('${i.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`}</div></div></div>`}).join("");
+}
+function chg(id,d){
+ cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];
+ if(d>0){const it=ITEMS.find(x=>x.id===id);toast("✅ "+it.n+" ajouté")}
+ renderGrid();renderCart();
+}
+function cartData(){let n=0,t=0;const l=Object.keys(cart).map(id=>{const it=ITEMS.find(x=>x.id===id);n+=cart[id];t+=cart[id]*it.p;return{n:it.n,q:cart[id],p:it.p,id}});return{l,n,t}}
+function renderCart(){
+ const {l,n,t}=cartData();
+ $("#lines").innerHTML=l.length?l.map(x=>`<div class="line"><span>${x.q}× ${x.n}</span><span style="display:flex;gap:8px;align-items:center"><b>${eur(x.q*x.p)}</b><span class="qty"><button type="button" onclick="chg('${x.id}',-1)">−</button><button type="button" onclick="chg('${x.id}',1)">+</button></span></span></div>`).join(""):'<p class="empty">Votre panier est vide — ajoutez un plat 👈</p>';
+ $("#tot").textContent=eur(t);
+ $("#barN").textContent=n+" article"+(n>1?"s":"");$("#barT").textContent=eur(t);
+ $("#bar").classList.toggle("show",n>0&&$("#menuView").style.display!=="none");
+}
+function fillHours(){
+ const s=$("#hour"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+ let o="";for(let k=0;k<12;k++){const h=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");o+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+ s.innerHTML=o;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$("#hour").style.display=r.value==="time"&&r.checked?"block":"none"});
+
+/* commandes */
+const KEY="lpt_orders_v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let orders=load();
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const {l,t}=cartData();
+ if(!l.length){toast("🧺 Ajoutez au moins un plat");$("#grid").scrollIntoView({behavior:"smooth"});return}
+ const nom=$("#nom").value.trim(),tel=$("#tel").value.trim();
+ if(!nom){$("#nom").focus();toast("Indiquez votre nom");return}
+ if(tel.replace(/\D/g,"").length<9){$("#tel").focus();toast("Numéro de téléphone invalide");return}
+ const asap=document.querySelector('input[name=slot]:checked').value==="asap";
+ const now=new Date(),r=new Date(now.getTime()+18*60000);
+ const pickup=asap?"Dès que possible (~"+String(r.getHours()).padStart(2,"0")+":"+String(r.getMinutes()).padStart(2,"0")+")":$("#hour").value;
+ const o={num:nextNum(),items:l.map(x=>({n:x.n,q:x.q})),total:t,nom,tel,rem:$("#rem").value.trim(),pickup,at:now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),st:"wait"};
+ orders.unshift(o);save(orders);
+ Object.keys(cart).forEach(k=>delete cart[k]);
+ $("#form").reset();$("#hour").style.display="none";
+ renderGrid();renderCart();renderOrders();showDone(o);
+};
+function recap(o){return `🍕 NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.nom} — ${o.tel}\n⏰ Retrait : ${o.pickup}\n${o.items.map(i=>"• "+i.q+"× "+i.n).join("\n")}${o.rem?"\n📝 "+o.rem:""}\n💶 Total : ${eur(o.total)} (paiement au comptoir)`}
+function showDone(o){
+ const d=$("#done");$("#form").style.display="none";
+ const wa="https://wa.me/33782404480?text="+encodeURIComponent(recap(o));
+ d.innerHTML=`<div class="okbox"><h3>✅ Commande #CMD-${o.num} envoyée !</h3><p style="font-size:14px;margin-top:4px">Merci ${esc(o.nom)} — retrait : <b>${esc(o.pickup)}</b>. Vous recevrez un SMS/WhatsApp quand elle sera prête. Paiement au comptoir.</p></div>
+ <div class="mgr"><h3>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+  <div class="wa"><div class="hd">🟢 <b>Commandes Look Pizza Tacos</b></div><div class="bubble">${esc(recap(o))}<small>${o.at} ✓✓</small></div></div>
+  <div class="row"><button class="btn btn-b" id="cf" onclick="confirmOrder(${o.num},this)">✅ Confirmer en 1 clic</button><button class="btn btn-w" style="border:1px solid var(--line)" onclick="showTab('k');goTo()">📟 Écran Cuisine</button></div>
+  <a href="${wa}" target="_blank" rel="noopener" style="display:block;font-size:12.5px;margin-top:10px">📲 Tester : envoyer ce récap sur le WhatsApp du restaurant →</a>
+ </div>
+ <button class="btn btn-o full" onclick="newOrder()">+ Passer une autre commande</button>`;
+ d.style.display="block";d.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function newOrder(){$("#done").style.display="none";$("#form").style.display="block";document.getElementById("grid").scrollIntoView({behavior:"smooth"})}
+function confirmOrder(num,btn){setStatus(num,"prep");if(btn){btn.textContent="✔ Confirmée — client prévenu (prête en 15 min)";btn.classList.add("confirmed");btn.disabled=true}}
+function setStatus(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;save(orders);renderOrders();toast(st==="prep"?"🔥 #CMD-"+num+" acceptée — prête dans 15 min":"✅ #CMD-"+num+" prête — client prévenu")}
+function clientWa(o){let p=o.tel.replace(/\D/g,"");if(p.startsWith("0"))p="33"+p.slice(1);const msg=o.st==="ready"?`Bonjour ${o.nom}, votre commande #CMD-${o.num} est PRÊTE chez Look Pizza Tacos 🍕 À tout de suite !`:`Bonjour ${o.nom}, commande #CMD-${o.num} bien reçue chez Look Pizza Tacos ✅ Prête dans ~15 min. Total ${eur(o.total)} à régler au comptoir.`;return "https://wa.me/"+p+"?text="+encodeURIComponent(msg)}
+const ST={wait:"En attente",prep:"En préparation",ready:"Prête"};
+function renderOrders(){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.st]++);
+ $("#s1").textContent=c.wait;$("#s2").textContent=c.prep;$("#s3").textContent=c.ready;
+ const k=$("#kCnt"),act=c.wait+c.prep;k.textContent=act;k.classList.toggle("zero",!act);
+ $("#orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st==="prep"?"prep":o.st==="ready"?"ready":""}">
+  <div class="h"><b>#CMD-${o.num}</b><span class="st">${ST[o.st]}</span></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:""}
+  <div class="meta">⏰ Retrait : <b>${esc(o.pickup)}</b> • reçue à ${o.at}</div>
+  <div class="meta">👤 ${esc(o.nom)} • ${esc(o.tel)} • <b>${eur(o.total)}</b> au comptoir</div>
+  <div class="acts"><button class="a1" ${o.st!=="wait"?"disabled":""} onclick="setStatus(${o.num},'prep')">✅ Accepter 15 min</button><button class="a2" ${o.st==="ready"?"disabled":""} onclick="setStatus(${o.num},'ready')">🔥 Prête</button><a class="a3" target="_blank" rel="noopener" href="${clientWa(o)}">📲 Récap WhatsApp</a></div>
+ </div>`).join(""):'<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test dans l’onglet 🍕 Commander : elle apparaît ici en direct.</div>';
+}
+function resetOrders(){if(confirm("Vider les commandes de démo ?")){orders=[];save(orders);renderOrders()}}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=load();renderOrders()}});
+
+function showTab(t){
+ const m=t==="m";$("#menuView").style.display=m?"":"none";$("#kitchen").style.display=m?"none":"block";
+ $("#tabM").classList.toggle("on",m);$("#tabK").classList.toggle("on",!m);renderCart();
+}
+function goTo(){$("#commander").scrollIntoView({behavior:"smooth"})}
+
+/* assistant */
+const FAQ=[
+ ["📍 Adresse & horaires","Nous sommes au 32 Avenue du Général Sarrail, 34400 Lunel. Pour les horaires du jour, le plus simple est un message WhatsApp au 07 82 40 44 80 — et vous pouvez commander ici à tout moment, la cuisine la reçoit dès l’ouverture."],
+ ["🌿 Carte & allergènes","Notre cuisine est faite maison et halal : pizzas, tacos, burgers, menus et desserts. Indiquez toute allergie (gluten, lactose, fruits à coque…) dans le champ « Remarque » de la commande, l’équipe en tient compte."],
+ ["⏱ Délai de retrait","En général 15 à 20 minutes. Vous pouvez aussi choisir un horaire précis. Le paiement se fait au comptoir (CB ou espèces), sans frais."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Écrivez directement sur WhatsApp : <a href='https://wa.me/33782404480' target='_blank' rel='noopener'>wa.me/33782404480</a> ou appelez le <a href='tel:+33782404480'>07 82 40 44 80</a>."]
+];
+$("#faq").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("")+`<button onclick="showTab('m');goTo();toggleBot()">🍕 Commander</button>`;
+function ask(i){const m=$("#msgs");m.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m b">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},450);m.scrollTop=m.scrollHeight}
+function toggleBot(){$("#bot").classList.toggle("open")}
+
+renderCats();renderGrid();renderCart();fillHours();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/look-pizza-tacos-e382';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
