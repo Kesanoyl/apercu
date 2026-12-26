@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Boutique du Menuisier — Menuiserie sur mesure Paris 11e</title>
+<meta name="description" content="La Boutique du Menuisier, 127 bis Boulevard Voltaire 75011 Paris. Menuiserie sur mesure, placards, parquets, portes, réparations. Estimation de devis instantanée.">
+<style>
+:root{--bois:#8a5a34;--bois2:#b07a45;--fonce:#2a1d14;--creme:#f7f1e8;--sable:#efe4d3;--vert:#25d366;--txt:#2b2420;--gris:#6f655d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--creme);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--fonce);color:#f3e6d4;font-size:.84rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:#f0c58f}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--bois2);color:#fff;border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.8rem}
+#promo .rep{color:#d9c4a8;font-size:.78rem}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#f3e6d4;font-size:1.3rem;cursor:pointer;line-height:1}
+/* header */
+header{background:#fff;border-bottom:1px solid #eadfce;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.1;color:var(--fonce)}
+.logo .n small{display:block;font-family:system-ui,sans-serif;font-weight:500;font-size:.7rem;letter-spacing:.12em;color:var(--bois);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:.95rem}
+.btn-wa{background:var(--vert);color:#fff}
+.btn-b{background:var(--bois);color:#fff}
+.btn-o{background:#fff;color:var(--fonce);border:2px solid var(--fonce)}
+.hcall{padding:9px 13px;font-size:.85rem}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--fonce);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .wrap{position:relative;padding-top:56px;padding-bottom:56px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:.8rem;margin-bottom:14px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;max-width:700px}
+.hero p{max-width:580px;margin:14px 0 22px;color:#f1e6d8}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.benefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:28px}
+.benefs div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:.88rem;backdrop-filter:blur(3px)}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--fonce);margin-bottom:8px}
+.sub{color:var(--gris);margin-bottom:24px}
+/* calculateur */
+#devis{background:var(--sable)}
+.grid2{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr .95fr}}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(60,35,15,.08)}
+.step{font-size:.75rem;font-weight:800;color:var(--bois);letter-spacing:.08em;text-transform:uppercase;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.chips{grid-template-columns:repeat(3,1fr)}}
+.chip{border:2px solid #e6d8c4;background:#fffdf9;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:.85rem;font-weight:600;transition:.15s}
+.chip span{display:block;font-size:1.35rem}
+.chip.on{border-color:var(--bois);background:#fbf1e4;color:var(--fonce)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .chip{flex:1;min-width:90px}
+label.l{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #e0d2bd;border-radius:10px;font:inherit;background:#fffdf9}
+input[type=range]{padding:0;accent-color:var(--bois)}
+.qv{font-weight:800;color:var(--bois)}
+.est{margin-top:18px;background:var(--fonce);color:#fff;border-radius:14px;padding:16px;text-align:center}
+.est .p{font-family:Georgia,serif;font-size:1.9rem;color:#f0c58f}
+.est small{display:block;color:#d8c8b3;font-size:.75rem;margin-top:4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:#b3261e;font-size:.83rem;margin-top:8px;display:none}
+/* gérant */
+.gerant{position:sticky;top:80px}
+.gh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--fonce);margin-bottom:6px}
+.gh .live{background:#e53935;color:#fff;font-size:.66rem;padding:2px 7px;border-radius:10px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.phone{background:#e5ddd5;border-radius:18px;overflow:hidden;border:6px solid #1d1d1d;max-width:420px;margin:auto}
+.wah{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:.88rem}
+.wah .av{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.msgs{padding:12px;min-height:280px}
+.bub{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:.84rem;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;position:relative}
+.bub .t{text-align:right;color:#999;font-size:.68rem;margin-top:4px}
+.bub.empty{color:#888;font-style:italic}
+.score{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:6px;padding:2px 7px;font-weight:700;font-size:.75rem}
+.conf{margin-top:10px;width:100%}
+.ok{background:#dcf8c6;border-radius:10px 0 10px 10px;padding:9px 12px;font-size:.84rem;margin:10px 0 0 30px;display:none}
+.note{font-size:.78rem;color:var(--gris);text-align:center;margin-top:10px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svc .card{padding:0;overflow:hidden}
+.svc img{width:100%;height:170px;object-fit:cover;display:block;background:var(--sable)}
+.svc .c{padding:14px 16px}
+.svc h3{font-size:1.05rem;color:var(--fonce)}
+.svc p{font-size:.88rem;color:var(--gris)}
+/* roi */
+#roi{background:#fff}
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.roi .card{border-top:4px solid var(--bois)}
+.roi .big{font-family:Georgia,serif;font-size:1.8rem;color:var(--bois);font-weight:700}
+.gar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.gar div{background:var(--creme);border-radius:10px;padding:12px;font-size:.88rem}
+/* contact */
+#contact{background:var(--fonce);color:#f3e6d4}
+#contact h2{color:#fff}
+.ci{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:20px 0}
+.ci div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px}
+footer{background:#1b120c;color:#a8957f;text-align:center;font-size:.78rem;padding:18px 14px 90px}
+.fab{position:fixed;bottom:14px;left:14px;right:14px;display:flex;gap:8px;z-index:30}
+.fab a{flex:1;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media(min-width:760px){.fab{left:auto;right:18px;width:auto}.fab a{flex:none}footer{padding-bottom:18px}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ Aperçu personnalisé conçu pour <b>La Boutique du Menuisier</b> — Devis déjà qualifiés avant de rappeler • Gain de temps énorme au téléphone sur chantier/atelier • Clients locaux captés 24h/24 sur mobile
+  <br><a href="#devis" class="pb">Tester le calculateur de devis ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20La%20Boutique%20du%20Menuisier">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="La Boutique du Menuisier">
+      <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="11" fill="#2a1d14"/>
+        <path d="M8 34 Q24 28 40 34" stroke="#b07a45" stroke-width="1.6" fill="none"/>
+        <path d="M8 38 Q24 32 40 38" stroke="#8a5a34" stroke-width="1.2" fill="none"/>
+        <text x="24" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#f0c58f">BdM</text>
+        <path d="M30 8 l8 8 -3 3 -8 -8z" fill="#b07a45"/><rect x="21" y="11" width="9" height="3" rx="1" transform="rotate(45 25 12)" fill="#e8d3b5"/>
+      </svg>
+      <span class="n">La Boutique<br>du Menuisier<small>Paris 11e · Sur mesure</small></span>
+    </a>
+    <a class="btn btn-wa hcall" href="https://wa.me/33660167648?text=Bonjour%20La%20Boutique%20du%20Menuisier%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=70" alt="Atelier de menuiserie" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 127 bis Boulevard Voltaire · 75011 Paris</span>
+    <h1>Votre menuisier de quartier à Paris 11e, du sur-mesure à la réparation.</h1>
+    <p>Placards, dressings, étagères, portes, parquets, petites réparations… Obtenez une <b>estimation en 30 secondes</b> et envoyez votre projet directement à l’atelier.</p>
+    <div class="ctas">
+      <a href="#devis" class="btn btn-b">📐 Estimer mon projet</a>
+      <a href="tel:+33660167648" class="btn btn-o" style="background:#fff">📞 06 60 16 76 48</a>
+    </div>
+    <div class="benefs">
+      <div>✅ <b>Devis déjà qualifiés</b> avant de rappeler</div>
+      <div>⏱️ <b>Moins d’appels</b> en plein chantier / atelier</div>
+      <div>🌙 <b>Clients locaux captés 24h/24</b> sur mobile</div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Calculateur de devis express</h2>
+    <p class="sub">3 étapes, une fourchette instantanée, et votre demande arrive complète à l’atelier.</p>
+    <div class="grid2">
+      <form class="card" id="f" onsubmit="return envoyer(event)">
+        <div class="step">1 · Type d’intervention</div>
+        <div class="chips" id="types"></div>
+
+        <div class="step">2 · Dimensions / quantité</div>
+        <label class="l" id="qlab">Quantité</label>
+        <input type="range" id="q" min="1" max="10" value="1">
+        <div style="font-size:.9rem">Valeur : <span class="qv" id="qv">1</span></div>
+        <label class="l">Finition / matériau</label>
+        <select id="mat">
+          <option value="1">Mélaminé / standard</option>
+          <option value="1.3" selected>Bois massif (chêne, hêtre…)</option>
+          <option value="1.6">Haut de gamme / laqué</option>
+        </select>
+
+        <div class="step">3 · Délai souhaité</div>
+        <div class="row" id="urg">
+          <div class="chip" data-v="1.25">⚡ Urgent<br><small>sous 48h</small></div>
+          <div class="chip on" data-v="1">📅 Sous 15 jours</div>
+          <div class="chip" data-v="0.95">🗓️ Flexible</div>
+        </div>
+
+        <div class="est">
+          <div style="font-size:.85rem">Estimation indicative</div>
+          <div class="p" id="prix">—</div>
+          <small>Fourchette fournie à titre indicatif (démo) — prix définitif après visite ou photos.</small>
+        </div>
+
+        <div class="step">Vos coordonnées</div>
+        <div class="f2">
+          <input id="nom" placeholder="Prénom & nom *" autocomplete="name">
+          <input id="tel" type="tel" placeholder="Téléphone *" autocomplete="tel">
+        </div>
+        <input id="cp" placeholder="Code postal (ex : 75011)" style="margin-top:8px" inputmode="numeric">
+        <textarea id="msg" rows="2" placeholder="Précisions (étage, accès, photos dispo…)" style="margin-top:8px"></textarea>
+        <div class="err" id="err">Merci d’indiquer votre nom et un téléphone valide.</div>
+        <button class="btn btn-b" style="width:100%;margin-top:12px">📨 Envoyer ma demande à l’atelier</button>
+      </form>
+
+      <div class="gerant">
+        <div class="gh">👨‍🔧 Aperçu côté gérant : ce que VOUS recevez instantanément <span class="live">LIVE</span></div>
+        <p class="sub" style="margin-bottom:12px;font-size:.88rem">La fiche se remplit en direct pendant que le client tape. Fini les « c’est pour quoi exactement ? » au téléphone.</p>
+        <div class="phone">
+          <div class="wah"><div class="av">🪚</div><div><b>Nouveau devis · Site web</b><br><small>La Boutique du Menuisier</small></div></div>
+          <div class="msgs">
+            <div class="bub" id="fiche"></div>
+            <button class="btn btn-wa conf" id="cbtn" onclick="confirmer()" disabled style="opacity:.5">✅ Confirmer en 1 clic</button>
+            <div class="ok" id="ok"></div>
+          </div>
+        </div>
+        <p class="note">Reçu sur votre WhatsApp <b>06 60 16 76 48</b> en moins de 10 s · relance automatique des devis en attente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos prestations</h2>
+    <p class="sub">Menuiserie intérieure sur mesure et interventions à Paris et proche banlieue.</p>
+    <div class="svc">
+      <div class="card"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=70" alt="Dressing sur mesure" onerror="this.outerHTML=fb('🚪')"><div class="c"><h3>Placards & dressings</h3><p>Optimisation des recoins, sous-pentes et niches, conçus au millimètre.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=800&q=70" alt="Travail du bois à l'atelier" onerror="this.outerHTML=fb('🪵')"><div class="c"><h3>Agencement & étagères</h3><p>Bibliothèques, meubles TV, plans de travail, cuisines sur mesure.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=800&q=70" alt="Parquet et réparation" onerror="this.outerHTML=fb('🔨')"><div class="c"><h3>Portes, parquets & réparations</h3><p>Ajustage, remplacement, rabotage, pose de parquet, petits dépannages.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour La Boutique du Menuisier</h2>
+    <p class="sub">Un outil simple, pensé pour un artisan qui a les mains dans le bois, pas sur le téléphone.</p>
+    <div class="roi">
+      <div class="card"><div class="big">≈ 3 h / sem.</div><b>de temps gagné</b><p style="font-size:.9rem;color:var(--gris)">Chaque demande arrive avec type, dimensions, matériau, délai et budget : vous rappelez uniquement les projets sérieux.</p></div>
+      <div class="card"><div class="big">24h/24</div><b>clients captés le soir & le week-end</b><p style="font-size:.9rem;color:var(--gris)">Les particuliers cherchent « menuisier Paris 11 » sur mobile après le travail : votre fiche est prête même atelier fermé.</p></div>
+      <div class="card"><div class="big">0 €</div><b>d’abonnement, 0 % de commission</b><p style="font-size:.9rem;color:var(--gris)">Pas de plateforme intermédiaire : les clients vous contactent directement, vous gardez 100 % de vos marges.</p></div>
+    </div>
+    <div class="gar">
+      <div>📍 <b>Zone :</b> Paris 11e, 10e, 12e, 20e, 3e, 4e et proche banlieue Est</div>
+      <div>🛠️ <b>Artisan local</b> : boutique-atelier au 127 bis Bd Voltaire</div>
+      <div>📏 <b>Sur mesure</b> : prise de cotes et conseil matériaux</div>
+      <div>💬 <b>Réponse rapide</b> par WhatsApp ou téléphone</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Un projet ? Une urgence ?</h2>
+    <p>Appelez directement ou envoyez des photos sur WhatsApp, l’atelier vous répond rapidement.</p>
+    <div class="ci">
+      <div>📍 <b>Adresse</b><br>127 bis Boulevard Voltaire<br>75011 Paris</div>
+      <div>📞 <b>Téléphone / WhatsApp</b><br><a href="tel:+33660167648">+33 6 60 16 76 48</a></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn btn-wa" href="https://wa.me/33660167648?text=Bonjour%2C%20j%E2%80%99ai%20un%20projet%20de%20menuiserie." target="_blank" rel="noopener">💬 Envoyer des photos sur WhatsApp</a>
+      <a class="btn btn-b" href="tel:+33660167648">🚨 Appel urgent</a>
+      <a class="btn btn-o" style="background:#fff" href="https://www.openstreetmap.org/node/12192947857" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 La Boutique du Menuisier · 127 bis Boulevard Voltaire, 75011 Paris · Démo personnalisée — <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<div class="fab">
+  <a class="btn btn-b" href="tel:+33660167648">📞 Appeler</a>
+  <a class="btn btn-wa" href="https://wa.me/33660167648?text=Bonjour%20La%20Boutique%20du%20Menuisier%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+function fb(e){return '<div style="height:170px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#efe4d3,#d9c1a0)">'+e+'</div>'}
+const T=[
+ {id:'placard',ic:'🚪',n:'Placard / dressing',u:'Largeur (mètres)',min:1,max:6,step:.5,def:2,base:180,pu:520,unit:'m'},
+ {id:'etag',ic:'📚',n:'Bibliothèque / étagères',u:'Longueur (mètres)',min:1,max:8,step:.5,def:2,base:120,pu:320,unit:'m'},
+ {id:'cuisine',ic:'🍳',n:'Cuisine / plan de travail',u:'Linéaire (mètres)',min:1,max:8,step:.5,def:3,base:300,pu:650,unit:'m'},
+ {id:'porte',ic:'🚪',n:'Porte (pose / remplacement)',u:'Nombre de portes',min:1,max:10,step:1,def:1,base:90,pu:340,unit:'porte(s)'},
+ {id:'parquet',ic:'🪵',n:'Parquet (pose / rénovation)',u:'Surface (m²)',min:5,max:120,step:5,def:20,base:150,pu:48,unit:'m²'},
+ {id:'repar',ic:'🔧',n:'Réparation / dépannage',u:'Nombre d’éléments',min:1,max:10,step:1,def:1,base:80,pu:70,unit:'élément(s)'}
+];
+let cur=T[0],urg=1,urgL='Sous 15 jours',confirmed=false;
+const $=id=>document.getElementById(id);
+const box=$('types');
+T.forEach((t,i)=>{const d=document.createElement('div');d.className='chip'+(i?'':' on');d.innerHTML='<span>'+t.ic+'</span>'+t.n;d.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('on'));d.classList.add('on');cur=t;setQ();};box.appendChild(d)});
+document.querySelectorAll('#urg .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#urg .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');urg=+c.dataset.v;urgL=c.innerText.replace(/\n/g,' ').replace(/^\S+\s/,'');upd()});
+function setQ(){const q=$('q');q.min=cur.min;q.max=cur.max;q.step=cur.step;q.value=cur.def;$('qlab').textContent=cur.u;upd()}
+function rng(){const q=+$('q').value,m=+$('mat').value,c=(cur.base+cur.pu*q)*m*urg;const r=v=>Math.round(v/10)*10;return[r(c*.85),r(c*1.2)]}
+const fmt=n=>n.toLocaleString('fr-FR')+' €';
+function heure(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function upd(){
+ const q=+$('q').value;$('qv').textContent=q+' '+cur.unit;
+ const [a,b]=rng();$('prix').textContent=fmt(a)+' – '+fmt(b);
+ const nom=$('nom').value.trim(),tel=$('tel').value.trim(),cp=$('cp').value.trim(),msg=$('msg').value.trim();
+ const mat=$('mat').selectedOptions[0].text;
+ let s=60;if(nom)s+=10;if(tel.replace(/\D/g,'').length>=10)s+=15;if(cp)s+=5;if(msg)s+=10;
+ const prio=urg>1?'🔴 URGENT':'🟢 Normal';
+ $('fiche').innerHTML='<b>🪚 NOUVELLE DEMANDE DE DEVIS</b>\n'+
+ '━━━━━━━━━━━━━━\n'+
+ '👤 <b>'+(nom||'<i style="color:#999">nom du client…</i>')+'</b>\n'+
+ '📞 '+(tel||'<i style="color:#999">téléphone…</i>')+'\n'+
+ '📍 '+(cp||'<i style="color:#999">code postal…</i>')+'\n\n'+
+ '🔨 <b>'+cur.n+'</b>\n'+
+ '📏 '+q+' '+cur.unit+' · '+mat+'\n'+
+ '⏱️ Délai : '+urgL+' · '+prio+'\n'+
+ '💶 Estimation affichée : <b>'+fmt(a)+' – '+fmt(b)+'</b>\n'+
+ (msg?'📝 « '+msg.replace(/</g,'&lt;')+' »\n':'')+
+ '\n<span class="score">Lead qualifié '+s+'/100</span>'+
+ '<div class="t">'+heure()+' ✓✓</div>';
+}
+['q','mat','nom','tel','cp','msg'].forEach(i=>$(i).addEventListener('input',upd));
+function envoyer(e){
+ e.preventDefault();
+ const ok=$('nom').value.trim()&&$('tel').value.replace(/\D/g,'').length>=10;
+ $('err').style.display=ok?'none':'block';if(!ok)return false;
+ const b=$('cbtn');b.disabled=false;b.style.opacity=1;b.textContent='✅ Confirmer en 1 clic';confirmed=false;$('ok').style.display='none';
+ $('fiche').style.outline='3px solid #25d366';setTimeout(()=>$('fiche').style.outline='none',1400);
+ if(innerWidth<900)document.querySelector('.gerant').scrollIntoView({behavior:'smooth'});
+ return false;
+}
+function confirmer(){
+ if(confirmed)return;confirmed=true;
+ const n=$('nom').value.trim().split(' ')[0]||'';
+ const [a,b]=rng();
+ $('ok').innerHTML='Bonjour '+n+' 👋 Ici La Boutique du Menuisier. Bien reçu votre projet « '+cur.n.toLowerCase()+' » (estimation '+fmt(a)+' – '+fmt(b)+'). Je vous rappelle aujourd’hui pour caler une prise de cotes.<div class="t" style="text-align:right;color:#999;font-size:.68rem">'+heure()+' ✓✓</div>';
+ $('ok').style.display='block';
+ const btn=$('cbtn');btn.textContent='✔️ Confirmé — réponse envoyée au client';btn.style.background='#128c7e';
+}
+setQ();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-boutique-du-menuisi-6108';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
