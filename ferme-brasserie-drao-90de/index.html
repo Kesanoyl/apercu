@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferme-brasserie Drao — Réserver une table en direct</title>
+<meta name="description" content="Ferme-brasserie Drao : bières artisanales, bio et locales en Pays de Rennes. Réservez votre table en direct, 24h/24, sans commission.">
+<style>
+:root{--g:#2f4a2c;--g2:#3f6339;--o:#d9a441;--o2:#f2c66d;--c:#faf5ea;--t:#2a241c;--m:#6f6555;--w:#fff;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--c);color:var(--t);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--t);color:#f3ead7;font-size:.83rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--o2)}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--o);color:var(--t);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:700}
+#promo .pr{color:#cfc4ad;font-size:.78rem}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+/* header */
+header{background:var(--w);border-bottom:1px solid #eadfc8;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand strong{font-family:Georgia,serif;font-size:1.15rem;color:var(--g);line-height:1.1}
+.brand small{display:block;font-size:.7rem;color:var(--m);font-family:system-ui;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:40px;padding:11px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem}
+.btn.o{background:var(--o);color:var(--t)}
+.btn.l{background:transparent;border:2px solid currentColor}
+/* hero */
+.hero{background:linear-gradient(rgba(25,35,22,.72),rgba(25,35,22,.82)),url('https://images.unsplash.com/photo-1559526642-c3f001ea68ee?w=1600&q=70') center/cover,var(--g);color:#fff;padding:56px 0 48px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin-bottom:12px}
+.hero p{max-width:600px;color:#eee3cc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:30px;font-size:.85rem}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:46px 0}
+h2{font-family:Georgia,serif;color:var(--g);font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--m);margin-bottom:24px}
+/* booking */
+.grid2{display:grid;gap:20px}
+@media(min-width:880px){.grid2{grid-template-columns:1.15fr .85fr}}
+.card{background:var(--w);border-radius:var(--r);box-shadow:0 6px 24px rgba(60,45,20,.08);padding:20px}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9cdb3;border-radius:10px;font:inherit;background:#fffdf8}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--o);border-color:var(--o)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:10px;border:1px solid #d9cdb3;background:#fffdf8;border-radius:10px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slots button{padding:9px 0;border:1px solid #d9cdb3;background:#fffdf8;border-radius:9px;cursor:pointer;font:inherit;font-size:.9rem}
+.slots button.on{background:var(--o);border-color:var(--o);font-weight:700}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cnt{display:flex;align-items:center;gap:12px}
+.cnt button{width:42px;height:42px;border-radius:50%;border:1px solid #d9cdb3;background:#fffdf8;font-size:1.3rem;cursor:pointer}
+.cnt b{font-size:1.3rem;min-width:30px;text-align:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#b23a2a;font-size:.86rem;margin-top:10px;min-height:1em}
+.recap{background:#f4ecda;border-radius:10px;padding:12px;font-size:.88rem;margin-top:14px}
+/* gérant */
+#mgr{display:none;margin-top:20px;border:2px dashed var(--o);border-radius:var(--r);padding:16px;background:#fffaf0}
+#mgr h3{font-size:1rem;color:var(--g);margin-bottom:10px}
+.notif{background:#e7f8ee;border-radius:12px;padding:12px 14px;font-size:.88rem;border-left:4px solid #25d366}
+.notif .top{display:flex;justify-content:space-between;font-size:.75rem;color:#4a6b55;margin-bottom:6px}
+.ok{background:#25d366;color:#fff}
+.done{background:#e6efe3;color:var(--g);padding:10px;border-radius:10px;font-weight:700;margin-top:10px;display:none}
+.tiny{font-size:.78rem;color:var(--m);margin-top:8px}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid #eee3cc;vertical-align:top}
+.tbl th{font-size:.75rem;text-transform:uppercase;color:var(--m)}
+.st{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.75rem;font-weight:700}
+.st.w{background:#fbe6bd;color:#7a5410}.st.c{background:#d9efd5;color:#2f5a29}
+.tbl button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:.8rem}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpis div{background:#f4ecda;border-radius:10px;padding:8px;text-align:center;font-size:.75rem;color:var(--m)}
+.kpis b{display:block;font-size:1.25rem;color:var(--g)}
+/* about / roi */
+.cards3{display:grid;gap:16px}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .card .ic{font-size:1.8rem}
+.cards3 h3{color:var(--g);margin:6px 0}
+.about{background:var(--w)}
+.about img{width:100%;border-radius:var(--r);max-height:340px;object-fit:cover}
+.roi{background:var(--g);color:#fff}
+.roi h2{color:var(--o2)}.roi .sub{color:#d9e2d3}
+.roi .card{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.15)}
+.roi h3{color:var(--o2)}
+footer{background:var(--t);color:#e9dfca;padding:36px 0 90px;font-size:.92rem}
+footer a{color:var(--o2)}
+footer .cols{display:grid;gap:18px}
+@media(min-width:760px){footer .cols{grid-template-columns:repeat(3,1fr)}}
+/* bot */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--g);color:#fff;border:0;border-radius:40px;padding:12px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .hd{background:var(--g);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .hd button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#msgs{max-height:300px;overflow:auto;padding:12px;font-size:.88rem;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%}
+.m.b{background:#f4ecda;align-self:flex-start}.m.u{background:var(--o);align-self:flex-end}
+#qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#qs button{border:1px solid var(--g);color:var(--g);background:#fff;border-radius:20px;padding:6px 10px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ <b>Aperçu personnalisé conçu pour Ferme-brasserie Drao</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <br><a class="pb" href="#reserver">Tester la réservation ↓</a> <a class="pr" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20r%C3%A9servation%20Drao">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="https://www.brasseriedrao.com/images/logos-pied-de-page.png" alt="Logo Ferme-brasserie Drao" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span><strong>Ferme-brasserie Drao</strong><small>Paysan·nes brasseuses</small></span>
+    </a>
+    <a class="btn o" href="#reserver">Réserver</a>
+  </div>
+</header>
+<template id="logoSvg"><svg width="42" height="42" viewBox="0 0 48 48" aria-label="Drao"><circle cx="24" cy="24" r="23" fill="#2f4a2c"/><path d="M24 9c-3 4-3 8 0 11 3-3 3-7 0-11zm-7 6c0 4 2 7 6 8-1-4-3-7-6-8zm14 0c-3 1-5 4-6 8 4-1 6-4 6-8z" fill="#f2c66d"/><text x="24" y="39" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="700" fill="#fff">DRAO</text></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Bières paysannes, bio & locales.<br>Réservez votre table en direct.</h1>
+    <p>Depuis 2013, aux portes de Rennes à Melesse, nous cultivons notre orge (6 ha) et brassons nos bières au rythme des saisons. Du champ à la cuve… jusqu'à votre table.</p>
+    <div class="chips"><span>💸 0 % commission</span><span>🌙 Réservable 24h/24</span><span>📟 Reçu instantanément en salle</span></div>
+    <div class="btns"><a class="btn o" href="#reserver">📅 Réserver une table</a><a class="btn l" href="https://wa.me/33675552978" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <h2>Réserver une table</h2>
+    <p class="sub">En 30 secondes, sans appeler, sans plateforme. Confirmation envoyée par WhatsApp.</p>
+    <div class="grid2">
+      <div class="card">
+        <form id="f" novalidate>
+          <label for="d">📆 Date</label>
+          <input type="date" id="d" required>
+          <label>🍽️ Service</label>
+          <div class="seg" id="svc"><button type="button" data-v="midi" class="on">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+          <label>🕐 Créneau</label>
+          <div class="slots" id="slots"></div>
+          <label>👥 Nombre de couverts</label>
+          <div class="cnt"><button type="button" id="mn">−</button><b id="nb">2</b><button type="button" id="pl">+</button><span class="tiny" style="margin:0">Groupe 10+ : on vous rappelle</span></div>
+          <label>🌿 Préférence</label>
+          <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌳 Terrasse</button><button type="button" data-v="Peu importe">🤷 Peu importe</button></div>
+          <div class="row2">
+            <div><label for="n">Nom</label><input id="n" autocomplete="name" placeholder="Camille Le Gall" required></div>
+            <div><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          </div>
+          <label for="e">Email (facultatif)</label><input id="e" type="email" autocomplete="email" placeholder="vous@email.fr">
+          <label for="c">Remarque (allergie, anniversaire, chaise bébé…)</label><textarea id="c" rows="2"></textarea>
+          <div class="recap" id="recap"></div>
+          <div class="err" id="err"></div>
+          <button class="btn o" style="width:100%;margin-top:6px;padding:14px" type="submit">✅ Envoyer ma demande de réservation</button>
+          <p class="tiny">Démo : les données restent dans votre navigateur.</p>
+        </form>
+        <div id="mgr">
+          <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <div class="notif">
+            <div class="top"><span>🟢 WhatsApp · Drao Réservations</span><span id="nTime"></span></div>
+            <div id="nBody"></div>
+          </div>
+          <button class="btn ok" id="cBtn" style="margin-top:10px;width:100%">✅ Confirmer en 1 clic</button>
+          <div class="done" id="cDone">✔️ Réservation confirmée — le client reçoit son SMS/WhatsApp de confirmation automatiquement.</div>
+          <p class="tiny">Envoyé au +33 6 75 55 29 78 (WhatsApp) + brasseriedrao@gmail.com — pendant que vous servez, personne n'est perdu.</p>
+        </div>
+      </div>
+      <div class="card" id="panel">
+        <h3 style="color:var(--g);margin-bottom:10px">📟 Gestion réservations côté salle</h3>
+        <div class="kpis"><div><b id="k1">0</b>reçues</div><div><b id="k2">0</b>à confirmer</div><div><b id="k3">0</b>couverts</div></div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Quand</th><th>Client</th><th>Statut</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <p class="tiny" id="empty">Aucune réservation pour l'instant — testez le formulaire ⬅️</p>
+        <button type="button" class="tiny" id="clr" style="background:none;border:0;text-decoration:underline;cursor:pointer">Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap grid2">
+    <div>
+      <h2>Nous sommes paysan·nes brasseuses</h2>
+      <p class="sub">Créée en 2013 par Rozenn, rejointe par Aline et David.</p>
+      <p>Nos bières sont 100 % paysannes, locales et biologiques. Semis au printemps, moissons en été, temps de dormance, puis brassage : chaque étape compte et façonne nos bières. Produire localement en circuit court, réutiliser nos emballages : des bières authentiques et éthiques, reflets de nos convictions.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://www.brasseriedrao.com/" target="_blank" rel="noopener">Découvrir nos bières & la boutique</a></p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=70" alt="Champ d'orge" loading="lazy" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Ferme-brasserie Drao</h2>
+    <p class="sub">Sans changer votre site actuel : un module ajouté, c'est tout.</p>
+    <div class="cards3">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins d'appels en plein service</h3><p>Les réservations arrivent toutes seules, déjà complètes (date, créneau, couverts, salle/terrasse). Vous confirmez en 1 clic entre deux tirages.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Beaucoup de gens réservent après 21 h ou le dimanche, quand personne ne décroche. Le module prend leurs demandes 24h/24.</p></div>
+      <div class="card"><div class="ic">💸</div><h3>Zéro commission, zéro abonnement</h3><p>Pas de plateforme qui prend un pourcentage par couvert. Les clients et leurs coordonnées restent à vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div><strong style="font-family:Georgia;font-size:1.2rem;color:#fff">Ferme-brasserie Drao</strong><p>Bières artisanales, bio et locales en Pays de Rennes.<br>📍 35320 Rennes (Melesse, aux portes de Rennes)</p></div>
+    <div><p>📱 <a href="tel:+33675552978">+33 6 75 55 29 78</a><br>💬 <a href="https://wa.me/33675552978?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener">Écrire sur WhatsApp</a><br>✉️ <a href="mailto:brasseriedrao@gmail.com">brasseriedrao@gmail.com</a></p></div>
+    <div><p>🌐 <a href="https://www.brasseriedrao.com/" target="_blank" rel="noopener">brasseriedrao.com</a><br>📸 <a href="https://www.instagram.com/brasseriedrao" target="_blank" rel="noopener">Instagram</a> · 👍 <a href="https://www.facebook.com/FermeBrasserieDrao" target="_blank" rel="noopener">Facebook</a></p><p class="tiny" style="color:#bfb39b">Démo de réservation — <a href="mailto:yliesmess@gmail.com">contact</a></p></div>
+  </div>
+</footer>
+
+<button id="botBtn">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="hd"><strong>🍺 Assistant Drao</strong><button id="botX" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour ! 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div id="qs">
+    <button data-q="h">🕐 Horaires & adresse</button>
+    <button data-q="c">🍺 Carte & allergies</button>
+    <button data-q="r">📅 Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='drao_resas_v1';
+const SL={midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:15','13:30'],soir:['18:30','19:00','19:15','19:30','19:45','20:00','20:30','21:00']};
+let st={svc:'midi',slot:null,nb:2,zone:'Salle'};
+let resas=[];try{resas=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){resas=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(resas))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();$('d').min=iso(today);$('d').value=iso(today);
+const fmtD=v=>{const [y,m,d]=v.split('-');return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';
+  const isToday=$('d').value===iso(new Date());const now=new Date();const nowM=now.getHours()*60+now.getMinutes();
+  SL[st.svc].forEach((s,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=s;
+    const [h,m]=s.split(':').map(Number);
+    const full=(i===3&&st.svc==='soir')||(i===4&&st.svc==='midi');
+    if((isToday&&h*60+m<nowM+30)||full){b.disabled=true;b.title=full?'Complet':'Passé'}
+    if(st.slot===s&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{st.slot=s;renderSlots();recap()};box.appendChild(b);
+  });
+  if(st.slot&&!SL[st.svc].includes(st.slot))st.slot=null;
+}
+function seg(id,key){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;if(key==='svc'){st.slot=null;renderSlots()}recap()})}
+seg('svc','svc');seg('zone','zone');
+$('mn').onclick=()=>{st.nb=Math.max(1,st.nb-1);$('nb').textContent=st.nb;recap()};
+$('pl').onclick=()=>{st.nb=Math.min(20,st.nb+1);$('nb').textContent=st.nb;recap()};
+$('d').onchange=()=>{st.slot=null;renderSlots();recap()};
+function recap(){$('recap').innerHTML='📋 <b>'+($('d').value?fmtD($('d').value):'—')+'</b> · '+(st.svc==='midi'?'Midi':'Soir')+' · '+(st.slot||'<i>choisissez un créneau</i>')+' · '+st.nb+' couvert'+(st.nb>1?'s':'')+' · '+st.zone}
+
+$('f').onsubmit=e=>{
+  e.preventDefault();const err=$('err');err.textContent='';
+  const n=$('n').value.trim(),t=$('t').value.trim(),em=$('e').value.trim(),c=$('c').value.trim(),d=$('d').value;
+  if(!d||d<iso(new Date()))return err.textContent='⚠️ Choisissez une date à venir.';
+  if(!st.slot)return err.textContent='⚠️ Choisissez un créneau horaire.';
+  if(n.length<2)return err.textContent='⚠️ Indiquez votre nom.';
+  if(t.replace(/\D/g,'').length<9)return err.textContent='⚠️ Numéro de téléphone invalide.';
+  if(em&&!/^\S+@\S+\.\S+$/.test(em))return err.textContent='⚠️ Email invalide.';
+  const r={id:Date.now(),d,svc:st.svc,slot:st.slot,nb:st.nb,zone:st.zone,n,t,em,c,ok:false,at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+  resas.unshift(r);save();renderTable();showMgr(r);
+};
+function showMgr(r){
+  $('mgr').style.display='block';$('nTime').textContent=r.at;
+  $('nBody').innerHTML='🔔 <b>Nouvelle réservation</b><br>📆 '+esc(fmtD(r.d))+' — '+(r.svc==='midi'?'Midi':'Soir')+' <b>'+r.slot+'</b><br>👥 '+r.nb+' couvert'+(r.nb>1?'s':'')+' · '+esc(r.zone)+'<br>👤 '+esc(r.n)+' · 📞 '+esc(r.t)+(r.em?'<br>✉️ '+esc(r.em):'')+(r.c?'<br>📝 '+esc(r.c):'');
+  $('cBtn').style.display='block';$('cDone').style.display='none';$('cBtn').onclick=()=>confirmR(r.id);
+  $('mgr').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function confirmR(id){const r=resas.find(x=>x.id===id);if(!r)return;r.ok=true;save();renderTable();if($('cBtn').onclick){}const cur=$('nBody').innerHTML.includes(esc(r.n));if(cur){$('cBtn').style.display='none';$('cDone').style.display='block'}}
+function renderTable(){
+  const tb=$('tb');tb.innerHTML='';
+  resas.forEach(r=>{const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+esc(fmtD(r.d))+'</b><br>'+r.slot+' · '+r.nb+' pers.<br><span class="tiny">'+esc(r.zone)+'</span></td><td>'+esc(r.n)+'<br><a href="tel:'+esc(r.t.replace(/\s/g,''))+'">'+esc(r.t)+'</a>'+(r.c?'<br><span class="tiny">📝 '+esc(r.c)+'</span>':'')+'</td><td>'+(r.ok?'<span class="st c">✅ Confirmée</span>':'<span class="st w">⏳ En attente</span><br><button data-id="'+r.id+'">✅ Confirmer en 1 clic</button>')+'</td>';
+    tb.appendChild(tr)});
+  tb.querySelectorAll('button').forEach(b=>b.onclick=()=>confirmR(+b.dataset.id));
+  $('empty').style.display=resas.length?'none':'block';
+  $('k1').textContent=resas.length;$('k2').textContent=resas.filter(r=>!r.ok).length;$('k3').textContent=resas.reduce((a,r)=>a+r.nb,0);
+}
+$('clr').onclick=()=>{if(confirm('Effacer les réservations de démo ?')){resas=[];save();renderTable();$('mgr').style.display='none'}};
+renderSlots();recap();renderTable();
+
+/* assistant */
+const A={
+ h:['🕐 Horaires & adresse','📍 Ferme-brasserie Drao, aux portes de Rennes (Melesse) — 35320 Rennes.<br>Les horaires d\'ouverture et de vente directe sont à jour sur <a href="https://www.brasseriedrao.com/" target="_blank" rel="noopener">brasseriedrao.com</a>. ⚠️ Pas de vente directe le 25 décembre ni le 1er janvier.'],
+ c:['🍺 Carte & allergies','Nos bières sont 100 % paysannes, bio et brassées avec notre propre orge. 🌾 La bière contient du gluten (orge). Pour toute allergie, indiquez-la dans la remarque de réservation : l\'équipe vous répondra.'],
+ r:['📅 Réserver une table','Avec plaisir ! Choisissez date, service, créneau et couverts ici 👉 <a href="#reserver" onclick="tb()">Ouvrir la réservation</a>. Confirmation par WhatsApp.'],
+ g:['👤 Parler au gérant','Écrivez directement à l\'équipe : <a href="https://wa.me/33675552978?text=Bonjour%2C%20une%20question%20pour%20la%20brasserie" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="tel:+33675552978">📞 Appeler</a> · <a href="mailto:brasseriedrao@gmail.com">✉️ Email</a>']
+};
+function tb(){$('bot').style.display='none'}
+$('botBtn').onclick=()=>{$('bot').style.display=$('bot').style.display==='block'?'none':'block'};
+$('botX').onclick=tb;
+$('qs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const [q,a]=A[b.dataset.q];const m=$('msgs');
+  m.insertAdjacentHTML('beforeend','<div class="m u">'+q+'</div>');
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend','<div class="m b">'+a+'</div>');m.scrollTop=m.scrollHeight},350);
+  m.scrollTop=m.scrollHeight;
+});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/ferme-brasserie-drao-90de';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
