@@ -1,223 +1,350 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garage GF Automobiles — Garages &amp; Auto à Genève</title>
-  <style>
-    :root {
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .demo-banner {
-      background: #1e293b;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header {
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 30px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .trust {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin: 42px 0;
-    }
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      font-size: 14px;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-    section { padding: 54px 0; }
-    h2 { font-size: 28px; margin-bottom: 26px; text-align: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-    .card h3 { font-size: 19px; margin-bottom: 10px; color: #ffffff; }
-    .card p { color: var(--muted); font-size: 15px; }
-    .contact-box {
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin: 22px 0 28px;
-      color: #e2e8f0;
-      font-size: 15px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage GF Automobiles — Mécanique & Carrosserie toutes marques · Plan-les-Ouates (Genève)</title>
+<meta name="description" content="Garage GF Automobiles, 31 Route de Base, 1228 Plan-les-Ouates. Réparation mécanique et carrosserie toutes marques. Estimation de devis instantanée en ligne.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#262d38;--txt:#e9edf2;--mut:#9aa6b4;--acc:#e5322d;--acc2:#ff5a4f;--ok:#22c55e;--wa:#25d366;--gold:#f5b301}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#1f2937,#111827);border-bottom:1px solid var(--line);font-size:13px;color:#cbd5e1;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:#fff}
+#promo .chips span{display:inline-block;margin-right:10px;white-space:nowrap}
+#promo .chips span::before{content:"✓ ";color:var(--ok)}
+#promo .go{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none}
+#promo .rep{color:#94a3b8;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.hcall{background:var(--acc);color:#fff;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:10px;font-size:14px;white-space:nowrap}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 34px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,23,.4),var(--bg));z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(229,50,45,.15);color:var(--acc2);border:1px solid rgba(229,50,45,.4);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+h1{font-size:clamp(28px,6.5vw,48px);line-height:1.1;margin:14px 0 12px;font-weight:900}
+h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lead{color:#c7d0db;font-size:17px;max-width:620px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:14px 18px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.red{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(229,50,45,.35)}
+.btn.ghost{background:transparent;border:1px solid #3a4352;color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--mut);font-size:13px}
+.trust span::before{content:"● ";color:var(--ok)}
+/* sections */
+section{padding:44px 0}
+h2{font-size:clamp(22px,4.6vw,32px);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid2{display:grid;gap:18px}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+/* calculateur */
+label{display:block;font-size:13px;font-weight:700;color:#cbd5e1;margin:14px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.opts.c4{grid-template-columns:repeat(4,1fr)}}
+.opt{background:#0f141b;border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;color:var(--txt);cursor:pointer;font-size:13.5px;font-weight:600}
+.opt i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.opt small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.opt.on{border-color:var(--acc);background:rgba(229,50,45,.1)}
+input,select,textarea{width:100%;background:#0f141b;border:1.5px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#0f141b;color:#fff;font-size:20px;cursor:pointer}
+.qty output{font-size:18px;font-weight:800;min-width:30px;text-align:center}
+.est{margin-top:18px;background:linear-gradient(135deg,#1b2430,#121821);border:1px solid #303a49;border-radius:14px;padding:16px;text-align:center}
+.est .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.est .val{font-size:clamp(28px,7vw,38px);font-weight:900;color:#fff;margin:4px 0}
+.est .det{font-size:12.5px;color:var(--mut)}
+.submit{width:100%;justify-content:center;margin-top:16px;font-size:16px}
+.err{color:#fca5a5;font-size:13px;margin-top:8px;display:none}
+/* aperçu gérant */
+.mgr h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.mgr .hint{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:22px;padding:12px;border:6px solid #1f2630;max-width:420px;margin:0 auto}
+.phone .top{display:flex;align-items:center;gap:10px;padding:6px 6px 10px;border-bottom:1px solid #1f2c33}
+.phone .av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:900;color:#0b141a}
+.phone .top b{font-size:14px}.phone .top small{display:block;color:#8696a0;font-size:11px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;margin:12px 4px 6px;font-size:13.5px;line-height:1.45;white-space:pre-line;opacity:.35;transition:.4s}
+.bubble.live{opacity:1}
+.bubble .t{display:block;text-align:right;font-size:10.5px;color:#a7c7bf;margin-top:4px}
+.mail{background:#fff;color:#1f2937;border-radius:12px;padding:12px;font-size:12.5px;margin:10px 4px 4px}
+.mail b{color:#111}
+.confirm{width:100%;justify-content:center;background:var(--wa);color:#05210f;margin-top:10px}
+.confirm[disabled]{opacity:.45;cursor:not-allowed}
+.confirm.done{background:#14532d;color:#bbf7d0}
+.badge2wa{display:inline-block;margin-top:10px;font-size:12px;color:#86efac;background:rgba(34,197,94,.1);border:1px dashed rgba(34,197,94,.4);padding:6px 10px;border-radius:8px}
+.okmsg{display:none;margin-top:10px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#bbf7d0;border-radius:10px;padding:10px;font-size:13px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:800px){.svc{grid-template-columns:repeat(4,1fr)}}
+.svc .card{padding:16px}
+.svc .ic{font-size:26px}
+.svc h4{margin:6px 0 4px;font-size:15px}
+.svc p{color:var(--mut);font-size:13px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.photos img{width:100%;height:170px;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#1b222c}
+/* ROI */
+.roi{display:grid;gap:14px}
+@media(min-width:800px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card b.big{display:block;font-size:30px;color:var(--acc2);font-weight:900}
+.roi .card p{color:var(--mut);font-size:14px}
+.guar{display:grid;gap:12px;margin-top:16px}
+@media(min-width:800px){.guar{grid-template-columns:1fr 1fr}}
+.guar ul{list-style:none}
+.guar li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.guar li::before{content:"✔ ";color:var(--ok)}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zones span{background:#0f141b;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px}
+/* contact */
+.contact .card{display:grid;gap:12px}
+@media(min-width:800px){.contact .card{grid-template-columns:1.2fr 1fr}}
+.contact a.line{display:flex;gap:10px;align-items:center;text-decoration:none;padding:12px;border-radius:12px;background:#0f141b;border:1px solid var(--line);font-weight:700}
+.map{width:100%;height:240px;border:0;border-radius:12px;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:12.5px;text-align:center}
+/* sticky mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:10px;background:rgba(13,17,23,.96);border-top:1px solid var(--line)}
+.sticky a{justify-content:center;padding:13px 10px;font-size:14.5px}
+@media(min-width:900px){.sticky{left:auto;right:18px;bottom:18px;border:1px solid var(--line);border-radius:16px;width:380px}}
+</style>
 </head>
 <body>
-  <div class="demo-banner">
-    Aperçu personnalisé réalisé pour <strong>Garage GF Automobiles</strong> (Genève) — Version démo prête à mettre en ligne
+
+<div id="promo">
+  <div class="wrap">
+    <span><b>Aperçu personnalisé conçu pour Garage GF Automobiles</b> —</span>
+    <span class="chips"><span>Devis déjà qualifiés avant de rappeler</span><span>Gain de temps énorme au téléphone à l'atelier</span><span>Clients locaux captés 24h/24 sur mobile</span></span>
+    <a href="#devis" class="go">Tester le calculateur ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Garage%20GF%20Automobiles">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
   </div>
-
-  <div class="container">
-    <header>
-      <div class="brand">Garage GF Automobiles <span>•</span> Genève</div>
-      <a class="btn btn-primary" href="tel:+41227946037">Contacter sur WhatsApp</a>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div class="pill">Expertise locale &amp; proximité — Garages &amp; Auto</div>
-        <h1>Un accompagnement fiable, clair et orienté résultat</h1>
-        <p>Contactez-nous directement pour obtenir des informations précises ou planifier votre demande.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="tel:+41227946037">Contacter sur WhatsApp</a>
-          <a class="btn btn-outline" href="#services">Voir nos prestations</a>
-        </div>
-
-        <div class="trust">
-          <div class="trust-item">📍 Basé à Genève</div>
-          <div class="trust-item">⚡ Réponse rapide</div>
-          <div class="trust-item">📱 100% adapté mobile</div>
-          <div class="trust-item">✅ Contact direct sans intermédiaire</div>
-        </div>
-      </div>
-
-      <section id="services">
-        <h2>Nos engagements pour vous</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Écoute &amp; Conseil</h3>
-            <p>Une réponse claire et rapide adaptée à votre situation exacte.</p>
-          </div>
-          <div class="card">
-            <h3>Qualité de Service</h3>
-            <p>Un suivi sérieux du premier contact jusqu’à la réalisation finale.</p>
-          </div>
-          <div class="card">
-            <h3>Proximité Locale</h3>
-            <p>Disponible sur votre ville et les environs avec prise de contact directe.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <h2>Questions fréquentes</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Comment obtenir une réponse rapide ?</h3>
-            <p>Cliquez sur le bouton de contact direct ci-dessous pour échanger immédiatement.</p>
-          </div>
-          <div class="card">
-            <h3>Intervenez-vous dans les environs ?</h3>
-            <p>Oui, nous couvrons toute la zone locale et les communes voisines.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-box">
-          <h2>Contactez Garage GF Automobiles</h2>
-          <p style="color: var(--muted); max-width: 560px; margin: 10px auto 0;">
-            Échangez directement avec nous pour toute question, prise de rendez-vous ou demande de tarif.
-          </p>
-          <div class="contact-info">
-            <span>📍 31 Route de Base 1228 Plan-les-Ouates</span>
-            <span>📞 +41227946037</span>
-            <span>✉️ info@gfautomobiles.ch</span>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="tel:+41227946037" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
-            <a class="btn btn-outline" href="tel:+41227946037">📞 Appeler maintenant</a>
-            <a class="btn btn-outline" href="mailto:info@gfautomobiles.ch?subject=Demande%20d&#39;information%20-%20Garage%20GF%20Automobiles">✉️ Envoyer un email</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 Garage GF Automobiles — Garages &amp; Auto à Genève. Tous droits réservés.
-    </footer>
-  </div>
-
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(garage-gf-automobiles-f087)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
 </div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Garage GF Automobiles">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4f"/><stop offset="1" stop-color="#b3141a"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
+        <g fill="none" stroke="#fff" stroke-width="2.4" opacity=".28"><circle cx="32" cy="32" r="22"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/></g>
+        <text x="32" y="41" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="25" fill="#fff" letter-spacing="-1">GF</text>
+      </svg>
+      <span><strong>GF Automobiles</strong><small>Garage · Plan-les-Ouates</small></span>
+    </a>
+    <a class="hcall" href="tel:+41227946037">📞 022 794 60 37</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🔧 Mécanique & Carrosserie · toutes marques</span>
+    <h1>Votre garage à Plan-les-Ouates.<br><em>Prix estimé en 30 secondes.</em></h1>
+    <p class="lead">Entretien, freins, pneus, diagnostic, carrosserie… Choisissez votre intervention, obtenez une fourchette de prix immédiate et l'atelier vous rappelle avec un devis confirmé.</p>
+    <div class="ctas">
+      <a href="#devis" class="btn red">⚡ Estimer mon intervention</a>
+      <a href="tel:+41227946037" class="btn ghost">🚨 Panne / urgence : appeler</a>
+    </div>
+    <div class="trust"><span>Toutes marques</span><span>Mécanique + carrosserie au même endroit</span><span>Véhicules d'occasion</span><span>31 Route de Base, 1228</span></div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express — fourchette instantanée</h2>
+    <p class="sub">Testez-le comme un client : la fiche complète apparaît à droite, telle que le garage la reçoit.</p>
+    <div class="grid2">
+      <form class="card" id="f" novalidate>
+        <label>1. Type d'intervention</label>
+        <div class="opts" id="type"></div>
+        <label>2. Catégorie du véhicule</label>
+        <div class="opts c4" id="cat"></div>
+        <label id="qlbl">3. Quantité</label>
+        <div class="qty"><button type="button" id="qm">−</button><output id="q">1</output><button type="button" id="qp">+</button><small id="qhint" style="color:var(--mut)"></small></div>
+        <label>4. Délai souhaité</label>
+        <div class="opts c4" id="urg"></div>
+        <div class="est" aria-live="polite">
+          <div class="lbl">Estimation indicative TTC</div>
+          <div class="val" id="price">—</div>
+          <div class="det" id="det">Pièces + main-d'œuvre · confirmé par l'atelier avant toute intervention</div>
+        </div>
+        <label for="veh">Véhicule (marque, modèle, année)</label>
+        <input id="veh" placeholder="ex. VW Golf 7 – 2017" autocomplete="off">
+        <div class="row">
+          <div><label for="nom">Prénom / Nom</label><input id="nom" placeholder="ex. Marc Dubois" autocomplete="name"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="079 123 45 67" autocomplete="tel"></div>
+        </div>
+        <label for="msg">Précisions (facultatif)</label>
+        <textarea id="msg" rows="2" placeholder="ex. bruit à l'avant au freinage, voyant moteur allumé…"></textarea>
+        <button class="btn red submit" type="submit">Recevoir mon devis confirmé →</button>
+        <div class="err" id="err">Merci d'indiquer votre nom et un numéro de téléphone valide.</div>
+        <div class="okmsg" id="cliok">✅ Demande envoyée ! L'atelier GF Automobiles vous rappelle rapidement avec un devis confirmé.</div>
+      </form>
+
+      <aside class="card mgr" id="mgr">
+        <h3>👨‍🔧 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Chaque demande arrive déjà qualifiée : intervention, véhicule, budget, urgence, coordonnées. Plus besoin de 10 minutes au téléphone les mains dans le moteur.</p>
+        <div class="phone">
+          <div class="top"><div class="av">GF</div><div><b>Nouvelles demandes — GF Auto</b><small id="stt">en attente d'une demande…</small></div></div>
+          <div class="bubble" id="bub">🔔 NOUVELLE DEMANDE DE DEVIS
+Remplissez le calculateur pour voir la fiche se générer en direct…<span class="t">--:--</span></div>
+          <div class="mail" id="mail"><b>📧 info@gfautomobiles.ch</b><br>Objet : <span id="msub">Devis express — en attente</span></div>
+          <button class="btn confirm" id="cf" disabled>✔ Confirmer le RDV en 1 clic</button>
+          <div class="okmsg" id="mok"></div>
+        </div>
+        <div style="text-align:center"><span class="badge2wa">🟢 Connectable à votre WhatsApp pro en 2 min</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Nos prestations</h2>
+    <p class="sub">Réparation mécanique et carrosserie toutes marques — et un parc de véhicules d'occasion.</p>
+    <div class="svc">
+      <div class="card"><div class="ic">🛢️</div><h4>Service & entretien</h4><p>Vidange, filtres, révision constructeur.</p></div>
+      <div class="card"><div class="ic">🛑</div><h4>Freinage</h4><p>Plaquettes, disques, liquide de frein.</p></div>
+      <div class="card"><div class="ic">🖥️</div><h4>Diagnostic</h4><p>Voyant allumé, lecture électronique.</p></div>
+      <div class="card"><div class="ic">🚗</div><h4>Carrosserie</h4><p>Bosses, rayures, peinture, éléments.</p></div>
+      <div class="card"><div class="ic">🛞</div><h4>Pneus</h4><p>Montage, équilibrage, changement de saison.</p></div>
+      <div class="card"><div class="ic">❄️</div><h4>Climatisation</h4><p>Recharge et contrôle d'étanchéité.</p></div>
+      <div class="card"><div class="ic">⚙️</div><h4>Embrayage & distribution</h4><p>Remplacement complet toutes marques.</p></div>
+      <div class="card"><div class="ic">🔑</div><h4>Occasions</h4><p>Véhicules d'occasion disponibles au garage.</p></div>
+    </div>
+    <div class="photos">
+      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=70" alt="Mécanicien au travail" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 200%22><rect width=%22400%22 height=%22200%22 fill=%22%231b222c%22/><text x=%22200%22 y=%22110%22 font-size=%2240%22 text-anchor=%22middle%22>🔧</text></svg>'">
+      <img src="https://images.unsplash.com/photo-1600661653561-629509216228?auto=format&fit=crop&w=800&q=70" alt="Carrosserie automobile" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 200%22><rect width=%22400%22 height=%22200%22 fill=%22%231b222c%22/><text x=%22200%22 y=%22110%22 font-size=%2240%22 text-anchor=%22middle%22>🚗</text></svg>'">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage GF Automobiles</h2>
+    <p class="sub">Votre site actuel affiche « en construction » : un client qui cherche un garage ce soir appelle le suivant. Voici la différence.</p>
+    <div class="roi">
+      <div class="card"><b class="big">−70 %</b><h4>de temps au téléphone</h4><p>La fiche arrive avec le véhicule, l'intervention et le budget accepté. Vous rappelez seulement pour confirmer, pas pour tout redemander.</p></div>
+      <div class="card"><b class="big">24h/24</b><h4>clients du soir & week-end captés</h4><p>Un automobiliste de Plan-les-Ouates ou Carouge estime son prix à 22h sur son mobile — la demande vous attend le matin à l'ouverture.</p></div>
+      <div class="card"><b class="big">0 CHF</b><h4>d'abonnement, zéro commission</h4><p>Pas de plateforme intermédiaire qui prend un pourcentage. Les demandes arrivent directement chez vous, par email ou WhatsApp.</p></div>
+    </div>
+    <div class="guar">
+      <div class="card"><h4>Nos engagements</h4><ul>
+        <li>Devis confirmé par l'atelier avant toute intervention</li>
+        <li>Mécanique et carrosserie toutes marques</li>
+        <li>Pas de travaux supplémentaires sans votre accord</li>
+        <li>Site sécurisé HTTPS, données client protégées</li>
+      </ul></div>
+      <div class="card"><h4>📍 Zone desservie</h4><p style="color:var(--mut);font-size:14px">Garage situé 31 Route de Base, 1228 Plan-les-Ouates — accès rapide depuis tout le canton de Genève.</p>
+        <div class="zones"><span>Plan-les-Ouates</span><span>Carouge</span><span>Lancy</span><span>Onex</span><span>Confignon</span><span>Bernex</span><span>Perly-Certoux</span><span>Bardonnex</span><span>Troinex</span><span>Veyrier</span><span>Genève</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <div class="card">
+      <div style="display:grid;gap:10px">
+        <a class="line btn red" href="tel:+41227946037">🚨 Appel atelier / urgence : 022 794 60 37</a>
+        <a class="line" href="mailto:info@gfautomobiles.ch?subject=Demande%20de%20devis">✉️ info@gfautomobiles.ch</a>
+        <a class="line" href="https://www.openstreetmap.org/way/24929346" target="_blank" rel="noopener">📍 31 Route de Base, 1228 Plan-les-Ouates</a>
+        <a class="line" href="http://www.gfautomobiles.ch/" target="_blank" rel="noopener">🔑 Voir nos véhicules d'occasion</a>
+      </div>
+      <iframe class="map" loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=6.105%2C46.162%2C6.135%2C46.178&layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Garage GF Automobiles · 31 Route de Base, 1228 Plan-les-Ouates · <a href="tel:+41227946037">022 794 60 37</a><br>Estimations indicatives, devis définitif confirmé par l'atelier. Démo réalisée pour présentation.</footer>
+
+<div class="sticky">
+  <a class="btn red" href="tel:+41227946037">📞 Appeler le garage</a>
+  <a class="btn ghost" href="#devis">⚡ Prix en 30 s</a>
+</div>
+
+<script>
+const T=[
+ {k:'service',i:'🛢️',n:'Service / vidange',min:190,max:420,q:'Service',qh:'',qmax:1},
+ {k:'freins',i:'🛑',n:'Freins',min:220,max:420,q:'Essieux',qh:'avant / arrière',qmax:2},
+ {k:'pneus',i:'🛞',n:'Pneus (montage)',min:25,max:45,q:'Pneus',qh:'montage + équilibrage',qmax:4,def:4},
+ {k:'diag',i:'🖥️',n:'Diagnostic / voyant',min:90,max:180,q:'Diagnostic',qh:'',qmax:1},
+ {k:'carro',i:'🚗',n:'Carrosserie',min:350,max:850,q:'Éléments',qh:'portière, aile, pare-choc…',qmax:6},
+ {k:'clim',i:'❄️',n:'Climatisation',min:120,max:220,q:'Recharge',qh:'',qmax:1},
+ {k:'embr',i:'⚙️',n:'Embrayage',min:900,max:1800,q:'Kit',qh:'',qmax:1},
+ {k:'distrib',i:'🔩',n:'Courroie distribution',min:650,max:1300,q:'Kit',qh:'',qmax:1}
+];
+const C=[{k:'c',i:'🚙',n:'Citadine',m:1},{k:'b',i:'🚘',n:'Berline / SUV',m:1.2},{k:'p',i:'🏎️',n:'Premium',m:1.45},{k:'u',i:'🚐',n:'Utilitaire',m:1.3}];
+const U=[{k:'s',i:'📅',n:'Standard',s:'sous 1 semaine',m:1},{k:'r',i:'⏱️',n:'Rapide',s:'sous 48 h',m:1.05},{k:'x',i:'🚨',n:'Urgent',s:'aujourd\'hui',m:1.12},{k:'f',i:'🌙',n:'Flexible',s:'je laisse le véhicule',m:.97}];
+let st={t:T[0],c:C[0],u:U[0],q:1};
+const $=id=>document.getElementById(id);
+function build(el,arr,key){
+ $(el).innerHTML=arr.map((o,ix)=>`<button type="button" class="opt${ix===0?' on':''}" data-i="${ix}"><i>${o.i}</i>${o.n}${o.s?`<small>${o.s}</small>`:''}</button>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;[...$(el).children].forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=arr[+b.dataset.i];if(key==='t'){st.q=st.t.def||1}calc()};
+}
+build('type',T,'t');build('cat',C,'c');build('urg',U,'u');
+$('qm').onclick=()=>{if(st.q>1){st.q--;calc()}};
+$('qp').onclick=()=>{if(st.q<st.t.qmax){st.q++;calc()}};
+const fmt=n=>'CHF '+(Math.round(n/10)*10).toLocaleString('fr-CH');
+let lo=0,hi=0,sent=false;
+function calc(){
+ const t=st.t,m=st.c.m*st.u.m;
+ lo=t.min*st.q*m;hi=t.max*st.q*m;
+ $('q').textContent=st.q;$('qlbl').textContent='3. '+t.q+(t.qmax>1?' (1 à '+t.qmax+')':'');
+ $('qhint').textContent=t.qh;
+ const dis=t.qmax===1;$('qm').disabled=dis;$('qp').disabled=dis;$('qm').style.opacity=$('qp').style.opacity=dis?.35:1;
+ $('price').textContent=fmt(lo)+' – '+fmt(hi);
+ $('det').textContent=t.n+' · '+st.c.n+' · '+st.u.n+' — pièces + main-d\'œuvre, confirmé par l\'atelier';
+ preview();
+}
+function now(){const d=new Date();return d.toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'})}
+function esc(s){return s.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+function preview(live){
+ const nom=esc($('nom').value.trim())||'(nom du client)',tel=esc($('tel').value.trim())||'(téléphone)',veh=esc($('veh').value.trim())||'(véhicule)',msg=esc($('msg').value.trim());
+ const urgFlag=st.u.k==='x'?'🚨 URGENT — à traiter aujourd\'hui\n':'';
+ $('bub').innerHTML=`🔔 <b>NOUVELLE DEMANDE DE DEVIS</b>${sent?' ✅':' (brouillon live)'}
+${urgFlag}👤 ${nom} · 📞 ${tel}
+🚗 ${veh} — ${st.c.n}
+🔧 ${st.t.n} × ${st.q} ${st.t.q.toLowerCase()}
+⏱️ Délai : ${st.u.n} (${st.u.s})
+💰 Fourchette annoncée : ${fmt(lo)} – ${fmt(hi)}${msg?'\n📝 « '+msg+' »':''}
+✔ Client informé du prix indicatif → prêt à confirmer<span class="t">${now()} ✓✓</span>`;
+ $('bub').classList.toggle('live',sent||!!$('nom').value||!!$('veh').value);
+ $('msub').textContent=(st.u.k==='x'?'[URGENT] ':'')+'Devis '+st.t.n+' — '+(veh)+' — '+fmt(lo)+'–'+fmt(hi);
+}
+['nom','tel','veh','msg'].forEach(id=>$(id).addEventListener('input',()=>preview()));
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const ok=$('nom').value.trim().length>1&&$('tel').value.replace(/\D/g,'').length>=9;
+ $('err').style.display=ok?'none':'block';if(!ok)return;
+ sent=true;preview();
+ $('stt').textContent='en ligne · nouvelle demande à '+now();
+ $('cliok').style.display='block';
+ const cf=$('cf');cf.disabled=false;cf.classList.remove('done');cf.textContent='✔ Confirmer le RDV en 1 clic';$('mok').style.display='none';
+ if(innerWidth<900)setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),450);
+};
+$('cf').onclick=()=>{
+ const cf=$('cf');cf.disabled=true;cf.classList.add('done');cf.textContent='✅ RDV confirmé — client prévenu';
+ const n=$('nom').value.trim().split(' ')[0]||'';
+ $('mok').innerHTML=`📲 SMS automatique envoyé au client :<br><i>« Bonjour ${esc(n)}, Garage GF Automobiles confirme votre demande (${st.t.n}). Nous vous rappelons pour fixer l'heure de dépôt. 31 Route de Base, Plan-les-Ouates. »</i><br><small>⏰ Relance automatique programmée si le devis reste sans réponse 48 h.</small>`;
+ $('mok').style.display='block';
+};
+$('y').textContent=new Date().getFullYear();
+calc();
+</script>
 <script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-gf-automobiles-f087';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
 </body>
 </html>
