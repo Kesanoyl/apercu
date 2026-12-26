@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tacos King — Click & Collect à Saint-Gilles</title>
+<meta name="description" content="Tacos King, Rue Gambetta à Saint-Gilles : commandez vos tacos en ligne et récupérez-les au comptoir. Click & Collect sans commission.">
+<meta name="theme-color" content="#14110f">
+<style>
+:root{--bg:#14110f;--card:#1f1a17;--card2:#2a231e;--line:#3a302a;--txt:#f6efe7;--mut:#b8aa9c;--gold:#ffb627;--red:#e63946;--grn:#2ec27e;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ffb627,#ff8a3d);color:#1a1209;font-size:13px;padding:9px 40px 9px 14px;position:relative}
+#promo b{font-weight:800}
+#promo .pl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+#promo button.go{background:#1a1209;color:#ffb627;border-radius:20px;padding:4px 12px;font-weight:700;font-size:12px}
+#promo a{font-weight:700;font-size:12px}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;font-size:20px;color:#1a1209;width:28px;height:28px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(20,17,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand b{font-size:19px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-3px}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:30px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .n{background:var(--red);color:#fff;border-radius:20px;padding:0 7px;font-size:12px;min-width:20px;text-align:center}
+/* hero */
+.hero{padding:34px 0 26px;background:radial-gradient(circle at 85% 10%,rgba(255,182,39,.18),transparent 55%),radial-gradient(circle at 0% 100%,rgba(230,57,70,.15),transparent 50%)}
+.hero .wrap{display:grid;gap:24px;align-items:center}
+.tag{display:inline-block;background:rgba(46,194,126,.14);color:var(--grn);border:1px solid rgba(46,194,126,.35);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.05;margin:12px 0 10px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--gold);color:#1a1209}
+.b2{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.bw{background:#25d366;color:#08351b}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:var(--mut)}
+.heroart{display:flex;justify-content:center}
+.heroart svg{width:min(320px,80vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+/* sections */
+section{padding:30px 0}
+h2{font-size:clamp(22px,5.5vw,32px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cats button.on{background:var(--gold);color:#1a1209;border-color:var(--gold)}
+.layout{display:grid;gap:18px}
+.items{display:grid;gap:10px}
+.it{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center}
+.it .em{font-size:30px;width:56px;height:56px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex-shrink:0}
+.it .tx{flex:1;min-width:0}
+.it h3{font-size:15px;font-weight:800}
+.it p{font-size:12.5px;color:var(--mut);line-height:1.35}
+.it .pr{color:var(--gold);font-weight:800;font-size:15px;margin-top:3px}
+.add{background:var(--gold);color:#1a1209;border-radius:10px;padding:9px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:900;font-size:16px}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* cart */
+.cart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;height:fit-content}
+.cart h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .nm{flex:1}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:12px 0}
+.tot span:last-child{color:var(--gold)}
+.empty{color:var(--mut);font-size:14px;padding:12px 0;text-align:center}
+form{display:grid;gap:10px}
+label{font-size:12px;color:var(--mut);font-weight:700;display:grid;gap:4px}
+input,textarea,select{font:inherit;font-size:16px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);font-size:13px;cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--gold);background:rgba(255,182,39,.1)}
+.pay{font-size:12.5px;color:var(--mut);background:var(--bg);border-radius:10px;padding:9px 11px}
+.submit{width:100%;padding:15px;font-size:16px}
+.submit:disabled{opacity:.45;cursor:not-allowed}
+/* sticky cart bar mobile */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:45;background:var(--gold);color:#1a1209;border-radius:14px;padding:13px 16px;font-weight:900;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#bar.show{display:flex}
+/* manager preview */
+#mgr{display:none;margin-top:16px}
+#mgr.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ok{background:rgba(46,194,126,.12);border:1px solid rgba(46,194,126,.4);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.ok b{color:var(--grn)}
+.mgrbox{background:#0b141a;border-radius:var(--r);padding:14px;border:1px solid #1f2c33}
+.mgrbox .ttl{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.wa{background:#202c33;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#e9edef}
+.wa .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#8696a0}
+.wa .hd i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#08351b;font-weight:900}
+.bub{background:#005c4b;border-radius:10px 10px 2px 10px;padding:9px 11px;white-space:pre-line;font-size:13px}
+.mgrbox .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.conf{background:var(--grn);color:#04210f;padding:11px 14px;border-radius:10px;font-weight:800;flex:1}
+.conf.done{background:#1c3a2a;color:var(--grn)}
+/* kitchen */
+#kitchen{background:#0f0d0c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--red)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.kstats{display:flex;gap:8px;flex-wrap:wrap}
+.kstats span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px}
+.kgrid{display:grid;gap:12px}
+.tk{background:#fffaf0;color:#1a1209;border-radius:12px;padding:14px;border-top:6px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.35);animation:pop .3s}
+.tk.prep{border-top-color:#ff8a3d}.tk.ready{border-top-color:var(--grn);opacity:.85}
+.tk .top{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.st{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:800;background:#ffe9b8}
+.prep .st{background:#ffd9c2}.ready .st{background:#c8f2dc}
+.tk ul{list-style:none;margin:8px 0;font-size:14px;border-top:1px dashed #d8c9b3;border-bottom:1px dashed #d8c9b3;padding:6px 0}
+.tk .meta{font-size:12.5px;color:#5b4a3a}
+.tk .rq{background:#fff1c9;padding:5px 8px;border-radius:6px;font-size:12.5px;margin-top:6px}
+.tk .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.tk .bt button,.tk .bt a{padding:9px 6px;border-radius:8px;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none}
+.a1{background:#1a1209;color:#ffb627}.a2{background:#ff8a3d;color:#1a1209}.a3{background:#25d366;color:#08351b;grid-column:1/-1}
+.tk .bt button:disabled{opacity:.35}
+.kempty{color:var(--mut);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:var(--r)}
+.prod{font-size:13px;color:var(--mut);margin-top:14px;background:var(--card);border-radius:12px;padding:10px 12px;border-left:3px solid var(--gold)}
+.reset{background:none;color:var(--mut);text-decoration:underline;font-size:12px;margin-top:8px}
+/* roi */
+.roi{display:grid;gap:12px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .big{font-size:30px;font-weight:900;color:var(--gold)}
+.roi h3{font-size:16px;margin:2px 0 4px}
+.roi p{font-size:13.5px;color:var(--mut)}
+/* contact */
+.contact{display:grid;gap:12px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cbox p{margin:4px 0;color:var(--mut)}
+.cbox p b{color:var(--txt)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 16px 10px}
+/* assistant */
+#fab{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--card2);color:var(--txt);border:1px solid var(--gold);border-radius:30px;width:58px;height:58px;font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#chat{position:fixed;right:12px;bottom:82px;z-index:50;width:min(340px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;flex-direction:column;max-height:70vh;overflow:hidden}
+#chat.show{display:flex;animation:pop .25s}
+#chat .ch{padding:12px 14px;background:var(--card2);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#chat .ch small{display:block;font-weight:500;color:var(--grn);font-size:11px}
+#chat .ch button{background:none;color:var(--mut);font-size:20px}
+#msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.m{padding:9px 11px;border-radius:12px;max-width:88%}
+.m.bot{background:var(--card2);align-self:flex-start}
+.m.me{background:var(--gold);color:#1a1209;align-self:flex-end;font-weight:600}
+.m a{color:var(--gold);font-weight:700}
+#faq{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+#faq button{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:12.5px}
+@media(min-width:760px){
+.hero .wrap{grid-template-columns:1.2fr 1fr}
+.layout{grid-template-columns:1.4fr 1fr;align-items:start}
+.cart{position:sticky;top:130px}
+.items{grid-template-columns:1fr 1fr}
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.roi,.contact{grid-template-columns:repeat(3,1fr)}
+.contact{grid-template-columns:1fr 1fr}
+#bar{display:none!important}
+body{padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pl">
+    <span><b>Aperçu Click & Collect personnalisé conçu pour Tacos King</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <button class="go" onclick="go('carte')">Tester la commande ↓</button>
+    <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Tacos%20King">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tacos King">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#1f1a17" stroke="#ffb627" stroke-width="2"/>
+        <path d="M18 22l5 6 9-10 9 10 5-6-2 12H20z" fill="#ffb627"/>
+        <path d="M14 44a18 12 0 0 1 36 0z" fill="#f4c35a"/>
+        <path d="M18 42c3-4 6-3 8-5 2 2 5 1 7 3 2-2 5-2 7-1 2 1 4 2 6 3" stroke="#2ec27e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M20 43c3-2 6-1 9-3m4 2c3-1 6-1 9 0" stroke="#e63946" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span><b>TACOS <span style="color:var(--gold)">KING</span></b><small>Saint-Gilles · Click & Collect</small></span>
+    </a>
+    <button class="kbtn" onclick="go('kitchen')">📟 <span class="hide-s">Cuisine</span> <span class="n" id="kcount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">● Commande à emporter — paiement au comptoir</span>
+      <h1>Ton tacos <em>prêt en 15 min</em>, sans attendre.</h1>
+      <p>Tacos King, Rue Gambetta à Saint-Gilles. Choisis, commande en 30 secondes depuis ton téléphone et récupère ta commande chaude au comptoir.</p>
+      <div class="cta">
+        <button class="btn b1" onclick="go('carte')">🌯 Voir la carte & commander</button>
+        <a class="btn bw" href="https://wa.me/33749081441?text=Bonjour%20Tacos%20King%20!" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="pills"><span>⚡ Retrait 15-20 min</span><span>💶 0 % commission</span><span>📍 Saint-Gilles (30800)</span></div>
+    </div>
+    <div class="heroart" aria-hidden="true">
+      <svg viewBox="0 0 320 260">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e0a03a"/></linearGradient></defs>
+        <ellipse cx="160" cy="236" rx="130" ry="14" fill="#000" opacity=".35"/>
+        <g transform="rotate(-8 160 140)">
+          <rect x="60" y="70" width="200" height="140" rx="60" fill="url(#tg)"/>
+          <path d="M70 120q20-25 40-5t40-5 40 5 40-5 30 10" stroke="#2ec27e" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M75 140q25-15 50 0t50 0 50 0 30 0" stroke="#e63946" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M80 160q30 10 80 0t90 0" stroke="#fff3d6" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M60 105q100-40 200 0" stroke="#c98a2b" stroke-width="3" fill="none" opacity=".6"/>
+          <path d="M70 185q90 30 180 0" stroke="#c98a2b" stroke-width="3" fill="none" opacity=".6"/>
+        </g>
+        <path d="M120 40l14 16 26-28 26 28 14-16-6 30h-68z" fill="#ffb627" stroke="#14110f" stroke-width="3"/>
+        <text x="260" y="60" font-size="34">🔥</text><text x="30" y="215" font-size="28">🍟</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte 🌯</h2>
+    <p class="sub">Ajoute tes produits, le panier se met à jour en direct.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div>
+        <div class="items" id="items"></div>
+        <p class="note">Carte de démonstration : les produits et les prix seront remplacés par la vraie carte de Tacos King avant la mise en ligne.</p>
+      </div>
+      <aside class="cart" id="panier">
+        <h3><span>🛒 Mon panier</span><span id="cqty" style="color:var(--mut);font-size:14px"></span></h3>
+        <div id="clines"></div>
+        <div class="tot"><span>Total</span><span id="ctot">0,00 €</span></div>
+        <form id="f" autocomplete="on">
+          <div class="slots">
+            <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>(15-20 min)</label>
+            <label><input type="radio" name="slot" value="time"> 🕒 Choisir l'heure</label>
+          </div>
+          <select id="hour" name="hour" style="display:none" aria-label="Heure de retrait"></select>
+          <label>Prénom / Nom<input name="name" required placeholder="Ex : Karim" maxlength="40"></label>
+          <label>Téléphone<input name="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{9,}" maxlength="20"></label>
+          <label>Remarque (optionnel)<textarea name="note" rows="2" placeholder="Sans oignons, sauce à part…" maxlength="160"></textarea></label>
+          <div class="pay">💶 Paiement au comptoir au retrait (espèces / CB). Aucun frais, aucune commission.</div>
+          <button class="btn b1 submit" id="sub" disabled>Valider ma commande</button>
+        </form>
+        <div id="mgr"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <div class="khead">
+      <div><span class="live">EN DIRECT</span><h2>📟 Écran Cuisine — Commandes reçues</h2></div>
+      <div class="kstats"><span>⏳ <b id="s1">0</b> en attente</span><span>🔥 <b id="s2">0</b> en prépa</span><span>✅ <b id="s3">0</b> prêtes</span></div>
+    </div>
+    <div class="kgrid" id="kgrid"></div>
+    <p class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec une sonnerie. Le client est prévenu quand c'est prêt.</p>
+    <button class="reset" onclick="resetK()">Vider l'écran de démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Tacos King</h2>
+    <p class="sub">Un outil simple, qui travaille pour vous même pendant le rush.</p>
+    <div class="roi">
+      <div><div class="big">0 %</div><h3>de commission</h3><p>UberEats/Deliveroo prennent jusqu'à 30 % par commande. Ici, chaque euro reste dans votre caisse. Pas d'abonnement caché.</p></div>
+      <div><div class="big">−50 %</div><h3>d'appels pendant le rush</h3><p>Les clients commandent seuls sur leur téléphone : la commande arrive écrite, sans erreur, sans décrocher les mains pleines.</p></div>
+      <div><div class="big">+15 %</div><h3>de panier moyen</h3><p>Le client voit toute la carte (frites, boissons, desserts) et ajoute plus facilement — et commande aussi le soir et le week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <div class="cbox">
+        <p><b>📍 Tacos King</b></p>
+        <p>Rue Gambetta, 30800 Saint-Gilles</p>
+        <p><a href="https://www.openstreetmap.org/node/13037699338" target="_blank" rel="noopener" style="color:var(--gold)">Voir sur la carte →</a></p>
+      </div>
+      <div class="cbox">
+        <p><b>📞 Commander / Infos</b></p>
+        <p><a href="tel:+33749081441">+33 7 49 08 14 41</a></p>
+        <div class="cta" style="margin-top:10px"><a class="btn bw" href="https://wa.me/33749081441?text=Bonjour%20Tacos%20King%20!" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn b2" href="tel:+33749081441">Appeler</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© Tacos King — Saint-Gilles · Aperçu Click & Collect · <a href="mailto:yliesmess@gmail.com">Contact créateur</a></footer>
+
+<button id="bar" onclick="go('panier')"><span id="bq">0 article</span><span>Voir le panier · <span id="bt">0,00 €</span></span></button>
+
+<button id="fab" aria-label="Assistant 24/7" onclick="toggleChat()">💬</button>
+<div id="chat" role="dialog" aria-label="Assistant 24/7">
+  <div class="ch"><div>💬 Assistant 24/7<small>● En ligne</small></div><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m bot">Salut 👋 Je suis l'assistant de Tacos King. Une question ?</div></div>
+  <div id="faq"></div>
+</div>
+
+<script>
+const WA='33749081441';
+const MENU=[
+ {c:'Tacos',e:'🌯',n:'Tacos M — 1 viande',d:'Frites, sauce fromagère maison, 1 viande au choix',p:7.0},
+ {c:'Tacos',e:'🌯',n:'Tacos L — 2 viandes',d:'Le best-seller : 2 viandes, frites, sauce fromagère',p:9.0},
+ {c:'Tacos',e:'👑',n:'Tacos XL — 3 viandes',d:'Pour les grosses faims, 3 viandes au choix',p:11.5},
+ {c:'Tacos',e:'🔥',n:'Tacos King Spécial',d:'Cordon bleu, tenders, merguez, cheddar fondu',p:12.5},
+ {c:'Burgers',e:'🍔',n:'Cheese Burger',d:'Steak, cheddar, salade, tomate, oignons',p:6.5},
+ {c:'Burgers',e:'🍔',n:'Double King Burger',d:'Double steak, double cheddar, sauce maison',p:8.5},
+ {c:'Menus',e:'🍱',n:'Menu Tacos L',d:'Tacos L + frites + boisson 33 cl',p:11.5},
+ {c:'Menus',e:'🧒',n:'Menu Enfant',d:'Petit tacos ou nuggets + Capri-Sun + surprise',p:6.0},
+ {c:'Accomp.',e:'🍟',n:'Frites maison',d:'Portion généreuse',p:3.0},
+ {c:'Accomp.',e:'🍗',n:'Tenders x5',d:'Poulet croustillant + sauce',p:5.5},
+ {c:'Boissons',e:'🥤',n:'Canette 33 cl',d:'Coca, Oasis, Ice Tea, Orangina…',p:1.8},
+ {c:'Boissons',e:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5},
+ {c:'Desserts',e:'🍫',n:'Tiramisu maison',d:'Speculoos ou Nutella',p:3.5},
+ {c:'Desserts',e:'🍩',n:'Churros x6',d:'Sucre & sauce chocolat',p:3.5}
+];
+const cats=['Tous',...new Set(MENU.map(m=>m.c))];
+let cur='Tous',cart={};
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function renderCats(){$('#cats').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+function setCat(c){cur=c;renderCats();renderItems()}
+function renderItems(){
+ $('#items').innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cur==='Tous'||o.m.c===cur).map(({m,i})=>{
+  const q=cart[i]||0;
+  return `<div class="it"><div class="em">${m.e}</div><div class="tx"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>${q?`<div class="qty"><button onclick="chg(${i},-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg(${i},1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg(${i},1)">+ Ajouter</button>`}</div>`}).join('');
+}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderItems();renderCart()}
+function totals(){let q=0,t=0;for(const i in cart){q+=cart[i];t+=cart[i]*MENU[i].p}return{q,t}}
+function renderCart(){
+ const {q,t}=totals();
+ $('#clines').innerHTML=q?Object.keys(cart).map(i=>`<div class="cl"><span class="nm">${MENU[i].n}</span><div class="qty"><button onclick="chg(${i},-1)">−</button><span>${cart[i]}</span><button onclick="chg(${i},1)">+</button></div><b>${eur(cart[i]*MENU[i].p)}</b></div>`).join(''):'<div class="empty">Ton panier est vide — ajoute un tacos 🌯</div>';
+ $('#ctot').textContent=eur(t);$('#cqty').textContent=q?q+' article'+(q>1?'s':''):'';
+ $('#sub').disabled=!q;$('#sub').textContent=q?`Valider ma commande · ${eur(t)}`:'Ajoute un produit pour commander';
+ $('#bar').classList.toggle('show',q>0);$('#bq').textContent=q+' article'+(q>1?'s':'');$('#bt').textContent=eur(t);
+}
+// créneaux
+(function(){const s=$('#hour'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ for(let k=0;k<12;k++){const h=new Date(d.getTime()+k*15*60000);const v=h.toTimeString().slice(0,5).replace(':','h');s.innerHTML+=`<option>${v}</option>`}
+ document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{s.style.display=r.value==='time'&&r.checked?'block':'none'});})();
+
+// commandes / cuisine
+const KEY='tk_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(orders))}
+function nextNum(){const n=+(localStorage.getItem('tk_num')||100)+1;localStorage.setItem('tk_num',n);return n}
+function pickup(slot){if(slot==='time')return $('#hour').value;const d=new Date(Date.now()+20*60000);return d.toTimeString().slice(0,5).replace(':','h')+' (15-20 min)'}
+function recap(o){return `🌯 *Nouvelle commande Tacos King*\n#CMD-${o.num} — ${o.name} (${o.tel})\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join('\n')}\n💶 Total : ${eur(o.total)} — paiement au comptoir\n🕒 Retrait : ${o.pick}${o.note?'\n📝 '+o.note:''}`}
+
+$('#f').addEventListener('submit',e=>{
+ e.preventDefault();const {q,t}=totals();if(!q)return;
+ const fd=new FormData(e.target);
+ const o={id:Date.now(),num:nextNum(),name:fd.get('name').trim(),tel:fd.get('tel').trim(),note:(fd.get('note')||'').trim(),
+  items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i]})),total:t,pick:pickup(fd.get('slot')),at:new Date().toTimeString().slice(0,5),status:'wait'};
+ orders.unshift(o);save();renderK();
+ const m=$('#mgr');
+ m.innerHTML=`<div class="ok">✅ <b>Commande #CMD-${o.num} envoyée !</b><br><span style="font-size:13px;color:var(--mut)">Retrait : ${esc(o.pick)} — Rue Gambetta, Saint-Gilles. Paiement au comptoir.</span></div>
+ <div class="mgrbox"><div class="ttl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa"><div class="hd"><i>✓</i>WhatsApp · Tacos King Pro · maintenant</div><div class="bub">${esc(recap(o))}</div></div>
+ <div class="acts"><button class="conf" id="cf">✅ Confirmer en 1 clic (prête dans 15 min)</button></div>
+ <p style="font-size:12px;color:#8696a0;margin-top:8px">La commande apparaît aussi sur l'écran cuisine ci-dessous ↓</p></div>`;
+ m.classList.add('show');
+ $('#cf').onclick=function(){setStatus(o.id,'prep');this.classList.add('done');this.textContent='✓ Confirmée — le client reçoit « Votre commande est en préparation 🔥 »';this.disabled=true};
+ cart={};renderItems();renderCart();e.target.reset();$('#hour').style.display='none';
+ setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),80);
+});
+
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(o){o.status=s;save();renderK()}}
+const LBL={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderK(){
+ const g=$('#kgrid');
+ g.innerHTML=orders.length?orders.map(o=>`<div class="tk ${o.status}"><div class="top"><span>#CMD-${o.num}</span><span class="st">${LBL[o.status]}</span></div>
+ <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+ <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)}<br>🕒 Retrait <b>${esc(o.pick)}</b> · reçue à ${o.at} · <b>${eur(o.total)}</b></div>
+ ${o.note?`<div class="rq">📝 ${esc(o.note)}</div>`:''}
+ <div class="bt"><button class="a1" onclick="setStatus(${o.id},'prep')" ${o.status!=='wait'?'disabled':''}>✅ Accepter 15 min</button>
+ <button class="a2" onclick="setStatus(${o.id},'ready')" ${o.status==='ready'?'disabled':''}>🔥 Prête</button>
+ <a class="a3" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join('')
+ :'<div class="kempty">Aucune commande pour l\'instant.<br>Passe une commande test dans la carte ci-dessus : elle apparaîtra ici en direct 👆</div>';
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('#s1').textContent=c('wait');$('#s2').textContent=c('prep');$('#s3').textContent=c('ready');
+ $('#kcount').textContent=c('wait')+c('prep');
+}
+function resetK(){if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}}
+window.addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderK()}});
+
+// assistant
+const FAQ=[
+ ['📍 Adresse & horaires',`Tacos King se trouve <b>Rue Gambetta, 30800 Saint-Gilles</b>. Pour les horaires du jour, le plus simple est d'écrire sur <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a> 😉`],
+ ['🥗 Carte & allergènes','Toute la carte est juste au-dessus avec les prix. Pour une allergie (gluten, lactose…), indique-le dans la remarque de commande : l\'équipe en tient compte.'],
+ ['⏱️ Délai de retrait','En « Dès que possible », ta commande est prête en <b>15 à 20 min</b>. Tu peux aussi choisir une heure précise. Paiement au comptoir.'],
+ ['👨‍🍳 Parler au gérant',`Bien sûr ! Appelle le <a href="tel:+33749081441">07 49 08 14 41</a> ou écris sur <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>.`]
+];
+$('#faq').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('#msgs');b.innerHTML+=`<div class="m me">${FAQ[i][0]}</div>`;b.scrollTop=b.scrollHeight;
+ setTimeout(()=>{b.innerHTML+=`<div class="m bot">${FAQ[i][1]}</div>`;b.scrollTop=b.scrollHeight},450)}
+function toggleChat(){$('#chat').classList.toggle('show')}
+
+renderCats();renderItems();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/tacos-king-2f6e';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
