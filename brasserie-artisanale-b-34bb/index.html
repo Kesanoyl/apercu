@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasserie Artisanale Belle de Maine — Angers | Réservation de table</title>
+<meta name="description" content="Brasserie Artisanale Belle de Maine, Rue des Moulins à Angers. Réservez votre table en direct, sans commission.">
+<style>
+:root{--amber:#c8862b;--amber2:#e3a64a;--brown:#2a1a10;--brown2:#3d2717;--cream:#f8f1e5;--ink:#1d140d;--muted:#7a6a5a;--green:#2f8f5b;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+/* Bandeau */
+#topbar{background:var(--brown);color:#f3e3c7;font-size:.82rem;padding:8px 40px 8px 14px;position:relative;text-align:center}
+#topbar b{color:var(--amber2)}
+#topbar .tb-links{display:inline-flex;gap:10px;margin-left:8px;flex-wrap:wrap;justify-content:center}
+#topbar a.btn-s{background:var(--amber);color:#fff;text-decoration:none;padding:3px 10px;border-radius:20px;font-weight:600}
+#topbar a.reply{color:#d9c4a0;font-size:.78rem}
+#topbar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f3e3c7;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+/* Header */
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-t{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.05;color:var(--brown)}
+.brand-t small{display:block;font-family:system-ui;font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+nav a{text-decoration:none;font-size:.9rem;margin-left:16px;color:var(--brown2)}
+nav .cta{background:var(--amber);color:#fff;padding:9px 16px;border-radius:30px;font-weight:600}
+@media(max-width:700px){nav a:not(.cta){display:none}}
+/* Hero */
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:center;background:linear-gradient(135deg,#3d2717,#7a4a1c)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.55),rgba(20,12,6,.8))}
+.hero .wrap{position:relative;z-index:2;padding-top:50px;padding-bottom:50px}
+.tag{display:inline-block;background:rgba(200,134,43,.25);border:1px solid var(--amber2);color:#ffe2b0;padding:4px 12px;border-radius:30px;font-size:.8rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:12px}
+.hero p.lead{font-size:1.08rem;max-width:560px;opacity:.92;margin-bottom:22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:40px;font-size:.98rem}
+.btn-a{background:var(--amber);color:#fff}.btn-a:hover{background:#b07322}
+.btn-g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-wa{background:var(--wa);color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pills span{background:rgba(255,255,255,.12);padding:7px 12px;border-radius:10px;font-size:.85rem}
+section{padding:60px 0}
+.sec-t{text-align:center;margin-bottom:30px}
+.sec-t h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--brown)}
+.sec-t p{color:var(--muted);margin-top:6px}
+/* Carte */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.mcard{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 4px 18px rgba(42,26,16,.07)}
+.mcard h3{color:var(--amber);font-size:1.15rem;margin-bottom:10px;border-bottom:1px dashed #e7d7bd;padding-bottom:8px}
+.mcard li{list-style:none;padding:6px 0;font-size:.93rem;display:flex;justify-content:space-between;gap:10px}
+.mcard li em{color:var(--muted);font-style:normal;font-size:.8rem;white-space:nowrap}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px}
+/* Réservation */
+#reserver{background:linear-gradient(180deg,#f8f1e5,#efe2cc)}
+.resa-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.resa-grid{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 6px 24px rgba(42,26,16,.09)}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px;color:var(--brown2)}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #e2d3bb;border-radius:10px;font-size:16px;font-family:inherit;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:80px;padding:11px 8px;border:1.5px solid #e2d3bb;background:#fffdf9;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--brown2)}
+.seg button.on,.slot.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot{min-width:0}
+.slot.full{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.cov{display:flex;align-items:center;gap:10px}
+.cov button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--amber);background:#fff;font-size:1.3rem;cursor:pointer;color:var(--amber)}
+.cov b{font-size:1.3rem;min-width:30px;text-align:center}
+.err{color:#b3261e;font-size:.85rem;margin-top:10px;min-height:1em}
+.submit{width:100%;justify-content:center;margin-top:18px;font-size:1.05rem}
+.ok-msg{display:none;background:#e9f6ee;border:1px solid #b8e0c7;color:#1f5e3b;border-radius:10px;padding:12px;margin-top:14px;font-size:.92rem}
+/* Aperçu gérant */
+#gerant{display:none;margin-top:18px;border:2px dashed var(--amber);border-radius:var(--r);padding:16px;background:#fffaf2;animation:pop .4s}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+#gerant h4{font-size:.95rem;color:var(--brown);margin-bottom:10px}
+.notif{background:#e7ffdb;border-radius:12px;padding:12px 14px;font-size:.9rem;box-shadow:0 2px 6px rgba(0,0,0,.08);position:relative}
+.notif .hd{display:flex;align-items:center;gap:8px;font-weight:700;color:#075e54;margin-bottom:6px;font-size:.85rem}
+.notif pre{white-space:pre-wrap;font-family:inherit}
+.notif .time{text-align:right;font-size:.7rem;color:#6b7c6b}
+.confirmed{background:var(--green)!important}
+/* Panneau salle */
+.panel h3{font-size:1.15rem;color:var(--brown);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h3 small{font-family:system-ui;font-size:.75rem;color:var(--muted);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:var(--cream);border-radius:10px;padding:9px;text-align:center;font-size:.72rem;color:var(--muted)}
+.stats b{display:block;font-size:1.3rem;color:var(--brown)}
+.rlist{max-height:430px;overflow:auto}
+.ritem{border:1px solid #eadcc4;border-radius:10px;padding:11px;margin-bottom:8px;font-size:.86rem}
+.ritem .top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.badge{font-size:.7rem;padding:2px 8px;border-radius:20px;background:#fff1d6;color:#8a5a12;white-space:nowrap}
+.badge.c{background:#dff3e6;color:#1f6b40}
+.ritem .meta{color:var(--muted);margin:4px 0 8px}
+.ritem .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ritem button,.ritem a{font-size:.78rem;padding:6px 10px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;font-weight:600}
+.b-ok{background:var(--green);color:#fff}.b-wa{background:#e8fbe9;color:#128c4b}.b-del{background:#f4eee6;color:#7a6a5a}
+.empty{color:var(--muted);text-align:center;padding:20px;font-size:.9rem}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roi .c{background:#fff;border-radius:var(--r);padding:22px;border-top:4px solid var(--amber);box-shadow:0 4px 18px rgba(42,26,16,.07)}
+.roi .ic{font-size:1.8rem}.roi h3{margin:8px 0 6px;color:var(--brown);font-size:1.15rem}.roi p{font-size:.92rem;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.gal div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#7a4a1c,#c8862b)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* Contact */
+#contact{background:var(--brown);color:#f3e3c7}
+#contact h2{color:#fff}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.ct .c{background:var(--brown2);border-radius:var(--r);padding:18px}
+.ct .c b{display:block;color:var(--amber2);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+footer{background:#1a100a;color:#a8957d;text-align:center;font-size:.8rem;padding:20px 18px 90px}
+/* Assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--brown);color:#fff;border:0;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;font-size:.9rem}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--brown);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem}
+#bot .bh button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:.88rem}
+.msg{background:var(--cream);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.msg.u{background:var(--amber);color:#fff;margin-left:30px}
+#bot .qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#bot .qs button{text-align:left;background:#fff;border:1.5px solid #eadcc4;border-radius:10px;padding:9px 11px;cursor:pointer;font-size:.85rem;color:var(--brown2)}
+#bot .qs button:hover{border-color:var(--amber)}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  ✨ Aperçu personnalisé conçu pour <b>Brasserie Artisanale Belle de Maine</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <span class="tb-links"><a class="btn-s" href="#reserver">Tester la réservation ↓</a><a class="reply" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Belle%20de%20Maine">Me répondre →</a></span>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-label="Logo Belle de Maine">
+        <circle cx="32" cy="32" r="30" fill="#2a1a10"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#c8862b" stroke-width="1.5"/>
+        <path d="M22 22h16v22a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#e3a64a"/>
+        <path d="M22 22c0-4 3-6 5-5 1-3 6-3 7 0 3-1 5 1 4 5z" fill="#f8f1e5"/>
+        <path d="M38 27h3a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-3" fill="none" stroke="#e3a64a" stroke-width="2.5"/>
+        <path d="M26 30v12M30 30v12M34 30v12" stroke="#c8862b" stroke-width="1.2" opacity=".7"/>
+        <text x="32" y="58" text-anchor="middle" font-family="Georgia" font-size="7" fill="#e3a64a" font-weight="700">B·D·M</text>
+      </svg>
+      <span class="brand-t">Belle de Maine<small>Brasserie artisanale · Angers</small></span>
+    </a>
+    <nav><a href="#carte">La carte</a><a href="#contact">Accès</a><a class="cta" href="#reserver">Réserver</a></nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=70" alt="Salle de la brasserie" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍺 Brasserie artisanale · Rue des Moulins, Angers</span>
+    <h1>Brasserie Artisanale<br>Belle de Maine</h1>
+    <p class="lead">Bières artisanales, cuisine de brasserie et bonne humeur au cœur d'Angers. Réservez votre table en 30 secondes, directement auprès de nous — sans plateforme, sans commission.</p>
+    <div class="btns">
+      <a class="btn btn-a" href="#reserver">📅 Réserver une table</a>
+      <a class="btn btn-wa" href="https://wa.me/33660026255?text=Bonjour%20Belle%20de%20Maine%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-g" href="tel:+33660026255">📞 06 60 02 62 55</a>
+    </div>
+    <div class="pills"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>⚡ Confirmation rapide</span></div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-t"><h2>La carte</h2><p>Bières de la maison & cuisine de brasserie</p></div>
+    <div class="menu">
+      <div class="mcard"><h3>🍺 Nos bières</h3><ul>
+        <li>Blonde de la maison <em>prix à compléter</em></li>
+        <li>Ambrée artisanale <em>prix à compléter</em></li>
+        <li>Blanche / IPA de saison <em>prix à compléter</em></li>
+        <li>Planche de dégustation <em>prix à compléter</em></li></ul></div>
+      <div class="mcard"><h3>🍽️ À table</h3><ul>
+        <li>Planche apéro à partager <em>prix à compléter</em></li>
+        <li>Burger de la brasserie <em>prix à compléter</em></li>
+        <li>Plat du jour <em>prix à compléter</em></li>
+        <li>Dessert maison <em>prix à compléter</em></li></ul></div>
+      <div class="mcard"><h3>🥤 Sans alcool</h3><ul>
+        <li>Softs & limonades artisanales <em>prix à compléter</em></li>
+        <li>Bière sans alcool <em>prix à compléter</em></li>
+        <li>Cafés & thés <em>prix à compléter</em></li></ul></div>
+    </div>
+    <p class="note">Structure d'exemple : vos vrais plats, bières et prix seront intégrés (modifiables en 1 minute, + QR code menu pour les tables).</p>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <div class="sec-t"><h2>📅 Réserver une table</h2><p>Réservation directe · aucune plateforme · aucun frais</p></div>
+    <div class="resa-grid">
+      <div class="box">
+        <form id="f" novalidate>
+          <div class="row">
+            <div><label for="date">Date</label><input type="date" id="date" required></div>
+            <div><label>Couverts</label><div class="cov"><button type="button" onclick="cov(-1)">−</button><b id="covN">2</b><button type="button" onclick="cov(1)">+</button></div></div>
+          </div>
+          <label>Service</label>
+          <div class="seg" id="svc"><button type="button" class="on" data-v="Midi">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+          <label>Créneau horaire</label>
+          <div class="slots" id="slots"></div>
+          <label>Préférence</label>
+          <div class="seg" id="zone"><button type="button" class="on" data-v="Salle">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤷 Indifférent</button></div>
+          <div class="row">
+            <div><label for="nom">Nom</label><input id="nom" placeholder="Ex : Martin" autocomplete="name"></div>
+            <div><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel"></div>
+          </div>
+          <label for="msg">Message (optionnel)</label>
+          <textarea id="msg" rows="2" placeholder="Anniversaire, allergie, chaise bébé…"></textarea>
+          <div class="err" id="err"></div>
+          <button class="btn btn-a submit" type="submit">✅ Envoyer ma demande de réservation</button>
+          <div class="ok-msg" id="okMsg"></div>
+        </form>
+        <div id="gerant">
+          <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+          <div class="notif">
+            <div class="hd">🟢 WhatsApp · Nouvelle réservation</div>
+            <pre id="notifTxt"></pre>
+            <div class="time" id="notifTime"></div>
+          </div>
+          <div class="btns" style="margin-top:12px">
+            <button class="btn btn-a" id="gConfirm" style="font-size:.9rem;padding:11px 18px">✅ Confirmer en 1 clic</button>
+            <a class="btn btn-wa" id="gWa" target="_blank" rel="noopener" style="font-size:.9rem;padding:11px 18px">💬 Répondre au client</a>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:8px">Le client reçoit aussitôt sa confirmation. Vous gérez tout depuis votre téléphone, même en plein service.</p>
+        </div>
+      </div>
+      <div class="box panel">
+        <h3>📟 Gestion réservations côté salle <small>démo · sauvegardé</small></h3>
+        <div class="stats"><div><b id="sT">0</b>Demandes</div><div><b id="sC">0</b>Confirmées</div><div><b id="sP">0</b>Couverts</div></div>
+        <div class="rlist" id="rlist"></div>
+        <button class="btn b-del" style="width:100%;justify-content:center;margin-top:8px;font-size:.8rem;padding:9px" onclick="if(confirm('Vider la démo ?')){R=[];save();render()}">🗑️ Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Belle de Maine</h2><p>Un site qui travaille pour vous, même quand vous êtes derrière le comptoir</p></div>
+    <div class="roi">
+      <div class="c"><div class="ic">⏱️</div><h3>Moins d'appels pendant le service</h3><p>Les clients réservent seuls (date, couverts, créneau, salle/terrasse). Vous confirmez en 1 clic au lieu de décrocher en plein coup de feu.</p></div>
+      <div class="c"><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Les recherches « brasserie Angers » se font souvent tard ou le dimanche : votre réservation reste ouverte 24h/24 et vous apparaissez sur Google.</p></div>
+      <div class="c"><div class="ic">💶</div><h3>0 % commission, 0 abonnement</h3><p>Pas de plateforme qui prélève par couvert : chaque réservation et chaque client fidélisé vous appartiennent. Site + réservation : 220 € une fois.</p></div>
+    </div>
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=70" alt="Bières artisanales" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=70" alt="Ambiance brasserie" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=70" alt="Burger de brasserie" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-t"><h2>Nous trouver</h2><p style="color:#d9c4a0">Au plaisir de vous accueillir à Angers</p></div>
+    <div class="ct">
+      <div class="c"><b>Adresse</b>Rue des Moulins<br>49080 Angers<br><a href="https://www.openstreetmap.org/node/13452247636" target="_blank" rel="noopener" style="color:var(--amber2);font-size:.85rem">Voir sur la carte →</a></div>
+      <div class="c"><b>Téléphone</b><a href="tel:+33660026255" style="text-decoration:none;font-size:1.1rem">06 60 02 62 55</a></div>
+      <div class="c"><b>WhatsApp</b><a class="btn btn-wa" style="padding:10px 16px;font-size:.9rem" href="https://wa.me/33660026255?text=Bonjour%20Belle%20de%20Maine%20!" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Brasserie Artisanale Belle de Maine · Rue des Moulins, 49080 Angers · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br>Démo réalisée pour Belle de Maine · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">🍺 Assistant Belle de Maine <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">📍 Horaires & adresse ?</button>
+    <button onclick="ask(1)">🍽️ La carte & les allergies ?</button>
+    <button onclick="ask(2)">📅 Réserver une table</button>
+    <button onclick="ask(3)">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const WA='33660026255';
+const SLOTS={Midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:15','13:30'],Soir:['18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']};
+let st={svc:'Midi',zone:'Salle',slot:null,cov:2};
+let R=[];try{R=JSON.parse(localStorage.getItem('bdm_resa')||'[]')}catch(e){R=[]}
+function save(){try{localStorage.setItem('bdm_resa',JSON.stringify(R))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('#date').min=iso(today);$('#date').value=iso(today);$('#yr').textContent=today.getFullYear();
+function fmtDate(v){if(!v)return'';const d=new Date(v+'T12:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function seg(id,key,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;cb&&cb()})}
+seg('svc','svc',()=>{st.slot=null;drawSlots()});seg('zone','zone');
+function drawSlots(){
+  const box=$('#slots');box.innerHTML='';
+  const d=$('#date').value, isToday=d===iso(new Date()), now=new Date();
+  SLOTS[st.svc].forEach((t,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;
+    const [h,m]=t.split(':').map(Number);
+    const past=isToday&&(h*60+m)<=(now.getHours()*60+now.getMinutes()+30);
+    const full=((d.charCodeAt(9)||0)+i)%7===0;
+    if(past||full){b.classList.add('full');b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+    if(st.slot===t)b.classList.add('on');
+    b.onclick=()=>{st.slot=t;drawSlots()};box.appendChild(b)});
+}
+$('#date').onchange=()=>{st.slot=null;drawSlots()};
+function cov(n){st.cov=Math.min(20,Math.max(1,st.cov+n));$('#covN').textContent=st.cov}
+drawSlots();
+$('#f').onsubmit=e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),date=$('#date').value,msg=$('#msg').value.trim();
+  if(!date)return err.textContent='Choisissez une date.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  const r={id:Date.now(),nom,tel,date,svc:st.svc,slot:st.slot,cov:st.cov,zone:st.zone,msg,ok:false,at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+  R.unshift(r);save();render();showGerant(r);
+  const ok=$('#okMsg');ok.style.display='block';
+  ok.innerHTML='🎉 Merci '+esc(nom)+' ! Votre demande pour <b>'+r.cov+' pers.</b> le <b>'+fmtDate(date)+' à '+r.slot+'</b> ('+esc(r.zone)+') est bien transmise à la brasserie. Confirmation par SMS/WhatsApp très vite.';
+  $('#nom').value='';$('#tel').value='';$('#msg').value='';st.slot=null;drawSlots();
+  setTimeout(()=>$('#gerant').scrollIntoView({behavior:'smooth',block:'center'}),150);
+};
+function notifText(r){return '📅 '+fmtDate(r.date)+' — '+r.svc+' '+r.slot+'\n👥 '+r.cov+' couvert'+(r.cov>1?'s':'')+' · '+r.zone+'\n👤 '+r.nom+' · 📞 '+r.tel+(r.msg?'\n📝 '+r.msg:'')}
+function clientWa(r){const p=r.tel.replace(/\D/g,'').replace(/^0/,'33');return 'https://wa.me/'+p+'?text='+encodeURIComponent('Bonjour '+r.nom+', c\'est la Brasserie Belle de Maine 🍺 Votre table pour '+r.cov+' le '+fmtDate(r.date)+' à '+r.slot+' est confirmée. À très vite !')}
+let cur=null;
+function showGerant(r){cur=r.id;$('#gerant').style.display='block';$('#notifTxt').textContent=notifText(r);$('#notifTime').textContent=r.at+' ✓✓';$('#gWa').href=clientWa(r);const b=$('#gConfirm');b.classList.remove('confirmed');b.textContent='✅ Confirmer en 1 clic';b.disabled=false}
+$('#gConfirm').onclick=()=>{confirmR(cur)};
+function confirmR(id){const r=R.find(x=>x.id===id);if(!r)return;r.ok=true;save();render();
+  if(id===cur){const b=$('#gConfirm');b.classList.add('confirmed');b.textContent='✔️ Réservation confirmée — client prévenu';b.disabled=true}}
+function delR(id){R=R.filter(x=>x.id!==id);save();render()}
+function render(){
+  const l=$('#rlist');
+  $('#sT').textContent=R.length;$('#sC').textContent=R.filter(r=>r.ok).length;$('#sP').textContent=R.reduce((a,r)=>a+r.cov,0);
+  if(!R.length){l.innerHTML='<div class="empty">Aucune réservation pour l\'instant.<br>👉 Testez le formulaire : la demande apparaît ici en temps réel.</div>';return}
+  l.innerHTML=R.map(r=>'<div class="ritem"><div class="top"><span>'+esc(r.nom)+' · '+r.cov+' pers.</span><span class="badge'+(r.ok?' c':'')+'">'+(r.ok?'✔ Confirmée':'⏳ À confirmer')+'</span></div><div class="meta">📅 '+fmtDate(r.date)+' · '+r.svc+' '+r.slot+' · '+esc(r.zone)+'<br>📞 '+esc(r.tel)+(r.msg?' · 📝 '+esc(r.msg):'')+'</div><div class="acts">'+(r.ok?'':'<button class="b-ok" onclick="confirmR('+r.id+')">✅ Confirmer en 1 clic</button>')+'<a class="b-wa" href="'+esc(clientWa(r))+'" target="_blank" rel="noopener">💬 Client</a><button class="b-del" onclick="delR('+r.id+')">Supprimer</button></div></div>').join('');
+}
+render();
+/* Assistant */
+function toggleBot(){const b=$('#bot');b.style.display=b.style.display==='block'?'none':'block'}
+const QA=[
+ ['Horaires & adresse ?','📍 Brasserie Artisanale Belle de Maine — Rue des Moulins, 49080 Angers.<br>🕒 Services midi et soir (horaires détaillés à confirmer par la brasserie). Pour une question précise : <a href="tel:+33660026255">06 60 02 62 55</a>.'],
+ ['La carte & les allergies ?','🍺 Bières artisanales et cuisine de brasserie : <a href="#carte" onclick="toggleBot()">voir la carte</a>.<br>⚠️ Allergie ou régime particulier ? Indiquez-le dans le champ « Message » de la réservation, l\'équipe adapte au mieux.'],
+ ['Réserver une table','📅 Choisissez date, service, créneau et salle/terrasse : c\'est direct et sans frais. <a href="#reserver" onclick="toggleBot()"><b>Réserver maintenant →</b></a>'],
+ ['Parler au gérant','👤 Écrivez directement à la brasserie sur <a href="https://wa.me/'+WA+'?text=Bonjour%2C%20j%27ai%20une%20question." target="_blank" rel="noopener"><b>WhatsApp</b></a> ou appelez le <a href="tel:+33660026255">06 60 02 62 55</a>.']
+];
+function ask(i){const bb=$('#bb');bb.insertAdjacentHTML('beforeend','<div class="msg u">'+QA[i][0]+'</div><div class="msg">'+QA[i][1]+'</div>');bb.scrollTop=bb.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-artisanale-b-34bb';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
