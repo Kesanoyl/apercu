@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gourmet Burger — Click &amp; Collect · La Grande-Motte</title>
+<meta name="description" content="Gourmet Burger, 231 Place Paul Valéry, La Grande-Motte : commandez vos burgers en ligne et récupérez-les sur place, sans commission.">
+<meta name="theme-color" content="#16110d">
+<style>
+:root{--bg:#16110d;--bg2:#211912;--card:#2a2018;--line:#3a2d22;--cream:#fbf3e4;--muted:#c9b9a2;--mustard:#f5b301;--red:#d6402b;--green:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,var(--mustard),#ffcf4a);color:#1b130c;font-size:13px;position:relative;padding:9px 44px 9px 14px}
+#promo .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo b{font-weight:800}
+#promo .pill{background:#1b130c;color:var(--mustard);padding:4px 10px;border-radius:99px;font-weight:700;text-decoration:none;font-size:12px}
+#promo .x{position:absolute;right:8px;top:6px;background:none;font-size:20px;color:#1b130c;width:30px;height:30px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,17,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:18px;letter-spacing:.5px;line-height:1.05}
+.brand small{display:block;font-size:10px;color:var(--mustard);letter-spacing:2px;text-transform:uppercase}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--cream);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;text-decoration:none}
+.badge{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 6px;font-weight:800}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:42px 0 34px}
+.hero .grid{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;font-weight:900;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--mustard)}
+.hero p.lead{color:var(--muted);margin:14px 0 18px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:99px;font-size:12.5px}
+.chip b{color:var(--mustard)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--mustard);color:#1b130c;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(245,179,1,.25);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--line);box-shadow:none;margin-left:6px}
+.himg{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#3b2817,#7a3a1a);position:relative}
+.himg img{width:100%;height:100%;object-fit:cover;display:block}
+.himg .tag{position:absolute;left:12px;bottom:12px;background:rgba(22,17,13,.85);padding:8px 12px;border-radius:12px;font-size:13px}
+.himg .tag b{color:var(--green)}
+/* Sections */
+section{padding:38px 0}
+h2{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+/* Carte */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;background:var(--card);color:var(--cream);border:1px solid var(--line);padding:9px 15px;border-radius:99px;font-weight:600;font-size:14px}
+.cat.on{background:var(--mustard);color:#1b130c;border-color:var(--mustard)}
+.items{display:grid;gap:12px}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center;transition:border-color .2s}
+.item.inc{border-color:var(--mustard)}
+.ico{flex:0 0 64px;height:64px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;font-size:32px}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15.5px;line-height:1.2}
+.item p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.item .pr{font-weight:800;color:var(--mustard);margin-top:5px}
+.add{background:var(--mustard);color:#1b130c;font-weight:800;padding:9px 13px;border-radius:12px;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:12px;padding:4px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--line);color:var(--cream);font-size:18px;font-weight:700}
+.qty span{min-width:16px;text-align:center;font-weight:800}
+.tagv{font-size:10.5px;background:#2f4b2a;color:#b8f0a8;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+/* Cart bar + drawer */
+#cartbar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--mustard);color:#1b130c;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s}
+#cartbar.show{transform:none}
+#cartbar .n{background:#1b130c;color:var(--mustard);border-radius:99px;padding:2px 9px;margin-right:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg2);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s ease;padding:8px 18px 26px;max-width:620px;margin:0 auto;border:1px solid var(--line)}
+.drawer.show{transform:none}
+.grab{width:44px;height:5px;background:var(--line);border-radius:9px;margin:4px auto 12px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dh h3{font-size:20px}
+.close{background:var(--card);color:var(--cream);width:34px;height:34px;border-radius:50%;font-size:18px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding:14px 0}
+.tot span:last-child{color:var(--mustard)}
+form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--mustard);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--card);border:1.5px solid var(--line);color:var(--cream);border-radius:12px;padding:11px 8px;font-size:13.5px;font-weight:700;text-align:center}
+.slot.on{border-color:var(--mustard);background:rgba(245,179,1,.12)}
+.pay{margin-top:12px;font-size:13px;background:var(--card);padding:10px 12px;border-radius:12px;color:var(--muted)}
+.submit{width:100%;margin-top:16px;background:var(--mustard);color:#1b130c;font-weight:900;font-size:16px;padding:15px;border-radius:14px}
+.err{color:#ff8a7a;font-size:13px;margin-top:8px;min-height:18px}
+/* Succès + aperçu gérant */
+.ok{text-align:center;padding:10px 0 4px}
+.ok .big{font-size:44px}
+.ok h3{font-size:22px;margin:6px 0}
+.ok .num{display:inline-block;background:var(--mustard);color:#1b130c;font-weight:900;padding:5px 12px;border-radius:10px;font-size:18px;margin:6px 0}
+.mgr{margin-top:18px;border:1.5px dashed var(--mustard);border-radius:18px;padding:14px;background:rgba(245,179,1,.05)}
+.mgr h4{font-size:14.5px;margin-bottom:10px}
+.wa{background:#0b141a;border-radius:14px;overflow:hidden;text-align:left}
+.wa .top{background:#1f2c34;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:14px}
+.wa .av{width:32px;height:32px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:16px}
+.wa .msg{margin:12px;background:#005c4b;color:#e9edef;border-radius:10px 0 10px 10px;padding:10px 12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.wa .msg small{display:block;text-align:right;color:#a6c7bf;font-size:11px;margin-top:4px}
+.confirm{width:100%;margin-top:10px;background:var(--green);color:#06210f;font-weight:900;padding:13px;border-radius:12px;font-size:15px}
+.confirm.done{background:#1f3b2a;color:#9ff0bd}
+.mini{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.mini a{color:var(--mustard)}
+/* Cuisine */
+#cuisine{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.stat b{font-size:17px;margin-right:4px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9ff0bd;font-weight:700}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.prod{font-size:13px;color:var(--muted);background:var(--card);border-left:3px solid var(--mustard);padding:10px 12px;border-radius:10px;margin-bottom:16px}
+.orders{display:grid;gap:12px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ord .id{font-weight:900;font-size:17px;color:var(--mustard)}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.st.wait{background:#4a2a12;color:#ffc37a}.st.prep{background:#123a4a;color:#8fdcff}.st.ready{background:#1f3b2a;color:#9ff0bd}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord li{padding:2px 0}
+.ord .meta{font-size:12.5px;color:var(--muted)}
+.ord .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ord .acts button,.ord .acts a{flex:1 1 auto;padding:10px;border-radius:11px;font-weight:800;font-size:13px;text-align:center;text-decoration:none}
+.a1{background:var(--mustard);color:#1b130c}.a2{background:var(--red);color:#fff}.a3{background:var(--green);color:#06210f}
+.acts .dis{opacity:.35;pointer-events:none}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;border:1.5px dashed var(--line);border-radius:var(--r)}
+.reset{background:none;color:var(--muted);text-decoration:underline;font-size:12px;margin-top:12px}
+/* ROI + contact */
+.cards{display:grid;gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .e{font-size:28px}
+.rc h3{font-size:17px;margin:6px 0 4px}
+.rc p{font-size:14px;color:var(--muted)}
+.rc b{color:var(--mustard)}
+.contact{display:grid;gap:12px}
+.cbtn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none}
+.cbtn .e{font-size:24px}
+.cbtn small{display:block;color:var(--muted);font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 18px 10px}
+footer a{color:var(--mustard)}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:14px;z-index:55}
+#botbtn{width:58px;height:58px;border-radius:50%;background:var(--cream);color:#1b130c;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.5);position:relative}
+#botbtn span{position:absolute;right:66px;top:14px;background:var(--cream);color:#1b130c;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+#botbox{position:absolute;right:0;bottom:70px;width:min(330px,calc(100vw - 28px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden;display:none}
+#botbox.show{display:block;animation:pop .25s}
+.bh{background:var(--mustard);color:#1b130c;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+.bh button{background:none;font-size:18px}
+.bb{padding:12px;max-height:46vh;overflow-y:auto;font-size:13.5px}
+.bm{background:var(--card);padding:9px 11px;border-radius:12px 12px 12px 2px;margin-bottom:8px}
+.bm.me{background:#3b2c12;margin-left:30px;border-radius:12px 12px 2px 12px}
+.bq{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.bq button{background:var(--card);border:1px solid var(--line);color:var(--cream);text-align:left;padding:9px 11px;border-radius:10px;font-size:13px}
+.bm a{color:var(--mustard);font-weight:700}
+@media(min-width:760px){
+ .hero .grid{grid-template-columns:1.1fr .9fr}
+ .items{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:repeat(3,1fr)}
+ .orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ #cartbar{left:50%;right:auto;width:420px;margin-left:-210px}
+ .drawer{bottom:auto;top:50%;border-radius:22px;transform:translateY(-40%) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+ .drawer.show{transform:translateY(-50%);opacity:1;pointer-events:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="in">
+    <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Gourmet Burger</b> — Click &amp; Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <a class="pill" href="#carte">Tester une commande ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Gourmet%20Burger" style="font-weight:700">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Gourmet Burger">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#f5b301"/>
+        <circle cx="32" cy="32" r="27" fill="#16110d"/>
+        <path d="M15 30c0-9 8-14 17-14s17 5 17 14z" fill="#f5b301"/>
+        <circle cx="25" cy="23" r="1.3" fill="#16110d"/><circle cx="32" cy="21" r="1.3" fill="#16110d"/><circle cx="39" cy="23" r="1.3" fill="#16110d"/>
+        <path d="M14 33h36l-3 3-4-2-4 2-4-2-4 2-4-2-4 2-4-2z" fill="#5cb85c"/>
+        <rect x="15" y="36" width="34" height="5" rx="2.5" fill="#d6402b"/>
+        <path d="M15 43h34c0 4-3 6-6 6H21c-3 0-6-2-6-6z" fill="#f5b301"/>
+      </svg>
+      <span><strong>GOURMET BURGER</strong><small>La Grande-Motte</small></span>
+    </a>
+    <a class="kbtn" href="#cuisine">📟 Cuisine <span class="badge" id="kcount">0</span></a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Vos burgers préférés,<br><em>commandés en 30 s</em>,<br>prêts à emporter.</h1>
+      <p class="lead">Composez votre commande en ligne, choisissez l’heure de retrait et payez sur place au comptoir — 231 Place Paul Valéry, La Grande-Motte.</p>
+      <div class="chips">
+        <span class="chip"><b>0 %</b> commission</span>
+        <span class="chip">⏱ Prêt en <b>15-20 min</b></span>
+        <span class="chip">💳 Paiement au comptoir</span>
+      </div>
+      <a class="cta" href="#carte">🍔 Commander à emporter</a><a class="cta ghost" href="#cuisine">📟 Voir l’écran Cuisine</a>
+    </div>
+    <div class="himg">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=75" alt="Burger gourmet" loading="eager" onerror="this.remove()">
+      <div class="tag">🟢 <b>Commande reçue</b> · #CMD-101 · retrait 19h30</div>
+    </div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte à emporter</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez. Le total se met à jour en direct.</p>
+    <div class="cats" id="cats"></div>
+    <div class="items" id="items"></div>
+    <p class="mini" style="text-align:left;margin-top:14px">Carte de démonstration : vos vrais produits, prix et photos sont intégrés à la mise en ligne.</p>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap">
+    <div class="khead">
+      <div><h2>📟 Espace Cuisine / Commandes reçues</h2><span class="live"><i></i> En direct · ce que voit votre équipe en cuisine</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b>en attente</div>
+      <div class="stat"><b id="s2">0</b>en préparation</div>
+      <div class="stat"><b id="s3">0</b>prêtes</div>
+      <div class="stat"><b id="s4">0 €</b>encaissés au comptoir · 0 € de commission</div>
+    </div>
+    <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec une alerte sonore.</div>
+    <div class="orders" id="orders"></div>
+    <button class="reset" onclick="resetOrders()">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Gourmet Burger</h2>
+    <p class="sub">Un site à vous, qui travaille même quand le téléphone sonne en plein rush.</p>
+    <div class="cards">
+      <div class="rc"><div class="e">💸</div><h3>0 % de commission</h3><p>Sur un panier de 25 €, les plateformes prennent souvent <b>jusqu’à 30 %</b>. Ici, chaque euro reste chez vous. Zéro abonnement imposé.</p></div>
+      <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Les clients commandent seuls, avec l’heure de retrait. Votre équipe reste <b>derrière la plancha</b>, pas au téléphone.</p></div>
+      <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Formules, frites et desserts suggérés en un clic : le client ajoute naturellement. Et vous captez les commandes <b>du soir et du week-end</b> trouvées sur Google.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <p class="sub">Retrait sur place, paiement au comptoir.</p>
+    <div class="contact">
+      <a class="cbtn" href="https://www.openstreetmap.org/node/8491203035" target="_blank" rel="noopener"><span class="e">📍</span><span>231 Place Paul Valéry<small>34280 La Grande-Motte</small></span></a>
+      <a class="cbtn" href="tel:+33614442663"><span class="e">📞</span><span>+33 6 14 44 26 63<small>Appeler le restaurant</small></span></a>
+      <a class="cbtn" href="https://wa.me/33614442663?text=Bonjour%20Gourmet%20Burger%20!" target="_blank" rel="noopener"><span class="e">💬</span><span>WhatsApp<small>Écrire au restaurant</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © Gourmet Burger · La Grande-Motte · Démo réalisée pour Gourmet Burger — site Click &amp; Collect livré en 48 h ·
+  <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Gourmet%20Burger">Me contacter</a>
+</footer>
+
+<button id="cartbar" onclick="openCart()"><span><span class="n" id="cbn">0</span>Voir mon panier</span><span id="cbt">0,00 €</span></button>
+
+<div class="ov" id="ov" onclick="closeCart()"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Panier">
+  <div class="grab"></div>
+  <div id="dcontent"></div>
+</div>
+
+<div id="bot">
+  <div id="botbox">
+    <div class="bh">💬 Assistant 24/7 · Gourmet Burger <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+    <div class="bb" id="bb"><div class="bm">Bonjour 👋 Je réponds tout de suite, même pendant le rush. Une question ?</div></div>
+    <div class="bq" id="bq"></div>
+  </div>
+  <button id="botbtn" onclick="toggleBot()" aria-label="Assistant 24/7">💬<span>Assistant 24/7</span></button>
+</div>
+
+<script>
+const WA='33614442663';
+const MENU=[
+ {c:'Burgers',id:'b1',n:'Le Classic',d:'Steak haché frais, cheddar, salade, tomate, oignons rouges, sauce maison',p:9.5,e:'🍔'},
+ {c:'Burgers',id:'b2',n:'Le Gourmet',d:'Double steak, cheddar affiné, bacon grillé, oignons confits, sauce BBQ',p:12.9,e:'🍔'},
+ {c:'Burgers',id:'b3',n:'Le Chèvre-Miel',d:'Steak, chèvre chaud, miel, roquette, noix',p:11.9,e:'🍯'},
+ {c:'Burgers',id:'b4',n:'Le Crispy Chicken',d:'Poulet pané croustillant, cheddar, coleslaw, sauce poivre',p:10.9,e:'🍗'},
+ {c:'Burgers',id:'b5',n:'Le Veggie',d:'Galette de légumes, avocat, tomate, sauce yaourt-herbes',p:10.5,e:'🥑',v:1},
+ {c:'Formules',id:'m1',n:'Formule Burger',d:'Burger au choix + frites maison + boisson 33 cl',p:4.5,e:'🍟',x:'+ prix du burger'},
+ {c:'Formules',id:'m2',n:'Menu Kids',d:'Mini cheese + petites frites + jus + surprise',p:8.5,e:'🧒'},
+ {c:'Accompagnements',id:'s1',n:'Frites maison',d:'Pommes de terre fraîches, fleur de sel',p:3.5,e:'🍟',v:1},
+ {c:'Accompagnements',id:'s2',n:'Frites cheddar-bacon',d:'Frites maison nappées de cheddar fondu et bacon',p:5.5,e:'🧀'},
+ {c:'Accompagnements',id:'s3',n:'Onion rings (x6)',d:'Rondelles d’oignon panées, sauce au choix',p:4.5,e:'🧅',v:1},
+ {c:'Boissons',id:'d1',n:'Soda 33 cl',d:'Coca-Cola, Coca Zéro, Orangina, Ice Tea',p:2.5,e:'🥤'},
+ {c:'Boissons',id:'d2',n:'Eau 50 cl',d:'Plate ou gazeuse',p:2,e:'💧'},
+ {c:'Boissons',id:'d3',n:'Milkshake',d:'Vanille, chocolat ou fraise',p:4.9,e:'🥛'},
+ {c:'Desserts',id:'x1',n:'Cookie maison',d:'Pépites de chocolat, cœur fondant',p:2.9,e:'🍪'},
+ {c:'Desserts',id:'x2',n:'Brownie',d:'Chocolat noir et noix de pécan',p:3.5,e:'🍫'}
+];
+const CATS=[...new Set(MENU.map(m=>m.c))];
+let cat=CATS[0], cart={}, slot='asap';
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>MENU.find(m=>m.id===id);
+
+function renderCats(){
+  $('#cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){cat=c;renderCats();renderItems()}
+function renderItems(){
+  $('#items').innerHTML=MENU.filter(m=>m.c===cat).map(m=>{
+    const q=cart[m.id]||0;
+    return `<div class="item ${q?'inc':''}"><div class="ico">${m.e}</div><div class="t"><h3>${m.n}${m.v?'<span class="tagv">Végé</span>':''}</h3><p>${m.d}</p><div class="pr">${m.x?m.x.replace('prix','')+' '+eur(m.p):eur(m.p)}</div></div>${
+      q?`<div class="qty"><button onclick="chg('${m.id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${m.id}',1)" aria-label="Ajouter">+</button></div>`
+       :`<button class="add" onclick="chg('${m.id}',1)">+ Ajouter</button>`}</div>`}).join('');
+}
+function chg(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d); if(!cart[id]) delete cart[id];
+  renderItems(); updBar(); if($('#drawer').classList.contains('show')&&!$('#dcontent').dataset.done) renderCart();
+}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).p*q,0);
+function updBar(){
+  $('#cbn').textContent=count(); $('#cbt').textContent=eur(total());
+  $('#cartbar').classList.toggle('show',count()>0);
+}
+function openCart(){$('#dcontent').dataset.done='';renderCart();$('#ov').classList.add('show');$('#drawer').classList.add('show')}
+function closeCart(){$('#ov').classList.remove('show');$('#drawer').classList.remove('show')}
+function timeOpts(){
+  const o=[],d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+  for(let i=0;i<12;i++){o.push(d.toTimeString().slice(0,5).replace(':','h'));d.setMinutes(d.getMinutes()+15)}
+  return o.map(t=>`<option>${t}</option>`).join('');
+}
+function renderCart(){
+  if(!count()){$('#dcontent').innerHTML=`<div class="dh"><h3>Votre panier</h3><button class="close" onclick="closeCart()">×</button></div><p class="sub">Votre panier est vide. Ajoutez un burger 🍔</p>`;return}
+  const lines=Object.entries(cart).map(([id,q])=>{const m=byId(id);return `<div class="line"><span>${m.e} ${m.n}</span><div class="qty"><button type="button" onclick="chg('${id}',-1)">−</button><span>${q}</span><button type="button" onclick="chg('${id}',1)">+</button></div><b>${eur(m.p*q)}</b></div>`}).join('');
+  $('#dcontent').innerHTML=`<div class="dh"><h3>Votre commande à emporter</h3><button class="close" onclick="closeCart()" aria-label="Fermer">×</button></div>
+  ${lines}<div class="tot"><span>Total</span><span>${eur(total())}</span></div>
+  <form onsubmit="return placeOrder(event)">
+    <label>Heure de retrait</label>
+    <div class="slots"><button type="button" class="slot ${slot==='asap'?'on':''}" onclick="setSlot('asap')">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" class="slot ${slot==='time'?'on':''}" onclick="setSlot('time')">🕒 Heure précise<br><small>choisir un créneau</small></button></div>
+    <select id="ftime" style="margin-top:8px;display:${slot==='time'?'block':'none'}">${timeOpts()}</select>
+    <label for="fname">Votre prénom</label><input id="fname" autocomplete="given-name" placeholder="Ex : Julie" required>
+    <label for="ftel">Téléphone</label><input id="ftel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required>
+    <label for="fnote">Remarque (optionnel)</label><textarea id="fnote" rows="2" placeholder="Sans oignons, cuisson à point, allergie…"></textarea>
+    <div class="pay">💳 Paiement <b>sur place au comptoir</b> (CB ou espèces). Aucune carte bancaire demandée en ligne.</div>
+    <div class="err" id="ferr"></div>
+    <button class="submit">Valider ma commande · ${eur(total())}</button>
+  </form>`;
+}
+function setSlot(s){slot=s;document.querySelectorAll('.slot').forEach((b,i)=>b.classList.toggle('on',(i===0)===(s==='asap')));$('#ftime').style.display=s==='time'?'block':'none'}
+
+/* Commandes (localStorage) */
+const LS='gb_orders_v1';
+let orders=JSON.parse(localStorage.getItem(LS)||'[]');
+const save=()=>localStorage.setItem(LS,JSON.stringify(orders));
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function intl(t){let d=t.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);return d}
+
+function placeOrder(e){
+  e.preventDefault();
+  const name=$('#fname').value.trim(),tel=$('#ftel').value.trim(),note=$('#fnote').value.trim();
+  if(tel.replace(/\D/g,'').length<9){$('#ferr').textContent='Merci d’indiquer un numéro de téléphone valide.';return false}
+  const now=new Date();let pick;
+  if(slot==='asap'){const t=new Date(now.getTime()+18*60000);pick='Dès que possible (~'+t.toTimeString().slice(0,5).replace(':','h')+')'}
+  else pick=$('#ftime').value;
+  const o={num:nextNum(),name,tel,note,pick,items:Object.entries(cart).map(([id,q])=>({n:byId(id).n,q,p:byId(id).p})),total:total(),at:now.toTimeString().slice(0,5).replace(':','h'),st:'wait'};
+  orders.unshift(o);save();renderOrders();
+  cart={};renderItems();updBar();
+  const msg=`🍔 NOUVELLE COMMANDE #CMD-${o.num}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (à payer au comptoir)\n🕒 Retrait : ${o.pick}\n👤 ${o.name} · ${o.tel}${o.note?'\n📝 '+o.note:''}`;
+  $('#dcontent').dataset.done='1';
+  $('#dcontent').innerHTML=`<div class="dh"><span></span><button class="close" onclick="closeCart()" aria-label="Fermer">×</button></div>
+  <div class="ok"><div class="big">✅</div><h3>Merci ${esc(name)}, c’est commandé !</h3><div class="num">#CMD-${o.num}</div><p class="sub" style="margin:6px 0 0">Retrait : <b>${esc(o.pick)}</b> · 231 Place Paul Valéry<br>Paiement au comptoir : <b>${eur(o.total)}</b></p></div>
+  <div class="mgr"><h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+    <div class="wa"><div class="top"><div class="av">🍔</div><div><b>Gourmet Burger · Commandes</b><br><small style="color:#8696a0">en ligne</small></div></div>
+    <div class="msg">${esc(msg)}<small>${o.at} ✓✓</small></div></div>
+    <button class="confirm" id="cfm" onclick="mgrConfirm(${o.num})">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+    <p class="mini">La commande est aussi sur l’<a href="#cuisine" onclick="closeCart()">écran Cuisine ↓</a> · <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">tester l’envoi sur votre WhatsApp</a></p>
+  </div>`;
+  $('#drawer').scrollTop=0;
+  return false;
+}
+function mgrConfirm(n){
+  setSt(n,'prep');
+  const b=$('#cfm');b.classList.add('done');b.textContent='✔ Confirmée — le client est prévenu : prête dans 15 min';b.disabled=true;
+}
+function setSt(n,s){const o=orders.find(x=>x.num===n);if(o){o.st=s;save();renderOrders()}}
+function recap(o){
+  const t=o.st==='ready'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est PRÊTE 🍔 ! À tout de suite chez Gourmet Burger, 231 Place Paul Valéry. Total à régler au comptoir : ${eur(o.total)}.`
+   :`Bonjour ${o.name}, Gourmet Burger a bien reçu votre commande #CMD-${o.num} (${eur(o.total)}). Elle sera prête dans 15 min environ. Merci !`;
+  return `https://wa.me/${intl(o.tel)}?text=${encodeURIComponent(t)}`;
+}
+const LBL={wait:['wait','⏳ En attente'],prep:['prep','👨‍🍳 En préparation'],ready:['ready','🔥 Prête']};
+function renderOrders(){
+  const c=s=>orders.filter(o=>o.st===s).length;
+  $('#s1').textContent=c('wait');$('#s2').textContent=c('prep');$('#s3').textContent=c('ready');
+  $('#s4').textContent=eur(orders.reduce((a,o)=>a+o.total,0)).replace(',00','');
+  $('#kcount').textContent=c('wait')+c('prep');
+  if(!orders.length){$('#orders').innerHTML=`<div class="empty">Aucune commande pour l’instant.<br>Passez une commande test depuis <a href="#carte" style="color:var(--mustard)">la carte</a> : elle apparaîtra ici instantanément.</div>`;return}
+  $('#orders').innerHTML=orders.map(o=>{const [k,l]=LBL[o.st];return `<div class="ord">
+   <div class="oh"><span class="id">#CMD-${o.num}</span><span class="st ${k}">${l}</span></div>
+   <div class="meta">Reçue à ${o.at} · 🕒 Retrait : <b style="color:var(--cream)">${esc(o.pick)}</b></div>
+   <ul>${o.items.map(i=>`<li>${i.q}× ${esc(i.n)}</li>`).join('')}</ul>
+   ${o.note?`<div class="meta">📝 ${esc(o.note)}</div>`:''}
+   <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · <b style="color:var(--mustard)">${eur(o.total)}</b> au comptoir</div>
+   <div class="acts"><button class="a1 ${o.st!=='wait'?'dis':''}" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button><button class="a2 ${o.st==='ready'?'dis':''}" onclick="setSt(${o.num},'ready')">🔥 Prête</button><a class="a3" href="${recap(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div>
+  </div>`}).join('');
+}
+function resetOrders(){if(confirm('Effacer les commandes de démonstration ?')){orders=[];save();renderOrders()}}
+window.addEventListener('storage',e=>{if(e.key===LS){orders=JSON.parse(e.newValue||'[]');renderOrders()}});
+
+/* Assistant */
+const FAQ=[
+ ['📍 Adresse & horaires ?','Nous sommes au <b>231 Place Paul Valéry, 34280 La Grande-Motte</b>. <a href="https://www.openstreetmap.org/node/8491203035" target="_blank" rel="noopener">Voir sur la carte</a>. Pour les horaires du jour, le plus sûr est d’<a href="tel:+33614442663">appeler le restaurant</a>.'],
+ ['🥗 Carte & allergènes ?','Toute la carte est <a href="#carte" onclick="toggleBot()">ici</a> avec les options végé. Pour une allergie (gluten, lactose, fruits à coque…), indiquez-la dans la <b>remarque</b> de commande : la cuisine la voit immédiatement.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », comptez <b>15 à 20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, sans attente.'],
+ ['💬 Parler au gérant','Bien sûr ! <a href="https://wa.me/33614442663?text=Bonjour%20Gourmet%20Burger%2C%20j%27ai%20une%20question" target="_blank" rel="noopener">Écrire sur WhatsApp</a> ou <a href="tel:+33614442663">appeler le +33 6 14 44 26 63</a>.']
+];
+$('#bq').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const bb=$('#bb');bb.insertAdjacentHTML('beforeend',`<div class="bm me">${FAQ[i][0]}</div><div class="bm">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight}
+function toggleBot(){$('#botbox').classList.toggle('show');const s=$('#botbtn span');if(s)s.remove()}
+
+renderCats();renderItems();updBar();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/gourmet-burger-3c35';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
