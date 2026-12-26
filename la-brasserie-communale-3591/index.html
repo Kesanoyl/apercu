@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Brasserie Communale — Réserver une table | Cours Julien, Marseille</title>
+<meta name="description" content="Fabrique et bar à bières artisanales, cantine de produits locaux et de saison — Cours Julien, Marseille. Réservez votre table en direct, 24h/24.">
+<style>
+:root{--ink:#1d1a16;--cream:#f6efe2;--paper:#fffaf1;--amber:#d98e1f;--amber-d:#a8650c;--hop:#4f6b3a;--muted:#6f655a;--line:#e5d9c4;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+/* Bandeau */
+#promo{background:var(--ink);color:#f3e6cf;font-size:13.5px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--amber)}
+#promo .pbtn{display:inline-block;margin:6px 6px 0;background:var(--amber);color:var(--ink);padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:700}
+#promo .reply{color:#cdbfa6;font-size:12.5px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#f3e6cf;font-size:22px;cursor:pointer;line-height:1}
+/* Header */
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand .bn{font-family:Georgia,serif;font-weight:700;font-size:18px;line-height:1.05}
+.brand .bn small{display:block;font-family:system-ui;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav nav a{margin-left:16px;text-decoration:none;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);font-weight:700;border:0;border-radius:99px;padding:12px 20px;cursor:pointer;text-decoration:none;font-size:15px;transition:.15s}
+.btn:hover{background:var(--amber-d);color:#fff}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.btn.wa{background:#25D366;color:#fff}
+@media(max-width:720px){.nav nav a:not(.btn){display:none}}
+/* Hero */
+.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;background:#2a2118}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .in{position:relative;padding:60px 0 44px}
+.hero .tag{display:inline-block;background:rgba(217,142,31,.95);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.hero h1{font-size:clamp(34px,7vw,58px);margin:14px 0 10px;max-width:760px}
+.hero p{font-size:18px;max-width:600px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px);padding:6px 12px;border-radius:99px;font-size:13.5px}
+section{padding:56px 0}
+.kicker{color:var(--amber-d);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(26px,5vw,38px);margin:6px 0 10px}
+.lead{color:var(--muted);max-width:640px}
+/* Booking */
+#reserver{background:var(--paper)}
+.bk{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:860px){.bk{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px rgba(60,40,10,.06)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fffdf8}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot,.pax button{border:1.5px solid var(--line);background:#fffdf8;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;font-weight:600}
+.seg button.on,.slot.on,.pax button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.slot.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.pax{display:flex;gap:6px;flex-wrap:wrap}
+.pax button{min-width:44px;padding:10px}
+.err{color:#b3261e;font-size:13.5px;margin-top:10px;min-height:18px}
+.recap{font-size:14px;background:var(--cream);border-radius:10px;padding:12px;margin-top:14px;color:var(--muted)}
+.ok-box{display:none;background:#eef5e8;border:1px solid #c4dbb3;border-radius:12px;padding:14px;margin-top:14px;color:#2f4a1f}
+/* Gérant preview */
+#preview{display:none;margin-top:18px;border:2px dashed var(--amber);border-radius:var(--r);padding:16px;background:#fff8ec;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#preview h3{font-size:18px;margin-bottom:10px}
+.notif{background:#e7ffdb;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14.5px;box-shadow:0 1px 2px rgba(0,0,0,.12);position:relative}
+.notif .hd{display:flex;align-items:center;gap:8px;font-weight:700;color:#075e54;margin-bottom:6px;font-size:13px}
+.notif .t{position:absolute;right:10px;bottom:6px;font-size:11px;color:#6b7c6b}
+.mail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;color:var(--muted)}
+.confirmed{background:var(--hop)!important;color:#fff!important}
+/* Panel salle */
+.panel{background:var(--ink);color:#f3e6cf;border-radius:var(--r);padding:18px}
+.panel h3{color:#fff;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel .stats{display:flex;gap:8px;margin:12px 0}
+.panel .stats div{flex:1;background:rgba(255,255,255,.07);border-radius:10px;padding:8px;text-align:center;font-size:12px}
+.panel .stats b{display:block;font-size:20px;color:var(--amber)}
+.res{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.res .top{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:#fff}
+.res .meta{opacity:.8;font-size:13px}
+.res .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.res .act button,.res .act a{font-size:12.5px;padding:6px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:700;text-decoration:none}
+.b-ok{background:var(--amber);color:var(--ink)}
+.b-wa{background:#25D366;color:#fff}
+.b-del{background:transparent;color:#cdbfa6;border:1px solid rgba(255,255,255,.2)!important}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#ffd37a;color:var(--ink);white-space:nowrap}
+.badge.c{background:#9ccf7d}
+.empty{opacity:.65;font-size:14px;padding:14px 0}
+/* Bières */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.beers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.beer{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.beer h3{font-size:18px}
+.beer .b{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.beer .pill{display:inline-block;font-size:12px;background:var(--cream);border-radius:99px;padding:3px 9px;margin:2px 4px 0 0}
+.beer .pill.bio{background:#e2ecd8;color:var(--hop);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#d9c9ad}
+@media(max-width:600px){.gal{grid-template-columns:1fr 1fr}.gal img:last-child{display:none}}
+.roi .card .ico{font-size:30px}
+.roi .card h3{font-size:19px;margin:8px 0 6px}
+.roi .card p{color:var(--muted);font-size:15px}
+.roi .card b.big{display:block;font-size:26px;color:var(--amber-d);font-family:Georgia,serif}
+footer{background:var(--ink);color:#e8dcc6;padding:44px 0 90px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ct a{color:#ffd37a}
+footer .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer small{display:block;margin-top:26px;opacity:.6}
+/* Bot */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border:2px solid var(--amber);border-radius:99px;padding:11px 16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden;border:1px solid var(--line)}
+#bot .bh{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#bot .msgs{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.m{padding:9px 12px;border-radius:12px;margin:6px 0;max-width:90%}
+.m.b{background:var(--cream)}
+.m.u{background:var(--amber);margin-left:auto;font-weight:600}
+#bot .qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#bot .qs button{text-align:left;border:1.5px solid var(--line);background:#fffdf8;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+#bot .qs button:hover{border-color:var(--amber)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ Aperçu personnalisé conçu pour <b>La Brasserie Communale</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <br><a class="pbtn" href="#reserver">Tester la réservation ↓</a> <a class="reply" href="mailto:yliesmess@gmail.com?subject=Démo%20réservation%20-%20La%20Brasserie%20Communale">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="https://brasseriecommunale.fr/themes/brasserie/assets/img/brasserie-communale_logo.png" alt="Logo La Brasserie Communale" onerror="this.replaceWith(document.getElementById('svgLogo').content.cloneNode(true))">
+      <span class="bn">La Brasserie Communale<small>Cours Julien · Marseille</small></span>
+    </a>
+    <nav><a href="#bieres">Nos bières</a><a href="#roi">Avantages</a><a href="#contact">Contact</a><a class="btn" href="#reserver" style="padding:9px 16px;margin-left:14px;color:var(--ink)">Réserver</a></nav>
+  </div>
+</header>
+<template id="svgLogo"><svg width="44" height="44" viewBox="0 0 64 64" aria-label="BC"><circle cx="32" cy="32" r="30" fill="#1d1a16" stroke="#d98e1f" stroke-width="3"/><path d="M22 22h16v24a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#d98e1f"/><path d="M38 27h4a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-4" fill="none" stroke="#d98e1f" stroke-width="3"/><path d="M21 22c0-4 4-6 7-5 2-3 7-3 9 0 3 0 4 3 2 5z" fill="#fffaf1"/><text x="30" y="43" font-family="Georgia" font-size="11" font-weight="700" text-anchor="middle" fill="#1d1a16">BC</text></svg></template>
+
+<main id="top">
+<section class="hero">
+  <img class="bg" src="https://brasseriecommunale.fr/storage/app/uploads/public/5d0/bbe/4cc/5d0bbe4cc6ee0829625637.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=70';">
+  <div class="wrap in">
+    <span class="tag">Fabrique & bar à bières artisanales</span>
+    <h1>Votre table à la Brasserie Communale, réservée en 30 secondes.</h1>
+    <p>Bières artisanales, cantine de produits locaux et de saison, événements culturels — au cœur du Cours Julien.</p>
+    <div class="chips"><span>💸 0 % commission</span><span>🕐 Réservation 24h/24</span><span>📲 Confirmation instantanée</span></div>
+    <a class="btn" href="#reserver">📅 Réserver une table</a>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <div class="kicker">Réservation directe</div>
+    <h2>Réservez votre table</h2>
+    <p class="lead">Choisissez votre service, votre créneau et votre place. Votre demande arrive directement à l'équipe en salle — sans plateforme, sans commission.</p>
+    <div class="bk">
+      <form class="card" id="form" novalidate>
+        <div class="row">
+          <div><label for="date">Date</label><input type="date" id="date" required></div>
+          <div><label>Service</label><div class="seg" id="service"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div></div>
+        </div>
+        <label>Nombre de couverts</label>
+        <div class="pax" id="pax"></div>
+        <label>Créneau horaire</label>
+        <div class="slots" id="slots"></div>
+        <label>Préférence</label>
+        <div class="seg" id="place"><button type="button" data-v="Salle" class="on">🍺 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Peu importe">🤷 Peu importe</button></div>
+        <div class="row">
+          <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Camille Martin" required></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+        </div>
+        <label for="email">Email (optionnel)</label><input id="email" type="email" autocomplete="email" placeholder="vous@email.fr">
+        <label for="note">Précision (allergie, anniversaire, poussette…)</label><textarea id="note" rows="2" placeholder="Optionnel"></textarea>
+        <div class="recap" id="recap"></div>
+        <div class="err" id="err"></div>
+        <button class="btn" style="width:100%;margin-top:4px" type="submit">✅ Envoyer ma demande de réservation</button>
+        <div class="ok-box" id="okBox"></div>
+        <div id="preview">
+          <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <div class="notif"><div class="hd">🟢 WhatsApp · Réservations Brasserie Communale</div><div id="nBody"></div><span class="t" id="nTime"></span></div>
+          <div class="mail" id="mBody"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="btn" id="pConfirm">✅ Confirmer en 1 clic</button>
+            <a class="btn ghost" style="color:var(--ink)" href="#salle">📟 Voir le panneau salle</a>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Le client reçoit automatiquement sa confirmation + un rappel WhatsApp la veille.</p>
+        </div>
+      </form>
+
+      <div id="salle">
+        <div class="panel">
+          <h3>📟 Gestion réservations côté salle <button type="button" class="b-del" id="demo" style="font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer;background:transparent;color:#cdbfa6">+ exemple</button></h3>
+          <div class="stats"><div><b id="sTot">0</b>demandes</div><div><b id="sPend">0</b>à confirmer</div><div><b id="sCov">0</b>couverts</div></div>
+          <div id="list"></div>
+          <p style="font-size:12px;opacity:.6;margin-top:10px">Démo : données enregistrées sur cet appareil (localStorage). En production : synchronisé sur le téléphone du gérant.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bieres">
+  <div class="wrap">
+    <div class="kicker">Nos bières, mais pas que…</div>
+    <h2>À la pression et en bouteille</h2>
+    <p class="lead">Une sélection de brasseries artisanales indépendantes, majoritairement bio, à déguster avec la cantine locale et de saison.</p>
+    <div class="beers" id="beers"></div>
+    <div class="gal">
+      <img src="https://brasseriecommunale.fr/storage/app/uploads/public/5d0/bbd/cc5/5d0bbdcc527cf329281391.jpg" alt="La Brasserie Communale" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=70'">
+      <img src="https://brasseriecommunale.fr/storage/app/uploads/public/5d0/bbc/2a1/5d0bbc2a18931818867349.jpg" alt="Bières artisanales" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=70'">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=70" alt="Salle de restaurant" loading="lazy" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section id="roi" class="roi" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="kicker">Concrètement</div>
+    <h2>Ce que ça change concrètement pour La Brasserie Communale</h2>
+    <div class="grid3">
+      <div class="card"><div class="ico">⏱️</div><b class="big">≈ 5 h / semaine</b><h3>de téléphone en moins</h3><p>Plus besoin de décrocher en plein coup de feu : les demandes arrivent structurées (date, couverts, créneau, salle/terrasse), vous confirmez en 1 clic.</p></div>
+      <div class="card"><div class="ico">🌙</div><b class="big">24h/24 · 7j/7</b><h3>Clients captés le soir & le week-end</h3><p>Ceux qui réservent à 23 h ou le dimanche matin ne tombent plus sur un répondeur : ils réservent directement chez vous plutôt qu'ailleurs.</p></div>
+      <div class="card"><div class="ico">💸</div><b class="big">0 % commission</b><h3>Zéro abonnement plateforme</h3><p>Pas de frais par couvert ni d'abonnement mensuel : la relation client et le fichier restent à vous. Rappels WhatsApp automatiques inclus.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="color:#fff">Nous rencontrer</h2>
+    <div class="ct">
+      <div><b>📍 Adresse</b><br>Cours Julien<br>13006 Marseille<br><a href="https://www.google.com/maps/search/?api=1&query=La+Brasserie+Communale+Cours+Julien+13006+Marseille" target="_blank" rel="noopener">Itinéraire →</a></div>
+      <div><b>📞 Téléphone / WhatsApp</b><br><a href="tel:+33675201145">+33 6 75 20 11 45</a><br><b>✉️ Email</b><br><a href="mailto:contact@brasseriecommunale.fr">contact@brasseriecommunale.fr</a></div>
+      <div><b>🌐 En ligne</b><br><a href="https://brasseriecommunale.fr/" target="_blank" rel="noopener">brasseriecommunale.fr</a><br><a href="https://www.instagram.com/brasseriecommunale" target="_blank" rel="noopener">Instagram @brasseriecommunale</a></div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="#reserver">📅 Réserver une table</a>
+      <a class="btn wa" href="https://wa.me/33675201145?text=Bonjour%20La%20Brasserie%20Communale%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn ghost" style="color:#fff" href="tel:+33675201145">📞 Appeler</a>
+    </div>
+    <small>© La Brasserie Communale — Fabrique et bar à bières artisanales · Démo de réservation directe · <a href="mailto:yliesmess@gmail.com">Me répondre</a></small>
+  </div>
+</footer>
+
+<button id="botBtn" aria-expanded="false">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">🍺 Assistant Brasserie Communale <button aria-label="Fermer" onclick="toggleBot(false)">×</button></div>
+  <div class="msgs" id="msgs"><div class="m b">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button data-q="h">📍 Horaires & adresse ?</button>
+    <button data-q="c">🍺 La carte & les allergies ?</button>
+    <button data-q="r">📅 Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='bc_reservations_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let R=load(),lastId=null;
+const S={service:'Midi',place:'Salle',pax:2,slot:null};
+const SLOTS={Midi:['12:00','12:15','12:30','12:45','13:00','13:30','14:00'],Soir:['19:00','19:30','20:00','20:30','21:00','21:30','22:00']};
+
+// Date
+const d=$('#date'),today=new Date();
+const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+d.min=iso(today);d.value=iso(today);
+const fr=v=>{if(!v)return'';const [y,m,j]=v.split('-');return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
+
+// Pax
+const pax=$('#pax');
+[1,2,3,4,5,6,7,8].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n===8?'8+':n;b.dataset.v=n;if(n===2)b.className='on';pax.appendChild(b)});
+pax.onclick=e=>{const b=e.target.closest('button');if(!b)return;pax.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.pax=+b.dataset.v;recap()};
+
+function seg(id,k){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[k]=b.dataset.v;if(k==='service'){S.slot=null;slots()}recap()}}
+seg('#service','service');seg('#place','place');
+
+function slots(){
+  const box=$('#slots');box.innerHTML='';
+  const now=new Date(),isToday=d.value===iso(now);
+  // pseudo-complet déterministe selon la date
+  const seed=(d.value||'').split('-').reduce((a,b)=>a+ +b,0);
+  SLOTS[S.service].forEach((t,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;
+    const [h,m]=t.split(':');const past=isToday&&(+h*60+ +m)<=now.getHours()*60+now.getMinutes()+30;
+    const full=(seed+i)%5===0;
+    if(past||full){b.classList.add('full');b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+    if(S.slot===t&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{S.slot=t;slots();recap()};
+    box.appendChild(b);
+  });
+  if(S.slot&&!SLOTS[S.service].includes(S.slot))S.slot=null;
+}
+d.onchange=()=>{S.slot=null;slots();recap()};
+function recap(){$('#recap').innerHTML=`📋 <b>${esc(fr(d.value)||'Date ?')}</b> · ${S.service} · ${S.slot||'créneau ?'} · ${S.pax===8?'8+':S.pax} couvert${S.pax>1?'s':''} · ${S.place}`}
+
+// Submit
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),email=$('#email').value.trim(),note=$('#note').value.trim();
+  const err=$('#err');err.textContent='';
+  if(!d.value||d.value<d.min)return err.textContent='Choisissez une date à venir.';
+  if(!S.slot)return err.textContent='Sélectionnez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  if(email&&!/^\S+@\S+\.\S+$/.test(email))return err.textContent='Email invalide.';
+  const r={id:Date.now(),date:d.value,service:S.service,slot:S.slot,pax:S.pax,place:S.place,nom,tel,email,note,status:'pending',at:new Date().toISOString()};
+  R.unshift(r);save(R);lastId=r.id;render();
+  const ok=$('#okBox');ok.style.display='block';
+  ok.innerHTML=`🎉 Merci ${esc(nom)} ! Votre demande pour <b>${S.pax===8?'8+':S.pax} pers.</b> le <b>${esc(fr(r.date))} à ${r.slot}</b> (${r.place}) est bien transmise. Vous recevrez la confirmation par SMS/WhatsApp.`;
+  const txt=`🔔 <b>Nouvelle réservation</b><br>👤 ${esc(nom)} · ${esc(tel)}<br>📅 ${esc(fr(r.date))} — ${r.service} <b>${r.slot}</b><br>👥 ${S.pax===8?'8+':S.pax} couverts · ${r.place}${note?'<br>📝 '+esc(note):''}`;
+  $('#nBody').innerHTML=txt;$('#nTime').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' ✓✓';
+  $('#mBody').innerHTML=`✉️ <b>contact@brasseriecommunale.fr</b> — Objet : Réservation ${esc(nom)} · ${esc(fr(r.date))} ${r.slot} · ${S.pax===8?'8+':S.pax} pers.`;
+  const pc=$('#pConfirm');pc.classList.remove('confirmed');pc.disabled=false;pc.textContent='✅ Confirmer en 1 clic';
+  const p=$('#preview');p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'center'});
+  ['#nom','#tel','#email','#note'].forEach(s=>$(s).value='');
+};
+$('#pConfirm').onclick=()=>{if(lastId)confirmRes(lastId)};
+
+function confirmRes(id){
+  const r=R.find(x=>x.id===id);if(!r)return;r.status='ok';save(R);render();
+  if(id===lastId){const pc=$('#pConfirm');pc.classList.add('confirmed');pc.disabled=true;pc.textContent='✔️ Confirmée — SMS/WhatsApp envoyé au client'}
+}
+function render(){
+  const list=$('#list');
+  $('#sTot').textContent=R.length;$('#sPend').textContent=R.filter(x=>x.status==='pending').length;$('#sCov').textContent=R.reduce((a,x)=>a+ +x.pax,0);
+  if(!R.length){list.innerHTML='<div class="empty">Aucune réservation pour l\'instant. Testez le formulaire ← ou ajoutez un exemple.</div>';return}
+  list.innerHTML=R.map(r=>{
+    const msg=encodeURIComponent(`Bonjour ${r.nom}, c'est La Brasserie Communale 🍺 Votre table pour ${r.pax} le ${fr(r.date)} à ${r.slot} (${r.place}) est confirmée. À bientôt au Cours Julien !`);
+    const num=r.tel.replace(/\D/g,'').replace(/^0/,'33');
+    return `<div class="res"><div class="top"><span>${r.slot} · ${esc(r.nom)}</span><span class="badge ${r.status==='ok'?'c':''}">${r.status==='ok'?'✔ Confirmée':'⏳ À confirmer'}</span></div>
+    <div class="meta">${esc(fr(r.date))} · ${r.service} · ${r.pax===8?'8+':r.pax} couv. · ${esc(r.place)} · ${esc(r.tel)}${r.note?'<br>📝 '+esc(r.note):''}</div>
+    <div class="act">${r.status!=='ok'?`<button class="b-ok" data-ok="${r.id}">✅ Confirmer en 1 clic</button>`:''}<a class="b-wa" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${msg}">WhatsApp client</a><button class="b-del" data-del="${r.id}">Supprimer</button></div></div>`}).join('');
+}
+$('#list').onclick=e=>{const o=e.target.dataset.ok,x=e.target.dataset.del;if(o)confirmRes(+o);if(x){R=R.filter(r=>r.id!==+x);save(R);render()}};
+$('#demo').onclick=()=>{const t=new Date();t.setDate(t.getDate()+1);R.unshift({id:Date.now(),date:iso(t),service:'Soir',slot:'20:00',pax:4,place:'Terrasse',nom:'Julie R.',tel:'06 00 00 00 00',email:'',note:'Anniversaire 🎂',status:'pending',at:new Date().toISOString()});save(R);render()};
+
+// Beers (vraies références du site)
+const BEERS=[
+ ['La Rade','Torpille // Barrac','IPA','5%',1,'Micro-brasserie indépendante bio, créée en plein cœur de Toulon.'],
+ ['Sulauze','Large choix de bières bouteilles','IPA · Blanche · Sour','6%',1,'Domaine de 600 ha en agriculture bio et biodynamique.'],
+ ['Brasserie des Garrigues','Ribouldingue & Frappadingue','Blanche & Double IPA','9%',1,'Brassées selon des méthodes de fabrication naturelle.'],
+ ['La Barbaude',"Nîm'ale & Cèze",'IPA','6.5%',1,'Brasserie artisanale familiale, dans le respect des traditions brassicoles.'],
+ ['BE','Grihète','Blonde & Ambrée','5%',0,'Avec la Mange Soif blonde et ambrée.']
+];
+$('#beers').innerHTML=BEERS.map(b=>`<div class="beer"><h3>${b[1]}</h3><div class="b">${b[0]}</div><p style="font-size:14px;color:var(--muted)">${b[5]}</p><div style="margin-top:8px"><span class="pill">${b[2]}</span><span class="pill">${b[3]}</span>${b[4]?'<span class="pill bio">Bio</span>':''}</div></div>`).join('');
+
+// Bot
+const A={
+ h:['📍 Horaires & adresse ?','Nous sommes <b>Cours Julien, 13006 Marseille</b>. Pour les horaires du jour (et les soirs d\'événements), appelez le <a href="tel:+33675201145">06 75 20 11 45</a> ou consultez <a href="https://www.instagram.com/brasseriecommunale" target="_blank" rel="noopener">notre Instagram</a>.'],
+ c:['🍺 La carte & les allergies ?','Bières artisanales majoritairement bio (La Rade, Sulauze, Garrigues, La Barbaude, BE…) + cantine de produits locaux et de saison. Allergie ou régime ? Indiquez-le dans le champ « Précision » de la réservation, la cuisine est prévenue.'],
+ r:['📅 Réserver une table','Avec plaisir ! Choisissez date, service, couverts et créneau ici 👇 — c\'est 0 commission et la salle reçoit votre demande instantanément.<br><a href="#reserver" onclick="toggleBot(false)"><b>→ Aller à la réservation</b></a>'],
+ g:['👤 Parler au gérant','Bien sûr : <a href="https://wa.me/33675201145?text=Bonjour%2C%20je%20souhaite%20parler%20au%20g%C3%A9rant." target="_blank" rel="noopener"><b>WhatsApp</b></a> · <a href="tel:+33675201145">06 75 20 11 45</a> · <a href="mailto:contact@brasseriecommunale.fr">contact@brasseriecommunale.fr</a>']
+};
+function toggleBot(o){$('#bot').style.display=o?'block':'none';$('#botBtn').setAttribute('aria-expanded',o)}
+$('#botBtn').onclick=()=>toggleBot($('#bot').style.display!=='block');
+document.querySelector('#bot .qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [q,a]=A[b.dataset.q];const m=$('#msgs');
+ m.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${a}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight};
+
+slots();recap();render();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-brasserie-communale-3591';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
