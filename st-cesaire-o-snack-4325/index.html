@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>St Césaire Ô'Snack — Click & Collect à Nîmes</title>
+<meta name="description" content="Commandez en ligne chez St Césaire Ô'Snack, 25 Rue de Mascard à Nîmes. Click & Collect, retrait 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#1a1410">
+<style>
+:root{--bg:#fffaf3;--ink:#1a1410;--mut:#6b5d52;--acc:#e8541c;--acc2:#f6b733;--card:#fff;--line:#efe3d4;--ok:#1f9d55;--r:16px;--sh:0 6px 24px rgba(40,20,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:var(--ink);color:#fbeee0;font-size:13px;padding:10px 40px 10px 14px;position:relative}
+#promo b{color:var(--acc2)}
+#promo .pl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;opacity:.9}
+#promo .act{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+#promo .act a{font-weight:600;font-size:12.5px;padding:5px 11px;border-radius:99px;text-decoration:none}
+#promo .go{background:var(--acc);color:#fff}
+#promo .me{border:1px solid #6b5d52}
+#promo .x{position:absolute;right:8px;top:8px;font-size:20px;width:28px;height:28px;color:#fbeee0}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,250,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{font-size:11.5px;color:var(--mut)}
+.kbtn{background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:9px 12px;border-radius:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kbtn .n{background:var(--acc);border-radius:99px;min-width:20px;height:20px;font-size:12px;display:inline-grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1a10,#5a2a12 60%,#e8541c);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:44px 16px 40px}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:99px;font-size:12.5px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7.5vw,52px);line-height:1.05;letter-spacing:-1px;max-width:640px}
+.hero h1 span{color:var(--acc2)}
+.hero p{margin:14px 0 22px;max-width:520px;opacity:.92;font-size:16px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--acc);color:#fff;box-shadow:0 6px 18px rgba(232,84,28,.4)}
+.b2{background:#fff;color:var(--ink)}
+.b3{background:#25d366;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:13px}
+.chips span{background:rgba(0,0,0,.25);padding:6px 10px;border-radius:10px}
+/* menu */
+section{padding:38px 0}
+h2{font-size:clamp(23px,5.5vw,32px);letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:14.5px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;position:sticky;top:62px;z-index:5;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:9px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--sh)}
+.em{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#fff1df,#ffe0c2)}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15.5px}
+.item p{font-size:12.5px;color:var(--mut);margin:2px 0 6px}
+.item .pr{font-weight:800;color:var(--acc)}
+.add{flex:none;background:var(--acc);color:#fff;font-weight:700;font-size:13.5px;padding:9px 12px;border-radius:12px}
+.add.in{background:var(--ok)}
+.note{font-size:12px;color:var(--mut);margin-top:12px;font-style:italic}
+/* cart */
+#cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+#cart h3{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .nm{flex:1}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:9px;background:#f4ebe0;font-weight:800;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:12px 0 14px}
+.empty{color:var(--mut);font-size:14px;padding:14px 0;text-align:center}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc2);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{padding:11px 8px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:13.5px;background:#fffdf9}
+.slots button.on{border-color:var(--acc);background:#fff1e8;color:var(--acc)}
+.pay{background:#f6f1ea;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.full{width:100%;margin-top:14px}
+.err{color:#c62828;font-size:13px;margin-top:8px;min-height:1em}
+/* confirmation + gérant */
+#done{display:none;margin-top:18px}
+.okbox{background:#eafaf0;border:1px solid #b9ebcb;border-radius:16px;padding:16px;text-align:center}
+.okbox .num{font-size:26px;font-weight:900;color:var(--ok);letter-spacing:.5px}
+.mgr{margin-top:14px;background:#0b141a;color:#e9edef;border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.mgr .hd{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8fa3ad;margin-bottom:10px}
+.wa{background:#202c33;border-radius:14px;overflow:hidden}
+.wa .top{background:#005c4b;padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.wa .msg{padding:12px;font-size:13.5px;white-space:pre-line;line-height:1.5}
+.wa .msg time{display:block;text-align:right;font-size:11px;color:#8fa3ad}
+.conf{width:100%;margin-top:10px;background:#25d366;color:#0b141a;font-weight:800;padding:13px;border-radius:12px}
+.conf.ok{background:#1f9d55;color:#fff}
+.mgr .ft{font-size:12px;color:#8fa3ad;margin-top:8px;text-align:center}
+/* mobile bar */
+#bar{position:fixed;left:10px;right:84px;bottom:12px;z-index:40;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* roi */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.roi b{display:block;font-size:26px;color:var(--acc);margin-bottom:4px}
+.roi h3{font-size:16px;margin-bottom:4px}
+.roi p{font-size:13.5px;color:var(--mut)}
+/* contact */
+.contact{background:var(--ink);color:#fbeee0;border-radius:22px;padding:24px}
+.contact p{opacity:.85;margin:6px 0 16px}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 16px 10px}
+/* cuisine drawer */
+#kitchen{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.55);display:none}
+#kitchen.open{display:block}
+.kp{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:#14110f;color:#f3ece4;display:flex;flex-direction:column;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.kh{padding:16px;border-bottom:1px solid #2c2622;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kh h3{font-size:18px}
+.kh small{display:block;color:#a8998c;font-size:12px;font-weight:400}
+.kstats{display:flex;gap:8px;padding:12px 16px;font-size:12.5px}
+.kstats span{background:#211c19;padding:6px 10px;border-radius:10px}
+.kl{flex:1;overflow-y:auto;padding:4px 16px 16px}
+.ord{background:#211c19;border:1px solid #2f2824;border-left:5px solid var(--acc2);border-radius:14px;padding:13px;margin-top:12px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.ord.prep{border-left-color:var(--acc)}
+.ord.ready{border-left-color:var(--ok);opacity:.85}
+.ord .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .id{font-weight:900;font-size:16px}
+.st{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:#3a2f18;color:var(--acc2)}
+.prep .st{background:#3d2014;color:#ff8a5c}
+.ready .st{background:#14311f;color:#5fd68f}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord .meta{font-size:12.5px;color:#a8998c}
+.ord .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{background:#2f2824;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;text-align:center;text-decoration:none}
+.ord .acts button:disabled{opacity:.35}
+.kf{padding:12px 16px;font-size:12px;color:#a8998c;border-top:1px solid #2c2622;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kf button{color:#ff8a5c;font-size:12px;text-decoration:underline}
+.kempty{text-align:center;color:#a8998c;padding:40px 10px;font-size:14px}
+/* assistant */
+#botBtn{position:fixed;right:12px;bottom:12px;z-index:45;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:16px;padding:12px 13px;font-weight:700;font-size:13.5px}
+#bot{position:fixed;right:12px;bottom:72px;z-index:46;width:min(340px,calc(100% - 24px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot.open{display:block;animation:pop .2s}
+#bot .bh{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+#bot .bb{padding:12px;max-height:300px;overflow-y:auto;font-size:13.5px}
+.bm{background:#f6f1ea;border-radius:12px 12px 12px 4px;padding:9px 11px;margin-bottom:8px}
+.um{background:var(--acc);color:#fff;border-radius:12px 12px 4px 12px;padding:8px 11px;margin:0 0 8px auto;max-width:85%;width:fit-content}
+#bot .qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+#bot .qs button{text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fffdf9}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:90;box-shadow:var(--sh);transition:opacity .3s}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>✨ <b>Aperçu Click & Collect personnalisé conçu pour St Césaire Ô'Snack</b></div>
+  <div class="pl"><span>✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 secondes</span><span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="act"><a href="#carte" class="go">Tester la commande ↓</a><a href="mailto:yliesmess@gmail.com?subject=St%20C%C3%A9saire%20%C3%94'Snack%20-%20Click%20%26%20Collect" class="me">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" aria-label="St Césaire Ô'Snack">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b733"/><stop offset="1" stop-color="#e8541c"/></linearGradient></defs>
+      <rect width="64" height="64" rx="18" fill="#1a1410"/>
+      <path d="M14 34c0-10 8-17 18-17s18 7 18 17z" fill="url(#lg)"/>
+      <circle cx="25" cy="26" r="1.6" fill="#fff8"/><circle cx="33" cy="23" r="1.6" fill="#fff8"/><circle cx="40" cy="27" r="1.6" fill="#fff8"/>
+      <rect x="12" y="36" width="40" height="4" rx="2" fill="#5fd68f"/>
+      <rect x="13" y="42" width="38" height="5" rx="2" fill="#8a3b1a"/>
+      <path d="M14 49h36c0 4-3 6-6 6H20c-3 0-6-2-6-6z" fill="url(#lg)"/>
+      <text x="32" y="13" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#f6b733">SC</text>
+    </svg>
+    <span><strong>St Césaire <span style="color:var(--acc)">Ô'Snack</span></strong><small>Snack · Nîmes</small></span>
+  </a>
+  <button class="kbtn" onclick="openK()">📟 <span class="hide-s">Écran</span> Cuisine <span class="n" id="kCount">0</span></button>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 25 Rue de Mascard · Nîmes</span>
+    <h1>Commandez en 30 s,<br>récupérez <span>chaud en 15-20 min</span>.</h1>
+    <p>Burgers, tacos, pizzas & sandwichs à emporter. Choisissez, validez, payez au comptoir — sans appel, sans attente, sans appli.</p>
+    <div class="ctas">
+      <a href="#carte" class="btn b1">🍔 Voir la carte & commander</a>
+      <a href="tel:+33749627846" class="btn b2">📞 07 49 62 78 46</a>
+    </div>
+    <div class="chips"><span>⚡ Retrait express 15-20 min</span><span>💶 Paiement au comptoir</span><span>0 % commission</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Touchez « + Ajouter », votre panier se met à jour en direct.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div>
+      <div class="grid" id="menu"></div>
+      <p class="note">Carte d'exemple pour la démo : vos vrais produits, formules et prix seront intégrés à la mise en ligne.</p>
+    </div>
+    <aside id="cart">
+      <h3>🛍️ Mon panier <small id="cN" style="font-size:13px;color:var(--mut);font-weight:600">0 article</small></h3>
+      <div id="lines"><div class="empty">Votre panier est vide — ajoutez un plat 👈</div></div>
+      <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+      <form id="f" novalidate>
+        <label>Heure de retrait</label>
+        <div class="slots"><button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" data-s="time">🕒 Heure précise<br><small>au choix</small></button></div>
+        <select id="hr" style="display:none;margin-top:8px"></select>
+        <label for="nm">Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Karim">
+        <label for="ph">Téléphone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <label for="rq">Remarque (facultatif)</label><textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+        <div class="pay">💶 <b>Paiement au comptoir</b> au moment du retrait (espèces / CB).</div>
+        <div class="err" id="err"></div>
+        <button class="btn b1 full" type="submit">Valider ma commande</button>
+      </form>
+      <div id="done"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Ce que ça change concrètement pour St Césaire Ô'Snack</h2>
+  <p class="sub">Un outil qui travaille pour vous, même pendant le rush.</p>
+  <div class="roi">
+    <div><b>0 %</b><h3>Zéro commission, zéro abonnement</h3><p>Jusqu'à 30 % reversés à UberEats/Deliveroo : ici, chaque euro commandé reste dans votre caisse.</p></div>
+    <div><b>−70 %</b><h3>Moins d'appels pendant le rush</h3><p>Les commandes arrivent écrites, claires, sur l'écran cuisine. Plus d'erreurs de prise au téléphone, plus de temps aux fourneaux.</p></div>
+    <div><b>+15 %</b><h3>Panier moyen & clients du soir</h3><p>Suppléments et boissons proposés à chaque commande, et vos clients commandent 24/7 — le soir, le week-end, depuis Google.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <h2>Une faim ? Une question ?</h2>
+    <p>St Césaire Ô'Snack — 25 Rue de Mascard, 30907 Nîmes</p>
+    <div class="ctas">
+      <a class="btn b3" target="_blank" rel="noopener" href="https://wa.me/33749627846?text=Bonjour%20St%20C%C3%A9saire%20%C3%94'Snack%20!">💬 WhatsApp</a>
+      <a class="btn b2" href="tel:+33749627846">📞 07 49 62 78 46</a>
+      <a class="btn b2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=25+Rue+de+Mascard+N%C3%AEmes">📍 Itinéraire</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© St Césaire Ô'Snack · Nîmes — Démo Click & Collect réalisée par <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="bN">0 article</span><span>Voir le panier · <span id="bT">0,00 €</span></span></div>
+
+<div id="kitchen" onclick="if(event.target===this)closeK()">
+  <div class="kp">
+    <div class="kh"><h3>📟 Espace Cuisine — Commandes reçues<small>Mise à jour en direct · <span id="clock"></span></small></h3><button onclick="closeK()" style="font-size:26px;color:#fff" aria-label="Fermer">×</button></div>
+    <div class="kstats"><span>🟡 En attente : <b id="s0">0</b></span><span>🔥 En préparation : <b id="s1">0</b></span><span>✅ Prêtes : <b id="s2">0</b></span></div>
+    <div class="kl" id="kl"></div>
+    <div class="kf"><span>En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine.</span><button onclick="resetK()">Vider</button></div>
+  </div>
+</div>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+  <div class="bh"><span>💬 Assistant St Césaire Ô'Snack</span><button onclick="toggleBot()" style="color:#fff;font-size:18px">×</button></div>
+  <div class="bb" id="bb"><div class="bm">Bonjour 👋 Je réponds à vos questions, même quand l'équipe est en plein service.</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const MENU=[
+ {c:"Burgers",e:"🍔",n:"Burger Classic",d:"Steak, cheddar, salade, tomate, sauce maison",p:7.5},
+ {c:"Burgers",e:"🍔",n:"Double Cheese",d:"Double steak, double cheddar, oignons",p:9.5},
+ {c:"Burgers",e:"🍗",n:"Chicken Crispy",d:"Filet de poulet pané, salade, sauce blanche",p:8},
+ {c:"Tacos",e:"🌯",n:"Tacos 1 viande",d:"Viande au choix, frites, sauce fromagère",p:7},
+ {c:"Tacos",e:"🌯",n:"Tacos 2 viandes",d:"Deux viandes, frites, sauce fromagère",p:9},
+ {c:"Pizzas",e:"🍕",n:"Margherita",d:"Sauce tomate, mozzarella, origan",p:8},
+ {c:"Pizzas",e:"🍕",n:"Orientale",d:"Tomate, mozzarella, merguez, poivrons",p:10.5},
+ {c:"Sandwichs",e:"🥙",n:"Kebab galette",d:"Viande kebab, crudités, sauce au choix",p:7},
+ {c:"Sandwichs",e:"🥖",n:"Américain",d:"Baguette, steak, frites, sauce",p:7.5},
+ {c:"Accomp. & Boissons",e:"🍟",n:"Frites maison",d:"Portion généreuse",p:3},
+ {c:"Accomp. & Boissons",e:"🥤",n:"Canette 33 cl",d:"Coca, Oasis, Ice Tea…",p:1.8},
+ {c:"Accomp. & Boissons",e:"🍰",n:"Tiramisu",d:"Fait maison",p:3.5}
+];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cart={},cat="Tout",slot="asap";
+const cats=["Tout",...new Set(MENU.map(m=>m.c))];
+$('cats').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==cat?'on':''}">${c}</button>`).join('');
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...$('cats').children].forEach(x=>x.classList.toggle('on',x===b));renderMenu()};
+function renderMenu(){
+ $('menu').innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat=="Tout"||o.m.c==cat).map(({m,i})=>`
+ <div class="item"><div class="em">${m.e}</div><div class="t"><h3>${m.n}</h3><p>${m.d}</p><span class="pr">${eur(m.p)}</span></div>
+ <button class="add ${cart[i]?'in':''}" onclick="add(${i})">${cart[i]?'✓ '+cart[i]:'+ Ajouter'}</button></div>`).join('');
+}
+function add(i){cart[i]=(cart[i]||0)+1;render();toast('✅ '+MENU[i].n+' ajouté')}
+function chg(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];render()}
+function totals(){let n=0,t=0;for(const i in cart){n+=cart[i];t+=cart[i]*MENU[i].p}return{n,t}}
+function render(){
+ renderMenu();const{n,t}=totals();const ks=Object.keys(cart);
+ $('lines').innerHTML=ks.length?ks.map(i=>`<div class="line"><span class="nm">${MENU[i].n}</span><div class="q"><button onclick="chg(${i},-1)" aria-label="Retirer">−</button><b>${cart[i]}</b><button onclick="chg(${i},1)" aria-label="Ajouter">+</button></div><b style="min-width:64px;text-align:right">${eur(cart[i]*MENU[i].p)}</b></div>`).join(''):'<div class="empty">Votre panier est vide — ajoutez un plat 👈</div>';
+ const lbl=n+' article'+(n>1?'s':'');
+ $('tot').textContent=eur(t);$('cN').textContent=lbl;$('bN').textContent='🛍️ '+lbl;$('bT').textContent=eur(t);
+ $('bar').classList.toggle('show',n>0);
+}
+/* créneaux */
+function fillSlots(){const s=$('hr');s.innerHTML='';const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+ for(let k=0;k<12;k++){const h=d.toTimeString().slice(0,5);s.innerHTML+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}}
+fillSlots();
+document.querySelector('.slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.s;document.querySelectorAll('.slots button').forEach(x=>x.classList.toggle('on',x===b));$('hr').style.display=slot=='time'?'block':'none'};
+/* commandes */
+const KEY='stcesaire_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(orders));renderK()};
+function pickup(){if(slot=='time')return $('hr').value;const d=new Date(Date.now()+18*60000);return d.toTimeString().slice(0,5)+' (express 15-20 min)'}
+$('f').onsubmit=e=>{
+ e.preventDefault();const{n,t}=totals();const nm=$('nm').value.trim(),ph=$('ph').value.trim();
+ if(!n)return $('err').textContent='Ajoutez au moins un article à votre panier.';
+ if(nm.length<2)return $('err').textContent='Indiquez votre nom pour le retrait.';
+ if(ph.replace(/\D/g,'').length<10)return $('err').textContent='Numéro de téléphone invalide (10 chiffres).';
+ $('err').textContent='';
+ const num=orders.reduce((m,o)=>Math.max(m,o.num),100)+1;
+ const o={num,id:'#CMD-'+num,items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i],p:MENU[i].p})),total:t,name:nm,phone:ph,rq:$('rq').value.trim(),pick:pickup(),at:new Date().toTimeString().slice(0,5),st:0};
+ orders.unshift(o);save();showDone(o);cart={};render();$('f').reset();$('f').style.display='none';
+ $('kCount').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:500});
+};
+function recap(o){return `🛎️ Nouvelle commande ${o.id}\n👤 ${o.name} · ${o.phone}\n🕒 Retrait : ${o.pick}\n\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join('\n')}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.rq?'\n📝 '+o.rq:''}`}
+function showDone(o){
+ const d=$('done');d.style.display='block';
+ const wa='https://wa.me/33749627846?text='+encodeURIComponent('Bonjour, je viens de passer la commande '+o.id+' au nom de '+o.name+' (retrait '+o.pick+').');
+ d.innerHTML=`<div class="okbox"><div>🎉 Commande envoyée !</div><div class="num">${o.id}</div><div style="font-size:13.5px;color:var(--mut);margin-top:4px">Retrait : <b>${esc(o.pick)}</b> · ${eur(o.total)} au comptoir<br>25 Rue de Mascard, Nîmes</div>
+ <a class="btn b3" style="margin-top:12px;font-size:13.5px;padding:10px 14px" target="_blank" rel="noopener" href="${wa}">💬 Confirmer aussi par WhatsApp</a></div>
+ <div class="mgr"><div class="hd">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa"><div class="top">🟢 WhatsApp · Click & Collect St Césaire</div><div class="msg">${esc(recap(o))}<time>${o.at} ✓✓</time></div></div>
+ <button class="conf" id="cf" onclick="mgrOk(${o.num})">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+ <div class="ft">Le client reçoit la confirmation · Aussi visible sur <a href="#" onclick="openK();return false" style="color:#5fd68f">📟 l'écran cuisine</a></div></div>
+ <button class="btn b2 full" style="border:1px solid var(--line)" onclick="newOrder()">+ Passer une autre commande</button>`;
+ d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function newOrder(){$('done').style.display='none';$('f').style.display='block';fillSlots();$('carte').scrollIntoView({behavior:'smooth'})}
+function mgrOk(num){setSt(num,1);const b=$('cf');if(b){b.classList.add('ok');b.textContent='✔️ Confirmée — client prévenu · en préparation'}}
+function setSt(num,s){const o=orders.find(x=>x.num==num);if(!o)return;o.st=Math.max(o.st,s);save();toast(s==1?'🔥 '+o.id+' acceptée — prête dans 15 min':'✅ '+o.id+' prête à être retirée')}
+const ST=['🟡 En attente','🔥 En préparation','✅ Prête'],CL=['','prep','ready'];
+function renderK(){
+ const c=[0,0,0];orders.forEach(o=>c[o.st]++);$('s0').textContent=c[0];$('s1').textContent=c[1];$('s2').textContent=c[2];
+ $('kCount').textContent=c[0]+c[1];
+ $('kl').innerHTML=orders.length?orders.map(o=>{
+  const tel=o.phone.replace(/\D/g,'').replace(/^0/,'33');
+  const msg=encodeURIComponent(`Bonjour ${o.name}, votre commande ${o.id} chez St Césaire Ô'Snack ${o.st==2?'est PRÊTE ✅ Vous pouvez venir la récupérer':'est confirmée 🔥 Retrait : '+o.pick} — 25 Rue de Mascard. Total ${eur(o.total)} au comptoir.`);
+  return `<div class="ord ${CL[o.st]}"><div class="r1"><span class="id">${o.id}</span><span class="st">${ST[o.st]}</span></div>
+  <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+  ${o.rq?`<div class="meta" style="color:#f6b733">📝 ${esc(o.rq)}</div>`:''}
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)}<br>🕒 Retrait ${esc(o.pick)} · reçue à ${o.at} · <b style="color:#fff">${eur(o.total)}</b></div>
+  <div class="acts"><button onclick="setSt(${o.num},1)" ${o.st>0?'disabled':''}>✅ Accepter 15 min</button><button onclick="setSt(${o.num},2)" ${o.st>1?'disabled':''}>🔥 Prête</button><a target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${msg}">📲 Récap WhatsApp</a></div></div>`}).join('')
+  :'<div class="kempty">📭 Aucune commande pour l\'instant.<br><br>Passez une commande test depuis la carte : elle apparaîtra ici instantanément.</div>';
+}
+function openK(){renderK();$('kitchen').classList.add('open');document.body.style.overflow='hidden'}
+function closeK(){$('kitchen').classList.remove('open');document.body.style.overflow=''}
+function resetK(){if(confirm('Vider toutes les commandes de démo ?')){orders=[];save()}}
+window.addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderK()}});
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})},1000);
+$('clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+/* assistant */
+const FAQ=[
+ ["📍 Horaires & adresse ?","Nous sommes au <b>25 Rue de Mascard, 30907 Nîmes</b>. Pour les horaires du jour, un petit message WhatsApp au <a href='https://wa.me/33749627846' target='_blank'>07 49 62 78 46</a> et on vous répond vite."],
+ ["🥗 Carte & allergènes ?","Toute la carte est en ligne juste au-dessus 👆. Allergie ou régime particulier ? Indiquez-le dans le champ <b>Remarque</b> de la commande, la cuisine en tient compte."],
+ ["⏱️ Délai de retrait ?","En mode <b>⚡ Dès que possible</b>, comptez <b>15-20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir au retrait."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! <a href='https://wa.me/33749627846?text=Bonjour%2C%20j%27ai%20une%20question' target='_blank'>💬 WhatsApp</a> ou <a href='tel:+33749627846'>📞 appeler le 07 49 62 78 46</a>."]
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const bb=$('bb');bb.innerHTML+=`<div class="um">${FAQ[i][0]}</div><div class="bm">${FAQ[i][1]}</div>`;bb.scrollTop=bb.scrollHeight}
+function toggleBot(){$('bot').classList.toggle('open')}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.style.opacity=0,1600);setTimeout(()=>d.remove(),2000)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeK();$('bot').classList.remove('open')}});
+render();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/st-cesaire-o-snack-4325';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
