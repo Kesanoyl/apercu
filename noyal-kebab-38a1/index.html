@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noyal Kebab — Click & Collect à Rennes</title>
+<meta name="description" content="Noyal Kebab, 3 Rue d'Haigerloch 35530 Rennes : commandez vos kebabs, tacos et menus à emporter en ligne, 0 % commission, retrait en 15-20 min.">
+<meta name="theme-color" content="#1a1310">
+<style>
+:root{--bg:#120d0b;--card:#1f1714;--card2:#2a201b;--line:#3a2d26;--txt:#f6efe9;--mut:#b9a89c;--acc:#ff7a1a;--acc2:#ffb703;--ok:#22c55e;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ff7a1a,#e8590c);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative}
+#promo b{font-weight:700}
+#promo .pl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+#promo a,#promo button.go{background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:3px 10px;text-decoration:none;font-size:12px;font-weight:600}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;color:#fff;font-size:20px;width:28px;height:28px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(18,13,11,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:18px;letter-spacing:.3px}.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-3px}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cnt{background:var(--acc);color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{padding:34px 0 26px;background:radial-gradient(circle at 85% 10%,rgba(255,122,26,.25),transparent 55%)}
+.hero .wrap{display:grid;gap:24px;align-items:center}
+.tag{display:inline-block;background:rgba(255,183,3,.12);color:var(--acc2);border:1px solid rgba(255,183,3,.3);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.05;margin:12px 0;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:16px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+.b2{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.bwa{background:var(--wa);color:#06290f}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--mut)}
+.heroart{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#3a2117,#1f1410);position:relative;border:1px solid var(--line)}
+.heroart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.heroart svg{position:absolute;inset:0;margin:auto;width:60%;height:60%}
+.heroart .badge{position:absolute;left:12px;bottom:12px;background:rgba(18,13,11,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+/* sections */
+section{padding:34px 0}
+h2{font-size:clamp(23px,5.5vw,32px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:15px}
+/* carte */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.cats button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.layout{display:grid;gap:20px}
+.items{display:grid;gap:10px;align-content:start}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.it .em{font-size:30px;width:54px;height:54px;flex:none;display:grid;place-items:center;background:var(--card2);border-radius:12px}
+.it .inf{flex:1;min-width:0}
+.it h3{font-size:15px}
+.it p{font-size:12.5px;color:var(--mut);line-height:1.35}
+.it .pr{font-weight:800;color:var(--acc2);font-size:15px;margin-top:2px}
+.add{background:var(--acc);color:#fff;border-radius:10px;padding:9px 11px;font-weight:700;font-size:13px;flex:none}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:32px;height:32px;border-radius:9px;background:var(--card2);color:var(--txt);font-size:18px;font-weight:700;border:1px solid var(--line)}
+.qty b{min-width:18px;text-align:center}
+/* panier */
+.cart{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;align-self:start;scroll-margin-top:70px}
+.cart h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .qty button{width:28px;height:28px;font-size:15px}
+.empty{color:var(--mut);font-size:14px;padding:14px;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--txt);display:flex;gap:6px;align-items:center;cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--acc);background:rgba(255,122,26,.1)}
+.pay{font-size:12.5px;color:var(--mut);margin-top:8px;text-align:center}
+.full{width:100%;margin-top:12px}
+/* mobile bar */
+#mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--acc);color:#fff;border-radius:14px;padding:13px 16px;display:none;justify-content:space-between;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* gérant */
+#gerant{display:none;margin-top:16px;background:#0f1a13;border:1px solid #1f5135;border-radius:18px;padding:16px;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#gerant h4{font-size:15px;margin-bottom:10px;color:#86efac}
+.wamsg{background:#005c4b;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;color:#e9fff6}
+.wahead{display:flex;align-items:center;gap:8px;font-size:12px;color:#9fd8bf;margin-bottom:8px}
+.wahead i{width:28px;height:28px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal;color:#06290f;font-weight:800;font-size:11px}
+.confirmed{background:var(--ok)!important;color:#03250f!important}
+.okmsg{margin-top:10px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#86efac;border-radius:10px;padding:10px;font-size:13.5px;display:none}
+/* cuisine */
+#cuisine{background:#0c0a09;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:62px}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.live{display:inline-flex;align-items:center;gap:6px;color:#86efac;font-size:13px;font-weight:600}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.note{font-size:13px;color:var(--mut);background:var(--card);border-left:3px solid var(--acc);padding:10px 12px;border-radius:8px;margin-bottom:14px}
+.orders{display:grid;gap:12px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;animation:pop .35s}
+.ord.new{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(255,183,3,.15)}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ord .num{font-weight:800;font-size:17px}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.st0{background:rgba(255,183,3,.15);color:var(--acc2)}.st1{background:rgba(255,122,26,.18);color:#ffa45c}.st2{background:rgba(34,197,94,.15);color:#86efac}
+.ord ul{list-style:none;font-size:14px;margin:6px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0}
+.ord .meta{font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button,.acts a{flex:1 1 auto;border-radius:10px;padding:9px 10px;font-size:13px;font-weight:700;text-decoration:none;text-align:center;background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.acts .a1{background:#1d3b2a;border-color:#2c6b47}.acts .a2{background:#43230f;border-color:#8a4516}.acts .a3{background:var(--wa);color:#06290f;border-color:var(--wa)}
+.acts button:disabled{opacity:.35;cursor:default}
+/* roi */
+.roi{display:grid;gap:12px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi b{font-size:26px;color:var(--acc2);display:block}
+.roi h3{font-size:16px;margin:4px 0}
+.roi p{font-size:14px;color:var(--mut)}
+/* contact */
+.contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px}
+.contact p{color:var(--mut);font-size:15px}
+.contact p a{color:var(--acc2)}
+iframe{width:100%;height:220px;border:0;border-radius:14px}
+footer{padding:24px 0 30px;text-align:center;color:var(--mut);font-size:13px}
+footer a{color:var(--acc2)}
+/* assistant */
+#botbtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#bot{position:fixed;right:14px;bottom:66px;z-index:50;width:min(340px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden;animation:pop .25s}
+#bot .bh{background:var(--acc);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;color:#fff;font-size:20px}
+#bot .bb{padding:12px;max-height:42vh;overflow:auto;font-size:14px}
+#bot .bb a{color:var(--acc2)}
+.bm{background:var(--card2);border-radius:12px 12px 12px 2px;padding:9px 11px;margin-bottom:8px}
+.um{background:var(--acc);color:#fff;border-radius:12px 12px 2px 12px;padding:8px 11px;margin:0 0 8px auto;width:fit-content;max-width:85%}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px;font-size:13px;text-align:left}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--ok);color:#03250f;font-weight:700;padding:10px 16px;border-radius:12px;z-index:60;transition:transform .3s;font-size:14px;white-space:nowrap}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:899px){body.hasCart #mbar{display:flex}body.hasCart #botbtn{bottom:74px}body.hasCart #bot{bottom:126px}}
+@media(min-width:900px){
+.hero .wrap{grid-template-columns:1.1fr 1fr}
+.layout{grid-template-columns:1.5fr 1fr}
+.cart{position:sticky;top:80px}
+.items{grid-template-columns:1fr 1fr}
+.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.roi{grid-template-columns:repeat(3,1fr)}
+.contact{grid-template-columns:1fr 1fr;align-items:center}
+body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="pl">
+<span><b>Aperçu personnalisé conçu pour Noyal Kebab</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+<button class="go" onclick="go('carte')">Tester la commande ↓</button>
+<a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Noyal%20Kebab">Me répondre →</a>
+</div><button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button></div>
+
+<header><div class="wrap">
+<a href="#" class="brand" aria-label="Noyal Kebab">
+<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M24 7v34" stroke="#1a1310" stroke-width="2.4" stroke-linecap="round"/><path d="M16 13h16l-2 6H18zM15 21h18l-1.5 6h-15zM16.5 29h15l-2 6h-11z" fill="#1a1310"/><circle cx="24" cy="7" r="2.4" fill="#1a1310"/></svg>
+<div><b>NOYAL KEBAB</b><small>Rennes · Click & Collect</small></div></a>
+<button class="kbtn" onclick="go('cuisine')">📟 Voir l’écran Cuisine <span class="cnt" id="hcnt">0</span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<span class="tag">🔥 Commande à emporter · 0 % commission</span>
+<h1>Ton kebab <span>prêt en 15 min</span>, sans attendre.</h1>
+<p>Commande en ligne chez <b>Noyal Kebab</b>, 3 Rue d'Haigerloch à Rennes, et récupère ta commande chaude au comptoir. Paiement sur place.</p>
+<div class="cta">
+<button class="btn b1" onclick="go('carte')">🥙 Voir la carte & commander</button>
+<a class="btn bwa" href="https://wa.me/33617802309?text=Bonjour%20Noyal%20Kebab%2C%20je%20voudrais%20commander%20%C3%A0%20emporter" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div class="pills"><span>⚡ Retrait 15-20 min</span><span>💶 Paiement au comptoir</span><span>📱 Commande en 30 s</span></div>
+</div>
+<div class="heroart">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="#ff7a1a" opacity=".12"/><path d="M60 150 L100 40 L140 150 Z" fill="#e9c08a"/><path d="M70 140 L100 60 L130 140Z" fill="#8a3b12"/><path d="M76 128h48M80 112h40M86 96h28" stroke="#3a7d2c" stroke-width="7" stroke-linecap="round"/><path d="M79 120h42M83 104h34" stroke="#d62828" stroke-width="5" stroke-linecap="round"/><path d="M60 150 L140 150 L132 166 L68 166Z" fill="#f6efe9"/></svg>
+<img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=900&q=70" alt="Kebab à emporter" loading="lazy" onerror="this.remove()">
+<div class="badge">📍 3 Rue d'Haigerloch · Rennes</div>
+</div>
+</div></section>
+
+<section id="carte" style="scroll-margin-top:62px"><div class="wrap">
+<h2>La carte · commande à emporter</h2>
+<p class="sub">Ajoute tes produits, choisis ton créneau, c'est prêt au comptoir. <i style="font-size:12px">(Carte et prix indicatifs pour la démo — remplacés par vos vrais produits à la mise en ligne.)</i></p>
+<div class="cats" id="cats"></div>
+<div class="layout">
+<div class="items" id="items"></div>
+<aside class="cart" id="panier">
+<h3>🛒 Mon panier <span class="cnt" id="ccnt">0</span></h3>
+<div id="lines"></div>
+<div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+<form id="form" autocomplete="on">
+<label>Retrait</label>
+<div class="slots">
+<label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible (15-20 min)</label>
+<label><input type="radio" name="slot" value="time"> 🕒 Horaire précis</label>
+</div>
+<select id="time" style="display:none;margin-top:8px" aria-label="Horaire de retrait"></select>
+<label for="nom">Prénom / Nom</label><input id="nom" required placeholder="Ex : Yanis" maxlength="40">
+<label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,17}">
+<label for="rq">Remarque (sauce, sans oignon…)</label><textarea id="rq" rows="2" placeholder="Ex : sauce samouraï, sans oignons" maxlength="140"></textarea>
+<button class="btn b1 full" type="submit">✅ Valider ma commande</button>
+<p class="pay">💶 Paiement au comptoir (CB / espèces) · 0 € de frais</p>
+</form>
+<div id="gerant">
+<h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+<div class="wahead"><i>NK</i><div><b style="color:#e9fff6">WhatsApp · Noyal Kebab Commandes</b><br>à l'instant</div></div>
+<div class="wamsg" id="wamsg"></div>
+<button class="btn bwa full" id="confBtn">✅ Confirmer en 1 clic</button>
+<div class="okmsg" id="okmsg"></div>
+<button class="btn b2 full" onclick="go('cuisine')">📟 Voir l’écran Cuisine / Commandes reçues</button>
+</div>
+</aside>
+</div>
+</div></section>
+
+<section id="cuisine"><div class="wrap">
+<div class="khead">
+<div><h2>📟 Espace Cuisine · Commandes reçues</h2><span class="live">En direct</span></div>
+<div class="stats"><span>🕐 En attente : <b id="s0">0</b></span><span>🔥 En préparation : <b id="s1">0</b></span><span>✅ Prêtes : <b id="s2">0</b></span></div>
+</div>
+<p class="note">En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec une sonnerie. Statuts : En attente → En préparation → Prête.</p>
+<div class="orders" id="orders"></div>
+<button class="btn b2" style="margin-top:14px;font-size:13px" onclick="resetDemo()">🗑️ Réinitialiser la démo</button>
+</div></section>
+
+<section><div class="wrap">
+<h2>Ce que ça change concrètement pour Noyal Kebab</h2>
+<p class="sub">Un outil simple qui travaille pour vous, même pendant le rush.</p>
+<div class="roi">
+<div><b>0 %</b><h3>Zéro commission, zéro abonnement</h3><p>Pas de 25-30 % reversés à UberEats/Deliveroo : chaque commande à emporter vous rapporte 100 % de son prix.</p></div>
+<div><b>− d'appels</b><h3>Moins de téléphone pendant le rush</h3><p>Les clients commandent seuls, le ticket arrive écrit et clair : moins d'erreurs, plus de temps devant la broche.</p></div>
+<div><b>+ panier</b><h3>Panier moyen en hausse, soir & week-end</h3><p>Menus, boissons et desserts proposés au bon moment + commandes captées même quand la ligne sonne occupé.</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="contact">
+<div>
+<h2>Noyal Kebab</h2>
+<p>📍 3 Rue d'Haigerloch, 35530 Rennes<br>📞 <a href="tel:+33617802309">+33 6 17 80 23 09</a></p>
+<div class="cta">
+<a class="btn bwa" href="https://wa.me/33617802309" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="btn b2" href="tel:+33617802309">📞 Appeler</a>
+<a class="btn b2" href="https://www.google.com/maps/search/?api=1&query=3+Rue+d%27Haigerloch+35530+Rennes" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+</div>
+</div>
+<iframe loading="lazy" title="Plan d'accès" src="https://maps.google.com/maps?q=3%20Rue%20d'Haigerloch%2035530&z=15&output=embed"></iframe>
+</div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Noyal Kebab · Rennes<br>Démo Click & Collect réalisée sur mesure · <a href="mailto:yliesmess@gmail.com?subject=Site%20Noyal%20Kebab">Me répondre →</a></div></footer>
+
+<button id="mbar" onclick="go('panier')"><span>🛒 <span id="mcnt">0</span> article(s) · Commander</span><span id="mtot">0,00 €</span></button>
+
+<button id="botbtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+<div class="bh">💬 Assistant Noyal Kebab<button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+<div class="bb" id="bb"><div class="bm">Salut 👋 Je réponds tout de suite, 24h/24. Une question ?</div></div>
+<div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33617802309';
+const MENU=[
+{c:'🥙 Kebabs',i:[
+{id:'k1',n:'Kebab classique',d:'Pain maison, viande grillée, salade, tomate, oignon, sauce au choix',p:7.5,e:'🥙'},
+{id:'k2',n:'Kebab galette',d:'Galette roulée, viande, crudités, sauce',p:8,e:'🌯'},
+{id:'k3',n:'Assiette kebab',d:'Viande, frites, salade, pain, 2 sauces',p:12,e:'🍽️'},
+{id:'k4',n:'Kebab poulet',d:'Émincé de poulet mariné, crudités, sauce blanche',p:7.5,e:'🍗'}]},
+{c:'🔥 Menus',i:[
+{id:'m1',n:'Menu kebab',d:'Kebab + frites + boisson 33cl',p:10,e:'🥤'},
+{id:'m2',n:'Menu tacos',d:'Tacos 1 viande + frites + boisson',p:10.5,e:'🌮'},
+{id:'m3',n:'Menu enfant',d:'Nuggets ou mini-kebab + frites + jus',p:6.5,e:'🧒'}]},
+{c:'🌮 Tacos & Burgers',i:[
+{id:'t1',n:'Tacos M (1 viande)',d:'Sauce fromagère, frites, viande au choix',p:8,e:'🌮'},
+{id:'t2',n:'Tacos L (2 viandes)',d:'Double viande, sauce fromagère, frites',p:10,e:'🌮'},
+{id:'b1',n:'Cheeseburger',d:'Steak, cheddar, salade, tomate, sauce maison',p:6.5,e:'🍔'}]},
+{c:'🍟 Extras',i:[
+{id:'x1',n:'Frites maison',d:'Portion généreuse',p:3,e:'🍟'},
+{id:'x2',n:'Nuggets x6',d:'Avec sauce au choix',p:4.5,e:'🍗'},
+{id:'x3',n:'Supplément fromage',d:'Cheddar ou raclette',p:1,e:'🧀'}]},
+{c:'🥤 Boissons & Desserts',i:[
+{id:'d1',n:'Canette 33cl',d:'Coca, Fanta, Oasis, Ice Tea',p:1.8,e:'🥤'},
+{id:'d2',n:'Eau 50cl',d:'Plate ou gazeuse',p:1.2,e:'💧'},
+{id:'d3',n:'Tiramisu',d:'Spéculoos ou nature',p:3.5,e:'🍰'}]}];
+const ALL={};MENU.forEach(c=>c.i.forEach(i=>ALL[i.id]=i));
+let cart={},cat=0,last=null,orders=[];
+try{orders=JSON.parse(localStorage.getItem('nk_orders')||'[]')}catch(e){orders=[]}
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const hm=d=>d.toTimeString().slice(0,5).replace(':','h');
+function go(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function renderCats(){$('cats').innerHTML=MENU.map((c,k)=>`<button class="${k===cat?'on':''}" onclick="cat=${k};renderCats();renderItems()">${c.c}</button>`).join('')}
+function renderItems(){
+$('items').innerHTML=MENU[cat].i.map(i=>{const q=cart[i.id]||0;
+return `<div class="it"><div class="em">${i.e}</div><div class="inf"><h3>${i.n}</h3><p>${i.d}</p><div class="pr">${eur(i.p)}</div></div>${q?`<div class="qty"><button onclick="chg('${i.id}',-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg('${i.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`}</div>`}).join('')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✓ '+ALL[id].n+' ajouté');renderItems();renderCart()}
+function totals(){let n=0,t=0;for(const id in cart){n+=cart[id];t+=cart[id]*ALL[id].p}return{n,t}}
+function renderCart(){
+const ids=Object.keys(cart),{n,t}=totals();
+$('lines').innerHTML=ids.length?ids.map(id=>`<div class="cl"><span>${ALL[id].n}<br><small style="color:var(--mut)">${eur(ALL[id].p*cart[id])}</small></span><div class="qty"><button type="button" onclick="chg('${id}',-1)" aria-label="Retirer">−</button><b>${cart[id]}</b><button type="button" onclick="chg('${id}',1)" aria-label="Ajouter">+</button></div></div>`).join(''):'<p class="empty">Ton panier est vide.<br>Ajoute un kebab pour commencer 🥙</p>';
+$('total').textContent=eur(t);$('mtot').textContent=eur(t);$('ccnt').textContent=n;$('mcnt').textContent=n;
+document.body.classList.toggle('hasCart',n>0);
+}
+function fillTimes(){const now=new Date();now.setMinutes(Math.ceil((now.getMinutes()+25)/15)*15,0,0);let h='';
+for(let k=0;k<12;k++)h+=`<option>${hm(new Date(now.getTime()+k*15*60000))}</option>`;$('time').innerHTML=h}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.addEventListener('change',()=>{$('time').style.display=document.querySelector('input[name=slot]:checked').value==='time'?'block':'none'}));
+
+function nextNum(){return orders.reduce((a,o)=>Math.max(a,o.num),100)+1}
+function slotInfo(){const v=document.querySelector('input[name=slot]:checked').value;
+if(v==='asap'){const h=hm(new Date(Date.now()+18*60000));return{label:'Dès que possible (~'+h+')',h}}return{label:$('time').value,h:$('time').value}}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+const {n,t}=totals();if(!n){toast('Ajoute au moins un produit 🥙');go('carte');return}
+const s=slotInfo();
+const o={num:nextNum(),items:Object.keys(cart).map(id=>({n:ALL[id].n,q:cart[id],p:ALL[id].p})),total:t,slot:s.label,h:s.h,nom:$('nom').value.trim(),tel:$('tel').value.trim(),rq:$('rq').value.trim(),st:0,at:Date.now()};
+orders.unshift(o);save();last=o;renderOrders(o.num);
+$('wamsg').textContent=recap(o);$('okmsg').style.display='none';
+const cb=$('confBtn');cb.classList.remove('confirmed');cb.textContent='✅ Confirmer en 1 clic';cb.disabled=false;
+$('gerant').style.display='block';
+cart={};renderItems();renderCart();$('rq').value='';
+toast('Commande #CMD-'+o.num+' envoyée !');
+setTimeout(()=>$('gerant').scrollIntoView({behavior:'smooth',block:'center'}),250);
+});
+$('confBtn').addEventListener('click',()=>{if(!last)return;setSt(last.num,1);const cb=$('confBtn');cb.classList.add('confirmed');cb.textContent='✔️ Commande confirmée';cb.disabled=true;
+const ok=$('okmsg');ok.style.display='block';ok.innerHTML=`✅ <b>#CMD-${last.num} acceptée</b> et passée « En préparation » sur l'écran cuisine. ${esc(last.nom)} reçoit automatiquement : « Votre commande chez Noyal Kebab est en préparation, prête vers ${esc(last.h)}. Paiement au comptoir. »`});
+
+function recap(o){return `🔔 NOUVELLE COMMANDE\n#CMD-${o.num} · Noyal Kebab\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (paiement comptoir)\n🕒 Retrait : ${o.slot}\n👤 ${o.nom} · ${o.tel}${o.rq?'\n📝 '+o.rq:''}`}
+function save(){orders=orders.slice(0,30);try{localStorage.setItem('nk_orders',JSON.stringify(orders))}catch(e){}}
+function setSt(num,s){const o=orders.find(x=>x.num===num);if(o&&s>o.st){o.st=s;save();renderOrders();toast('#CMD-'+num+' → '+ST[s])}}
+function resetDemo(){if(confirm('Vider l’écran de démo ?')){orders=[];save();renderOrders()}}
+const ST=['🕐 En attente','🔥 En préparation','✅ Prête'];
+function renderOrders(fresh){
+const c=[0,0,0];orders.forEach(o=>c[o.st]++);$('s0').textContent=c[0];$('s1').textContent=c[1];$('s2').textContent=c[2];
+$('hcnt').textContent=c[0]+c[1];
+$('orders').innerHTML=orders.length?orders.map(o=>{
+const tel=o.tel.replace(/\D/g,'').replace(/^0/,'33');
+const msg=o.st===2?`Bonjour ${o.nom}, votre commande #CMD-${o.num} est PRÊTE chez Noyal Kebab (3 Rue d'Haigerloch). À tout de suite !`:`Bonjour ${o.nom}, votre commande #CMD-${o.num} est bien reçue par Noyal Kebab, prête dans 15 min (${o.h}). Total ${eur(o.total)}, paiement au comptoir.`;
+return `<div class="ord ${o.num===fresh?'new':''}"><div class="top"><span class="num">#CMD-${o.num}</span><span class="st st${o.st}">${ST[o.st]}</span></div>
+<div class="meta">🕒 Retrait : <b style="color:var(--txt)">${esc(o.slot)}</b> · reçue à ${hm(new Date(o.at))}</div>
+<ul>${o.items.map(i=>`<li>${i.q}× ${esc(i.n)}</li>`).join('')}</ul>
+<div class="meta">👤 ${esc(o.nom)} · ${esc(o.tel)}${o.rq?`<br>📝 ${esc(o.rq)}`:''}<br>💶 <b style="color:var(--acc2)">${eur(o.total)}</b> · paiement comptoir</div>
+<div class="acts"><button class="a1" onclick="setSt(${o.num},1)" ${o.st>0?'disabled':''}>✅ Accepter 15 min</button><button class="a2" onclick="setSt(${o.num},2)" ${o.st>1?'disabled':''}>🔥 Prête</button><a class="a3" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}">📲 Récap WhatsApp</a></div></div>`}).join(''):
+'<p class="empty" style="background:var(--card);border-radius:14px;border:1px dashed var(--line)">Aucune commande pour l’instant.<br>Passez une commande test dans la carte ci-dessus : elle apparaît ici en direct 👆</p>'}
+window.addEventListener('storage',e=>{if(e.key==='nk_orders'){try{orders=JSON.parse(e.newValue||'[]')}catch(x){orders=[]}renderOrders()}});
+
+const FAQ=[
+['📍 Horaires & adresse',"Noyal Kebab se trouve au <b>3 Rue d'Haigerloch, 35530 Rennes</b>. Pour les horaires du jour, appelez le <a href='tel:+33617802309'>06 17 80 23 09</a>. <a href='https://www.google.com/maps/search/?api=1&query=3+Rue+d%27Haigerloch+35530+Rennes' target='_blank' rel='noopener'>Itinéraire →</a>"],
+['🥙 Carte & allergènes',"Kebabs, tacos, burgers, menus, frites et desserts. Pour les allergènes (gluten, lait, sésame…), indiquez-le dans la <b>remarque</b> de commande ou demandez au comptoir : l'équipe vous renseigne."],
+['⏱️ Délai de retrait',"En mode <b>« Dès que possible »</b> votre commande est prête en <b>15-20 min</b>. Vous pouvez aussi choisir un horaire précis. Paiement au comptoir, sans frais."],
+['💬 Parler au gérant',"Écrivez directement sur WhatsApp : <a href='https://wa.me/"+WA+"' target='_blank' rel='noopener'><b>Ouvrir WhatsApp →</b></a> ou appelez le <a href='tel:+33617802309'>06 17 80 23 09</a>."]];
+$('qs').innerHTML=FAQ.map((f,k)=>`<button onclick="ask(${k})">${f[0]}</button>`).join('');
+function ask(k){const b=$('bb');b.insertAdjacentHTML('beforeend',`<div class="um">${FAQ[k][0]}</div><div class="bm">${FAQ[k][1]}</div>`);b.scrollTop=b.scrollHeight}
+function toggleBot(){const b=$('bot');b.style.display=b.style.display==='block'?'none':'block'}
+
+renderCats();renderItems();renderCart();fillTimes();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/noyal-kebab-38a1';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
