@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie Nautile — Réservez votre table à Rezé</title>
+<meta name="description" content="Brasserie Nautile, bières craft à Rezé depuis 2017. Réservation de table directe, 0 % commission.">
+<style>
+:root{--navy:#0f2a3a;--deep:#0a1d29;--amber:#e0a43a;--amber2:#f3c463;--foam:#faf6ee;--ink:#1d2b33;--muted:#6b7a83;--ok:#1e9e62;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--foam);line-height:1.55}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--deep);color:#e8eef2;font-size:13.5px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--amber2)}
+#promo .pa{display:inline-block;margin:4px 6px 0;background:var(--amber);color:var(--deep);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:700}
+#promo .pm{color:#b9c8d1;font-size:12.5px}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;line-height:1}
+/* header */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:40px;width:auto;max-width:44px}
+.brand span{font-weight:800;letter-spacing:.06em;font-size:17px}
+.brand small{display:block;font-weight:400;letter-spacing:.02em;font-size:11px;color:var(--amber2)}
+.cta{background:var(--amber);color:var(--deep);border:0;padding:10px 16px;border-radius:30px;font-weight:700;text-decoration:none;display:inline-block}
+.cta:hover{background:var(--amber2)}
+/* hero */
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#0f2a3a,#1b4a5f)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:60px 18px}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:10px 0 14px}
+.hero h1 em{color:var(--amber2);font-style:normal}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chips span{background:rgba(255,255,255,.12);backdrop-filter:blur(4px);padding:7px 12px;border-radius:10px;font-size:14px}
+section{padding:56px 0}
+h2{font-size:clamp(24px,4.5vw,34px);color:var(--navy);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+/* booking */
+.book{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.15fr .85fr}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(15,42,58,.08);padding:22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d9dfe3;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,textarea:focus{outline:0;border-color:var(--amber)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slots button{border:1.5px solid #d9dfe3;background:#fff;padding:10px 14px;border-radius:10px;font-weight:600;flex:1;min-width:70px}
+.seg button.on,.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cov{display:flex;align-items:center;gap:12px}
+.cov button{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9dfe3;background:#fff;font-size:20px}
+.cov b{font-size:22px;min-width:30px;text-align:center}
+.submit{width:100%;margin-top:20px;padding:15px;font-size:17px;border-radius:12px}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
+.summary{background:var(--foam);border-radius:10px;padding:12px;font-size:14px;margin-top:14px}
+/* notif */
+#mgr{display:none;margin-top:22px;border:2px dashed var(--amber);border-radius:var(--r);padding:18px;background:#fffaf0;animation:pop .4s}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#mgr h3{font-size:17px;color:var(--navy);margin-bottom:12px}
+.notif{background:#e7f7ec;border-radius:12px;padding:14px;font-size:14.5px;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.notif .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px;color:#075e54}
+.notif .hd i{width:26px;height:26px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.notif time{position:absolute;right:12px;top:14px;font-size:12px;color:var(--muted)}
+.mail{background:#fff;border:1px solid #e2e6e9;border-radius:12px;padding:12px;font-size:13.5px;margin-top:10px}
+.btnok{background:var(--ok);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:700;margin-top:12px;width:100%}
+.btnok.done{background:#d6f1e3;color:var(--ok)}
+/* panel */
+.panel h3{color:var(--navy);margin-bottom:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.tbl td{padding:10px 6px;border-bottom:1px solid #eef1f3;vertical-align:top}
+.tbl .st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pend{background:#fff1d6;color:#a06a00}.conf{background:#d6f1e3;color:var(--ok)}
+.tbl button{border:0;background:var(--ok);color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--foam);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:22px;color:var(--navy)}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:10px}
+/* about */
+.about{display:grid;gap:22px;align-items:center}
+@media(min-width:800px){.about{grid-template-columns:1fr 1fr}}
+.about img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:var(--navy)}
+.offers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.offers .card h4{color:var(--navy);margin:6px 0}
+.offers .n{color:var(--amber);font-weight:800}
+/* roi */
+.roi{background:var(--navy);color:#fff}
+.roi h2{color:#fff}.roi .sub{color:#b9c8d1}
+.roi .card{background:rgba(255,255,255,.07);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+.roi .big{font-size:30px;font-weight:800;color:var(--amber2)}
+/* contact */
+.contact a.c{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#fff;text-decoration:none;margin-bottom:10px;box-shadow:0 3px 12px rgba(15,42,58,.06);font-weight:600}
+.contact a.c span{font-size:22px}
+footer{background:var(--deep);color:#9fb1bc;text-align:center;font-size:13px;padding:24px 18px 90px}
+/* bot */
+#botbtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--navy);color:#fff;border:2px solid var(--amber);border-radius:30px;padding:11px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bot{position:fixed;right:16px;bottom:74px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--navy);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px}
+#msgs{max-height:300px;overflow:auto;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:var(--foam);align-self:flex-start}
+.m.u{background:var(--navy);color:#fff;align-self:flex-end}
+#qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#qs button{text-align:left;border:1.5px solid #e2e6e9;background:#fff;padding:9px 11px;border-radius:10px;font-size:13.5px}
+#qs button:hover{border-color:var(--amber)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Brasserie Nautile</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <a class="pa" href="#reserver">Tester la réservation ↓</a>
+  <a class="pm" href="mailto:yliesmess@gmail.com?subject=Démo%20réservation%20Brasserie%20Nautile">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="https://www.brasserienautile.com/assets/img/logo-nautile.png" alt="Logo Brasserie Nautile" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span>NAUTILE<small>Brasserie craft · Rezé</small></span>
+    </a>
+    <a class="cta" href="#reserver">Réserver</a>
+  </div>
+</header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Nautile"><circle cx="24" cy="24" r="22" fill="#e0a43a"/><path d="M24 10a14 14 0 1 0 14 14c0-6-5-10-10-10s-8 4-8 8 3 6 6 6 4-2 4-4" fill="none" stroke="#0f2a3a" stroke-width="3" stroke-linecap="round"/><text x="24" y="44" font-size="6" text-anchor="middle" fill="#0f2a3a" font-weight="700">2017</text></svg></template>
+
+<div class="hero" id="top">
+  <img src="https://www.brasserienautile.com/assets/img/hero-futs.jpg" alt="" onerror="this.src='https://images.unsplash.com/photo-1559526642-c3f001ea68ee?w=1600&q=70';this.onerror=function(){this.remove()}">
+  <div class="wrap">
+    <span class="tag">🍺 Bières d'auteur · Rezé depuis 2017</span>
+    <h1>Réservez votre table<br>à la <em>Brasserie Nautile</em></h1>
+    <p>Craft, indépendant, ancré à Nantes. Choisissez votre service, votre créneau, salle ou terrasse — confirmation directe par l'équipe.</p>
+    <div class="chips"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>📟 Reçu instantanément en salle</span></div>
+    <a class="cta" href="#reserver" style="padding:14px 22px;font-size:17px">📅 Réserver une table</a>
+  </div>
+</div>
+
+<section id="reserver">
+ <div class="wrap">
+  <h2>Réserver une table</h2>
+  <p class="sub">En 30 secondes, sans appel, sans plateforme. Testez-le : la demande arrive aussitôt dans le panneau côté salle.</p>
+  <div class="book">
+   <div>
+    <form class="card" id="f" novalidate>
+      <label for="d">📆 Date</label>
+      <input type="date" id="d" required>
+      <label>🍽️ Service</label>
+      <div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+      <label>👥 Nombre de couverts</label>
+      <div class="cov"><button type="button" id="m">−</button><b id="cv">2</b><button type="button" id="p">+</button><span style="color:var(--muted);font-size:13px">Groupe +12 : précisez en note</span></div>
+      <label>🕐 Créneau horaire</label>
+      <div class="slots" id="slots"></div>
+      <label>📍 Préférence</label>
+      <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">Salle</button><button type="button" data-v="Terrasse">Terrasse</button><button type="button" data-v="Indifférent">Indifférent</button></div>
+      <div class="row">
+        <div><label for="n">Nom</label><input id="n" autocomplete="name" placeholder="Ex : Julie Martin" required></div>
+        <div><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+      </div>
+      <label for="e">Email (optionnel)</label>
+      <input id="e" type="email" autocomplete="email" placeholder="vous@email.fr">
+      <label for="no">Note (allergies, anniversaire, chaise bébé…)</label>
+      <textarea id="no" rows="2" placeholder="Ex : 1 allergie aux fruits à coque"></textarea>
+      <div class="summary" id="sum"></div>
+      <div class="err" id="err"></div>
+      <button class="cta submit" type="submit">✅ Envoyer ma demande de réservation</button>
+    </form>
+
+    <div id="mgr">
+      <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <div class="notif">
+        <div class="hd"><i>✆</i> WhatsApp · Réservations Nautile</div>
+        <time id="nt"></time>
+        <div id="nbody"></div>
+      </div>
+      <div class="mail"><b>📧 Email → contact@brasserienautile.com</b><br><span id="mbody"></span></div>
+      <button class="btnok" id="nok">✅ Confirmer en 1 clic</button>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Au clic, le client reçoit automatiquement son SMS/WhatsApp de confirmation + un rappel la veille.</p>
+    </div>
+   </div>
+
+   <aside class="card panel">
+     <h3>📟 Gestion réservations côté salle</h3>
+     <p style="font-size:13.5px;color:var(--muted)">Ce que l'équipe voit sur la tablette du comptoir — même en plein rush.</p>
+     <div class="stats"><div><b id="s1">0</b>demandes</div><div><b id="s2">0</b>à confirmer</div><div><b id="s3">0</b>couverts</div></div>
+     <table class="tbl"><tbody id="list"></tbody></table>
+     <button class="reset" id="rst">Réinitialiser la démo</button>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap about">
+  <img src="https://www.brasserienautile.com/assets/img/atelier.jpg" alt="L'atelier de la Brasserie Nautile" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=1200&q=70';this.onerror=function(){this.style.display='none'}">
+  <div>
+   <h2>Des bières d'auteur</h2>
+   <p>Depuis 2017, la Brasserie Nautile développe à Nantes (Rezé) des bières craft modernes, entre recettes accessibles, brassins houblonnés et créations plus audacieuses. Du choix des matières premières au travail graphique de Théo Allard, chaque bière est pensée comme un ensemble cohérent.</p>
+   <p style="margin-top:10px">Collaborations, brassins audacieux, ingrédients sélectionnés avec soin : une bière craft <b>indépendante, exigeante et vivante</b>.</p>
+  </div>
+ </div>
+ <div class="wrap" style="margin-top:34px">
+  <div class="offers">
+   <div class="card"><span class="n">01</span><h4>Fûts pression 20 L & 30 L</h4><p>Pour les bars et restaurants qui veulent servir du craft en pression. Rotation selon les brassins.</p></div>
+   <div class="card"><span class="n">02</span><h4>Bouteilles & canettes</h4><p>Boutique en ligne, livraison partout en France, retrait possible chez Cold Crash à Rezé.</p></div>
+   <div class="card"><span class="n">03</span><h4>Location de fûts & tireuses</h4><p>Pour vos événements, avec conseil sur la sélection adaptée à vos volumes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="roi">
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Brasserie Nautile</h2>
+  <p class="sub">Un outil simple, à vous, branché sur votre site actuel.</p>
+  <div class="offers">
+   <div class="card"><div class="big">≈ 1 h / jour</div><h4>de téléphone en moins</h4><p>Plus besoin de décrocher en plein service : les demandes arrivent structurées (date, couverts, créneau, zone).</p></div>
+   <div class="card"><div class="big">24h/24</div><h4>clients captés le soir & le week-end</h4><p>Ceux qui réservent à 23 h depuis leur canapé ne tombent plus sur une messagerie — ils réservent chez vous.</p></div>
+   <div class="card"><div class="big">0 %</div><h4>commission, zéro abonnement plateforme</h4><p>Les clients et leurs coordonnées restent à vous. Rappels WhatsApp automatiques = moins de tables vides.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Contact & accès</h2>
+  <p class="sub">Brasserie Nautile — 4 Rue du Seil, 44400 Rezé (Nantes)</p>
+  <a class="c" href="https://wa.me/33661713298?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener"><span>💬</span> WhatsApp : +33 6 61 71 32 98</a>
+  <a class="c" href="tel:+33661713298"><span>📞</span> Appeler : 06 61 71 32 98</a>
+  <a class="c" href="mailto:contact@brasserienautile.com"><span>✉️</span> contact@brasserienautile.com</a>
+  <a class="c" href="https://www.google.com/maps/search/?api=1&query=4+Rue+du+Seil+44400+Rez%C3%A9" target="_blank" rel="noopener"><span>📍</span> Itinéraire : 4 Rue du Seil, 44400 Rezé</a>
+  <a class="c" href="https://www.instagram.com/brasserienautile" target="_blank" rel="noopener"><span>📸</span> Instagram @brasserienautile</a>
+  <a class="c" href="https://www.facebook.com/brasserienautile" target="_blank" rel="noopener"><span>👍</span> Facebook Brasserie Nautile</a>
+ </div>
+</section>
+
+<footer>© Brasserie Nautile — Bières artisanales à Rezé depuis 2017 · Maquette de démonstration · <a href="mailto:yliesmess@gmail.com">Me répondre →</a></footer>
+
+<button id="botbtn">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><b>💬 Assistant Nautile</b><button id="botx" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds tout de suite, même pendant le service. Que puis-je faire pour vous ?</div></div>
+  <div id="qs"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='nautile_resas_v1';
+const SLOTS={Midi:['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45'],Soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30']};
+const FULL={Midi:['12:30'],Soir:['20:00']};
+let st={svc:'Midi',zone:'Salle',cov:2,slot:null};
+let resas=[];try{resas=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+if(!resas.length){resas=[{id:1,n:'Camille R.',t:'06 •• •• •• 12',d:tomorrow(),svc:'Soir',slot:'19:30',cov:4,zone:'Terrasse',no:'Anniversaire',ok:true,at:Date.now()-3600e3}];save()}
+function tomorrow(){const x=new Date();x.setDate(x.getDate()+1);return x.toISOString().slice(0,10)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(resas))}catch(e){}}
+function fd(s){if(!s)return'';const [y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const di=$('d');const today=new Date().toISOString().slice(0,10);di.min=today;di.value=today;
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';
+  const now=new Date(),isToday=di.value===today;
+  SLOTS[st.svc].forEach(s=>{
+    const b=document.createElement('button');b.type='button';b.textContent=s;
+    const [h,mi]=s.split(':').map(Number);
+    const past=isToday&&(h*60+mi)<(now.getHours()*60+now.getMinutes()+30);
+    const taken=FULL[st.svc].includes(s)||resas.some(r=>r.d===di.value&&r.slot===s&&r.svc===st.svc&&r.cov>=6);
+    if(past||taken){b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+    if(st.slot===s&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{st.slot=s;renderSlots();sum()};
+    box.appendChild(b);
+  });
+  if(st.slot&&!SLOTS[st.svc].includes(st.slot))st.slot=null;
+}
+function seg(id,k){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[k]=b.dataset.v;if(k==='svc'){st.slot=null;renderSlots()}sum()})}
+seg('svc','svc');seg('zone','zone');
+$('m').onclick=()=>{st.cov=Math.max(1,st.cov-1);$('cv').textContent=st.cov;sum()};
+$('p').onclick=()=>{st.cov=Math.min(20,st.cov+1);$('cv').textContent=st.cov;sum()};
+di.onchange=()=>{st.slot=null;renderSlots();sum()};
+function sum(){$('sum').innerHTML=`📋 <b>${fd(di.value)}</b> · ${st.svc} · ${st.slot?'<b>'+st.slot+'</b>':'<i>choisissez un créneau</i>'} · ${st.cov} couvert${st.cov>1?'s':''} · ${st.zone}`}
+
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('n').value.trim(),t=$('t').value.trim(),err=$('err');
+  if(!di.value||di.value<today)return err.textContent='Choisissez une date valide.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(n.length<2)return err.textContent='Indiquez votre nom.';
+  if(t.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+  err.textContent='';
+  const r={id:Date.now(),n,t,e:$('e').value.trim(),d:di.value,svc:st.svc,slot:st.slot,cov:st.cov,zone:st.zone,no:$('no').value.trim(),ok:false,at:Date.now()};
+  resas.unshift(r);save();renderList();showMgr(r);
+  st.slot=null;renderSlots();sum();
+};
+function showMgr(r){
+  const m=$('mgr');m.style.display='block';
+  $('nt').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('nbody').innerHTML=`🔔 <b>Nouvelle réservation</b><br>👤 ${esc(r.n)} · 📞 ${esc(r.t)}<br>📆 ${fd(r.d)} — ${r.svc} <b>${r.slot}</b><br>👥 ${r.cov} couvert${r.cov>1?'s':''} · 📍 ${r.zone}${r.no?'<br>📝 '+esc(r.no):''}`;
+  $('mbody').innerHTML=`Objet : Réservation ${fd(r.d)} ${r.slot} — ${r.cov} pers. (${esc(r.n)})<br><span style="color:#6b7a83">Envoyé automatiquement depuis brasserienautile.com — 0 % commission</span>`;
+  const b=$('nok');b.className='btnok';b.textContent='✅ Confirmer en 1 clic';
+  b.onclick=()=>{confirmR(r.id)};
+  m.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function confirmR(id){
+  const r=resas.find(x=>x.id===id);if(!r)return;r.ok=true;save();renderList();
+  const b=$('nok');if($('nbody').innerHTML.includes(esc(r.n))){b.className='btnok done';b.textContent=`✔️ Confirmée — WhatsApp envoyé à ${r.n} + rappel programmé la veille`}
+}
+function renderList(){
+  const L=$('list');
+  L.innerHTML=resas.slice().sort((a,b)=>(a.d+a.slot).localeCompare(b.d+b.slot)).map(r=>`<tr><td><b>${esc(r.n)}</b><br><span style="color:#6b7a83">${fd(r.d)} · ${r.slot} · ${r.cov}p · ${r.zone}</span>${r.no?'<br><small>📝 '+esc(r.no)+'</small>':''}</td><td style="text-align:right">${r.ok?'<span class="st conf">Confirmée</span>':`<span class="st pend">En attente</span><br><button style="margin-top:6px" onclick="confirmR(${r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('')||'<tr><td>Aucune réservation.</td></tr>';
+  $('s1').textContent=resas.length;$('s2').textContent=resas.filter(r=>!r.ok).length;$('s3').textContent=resas.reduce((a,r)=>a+r.cov,0);
+}
+$('rst').onclick=()=>{localStorage.removeItem(KEY);resas=[];renderList();$('mgr').style.display='none';renderSlots()};
+renderSlots();sum();renderList();
+
+/* Assistant */
+const QA=[
+ ['🕐 Horaires & adresse ?','Nous sommes au <b>4 Rue du Seil, 44400 Rezé</b> (Nantes). Pour les horaires du jour, l\'équipe vous répond directement sur WhatsApp : <a href="https://wa.me/33661713298" target="_blank" rel="noopener">+33 6 61 71 32 98</a>. <a href="https://www.google.com/maps/search/?api=1&query=4+Rue+du+Seil+44400+Rez%C3%A9" target="_blank" rel="noopener">📍 Itinéraire</a>'],
+ ['🍺 La carte & les allergies ?','Nos bières craft tournent selon les brassins disponibles (houblonnées, accessibles, créations audacieuses). Allergie ou intolérance (gluten, fruits à coque…) ? Indiquez-la dans la note de réservation : l\'équipe en est prévenue avant votre arrivée.'],
+ ['📅 Réserver une table','Avec plaisir ! Choisissez date, midi/soir, couverts et créneau — c\'est confirmé directement par l\'équipe, sans commission. <a href="#reserver" onclick="toggleBot(false)">👉 Ouvrir la réservation</a>'],
+ ['👤 Parler au gérant','Bien sûr : <a href="https://wa.me/33661713298?text=Bonjour%2C%20je%20souhaite%20parler%20au%20g%C3%A9rant" target="_blank" rel="noopener">💬 WhatsApp</a> · <a href="tel:+33661713298">📞 06 61 71 32 98</a> · <a href="mailto:contact@brasserienautile.com">✉️ Email</a>']
+];
+const qs=$('qs'),msgs=$('msgs');
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{msgs.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);setTimeout(()=>{msgs.insertAdjacentHTML('beforeend',`<div class="m b">${a}</div>`);msgs.scrollTop=1e5},350);msgs.scrollTop=1e5};qs.appendChild(b)});
+function toggleBot(v){$('bot').style.display=v?'block':'none'}
+$('botbtn').onclick=()=>toggleBot($('bot').style.display!=='block');
+$('botx').onclick=()=>toggleBot(false);
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-nautile-aa81';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
