@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilie's Burger — Click & Collect direct · Camblanes-et-Meynac</title>
+<meta name="description" content="Commandez vos burgers maison Lilie's Burger en Click & Collect : retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#6b1e2c">
+<style>
+:root{--bx:#6b1e2c;--bx2:#4f1520;--cream:#e1cd9c;--cream2:#f7f0de;--brown:#58493a;--teal:#256d7b;--ink:#2a211a;--mut:#7a6a5a;--ok:#1f8a4c;--warn:#d98a12;--r:16px;--sh:0 8px 28px rgba(60,30,20,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream2);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid #d9ccb0;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(37,109,123,.15)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* Bandeau prospect */
+#promo{background:var(--ink);color:#f3e7c9;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--cream)}
+#promo .pb{display:inline-flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:4px 0}
+#promo .pb span:before{content:"✓ ";color:#7fd3a3}
+#promo .pa{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#promo .go{background:var(--cream);color:var(--bx);padding:4px 10px;border-radius:99px;font-weight:700;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;font-size:20px;line-height:1;color:#ccb;width:28px;height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(107,30,44,.97);backdrop-filter:blur(8px);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;background:var(--cream);object-fit:contain}
+.brand b{font-size:19px;letter-spacing:.3px;font-family:Georgia,serif}
+.brand small{display:block;font-size:11px;opacity:.8;font-weight:400}
+.tabs{display:flex;gap:6px}
+.tab{padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);white-space:nowrap;position:relative}
+.tab.k{background:var(--cream);color:var(--bx)}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--bx);color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
+.cnt.pulse{animation:pl 1s ease 3}
+@keyframes pl{50%{transform:scale(1.35);background:var(--warn)}}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--bx2),var(--bx) 55%,var(--brown))}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:38px 16px 34px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,46px);line-height:1.1;margin-bottom:10px}
+.hero h1 em{color:var(--cream);font-style:normal}
+.hero p{max-width:560px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:99px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--cream);color:var(--bx)}
+.b2{background:var(--bx);color:#fff}
+.b3{background:var(--teal);color:#fff}
+.bo{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.bw{background:#25d366;color:#fff}
+.hours{margin-top:18px;font-size:13px;opacity:.9}
+/* Sections */
+section{padding:34px 0}
+h2{font-family:Georgia,serif;font-size:clamp(23px,5vw,32px);color:var(--bx);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;z-index:30;background:var(--cream2)}
+.cats::-webkit-scrollbar{display:none}
+.cat{padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid #e3d6b8;font-weight:600;font-size:14px;white-space:nowrap}
+.cat.on{background:var(--bx);color:#fff;border-color:var(--bx)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:#fff;border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(60,30,20,.06);border:1px solid #efe4cc}
+.ico{width:62px;height:62px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#f6ead0,#e9d4a6)}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:16px;margin-bottom:2px}
+.item p{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#e6f2f4;color:var(--teal);font-weight:700;margin-top:4px;margin-right:4px}
+.item .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pr{font-weight:800;color:var(--bx)}
+.add{background:var(--bx);color:#fff;padding:8px 12px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--cream2);border-radius:11px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#fff;font-weight:800;color:var(--bx);font-size:17px}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.note{font-size:12px;color:var(--mut);margin-top:14px;text-align:center}
+.info{background:#fff;border-left:4px solid var(--teal);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+/* Cart bar & drawer */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;max-width:560px;margin:0 auto}
+#bar button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--bx);color:#fff;padding:15px 18px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px rgba(107,30,44,.45)}
+#bar .n{background:var(--cream);color:var(--bx);border-radius:99px;padding:2px 9px;margin-right:8px}
+.ov{position:fixed;inset:0;background:rgba(30,15,10,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{background:var(--cream2);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 26px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh h3{font-family:Georgia,serif;color:var(--bx);font-size:22px}
+.cl{font-size:26px;width:36px;height:36px;border-radius:50%;background:#fff}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #dccfb2}
+.line .nm{flex:1;font-weight:600;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:14px 0;color:var(--bx)}
+.fl{margin-bottom:11px}
+.fl label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--brown)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.slot{padding:11px;border-radius:12px;background:#fff;border:1.5px solid #d9ccb0;font-weight:700;font-size:13px;text-align:center}
+.slot.on{border-color:var(--teal);background:#e6f2f4;color:var(--teal)}
+.pay{background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;margin:6px 0 14px;color:var(--brown)}
+.full{width:100%}
+.err{color:#b3261e;font-size:13px;margin-top:6px;display:none}
+/* Confirmation & gérant */
+.okc{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:14px}
+.okc .big{font-size:42px}
+.okc h4{font-size:20px;color:var(--ok);margin:4px 0}
+.num{font-family:ui-monospace,Consolas,monospace;font-weight:800;color:var(--bx);font-size:18px}
+.mgr{background:#0b141a;border-radius:18px;padding:14px;color:#e9edef}
+.mgr .hd{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#8ee6b0;font-weight:800;margin-bottom:10px}
+.wa{background:#202c33;border-radius:12px;padding:12px;font-size:14px;white-space:pre-line;position:relative}
+.wa:before{content:"WhatsApp · Lilie's Burger Commandes";display:block;font-size:11px;color:#25d366;font-weight:700;margin-bottom:6px}
+.wa .tm{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:6px}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .acts>*{flex:1;min-width:140px}
+.confd{background:#1f8a4c!important}
+.mail{background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px}
+.mail b{color:var(--bx)}
+/* Cuisine */
+#cuisine{background:#1d1714;color:#f3eadb}
+#cuisine h2{color:var(--cream)}
+#cuisine .sub{color:#bcae98}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ks{background:#2b231e;border-radius:14px;padding:12px;text-align:center}
+.ks b{display:block;font-size:24px;color:var(--cream)}
+.ks span{font-size:12px;color:#bcae98}
+.prod{background:#26343a;border:1px solid #2f5a63;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px;color:#cfe8ec}
+.korders{display:grid;gap:12px}
+@media(min-width:760px){.korders{grid-template-columns:1fr 1fr}}
+.ko{background:#2b231e;border-radius:16px;padding:14px;border-left:5px solid var(--warn);animation:up .35s}
+.ko.prep{border-color:var(--teal)}.ko.prete{border-color:#2fbf6b}.ko.done{opacity:.55;border-color:#776}
+.ko .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.st{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--warn);color:#211}
+.prep .st{background:var(--teal);color:#fff}.prete .st{background:#2fbf6b;color:#062}.done .st{background:#776;color:#fff}
+.ko ul{list-style:none;font-size:15px;margin:6px 0}
+.ko li{padding:3px 0;border-bottom:1px dashed #4a3d33}
+.ko li b{color:var(--cream)}
+.ko .meta{font-size:13px;color:#cdbfa8}
+.ko .rem{background:#3a2f27;border-radius:8px;padding:6px 9px;font-size:13px;margin-top:6px;color:#ffd892}
+.ko .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ko .acts button,.ko .acts a{flex:1;min-width:110px;padding:10px 8px;border-radius:11px;font-weight:700;font-size:13px;text-align:center;text-decoration:none}
+.a1{background:var(--teal);color:#fff}.a2{background:#e8590c;color:#fff}.a3{background:#25d366;color:#fff}.a4{background:#4a3d33;color:#eee}
+.empty{background:#2b231e;border-radius:16px;padding:26px;text-align:center;color:#bcae98}
+/* ROI & contact */
+.roi{display:grid;gap:12px}
+@media(min-width:720px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border-top:4px solid var(--bx)}
+.rc .e{font-size:30px}
+.rc h3{color:var(--bx);margin:6px 0 4px;font-size:17px}
+.rc p{font-size:14px;color:var(--mut)}
+.rc strong{color:var(--teal)}
+.ct{display:grid;gap:12px}
+@media(min-width:720px){.ct{grid-template-columns:1fr 1fr}}
+.cbox{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(60,30,20,.06)}
+.cbox p{margin:6px 0;font-size:15px}
+.cbox .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cbox .btns a{flex:1;min-width:130px;padding:11px}
+footer{background:var(--ink);color:#bcae98;text-align:center;font-size:13px;padding:22px 16px 30px}
+footer a{color:var(--cream)}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:86px;z-index:50}
+#botb{background:var(--teal);color:#fff;padding:11px 15px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(37,109,123,.4)}
+#botp{display:none;position:absolute;right:0;bottom:54px;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+#botp.on{display:block;animation:up .25s}
+#botp .bh{background:var(--teal);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#botm{max-height:300px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m{padding:9px 12px;border-radius:14px;max-width:88%}
+.m.b{background:#eef4f5;align-self:flex-start}.m.u{background:var(--bx);color:#fff;align-self:flex-end}
+#botq{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#botq button{text-align:left;padding:8px 11px;border-radius:11px;border:1.5px solid #cfe1e4;color:var(--teal);font-weight:600;font-size:13px}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:90;font-size:14px;box-shadow:var(--sh);animation:up .25s}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>🎯 <b>Aperçu Click & Collect personnalisé conçu pour Lilie's Burger</b></div>
+  <div class="pb"><span>Click & Collect direct (0 % commission UberEats/Deliveroo)</span><span>Vraie carte + panier mobile en 30 secondes</span><span>Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="pa"><a href="#carte" class="go">Tester une commande ↓</a><a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Lilie's%20Burger">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <img src="https://liliesburger.fr/uploads/media/images/cms/medias/thumb_/cms/medias/64119228df855_images_medium.png" alt="Logo Lilie's Burger" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+      <span><b>Lilie's Burger</b><small>Burgers maison · à emporter</small></span>
+    </a>
+    <nav class="tabs">
+      <a href="#carte" class="tab">🍔 <span class="hide-s">Commander</span></a>
+      <a href="#cuisine" class="tab k">📟 Cuisine<span class="cnt" id="kc">0</span></a>
+    </nav>
+  </div>
+</header>
+<template id="logoSvg"><svg viewBox="0 0 64 64" aria-label="Lilie's Burger"><circle cx="32" cy="32" r="32" fill="#e1cd9c"/><path d="M14 30c0-9 8-15 18-15s18 6 18 15z" fill="#6b1e2c"/><circle cx="25" cy="22" r="1.4" fill="#e1cd9c"/><circle cx="33" cy="19" r="1.4" fill="#e1cd9c"/><circle cx="40" cy="23" r="1.4" fill="#e1cd9c"/><rect x="12" y="32" width="40" height="5" rx="2.5" fill="#256d7b"/><rect x="13" y="38" width="38" height="6" rx="3" fill="#58493a"/><path d="M14 46h36c0 4-4 6-8 6H22c-4 0-8-2-8-6z" fill="#6b1e2c"/><text x="32" y="30" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="700" fill="#e1cd9c">LB</text></svg></template>
+
+<div class="hero" id="top">
+  <img class="bg" src="https://liliesburger.fr/uploads/media/images/cms/medias/thumb_/cms/medias/6411a9d13813c_images_large.png" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <h1>Vos burgers maison,<br><em>prêts en 15-20 min.</em></h1>
+    <p>Commandez en 30 secondes, récupérez au 1 Chemin du Calvaire à Camblanes-et-Meynac et payez au comptoir. Sans appel, sans attente, sans commission.</p>
+    <div class="chips"><span class="chip">🍔 Tout est fait maison</span><span class="chip">🐔 Poulet 100 % halal</span><span class="chip">🌱 Option steak de soja</span><span class="chip">💳 Paiement au retrait</span></div>
+    <a href="#carte" class="btn b1">Commander maintenant →</a>
+    <a href="#cuisine" class="btn bo" style="margin-left:6px">📟 Voir l'écran Cuisine</a>
+    <div class="hours">🕒 Midi : Lun–Ven 11h30–14h00 · Soir : Mar–Ven & Dim 18h30–21h30</div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte — Click & Collect</h2>
+    <p class="sub">Ajoutez vos produits, choisissez votre heure de retrait, c'est envoyé directement en cuisine.</p>
+    <div class="info">🌱 Tous les burgers avec viande peuvent être remplacés par un <b>steak de soja</b> (précisez-le en remarque). Tickets-restaurant acceptés le midi, cartes restaurant midi et soir.</div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+    <p class="note">Burgers & menu enfants issus de votre carte actuelle. Les prix hors menu enfant sont indicatifs pour la démo et se règlent en 2 min.</p>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap">
+    <h2>📟 Espace Cuisine / Commandes reçues</h2>
+    <p class="sub">Ce que vous voyez sur la tablette du comptoir. Passez une commande ci-dessus : elle apparaît ici <b>instantanément</b>.</p>
+    <div class="kstats"><div class="ks"><b id="s1">0</b><span>En attente</span></div><div class="ks"><b id="s2">0</b><span>En préparation</span></div><div class="ks"><b id="s3">0 €</b><span>CA du jour (0 % comm.)</span></div></div>
+    <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec sonnerie. Statuts : En attente → En préparation → Prête → Remise.</div>
+    <div class="korders" id="korders"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn a4" onclick="resetK()" style="font-size:13px;padding:9px 14px">↺ Vider les commandes de démo</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Lilie's Burger</h2>
+    <p class="sub">Un outil simple, à votre nom, qui travaille pendant que vous êtes aux fourneaux.</p>
+    <div class="roi">
+      <div class="rc"><div class="e">💸</div><h3>0 % de commission</h3><p>Sur 300 € de commandes à emporter par semaine, une plateforme à 25-30 % vous prend <strong>≈ 90 €/semaine</strong>. Ici : 0 €, zéro abonnement par commande.</p></div>
+      <div class="rc"><div class="e">📵</div><h3>Moins d'appels pendant le rush</h3><p>Plus de commandes notées au téléphone entre 12h et 13h ou à 19h30 : tout arrive écrit, sans erreur, avec l'heure de retrait. <strong>Temps gagné + clients du soir et du week-end captés</strong>, même quand vous ne décrochez pas.</p></div>
+      <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Frites maison, boissons, dessert M&M's proposés au bon moment : en ligne, le client ajoute plus facilement. <strong>+10 à 20 % de panier moyen</strong> constaté en Click & Collect.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:6px">
+  <div class="wrap">
+    <h2>Infos & contact</h2>
+    <div class="ct">
+      <div class="cbox">
+        <p>📍 <b>1 Chemin du Calvaire, 33360 Camblanes-et-Meynac</b> (près de Bordeaux)</p>
+        <p>🕒 Lun–Ven 11h30–14h00<br>🌙 Mar–Ven & Dim 18h30–21h30</p>
+        <p>📞 <a href="tel:+33638832174">06 38 83 21 74</a></p>
+        <p>✉️ <a href="mailto:leliliesburger@hotmail.com">leliliesburger@hotmail.com</a></p>
+        <div class="btns"><a class="btn bw" href="https://wa.me/33638832174?text=Bonjour%20Lilie's%20Burger%20!" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn b2" href="tel:+33638832174">📞 Appeler</a></div>
+      </div>
+      <div class="cbox">
+        <p><b>Suivez-nous</b></p>
+        <div class="btns"><a class="btn b3" href="https://instagram.com/liliesburger" target="_blank" rel="noopener">📸 Instagram</a><a class="btn b2" href="https://www.facebook.com/people/Lilies-Burger/100063607416956/" target="_blank" rel="noopener">👍 Facebook</a></div>
+        <div class="btns"><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=1+Chemin+du+Calvaire+33360+Camblanes-et-Meynac" target="_blank" rel="noopener">🗺️ Itinéraire</a><a class="btn b1" href="https://liliesburger.fr/" target="_blank" rel="noopener">🌐 Site actuel</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Lilie's Burger · Burgers maison à emporter · Camblanes-et-Meynac<br>Démo Click & Collect préparée pour vous — <a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Lilie's%20Burger">Une question ? Me répondre →</a></footer>
+
+<div id="bar"><button onclick="openCart()"><span><span class="n" id="bn">0</span>Voir mon panier</span><span id="bt">0,00 €</span></button></div>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+  <div class="sheet">
+    <div class="sh"><h3>🛍️ Ma commande</h3><button class="cl" onclick="closeOv('cartOv')">×</button></div>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="ctot">0,00 €</span></div>
+    <form id="f" novalidate>
+      <div class="fl"><label>⏱️ Retrait</label>
+        <div class="slots"><button type="button" class="slot on" data-m="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" class="slot" data-m="time">🕒 Heure précise<br><small>choisir un créneau</small></button></div>
+        <select id="slot" style="display:none"></select>
+      </div>
+      <div class="fl"><label for="nm">Prénom / Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Julie M." required></div>
+      <div class="fl"><label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required></div>
+      <div class="fl"><label for="rm">Remarque (optionnel)</label><textarea id="rm" rows="2" placeholder="Ex : steak de soja, sans oignons, bien cuit…"></textarea></div>
+      <div class="pay">💳 <b>Paiement au comptoir</b> au moment du retrait — CB, espèces, tickets-restaurant (midi) et cartes restaurant.</div>
+      <button class="btn b2 full" type="submit">✅ Valider ma commande · <span id="stot">0,00 €</span></button>
+      <div class="err" id="er"></div>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="okOv" onclick="if(event.target===this)closeOv('okOv')">
+  <div class="sheet" id="okBody"></div>
+</div>
+
+<div id="bot">
+  <div id="botp"><div class="bh"><span>💬 Assistant Lilie's Burger</span><button onclick="tBot()" style="color:#fff;font-size:20px;line-height:1">×</button></div><div id="botm"><div class="m b">Bonjour 👋 Je réponds 24h/24. Une question avant de commander ?</div></div><div id="botq"></div></div>
+  <button id="botb" onclick="tBot()">💬 Assistant 24/7</button>
+</div>
+
+<script>
+const WA='33638832174';
+const MENU=[
+ {c:'Burgers',i:[
+  {id:'lilies',n:"Le Lilie's",d:"Le burger signature de la maison, pain moelleux, steak, cheddar, sauce maison",p:11.5,e:'🍔',t:['Signature']},
+  {id:'basse',n:'Le Basse cour',d:'Poulet croustillant 100 % halal, crudités, sauce maison',p:11.9,e:'🐔',t:['Halal']},
+  {id:'pab',n:'Le PAB',d:'Le gourmand de la carte, généreux et fondant',p:12.5,e:'🥓',t:['Gourmand']},
+  {id:'vege',n:'Burger végétarien',d:'Steak de soja, crudités, fromage, sauce maison',p:11,e:'🌱',t:['Végé']}]},
+ {c:'Menus',i:[
+  {id:'formule',n:'Formule frites + boisson',d:'À ajouter à votre burger : frites maison + boisson au choix',p:3.5,e:'🍟',t:['Le + pris']},
+  {id:'enfant',n:'Menu enfants',d:"Burger (Le Lilie's / Le Basse cour / Le PAB) ou aiguillettes de poulet, frites maison, jus d'orange ou eau Abatilles, compote à boire ou fromage blanc aux brisures de M&M's",p:7,e:'🧒',t:['Prix carte']}]},
+ {c:'Salades',i:[
+  {id:'sal1',n:'Salade poulet croustillant',d:'Salade fraîche, aiguillettes de poulet halal, crudités, sauce maison',p:11,e:'🥗',t:['Fait maison']},
+  {id:'sal2',n:'Salade végétarienne',d:'Crudités de saison, fromage, croûtons, vinaigrette maison',p:10,e:'🥬',t:['Végé']}]},
+ {c:'À côté',i:[
+  {id:'frites',n:'Frites maison',d:'Coupées et cuites sur place',p:3.5,e:'🍟',t:['Maison']},
+  {id:'aig',n:'Aiguillettes de poulet',d:'Poulet 100 % halal, croustillant',p:6,e:'🍗',t:['Halal']}]},
+ {c:'Boissons',i:[
+  {id:'eau',n:'Eau plate Abatilles',d:"L'eau d'Arcachon",p:2,e:'💧'},
+  {id:'jus',n:"Jus d'orange",d:'Bouteille individuelle',p:2.5,e:'🍊'},
+  {id:'soda',n:'Soda 33 cl',d:'Au choix selon disponibilité',p:2.5,e:'🥤'}]},
+ {c:'Desserts',i:[
+  {id:'fb',n:"Fromage blanc aux brisures de M&M's",d:'Le chouchou des enfants (et des grands)',p:3,e:'🍨'},
+  {id:'comp',n:'Compote à boire',d:'Gourde fruits',p:1.5,e:'🍎'}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+let cart={},mode='asap',cat=MENU[0].c;
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const hm=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+
+/* ---------- Carte ---------- */
+function renderCats(){$('#cats').innerHTML=MENU.map(c=>`<button class="cat${c.c===cat?' on':''}" onclick="setCat('${c.c}')">${c.c}</button>`).join('')}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ const c=MENU.find(x=>x.c===cat);
+ $('#menu').innerHTML=c.i.map(x=>{const q=cart[x.id]||0;return `<div class="item"><div class="ico">${x.e}</div><div class="t"><h3>${x.n}</h3><p>${x.d}</p>${(x.t||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="r"><span class="pr">${eur(x.p)}</span>${q?`<div class="qty"><button onclick="chg('${x.id}',-1)">−</button><span>${q}</span><button onclick="chg('${x.id}',1)">+</button></div>`:`<button class="add" onclick="chg('${x.id}',1)">+ Ajouter</button>`}</div></div>`}).join('');
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];if(d>0)toast('✓ '+ALL[id].n+' ajouté');renderMenu();renderCart()}
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+ALL[k].p*q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function renderCart(){
+ const n=count(),t=total();
+ $('#bar').style.display=n?'block':'none';
+ $('#bn').textContent=n;$('#bt').textContent=eur(t);$('#ctot').textContent=eur(t);$('#stot').textContent=eur(t);
+ $('#lines').innerHTML=n?Object.entries(cart).map(([k,q])=>`<div class="line"><span class="nm">${ALL[k].e} ${ALL[k].n}<br><small style="color:var(--mut)">${eur(ALL[k].p)}</small></span><div class="qty"><button onclick="chg('${k}',-1)">−</button><span>${q}</span><button onclick="chg('${k}',1)">+</button></div><b style="min-width:62px;text-align:right">${eur(ALL[k].p*q)}</b></div>`).join(''):'<p style="text-align:center;color:var(--mut);padding:20px">Votre panier est vide 🍔</p>';
+ if(!n&&$('#cartOv').classList.contains('on'))closeOv('cartOv');
+}
+function openCart(){buildSlots();$('#cartOv').classList.add('on')}
+function closeOv(id){$('#'+id).classList.remove('on')}
+
+/* ---------- Créneaux (horaires réels) ---------- */
+function svc(day){const r=[];if(day>=1&&day<=5)r.push([11*60+30,14*60]);if((day>=2&&day<=5)||day===0)r.push([18*60+30,21*60+30]);return r}
+function buildSlots(){
+ const out=[],now=new Date(),min=new Date(now.getTime()+20*60000);
+ for(let k=0;k<7&&out.length<16;k++){
+  const d=new Date(now);d.setDate(now.getDate()+k);d.setHours(0,0,0,0);
+  svc(d.getDay()).forEach(([a,b])=>{for(let m=a+15;m<=b;m+=15){const s=new Date(d.getTime()+m*60000);if(s>=min&&out.length<16)out.push(s)}});
+ }
+ const lbl=s=>{const t=new Date();t.setHours(0,0,0,0);const diff=Math.round((new Date(s).setHours(0,0,0,0)-t)/864e5);return (diff===0?"Aujourd'hui":diff===1?'Demain':s.toLocaleDateString('fr-FR',{weekday:'long'}))+' · '+hm(s)};
+ $('#slot').innerHTML=out.map(s=>`<option value="${lbl(s)}">${lbl(s)}</option>`).join('');
+}
+function isOpen(){const n=new Date(),m=n.getHours()*60+n.getMinutes();return svc(n.getDay()).some(([a,b])=>m>=a&&m<b-10)}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;$('#slot').style.display=mode==='time'?'block':'none'});
+
+/* ---------- Stockage commandes ---------- */
+const KEY='lb_orders_v1',NKEY='lb_next_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function nextNum(){let n=parseInt(localStorage.getItem(NKEY)||'101',10);try{localStorage.setItem(NKEY,n+1)}catch(e){}return n}
+const intl=p=>{let d=String(p).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='33'+d.slice(1);return d};
+function recap(o){return `🍔 Commande #CMD-${o.num} — Lilie's Burger\n👤 ${o.name} · ${o.tel}\n⏱️ Retrait : ${o.slot}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (paiement au comptoir)`+(o.rem?`\n📝 ${o.rem}`:'')}
+
+$('#f').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#nm').value.trim(),tel=$('#tl').value.trim(),rem=$('#rm').value.trim(),er=$('#er');
+ if(!count()){er.textContent='Ajoutez au moins un produit.';er.style.display='block';return}
+ if(name.length<2){er.textContent='Indiquez votre prénom pour le retrait.';er.style.display='block';$('#nm').focus();return}
+ if(tel.replace(/\D/g,'').length<10){er.textContent='Numéro de téléphone invalide (10 chiffres).';er.style.display='block';$('#tl').focus();return}
+ er.style.display='none';
+ const slot=mode==='asap'?(isOpen()?'Dès que possible (vers '+hm(new Date(Date.now()+18*60000))+')':'Dès l’ouverture du prochain service (15-20 min)'):$('#slot').value;
+ const o={num:nextNum(),name,tel,rem,slot,items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q})),total:total(),at:Date.now(),status:'attente'};
+ const all=load();all.unshift(o);save(all);
+ cart={};renderMenu();renderCart();closeOv('cartOv');$('#f').reset();
+ renderK(true);showOk(o);
+};
+
+function showOk(o){
+ const msg=recap(o);
+ $('#okBody').innerHTML=`<div class="sh"><h3>Commande envoyée</h3><button class="cl" onclick="closeOv('okOv')">×</button></div>
+ <div class="okc"><div class="big">🎉</div><h4>Merci ${esc(o.name)} !</h4><div class="num">#CMD-${o.num}</div><p style="margin-top:6px;font-size:14px;color:var(--mut)">Retrait : <b>${esc(o.slot)}</b><br>1 Chemin du Calvaire, Camblanes-et-Meynac · ${eur(o.total)} à régler au comptoir</p></div>
+ <div class="mgr"><div class="hd">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa">${esc(msg)}<span class="tm">${hm(new Date(o.at))} ✓✓</span></div>
+ <div class="mail">✉️ <b>Email</b> → leliliesburger@hotmail.com · « Nouvelle commande #CMD-${o.num} – ${eur(o.total)} »</div>
+ <div class="acts"><button class="btn b3" id="cf" onclick="confirmMgr(${o.num})">✅ Confirmer en 1 clic</button><a class="btn bw" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">📲 Envoyer au WhatsApp du resto</a></div>
+ <p style="font-size:12px;color:#8696a0;margin-top:8px">Le client reçoit alors « Commande acceptée, prête à HH:MM » par SMS/WhatsApp.</p></div>
+ <a href="#cuisine" class="btn b2 full" style="margin-top:12px" onclick="closeOv('okOv')">📟 Voir l'écran Cuisine</a>`;
+ $('#okOv').classList.add('on');
+}
+function confirmMgr(n){setSt(n,'prep');const b=$('#cf');if(b){b.classList.add('confd');b.textContent='✓ Confirmée · prête vers '+hm(new Date(Date.now()+15*60000));b.disabled=true}}
+
+/* ---------- Écran cuisine ---------- */
+const LBL={attente:'⏳ En attente',prep:'👨‍🍳 En préparation',prete:'🔥 Prête',done:'✔ Remise'};
+function setSt(n,s){const all=load(),o=all.find(x=>x.num===n);if(!o)return;o.status=s;if(s==='prep')o.ready=Date.now()+15*60000;save(all);renderK();toast('#CMD-'+n+' → '+LBL[s])}
+let lastCount=-1;
+function renderK(flash){
+ const all=load(),act=all.filter(o=>o.status==='attente').length,pr=all.filter(o=>o.status==='prep').length;
+ const today=new Date().toDateString(),ca=all.filter(o=>new Date(o.at).toDateString()===today).reduce((s,o)=>s+o.total,0);
+ $('#s1').textContent=act;$('#s2').textContent=pr;$('#s3').textContent=eur(ca).replace(',00','');
+ const kc=$('#kc');kc.textContent=act+pr;
+ if(flash||(lastCount>=0&&all.length>lastCount)){kc.classList.remove('pulse');void kc.offsetWidth;kc.classList.add('pulse')}
+ lastCount=all.length;
+ $('#korders').innerHTML=all.length?all.map(o=>{
+  const ago=Math.max(0,Math.round((Date.now()-o.at)/60000));
+  const wa=`https://wa.me/${intl(o.tel)}?text=${encodeURIComponent(o.status==='prete'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est prête chez Lilie's Burger 🍔 À tout de suite ! Total : ${eur(o.total)}`:`Bonjour ${o.name}, Lilie's Burger a bien reçu votre commande #CMD-${o.num} ✅ Retrait : ${o.slot}. Total : ${eur(o.total)}, à régler au comptoir.`)}`;
+  return `<div class="ko ${o.status}"><div class="top"><span class="num" style="color:var(--cream)">#CMD-${o.num}</span><span class="st">${LBL[o.status]}</span></div>
+  <div class="meta">👤 <b>${esc(o.name)}</b> · <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a><br>⏱️ ${esc(o.slot)}${o.ready&&o.status==='prep'?` · prête vers <b>${hm(new Date(o.ready))}</b>`:''}<br><small>Reçue il y a ${ago} min · ${eur(o.total)} · paiement comptoir</small></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>${o.rem?`<div class="rem">📝 ${esc(o.rem)}</div>`:''}
+  <div class="acts">${o.status==='attente'?`<button class="a1" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>`:''}${o.status==='prep'?`<button class="a2" onclick="setSt(${o.num},'prete')">🔥 Prête</button>`:''}${o.status==='prete'?`<button class="a4" onclick="setSt(${o.num},'done')">✔ Remise au client</button>`:''}<a class="a3" href="${wa}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join(''):'<div class="empty">🍔 Aucune commande pour l\'instant.<br><a href="#carte" style="color:var(--cream);font-weight:700">Passez une commande test →</a></div>';
+}
+function resetK(){if(confirm('Vider les commandes de démo ?')){save([]);try{localStorage.setItem(NKEY,'101')}catch(e){}renderK()}}
+window.addEventListener('storage',e=>{if(e.key===KEY)renderK()});
+setInterval(renderK,30000);
+
+/* ---------- Assistant ---------- */
+const FAQ=[
+ ['🕒 Horaires & adresse ?',"Nous sommes au <b>1 Chemin du Calvaire, 33360 Camblanes-et-Meynac</b>.<br>Midi : Lun–Ven 11h30–14h00<br>Soir : Mar–Ven & Dim 18h30–21h30"],
+ ['🌱 Carte, halal & allergènes ?',"Tout est <b>fait maison</b>, notre poulet est <b>100 % halal</b> et chaque burger existe en version <b>steak de soja</b>. Pour une allergie, indiquez-la en remarque : l'équipe vous rappelle si besoin."],
+ ['⏱️ Délai de retrait ?',"Comptez <b>15-20 min</b> en « Dès que possible », ou choisissez une heure précise. Paiement au comptoir (CB, espèces, tickets-resto le midi)."],
+ ['📞 Parler au gérant',"Bien sûr ! <a href='https://wa.me/"+WA+"' target='_blank' rel='noopener' style='color:var(--teal);font-weight:700'>💬 WhatsApp</a> ou <a href='tel:+33638832174' style='color:var(--teal);font-weight:700'>📞 06 38 83 21 74</a>"]
+];
+$('#botq').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function tBot(){$('#botp').classList.toggle('on')}
+function ask(i){const m=$('#botm');m.insertAdjacentHTML('beforeend',`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+
+renderCats();renderMenu();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/lilie-s-burger-d1f0';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
