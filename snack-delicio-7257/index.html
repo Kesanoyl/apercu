@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack Delicio — Click & Collect à Bruxelles (1020)</title>
+<meta name="description" content="Snack Delicio, 120 Avenue Wannecouter, 1020 Bruxelles. Commandez en ligne et retirez au comptoir en 15-20 min. Paiement sur place.">
+<meta name="theme-color" content="#1a0f0a">
+<style>
+:root{--bg:#1a0f0a;--bg2:#24160f;--card:#2e1d14;--line:#4a3022;--txt:#fff6ec;--mut:#cdb8a6;--red:#e63b2e;--org:#ff8a1f;--yel:#ffc845;--grn:#2fbf71;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau prospect */
+#promo{background:linear-gradient(90deg,#ffc845,#ff8a1f);color:#2a1407;font-size:13px;position:relative;padding:9px 40px 9px 14px}
+#promo b{font-weight:800}
+#promo .ben{display:flex;flex-wrap:wrap;gap:4px 12px;margin:3px 0}
+#promo .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+#promo .act a,#promo .act button{background:#2a1407;color:#ffc845;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;text-decoration:none}
+#promo .act a.lite{background:transparent;color:#2a1407;text-decoration:underline;padding:4px 0}
+#promo .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.12);width:26px;height:26px;border-radius:50%;font-size:16px;color:#2a1407}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(26,15,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.3px;font-weight:900}
+.brand strong span{color:var(--org)}
+.brand small{display:block;font-size:10.5px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .cnt{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:42px 0 34px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,15,10,.35),var(--bg) 92%)}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,138,31,.15);color:var(--yel);border:1px solid rgba(255,200,69,.35);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;margin:14px 0 10px;font-weight:900;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--yel),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:10px;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--org),var(--red));color:#fff;box-shadow:0 8px 24px rgba(230,59,46,.35)}
+.btn-g{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btn-w{background:#25d366;color:#06301a}
+/* menu */
+section{padding:30px 0}
+h2{font-size:clamp(22px,5.5vw,32px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:60px;z-index:20;background:var(--bg);padding-top:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--card);color:var(--txt);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:700;font-size:13.5px}
+.cats button.on{background:var(--org);border-color:var(--org);color:#2a1407}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:76px}}
+.grid{display:grid;gap:10px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px;align-items:center;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.item .ico{flex:none;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 30% 30%,#5a3624,#2a170d)}
+.item .inf{flex:1;min-width:0}
+.item h4{font-size:15px;font-weight:800}
+.item p{font-size:12.5px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:900;color:var(--yel);font-size:15px;margin-top:2px}
+.add{flex:none;background:var(--org);color:#2a1407;font-weight:800;padding:8px 11px;border-radius:10px;font-size:13px}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-size:17px;font-weight:800}
+.qty b{min-width:18px;text-align:center}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px}
+/* panier */
+.cartbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px}
+.cartbox h3{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.cl{list-style:none;margin:10px 0;max-height:260px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl li .n{flex:1}
+.empty{color:var(--mut);font-size:13.5px;text-align:center;padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin:8px 0 12px}
+.tot span:last-child{color:var(--yel)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:9px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--org);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 6px;border-radius:10px;font-size:13px;font-weight:700}
+.slots button.on{border-color:var(--org);background:rgba(255,138,31,.15);color:var(--yel)}
+.pay{font-size:12.5px;color:var(--mut);background:var(--card);padding:8px 10px;border-radius:10px;margin:10px 0}
+.full{width:100%}
+.err{color:#ff7b6e;font-size:13px;margin-top:6px;min-height:1em}
+/* bar mobile */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;display:none;background:linear-gradient(135deg,var(--org),var(--red));color:#fff;border-radius:14px;padding:13px 16px;font-weight:800;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(max-width:899px){#mbar.show{display:flex}}
+/* confirmation + aperçu gérant */
+#done{display:none;margin-top:14px}
+.okc{background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.45);border-radius:14px;padding:14px}
+.okc h4{color:#7ef0ad;font-size:17px}
+.mgr{margin-top:12px;background:#0b141a;border-radius:16px;padding:12px;border:1px solid #233138}
+.mgr .ttl{font-size:12px;font-weight:800;color:var(--yel);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.wa{background:#005c4b;color:#e9fff7;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;white-space:pre-line;font-family:ui-monospace,Consolas,monospace;line-height:1.45}
+.wah{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8fa4ad;margin-bottom:8px}
+.wah i{width:28px;height:28px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.cbtn{margin-top:10px;width:100%;background:#25d366;color:#06301a;padding:11px;border-radius:10px;font-weight:900}
+.cbtn.ok{background:#1f3a2c;color:#7ef0ad}
+/* cuisine */
+#kitchen{background:#0f0a07;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7ef0ad}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grn);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats small{color:var(--mut);font-size:11.5px}
+.prod{font-size:12.5px;color:var(--mut);background:var(--card);border-left:3px solid var(--yel);padding:9px 11px;border-radius:8px;margin-bottom:12px}
+.tickets{display:grid;gap:12px}
+@media(min-width:700px){.tickets{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.tickets{grid-template-columns:1fr 1fr 1fr}}
+.tk{background:#fffaf2;color:#1b120c;border-radius:14px;padding:13px;position:relative;animation:fade .35s;border-top:6px solid var(--yel)}
+.tk.prep{border-top-color:var(--org)}.tk.ready{border-top-color:var(--grn);opacity:.9}
+.tk .top{display:flex;justify-content:space-between;align-items:center}
+.tk .id{font-weight:900;font-size:17px;font-family:ui-monospace,Consolas,monospace}
+.st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#ffe9a8}
+.prep .st{background:#ffd2a8}.ready .st{background:#bff0d3}
+.tk .who{font-size:13px;color:#6b5546;margin:4px 0 6px}
+.tk ul{list-style:none;font-size:14px;border-top:1px dashed #d9c7b5;border-bottom:1px dashed #d9c7b5;padding:6px 0;margin-bottom:6px}
+.tk .rq{font-size:12.5px;background:#fff0d6;padding:5px 8px;border-radius:6px;margin-bottom:6px}
+.tk .ft{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.tk .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tk .acts button,.tk .acts a{padding:9px 6px;border-radius:9px;font-size:12.5px;font-weight:800;text-align:center;text-decoration:none}
+.a1{background:#1b120c;color:#ffc845}.a2{background:var(--red);color:#fff}.a3{grid-column:1/-1;background:#25d366;color:#06301a}
+.a1:disabled,.a2:disabled{opacity:.35}
+.kempty{color:var(--mut);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:14px}
+.mini{background:transparent;color:var(--mut);text-decoration:underline;font-size:12.5px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .e{font-size:28px}.roi h3{font-size:17px;margin:6px 0 4px}.roi p{color:var(--mut);font-size:14px}
+.roi strong{color:var(--yel)}
+/* contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.cc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cc p{margin:6px 0;font-size:14.5px}
+.cc .cta{margin-top:12px}
+iframe{width:100%;height:240px;border:0;border-radius:var(--r);filter:grayscale(.3) contrast(1.05)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 16px}
+/* assistant */
+#botb{position:fixed;right:12px;bottom:12px;z-index:50;width:60px;height:60px;border-radius:50%;background:#fff6ec;color:#1a0f0a;font-size:12px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.5);line-height:1.05}
+#botb span{display:block;font-size:22px}
+#bot{position:fixed;right:12px;bottom:82px;z-index:50;width:min(340px,calc(100vw - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden}
+#bot.open{display:block;animation:fade .25s}
+#bot .bh{background:linear-gradient(135deg,var(--org),var(--red));padding:11px 14px;font-weight:800;display:flex;justify-content:space-between}
+#bot .bh button{background:none;color:#fff;font-size:18px}
+#msgs{padding:12px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%}
+.m.b{background:var(--card)}.m.u{background:var(--org);color:#2a1407;align-self:flex-end;font-weight:700}
+.qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.qs button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 10px;font-size:12.5px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--grn);color:#06301a;font-weight:800;padding:11px 18px;border-radius:12px;z-index:60;transition:transform .3s;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu Click & Collect personnalisé conçu pour Snack Delicio</b>
+  <div class="ben"><span>✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 secondes</span><span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="act"><button onclick="go('carte')">Tester une commande ↓</button><a class="lite" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Snack%20Delicio">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Snack Delicio">
+    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc845"/><stop offset="1" stop-color="#e63b2e"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#lg)"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#1a0f0a" stroke-width="1.5" stroke-dasharray="2 3" opacity=".5"/><path d="M13 27c0-6 5-10 11-10s11 4 11 10z" fill="#1a0f0a"/><rect x="12" y="28.5" width="24" height="3" rx="1.5" fill="#2fbf71"/><path d="M12 33h24c0 2.5-2 4-4.5 4h-15C14 37 12 35.5 12 33z" fill="#1a0f0a"/><text x="24" y="26" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="9" fill="#ffc845">SD</text></svg>
+    <div><strong>Snack <span>Delicio</span></strong><small>Bruxelles · 1020</small></div>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 Cuisine <span class="cnt" id="kc">0</span></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🛍️ Click & Collect · Paiement au comptoir</span>
+    <h1>Commandez en ligne,<br><em>retirez chaud en 15 min.</em></h1>
+    <p>Pitas, burgers, mitraillettes, pizzas et frites fraîches au Snack Delicio, 120 Avenue Wannecouter à Laeken. Pas d'attente au comptoir, pas d'appel : votre commande est prête quand vous arrivez.</p>
+    <div class="chips"><span>⏱️ Prêt en 15-20 min</span><span>💶 Payez sur place</span><span>📍 1020 Bruxelles</span></div>
+    <div class="cta"><button class="btn btn-p" onclick="go('carte')">🍔 Voir la carte & commander</button><a class="btn btn-w" href="https://wa.me/32485339153">💬 WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez : c'est tout.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div>
+      <div class="grid" id="menu"></div>
+      <p class="note">Carte de démonstration : produits et prix sont des exemples, ils seront remplacés par votre vraie carte avant la mise en ligne.</p>
+    </div>
+    <aside class="cartbox" id="panier">
+      <h3>🛒 Votre commande <span class="cnt" id="cc" style="font-size:13px;color:var(--mut)">0 article</span></h3>
+      <ul class="cl" id="cl"></ul>
+      <div class="tot"><span>Total</span><span id="tt">0,00 €</span></div>
+      <form id="f" novalidate>
+        <label>Retrait</label>
+        <div class="slots"><button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" data-s="time">🕒 Heure précise<br><small>choisir</small></button></div>
+        <select id="hr" style="display:none;margin-top:8px"></select>
+        <label for="nm">Prénom / Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Yassine">
+        <label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" inputmode="tel" placeholder="+32 4xx xx xx xx">
+        <label for="rq">Remarque (sauce, sans oignons…)</label><textarea id="rq" rows="2" placeholder="Ex : sauce samouraï, sans crudités"></textarea>
+        <div class="pay">💶 Paiement au comptoir (cash ou carte) au moment du retrait.</div>
+        <button class="btn btn-p full" type="submit">Valider ma commande</button>
+        <div class="err" id="er"></div>
+      </form>
+      <div id="done"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="khead"><div><h2>📟 Écran Cuisine — Commandes reçues</h2><span class="live">EN DIRECT</span></div><button class="mini" onclick="resetK()">Vider la démo</button></div>
+  <div class="prod">💡 C'est l'écran que VOUS voyez (tablette au comptoir ou téléphone). En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec une sonnerie.</div>
+  <div class="stats"><div><b id="s1">0</b><small>En attente</small></div><div><b id="s2">0</b><small>En préparation</small></div><div><b id="s3">0</b><small>Prêtes</small></div></div>
+  <div class="tickets" id="tk"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Snack Delicio</h2>
+  <p class="sub">Un outil simple, à vous, qui travaille même quand le téléphone sonne non-stop.</p>
+  <div class="roi">
+    <div><div class="e">💸</div><h3>0 % de commission</h3><p>Sur un ticket de 25 €, les plateformes prennent souvent 25-30 %. Ici <strong>vous gardez 100 %</strong> : pas d'abonnement, pas de commission par commande.</p></div>
+    <div><div class="e">📵</div><h3>Moins d'appels pendant le rush</h3><p>Les clients commandent seuls, la commande s'affiche écrite et claire en cuisine. <strong>Fini les erreurs</strong> de sauce ou de nom au téléphone à 20h.</p></div>
+    <div><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Avec la carte sous les yeux, on ajoute plus facilement frites, boisson ou dessert. Et vous captez les <strong>commandes du soir et du week-end</strong> sur Google.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div class="cc">
+    <h2>Snack Delicio</h2>
+    <p>📍 120 Avenue Wannecouter – Wannekouterlaan<br>1020 Bruxelles – Brussel</p>
+    <p>📞 <a href="tel:+32485339153">+32 485 33 91 53</a></p>
+    <p>👍 <a href="https://www.facebook.com/DELICIOSNACKRESTO/" target="_blank" rel="noopener">Facebook : DELICIOSNACKRESTO</a></p>
+    <div class="cta"><a class="btn btn-w" href="https://wa.me/32485339153?text=Bonjour%20Snack%20Delicio%2C%20">💬 WhatsApp</a><a class="btn btn-g" href="tel:+32485339153">📞 Appeler</a><a class="btn btn-g" href="https://www.google.com/maps/dir/?api=1&destination=120+Avenue+Wannecouter+1020+Bruxelles" target="_blank" rel="noopener">🧭 Itinéraire</a></div>
+  </div>
+  <iframe loading="lazy" title="Carte Snack Delicio" src="https://www.google.com/maps?q=120+Avenue+Wannecouter,+1020+Bruxelles&output=embed"></iframe>
+</div></section>
+</main>
+
+<footer>© Snack Delicio · 1020 Bruxelles · Aperçu conçu sur mesure — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<button id="mbar" onclick="go('panier')"><span id="mb1">0 article</span><span>Voir le panier · <span id="mb2">0,00 €</span></span></button>
+
+<button id="botb" aria-label="Assistant 24/7" onclick="tb()"><span>💬</span>24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant 24/7">
+  <div class="bh">💬 Assistant 24/7 · Snack Delicio<button onclick="tb()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds à vos questions sur le Snack Delicio, même à 2h du matin. Choisissez une question :</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const M=[
+ {c:"🥙 Pitas & Durums",i:[["Pita Poulet","Poulet mariné, crudités, sauce au choix",8.5,"🥙"],["Pita Kebab","Viande kebab, crudités, oignons",8.5,"🥙"],["Durum Mixte","Galette roulée kebab + poulet, crudités",9.5,"🌯"],["Assiette Kebab","Kebab, frites, salade, sauce",14,"🍽️"]]},
+ {c:"🍔 Burgers",i:[["Cheeseburger","Steak, cheddar, oignons, cornichons",6.5,"🍔"],["Delicio Burger","Double steak, cheddar, bacon, sauce maison",9.5,"🍔"],["Chicken Burger","Poulet croustillant, salade, mayo",7.5,"🍗"]]},
+ {c:"🍟 Mitraillettes",i:[["Mitraillette Fricadelle","Baguette, frites, fricadelle, sauce",8,"🥖"],["Mitraillette Poulet","Baguette, frites, poulet, crudités",9,"🥖"],["Mitraillette Kebab","Baguette, frites, kebab, sauce",9.5,"🥖"]]},
+ {c:"🍕 Pizzas",i:[["Margherita","Tomate, mozzarella, origan",9,"🍕"],["Pizza Delicio","Tomate, mozza, poulet, poivrons, oignons",12.5,"🍕"],["4 Fromages","Mozza, gorgonzola, chèvre, emmental",12,"🧀"]]},
+ {c:"🍟 Frites & Snacks",i:[["Frites moyennes","Frites fraîches + 1 sauce",3.5,"🍟"],["Frites grandes","Frites fraîches + 1 sauce",4.5,"🍟"],["Fricadelle","",2.8,"🌭"],["Nuggets x6","Avec sauce au choix",5,"🍗"]]},
+ {c:"🥤 Boissons",i:[["Coca-Cola 33cl","",2,"🥤"],["Ice Tea 33cl","",2,"🧃"],["Eau 50cl","",1.5,"💧"]]}
+];
+const P=[];M.forEach((g,gi)=>g.i.forEach((x,ii)=>P.push({id:gi+"-"+ii,cat:gi,n:x[0],d:x[1],p:x[2],e:x[3]})));
+const $=s=>document.getElementById(s),eur=n=>n.toFixed(2).replace(".",",")+" €";
+let cart={},cat=0,slot="asap";
+function go(id){const e=$(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-64,behavior:"smooth"})}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+function renderCats(){$("cats").innerHTML=M.map((g,i)=>`<button class="${i===cat?"on":""}" onclick="setCat(${i})">${g.c}</button>`).join("")}
+function setCat(i){cat=i;renderCats();renderMenu()}
+function renderMenu(){$("menu").innerHTML=P.filter(p=>p.cat===cat).map(p=>{const q=cart[p.id]||0;return `<div class="item"><div class="ico">${p.e}</div><div class="inf"><h4>${p.n}</h4>${p.d?`<p>${p.d}</p>`:""}<div class="pr">${eur(p.p)}</div></div>${q?`<div class="qty"><button onclick="ch('${p.id}',-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="ch('${p.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="ch('${p.id}',1)">+ Ajouter</button>`}</div>`}).join("")}
+function ch(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast("✅ "+P.find(p=>p.id===id).n+" ajouté");renderMenu();renderCart()}
+function lines(){return Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);return{id,n:p.n,q,t:p.p*q}})}
+function renderCart(){const L=lines(),n=L.reduce((a,b)=>a+b.q,0),t=L.reduce((a,b)=>a+b.t,0);
+ $("cl").innerHTML=L.length?L.map(l=>`<li><span class="n">${l.n}</span><div class="qty"><button onclick="ch('${l.id}',-1)">−</button><b>${l.q}</b><button onclick="ch('${l.id}',1)">+</button></div><b style="min-width:62px;text-align:right">${eur(l.t)}</b></li>`).join(""):`<li class="empty" style="display:block">Votre panier est vide — ajoutez un plat 🍔</li>`;
+ $("tt").textContent=eur(t);const lab=n+" article"+(n>1?"s":"");$("cc").textContent=lab;$("mb1").textContent="🛒 "+lab;$("mb2").textContent=eur(t);$("mbar").classList.toggle("show",n>0)}
+// créneaux
+function fillHours(){const s=$("hr"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h="";for(let k=0;k<16;k++){const x=new Date(d.getTime()+k*15*60000);const v=String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0");h+=`<option>${v}</option>`}s.innerHTML=h}
+document.querySelectorAll(".slots button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slots button").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("hr").style.display=slot==="time"?"block":"none"});
+// commandes
+const KEY="delicio_orders_v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let orders=load();
+function nextId(){const n=orders.reduce((m,o)=>Math.max(m,o.num),100);return n+1}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pickTime(){if(slot==="time")return $("hr").value;const d=new Date(Date.now()+18*60000);return "Dès que possible (~"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+")"}
+function recap(o){return `🛍️ NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏰ Retrait : ${o.time}\n${o.items.map(i=>"• "+i.q+"× "+i.n).join("\n")}${o.rq?"\n📝 "+o.rq:""}\n💶 Total : ${eur(o.total)} (à payer au comptoir)`}
+$("f").onsubmit=e=>{e.preventDefault();const L=lines(),nm=$("nm").value.trim(),tl=$("tl").value.trim(),er=$("er");
+ if(!L.length){er.textContent="Ajoutez au moins un article à votre panier.";go("carte");return}
+ if(nm.length<2){er.textContent="Indiquez votre prénom pour le retrait.";$("nm").focus();return}
+ if(tl.replace(/\D/g,"").length<8){er.textContent="Numéro de téléphone invalide.";$("tl").focus();return}
+ er.textContent="";
+ const o={num:nextId(),name:nm,tel:tl,rq:$("rq").value.trim(),time:pickTime(),items:L.map(l=>({n:l.n,q:l.q})),total:L.reduce((a,b)=>a+b.t,0),st:"wait",at:Date.now()};
+ orders.unshift(o);save(orders);renderK();showDone(o);
+ cart={};renderMenu();renderCart();$("f").reset();$("f").style.display="none";toast("🎉 Commande #CMD-"+o.num+" envoyée !")};
+function showDone(o){const d=$("done");d.style.display="block";
+ d.innerHTML=`<div class="okc"><h4>✅ Commande #CMD-${o.num} envoyée !</h4><p style="font-size:14px;margin-top:4px">Merci ${esc(o.name)} 🙌 Retrait : <b>${esc(o.time)}</b><br>120 Av. Wannecouter · Paiement au comptoir : <b>${eur(o.total)}</b></p></div>
+ <div class="mgr"><div class="ttl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wah"><i>💬</i><div><b style="color:#e9fff7">WhatsApp · Snack Delicio</b><br>maintenant · +32 485 33 91 53</div></div>
+ <div class="wa">${esc(recap(o))}</div>
+ <button class="cbtn" id="cf" onclick="mgrOk(${o.num},this)">✅ Confirmer en 1 clic (prête dans 15 min)</button></div>
+ <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-g" style="flex:1" onclick="go('kitchen')">📟 Voir l'écran Cuisine</button><button class="btn btn-g" style="flex:1" onclick="newOrder()">🔁 Nouvelle commande</button></div>`;
+ setTimeout(()=>go("done"),150)}
+function newOrder(){$("done").style.display="none";$("f").style.display="block";go("carte")}
+function mgrOk(num,b){setSt(num,"prep");b.classList.add("ok");b.textContent="✔️ Confirmée — le client reçoit « Votre commande est en préparation, prête à "+readyAt()+" »";b.disabled=true}
+function readyAt(){const d=new Date(Date.now()+15*60000);return String(d.getHours()).padStart(2,"0")+"h"+String(d.getMinutes()).padStart(2,"0")}
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;if(st==="prep")o.ready=readyAt();save(orders);renderK();toast(st==="prep"?"👨‍🍳 #CMD-"+num+" acceptée · prête à "+o.ready:"🔥 #CMD-"+num+" prête — client prévenu")}
+function waLink(o){const tel=o.tel.replace(/[^\d+]/g,"").replace(/^\+/,"").replace(/^0/,"32");const msg=o.st==="ready"?`Bonjour ${o.name}, votre commande #CMD-${o.num} est PRÊTE 🔥 au Snack Delicio (120 Av. Wannecouter). Total ${eur(o.total)} à payer au comptoir. À tout de suite !`:`Bonjour ${o.name}, Snack Delicio a bien reçu votre commande #CMD-${o.num} :\n${o.items.map(i=>i.q+"× "+i.n).join("\n")}\nRetrait : ${o.time}. Total ${eur(o.total)} (paiement au comptoir). Merci !`;return "https://wa.me/"+tel+"?text="+encodeURIComponent(msg)}
+function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":"il y a "+m+" min"}
+function renderK(){const L={wait:"🟡 En attente",prep:"🟠 En préparation",ready:"🟢 Prête"};
+ const c=k=>orders.filter(o=>o.st===k).length;$("s1").textContent=c("wait");$("s2").textContent=c("prep");$("s3").textContent=c("ready");$("kc").textContent=c("wait")+c("prep");
+ $("tk").innerHTML=orders.length?orders.map(o=>`<div class="tk ${o.st}"><div class="top"><span class="id">#CMD-${o.num}</span><span class="st">${L[o.st]}</span></div>
+ <div class="who">👤 ${esc(o.name)} · ${esc(o.tel)}<br>⏰ ${esc(o.time)}${o.ready&&o.st!=="wait"?" · prête ~"+o.ready:""} · <small>${ago(o.at)}</small></div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>${o.rq?`<div class="rq">📝 ${esc(o.rq)}</div>`:""}
+ <div class="ft"><span>À encaisser</span><span>${eur(o.total)}</span></div>
+ <div class="acts"><button class="a1" ${o.st!=="wait"?"disabled":""} onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button><button class="a2" ${o.st==="ready"?"disabled":""} onclick="setSt(${o.num},'ready')">🔥 Prête</button><a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp au client</a></div></div>`).join(""):`<div class="kempty">Aucune commande pour l'instant.<br>👉 Passez une commande test dans la carte ci-dessus : elle apparaîtra ici en direct.</div>`}
+function resetK(){if(!confirm("Vider toutes les commandes de démonstration ?"))return;orders=[];save(orders);renderK()}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=load();renderK()}});
+setInterval(renderK,60000);
+// assistant
+const FAQ=[
+ ["📍 Adresse & horaires ?","Nous sommes au 120 Avenue Wannecouter – Wannekouterlaan, 1020 Bruxelles (Laeken). Pour les horaires du jour, le plus simple est de nous écrire sur WhatsApp au +32 485 33 91 53."],
+ ["🥙 Carte & allergènes ?","Toute la carte est ci-dessus avec les prix. Pour une allergie (gluten, lactose, sésame…), indiquez-la dans « Remarque » ou demandez au comptoir : on vous dit précisément ce qui est possible."],
+ ["⏱️ Délai de retrait ?","En moyenne 15-20 min après validation. Vous pouvez aussi choisir une heure précise. Vous recevez la confirmation dès que la cuisine accepte. Paiement au comptoir."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! <a href='https://wa.me/32485339153?text=Bonjour%20Snack%20Delicio%2C%20' target='_blank' rel='noopener' style='color:#25d366;font-weight:800'>💬 WhatsApp</a> ou <a href='tel:+32485339153' style='color:var(--yel);font-weight:800'>📞 +32 485 33 91 53</a>"]
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const m=$("msgs");m.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m b">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+function tb(){$("bot").classList.toggle("open")}
+renderCats();renderMenu();renderCart();fillHours();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-delicio-7257';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
