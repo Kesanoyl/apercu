@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage de l'Ille — Garage automobile à Rennes | Devis réparation express</title>
+<meta name="description" content="Garage de l'Ille, 2 Rue de Jinan 35700 Rennes. Entretien, réparation, freins, pneus, diagnostic. Estimation de devis instantanée et réponse rapide sur WhatsApp.">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1f2630;--line:#2b3440;--txt:#e9edf2;--mut:#9aa6b2;--acc:#f2a516;--acc2:#ffbf3c;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau démo */
+#demoBar{background:linear-gradient(90deg,#2a1f05,#3a2a06);border-bottom:1px solid #5a4410;font-size:13px;color:#ffe2a3;position:relative}
+#demoBar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 44px 9px 18px}
+#demoBar b{color:#fff}
+#demoBar .ben{opacity:.9}
+#demoBar .go{background:var(--acc);color:#1a1200;border:0;border-radius:6px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none}
+#demoBar .rep{color:#ffd47a;font-size:12px}
+#demoBar .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#ffe2a3;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.hcall{background:var(--acc);color:#1a1200;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:9px;font-size:14px;white-space:nowrap}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,23,.35),var(--bg))}
+.hero .wrap{position:relative;z-index:2;padding:54px 18px 46px}
+.tag{display:inline-block;background:rgba(242,165,22,.14);color:var(--acc2);border:1px solid rgba(242,165,22,.35);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+.hero p{color:#c7d0da;max-width:560px;font-size:17px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:11px;padding:14px 18px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);color:#1a1200}
+.btn.wa{background:var(--ok);color:#06210f}
+.btn.gh{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px;color:var(--mut)}
+.pills span{background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+section{padding:54px 0}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.15;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:16px;margin:8px 0 4px}
+.card p{color:var(--mut);font-size:14px}
+.ico{width:38px;height:38px;border-radius:10px;background:rgba(242,165,22,.12);display:grid;place-items:center;font-size:20px}
+/* calculateur */
+#devis{background:linear-gradient(180deg,var(--bg),#10151c)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+label:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.opts.t3{grid-template-columns:repeat(3,1fr)}}
+.opt{background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit}
+.opt.on{border-color:var(--acc);background:rgba(242,165,22,.1)}
+.opt b{display:block;font-size:14px}
+.opt small{color:var(--mut)}
+input,select,textarea{width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{background:linear-gradient(135deg,#2a1f05,#1d1708);border:1px solid #5a4410;border-radius:14px;padding:16px;margin-top:16px}
+.est .lab{font-size:12px;color:#ffd47a;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.est .price{font-size:34px;font-weight:900;color:#fff;margin:2px 0}
+.est .note{font-size:12px;color:#c9b27a}
+.submit{width:100%;margin-top:14px;font-size:16px}
+.err{color:var(--red);font-size:13px;margin-top:8px;display:none}
+/* aperçu gérant */
+.mgr h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.mgr .hint{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:22px;border:6px solid #222c35;padding:12px;max-width:390px;margin:0 auto}
+.phone .top{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #1f2c34;margin-bottom:10px}
+.phone .av{width:34px;height:34px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-weight:900;color:#06210f;font-size:13px}
+.phone .top b{font-size:14px}.phone .top small{display:block;color:#8696a0;font-size:11px}
+.bub{background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;color:#e9edef;white-space:pre-line;margin-left:18px;position:relative}
+.bub .time{display:block;text-align:right;font-size:10.5px;color:#9bd3c6;margin-top:4px}
+.qual{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.qual span{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:#1f2c34;color:#cfe}
+.qual span.hot{background:#4a1d1f;color:#ffb3b5}
+.confirm{width:100%;margin-top:6px;background:var(--ok);color:#06210f}
+.confirm.done{background:#1f2c34;color:var(--ok);cursor:default}
+.waiting{color:#8696a0;text-align:center;font-size:13px;padding:30px 10px}
+.mini{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+/* roi */
+.roi .card{border-top:3px solid var(--acc)}
+.roi .big{font-size:28px;font-weight:900;color:var(--acc)}
+.zone{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+@media(min-width:760px){.zone{grid-template-columns:1fr 1fr}}
+.zone ul{list-style:none;display:grid;gap:8px;font-size:14px;color:#c7d0da}
+.zone li:before{content:"✔ ";color:var(--ok);font-weight:900}
+.photo{border-radius:14px;overflow:hidden;min-height:190px;background:#1f2630 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Ctext x='50' y='36' font-size='20' text-anchor='middle'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E") center/80px no-repeat}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* contact */
+.contact .box{display:grid;gap:14px}
+.contact a.line{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--panel2);padding:14px;border-radius:12px;border:1px solid var(--line);font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:13px;text-align:center}
+/* sticky mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(13,17,23,.96);border-top:1px solid var(--line)}
+.sticky a{padding:12px 4px;font-size:13.5px;border-radius:10px}
+@media(min-width:900px){.sticky{left:auto;right:18px;bottom:18px;grid-template-columns:auto auto auto;border:1px solid var(--line);border-radius:14px}body{padding-bottom:0}}
+.fade{animation:f .45s ease}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="demoBar">
+  <div class="wrap">
+    <span><b>Aperçu personnalisé conçu pour Garage de l'Ille</b> —</span>
+    <span class="ben">✔ Devis déjà qualifiés avant de rappeler</span>
+    <span class="ben">✔ Gain de temps énorme au téléphone à l'atelier</span>
+    <span class="ben">✔ Clients locaux captés 24h/24 sur mobile</span>
+    <a class="go" href="#devis">Tester le calculateur ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Garage%20de%20l'Ille">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Garage de l'Ille">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbf3c"/><stop offset="1" stop-color="#e08e00"/></linearGradient></defs>
+        <path d="M24 3 43 12v12c0 11-8 18-19 21C13 42 5 35 5 24V12z" fill="#161b22" stroke="url(#lg)" stroke-width="2.5"/>
+        <path d="M14 29l3-7c.5-1.2 1.5-2 2.8-2h8.4c1.3 0 2.3.8 2.8 2l3 7v4h-20z" fill="url(#lg)"/>
+        <circle cx="18.5" cy="33" r="2.6" fill="#161b22" stroke="#ffbf3c" stroke-width="1.5"/>
+        <circle cx="29.5" cy="33" r="2.6" fill="#161b22" stroke="#ffbf3c" stroke-width="1.5"/>
+        <text x="24" y="16" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8" fill="#ffbf3c">GI</text>
+      </svg>
+      <span><strong>Garage de l'Ille</strong><small>Mécanique auto · Rennes</small></span>
+    </a>
+    <a class="hcall" href="tel:+33624873740">📞 06 24 87 37 40</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 2 Rue de Jinan · 35700 Rennes</span>
+    <h1>Votre voiture réparée <span>sans mauvaise surprise</span> à Rennes.</h1>
+    <p>Entretien, freins, pneus, diagnostic, embrayage… Obtenez une <b>estimation instantanée</b> en 30 secondes, puis le garage vous rappelle avec un devis précis.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#devis">🔧 Estimer ma réparation</a>
+      <a class="btn wa" href="https://wa.me/33624873740?text=Bonjour%20Garage%20de%20l'Ille%2C%20je%20souhaite%20un%20devis%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn gh" href="tel:+33624873740">📞 Appeler</a>
+    </div>
+    <div class="pills"><span>🛠️ Toutes marques</span><span>📋 Devis avant intervention</span><span>⚡ Réponse rapide</span><span>🚗 Rennes & alentours</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Un garage de proximité pour l'entretien et la réparation de votre véhicule.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🛢️</div><h3>Vidange & révision</h3><p>Huile, filtres, contrôle des niveaux et points de sécurité.</p></div>
+      <div class="card"><div class="ico">🛑</div><h3>Freinage</h3><p>Plaquettes, disques, liquide de frein : sécurité avant tout.</p></div>
+      <div class="card"><div class="ico">🛞</div><h3>Pneumatiques</h3><p>Montage, équilibrage, crevaison, géométrie.</p></div>
+      <div class="card"><div class="ico">💻</div><h3>Diagnostic électronique</h3><p>Voyant allumé ? Lecture des codes défaut et recherche de panne.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Estimation de réparation <span style="color:var(--acc)">en 30 secondes</span></h2>
+    <p class="sub">Choisissez votre intervention, obtenez une fourchette indicative, et envoyez votre demande au garage.</p>
+    <div class="calc">
+      <form class="box" id="f" novalidate>
+        <label>1. Type d'intervention</label>
+        <div class="opts t3" id="oType">
+          <button type="button" class="opt on" data-v="vidange"><b>🛢️ Vidange / révision</b><small>entretien courant</small></button>
+          <button type="button" class="opt" data-v="freins"><b>🛑 Freins</b><small>plaquettes, disques</small></button>
+          <button type="button" class="opt" data-v="pneus"><b>🛞 Pneus</b><small>montage, équilibrage</small></button>
+          <button type="button" class="opt" data-v="diag"><b>💻 Diagnostic</b><small>voyant, panne</small></button>
+          <button type="button" class="opt" data-v="embrayage"><b>⚙️ Embrayage</b><small>kit complet</small></button>
+          <button type="button" class="opt" data-v="distri"><b>🔗 Distribution</b><small>courroie + pompe</small></button>
+        </div>
+
+        <label id="qLab" for="qty">Quantité</label>
+        <select id="qty"></select>
+
+        <div class="row2">
+          <div><label for="cat">Véhicule</label>
+            <select id="cat"><option value="1">Citadine</option><option value="1.15" selected>Berline / compacte</option><option value="1.3">SUV / monospace</option><option value="1.4">Utilitaire</option></select></div>
+          <div><label for="model">Marque / modèle</label><input id="model" placeholder="ex : Clio 4 1.5 dCi"></div>
+        </div>
+
+        <label>2. Urgence</label>
+        <div class="opts t3" id="oUrg">
+          <button type="button" class="opt" data-v="urgent"><b>🔴 Urgent</b><small>véhicule immobilisé</small></button>
+          <button type="button" class="opt on" data-v="semaine"><b>🟠 Cette semaine</b><small>dès que possible</small></button>
+          <button type="button" class="opt" data-v="flex"><b>🟢 Flexible</b><small>je m'organise</small></button>
+        </div>
+
+        <div class="est" aria-live="polite">
+          <div class="lab">Estimation indicative pièces + main d'œuvre</div>
+          <div class="price" id="price">—</div>
+          <div class="note" id="pnote">Fourchette non contractuelle — prix exact confirmé par le garage après vérification.</div>
+        </div>
+
+        <label>3. Vos coordonnées (pour recevoir le devis précis)</label>
+        <div class="row2">
+          <input id="name" placeholder="Prénom" autocomplete="given-name">
+          <input id="tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+        </div>
+        <textarea id="msg" rows="2" placeholder="Symptômes, bruit, kilométrage… (facultatif)" style="margin-top:10px"></textarea>
+        <div class="err" id="err">Merci d'indiquer votre prénom et un numéro de téléphone valide.</div>
+        <button class="btn pri submit" type="submit">📩 Recevoir mon devis précis</button>
+        <p class="mini">Ou directement : <a href="https://wa.me/33624873740" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33624873740">06 24 87 37 40</a></p>
+      </form>
+
+      <div class="box mgr" id="mgr">
+        <h3>👨‍🔧 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Démo : remplissez le formulaire, la fiche qualifiée arrive sur votre WhatsApp en 10 secondes.</p>
+        <div class="phone">
+          <div class="top"><div class="av">GI</div><div><b>Nouvelle demande — Site web</b><small>WhatsApp · Garage de l'Ille</small></div></div>
+          <div id="feed"><div class="waiting">⏳ En attente d'une demande…<br><br>Le client remplit le formulaire → vous recevez une fiche complète, prête à rappeler.</div></div>
+        </div>
+        <p class="mini">Relance automatique des devis en attente incluse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage de l'Ille</h2>
+    <p class="sub">Moins de téléphone les mains dans le moteur, plus de demandes qualifiées.</p>
+    <div class="grid">
+      <div class="card"><div class="big">⏱️ −5 min</div><h3>par appel évité</h3><p>Le client arrive avec véhicule, intervention, urgence et budget déjà renseignés. Vous rappelez seulement pour confirmer.</p></div>
+      <div class="card"><div class="big">🌙 24h/24</div><h3>clients captés le soir & week-end</h3><p>Les automobilistes de Rennes qui cherchent « garage » sur Google à 22h vous envoient leur demande au lieu d'appeler un concurrent.</p></div>
+      <div class="card"><div class="big">0 €</div><h3>d'abonnement, zéro commission</h3><p>Le site vous appartient. Pas de plateforme intermédiaire qui prend un pourcentage sur vos réparations.</p></div>
+    </div>
+    <div class="zone">
+      <div class="card">
+        <h3 style="margin-top:0">🛡️ Nos engagements</h3>
+        <ul style="margin-top:10px">
+          <li>Devis détaillé avant toute intervention</li>
+          <li>Aucun travail supplémentaire sans votre accord</li>
+          <li>Toutes marques, essence, diesel</li>
+          <li>Zone : Rennes, Saint-Grégoire, Cesson-Sévigné, Betton, Pacé, Montgermont</li>
+        </ul>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=70" alt="Mécanicien au travail dans l'atelier" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <p class="sub">Une panne ? Appelez ou écrivez directement sur WhatsApp.</p>
+    <div class="box">
+      <a class="line" href="tel:+33624873740">📞 Appel urgence : 06 24 87 37 40</a>
+      <a class="line" href="https://wa.me/33624873740?text=Bonjour%2C%20j'ai%20besoin%20d'un%20devis%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener">💬 WhatsApp : réponse rapide</a>
+      <a class="line" href="https://www.openstreetmap.org/way/558810805" target="_blank" rel="noopener">📍 2 Rue de Jinan, 35700 Rennes — Itinéraire</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Garage de l'Ille · 2 Rue de Jinan, 35700 Rennes · <a href="tel:+33624873740">06 24 87 37 40</a><br>
+  <small>Démo réalisée pour Garage de l'Ille — <a href="mailto:yliesmess@gmail.com">Me répondre</a></small></div>
+</footer>
+
+<div class="sticky">
+  <a class="btn pri" href="tel:+33624873740">📞 Urgence</a>
+  <a class="btn wa" href="https://wa.me/33624873740" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn gh" href="#devis">🔧 Estimer</a>
+</div>
+
+<script>
+const T={
+  vidange:{n:"Vidange / révision",min:90,max:180,q:{lab:"Formule",o:[["Vidange + filtre à huile",1],["Révision complète constructeur",1.9]]}},
+  freins:{n:"Freins",min:90,max:160,q:{lab:"Pièces à remplacer",o:[["Plaquettes avant",1],["Plaquettes + disques avant",2.1],["Avant + arrière complet",3.6]]}},
+  pneus:{n:"Pneus",min:70,max:110,q:{lab:"Nombre de pneus (montage + équilibrage, pneu compris)",o:[["1 pneu",1],["2 pneus",2],["4 pneus",3.9],["Réparation crevaison seule",0.3]]}},
+  diag:{n:"Diagnostic",min:50,max:90,q:{lab:"Symptôme",o:[["Voyant moteur allumé",1],["Bruit / vibration",1.2],["Ne démarre plus",1.5]]}},
+  embrayage:{n:"Embrayage",min:550,max:900,q:{lab:"Prestation",o:[["Kit embrayage",1],["Kit + volant moteur",1.9]]}},
+  distri:{n:"Distribution",min:420,max:750,q:{lab:"Prestation",o:[["Kit courroie de distribution",1],["Kit + pompe à eau",1.2]]}}
+};
+const U={urgent:{n:"URGENT — véhicule immobilisé",k:1.1},semaine:{n:"Cette semaine",k:1},flex:{n:"Flexible",k:.97}};
+let type="vidange",urg="semaine",last=null;
+const $=id=>document.getElementById(id);
+const eur=v=>Math.round(v/5)*5+" €";
+
+function fillQty(){
+  const q=T[type].q;$("qLab").textContent=q.lab;
+  $("qty").innerHTML=q.o.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join("");
+}
+function calc(){
+  const t=T[type],o=t.q.o[$("qty").value||0],k=o[1]*parseFloat($("cat").value)*U[urg].k;
+  const lo=t.min*k,hi=t.max*k;
+  $("price").textContent=eur(lo)+" – "+eur(hi);
+  last={t:t.n,detail:o[0],lo:eur(lo),hi:eur(hi)};
+}
+function group(id,cb){
+  $(id).addEventListener("click",e=>{
+    const b=e.target.closest(".opt");if(!b)return;
+    [...$(id).children].forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v);calc();
+  });
+}
+group("oType",v=>{type=v;fillQty();});
+group("oUrg",v=>{urg=v;});
+["qty","cat"].forEach(i=>$(i).addEventListener("change",calc));
+fillQty();calc();
+$("yr").textContent=new Date().getFullYear();
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(),tel=$("tel").value.replace(/[^\d+]/g,"");
+  if(!name||tel.replace(/\D/g,"").length<10){$("err").style.display="block";return;}
+  $("err").style.display="none";
+  const model=$("model").value.trim()||"Non précisé",cat=$("cat").selectedOptions[0].text,msg=$("msg").value.trim();
+  const now=new Date(),h=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const telDial=tel.startsWith("0")?"+33"+tel.slice(1):tel;
+  const txt=`🔧 NOUVELLE DEMANDE DE DEVIS
+👤 ${esc(name)} — ${esc($("tel").value.trim())}
+🚗 ${esc(model)} (${cat})
+🛠️ ${last.t} : ${last.detail}
+⏰ ${U[urg].n}
+💶 Estimation affichée : ${last.lo} – ${last.hi}${msg?"\n📝 "+esc(msg):""}
+📍 Source : site web (mobile)`;
+  $("feed").innerHTML=`<div class="fade">
+    <div class="bub">${txt}<span class="time">${h} ✓✓</span></div>
+    <div class="qual">${urg==="urgent"?'<span class="hot">🔥 Prioritaire</span>':''}<span>✅ Budget annoncé</span><span>✅ Véhicule identifié</span><span>✅ Téléphone vérifié</span></div>
+    <button class="btn confirm" id="cf">✅ Confirmer en 1 clic</button>
+    <p class="mini" style="margin-top:8px"><a href="tel:${esc(telDial)}">📞 Rappeler ${esc(name)}</a></p>
+  </div>`;
+  $("cf").onclick=function(){
+    this.classList.add("done");this.textContent="✔ Confirmé — SMS envoyé à "+name+" : « RDV pris en compte, le Garage de l'Ille vous rappelle sous 1h »";this.onclick=null;
+  };
+  if(innerWidth<900)$("mgr").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-de-l-ille-c5ea';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
