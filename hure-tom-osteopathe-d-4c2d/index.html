@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tom Huré – Ostéopathe D.O. Aix-en-Provence | Prise de RDV 24/7</title>
+<meta name="description" content="Démo : prise de rendez-vous en ligne 24h/24 pour Tom Huré, ostéopathe D.O. à Aix-en-Provence et Le Tholonet.">
+<style>
+:root{--g:#526b5c;--gd:#3c5245;--gl:#e9efeb;--y:#fbb701;--b:#215387;--ink:#1f2a24;--mut:#62706a;--bg:#f7f8f5;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#bar{background:var(--gd);color:#fff;font-size:.86rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#bar b{color:var(--y)}
+#bar .bl{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:4px}
+#bar button.go{background:var(--y);color:#222;border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:.82rem}
+#bar a.rep{color:#d6e3da;font-size:.8rem}
+#bar .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+header{background:#fff;border-bottom:1px solid #e3e8e4;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.02em}
+.brand small{color:var(--mut);font-size:.75rem}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:30px;padding:11px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem;transition:.2s}
+.btn:hover{background:var(--gd)}
+.btn.y{background:var(--y);color:#222}
+.btn.o{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,rgba(60,82,69,.92),rgba(82,107,92,.75)),url('https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=1400&q=70') center/cover;color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15;margin-bottom:12px}
+.hero p{max-width:600px;opacity:.95;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chips span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:.85rem}
+section{padding:50px 0}
+h2{font-size:clamp(1.35rem,4vw,1.9rem);margin-bottom:8px;color:var(--gd)}
+.sub{color:var(--mut);margin-bottom:26px}
+/* booking */
+.book{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(30,50,40,.08);padding:22px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:4px;background:#e1e7e3;font-style:normal}
+.steps i.on{background:var(--g)}
+.st h3{font-size:1.05rem;margin-bottom:12px}
+.st{display:none}.st.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
+.svc button.sel{border-color:var(--g);background:var(--gl)}
+.svc b{display:block;font-size:.96rem}.svc small{color:var(--mut);font-size:.8rem}
+.svc em{font-style:normal;font-weight:700;color:var(--gd);white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.cal button,.slots button{border:2px solid #e1e7e3;background:#fff;border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;font-size:.85rem}
+.cal button small{display:block;color:var(--mut);font-size:.72rem;text-transform:capitalize}
+.cal button b{font-size:1.1rem}
+.cal button.sel,.slots button.sel{border-color:var(--g);background:var(--g);color:#fff}
+.cal button.sel small{color:#e6efe9}
+.cal button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:14px}
+.slots button.full{opacity:.35;pointer-events:none;text-decoration:line-through}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #d6ded9;border-radius:10px;font:inherit;font-size:1rem;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--gl);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:6px}
+.ok{text-align:center;padding:10px 0}
+.ok .big{font-size:2.6rem}
+.note{font-size:.75rem;color:var(--mut);margin-top:8px}
+/* gérant */
+.mgr{position:sticky;top:80px}
+.mgr h3{font-size:1rem;color:var(--b);margin-bottom:4px}
+.phone{background:#0b141a;border-radius:26px;padding:14px 10px;min-height:340px;color:#e9edef}
+.phone .top{display:flex;align-items:center;gap:8px;padding:4px 8px 10px;border-bottom:1px solid #22303a;font-size:.85rem}
+.phone .top i{width:28px;height:28px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.msg{background:#1f2c34;border-radius:10px 10px 10px 2px;padding:10px 12px;margin:10px 6px;font-size:.84rem;animation:f .4s}
+.msg.me{background:#005c4b;border-radius:10px 10px 2px 10px;margin-left:30px}
+.msg .t{display:block;text-align:right;font-size:.68rem;color:#8696a0;margin-top:4px}
+.msg .cf{margin-top:8px;width:100%;background:#25d366;color:#0b141a;border:0;border-radius:8px;padding:9px;font-weight:800;cursor:pointer}
+.msg .cf.done{background:#2a3942;color:#25d366}
+.empty{color:#8696a0;font-size:.85rem;text-align:center;padding:60px 16px}
+.badge{display:inline-block;background:var(--y);color:#222;font-size:.7rem;font-weight:700;border-radius:10px;padding:2px 8px;margin-bottom:8px}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.roi .card .ic{font-size:1.8rem}.roi h3{margin:6px 0;color:var(--gd);font-size:1.05rem}
+.roi p{font-size:.92rem;color:var(--mut)}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svcs div{background:#fff;border-left:4px solid var(--y);border-radius:10px;padding:14px;font-size:.9rem}
+.svcs b{display:block;color:var(--gd)}
+.contact{background:var(--gd);color:#fff}
+.contact h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.cgrid a{display:block;background:rgba(255,255,255,.1);border-radius:12px;padding:14px;text-decoration:none}
+.cgrid a b{display:block;color:var(--y);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+footer{background:#1c2a22;color:#a9b8af;font-size:.8rem;text-align:center;padding:18px}
+/* widget */
+#wbtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--g);color:#fff;border:0;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;font-size:.9rem}
+#wbox{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#wbox.on{display:block;animation:f .25s}
+#wbox .hd{background:var(--g);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#wbox .hd button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#wlog{max-height:260px;overflow:auto;padding:12px;font-size:.86rem}
+#wlog p{background:var(--gl);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+#wlog p.u{background:var(--b);color:#fff;margin-left:40px}
+#wq{padding:0 12px 12px;display:grid;gap:6px}
+#wq button{background:#fff;border:1.5px solid var(--g);color:var(--gd);border-radius:20px;padding:7px 10px;font:inherit;font-size:.82rem;cursor:pointer;text-align:left}
+@media(max-width:820px){.book,.roi,.svcs{grid-template-columns:1fr}.mgr{position:static}header .btn{padding:8px 14px;font-size:.85rem}.brand small{display:none}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  Aperçu personnalisé conçu pour <b>HURE Tom Ostéopathe D.O.</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="bl"><button class="go" onclick="goBook()">Tester la prise de RDV ↓</button><a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20RDV%20Tom%20Hur%C3%A9">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://osteopalette.com/wp-content/uploads/2026/08/cropped-2090B6DC-DBC3-474B-8BF5-F8F8E3DCFDDF.png" alt="Logo Osteopalette" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+    <span><b>OSTEOPALETTE</b><small>Tom Huré – Ostéopathe D.O.</small></span>
+  </a>
+  <button class="btn" onclick="goBook()">Prendre RDV</button>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Logo TH"><circle cx="24" cy="24" r="24" fill="#526b5c"/><path d="M24 9c-2 0-3 1.5-3 3.5s1 3 1 5-2 3-2 5 2 3 2 5-2 3-2 5 1 3 3 4.5c2-1.5 3-2.5 3-4.5s-2-3-2-5 2-3 2-5-2-3-2-5 1-3 1-5S26 9 24 9z" fill="#fbb701"/><text x="24" y="44" font-size="7" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">TH</text></svg></template>
+
+<section class="hero"><div class="wrap">
+  <h1>Ostéopathe à Aix-en-Provence<br>et Le Tholonet</h1>
+  <p>Une approche douce, personnalisée et adaptée à chaque étape de votre vie — nourrissons, enfants, femmes enceintes, adultes et sportifs.</p>
+  <div class="chips"><span>🕐 RDV en ligne 24h/24</span><span>📲 Confirmation WhatsApp immédiate</span><span>🔔 Rappel automatique la veille</span></div>
+  <button class="btn y" onclick="goBook()">Réserver ma séance en 30 secondes</button>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous en ligne</h2>
+  <p class="sub">Testez comme un patient : à droite, voyez en direct ce que Tom reçoit sur son téléphone.</p>
+  <div class="book">
+    <div class="card">
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div class="st on" id="s1"><h3>1. Motif de consultation</h3><div class="svc" id="svc"></div></div>
+
+      <div class="st" id="s2"><h3>2. Choisissez une date</h3><div class="cal" id="cal"></div>
+        <h3 style="margin-top:18px">Créneaux disponibles</h3><div class="slots" id="slots"><p class="note">Sélectionnez d’abord un jour.</p></div>
+        <div class="nav"><button class="btn o" onclick="go(1)">← Retour</button><button class="btn" id="n2" disabled onclick="go(3)">Continuer →</button></div>
+      </div>
+
+      <div class="st" id="s3"><h3>3. Vos coordonnées</h3>
+        <div class="recap" id="rc"></div>
+        <form id="f" onsubmit="send(event)">
+          <label>Prénom & nom *</label><input id="nm" required placeholder="Ex : Julie Martin">
+          <label>Mobile (pour la confirmation WhatsApp/SMS) *</label><input id="tl" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,}">
+          <label>Email</label><input id="em" type="email" placeholder="julie@email.fr">
+          <label>Pour qui ?</label><select id="who"><option>Moi-même</option><option>Mon bébé / enfant</option><option>Un proche</option></select>
+          <label>Précisions (facultatif)</label><textarea id="ms" rows="2" placeholder="Ex : douleur lombaire depuis 1 semaine, 1ère consultation"></textarea>
+          <div class="nav"><button type="button" class="btn o" onclick="go(2)">← Retour</button><button class="btn y">Confirmer le RDV ✓</button></div>
+        </form>
+      </div>
+
+      <div class="st" id="s4"><div class="ok"><div class="big">✅</div><h3>Demande de RDV envoyée !</h3><p id="okt" style="margin:8px 0 14px"></p>
+        <p class="note">Vous recevrez une confirmation WhatsApp/SMS puis un rappel la veille. Annulation possible en 1 clic.</p>
+        <a class="btn" style="margin-top:14px" id="cal-add" href="#" onclick="return false">📅 Ajouter à mon agenda</a>
+        <p style="margin-top:14px"><a href="#rdv" onclick="reset()">Prendre un autre RDV</a></p></div></div>
+      <p class="note">Tarifs et durées affichés à titre indicatif pour la démo — ajustables par le cabinet.</p>
+    </div>
+
+    <div class="mgr">
+      <span class="badge">DÉMO LIVE</span>
+      <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="note" style="margin-bottom:10px">Sur votre WhatsApp pro (+33 7 68 12 22 63) — sans décrocher, même en pleine séance.</p>
+      <div class="phone">
+        <div class="top"><i>🤖</i><div><b>Assistant RDV Osteopalette</b><br><small style="color:#8696a0">en ligne • automatique</small></div></div>
+        <div id="feed"><div class="empty">📭 Aucun RDV pour l’instant.<br>Remplissez le module à gauche :<br>la fiche patient complète arrive ici.</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Comment puis-je vous aider ?</h2><p class="sub">De la naissance à l’âge adulte, l’ostéopathie s’adapte à votre histoire, à vos besoins et à votre rythme.</p>
+  <div class="svcs">
+    <div><b>Nourrisson</b>Tensions après la naissance, tête plate, pleurs, sommeil, digestion, allaitement…</div>
+    <div><b>Grossesse</b>Douleurs, mobilité, inconforts digestifs, préparation à l’accouchement.</div>
+    <div><b>Enfant & ado</b>Croissance, posture, sport, appareillage dentaire, scoliose…</div>
+    <div><b>Projet bébé & santé féminine</b>Projet de grossesse, endométriose, douleurs pelviennes…</div>
+    <div><b>Douleurs & quotidien</b>Dos, cervicales, migraines, mâchoire, digestion, stress…</div>
+    <div><b>Sport</b>Prévention, récupération, mobilité et retour à l’activité.</div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Ce que ça change concrètement pour HURE Tom Ostéopathe D.O.</h2><p class="sub">Un outil qui travaille pendant que vous soignez.</p>
+  <div class="roi">
+    <div class="card"><div class="ic">⏱️</div><h3>~3 h gagnées / semaine</h3><p>Plus besoin de rappeler les messages entre deux patients : le RDV, la fiche et le motif arrivent déjà remplis. Vous validez en 1 clic.</p></div>
+    <div class="card"><div class="ic">🌙</div><h3>Patients captés le soir & le week-end</h3><p>Une maman qui cherche un ostéo pour son bébé à 22 h réserve tout de suite chez vous, au lieu d’aller voir ailleurs. Rappel J-1 automatique = moins de lapins.</p></div>
+    <div class="card"><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme à 100 €/mois. L’outil est à vous, relié à votre WhatsApp, + relance automatique d’avis Google après la séance.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Contact & cabinet</h2>
+  <div class="cgrid">
+    <a href="https://wa.me/33768122263?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener"><b>WhatsApp</b>+33 7 68 12 22 63</a>
+    <a href="tel:+33768122263"><b>Téléphone</b>07 68 12 22 63</a>
+    <a href="mailto:hure.tom@gmail.com"><b>Email</b>hure.tom@gmail.com</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=380+Avenue+Paul+Roubaud+13100+Aix-en-Provence" target="_blank" rel="noopener"><b>Adresse</b>380 Avenue Paul Roubaud<br>13100 Aix-en-Provence</a>
+    <a href="https://www.instagram.com/tomhure" target="_blank" rel="noopener"><b>Instagram</b>@tomhure</a>
+    <a href="https://www.facebook.com/aixosteo" target="_blank" rel="noopener"><b>Facebook</b>aixosteo</a>
+  </div>
+</div></section>
+<footer>© Tom Huré – Ostéopathe D.O. · Aix-en-Provence & Le Tholonet · Démo réalisée pour osteopalette.com</footer>
+
+<button id="wbtn" onclick="tw()">💬 Assistant 24/7</button>
+<div id="wbox"><div class="hd">Assistant Osteopalette <button onclick="tw()">×</button></div>
+  <div id="wlog"><p>Bonjour 👋 Je réponds 24h/24 à la place de Tom pendant ses séances. Que souhaitez-vous savoir ?</p></div>
+  <div id="wq"></div></div>
+
+<script>
+const S=[
+ {n:"Consultation adulte",d:"Dos, cervicales, migraines, stress…",m:45,p:60},
+ {n:"Nourrisson (0-2 ans)",d:"Tête plate, pleurs, digestion, sommeil",m:45,p:55},
+ {n:"Enfant & ado",d:"Croissance, posture, appareil dentaire",m:45,p:55},
+ {n:"Femme enceinte",d:"Douleurs, mobilité, préparation accouchement",m:45,p:60},
+ {n:"Sportif",d:"Prévention, récupération, retour à l’activité",m:45,p:60}];
+const st={s:null,d:null,h:null};const $=i=>document.getElementById(i);
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function goBook(){$('rdv').scrollIntoView({behavior:'smooth'})}
+function go(n){document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i==n-1));document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<n));
+ if(n==3)$('rc').innerHTML=`🩺 <b>${S[st.s].n}</b> · ${S[st.s].m} min · ${S[st.s].p} €<br>📅 ${fmt(st.d)} à <b>${st.h}</b><br>📍 380 Av. Paul Roubaud, Aix-en-Provence`;}
+$('svc').innerHTML=S.map((s,i)=>`<button onclick="pickS(${i},this)"><span><b>${s.n}</b><small>${s.d} · ${s.m} min</small></span><em>${s.p} €</em></button>`).join('');
+function pickS(i,b){st.s=i;document.querySelectorAll('.svc button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>go(2),220)}
+(function(){let h='',t=new Date();for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);const sun=d.getDay()==0;
+ h+=`<button ${sun?'disabled':''} data-i="${i}" onclick="pickD(${i},this)"><small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}$('cal').innerHTML=h})();
+function pickD(i,b){const d=new Date();d.setDate(d.getDate()+i);st.d=d;st.h=null;$('n2').disabled=true;
+ document.querySelectorAll('.cal button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ const sat=d.getDay()==6,H=sat?["09:00","09:45","10:30","11:15","12:00"]:["08:30","09:15","10:00","10:45","11:30","14:00","14:45","15:30","16:15","17:00","17:45","18:30","19:15"];
+ $('slots').innerHTML=H.map((h,k)=>`<button class="${(k*7+i*3)%5==0?'full':''}" onclick="pickH('${h}',this)">${h}</button>`).join('')}
+function pickH(h,b){st.h=h;document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('n2').disabled=false}
+const now=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const esc=s=>s.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function send(e){e.preventDefault();const s=S[st.s],nm=esc($('nm').value.trim()),tl=esc($('tl').value.trim()),em=esc($('em').value.trim()),ms=esc($('ms').value.trim()),who=$('who').value;
+ $('okt').innerHTML=`Merci ${nm.split(' ')[0]} ! <b>${s.n}</b> le <b>${fmt(st.d)} à ${st.h}</b>.`;go(4);
+ const j1=new Date(st.d);j1.setDate(j1.getDate()-1);
+ const f=$('feed');if(f.querySelector('.empty'))f.innerHTML='';
+ const id='c'+Date.now();
+ f.insertAdjacentHTML('beforeend',`<div class="msg">🔔 <b>Nouveau RDV en ligne</b> (pris à ${now()})<br>━━━━━━━━━━<br>👤 <b>${nm}</b> — ${who}<br>📱 ${tl}${em?'<br>✉️ '+em:''}<br>🩺 ${s.n} · ${s.m} min · ${s.p} €<br>📅 <b>${fmt(st.d)} – ${st.h}</b>${ms?'<br>📝 « '+ms+' »':''}<br><button class="cf" id="${id}" onclick="conf('${id}','${nm.split(' ')[0]}')">✅ Confirmer en 1 clic</button><span class="t">${now()}</span></div>`);
+ if(window.innerWidth<820)setTimeout(()=>document.querySelector('.mgr').scrollIntoView({behavior:'smooth'}),900);}
+function conf(id,p){const b=$(id);if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='✔ RDV confirmé – patient notifié';
+ const s=S[st.s],j1=new Date(st.d);j1.setDate(j1.getDate()-1);const f=$('feed');
+ setTimeout(()=>f.insertAdjacentHTML('beforeend',`<div class="msg me">📤 <b>Envoyé automatiquement à ${p}</b> :<br>« Bonjour ${p}, votre RDV ostéopathie avec Tom Huré est confirmé le ${fmt(st.d)} à ${st.h}, 380 Av. Paul Roubaud, Aix. Répondez ANNULER si besoin. »<span class="t">${now()} ✓✓</span></div>`),500);
+ setTimeout(()=>f.insertAdjacentHTML('beforeend',`<div class="msg">⏰ <b>Rappel anti-lapin programmé</b><br>Envoi auto le <b>${j1.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à 18:00</b> (J-1) + demande d’avis Google après la séance ⭐<span class="t">${now()}</span></div>`),1300);}
+function reset(){st.s=st.d=st.h=null;$('f').reset();document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('slots').innerHTML='<p class="note">Sélectionnez d’abord un jour.</p>';$('n2').disabled=true;go(1)}
+/* widget */
+const Q=[
+ ["💶 Tarifs et durée d’une séance ?","Une séance dure environ 45 min. Tarifs indicatifs : adulte 60 €, nourrisson/enfant 55 €. Pensez à votre mutuelle : beaucoup remboursent l’ostéopathie 👍"],
+ ["📍 Horaires et adresse du cabinet ?","Cabinet : 380 Avenue Paul Roubaud, 13100 Aix-en-Provence (consultations aussi au Tholonet). Du lundi au samedi — la réservation en ligne, elle, est ouverte 24h/24."],
+ ["📅 Je veux prendre rendez-vous","Parfait ! Je vous emmène au module : choisissez votre motif, la date et le créneau, c’est fait en 30 secondes.",1],
+ ["📞 Contacter Tom directement","Vous pouvez écrire à Tom sur <a href='https://wa.me/33768122263' target='_blank' rel='noopener'><b>WhatsApp</b></a>, appeler le <a href='tel:+33768122263'><b>07 68 12 22 63</b></a> ou envoyer un mail à <a href='mailto:hure.tom@gmail.com'><b>hure.tom@gmail.com</b></a>."]];
+$('wq').innerHTML=Q.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join('');
+function tw(){$('wbox').classList.toggle('on')}
+function ask(i){const l=$('wlog');l.insertAdjacentHTML('beforeend',`<p class="u">${Q[i][0]}</p>`);
+ setTimeout(()=>{l.insertAdjacentHTML('beforeend',`<p>${Q[i][1]}</p>`);l.scrollTop=l.scrollHeight;if(Q[i][2])setTimeout(()=>{tw();goBook()},1200)},450);l.scrollTop=l.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/hure-tom-osteopathe-d-4c2d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
