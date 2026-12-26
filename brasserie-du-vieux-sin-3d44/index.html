@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie du Vieux Singe — Réservez votre table en direct · Rennes</title>
+<meta name="description" content="Bières typées, artisanales & bio — Rennes. Réservez votre table en direct, 0 % commission.">
+<style>
+:root{--bg:#f6f1e7;--ink:#1d1a16;--muted:#6b6257;--amber:#d98e1f;--amber2:#f2b544;--dark:#22301f;--green:#2f6b3a;--card:#fff;--line:#e4dccd;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#topbar{background:var(--dark);color:#f3ead8;font-size:.82rem;padding:8px 40px 8px 14px;position:relative;text-align:center}
+#topbar b{color:var(--amber2)}
+#topbar .acts{margin-top:4px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#topbar .acts a{color:var(--amber2);font-weight:600;text-decoration:none}
+#topbar .acts a.sub{color:#cfc6b4;font-weight:400;text-decoration:underline}
+#topbar button{position:absolute;right:8px;top:6px;background:none;border:0;color:#f3ead8;font-size:1.3rem;cursor:pointer}
+/* Header */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:44px;height:44px;object-fit:contain}
+.brand strong{font-size:1.05rem;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:.72rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--amber);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:#c17a12}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.green{background:var(--green)}
+.btn.sm{padding:8px 14px;font-size:.85rem}
+/* Hero */
+.hero{background:linear-gradient(160deg,#22301f 0%,#2d3f28 60%,#3b4a2a 100%);color:#f6efe0;padding:42px 0 50px;overflow:hidden}
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.1}
+.hero h1 span{color:var(--amber2)}
+.hero p.lead{color:#d9d0bd;margin:12px 0 18px;max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.82rem}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta .ghost{color:#fff;border-color:#fff}
+.hero-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#1a2417}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+section{padding:46px 0}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:22px}
+/* Bières */
+.beers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.beer{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.beer .tag{font-size:.72rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px}
+.beer h3{font-size:1.05rem;margin:3px 0}
+.beer p{font-size:.86rem;color:var(--muted)}
+/* Réservation */
+#reserver{background:#efe6d4}
+.grid2{display:grid;gap:20px}
+@media(min-width:900px){.grid2{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid var(--line);box-shadow:0 6px 22px rgba(40,30,10,.06)}
+label{display:block;font-weight:600;font-size:.86rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber2);border-color:var(--amber)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:84px;padding:11px 8px;border:1.5px solid var(--line);background:#fffdf9;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on,.slot.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.slot{min-width:0}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.counter{display:flex;align-items:center;gap:12px}
+.counter button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:1.3rem;cursor:pointer}
+.counter output{font-size:1.4rem;font-weight:800;min-width:40px;text-align:center}
+.row2{display:grid;gap:0 12px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.err{color:#b3261e;font-size:.85rem;margin-top:10px;min-height:1em}
+.ok-client{display:none;background:#e9f4ea;border:1px solid #bcdcc0;border-radius:10px;padding:12px;margin-top:14px;font-size:.9rem}
+/* Aperçu gérant */
+#gerant{display:none;margin-top:18px}
+#gerant h3{font-size:1rem;margin-bottom:10px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;color:#e9edef;max-width:380px}
+.wa-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid #222d34;padding-bottom:10px;margin-bottom:12px;font-size:.85rem}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:800;color:#0b141a}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:.86rem;white-space:pre-line}
+.bubble small{display:block;text-align:right;color:#a7c4bd;font-size:.7rem;margin-top:4px}
+.phone .btn{width:100%;margin-top:10px;background:#25d366;color:#0b141a}
+.phone .done{background:#1f2c34;color:#25d366;cursor:default}
+.mailcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:.82rem;max-width:380px}
+.mailcard b{display:block}
+/* Tableau salle */
+.dash h3{font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpi{background:#f6f1e7;border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.3rem}
+.kpi span{font-size:.72rem;color:var(--muted)}
+.resa{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.85rem}
+.resa .st{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#fff1d6;color:#8a5a00;white-space:nowrap}
+.resa.conf .st{background:#e2f2e4;color:var(--green)}
+.empty{color:var(--muted);font-size:.86rem;text-align:center;padding:16px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.78rem}
+/* ROI */
+.cards3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.roi{background:var(--card);border-radius:var(--r);padding:20px;border-top:4px solid var(--amber)}
+.roi .ic{font-size:1.6rem}
+.roi h3{margin:6px 0 4px;font-size:1.05rem}
+.roi p{color:var(--muted);font-size:.9rem}
+/* Contact */
+footer{background:var(--dark);color:#e8dfcc;padding:40px 0 100px}
+footer h2{color:#fff}
+.contacts{display:grid;gap:10px;margin:18px 0}
+@media(min-width:700px){.contacts{grid-template-columns:repeat(2,1fr)}}
+.contacts a{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);padding:14px;border-radius:12px;text-decoration:none}
+footer small{color:#a99f8c}
+/* Chat */
+#chatBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--dark);color:#fff;border:2px solid var(--amber2);border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.9rem}
+#chat{position:fixed;right:14px;bottom:70px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.open{display:block}
+#chat header{position:static;background:var(--dark);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;border:0}
+#chat header button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#msgs{max-height:300px;overflow:auto;padding:12px;font-size:.86rem;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%}
+.m.bot{background:#f3ede1}
+.m.me{background:var(--amber);color:#fff;align-self:flex-end}
+#faq{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#faq button{border:1.5px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 11px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Brasserie du Vieux Singe</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <div class="acts"><a href="#reserver">Tester la réservation ↓</a><a class="sub" href="mailto:yliesmess@gmail.com?subject=Démo%20réservation%20Brasserie%20du%20Vieux%20Singe">Me répondre →</a></div>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://www.vieuxsinge.com/theme/images/logo_min.png" alt="Logo Brasserie du Vieux Singe" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+    <span><strong>Brasserie du Vieux Singe</strong><small>Bières artisanales & bio · Rennes</small></span>
+  </a>
+  <a class="btn sm" href="#reserver">Réserver</a>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 64 64" aria-label="Logo Vieux Singe"><circle cx="32" cy="32" r="30" fill="#22301f"/><circle cx="32" cy="32" r="26" fill="none" stroke="#f2b544" stroke-width="2"/><path d="M22 22h20l-2 26a4 4 0 0 1-4 3h-8a4 4 0 0 1-4-3z" fill="#d98e1f"/><path d="M21 22c0-5 5-7 8-5 2-4 9-3 10 1 4 0 5 4 3 5H21z" fill="#fff8e8"/><path d="M42 27h4a4 4 0 0 1 0 12h-5" fill="none" stroke="#d98e1f" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#22301f">VS</text></svg></template>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Bières typées, artisanales & bio.<br><span>Votre table réservée en 30 secondes.</span></h1>
+    <p class="lead">À Saint-Jacques-de-la-Lande, près de Rennes : venez déguster Nouveau Monde, En Pleine Tempête & nos brassins uniques. Réservation directe, sans appel, sans plateforme.</p>
+    <div class="pills"><span class="pill">✅ 0 % commission</span><span class="pill">🌙 Réservable 24h/24</span><span class="pill">📲 Confirmation instantanée</span><span class="pill">🌿 Bio & circuit court</span></div>
+    <div class="cta"><a class="btn" href="#reserver">📅 Réserver une table</a><a class="btn ghost" href="#bieres">Voir nos bières</a></div>
+  </div>
+  <div class="hero-img"><img src="https://www.vieuxsinge.com/images/about/gamme.jpg" alt="La gamme de bières du Vieux Singe" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=900&q=75'"></div>
+</div></section>
+
+<section id="bieres"><div class="wrap">
+  <h2>À la pression & en bouteille</h2>
+  <p class="sub">Notre gamme fixe de quatre bières, plus des brassins uniques tout au long de l'année.</p>
+  <div class="beers">
+    <div class="beer"><span class="tag">American Pale Ale · 5 %</span><h3>Nouveau Monde</h3><p>Agrumes, robe dorée, amertume juste assez marquée. Houblons Cascade & Chinook — 30 IBU.</p></div>
+    <div class="beer"><span class="tag">London Bitter · 5,5 %</span><h3>En Pleine Tempête</h3><p>Le grand classique anglais, version Vieux Singe.</p></div>
+    <div class="beer"><span class="tag">American Wheat</span><h3>Bière de blé</h3><p>Légère, désaltérante et houblonnée.</p></div>
+    <div class="beer"><span class="tag">Stout</span><h3>Stout à la vanille</h3><p>Rond, torréfié, notes de vanille.</p></div>
+    <div class="beer"><span class="tag">Brassin unique</span><h3>Espiègle Geneviève</h3><p>Rice lager baie de genièvre ft. Horla.</p></div>
+  </div>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>📅 Réservez votre table en direct</h2>
+  <p class="sub">Testez de bout en bout : la demande arrive instantanément côté salle (panneau à droite / en dessous).</p>
+  <div class="grid2">
+    <div class="panel">
+      <form id="f" novalidate>
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+        <label>Service</label>
+        <div class="seg" id="svc"><button type="button" data-v="midi" class="on">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+        <label>Nombre de couverts</label>
+        <div class="counter"><button type="button" id="minus" aria-label="Moins">−</button><output id="cov">2</output><button type="button" id="plus" aria-label="Plus">+</button><small style="color:var(--muted)">Groupe 10+ ? précisez en note</small></div>
+        <label>Créneau horaire</label>
+        <div class="slots" id="slots"></div>
+        <label>Préférence</label>
+        <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🍺 Salle</button><button type="button" data-v="Terrasse">🌤️ Terrasse</button><button type="button" data-v="Peu importe">🤝 Peu importe</button></div>
+        <div class="row2">
+          <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Camille Le Goff" required></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+        </div>
+        <label for="mail">Email (facultatif)</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="vous@email.fr">
+        <label for="note">Note (anniversaire, allergie, poussette…)</label>
+        <textarea id="note" rows="2" placeholder="Facultatif"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn" style="width:100%;margin-top:6px" type="submit">Envoyer ma demande de réservation</button>
+        <div class="ok-client" id="okc"></div>
+      </form>
+
+      <div id="gerant">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="phone">
+          <div class="wa-head"><div class="av">VS</div><div><b>WhatsApp · Réservations</b><br><small style="color:#8696a0">+33 6 74 78 54 89</small></div></div>
+          <div class="bubble" id="waTxt"></div>
+          <button class="btn" id="waConf" type="button">✅ Confirmer en 1 clic</button>
+        </div>
+        <div class="mailcard"><b>📧 contact@vieuxsinge.com</b><span id="mailTxt"></span></div>
+      </div>
+    </div>
+
+    <div class="panel dash">
+      <h3>📟 Gestion réservations côté salle <button class="linkbtn" id="reset" type="button">Vider la démo</button></h3>
+      <div class="kpis">
+        <div class="kpi"><b id="kTot">0</b><span>demandes</span></div>
+        <div class="kpi"><b id="kCov">0</b><span>couverts</span></div>
+        <div class="kpi"><b id="kOk">0</b><span>confirmées</span></div>
+      </div>
+      <div id="list"></div>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:8px">Sauvegardé sur cet appareil (localStorage). En production : synchronisé sur le téléphone du gérant + rappel WhatsApp automatique au client la veille.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Brasserie du Vieux Singe</h2>
+  <p class="sub">Un module à vous, sans abonnement plateforme.</p>
+  <div class="cards3">
+    <div class="roi"><div class="ic">⏱️</div><h3>Fini le téléphone au milieu du rush</h3><p>Plus besoin de décrocher en plein service ou en plein brassage : les demandes arrivent toutes seules, vous confirmez d'un clic quand vous avez 10 secondes.</p></div>
+    <div class="roi"><div class="ic">🌙</div><h3>Les clients du soir & du week-end captés</h3><p>Ceux qui décident à 23 h ou le dimanche réservent tout de suite, au lieu d'oublier ou d'aller ailleurs.</p></div>
+    <div class="roi"><div class="ic">💶</div><h3>0 % commission, 0 abonnement</h3><p>Aucune plateforme entre vous et vos clients : vous gardez la marge et le contact direct (fichier clients, avis Google, rappels).</p></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>Brasserie du Vieux Singe</h2>
+  <p>Bières typées, artisanales & bio — Rennes. Vente sur place le jeudi (14h-18h) et le vendredi (10h-18h).</p>
+  <div class="contacts">
+    <a href="https://wa.me/33674785489?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener">💬 <span><b>WhatsApp</b><br>06 74 78 54 89</span></a>
+    <a href="tel:+33674785489">📞 <span><b>Appeler</b><br>+33 6 74 78 54 89</span></a>
+    <a href="mailto:contact@vieuxsinge.com">📧 <span><b>Email</b><br>contact@vieuxsinge.com</span></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=4b%20Rue%20Janig%20Corlay%2035136%20Saint-Jacques-de-la-Lande" target="_blank" rel="noopener">📍 <span><b>Adresse</b><br>4b Rue Janig Corlay, 35136 Saint-Jacques-de-la-Lande</span></a>
+    <a href="http://instagram.com/vieuxsinge.beer" target="_blank" rel="noopener">📸 <span><b>Instagram</b><br>@vieuxsinge.beer</span></a>
+    <a href="http://facebook.com/vieuxsinge.beer" target="_blank" rel="noopener">👍 <span><b>Facebook</b><br>vieuxsinge.beer</span></a>
+  </div>
+  <small>Démo de réservation directe — site actuel : <a href="https://www.vieuxsinge.com/" target="_blank" rel="noopener">vieuxsinge.com</a>. Créneaux affichés à titre d'exemple, entièrement paramétrables.</small>
+</div></footer>
+
+<button id="chatBtn" type="button">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant 24/7">
+  <header><b>💬 Assistant Vieux Singe</b><button type="button" id="chatX" aria-label="Fermer">×</button></header>
+  <div id="msgs"><div class="m bot">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div id="faq">
+    <button type="button" data-q="h">🕒 Horaires & adresse</button>
+    <button type="button" data-q="c">🍺 Bières & allergies</button>
+    <button type="button" data-q="r">📅 Réserver une table</button>
+    <button type="button" data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='vs_resas_demo';
+const SLOTS={midi:['12:00','12:15','12:30','12:45','13:00','13:30'],soir:['18:00','18:30','19:00','19:30','20:00','20:30','21:00']};
+const st={svc:'midi',zone:'Salle',cov:2,slot:null};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+
+// date min = aujourd'hui
+const t=new Date(),iso=new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('#date').min=iso;$('#date').value=iso;
+
+function seg(id,key,cb){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;cb&&cb()})}
+seg('#svc','svc',renderSlots);seg('#zone','zone');
+
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';st.slot=null;
+  const d=$('#date').value,now=new Date();
+  const taken=load().filter(r=>r.date===d).reduce((m,r)=>(m[r.slot]=(m[r.slot]||0)+r.cov,m),{});
+  SLOTS[st.svc].forEach(h=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=h;
+    const past=d===iso&&new Date(d+'T'+h)<now, full=(taken[h]||0)+st.cov>24;
+    if(past||full){b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+    b.onclick=()=>{box.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.slot=h;$('#err').textContent=''};
+    box.appendChild(b)});
+  if(!box.querySelector('.slot:not(:disabled)'))box.insertAdjacentHTML('beforeend','<small style="grid-column:1/-1;color:var(--muted)">Plus de créneau sur ce service — essayez une autre date ou l\'autre service.</small>');
+}
+$('#date').onchange=renderSlots;
+const setCov=n=>{st.cov=Math.max(1,Math.min(20,n));$('#cov').textContent=st.cov;renderSlots()};
+$('#minus').onclick=()=>setCov(st.cov-1);$('#plus').onclick=()=>setCov(st.cov+1);
+
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),d=$('#date').value,err=$('#err');
+  if(!d)return err.textContent='Choisissez une date.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un téléphone valide.';
+  err.textContent='';
+  const r={id:Date.now(),date:d,svc:st.svc,slot:st.slot,cov:st.cov,zone:st.zone,nom,tel,mail:$('#mail').value.trim(),note:$('#note').value.trim(),ok:false};
+  const a=load();a.unshift(r);save(a);renderList();renderSlots();
+  const okc=$('#okc');okc.style.display='block';
+  okc.innerHTML=`✅ Merci ${esc(nom)} ! Demande envoyée pour <b>${st.cov||r.cov} pers.</b> le <b>${fmtD(d)} à ${r.slot}</b> (${esc(r.zone)}). Vous recevrez la confirmation par SMS/WhatsApp.`;
+  showGerant(r);
+  $('#f').reset();$('#date').value=d;setCov(2);
+};
+
+let cur=null;
+function showGerant(r){
+  cur=r.id;
+  const g=$('#gerant');g.style.display='block';
+  $('#waTxt').innerHTML=`🔔 <b>Nouvelle réservation</b>
+📅 ${esc(fmtD(r.date))} · ${r.svc==='midi'?'Midi':'Soir'} · <b>${r.slot}</b>
+👥 ${r.cov} couvert${r.cov>1?'s':''} · ${esc(r.zone)}
+👤 ${esc(r.nom)} · ${esc(r.tel)}${r.note?'\n📝 '+esc(r.note):''}<small>${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ✓✓</small>`;
+  const b=$('#waConf');b.className='btn';b.textContent='✅ Confirmer en 1 clic';b.disabled=false;
+  $('#mailTxt').innerHTML=`<br>Objet : Réservation ${esc(r.nom)} — ${r.cov} pers. — ${esc(fmtD(r.date))} ${r.slot}<br><span style="color:var(--muted)">Copie automatique dans votre boîte mail.</span>`;
+  g.scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('#waConf').onclick=()=>{if(cur)confirmR(cur)};
+
+function confirmR(id){
+  const a=load(),r=a.find(x=>x.id===id);if(!r)return;r.ok=true;save(a);renderList();
+  if(id===cur){const b=$('#waConf');b.className='btn done';b.textContent='✅ Confirmée — SMS/WhatsApp de confirmation envoyé au client';b.disabled=true}
+}
+
+function renderList(){
+  const a=load(),l=$('#list');
+  $('#kTot').textContent=a.length;$('#kCov').textContent=a.reduce((s,r)=>s+r.cov,0);$('#kOk').textContent=a.filter(r=>r.ok).length;
+  if(!a.length){l.innerHTML='<div class="empty">Aucune réservation pour l\'instant.<br>Remplissez le formulaire pour voir la demande arriver ici en direct.</div>';return}
+  l.innerHTML=a.map(r=>`<div class="resa ${r.ok?'conf':''}"><div><b>${esc(r.nom)}</b> · ${r.cov} pers. · ${esc(r.zone)}<br><small>${esc(fmtD(r.date))} · ${r.slot} · <a href="tel:${esc(r.tel)}">${esc(r.tel)}</a></small>${r.note?`<br><small>📝 ${esc(r.note)}</small>`:''}</div>${r.ok?'<span class="st">✅ Confirmée</span>':`<button class="btn sm green" data-c="${r.id}">✅ Confirmer en 1 clic</button>`}</div>`).join('');
+  l.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>confirmR(+b.dataset.c));
+}
+$('#reset').onclick=()=>{if(confirm('Vider les réservations de démo ?')){save([]);renderList();renderSlots();$('#gerant').style.display='none'}};
+
+// Chat
+const A={
+  h:['Horaires & adresse','📍 4b Rue Janig Corlay, 35136 Saint-Jacques-de-la-Lande (Rennes).<br>🕒 Vente sur place : jeudi 14h-18h, vendredi 10h-18h.<br><a href="https://www.google.com/maps/search/?api=1&query=4b%20Rue%20Janig%20Corlay%2035136%20Saint-Jacques-de-la-Lande" target="_blank" rel="noopener">Ouvrir l\'itinéraire →</a>'],
+  c:['Bières & allergies','🍺 Gamme fixe : Nouveau Monde (APA 5 %), En Pleine Tempête (London Bitter 5,5 %), American Wheat et Stout à la vanille + brassins uniques. Toutes bio.<br>⚠️ Nos bières contiennent du gluten (malt d\'orge/blé). Précisez toute allergie dans la note de réservation.'],
+  r:['Réserver une table','📅 C\'est rapide : date, service, couverts, créneau — et c\'est envoyé ! <a href="#reserver" onclick="document.getElementById(\'chat\').classList.remove(\'open\')">Réserver maintenant →</a>'],
+  g:['Parler au gérant','👤 Bien sûr : <a href="https://wa.me/33674785489" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33674785489">06 74 78 54 89</a> · <a href="mailto:contact@vieuxsinge.com">contact@vieuxsinge.com</a>']
+};
+$('#chatBtn').onclick=()=>$('#chat').classList.toggle('open');
+$('#chatX').onclick=()=>$('#chat').classList.remove('open');
+document.querySelectorAll('#faq button').forEach(b=>b.onclick=()=>{
+  const m=$('#msgs'),[q,ans]=A[b.dataset.q];
+  m.insertAdjacentHTML('beforeend',`<div class="m me">${q}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m bot">${ans}</div>`);m.scrollTop=m.scrollHeight},350);
+  m.scrollTop=m.scrollHeight;
+});
+
+renderSlots();renderList();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-du-vieux-sin-3d44';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
