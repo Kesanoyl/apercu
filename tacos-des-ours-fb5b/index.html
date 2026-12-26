@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tacos des ours — Click & Collect à Grenoble</title>
+<meta name="description" content="Tacos des ours, 75 Rue des Pionniers, Grenoble. Commandez vos tacos en ligne et retirez-les en 15-20 min. Paiement au comptoir.">
+<meta name="theme-color" content="#1a1310">
+<style>
+:root{--bg:#120d0a;--bg2:#1c1511;--card:#241b16;--line:#3a2c24;--txt:#f6ede4;--mut:#b9a796;--or:#ff8a1f;--or2:#ffb347;--red:#e0442b;--ok:#2fbf71;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#16100c;color:var(--txt);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--or)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ff8a1f,#e0442b);color:#1a0d05;font-size:13.5px;position:relative;padding:10px 44px 10px 16px}
+#promo b{font-weight:800}
+#promo .pb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:1100px;margin:0 auto}
+#promo .pill{background:rgba(255,255,255,.28);padding:2px 9px;border-radius:99px;font-weight:600}
+#promo a.btn{background:#1a0d05;color:#fff;padding:5px 12px;border-radius:99px;text-decoration:none;font-weight:700}
+#promo a.rep{text-decoration:underline;font-weight:700}
+#promo .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.2);color:#fff;width:28px;height:28px;border-radius:50%;font-size:18px;line-height:28px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(18,13,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-3px}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kbtn .cnt{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:12px;display:inline-grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 38px;background:radial-gradient(circle at 80% 10%,rgba(255,138,31,.25),transparent 55%),linear-gradient(180deg,#1c1511,#120d0a)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(255,138,31,.15);color:var(--or2);border:1px solid rgba(255,138,31,.4);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:700}
+.hero h1{font-size:clamp(30px,7vw,54px);line-height:1.08;margin:14px 0 12px;font-weight:900}
+.hero h1 span{color:var(--or)}
+.hero p{color:var(--mut);max-width:560px;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.b1{background:var(--or);color:#1a0d05;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(255,138,31,.35)}
+.b2{background:transparent;color:var(--txt);border:1px solid var(--line);padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:99px;color:var(--mut)}
+/* menu */
+section{padding:42px 0}
+h2{font-size:clamp(24px,5vw,34px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:9px 15px;border-radius:99px;font-weight:700;white-space:nowrap;font-size:14px}
+.cats button.on{background:var(--or);color:#1a0d05;border-color:var(--or)}
+.layout{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 370px}.cartbox{position:sticky;top:80px;align-self:start}#mbar{display:none!important}}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.item:hover{border-color:#5a4436}
+.ico{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,#3a2414,#2a1a10);display:grid;place-items:center;font-size:28px}
+.item h3{font-size:15.5px;font-weight:800}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:900;color:var(--or2)}
+.add{background:var(--or);color:#1a0d05;font-weight:800;padding:7px 13px;border-radius:10px;font-size:13.5px}
+.add.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.badge{font-size:10.5px;background:var(--red);color:#fff;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* cart */
+.cartbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cartbox h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{list-style:none;max-height:260px;overflow:auto}
+.cl li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl li .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--card);color:var(--txt);border:1px solid var(--line);font-weight:800}
+.empty{color:var(--mut);font-size:14px;padding:12px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0}
+.tot span:last-child{color:var(--or2)}
+.f{display:grid;gap:10px}
+.f label{font-size:12.5px;color:var(--mut);font-weight:600;display:block;margin-bottom:4px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:12px;font-size:13.5px;font-weight:700}
+.slots button.on{border-color:var(--or);background:rgba(255,138,31,.14);color:var(--or2)}
+.pay{font-size:12.5px;color:var(--mut);background:#16100c;border-radius:10px;padding:9px 11px}
+.go{width:100%;background:var(--or);color:#1a0d05;padding:15px;border-radius:14px;font-weight:900;font-size:16px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+/* mobile bar */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--or);color:#1a0d05;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.5);text-decoration:none}
+/* success / manager preview */
+#done{display:none;margin-top:22px}
+.ok{background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.45);border-radius:18px;padding:18px}
+.ok h3{color:var(--ok);font-size:19px}
+.mgr{margin-top:14px;background:#0b1410;border:1px solid #1f3a2c;border-radius:18px;padding:16px}
+.mgr .lbl{font-size:12px;color:#7fd8a6;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.wa{background:#0b141a;border-radius:14px;overflow:hidden;border:1px solid #23343d}
+.wa .top{background:#1f2c33;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.wa .av{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#062}
+.wa .bub{background:#005c4b;margin:12px;padding:10px 12px;border-radius:10px 10px 10px 2px;font-size:13.5px;white-space:pre-line;max-width:92%}
+.wa .bub small{display:block;text-align:right;color:#a8d5c9;font-size:11px;margin-top:4px}
+.confirm{margin:0 12px 12px;width:calc(100% - 24px);background:#25d366;color:#062;font-weight:900;padding:12px;border-radius:12px}
+.confirm.done{background:#1f2c33;color:#7fd8a6}
+/* kitchen */
+#kitchen{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:none}
+#kitchen.open{display:block}
+.kp{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:#0f0b09;border-left:1px solid var(--line);display:flex;flex-direction:column;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.kh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.kh h3{font-size:18px}
+.kh .live{font-size:12px;color:var(--ok);font-weight:700}
+.kh .live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px}
+.kstats div{background:var(--card);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.kstats b{display:block;font-size:20px;color:var(--txt)}
+.kinfo{margin:0 18px 8px;font-size:12.5px;color:var(--or2);background:rgba(255,138,31,.08);border:1px dashed rgba(255,138,31,.4);border-radius:10px;padding:8px 10px}
+.klist{flex:1;overflow:auto;padding:6px 18px 20px;display:grid;gap:12px;align-content:start}
+.tk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:13px}
+.tk.prep{border-left-color:var(--or)}
+.tk.ready{border-left-color:var(--ok);opacity:.85}
+.tk.new{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,138,31,.8)}100%{box-shadow:0 0 0 14px rgba(255,138,31,0)}}
+.tk .hd{display:flex;justify-content:space-between;font-weight:900}
+.st{font-size:11.5px;padding:2px 9px;border-radius:99px;font-weight:800}
+.st.s0{background:rgba(224,68,43,.2);color:#ff8f7c}.st.s1{background:rgba(255,138,31,.2);color:var(--or2)}.st.s2{background:rgba(47,191,113,.2);color:#7fe0a9}
+.tk ul{list-style:none;margin:8px 0;font-size:14px}
+.tk .meta{font-size:12.5px;color:var(--mut)}
+.tk .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tk .acts button,.tk .acts a{font-size:12.5px;font-weight:800;padding:8px 10px;border-radius:10px;background:#16100c;color:var(--txt);border:1px solid var(--line);text-decoration:none}
+.tk .acts .a1{background:var(--ok);color:#052;border-color:var(--ok)}
+.tk .acts .a2{background:var(--or);color:#1a0d05;border-color:var(--or)}
+.kx{background:var(--card);color:var(--txt);width:36px;height:36px;border-radius:50%;font-size:20px}
+/* roi + contact */
+.roi{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.roi .e{font-size:28px}
+.roi h3{font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--mut)}
+.contact{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.contact a.c{display:flex;gap:10px;align-items:center;background:var(--card);padding:13px;border-radius:14px;text-decoration:none;font-weight:700;border:1px solid var(--line)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 18px 30px;border-top:1px solid var(--line)}
+/* assistant */
+#bot{position:fixed;right:14px;bottom:12px;z-index:50}
+#botb{width:58px;height:58px;border-radius:50%;background:#fff;color:#1a0d05;font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.5);position:relative}
+#botb:after{content:"24/7";position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:99px}
+#botp{display:none;position:absolute;right:0;bottom:70px;width:min(330px,calc(100vw - 28px));background:#fff;color:#1d1510;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}
+#botp.open{display:block;animation:sl .2s}
+#botp .bh{background:linear-gradient(90deg,#ff8a1f,#e0442b);color:#1a0d05;padding:12px 14px;font-weight:900}
+#botp .bh small{display:block;font-weight:600;font-size:12px}
+#msgs{padding:12px;max-height:260px;overflow:auto;display:grid;gap:8px;font-size:13.5px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%}
+.m.b{background:#f3ece6}.m.u{background:#ff8a1f;color:#1a0d05;justify-self:end;font-weight:600}
+#qs{padding:0 12px 12px;display:grid;gap:6px}
+#qs button{text-align:left;background:#fff4ea;border:1px solid #ffd2a8;color:#7a3a00;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ok);color:#052;font-weight:800;padding:11px 18px;border-radius:99px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pb">
+    <span><b>Aperçu personnalisé conçu pour Tacos des ours</b> —</span>
+    <span class="pill">Click & Collect direct (0 % commission UberEats/Deliveroo)</span>
+    <span class="pill">Vraie carte + panier mobile en 30 secondes</span>
+    <span class="pill">Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <a class="btn" href="#carte">Tester la commande ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Tacos%20des%20ours">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tacos des ours">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e0442b"/></linearGradient></defs>
+        <circle cx="16" cy="15" r="8" fill="url(#lg)"/><circle cx="48" cy="15" r="8" fill="url(#lg)"/>
+        <circle cx="32" cy="34" r="25" fill="url(#lg)"/>
+        <path d="M14 40 Q32 18 50 40 Z" fill="#1a0d05"/>
+        <path d="M17 39 Q32 23 47 39" fill="none" stroke="#ffd27a" stroke-width="3"/>
+        <circle cx="25" cy="34" r="2.2" fill="#2fbf71"/><circle cx="33" cy="31" r="2.2" fill="#e0442b"/><circle cx="40" cy="35" r="2.2" fill="#ffd27a"/>
+        <text x="32" y="53" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="10" fill="#1a0d05">TDO</text>
+      </svg>
+      <div><strong>Tacos des ours</strong><small>Grenoble · Click & Collect</small></div>
+    </a>
+    <button class="kbtn" onclick="openK()">📟 <span class="hide-sm">Écran Cuisine</span> <span class="cnt" id="kc">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🌯 75 Rue des Pionniers · Grenoble</span>
+    <h1>Commande tes tacos,<br><span>récupère-les en 15 min.</span></h1>
+    <p>Choisis ta viande, tes sauces, ton menu — on prépare pendant que tu arrives. Pas d'attente au comptoir, paiement sur place.</p>
+    <div class="cta">
+      <a class="b1" href="#carte">🛒 Commander maintenant</a>
+      <a class="b2" href="https://wa.me/33621224362?text=Bonjour%20Tacos%20des%20ours%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="chips"><span>⚡ Prêt en 15-20 min</span><span>💶 Paiement au comptoir</span><span>🚫 0 % commission</span><span>📱 Commande en 30 s</span></div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="sub">Ajoute au panier, choisis ton heure de retrait, c'est envoyé direct en cuisine.</p>
+    <div class="layout">
+      <div>
+        <div class="cats" id="cats"></div>
+        <div class="grid" id="grid"></div>
+        <p class="note">Carte et prix de démonstration (spécialités type) — remplacés par votre vraie carte en 48 h.</p>
+      </div>
+      <aside class="cartbox" id="panier">
+        <h3>🛒 Mon panier <span id="cn" style="color:var(--mut);font-size:14px"></span></h3>
+        <ul class="cl" id="cl"></ul>
+        <div class="tot"><span>Total</span><span id="tt">0,00 €</span></div>
+        <form class="f" id="form" autocomplete="on">
+          <div>
+            <label>Retrait</label>
+            <div class="slots">
+              <button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+              <button type="button" data-s="time">🕒 Heure précise<br><small>au choix</small></button>
+            </div>
+          </div>
+          <div id="tw" style="display:none"><label for="hr">Heure de retrait</label><select id="hr"></select></div>
+          <div><label for="nm">Prénom / Nom *</label><input id="nm" required placeholder="Ex : Yanis" maxlength="40"></div>
+          <div><label for="ph">Téléphone *</label><input id="ph" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,17}"></div>
+          <div><label for="rm">Remarque (sauces, sans oignons, allergie…)</label><textarea id="rm" rows="2" maxlength="160" placeholder="Ex : sauce algérienne, sans oignons"></textarea></div>
+          <div class="pay">💶 Paiement au comptoir au retrait (CB / espèces) — aucune carte demandée en ligne.</div>
+          <button class="go" id="go" disabled>Valider ma commande</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="done">
+      <div class="ok">
+        <h3>✅ Commande <span id="dn"></span> envoyée !</h3>
+        <p id="dt" style="color:var(--mut);font-size:14px;margin-top:4px"></p>
+      </div>
+      <div class="mgr">
+        <div class="lbl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <div class="wa">
+          <div class="top"><div class="av">🐻</div><div>Nouvelle commande · Tacos des ours<br><small style="color:#8aa;font-weight:400">WhatsApp pro · +33 6 21 22 43 62</small></div></div>
+          <div class="bub" id="wab"></div>
+          <button class="confirm" id="cf">✅ Confirmer en 1 clic (le client reçoit "Prête dans 15 min")</button>
+        </div>
+        <p style="font-size:12.5px;color:#9cc;margin-top:10px">La commande apparaît aussi sur l'<a href="#" onclick="openK();return false" style="color:var(--or2);font-weight:800">📟 écran Cuisine</a> en direct.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <button class="b1" style="width:100%;justify-content:center" onclick="openK()">📟 Voir l’écran Cuisine / Commandes reçues (<span id="kc2">0</span>)</button>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Tacos des ours</h2>
+    <p class="sub">Un outil qui travaille pendant que vous êtes aux plaques.</p>
+    <div class="roi">
+      <div><div class="e">🚫💸</div><h3>0 % de commission</h3><p>Sur un tacos à 9 €, UberEats/Deliveroo prennent jusqu'à 30 %. Ici, 100 % de la vente reste dans votre caisse — sans abonnement mensuel.</p></div>
+      <div><div class="e">📵</div><h3>Moins d'appels pendant le rush</h3><p>Fini le téléphone qui sonne à 12h30 : la commande arrive écrite, complète (sauces, remarques), avec l'heure de retrait.</p></div>
+      <div><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Menus, boissons, desserts proposés au bon moment : les clients du soir et du week-end ajoutent plus qu'au comptoir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <a class="c" href="https://www.openstreetmap.org/node/11017979835" target="_blank" rel="noopener">📍 75 Rue des Pionniers<br>38250 Grenoble</a>
+      <a class="c" href="https://wa.me/33621224362?text=Bonjour%20Tacos%20des%20ours%20!" target="_blank" rel="noopener">💬 WhatsApp : +33 6 21 22 43 62</a>
+      <a class="c" href="tel:+33621224362">📞 Appeler le snack</a>
+      <a class="c" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Tacos%20des%20ours">✉️ Mettre ce site en ligne (48 h)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Tacos des ours · Grenoble — Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<a id="mbar" href="#panier"><span>🛒 Voir le panier (<span id="mq">0</span>)</span><span id="mt">0,00 €</span></a>
+
+<div id="kitchen" onclick="if(event.target===this)closeK()">
+  <div class="kp">
+    <div class="kh"><div><h3>📟 Espace Cuisine — Commandes reçues</h3><span class="live">En direct</span></div><button class="kx" onclick="closeK()" aria-label="Fermer">×</button></div>
+    <div class="kstats"><div><b id="s0">0</b>En attente</div><div><b id="s1">0</b>En préparation</div><div><b id="s2">0</b>Prêtes</div></div>
+    <div class="kinfo">ℹ️ En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine.</div>
+    <div class="klist" id="kl"></div>
+    <div style="padding:10px 18px;border-top:1px solid var(--line);display:flex;gap:8px">
+      <button class="kbtn" onclick="demoOrder()">➕ Simuler une commande</button>
+      <button class="kbtn" onclick="if(confirm('Vider l\'historique de démo ?')){orders=[];save();renderK()}">🗑️ Vider</button>
+    </div>
+  </div>
+</div>
+
+<div id="bot">
+  <div id="botp">
+    <div class="bh">💬 Assistant 24/7 · Tacos des ours<small>Réponse immédiate, même en plein rush</small></div>
+    <div id="msgs"><div class="m b">Salut 👋 Je réponds à tes questions sur la commande. Choisis :</div></div>
+    <div id="qs"></div>
+  </div>
+  <button id="botb" aria-label="Assistant 24/7" onclick="document.getElementById('botp').classList.toggle('open')">💬</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Tacos",i:[
+  {id:"t1",n:"Tacos M — 1 viande",d:"Poulet, kebab, viande hachée ou cordon bleu · sauce fromagère · frites",p:7.5,e:"🌯"},
+  {id:"t2",n:"Tacos L — 2 viandes",d:"Le plus commandé · 2 viandes au choix · sauce fromagère maison",p:9.5,e:"🌯",b:"Top"},
+  {id:"t3",n:"Tacos XL — 3 viandes",d:"Pour les gros appétits · 3 viandes · double fromage",p:12,e:"🐻"},
+  {id:"t4",n:"Tacos Gratiné",d:"Tacos L gratiné au cheddar et mozzarella",p:10.5,e:"🧀"}]},
+ {c:"Menus",i:[
+  {id:"m1",n:"Menu Tacos M",d:"Tacos M + frites + boisson 33 cl",p:9.5,e:"🍟"},
+  {id:"m2",n:"Menu Tacos L",d:"Tacos L + frites + boisson 33 cl",p:11.5,e:"🍟",b:"-1 €"},
+  {id:"m3",n:"Menu Ourson (enfant)",d:"Mini tacos + Capri-Sun + surprise",p:6.5,e:"🧸"}]},
+ {c:"Burgers & Sandwichs",i:[
+  {id:"s1",n:"Burger des Ours",d:"Double steak, cheddar, oignons caramélisés, sauce maison",p:8.5,e:"🍔"},
+  {id:"s2",n:"Kebab galette",d:"Viande kebab, crudités, sauce au choix",p:7,e:"🥙"},
+  {id:"s3",n:"Panini 3 fromages",d:"Mozzarella, chèvre, emmental",p:5,e:"🥪"}]},
+ {c:"Accompagnements",i:[
+  {id:"a1",n:"Frites maison",d:"Portion généreuse",p:3,e:"🍟"},
+  {id:"a2",n:"Nuggets x6",d:"Avec sauce au choix",p:4.5,e:"🍗"},
+  {id:"a3",n:"Tenders x4",d:"Poulet croustillant",p:5.5,e:"🍗"}]},
+ {c:"Boissons & Desserts",i:[
+  {id:"b1",n:"Canette 33 cl",d:"Coca, Fanta, Oasis, Ice Tea",p:1.8,e:"🥤"},
+  {id:"b2",n:"Eau 50 cl",d:"Plate ou gazeuse",p:1.5,e:"💧"},
+  {id:"d1",n:"Tiramisu maison",d:"Spéculoos ou Nutella",p:3.5,e:"🍰"}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+const $=s=>document.getElementById(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let cart={},cat=0,slot="asap";
+let orders=JSON.parse(localStorage.getItem("tdo_orders")||"[]");
+const save=()=>localStorage.setItem("tdo_orders",JSON.stringify(orders));
+$("yr").textContent=new Date().getFullYear();
+
+function renderCats(){
+ $("cats").innerHTML=MENU.map((c,i)=>`<button class="${i===cat?"on":""}" onclick="cat=${i};renderCats();renderGrid()">${c.c}</button>`).join("");
+}
+function renderGrid(){
+ $("grid").innerHTML=MENU[cat].i.map(x=>`<div class="item"><div class="ico">${x.e}</div><div style="flex:1"><h3>${x.n}${x.b?`<span class="badge">${x.b}</span>`:""}</h3><p>${x.d}</p><div class="row"><span class="price">${eur(x.p)}</span><button class="add" onclick="add('${x.id}',this)">+ Ajouter</button></div></div></div>`).join("");
+}
+function add(id,el){cart[id]=(cart[id]||0)+1;renderCart();if(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");el.textContent="✓ Ajouté";setTimeout(()=>el.textContent="+ Ajouter",700)}}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function totals(){let q=0,t=0;for(const k in cart){q+=cart[k];t+=cart[k]*ALL[k].p}return{q,t}}
+function renderCart(){
+ const ids=Object.keys(cart),{q,t}=totals();
+ $("cl").innerHTML=ids.length?ids.map(k=>`<li><span class="n">${ALL[k].e} ${ALL[k].n}<br><small style="color:var(--mut)">${eur(ALL[k].p*cart[k])}</small></span><span class="qty"><button type="button" onclick="chg('${k}',-1)" aria-label="Retirer">−</button><b>${cart[k]}</b><button type="button" onclick="chg('${k}',1)" aria-label="Ajouter">+</button></span></li>`).join(""):`<li class="empty">Ton panier est vide — ajoute un tacos 🌯</li>`;
+ $("tt").textContent=eur(t);$("cn").textContent=q?q+" article"+(q>1?"s":""):"";
+ $("go").disabled=!q;$("go").textContent=q?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("mq").textContent=q;$("mt").textContent=eur(t);
+ $("mbar").style.display=q&&window.innerWidth<900?"flex":"none";
+}
+function fillHours(){
+ const s=$("hr"),now=new Date(),d=new Date(now.getTime()+25*60000);
+ d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);
+ let h="";for(let i=0;i<16;i++){const x=new Date(d.getTime()+i*15*60000);const v=x.toTimeString().slice(0,5).replace(":","h");h+=`<option>${v}</option>`}
+ s.innerHTML=h;
+}
+document.querySelectorAll(".slots button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".slots button").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;
+ $("tw").style.display=slot==="time"?"block":"none";if(slot==="time")fillHours();
+});
+function nextNum(){const n=orders.reduce((m,o)=>Math.max(m,o.num),100);return n+1}
+function pickupLabel(){
+ if(slot==="time")return $("hr").value;
+ const d=new Date(Date.now()+18*60000);return "Dès que possible (~"+d.toTimeString().slice(0,5).replace(":","h")+")";
+}
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length)return;
+ const nm=$("nm").value.trim(),ph=$("ph").value.trim();
+ if(!nm||ph.replace(/\D/g,"").length<10){toast("⚠️ Nom et téléphone valides requis");return}
+ const {t}=totals();
+ const o={num:nextNum(),items:Object.keys(cart).map(k=>({n:ALL[k].n,q:cart[k],p:ALL[k].p})),total:t,name:nm,phone:ph,rem:$("rm").value.trim(),pick:pickupLabel(),at:new Date().toTimeString().slice(0,5).replace(":","h"),st:0,fresh:true};
+ orders.unshift(o);save();renderK();showDone(o);
+ cart={};renderCart();$("rm").value="";
+};
+function recap(o){
+ return `🐻 Commande #CMD-${o.num}\n👤 ${o.name} · ${o.phone}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n💶 Total : ${eur(o.total)} (paiement au comptoir)\n🕒 Retrait : ${o.pick}${o.rem?`\n📝 ${o.rem}`:""}`;
+}
+function showDone(o){
+ $("done").style.display="block";$("dn").textContent="#CMD-"+o.num;
+ $("dt").textContent=`Merci ${o.name} ! Retrait : ${o.pick} au 75 Rue des Pionniers. Total ${eur(o.total)} à régler sur place.`;
+ $("wab").innerHTML=esc(recap(o))+`<small>${o.at} ✓✓</small>`;
+ const cf=$("cf");cf.className="confirm";cf.textContent="✅ Confirmer en 1 clic (le client reçoit \"Prête dans 15 min\")";
+ cf.onclick=()=>{setSt(o.num,1);cf.className="confirm done";cf.textContent="✔️ Confirmée — "+o.name+" est prévenu(e) : prête dans 15 min";};
+ setTimeout(()=>$("done").scrollIntoView({behavior:"smooth",block:"start"}),80);
+ toast("✅ Commande #CMD-"+o.num+" reçue en cuisine");
+}
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;o.fresh=false;save();renderK();if(st===2)toast("🔥 #CMD-"+num+" prête — client notifié")}
+const SL=["En attente","En préparation","Prête"];
+function renderK(){
+ const c=[0,0,0];orders.forEach(o=>c[o.st]++);
+ $("s0").textContent=c[0];$("s1").textContent=c[1];$("s2").textContent=c[2];
+ const act=c[0]+c[1];$("kc").textContent=act;$("kc2").textContent=orders.length;
+ $("kl").innerHTML=orders.length?orders.map(o=>{
+  const wa="https://wa.me/"+(o.phone.replace(/\D/g,"").replace(/^0/,"33"))+"?text="+encodeURIComponent(`Bonjour ${o.name}, votre commande #CMD-${o.num} chez Tacos des ours (${eur(o.total)}) ${o.st===2?"est PRÊTE 🔥 Vous pouvez venir la récupérer au 75 Rue des Pionniers !":"est bien reçue ✅ Prête dans 15 min."}`);
+  return `<div class="tk ${o.st===1?"prep":o.st===2?"ready":""} ${o.fresh?"new":""}">
+  <div class="hd"><span>#CMD-${o.num}</span><span class="st s${o.st}">${SL[o.st]}</span></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)}<br>🕒 Retrait : <b style="color:var(--txt)">${esc(o.pick)}</b> · reçue à ${o.at}<br>💶 ${eur(o.total)} — au comptoir${o.rem?`<br>📝 <i>${esc(o.rem)}</i>`:""}</div>
+  <div class="acts">${o.st===0?`<button class="a1" onclick="setSt(${o.num},1)">✅ Accepter 15 min</button>`:""}${o.st<2?`<button class="a2" onclick="setSt(${o.num},2)">🔥 Prête</button>`:""}<a href="${wa}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join(""):`<p style="color:var(--mut);font-size:14px;padding:20px 0;text-align:center">Aucune commande pour l'instant.<br>Passe une commande test sur la carte 👆 ou clique « Simuler une commande ».</p>`;
+ orders.forEach(o=>o.fresh=false);
+}
+function demoOrder(){
+ const names=["Inès","Karim","Lucas","Sofia","Mehdi"],picks=[["t2",1],["m2",2],["a1",1],["b1",2]];
+ const o={num:nextNum(),items:picks.slice(0,1+Math.floor(Math.random()*3)).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),name:names[Math.floor(Math.random()*5)],phone:"06 00 00 00 00",rem:"Sauce samouraï",pick:"Dès que possible (15-20 min)",at:new Date().toTimeString().slice(0,5).replace(":","h"),st:0,fresh:true};
+ o.total=o.items.reduce((s,i)=>s+i.q*i.p,0);orders.unshift(o);save();renderK();toast("🔔 Nouvelle commande #CMD-"+o.num);
+}
+function openK(){renderK();$("kitchen").classList.add("open");document.body.style.overflow="hidden"}
+function closeK(){$("kitchen").classList.remove("open");document.body.style.overflow=""}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",2600)}
+window.addEventListener("storage",e=>{if(e.key==="tdo_orders"){orders=JSON.parse(e.newValue||"[]");renderK()}});
+window.addEventListener("resize",renderCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeK()});
+
+const FAQ=[
+ ["📍 Horaires & adresse ?","On est au <b>75 Rue des Pionniers, 38250 Grenoble</b>. Les horaires d'ouverture sont confirmés par le snack — pour être sûr, écris-nous sur <a href='https://wa.me/33621224362' target='_blank' rel='noopener'>WhatsApp</a>."],
+ ["🌯 Carte & allergènes ?","Tacos M/L/XL, menus, burgers, sides et desserts sont dans <a href='#carte' onclick=\"document.getElementById('botp').classList.remove('open')\">la carte</a>. Allergie (gluten, lait, œuf…) ? Indique-la dans « Remarque », la cuisine la voit en direct."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », ta commande est prête en <b>15-20 min</b>. Tu peux aussi choisir une heure précise. Paiement au comptoir, CB ou espèces."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! 💬 <a href='https://wa.me/33621224362?text=Bonjour%20Tacos%20des%20ours%2C%20j%27ai%20une%20question' target='_blank' rel='noopener'>WhatsApp</a> ou 📞 <a href='tel:+33621224362'>+33 6 21 22 43 62</a>."]
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const m=$("msgs");m.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m b">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+
+renderCats();renderGrid();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/tacos-des-ours-fb5b';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
