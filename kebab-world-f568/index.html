@@ -1,223 +1,449 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kebab World — Snacks, Pizzerias &amp; Fast-Food à Saint-Étienne</title>
-  <style>
-    :root {
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .demo-banner {
-      background: #1e293b;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header {
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 30px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .trust {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin: 42px 0;
-    }
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      font-size: 14px;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-    section { padding: 54px 0; }
-    h2 { font-size: 28px; margin-bottom: 26px; text-align: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-    .card h3 { font-size: 19px; margin-bottom: 10px; color: #ffffff; }
-    .card p { color: var(--muted); font-size: 15px; }
-    .contact-box {
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin: 22px 0 28px;
-      color: #e2e8f0;
-      font-size: 15px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kebab World — Commande Click &amp; Collect à Saint-Étienne</title>
+<meta name="description" content="Kebab World Saint-Étienne : commandez en ligne et retirez au comptoir en 15-20 min. Kebabs, tacos, assiettes, burgers.">
+<meta name="theme-color" content="#1a1310">
+<style>
+:root{--bg:#fffaf3;--ink:#1a1310;--muted:#6f625a;--red:#d6361f;--red2:#b02a16;--gold:#f2a516;--card:#fff;--line:#eee2d4;--green:#1f9d55;--r:16px;--sh:0 6px 24px rgba(40,20,10,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Promo bar */
+#promo{background:#14100d;color:#f7e9d7;font-size:13px;position:relative;padding:10px 40px 10px 14px}
+#promo b{color:var(--gold)}
+#promo .pi{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:1100px;margin:0 auto}
+#promo .pill{opacity:.9}
+#promo .cta{background:var(--gold);color:#14100d;font-weight:700;padding:4px 10px;border-radius:99px;text-decoration:none;font-size:12px}
+#promo .rep{color:#f7e9d7;opacity:.75;font-size:12px}
+#promo .x{position:absolute;right:8px;top:6px;font-size:22px;color:#f7e9d7;width:30px;height:30px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,250,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:-.3px;line-height:1}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.kbtn{background:var(--ink);color:#fff;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .cnt{background:var(--red);border-radius:99px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 10%,#f2a51633,transparent 45%),linear-gradient(160deg,#1a1310,#3a1a10);color:#fff;padding:38px 0 46px;overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#e8d9c8;margin:12px 0 20px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:#ffffff14;border:1px solid #ffffff26;padding:6px 11px;border-radius:99px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;text-decoration:none;transition:.15s;box-shadow:0 6px 18px #d6361f55}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:1.5px solid #ffffff55;box-shadow:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#2a1a12;box-shadow:0 20px 50px #0008}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .fb{position:absolute;inset:0;display:grid;place-items:center}
+.hero-img .badge{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
+/* Sections */
+section{padding:46px 0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.6px;line-height:1.15}
+.sub{color:var(--muted);margin-top:6px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px;margin-top:14px}
+.items{display:grid;gap:12px}
+.item{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--sh);border:1px solid var(--line)}
+.item .ic{flex:none;width:58px;height:58px;border-radius:14px;background:#fff1e0;display:grid;place-items:center;font-size:30px}
+.item .tx{flex:1;min-width:0}
+.item h3{font-size:16px}
+.item p{font-size:13px;color:var(--muted);line-height:1.35}
+.item .tag{display:inline-block;font-size:11px;background:#fdecc8;color:#8a5a00;padding:1px 7px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.item .pr{font-weight:800;margin-top:3px}
+.add{flex:none;background:var(--red);color:#fff;font-weight:700;padding:10px 12px;border-radius:12px;font-size:14px;transition:.15s}
+.add:active{transform:scale(.94)}
+.add.ok{background:var(--green)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+/* Cart */
+.cart{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--sh);border:1px solid var(--line);align-self:start}
+.cart h3{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#f4ebe0;font-weight:800;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:12px 0}
+.form{display:grid;gap:10px}
+.form label{font-size:13px;font-weight:600;color:var(--muted)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:600;text-align:center;background:#fff}
+.slot.on{border-color:var(--red);background:#fff1ee;color:var(--red2)}
+.pay{font-size:13px;background:#f3faf5;color:#17683a;padding:9px 12px;border-radius:10px}
+.submit{width:100%;background:var(--red);color:#fff;font-weight:800;padding:15px;border-radius:14px;font-size:16px}
+.submit:disabled{opacity:.45}
+.err{color:var(--red2);font-size:13px;min-height:1em}
+/* Confirmation + manager preview */
+#done{display:none;margin-top:22px;gap:16px}
+#done.show{display:grid}
+.okc{background:#f0faf3;border:1.5px solid #bfe6cc;border-radius:18px;padding:18px}
+.okc .num{font-size:26px;font-weight:900;color:var(--green)}
+.mgr{background:#0f1512;color:#e9f3ee;border-radius:20px;padding:18px}
+.mgr h4{font-size:15px;color:#9fe3bb;margin-bottom:10px}
+.notif{background:#1e2a24;border-radius:14px;padding:12px 14px;font-size:14px;white-space:pre-line;border-left:4px solid #25d366}
+.notif .hd{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-bottom:6px;white-space:normal}
+.mgr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mbtn{background:#25d366;color:#06240f;font-weight:800;padding:11px 14px;border-radius:12px;font-size:14px}
+.mbtn.done{background:#e9f3ee;color:#0f1512}
+.mgr small{display:block;margin-top:10px;opacity:.7;font-size:12px}
+/* Kitchen */
+#kitchen{background:#14100d;color:#f7ede2}
+#kitchen .sub{color:#bfae9c}
+.kstats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.ks{background:#231b16;border-radius:12px;padding:10px 14px;font-size:13px}
+.ks b{display:block;font-size:22px;color:var(--gold)}
+.kgrid{display:grid;gap:12px}
+.order{background:#231b16;border-radius:16px;padding:14px;border-top:4px solid #888;animation:pop .35s}
+.order.wait{border-color:var(--gold)}.order.prep{border-color:#ff7a45}.order.ready{border-color:#25d366}.order.picked{opacity:.5}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.order .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order .id{font-weight:900;font-size:18px}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#3a2e26}
+.order ul{list-style:none;margin:10px 0;font-size:15px}
+.order li{padding:2px 0}
+.order .meta{font-size:13px;color:#bfae9c}
+.order .rm{font-size:13px;background:#3a2e26;padding:6px 9px;border-radius:8px;margin-top:6px}
+.order .ob{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.order .ob button,.order .ob a{flex:1 1 auto;padding:10px;border-radius:10px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;background:#3a2e26}
+.order .ob .a1{background:var(--gold);color:#14100d}.order .ob .a2{background:#ff7a45;color:#14100d}.order .ob .a3{background:#25d366;color:#06240f}
+.kinfo{margin-top:16px;font-size:13px;background:#231b16;border-left:4px solid #25d366;padding:12px;border-radius:10px}
+.kempty{color:#bfae9c;padding:20px;text-align:center;border:1.5px dashed #3a2e26;border-radius:16px}
+.reset{font-size:12px;color:#bfae9c;text-decoration:underline;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px;margin-top:20px}
+.rc{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line);box-shadow:var(--sh)}
+.rc .big{font-size:30px;font-weight:900;color:var(--red)}
+.rc h3{font-size:17px;margin:4px 0}
+.rc p{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact{display:grid;gap:12px;margin-top:18px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none}
+.cc span{font-size:26px}
+.cc b{display:block}
+.cc small{color:var(--muted)}
+footer{background:#14100d;color:#bfae9c;font-size:13px;padding:26px 0;text-align:center}
+footer a{color:var(--gold)}
+/* Sticky mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px #0006;transform:translateY(0);transition:.2s}
+#bar.show{display:flex}
+/* Assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--red);color:#fff;height:56px;min-width:56px;border-radius:99px;padding:0 16px;font-weight:700;font-size:14px;box-shadow:0 10px 28px #d6361f77;display:flex;align-items:center;gap:6px}
+#botBtn .lb{display:none}
+#bot{position:fixed;right:12px;bottom:80px;z-index:61;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:20px;box-shadow:0 20px 60px #0005;overflow:hidden;display:none;flex-direction:column;max-height:70vh}
+#bot.show{display:flex}
+#bot .bh{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh small{display:block;opacity:.7;font-size:12px}
+#msgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m{padding:9px 12px;border-radius:14px;max-width:88%}
+.m.b{background:#f4ebe0;align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m a{color:var(--red2);font-weight:700}
+#faq{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+#faq button{border:1.5px solid var(--line);padding:7px 11px;border-radius:99px;font-size:13px;background:#fff}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-30px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:90;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){
+ .hero .wrap{grid-template-columns:1.1fr 1fr}
+ .layout{grid-template-columns:1fr 380px}
+ .cart{position:sticky;top:130px}
+ .items{grid-template-columns:1fr 1fr}
+ .kgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .roi,.contact{grid-template-columns:repeat(3,1fr)}
+ #done.show{grid-template-columns:1fr 1fr}
+ #bar{display:none!important}
+ #botBtn .lb{display:inline}
+ body{padding-bottom:0}
+}
+</style>
 </head>
 <body>
-  <div class="demo-banner">
-    Aperçu personnalisé réalisé pour <strong>Kebab World</strong> (Saint-Étienne) — Version démo prête à mettre en ligne
-  </div>
 
-  <div class="container">
-    <header>
-      <div class="brand">Kebab World <span>•</span> Saint-Étienne</div>
-      <a class="btn btn-primary" href="tel:+33987049724">Contacter sur WhatsApp</a>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div class="pill">Expertise locale &amp; proximité — Snacks, Pizzerias &amp; Fast-Food</div>
-        <h1>Un accompagnement fiable, clair et orienté résultat</h1>
-        <p>Contactez-nous directement pour obtenir des informations précises ou planifier votre demande.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="tel:+33987049724">Contacter sur WhatsApp</a>
-          <a class="btn btn-outline" href="#services">Voir nos prestations</a>
-        </div>
-
-        <div class="trust">
-          <div class="trust-item">📍 Basé à Saint-Étienne</div>
-          <div class="trust-item">⚡ Réponse rapide</div>
-          <div class="trust-item">📱 100% adapté mobile</div>
-          <div class="trust-item">✅ Contact direct sans intermédiaire</div>
-        </div>
-      </div>
-
-      <section id="services">
-        <h2>Nos engagements pour vous</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Écoute &amp; Conseil</h3>
-            <p>Une réponse claire et rapide adaptée à votre situation exacte.</p>
-          </div>
-          <div class="card">
-            <h3>Qualité de Service</h3>
-            <p>Un suivi sérieux du premier contact jusqu’à la réalisation finale.</p>
-          </div>
-          <div class="card">
-            <h3>Proximité Locale</h3>
-            <p>Disponible sur votre ville et les environs avec prise de contact directe.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <h2>Questions fréquentes</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Comment obtenir une réponse rapide ?</h3>
-            <p>Cliquez sur le bouton de contact direct ci-dessous pour échanger immédiatement.</p>
-          </div>
-          <div class="card">
-            <h3>Intervenez-vous dans les environs ?</h3>
-            <p>Oui, nous couvrons toute la zone locale et les communes voisines.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-box">
-          <h2>Contactez Kebab World</h2>
-          <p style="color: var(--muted); max-width: 560px; margin: 10px auto 0;">
-            Échangez directement avec nous pour toute question, prise de rendez-vous ou demande de tarif.
-          </p>
-          <div class="contact-info">
-            <span>📍 103 Place Petite Place 42520 Saint-Étienne</span>
-            <span>📞 +33 9 87 04 97 24</span>
-            <span>✉️ contact@kebabworld.fr</span>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="tel:+33987049724" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
-            <a class="btn btn-outline" href="tel:+33987049724">📞 Appeler maintenant</a>
-            <a class="btn btn-outline" href="mailto:contact@kebabworld.fr?subject=Demande%20d&#39;information%20-%20Kebab%20World">✉️ Envoyer un email</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 Kebab World — Snacks, Pizzerias &amp; Fast-Food à Saint-Étienne. Tous droits réservés.
-    </footer>
-  </div>
-
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(kebab-world-f568)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+<div id="promo" role="note">
+ <div class="pi">
+  <span>✨ Aperçu Click &amp; Collect personnalisé conçu pour <b>Kebab World</b> —</span>
+  <span class="pill">✅ 0 % commission UberEats/Deliveroo</span>
+  <span class="pill">📱 Vraie carte + panier mobile en 30 s</span>
+  <span class="pill">📟 Commandes en direct écran cuisine / WhatsApp</span>
+  <a class="cta" href="#carte">Tester la commande ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Kebab%20World%20-%20Aper%C3%A7u%20Click%20%26%20Collect">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
 </div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Kebab World">
+   <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="31" fill="#d6361f"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#f2a516" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <rect x="30.5" y="8" width="3" height="48" rx="1.5" fill="#f7e9d7"/>
+    <path d="M22 18h20l-3 7H25zM21 26h22l-2 8H23zM22 35h20l-3 8H25z" fill="#5a2a14"/>
+    <path d="M22 18h20l-1 2H23zM21 26h22l-1 2H22zM22 35h20l-1 2H23z" fill="#f2a516"/>
+    <circle cx="32" cy="49" r="3" fill="#f2a516"/>
+   </svg>
+   <div><strong>KEBAB <span style="color:var(--red)">WORLD</span></strong><small>Saint-Étienne · Click &amp; Collect</small></div>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 <span>Écran Cuisine</span> <span class="cnt" id="kc">0</span></button>
+ </div>
+</header>
+
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Commandez,<br>on prépare,<br><em>vous récupérez.</em></h1>
+   <p>Kebabs, tacos, assiettes et burgers préparés minute au <b>103 Place Petite Place, Saint-Étienne</b>. Commandez en 30 secondes, payez au comptoir, zéro attente.</p>
+   <div class="chips"><span class="chip">⏱ Prêt en 15-20 min</span><span class="chip">💳 Paiement au comptoir</span><span class="chip">🔥 Viande grillée minute</span></div>
+   <div class="btns"><a class="btn" href="#carte">🛒 Commander maintenant</a><a class="btn ghost" href="tel:+33987049724">📞 09 87 04 97 24</a></div>
+  </div>
+  <div class="hero-img">
+   <div class="fb"><svg width="160" height="160" viewBox="0 0 64 64"><rect x="30.5" y="4" width="3" height="56" rx="1.5" fill="#f7e9d7"/><path d="M18 12h28l-4 12H22zM17 25h30l-3 13H20zM19 39h26l-4 12H23z" fill="#8a3c18"/><path d="M18 12h28l-1 3H19zM17 25h30l-1 3H18zM19 39h26l-1 3H20z" fill="#f2a516"/></svg></div>
+   <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=70" alt="Kebab grillé" loading="eager" onerror="this.remove()">
+   <div class="badge">🔥 Commande directe · 0 % commission</div>
+  </div>
+ </div>
+</div>
+
+<section id="carte">
+ <div class="wrap">
+  <h2>La carte 🥙</h2>
+  <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez. Retrait au comptoir.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+   <div>
+    <div class="items" id="items"></div>
+    <p class="note">ℹ️ Carte et prix indicatifs pour la démo — remplacés par votre vraie carte à la mise en ligne. Allergènes sur demande au comptoir.</p>
+   </div>
+   <aside class="cart" id="cart">
+    <h3>🛍 Mon panier <span style="font-size:13px;color:var(--muted)" id="cn">0 article</span></h3>
+    <div id="lines"><p class="empty">Votre panier est vide — ajoutez un kebab 😋</p></div>
+    <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+    <form class="form" id="f" novalidate>
+     <label>Retrait</label>
+     <div class="slots">
+      <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+      <button type="button" class="slot" data-s="time">🕒 Horaire précis<br><small>choisir</small></button>
+     </div>
+     <select id="hour" style="display:none" aria-label="Heure de retrait"></select>
+     <label for="nm">Prénom / Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Karim">
+     <label for="ph">Téléphone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+     <label for="rq">Remarque (sauce, sans oignon…)</label><textarea id="rq" rows="2" placeholder="Ex : sauce blanche, sans oignon"></textarea>
+     <div class="pay">💳 Paiement sur place au comptoir (CB / espèces) — aucune carte demandée en ligne.</div>
+     <p class="err" id="err"></p>
+     <button class="submit" id="sb" disabled>Valider ma commande</button>
+    </form>
+   </aside>
+  </div>
+
+  <div id="done">
+   <div class="okc">
+    <div>✅ Commande envoyée !</div>
+    <div class="num" id="dNum">#CMD-101</div>
+    <p id="dTxt" style="font-size:14px;margin-top:6px"></p>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">Rendez-vous au 103 Place Petite Place, Saint-Étienne. Paiement au comptoir.</p>
+    <button class="btn" style="margin-top:12px;padding:11px 16px" onclick="go('kitchen')">📟 Voir l'écran Cuisine</button>
+   </div>
+   <div class="mgr">
+    <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+    <div class="notif"><div class="hd"><span>💬 WhatsApp · Kebab World Commandes</span><span id="nTime">maintenant</span></div><span id="nBody"></span></div>
+    <div class="notif" style="border-left-color:var(--gold);margin-top:8px"><div class="hd"><span>📧 Email · contact@kebabworld.fr</span><span>copie</span></div><span id="nMail"></span></div>
+    <div class="acts"><button class="mbtn" id="cfm">✅ Confirmer en 1 clic</button></div>
+    <small>Connectable à votre WhatsApp pro en 2 min · le client reçoit automatiquement « Votre commande est confirmée ».</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="kitchen">
+ <div class="wrap">
+  <h2>📟 Espace Cuisine — Commandes reçues</h2>
+  <p class="sub">Ce que voit votre équipe en direct sur la tablette au comptoir. Passez une commande plus haut : elle s'affiche ici instantanément.</p>
+  <div class="kstats">
+   <div class="ks"><b id="s1">0</b>En attente</div>
+   <div class="ks"><b id="s2">0</b>En préparation</div>
+   <div class="ks"><b id="s3">0</b>Prêtes</div>
+   <div class="ks"><b id="s4">0 €</b>CA du jour (0 % commission)</div>
+  </div>
+  <div class="kgrid" id="kg"></div>
+  <div class="kinfo">📲 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie. Connectable à votre WhatsApp pro en 2 min.</div>
+  <button class="reset" onclick="resetK()">Réinitialiser la démo</button>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Kebab World</h2>
+  <div class="roi">
+   <div class="rc"><div class="big">0 %</div><h3>de commission</h3><p>Sur une commande à 25 €, UberEats/Deliveroo prennent 6 à 7,50 €. Ici, 100 % reste dans votre caisse — sans abonnement à la commande.</p></div>
+   <div class="rc"><div class="big">−50 %</div><h3>d'appels pendant le rush</h3><p>Fini le téléphone qui sonne à 12h30 et 20h : la commande arrive écrite, claire, sans erreur de sauce ou d'oubli.</p></div>
+   <div class="rc"><div class="big">+15 %</div><h3>de panier moyen</h3><p>Boissons et desserts suggérés au panier, clients pressés du soir et du week-end captés même quand la ligne est occupée.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+   <a class="cc" href="tel:+33987049724"><span>📞</span><div><b>09 87 04 97 24</b><small>Appeler le restaurant</small></div></a>
+   <a class="cc" href="mailto:contact@kebabworld.fr"><span>✉️</span><div><b>contact@kebabworld.fr</b><small>Écrire un email</small></div></a>
+   <a class="cc" href="https://www.google.com/maps/search/?api=1&query=103+Place+Petite+Place+42520+Saint-%C3%89tienne" target="_blank" rel="noopener"><span>📍</span><div><b>103 Place Petite Place</b><small>42520 Saint-Étienne · Itinéraire</small></div></a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <p>© Kebab World · 103 Place Petite Place, 42520 Saint-Étienne · <a href="tel:+33987049724">09 87 04 97 24</a></p>
+ <p style="margin-top:6px">Aperçu de démonstration — <a href="mailto:yliesmess@gmail.com?subject=Kebab%20World">Me répondre pour l'activer →</a></p>
+</footer>
+
+<button id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="bq">🛍 0 article</span><span id="bt">Voir panier · 0,00 €</span></button>
+
+<button id="botBtn" onclick="toggleBot()" aria-label="Assistant 24/7">💬 <span class="lb">Assistant 24/7</span></button>
+<div id="bot" role="dialog" aria-label="Assistant">
+ <div class="bh"><div><b>💬 Assistant 24/7</b><small>Kebab World · répond instantanément</small></div><button onclick="toggleBot()" style="font-size:22px" aria-label="Fermer">×</button></div>
+ <div id="msgs"><div class="m b">Salam 👋 Je suis l'assistant de Kebab World. Une question avant de commander ?</div></div>
+ <div id="faq"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Kebabs",i:"🥙",n:"Kebab classique",d:"Pain maison, viande grillée, salade, tomate, oignon, sauce au choix",p:7.5,t:"Best"},
+ {c:"Kebabs",i:"🥙",n:"Menu Kebab",d:"Kebab + frites + boisson 33 cl",p:10,t:"Menu"},
+ {c:"Kebabs",i:"🌯",n:"Durum / Galette",d:"Galette roulée, viande, crudités, sauce",p:8},
+ {c:"Kebabs",i:"🥙",n:"Kebab double viande",d:"Pour les grosses faims",p:9.5},
+ {c:"Tacos",i:"🌮",n:"Tacos M (1 viande)",d:"Sauce fromagère maison, frites",p:7.5},
+ {c:"Tacos",i:"🌮",n:"Tacos L (2 viandes)",d:"Viandes au choix, sauce fromagère, frites",p:9.5,t:"Best"},
+ {c:"Tacos",i:"🌮",n:"Tacos XL (3 viandes)",d:"Le monstre de la maison",p:12},
+ {c:"Assiettes",i:"🍽️",n:"Assiette kebab",d:"Viande, frites, salade, sauce",p:12},
+ {c:"Assiettes",i:"🍗",n:"Assiette mixte",d:"Kebab + poulet, frites, crudités",p:13.5},
+ {c:"Burgers",i:"🍔",n:"Cheese burger",d:"Steak, cheddar, oignons, sauce",p:6.5},
+ {c:"Burgers",i:"🍔",n:"Menu Double cheese",d:"Burger + frites + boisson",p:10},
+ {c:"Sides & boissons",i:"🍟",n:"Frites maison",d:"Portion généreuse",p:3},
+ {c:"Sides & boissons",i:"🧀",n:"Nuggets x6",d:"Avec sauce",p:4.5},
+ {c:"Sides & boissons",i:"🥤",n:"Canette 33 cl",d:"Coca, Oasis, Ice Tea…",p:1.8},
+ {c:"Sides & boissons",i:"🍰",n:"Tiramisu maison",d:"Spéculoos ou Nutella",p:3.5}
+];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart={},cat="Tout",slot="asap",lastOrder=null;
+const LS='kw_orders_v1';
+let orders=[];try{orders=JSON.parse(localStorage.getItem(LS))||[]}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(orders))}catch(e){}};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+
+/* Menu */
+function renderCats(){
+ const cs=["Tout",...new Set(MENU.map(m=>m.c))];
+ $('cats').innerHTML=cs.map(c=>`<button class="cat${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+}
+function renderItems(){
+ $('items').innerHTML=MENU.map((m,i)=>(cat==="Tout"||m.c===cat)?`<div class="item"><div class="ic">${m.i}</div><div class="tx"><h3>${m.n}${m.t?`<span class="tag">${m.t}</span>`:''}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div><button class="add" data-i="${i}">+ Ajouter</button></div>`:'').join('');
+}
+$('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;renderCats();renderItems()};
+$('items').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const i=b.dataset.i;cart[i]=(cart[i]||0)+1;renderCart();b.textContent='✓ Ajouté';b.classList.add('ok');setTimeout(()=>{b.textContent='+ Ajouter';b.classList.remove('ok')},700);toast(MENU[i].n+' ajouté au panier')};
+
+/* Cart */
+function cartTotal(){return Object.entries(cart).reduce((s,[i,q])=>s+MENU[i].p*q,0)}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){
+ const ent=Object.entries(cart).filter(([,q])=>q>0);
+ $('lines').innerHTML=ent.length?ent.map(([i,q])=>`<div class="line"><span class="n">${MENU[i].n}<br><small style="color:var(--muted)">${eur(MENU[i].p*q)}</small></span><div class="qty"><button type="button" data-m="${i}" aria-label="Moins">−</button><b>${q}</b><button type="button" data-p="${i}" aria-label="Plus">+</button></div></div>`).join(''):'<p class="empty">Votre panier est vide — ajoutez un kebab 😋</p>';
+ const n=cartCount(),t=cartTotal();
+ $('tot').textContent=eur(t);$('cn').textContent=n+' article'+(n>1?'s':'');
+ $('sb').disabled=!n;$('sb').textContent=n?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+ $('bar').classList.toggle('show',n>0);$('bq').textContent='🛍 '+n+' article'+(n>1?'s':'');$('bt').textContent='Voir panier · '+eur(t);
+}
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)cart[b.dataset.p]++;if(b.dataset.m){cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m]}renderCart()};
+
+/* Slots */
+function fillHours(){
+ const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ let h='';for(let k=0;k<12;k++){const s=d.toTimeString().slice(0,5).replace(':','h');h+=`<option>${s}</option>`;d.setMinutes(d.getMinutes()+15)}
+ $('hour').innerHTML=h;
+}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;$('hour').style.display=slot==='time'?'block':'none'});
+function pickupLabel(){
+ if(slot==='time')return $('hour').value;
+ const d=new Date(Date.now()+18*60000);return 'Dès que possible (~'+d.toTimeString().slice(0,5).replace(':','h')+')';
+}
+
+/* Submit */
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const nm=$('nm').value.trim(),ph=$('ph').value.trim(),rq=$('rq').value.trim();
+ if(!cartCount())return;
+ if(nm.length<2){$('err').textContent='Indiquez votre prénom pour l\'appel au comptoir.';$('nm').focus();return}
+ if(ph.replace(/\D/g,'').length<10){$('err').textContent='Numéro de téléphone invalide (10 chiffres).';$('ph').focus();return}
+ $('err').textContent='';
+ const num=101+orders.length+(+localStorage.getItem('kw_off')||0);
+ const o={id:'#CMD-'+num,name:nm,phone:ph,note:rq,pickup:pickupLabel(),items:Object.entries(cart).map(([i,q])=>({n:MENU[i].n,q,p:MENU[i].p})),total:cartTotal(),status:'wait',at:Date.now(),cf:false};
+ orders.unshift(o);save();lastOrder=o;cart={};renderCart();$('f').reset();renderK();showDone(o);
+};
+function recap(o){return `🥙 NOUVELLE COMMANDE ${o.id}\n👤 ${o.name} · ${o.phone}\n${o.items.map(x=>`• ${x.q}× ${x.n}`).join('\n')}\n⏱ Retrait : ${o.pickup}\n💶 Total : ${eur(o.total)} (à payer au comptoir)${o.note?`\n📝 ${o.note}`:''}`}
+function showDone(o){
+ $('dNum').textContent=o.id;
+ $('dTxt').innerHTML=`Merci <b>${esc(o.name)}</b> ! Retrait : <b>${esc(o.pickup)}</b> · Total <b>${eur(o.total)}</b>`;
+ $('nBody').textContent=recap(o);
+ $('nMail').textContent=`Objet : Commande ${o.id} — ${eur(o.total)}\n${o.items.length} ligne(s) · retrait ${o.pickup}`;
+ $('nTime').textContent=new Date(o.at).toTimeString().slice(0,5);
+ const c=$('cfm');c.className='mbtn';c.textContent='✅ Confirmer en 1 clic';
+ $('done').classList.add('show');setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'start'}),60);
+ toast('Commande '+o.id+' reçue en cuisine 📟');
+}
+$('cfm').onclick=()=>{if(!lastOrder)return;setStatus(lastOrder.id,'prep');const c=$('cfm');c.className='mbtn done';c.textContent='✔ Confirmée — client prévenu (prête ~15 min)'};
+
+/* Kitchen */
+const ST={wait:'🟡 En attente',prep:'🟠 En préparation',ready:'🟢 Prête',picked:'✔ Retirée'};
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(!o)return;o.status=s;save();renderK();toast(id+' → '+ST[s])}
+function renderK(){
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('s1').textContent=c('wait');$('s2').textContent=c('prep');$('s3').textContent=c('ready');
+ $('s4').textContent=eur(orders.reduce((a,o)=>a+o.total,0));
+ $('kc').textContent=c('wait')+c('prep');
+ $('kg').innerHTML=orders.length?orders.map(o=>`<div class="order ${o.status}"><div class="top"><span class="id">${o.id}</span><span class="st">${ST[o.status]}</span></div>
+ <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+ <div class="meta">⏱ ${esc(o.pickup)} · 👤 ${esc(o.name)} · ${esc(o.phone)}<br>💶 ${eur(o.total)} — paiement comptoir · reçue à ${new Date(o.at).toTimeString().slice(0,5)}</div>
+ ${o.note?`<div class="rm">📝 ${esc(o.note)}</div>`:''}
+ <div class="ob">${o.status==='wait'?`<button class="a1" data-a="prep" data-id="${o.id}">✅ Accepter 15 min</button>`:''}${o.status==='prep'?`<button class="a2" data-a="ready" data-id="${o.id}">🔥 Prête</button>`:''}${o.status==='ready'?`<button data-a="picked" data-id="${o.id}">🤝 Retirée</button>`:''}
+ <a class="a3" href="https://wa.me/?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join(''):'<div class="kempty">Aucune commande pour l\'instant.<br>Passez une commande test dans la carte ci-dessus 👆</div>';
+}
+$('kg').onclick=e=>{const b=e.target.closest('button[data-a]');if(b)setStatus(b.dataset.id,b.dataset.a)};
+function resetK(){localStorage.setItem('kw_off',0);orders=[];save();renderK();$('done').classList.remove('show');toast('Démo réinitialisée')}
+window.addEventListener('storage',e=>{if(e.key===LS){try{orders=JSON.parse(e.newValue)||[]}catch(_){}renderK()}});
+
+/* Assistant */
+const FAQ=[
+ ['📍 Horaires & adresse','Nous sommes au <b>103 Place Petite Place, 42520 Saint-Étienne</b>. Pour les horaires du jour, appelez le <a href="tel:+33987049724">09 87 04 97 24</a> (horaires définitifs affichés ici à la mise en ligne).'],
+ ['🥙 Carte & allergènes','Kebabs, durums, tacos, assiettes, burgers, frites et desserts. Gluten, lait, sésame, moutarde : la liste des allergènes est disponible au comptoir. Précisez-les dans « Remarque » au moment de commander.'],
+ ['⏱ Délai de retrait','En « Dès que possible », votre commande est prête en <b>15-20 min</b>. Vous pouvez aussi choisir un horaire précis. Paiement au comptoir, CB ou espèces.'],
+ ['👨‍🍳 Parler au gérant','Appelez directement le <a href="tel:+33987049724">09 87 04 97 24</a> ou écrivez à <a href="mailto:contact@kebabworld.fr">contact@kebabworld.fr</a>.']
+];
+$('faq').innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join('');
+$('faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.q],m=$('msgs');
+ m.insertAdjacentHTML('beforeend',`<div class="m u">${f[0]}</div>`);m.scrollTop=m.scrollHeight;
+ setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${f[1]}</div>`);m.scrollTop=m.scrollHeight},450)};
+function toggleBot(){$('bot').classList.toggle('show')}
+
+fillHours();setInterval(fillHours,5*60000);renderCats();renderItems();renderCart();renderK();
+</script>
 <script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/kebab-world-f568';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
 </body>
 </html>
