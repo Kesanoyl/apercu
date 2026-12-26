@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasserie de l'Être — Réserver une table | Micro-brasserie bio Paris 19e</title>
+<meta name="description" content="Réservez votre table à la Brasserie de l'Être, micro-brasserie bio du 19e arrondissement de Paris. Réservation directe, 0 % commission.">
+<style>
+:root{--y:#feeb17;--b:#0056a7;--bd:#003a72;--ink:#14213d;--mut:#5b6476;--bg:#f7f8fb;--ok:#1f9d55;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--ink);color:#fff;font-size:.86rem;padding:9px 44px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--y)}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--y);color:var(--ink);padding:4px 10px;border-radius:20px;text-decoration:none;font-weight:700}
+#promo .rep{color:#cfe3ff;font-size:.8rem}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+/* Header */
+header{background:var(--b);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:1.05rem;letter-spacing:.3px}
+.brand small{display:block;font-size:.7rem;opacity:.8;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:12px 18px;text-decoration:none;font-size:.95rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.by{background:var(--y);color:var(--ink)}
+.bb{background:var(--b);color:#fff}
+.bw{background:#fff;color:var(--b);border:2px solid var(--b)}
+.bg{background:#25d366;color:#fff}
+/* Hero */
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:center;overflow:hidden;background:var(--bd)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:50px 18px}
+.tag{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1;margin:14px 0 10px;max-width:700px}
+.hero p{max-width:600px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:6px 12px;border-radius:20px;font-size:.85rem;border:1px solid rgba(255,255,255,.25)}
+section{padding:54px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:24px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(20,33,61,.08);padding:20px}
+/* Résa */
+.grid2{display:grid;gap:20px}
+@media(min-width:900px){.grid2{grid-template-columns:1.15fr .85fr}}
+label{font-weight:700;font-size:.9rem;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d6dbe6;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--b);border-color:var(--b)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:84px;padding:11px 8px;border-radius:10px;border:1.5px solid #d6dbe6;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--b);color:#fff;border-color:var(--b)}
+.slots button{flex:0 0 calc(25% - 6px);min-width:0}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:44px;height:44px;border-radius:50%;border:0;background:var(--y);font-size:1.3rem;font-weight:800;cursor:pointer}
+.cnt output{font-size:1.4rem;font-weight:800;min-width:40px;text-align:center}
+.row{display:grid;gap:10px}
+@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.err{color:#c0392b;font-size:.85rem;margin-top:10px;min-height:1em}
+.recap{background:#eef4fb;border-radius:12px;padding:12px;font-size:.9rem;margin-top:14px}
+/* Gérant */
+#gerant{display:none;margin-top:20px;border:2px dashed var(--b);border-radius:var(--r);padding:16px;background:#fff}
+#gerant h3{font-size:1.05rem;color:var(--b)}
+.phone{background:#e5ddd5;border-radius:14px;padding:12px;margin:12px 0}
+.wa{background:#fff;border-radius:10px;padding:12px;font-size:.9rem;box-shadow:0 1px 2px rgba(0,0,0,.15);position:relative}
+.wa .h{display:flex;align-items:center;gap:8px;font-weight:700;color:#075e54;margin-bottom:6px;font-size:.85rem}
+.wa .t{font-size:.7rem;color:#888;text-align:right}
+.mail{background:#fff;border:1px solid #e1e5ee;border-radius:10px;padding:10px;font-size:.85rem;margin-top:8px}
+.ok{background:#e7f7ee;color:var(--ok);font-weight:700;padding:10px;border-radius:10px;margin-top:10px;display:none}
+/* Panel */
+.panel{background:var(--ink);color:#fff}
+.panel .card{background:#1d2b4d;color:#fff;box-shadow:none;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:var(--y);font-size:.78rem;text-transform:uppercase}
+.st{padding:3px 8px;border-radius:20px;font-size:.75rem;font-weight:700}
+.st.w{background:#fff3c4;color:#7a5b00}.st.c{background:#c9f2da;color:#0c6b35}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#1d2b4d;border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:1.5rem;color:var(--y)}
+.kpi span{font-size:.75rem;opacity:.8}
+.sm{padding:7px 10px;font-size:.8rem;border-radius:8px}
+/* Univers */
+.g3{display:grid;gap:16px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}}
+.ph{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(20,33,61,.08)}
+.ph img{height:190px;width:100%;object-fit:cover;background:linear-gradient(135deg,var(--b),var(--bd))}
+.ph div{padding:14px}
+.ph h3{font-size:1.05rem;margin-bottom:4px}
+.ph p{font-size:.9rem;color:var(--mut)}
+.roi .card{border-top:5px solid var(--y)}
+.roi .ic{font-size:2rem}
+.roi h3{margin:6px 0}
+.contact{background:var(--b);color:#fff}
+.contact a.l{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none}
+footer{background:var(--bd);color:#cfe0f5;text-align:center;font-size:.8rem;padding:20px 18px 90px}
+/* Chat */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--b);color:#fff;border:3px solid var(--y);border-radius:30px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.9rem}
+#chat{position:fixed;right:16px;bottom:76px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat .hd{background:var(--b);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .hd button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+#msgs{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.88rem}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.bot{background:#eef4fb;align-self:flex-start}
+.m.me{background:var(--y);align-self:flex-end}
+.qs{padding:10px;border-top:1px solid #eee;display:flex;flex-wrap:wrap;gap:6px}
+.qs button{border:1.5px solid var(--b);background:#fff;color:var(--b);border-radius:20px;padding:6px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Brasserie de l'Être</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <br><a href="#reserver" class="pb">Tester la réservation ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20réservation%20Brasserie%20de%20l'Être">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-label="Logo Brasserie de l'Être">
+        <circle cx="24" cy="24" r="23" fill="#feeb17"/>
+        <path d="M24 6l-5 5h10z" fill="#0056a7"/>
+        <text x="24" y="35" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#0056a7">E</text>
+        <path d="M36 14c3 2 3 6 0 8" stroke="#0056a7" stroke-width="2" fill="none"/>
+      </svg>
+      <span><strong>Brasserie de l'Être</strong><small>Micro-brasserie bio · Paris 19e</small></span>
+    </a>
+    <a href="#reserver" class="btn by sm">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://brasseriedeletre.paris/wp-content/uploads/2022/10/houblons.jpg" alt="Houblons bio de la Brasserie de l'Être" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559526642-c3f001ea68ee?w=1600&q=70';this.addEventListener('error',()=>this.remove())">
+  <div class="wrap">
+    <span class="tag">Bio · Nature & Progrès · ESUS</span>
+    <h1>Votre table à la Brasserie de l'Être, réservée en 30 secondes.</h1>
+    <p>Bières artisanales et kombuchas 100 % bio, brassés dans le 19e depuis 2014. Réservez directement, sans plateforme, sans appel, à toute heure.</p>
+    <div class="chips"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>📲 Reçu instantanément en salle</span></div>
+    <a href="#reserver" class="btn by">🍺 Réserver une table</a>
+    <a href="https://wa.me/33662716600" class="btn bg" target="_blank" rel="noopener" style="margin-left:6px">💬 WhatsApp</a>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap grid2">
+    <div class="card">
+      <h2>Réserver une table</h2>
+      <p class="sub">Choisissez votre service et votre créneau — confirmation par l'équipe en salle.</p>
+      <form id="f" novalidate>
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+        <label>Service</label>
+        <div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+        <label>Créneau horaire</label>
+        <div class="seg slots" id="slots"></div>
+        <label>Nombre de couverts</label>
+        <div class="cnt"><button type="button" id="mn">−</button><output id="pax">2</output><button type="button" id="pl">+</button><span style="color:var(--mut);font-size:.85rem">personnes</span></div>
+        <label>Préférence</label>
+        <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Peu importe">🤝 Peu importe</button></div>
+        <div class="row">
+          <div><label for="nom">Nom</label><input id="nom" placeholder="Ex : Camille Martin" autocomplete="name"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel"></div>
+        </div>
+        <label for="note">Précision (allergie, anniversaire, poussette…)</label>
+        <textarea id="note" rows="2" placeholder="Facultatif"></textarea>
+        <div class="recap" id="recap"></div>
+        <div class="err" id="err"></div>
+        <button class="btn bb" style="width:100%;justify-content:center;margin-top:6px">Envoyer ma demande de réservation</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="color:var(--b)">Comment ça marche ?</h3>
+        <ol style="padding-left:20px;margin-top:10px;font-size:.93rem;display:grid;gap:8px">
+          <li>Le client choisit date, service, créneau, couverts et salle/terrasse.</li>
+          <li><b>Vous recevez la demande instantanément</b> sur WhatsApp (+ email), même en plein coup de feu.</li>
+          <li>Vous confirmez en 1 clic → le client est prévenu. Aucune commission, aucun abonnement plateforme.</li>
+        </ol>
+      </div>
+      <div id="gerant">
+        <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="phone">
+          <div class="wa">
+            <div class="h"><span style="background:#25d366;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center">✓</span>Nouvelle réservation — Site Brasserie de l'Être</div>
+            <div id="waTxt"></div>
+            <div class="t" id="waTime"></div>
+          </div>
+          <div class="mail">📧 <b>À :</b> contact@brasseriedeletre.paris<br><b>Objet :</b> <span id="mailSub"></span></div>
+        </div>
+        <button class="btn by" id="cfm" style="width:100%;justify-content:center">✅ Confirmer en 1 clic</button>
+        <div class="ok" id="okBox">✅ Réservation confirmée — le client reçoit son SMS/WhatsApp de confirmation automatiquement.</div>
+        <a id="waLink" class="btn bg sm" target="_blank" rel="noopener" style="margin-top:10px">Envoyer cette demande sur le WhatsApp de la brasserie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="salle">
+  <div class="wrap">
+    <h2>📟 Gestion réservations côté salle</h2>
+    <p class="sub" style="color:#b9c6e0">Le tableau que votre équipe consulte sur tablette ou téléphone. (Démo : données enregistrées sur cet appareil.)</p>
+    <div class="kpis"><div class="kpi"><b id="kT">0</b><span>demandes</span></div><div class="kpi"><b id="kW">0</b><span>à confirmer</span></div><div class="kpi"><b id="kP">0</b><span>couverts</span></div></div>
+    <div class="card">
+      <table><thead><tr><th>Date</th><th>Service</th><th>Couverts</th><th>Zone</th><th>Client</th><th>Statut</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+      <p id="empty" style="padding:14px;opacity:.75;font-size:.9rem">Aucune réservation pour l'instant — testez le formulaire ci-dessus 👆</p>
+    </div>
+    <button class="btn bw sm" style="margin-top:12px" onclick="if(confirm('Vider les réservations de démo ?')){R=[];save();draw()}">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>L'univers de la Brasserie</h2>
+    <p class="sub">Artisan bio et entreprise de l'économie sociale & solidaire, fondée en 2014 par Edward Jalat-Dehen.</p>
+    <div class="g3">
+      <div class="ph"><img src="https://brasseriedeletre.paris/wp-content/uploads/2023/12/Soif-du-Carrier_bio.jpg" alt="Bière Soif du Carrier bio" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&q=70';this.addEventListener('error',()=>this.style.visibility='hidden')"><div><h3>Bières & kombuchas bio</h3><p>Production 100 % agriculture biologique, labellisée Nature & Progrès. Kombuchas sans alcool.</p></div></div>
+      <div class="ph"><img src="https://brasseriedeletre.paris/wp-content/uploads/2022/10/creation.jpg" alt="Atelier découverte" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=800&q=70';this.addEventListener('error',()=>this.style.visibility='hidden')"><div><h3>Atelier découverte & team building</h3><p>Pédagogie et dégustation (~1h30) : styles, méthodes de production, reconnaissance des bières de qualité.</p></div></div>
+      <div class="ph"><img src="https://brasseriedeletre.paris/wp-content/uploads/2022/10/prestations-scaled.jpg" alt="Événementiel et tireuse" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=70';this.addEventListener('error',()=>this.style.visibility='hidden')"><div><h3>Tireuse, bière perso & formation</h3><p>Fûts 30L avec tireuse, bière personnalisée à votre image, formation brasseur professionnel.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi" style="background:#fffbe0">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour la Brasserie de l'Être</h2>
+    <p class="sub">Pas de théorie : du temps et des tables en plus, dès la première semaine.</p>
+    <div class="g3">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins d'appels en plein service</h3><p>Fini de décrocher entre deux tirages de pression : les réservations arrivent déjà complètes (date, créneau, couverts, zone).</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Ceux qui veulent réserver à 23h ou un dimanche le font tout de suite, au lieu d'aller ailleurs.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>0 % commission, 0 abonnement plateforme</h3><p>Chaque couvert réservé vous appartient, ainsi que le contact client (newsletter, avis Google 5★).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap grid2">
+    <div>
+      <h2>Nous trouver</h2>
+      <p style="opacity:.9;margin-bottom:10px">Brasserie de l'Être — micro-brasserie bio, Paris 19e</p>
+      <a class="l" href="https://www.openstreetmap.org/node/6087697663" target="_blank" rel="noopener">📍 Rue Duvergier, 75019 Paris</a>
+      <a class="l" href="https://wa.me/33662716600?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener">💬 WhatsApp : +33 6 62 71 66 00</a>
+      <a class="l" href="tel:+33662716600">📞 Appeler : 06 62 71 66 00</a>
+      <a class="l" href="mailto:contact@brasseriedeletre.paris">✉️ contact@brasseriedeletre.paris</a>
+      <a class="l" href="https://www.instagram.com/brasseriedeletre" target="_blank" rel="noopener">📸 Instagram @brasseriedeletre</a>
+      <a class="l" href="https://www.facebook.com/brasseriedeletre" target="_blank" rel="noopener">👍 Facebook</a>
+    </div>
+    <div class="card" style="color:var(--ink);align-self:start">
+      <h3>Prêt à l'activer sur votre site ?</h3>
+      <p style="color:var(--mut);margin:8px 0 14px;font-size:.93rem">Réservation directe + notifications WhatsApp + assistant 24/7, intégrés à brasseriedeletre.paris.</p>
+      <a href="#reserver" class="btn by" style="width:100%;justify-content:center">Re-tester la réservation</a>
+      <a href="mailto:yliesmess@gmail.com?subject=Brasserie%20de%20l'%C3%8Atre%20-%20activer%20la%20r%C3%A9servation" class="btn bb" style="width:100%;justify-content:center;margin-top:8px">Me répondre →</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Brasserie de l'Être · Micro-brasserie bio · Entreprise de l'ESS agréée ESUS · Paris 19e<br>Aperçu de démonstration — photos issues de brasseriedeletre.paris</footer>
+
+<button id="fab" aria-label="Ouvrir l'assistant">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="hd"><b>🍺 Assistant Brasserie de l'Être</b><button onclick="chat.style.display='none'" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m bot">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SL={Midi:["12:00","12:30","13:00","13:30"],Soir:["18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00"]};
+let st={svc:"Midi",slot:"",zone:"Salle",pax:2},R=JSON.parse(localStorage.getItem("bde_resa")||"[]"),last=null;
+const save=()=>localStorage.setItem("bde_resa",JSON.stringify(R));
+const d=$("#date"),t=new Date(),iso=x=>x.toISOString().slice(0,10);
+d.min=iso(t);d.value=iso(new Date(t.getTime()+864e5));
+function seg(id,key,cb){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");st[key]=b.dataset.v;cb&&cb();recap()})}
+function slots(){st.slot="";$("#slots").innerHTML=SL[st.svc].map(s=>`<button type="button" data-v="${s}">${s}</button>`).join("")}
+seg("#svc","svc",slots);seg("#slots","slot");seg("#zone","zone");slots();
+$("#mn").onclick=()=>{st.pax=Math.max(1,st.pax-1);$("#pax").value=st.pax;recap()};
+$("#pl").onclick=()=>{st.pax=Math.min(20,st.pax+1);$("#pax").value=st.pax;recap()};
+const fd=v=>new Date(v+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function recap(){$("#recap").innerHTML=`📋 <b>${d.value?fd(d.value):"Date ?"}</b> · ${st.svc} ${st.slot||"(créneau ?)"} · ${st.pax} pers. · ${st.zone}`}
+d.onchange=recap;recap();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#f").onsubmit=e=>{e.preventDefault();const nom=$("#nom").value.trim(),tel=$("#tel").value.trim(),note=$("#note").value.trim();
+  let er="";if(!d.value)er="Choisissez une date.";else if(!st.slot)er="Choisissez un créneau horaire.";else if(nom.length<2)er="Indiquez votre nom.";else if(tel.replace(/\D/g,"").length<9)er="Indiquez un téléphone valide.";
+  $("#err").textContent=er;if(er)return;
+  last={id:Date.now(),date:d.value,svc:st.svc,slot:st.slot,pax:st.pax,zone:st.zone,nom,tel,note,ok:false};R.unshift(last);save();draw();showG();};
+function showG(){const r=last,g=$("#gerant");g.style.display="block";
+  $("#waTxt").innerHTML=`🗓️ <b>${fd(r.date)}</b> — ${r.svc} <b>${r.slot}</b><br>👥 <b>${r.pax} couverts</b> · ${r.zone}<br>🙋 ${esc(r.nom)} · 📞 ${esc(r.tel)}${r.note?`<br>📝 ${esc(r.note)}`:""}`;
+  $("#waTime").textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" ✓✓";
+  $("#mailSub").textContent=`Réservation ${r.pax} pers. — ${fd(r.date)} ${r.slot}`;
+  $("#okBox").style.display="none";$("#cfm").style.display="flex";
+  const msg=`Bonjour, je souhaite réserver une table à la Brasserie de l'Être :\n${fd(r.date)} — ${r.svc} ${r.slot}\n${r.pax} personnes — ${r.zone}\nNom : ${r.nom} — Tél : ${r.tel}${r.note?"\nNote : "+r.note:""}`;
+  $("#waLink").href="https://wa.me/33662716600?text="+encodeURIComponent(msg);
+  g.scrollIntoView({behavior:"smooth",block:"center"})}
+$("#cfm").onclick=()=>{if(last)conf(last.id);$("#cfm").style.display="none";$("#okBox").style.display="block"};
+function conf(id){const r=R.find(x=>x.id==id);if(r){r.ok=true;save();draw();if(last&&last.id==id){$("#cfm").style.display="none";$("#okBox").style.display="block"}}}
+function draw(){$("#tb").innerHTML=R.map(r=>`<tr><td>${fd(r.date)}</td><td>${r.svc} ${r.slot}</td><td><b>${r.pax}</b></td><td>${r.zone}</td><td>${esc(r.nom)}<br><small style="opacity:.7">${esc(r.tel)}</small>${r.note?`<br><small style="opacity:.7">📝 ${esc(r.note)}</small>`:""}</td><td><span class="st ${r.ok?"c":"w"}">${r.ok?"Confirmée":"En attente"}</span></td><td>${r.ok?"":`<button class="btn by sm" onclick="conf(${r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join("");
+  $("#empty").style.display=R.length?"none":"block";$("#kT").textContent=R.length;$("#kW").textContent=R.filter(r=>!r.ok).length;$("#kP").textContent=R.reduce((a,r)=>a+r.pax,0)}
+draw();
+/* Assistant */
+const chat=$("#chat"),FAQ=[
+ ["📍 Horaires & adresse","Nous sommes Rue Duvergier, 75019 Paris. Les créneaux disponibles midi et soir s'affichent directement dans le module de réservation — pour un horaire précis, écrivez-nous sur WhatsApp au 06 62 71 66 00."],
+ ["🍺 Carte & allergies","Toutes nos bières et kombuchas sont 100 % bio (Nature & Progrès), avec des kombuchas sans alcool. Une allergie ? Précisez-la dans le champ « Précision » de la réservation, l'équipe vous répondra."],
+ ["🗓️ Réserver une table","Avec plaisir ! Je vous emmène au formulaire : date, service, créneau, couverts et salle/terrasse — 30 secondes. 👇","res"],
+ ["👤 Parler au gérant","Bien sûr : <a href='https://wa.me/33662716600' target='_blank' rel='noopener'>💬 WhatsApp</a> · <a href='tel:+33662716600'>📞 06 62 71 66 00</a> · <a href='mailto:contact@brasseriedeletre.paris'>✉️ Email</a>"]];
+$("#qs").innerHTML=FAQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("#fab").onclick=()=>{chat.style.display=chat.style.display==="block"?"none":"block"};
+$("#qs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const q=FAQ[b.dataset.i],m=$("#msgs");
+  m.insertAdjacentHTML("beforeend",`<div class="m me">${q[0]}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m bot">${q[1]}</div>`);m.scrollTop=m.scrollHeight;
+   if(q[2])setTimeout(()=>{chat.style.display="none";$("#reserver").scrollIntoView({behavior:"smooth"})},900)},400);m.scrollTop=m.scrollHeight};
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-de-l-etre-50a9';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
