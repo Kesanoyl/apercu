@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kebab 1er Mai — Click & Collect à Dijon</title>
+<meta name="description" content="Kebab 1er Mai, Avenue Jean Jaurès à Dijon : commandez en ligne et retirez au comptoir en 15-20 min. Paiement sur place.">
+<meta name="theme-color" content="#1a1310">
+<style>
+:root{--bg:#140f0c;--card:#211915;--card2:#2a201b;--line:#3a2d25;--txt:#f6eee6;--mut:#b8a79a;--acc:#ff6a1a;--acc2:#ffb020;--ok:#25c26e;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#2b1a10,#3a210f);border-bottom:1px solid #5a3519;font-size:13px;color:#ffd9bd;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 40px 9px 16px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chip{background:#ffffff14;border-radius:20px;padding:2px 9px}
+#promo .go{background:var(--acc);color:#fff;border-radius:20px;padding:4px 12px;font-weight:600;font-size:12.5px}
+#promo .rep{color:#ffb98a;font-size:12.5px}
+#promo .x{position:absolute;right:8px;top:7px;background:none;color:#ffd9bd;font-size:20px;width:28px;height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:30;background:#140f0ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:11.5px}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .cnt{background:var(--acc);color:#fff;border-radius:10px;min-width:20px;padding:0 6px;font-size:12px;text-align:center}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:42px 0 34px;background:radial-gradient(900px 400px at 85% 0%,#ff6a1a33,transparent),radial-gradient(600px 300px at 0% 100%,#ffb02022,transparent)}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,7.5vw,52px);line-height:1.05;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mut);margin:14px 0 20px;font-size:16px;max-width:520px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.badges span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--acc),#ff8a2a);color:#fff;box-shadow:0 10px 30px #ff6a1a44}
+.btn.s{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.btn.w{background:var(--wa);color:#05210f}
+.heroimg{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#3a2415,#1f1510);position:relative;border:1px solid var(--line)}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px}
+.heroimg .tag{position:absolute;left:12px;bottom:12px;background:#000a;backdrop-filter:blur(6px);padding:8px 12px;border-radius:12px;font-size:13px}
+/* Sections */
+section{padding:34px 0}
+h2{font-size:clamp(24px,5.5vw,34px);letter-spacing:-.3px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:14.5px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:30px;padding:9px 16px;white-space:nowrap;font-weight:600;font-size:14px}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.layout{display:grid;gap:20px}
+.items{display:grid;gap:12px}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.item .em{width:62px;height:62px;flex:none;border-radius:14px;background:linear-gradient(135deg,#3b2618,#2a1b12);display:flex;align-items:center;justify-content:center;font-size:32px}
+.item .in{flex:1;min-width:0}
+.item h3{font-size:15.5px}
+.item p{color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.item .pr{color:var(--acc2);font-weight:800;margin-top:4px}
+.add{background:var(--acc);color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:18px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* Cart */
+.cart{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;align-self:start}
+.cart h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cl{display:grid;gap:8px;margin-bottom:12px;max-height:260px;overflow:auto}
+.cl .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:8px 0 14px}
+.tot b{color:var(--acc2)}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font-size:13.5px;text-align:left}
+.slot.on{border-color:var(--acc);background:#ff6a1a1c}
+.slot b{display:block;font-size:14px}
+#timeBox{display:none;margin-top:8px}
+.pay{display:flex;gap:8px;align-items:center;background:#25c26e14;border:1px solid #25c26e44;border-radius:12px;padding:10px;font-size:13px;margin-top:12px}
+.submit{width:100%;margin-top:14px}
+.err{color:#ff7b6b;font-size:13px;margin-top:8px;min-height:18px}
+/* Mobile bar */
+#mbar{position:fixed;left:12px;right:84px;bottom:14px;z-index:40;display:none;background:linear-gradient(135deg,var(--acc),#ff8a2a);color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;justify-content:space-between;box-shadow:0 12px 30px #0008}
+/* Manager preview */
+#mgr{display:none;margin-top:16px;background:#0f1a14;border:1px solid #25d36655;border-radius:18px;padding:14px;animation:fi .4s}
+#mgr .hd{font-weight:800;margin-bottom:10px;font-size:15px}
+.wa{background:#0b141a;border-radius:14px;padding:12px;border:1px solid #1f2c33}
+.wa .top{display:flex;align-items:center;gap:8px;font-size:13px;color:#9fb3bd;margin-bottom:8px}
+.wa .top i{width:26px;height:26px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.bub{background:#005c4b;color:#e9fff7;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line}
+.bub .t{display:block;text-align:right;font-size:11px;opacity:.7;margin-top:4px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mrow .btn{padding:11px 14px;font-size:14px;flex:1}
+.confirmed{background:var(--ok)!important;color:#fff!important}
+/* Kitchen */
+#kitchen{background:#0d0a08;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:13px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25}}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.kstats b{display:block;font-size:22px}
+.kstats small{color:var(--mut);font-size:12px}
+.kgrid{display:grid;gap:12px}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc2);border-radius:16px;padding:14px;animation:fi .35s}
+.ord.prep{border-left-color:var(--acc)}
+.ord.ready{border-left-color:var(--ok);opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ord .num{font-weight:900;font-size:17px}
+.st{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;background:#ffb02022;color:var(--acc2)}
+.prep .st{background:#ff6a1a22;color:var(--acc)}
+.ready .st{background:#25c26e22;color:var(--ok)}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord .meta{color:var(--mut);font-size:13px}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:96px;border-radius:10px;padding:9px 8px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.ord .acts .a1{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ord .acts .a2{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prodnote{background:#ffffff08;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:13.5px;color:var(--mut);margin-top:14px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.roi .ic{font-size:28px}
+.roi h3{margin:6px 0 4px;font-size:17px}
+.roi p{color:var(--mut);font-size:14px}
+/* Contact */
+.contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px}
+.contact .li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:26px 16px}
+/* Assistant */
+#asstBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;color:#1a1310;border-radius:30px;padding:0 14px;height:54px;font-weight:800;font-size:14px;box-shadow:0 10px 30px #0009;display:flex;align-items:center;gap:6px}
+#asst{position:fixed;right:12px;bottom:78px;z-index:51;width:min(340px,calc(100vw - 24px));background:#1c1512;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px #000b;display:none;overflow:hidden;animation:fi .25s}
+#asst .ah{background:linear-gradient(135deg,var(--acc),#ff8a2a);padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#asst .ah button{background:none;color:#fff;font-size:20px}
+#asst .ab{padding:12px;max-height:50vh;overflow:auto;display:grid;gap:8px}
+.msg{font-size:13.5px;padding:9px 11px;border-radius:12px;max-width:90%}
+.msg.bot{background:var(--card2)}
+.msg.me{background:var(--acc);color:#fff;justify-self:end}
+.faq{display:grid;gap:6px;padding:0 12px 12px}
+.faq button{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px;text-align:left;font-size:13px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);background:var(--ok);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;transition:transform .35s;font-size:14px;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+@media(min-width:860px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr}
+ .layout{grid-template-columns:1fr 370px}
+ .cart{position:sticky;top:120px}
+ .items{grid-template-columns:1fr 1fr}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .kgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .contact{grid-template-columns:1fr 1fr}
+ #mbar{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+ <span>✨ <b>Aperçu personnalisé conçu pour Kebab 1er Mai</b></span>
+ <span class="chips"><span class="chip">0 % commission UberEats/Deliveroo</span><span class="chip">Carte + panier mobile en 30 s</span><span class="chip">Commandes en direct cuisine / WhatsApp</span></span>
+ <a href="#carte" class="go">Tester la commande ↓</a>
+ <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Kebab%201er%20Mai" class="rep">Me répondre →</a>
+ <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+ <a href="#" class="brand" aria-label="Kebab 1er Mai">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+   <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/>
+   <line x1="32" y1="8" x2="32" y2="56" stroke="#1a1310" stroke-width="3" stroke-linecap="round"/>
+   <path d="M20 16h24l-3 8H23zM18 26h28l-3 9H21zM20 37h24l-3 8H23z" fill="#1a1310" opacity=".9"/>
+   <circle cx="32" cy="52" r="3" fill="#1a1310"/>
+   <text x="49" y="56" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#fff">1</text>
+  </svg>
+  <span><strong>KEBAB 1ER MAI</strong><small>Dijon · Avenue Jean Jaurès</small></span>
+ </a>
+ <button class="kbtn" onclick="goKitchen()">📟 <span class="hide-s">Cuisine</span> <span class="cnt" id="kc">0</span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Ton kebab,<br><span>commandé en 30 s,</span><br>prêt en 15 min.</h1>
+  <p class="lead">Commande en ligne chez Kebab 1er Mai, passe au comptoir Avenue Jean Jaurès à Dijon, c’est chaud et prêt. Pas d’attente, pas de frais d’appli, paiement sur place.</p>
+  <div class="badges"><span>⚡ Retrait 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 Dijon</span></div>
+  <div class="cta">
+   <a href="#carte" class="btn p">🥙 Commander à emporter</a>
+   <a href="https://wa.me/33611498817?text=Bonjour%20Kebab%201er%20Mai%2C%20je%20voudrais%20commander%20%3A%20" class="btn w" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+ <div class="heroimg">
+  <div class="fb">🥙</div>
+  <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1000&q=75" alt="Kebab grec frites" loading="eager" onerror="this.remove()">
+  <div class="tag">🔥 Viande grillée à la broche · Frites maison</div>
+ </div>
+</div></section>
+
+<section id="carte"><div class="wrap">
+ <h2>La carte · Click & Collect</h2>
+ <p class="sub">Ajoute tes produits, choisis ton heure de retrait, c’est envoyé direct en cuisine.</p>
+ <div class="cats" id="cats"></div>
+ <div class="layout">
+  <div>
+   <div class="items" id="items"></div>
+   <p class="note">Carte d’exemple pour la démo : noms, prix et allergènes se remplacent par votre vraie carte en quelques minutes.</p>
+  </div>
+  <aside class="cart" id="cart">
+   <h3>🛍️ Ta commande <small id="cn" style="color:var(--mut);font-size:13px">0 article</small></h3>
+   <div class="cl" id="cl"><div class="empty">Ton panier est vide.<br>Ajoute un kebab 😋</div></div>
+   <div class="tot"><span>Total</span><b id="tot">0,00 €</b></div>
+   <form id="f" novalidate>
+    <label>Retrait</label>
+    <div class="slots">
+     <button type="button" class="slot on" data-s="asap"><b>⚡ Dès que possible</b>15-20 min</button>
+     <button type="button" class="slot" data-s="time"><b>🕒 Heure précise</b>Je choisis</button>
+    </div>
+    <div id="timeBox"><input type="time" id="t" step="900"></div>
+    <label for="n">Prénom / Nom</label>
+    <input id="n" autocomplete="name" placeholder="Ex : Karim">
+    <label for="p">Téléphone</label>
+    <input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+    <label for="r">Remarque (sauce, sans oignons…)</label>
+    <textarea id="r" rows="2" placeholder="Sauce blanche + harissa, sans oignons"></textarea>
+    <div class="pay">💶 <span><b>Paiement au comptoir</b> au retrait (CB ou espèces). Aucune commission prélevée.</span></div>
+    <div class="err" id="err"></div>
+    <button class="btn p submit" type="submit">Valider ma commande · <span id="tot2">0,00 €</span></button>
+   </form>
+   <div id="mgr"></div>
+  </aside>
+ </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+ <div class="khead">
+  <div><h2>📟 Écran Cuisine · Commandes reçues</h2><span class="live">En direct</span></div>
+  <button class="kbtn" onclick="clearOrders()">🗑️ Vider la démo</button>
+ </div>
+ <div class="kstats">
+  <div><b id="s1">0</b><small>En attente</small></div>
+  <div><b id="s2">0</b><small>En préparation</small></div>
+  <div><b id="s3">0</b><small>Prêtes</small></div>
+ </div>
+ <div class="kgrid" id="kg"></div>
+ <div class="prodnote">📲 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b> avec une sonnerie. Vous acceptez en 1 clic, le client est prévenu quand c’est prêt.</div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Ce que ça change concrètement pour Kebab 1er Mai</h2>
+ <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+ <div class="roi">
+  <div><span class="ic">💸</span><h3>0 % de commission</h3><p>Pas les 25-30 % prélevés par UberEats/Deliveroo : sur un menu à 11 €, c’est environ 3 € qui restent dans votre caisse. Zéro abonnement imposé.</p></div>
+  <div><span class="ic">📵</span><h3>Moins d’appels pendant le rush</h3><p>Les commandes arrivent écrites, claires, avec la sauce et l’heure de retrait. Plus de téléphone qui sonne en pleine broche, moins d’erreurs.</p></div>
+  <div><span class="ic">📈</span><h3>Panier moyen en hausse</h3><p>Le client voit boissons, desserts et suppléments en un coup d’œil : il ajoute plus facilement. Et vous captez les commandes du soir et du week-end.</p></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Nous trouver</h2>
+ <div class="contact">
+  <div style="display:grid;gap:12px">
+   <div class="li">📍 <span><b>Kebab 1er Mai</b><br>Avenue Jean Jaurès, 21000 Dijon</span></div>
+   <div class="li">📞 <a href="tel:+33611498817">06 11 49 88 17</a></div>
+   <div class="li">🕒 <span>Horaires : à renseigner par le gérant</span></div>
+  </div>
+  <div class="cta">
+   <a class="btn w" href="https://wa.me/33611498817?text=Bonjour%20Kebab%201er%20Mai%20%21" target="_blank" rel="noopener">💬 WhatsApp</a>
+   <a class="btn s" href="tel:+33611498817">📞 Appeler</a>
+   <a class="btn s" href="https://www.google.com/maps/search/?api=1&query=Kebab+1er+Mai+Avenue+Jean+Jaur%C3%A8s+21000+Dijon" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+  </div>
+ </div>
+</div></section>
+
+<footer>© Kebab 1er Mai · Dijon — Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Une question sur ce site ? Me répondre</a></footer>
+
+<div id="mbar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="mb1">0 article</span><span>Voir le panier · <span id="mb2">0,00 €</span></span></div>
+
+<button id="asstBtn" onclick="toggleA()">💬 Assistant 24/7</button>
+<div id="asst" role="dialog" aria-label="Assistant">
+ <div class="ah"><span>💬 Assistant Kebab 1er Mai</span><button onclick="toggleA()" aria-label="Fermer">×</button></div>
+ <div class="ab" id="ab"><div class="msg bot">Salut 👋 Je réponds 24/7. Une question ?</div></div>
+ <div class="faq">
+  <button data-q="0">📍 Horaires & adresse ?</button>
+  <button data-q="1">🥙 Carte & allergènes ?</button>
+  <button data-q="2">⏱️ Délai de retrait ?</button>
+  <button data-q="3">👤 Parler au gérant</button>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33611498817';
+const MENU=[
+ {c:'Kebabs',e:'🥙',n:'Kebab pain maison',d:'Viande grillée à la broche, salade, tomate, oignons, sauce au choix',p:6.5},
+ {c:'Kebabs',e:'🌯',n:'Galette kebab',d:'Galette roulée, viande, crudités, sauce au choix',p:7},
+ {c:'Kebabs',e:'🍽️',n:'Assiette kebab',d:'Viande, frites, salade, sauce, pain à part',p:11},
+ {c:'Kebabs',e:'🍗',n:'Kebab poulet',d:'Émincé de poulet mariné, crudités, sauce blanche',p:6.5},
+ {c:'Menus',e:'🔥',n:'Menu Kebab',d:'Kebab pain + frites + boisson 33 cl',p:9.5},
+ {c:'Menus',e:'⭐',n:'Menu Galette',d:'Galette kebab + frites + boisson 33 cl',p:10},
+ {c:'Menus',e:'🧒',n:'Menu Enfant',d:'Petit kebab ou nuggets + frites + Capri-Sun',p:6.5},
+ {c:'Tacos & Burgers',e:'🌮',n:'Tacos 1 viande',d:'Sauce fromagère, frites, viande au choix',p:7.5},
+ {c:'Tacos & Burgers',e:'🌮',n:'Tacos 2 viandes',d:'Sauce fromagère, frites, 2 viandes au choix',p:9},
+ {c:'Tacos & Burgers',e:'🍔',n:'Cheese burger',d:'Steak, cheddar, salade, tomate, oignons',p:5.5},
+ {c:'Accompagnements',e:'🍟',n:'Frites portion',d:'Frites dorées, sel',p:3},
+ {c:'Accompagnements',e:'🧀',n:'Supplément fromage',d:'Cheddar ou raclette',p:1},
+ {c:'Accompagnements',e:'🥗',n:'Salade composée',d:'Salade, tomate, oignons, maïs',p:4},
+ {c:'Boissons & Desserts',e:'🥤',n:'Canette 33 cl',d:'Coca, Fanta, Oasis, Ice Tea…',p:1.8},
+ {c:'Boissons & Desserts',e:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5},
+ {c:'Boissons & Desserts',e:'🍯',n:'Baklava (x2)',d:'Pâtisserie feuilletée miel & pistache',p:3}
+];
+const CATS=[...new Set(MENU.map(m=>m.c))];
+let cat=CATS[0],cart={},slot='asap';
+let orders=JSON.parse(localStorage.getItem('k1m_orders')||'[]');
+let seq=+localStorage.getItem('k1m_seq')||100;
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderCats(){
+ $('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderCats();renderItems();};
+function renderItems(){
+ $('items').innerHTML=MENU.map((m,i)=>m.c!==cat?'':`<div class="item"><div class="em">${m.e}</div><div class="in"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>${cart[i]?`<div class="qty"><button data-m="${i}">−</button><span>${cart[i]}</span><button data-a="${i}">+</button></div>`:`<button class="add" data-a="${i}">+ Ajouter</button>`}</div>`).join('');
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');
+ if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;update();if(navigator.vibrate)navigator.vibrate(15);}
+ if(m){const k=m.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];update();}
+});
+function totals(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*MENU[k].p;}return{n,t};}
+function update(){
+ renderItems();
+ const {n,t}=totals(),keys=Object.keys(cart);
+ $('cl').innerHTML=keys.length?keys.map(k=>`<div class="row"><span>${MENU[k].e} ${MENU[k].n}<br><small style="color:var(--mut)">${eur(MENU[k].p*cart[k])}</small></span><div class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-a="${k}">+</button></div></div>`).join(''):'<div class="empty">Ton panier est vide.<br>Ajoute un kebab 😋</div>';
+ const lbl=n+' article'+(n>1?'s':'');
+ $('cn').textContent=lbl;$('tot').textContent=$('tot2').textContent=eur(t);
+ $('mb1').textContent='🛍️ '+lbl;$('mb2').textContent=eur(t);
+ $('mbar').style.display=n&&innerWidth<860?'flex':'none';
+}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;
+ $('timeBox').style.display=slot==='time'?'block':'none';
+ if(slot==='time'&&!$('t').value){const d=new Date(Date.now()+40*60000);d.setMinutes(Math.ceil(d.getMinutes()/15)*15);$('t').value=d.toTimeString().slice(0,5);}
+});
+function hm(d){return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const {n,t}=totals(),name=$('n').value.trim(),tel=$('p').value.trim(),err=$('err');
+ if(!n)return err.textContent='Ajoute au moins un produit à ton panier.';
+ if(name.length<2)return err.textContent='Indique ton prénom pour le retrait.';
+ if(tel.replace(/\D/g,'').length<10)return err.textContent='Indique un numéro de téléphone valide.';
+ if(slot==='time'&&!$('t').value)return err.textContent='Choisis une heure de retrait.';
+ err.textContent='';
+ seq++;localStorage.setItem('k1m_seq',seq);
+ const now=new Date();
+ const o={id:'CMD-'+seq,name,tel,note:$('r').value.trim(),items:Object.keys(cart).map(k=>({n:MENU[k].n,q:cart[k],p:MENU[k].p})),total:t,
+  pick:slot==='asap'?'Dès que possible ('+hm(new Date(now.getTime()+15*60000))+'-'+hm(new Date(now.getTime()+20*60000))+')':'À '+$('t').value,
+  at:hm(now),status:'wait'};
+ orders.unshift(o);save();renderKitchen();showMgr(o);
+ toast('✅ Commande #'+o.id+' envoyée en cuisine !');
+ cart={};update();$('r').value='';
+};
+function recap(o){
+ return `🥙 NOUVELLE COMMANDE #${o.id}\n👤 ${o.name} · ${o.tel}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (paiement au comptoir)\n🕒 Retrait : ${o.pick}${o.note?'\n📝 '+o.note:''}`;
+}
+function showMgr(o){
+ const box=$('mgr');box.style.display='block';
+ box.innerHTML=`<div class="hd">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa"><div class="top"><i>✓</i><b style="color:#e9edef">Kebab 1er Mai · Commandes</b><span style="margin-left:auto">${o.at}</span></div>
+ <div class="bub">${esc(recap(o))}<span class="t">${o.at} ✓✓</span></div></div>
+ <div class="mrow"><button class="btn p" id="cf">✅ Confirmer en 1 clic</button>
+ <a class="btn w" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Tester sur WhatsApp</a></div>
+ <p class="note">Le client reçoit aussi sa confirmation avec son n° #${o.id}. Également visible sur l’écran cuisine ↓</p>`;
+ $('cf').onclick=()=>{setStatus(o.id,'prep');$('cf').textContent='✅ Confirmée · prête dans 15 min';$('cf').classList.add('confirmed');$('cf').disabled=true;};
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function save(){localStorage.setItem('k1m_orders',JSON.stringify(orders.slice(0,40)));}
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(!o)return;o.status=s;save();renderKitchen();toast(s==='prep'?'👨‍🍳 #'+id+' acceptée · prête dans 15 min':'🔥 #'+id+' prête ! Client prévenu');}
+function renderKitchen(){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.status]++);
+ $('s1').textContent=c.wait;$('s2').textContent=c.prep;$('s3').textContent=c.ready;
+ $('kc').textContent=c.wait+c.prep;
+ const L={wait:'⏳ En attente',prep:'👨‍🍳 En préparation',ready:'✅ Prête'};
+ $('kg').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}"><div class="oh"><span class="num">#${o.id}</span><span class="st">${L[o.status]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · reçue à ${o.at}</div>
+ <ul>${o.items.map(i=>`<li>• <b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+ ${o.note?`<div class="meta">📝 ${esc(o.note)}</div>`:''}
+ <div class="meta">🕒 ${esc(o.pick)} · 💶 <b style="color:var(--acc2)">${eur(o.total)}</b> au comptoir</div>
+ <div class="acts">${o.status==='wait'?`<button class="a1" onclick="setStatus('${o.id}','prep')">✅ Accepter 15 min</button>`:''}${o.status!=='ready'?`<button class="a2" onclick="setStatus('${o.id}','ready')">🔥 Prête</button>`:''}<a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join('')
+ :'<div class="empty" style="grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:26px">Aucune commande pour l’instant.<br>Passez une commande test dans la carte ci-dessus : elle apparaît ici instantanément.</div>';
+}
+function clearOrders(){if(confirm('Vider les commandes de démonstration ?')){orders=[];save();renderKitchen();}}
+function goKitchen(){$('kitchen').scrollIntoView({behavior:'smooth'});}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
+window.addEventListener('storage',e=>{if(e.key==='k1m_orders'){orders=JSON.parse(e.newValue||'[]');renderKitchen();}});
+window.addEventListener('resize',update);
+
+const FAQ=[
+ ['Horaires & adresse ?','📍 Kebab 1er Mai, Avenue Jean Jaurès, 21000 Dijon. Pour les horaires du jour, un message WhatsApp au <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">06 11 49 88 17</a> suffit 👍'],
+ ['Carte & allergènes ?','🥙 Toute la carte est en ligne juste au-dessus (kebabs, tacos, menus, boissons). Pour une allergie (gluten, lait, sésame…), précise-le dans « Remarque », la cuisine adapte ou te rappelle.'],
+ ['Délai de retrait ?','⏱️ En « Dès que possible », ta commande est prête en 15-20 min. Tu peux aussi choisir une heure précise. Paiement au comptoir au retrait.'],
+ ['Parler au gérant','👤 Bien sûr : <a href="https://wa.me/'+WA+'?text=Bonjour%2C%20j%27ai%20une%20question" target="_blank" rel="noopener">écrire sur WhatsApp</a> ou <a href="tel:+33611498817">appeler le 06 11 49 88 17</a>.']
+];
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{
+ const [q,a]=FAQ[b.dataset.q],ab=$('ab');
+ ab.insertAdjacentHTML('beforeend',`<div class="msg me">${q}</div>`);
+ setTimeout(()=>{ab.insertAdjacentHTML('beforeend',`<div class="msg bot">${a}</div>`);ab.scrollTop=ab.scrollHeight;},350);
+ ab.scrollTop=ab.scrollHeight;
+});
+function toggleA(){const a=$('asst');a.style.display=a.style.display==='block'?'none':'block';}
+
+renderCats();update();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/kebab-1er-mai-5d20';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
