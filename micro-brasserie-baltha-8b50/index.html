@@ -1,223 +1,376 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Micro-brasserie Balthazar — Restaurants &amp; Traiteurs à Paris</title>
-  <style>
-    :root {
-      --accent: #ef4444;
-      --accent-dark: #dc2626;
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .demo-banner {
-      background: #1e293b;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header {
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 30px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .trust {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin: 42px 0;
-    }
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      font-size: 14px;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-    section { padding: 54px 0; }
-    h2 { font-size: 28px; margin-bottom: 26px; text-align: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-    .card h3 { font-size: 19px; margin-bottom: 10px; color: #ffffff; }
-    .card p { color: var(--muted); font-size: 15px; }
-    .contact-box {
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin: 22px 0 28px;
-      color: #e2e8f0;
-      font-size: 15px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-brasserie Balthazar — Bières artisanales & table · Paris 20e</title>
+<meta name="description" content="Micro-brasserie Balthazar, 90 Boulevard de Ménilmontant, Paris 20e. Réservez votre table en direct, sans commission.">
+<style>
+:root{--bg:#14110d;--card:#1e1913;--line:#3a3024;--amber:#e0a43a;--amber2:#f3c66b;--cream:#f5ecdc;--mute:#b9ab94;--green:#3fbf7f;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.55}
+a{color:inherit}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#1a1206;font-weight:700;border:0;border-radius:999px;padding:12px 20px;text-decoration:none;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--amber2)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#062b14}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2b2114,#3a2a12);border-bottom:1px solid var(--line);font-size:13px;color:var(--cream);position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 40px 9px 18px}
+#promo b{color:var(--amber2)}
+#promo .chips span{display:inline-block;margin-right:10px;white-space:nowrap}
+#promo a.go{background:var(--amber);color:#1a1206;padding:4px 12px;border-radius:999px;text-decoration:none;font-weight:700}
+#promo a.rep{color:var(--mute);font-size:12px}
+#promo button{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,17,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:19px;letter-spacing:.5px}
+.brand small{display:block;font-size:10.5px;color:var(--amber);letter-spacing:2px;text-transform:uppercase}
+nav a{margin-left:16px;text-decoration:none;color:var(--mute);font-size:14px}
+nav a:hover{color:var(--cream)}
+@media(max-width:700px){nav .hide{display:none}}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(circle at 70% 20%,#5a3a10,#14110d 70%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,13,.2),var(--bg) 92%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:48px;padding-top:80px}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber2);border:1px solid var(--amber);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,7vw,64px);max-width:720px}
+.hero h1 em{color:var(--amber2);font-style:italic}
+.hero p{color:var(--mute);max-width:560px;margin:14px 0 22px;font-size:17px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;max-width:720px}
+.benef div{background:rgba(30,25,19,.85);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.benef b{display:block;color:var(--amber2);font-size:15px}
+@media(max-width:600px){.benef{grid-template-columns:1fr}}
+section{padding:64px 0}
+.sec-t{font-size:clamp(26px,4.5vw,38px);margin-bottom:8px}
+.sec-s{color:var(--mute);margin-bottom:28px}
+/* carte */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.mcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mcol h3{color:var(--amber2);margin-bottom:10px;font-size:21px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border:0}
+.item small{display:block;color:var(--mute);font-size:12.5px}
+.item span.p{color:var(--amber2);white-space:nowrap;font-weight:600}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px;font-style:italic}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.gal div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3a2a12,#1e1913)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* résa */
+#resa{background:linear-gradient(180deg,var(--bg),#1a150f)}
+.rgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:600}
+input,select,textarea{width:100%;background:#120f0b;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;background:#120f0b;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:11px 8px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:700}
+.seg button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#ff8a7a;font-size:13px;margin-top:10px;min-height:18px}
+.recap{font-size:13.5px;color:var(--mute);background:#120f0b;border-radius:10px;padding:10px 12px;margin-top:14px}
+/* aperçu gérant */
+#gerant{display:none;margin-top:18px;border:2px solid var(--green);border-radius:18px;padding:18px;background:#0f1a13;animation:pop .4s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#gerant h3{font-family:system-ui;font-size:16px;color:var(--green);margin-bottom:10px}
+.notif{background:#0b141a;border-radius:14px;padding:12px;font-size:14px;color:#e9edef}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#8696a0;margin-bottom:8px}
+.notif .hd i{width:22px;height:22px;border-radius:6px;background:var(--wa);display:inline-grid;place-items:center;color:#062b14;font-style:normal;font-weight:800}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-line}
+.okstate{display:none;margin-top:10px;background:var(--green);color:#062b14;border-radius:10px;padding:10px;font-weight:700;text-align:center}
+.mail{margin-top:10px;background:#fff;color:#222;border-radius:12px;padding:10px 12px;font-size:13px}
+.mail b{color:#000}
+/* gestion salle */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{font-size:12px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st.w{background:#3a2a12;color:var(--amber2)}.st.c{background:#11331f;color:var(--green)}
+.mini{background:var(--green);color:#062b14;border:0;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.kpi{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.kpi div{flex:1;background:#120f0b;border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute);min-width:80px}
+.kpi b{display:block;font-size:20px;color:var(--cream)}
+.empty{color:var(--mute);font-size:13.5px;padding:14px 0;text-align:center}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12px;margin-top:10px}
+@media(max-width:520px){.tbl .hm{display:none}}
+/* roi */
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.roi{grid-template-columns:1fr}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.roi .ic{font-size:28px}
+.roi h3{font-size:19px;margin:8px 0 6px;color:var(--amber2)}
+.roi p{color:var(--mute);font-size:14.5px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.contact .panel p{margin:6px 0;color:var(--mute)}
+.contact .panel p b{color:var(--cream)}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:260px}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;filter:grayscale(.4) contrast(1.05)}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--mute);font-size:13px;text-align:center}
+/* assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--amber);color:#1a1206;border:0;border-radius:999px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);display:none;overflow:hidden}
+#bot .bh{background:#2b2114;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
+#bot .bb{padding:12px;max-height:50vh;overflow:auto;font-size:14px}
+.msg{background:#120f0b;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:#3a2a12;margin-left:30px}
+.qs button{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;font-size:13.5px}
+.qs button:hover{border-color:var(--amber)}
+</style>
 </head>
 <body>
-  <div class="demo-banner">
-    Aperçu personnalisé réalisé pour <strong>Micro-brasserie Balthazar</strong> (Paris) — Version démo prête à mettre en ligne
+
+<div id="promo"><div class="wrap">
+  <span>✨ <b>Aperçu personnalisé conçu pour Micro-brasserie Balthazar</b> —</span>
+  <span class="chips"><span>💸 0 % commission (réservation directe sans plateforme)</span><span>🌙 Tables réservées 24h/24 même pendant le service</span><span>📲 Demandes reçues instantanément côté salle</span></span>
+  <a class="go" href="#resa">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20site%20Micro-brasserie%20Balthazar">Me répondre →</a>
+  <button aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Micro-brasserie Balthazar">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#1e1913" stroke="#e0a43a" stroke-width="2"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#e0a43a" stroke-width=".8" stroke-dasharray="2 3"/>
+      <path d="M22 22h16v22a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#e0a43a"/>
+      <path d="M22 22c0-4 3-6 5-5 1-3 6-3 7 0 2-1 5 1 4 5z" fill="#f5ecdc"/>
+      <path d="M38 26h3a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-3" fill="none" stroke="#e0a43a" stroke-width="2.5"/>
+      <text x="30" y="41" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#1a1206">B</text>
+      <path d="M14 14l2 2M50 14l-2 2" stroke="#e0a43a" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span><small>Micro-brasserie</small><strong>Balthazar</strong></span>
+  </a>
+  <nav><a class="hide" href="#carte">La carte</a><a class="hide" href="#contact">Accès</a><a href="#resa" class="btn" style="padding:8px 14px;font-size:13.5px;margin-left:14px">Réserver</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1559526323-cb2f2fe2591b?auto=format&fit=crop&w=1600&q=70" alt="Bières artisanales au comptoir" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍺 Ménilmontant · Paris 20e</span>
+    <h1>Bières brassées ici,<br><em>tables réservées en direct.</em></h1>
+    <p>Micro-brasserie Balthazar, 90 Boulevard de Ménilmontant. Choisissez votre service, votre créneau, salle ou terrasse — confirmation directe par l'équipe, sans aucune plateforme.</p>
+    <div class="cta">
+      <a href="#resa" class="btn">📅 Réserver une table</a>
+      <a href="#carte" class="btn ghost">Voir la carte</a>
+    </div>
+    <div class="benef">
+      <div><b>0 % commission</b>Réservation directe, sans plateforme</div>
+      <div><b>24h/24</b>Les clients réservent même pendant le service</div>
+      <div><b>Instantané</b>Chaque demande arrive aussitôt en salle</div>
+    </div>
   </div>
+</section>
 
-  <div class="container">
-    <header>
-      <div class="brand">Micro-brasserie Balthazar <span>•</span> Paris</div>
-      <a class="btn btn-primary" href="https://wa.me/33664133439?text=Bonjour%20Micro-brasserie%20Balthazar%2C%20je%20souhaite%20avoir%20des%20informations.">Contacter sur WhatsApp</a>
-    </header>
+<section id="carte"><div class="wrap">
+  <h2 class="sec-t">La carte</h2>
+  <p class="sec-s">Pressions maison, planches à partager & cuisine de brasserie.</p>
+  <div class="menu">
+    <div class="mcol"><h3>🍺 À la pression</h3>
+      <div class="item"><div>Blonde de la maison<small>Légère, florale</small></div><span class="p">25 cl / 50 cl</span></div>
+      <div class="item"><div>IPA Ménilmontant<small>Houblonnée, agrumes</small></div><span class="p">25 cl / 50 cl</span></div>
+      <div class="item"><div>Ambrée<small>Caramel, biscuit</small></div><span class="p">25 cl / 50 cl</span></div>
+      <div class="item"><div>Brune / Stout<small>Torréfiée, café</small></div><span class="p">25 cl / 50 cl</span></div>
+      <div class="item"><div>Planche de dégustation<small>4 bières de la maison</small></div><span class="p">4 × 12 cl</span></div>
+    </div>
+    <div class="mcol"><h3>🧀 À partager</h3>
+      <div class="item"><div>Planche charcuterie<small>Sélection du moment</small></div><span class="p">—</span></div>
+      <div class="item"><div>Planche fromages affinés</div><span class="p">—</span></div>
+      <div class="item"><div>Planche mixte</div><span class="p">—</span></div>
+      <div class="item"><div>Frites maison & sauces</div><span class="p">—</span></div>
+    </div>
+    <div class="mcol"><h3>🍔 En cuisine</h3>
+      <div class="item"><div>Burger de la brasserie<small>Frites maison</small></div><span class="p">—</span></div>
+      <div class="item"><div>Plat du jour<small>Midi en semaine</small></div><span class="p">—</span></div>
+      <div class="item"><div>Option végétarienne</div><span class="p">—</span></div>
+      <div class="item"><div>Dessert du moment</div><span class="p">—</span></div>
+    </div>
+  </div>
+  <p class="note">Structure de carte d'exemple pour la démo — vos vraies bières, vos plats et vos prix y sont intégrés en 48h (modifiables par vous ensuite, + QR code de table offert).</p>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=700&q=70" alt="Verres de bière artisanale" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=70" alt="Salle de brasserie conviviale" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=700&q=70" alt="Cuves de brassage" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
 
-    <main>
-      <div class="hero">
-        <div class="pill">Fait maison &amp; produits frais — Restaurants &amp; Traiteurs</div>
-        <h1>Une cuisine généreuse préparée chaque jour avec passion</h1>
-        <p>Sur place, à emporter ou pour vos événements : consultez nos spécialités et réservez en direct.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://wa.me/33664133439?text=Bonjour%20Micro-brasserie%20Balthazar%2C%20je%20souhaite%20avoir%20des%20informations.">Contacter sur WhatsApp</a>
-          <a class="btn btn-outline" href="#services">Voir nos prestations</a>
+<section id="resa"><div class="wrap">
+  <h2 class="sec-t">📅 Réserver une table</h2>
+  <p class="sec-s">Testez-le comme un client : en 30 secondes, la demande arrive côté salle.</p>
+  <div class="rgrid">
+    <div>
+      <form class="panel" id="f" novalidate>
+        <div class="row2">
+          <div><label for="date">Date</label><input type="date" id="date" required></div>
+          <div><label for="cv">Couverts</label><select id="cv"></select></div>
         </div>
-
-        <div class="trust">
-          <div class="trust-item">📍 Basé à Paris</div>
-          <div class="trust-item">⚡ Réponse rapide</div>
-          <div class="trust-item">📱 100% adapté mobile</div>
-          <div class="trust-item">✅ Contact direct sans intermédiaire</div>
+        <label>Service</label>
+        <div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+        <label>Créneau horaire</label>
+        <div class="seg" id="slots"></div>
+        <label>Préférence</label>
+        <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🍺 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">Peu importe</button></div>
+        <div class="row2">
+          <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Camille Martin"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
         </div>
+        <label for="em">Email (confirmation)</label><input id="em" type="email" autocomplete="email" placeholder="vous@email.fr">
+        <label for="msg">Une précision ? (allergies, anniversaire…)</label><textarea id="msg" rows="2" placeholder="Facultatif"></textarea>
+        <div class="recap" id="recap"></div>
+        <div class="err" id="err"></div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:4px" type="submit">Envoyer ma demande de réservation</button>
+      </form>
+
+      <div id="gerant">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="notif">
+          <div class="hd"><i>✓</i> WhatsApp · Micro-brasserie Balthazar · à l'instant</div>
+          <div class="bubble" id="gtxt"></div>
+        </div>
+        <div class="mail" id="gmail"></div>
+        <button class="btn" id="gconf" style="width:100%;justify-content:center;margin-top:12px;background:var(--green);color:#062b14">✅ Confirmer en 1 clic</button>
+        <div class="okstate" id="gok">✅ Réservation confirmée — le client reçoit son SMS/email de confirmation.</div>
+        <a class="btn wa" id="gwa" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:10px">💬 Envoyer cette demande sur le WhatsApp de Balthazar</a>
       </div>
+    </div>
 
-      <section id="services">
-        <h2>Nos engagements pour vous</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Carte Fraîche du Jour</h3>
-            <p>Des recettes savoureuses préparées à partir d’ingrédients sélectionnés.</p>
-          </div>
-          <div class="card">
-            <h3>Réservation Directe</h3>
-            <p>Réservez votre table ou commandez à emporter sans intermédiaire.</p>
-          </div>
-          <div class="card">
-            <h3>Privatisation &amp; Traiteur</h3>
-            <p>Formules adaptées pour vos repas de groupe, anniversaires et entreprises.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <h2>Questions fréquentes</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Faites-vous à emporter ?</h3>
-            <p>Oui, toutes nos spécialités peuvent être préparées à emporter sur simple message.</p>
-          </div>
-          <div class="card">
-            <h3>Peut-on réserver pour un groupe ?</h3>
-            <p>Bien sûr, contactez-nous avec la date et le nombre de convives.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-box">
-          <h2>Contactez Micro-brasserie Balthazar</h2>
-          <p style="color: var(--muted); max-width: 560px; margin: 10px auto 0;">
-            Échangez directement avec nous pour toute question, prise de rendez-vous ou demande de tarif.
-          </p>
-          <div class="contact-info">
-            <span>📍 90 Boulevard de Ménilmontant 75020 Paris</span>
-            <span>📞 +33 6 64 13 34 39</span>
-            <span>✉️ mbbalthazar@gmail.com</span>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://wa.me/33664133439?text=Bonjour%20Micro-brasserie%20Balthazar%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
-            <a class="btn btn-outline" href="tel:+33664133439">📞 Appeler maintenant</a>
-            <a class="btn btn-outline" href="mailto:mbbalthazar@gmail.com?subject=Demande%20d&#39;information%20-%20Micro-brasserie%20Balthazar">✉️ Envoyer un email</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 Micro-brasserie Balthazar — Restaurants &amp; Traiteurs à Paris. Tous droits réservés.
-    </footer>
+    <div class="panel" id="salle">
+      <h3 style="font-family:system-ui;font-size:17px;margin-bottom:12px">📟 Gestion réservations côté salle</h3>
+      <div class="kpi"><div><b id="k1">0</b>Demandes</div><div><b id="k2">0</b>À confirmer</div><div><b id="k3">0</b>Couverts</div></div>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Quand</th><th>Client</th><th class="hm">Zone</th><th>Statut</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="empty" id="empty">Aucune réservation pour l'instant — testez le formulaire 👈</div>
+      <button class="link" onclick="if(confirm('Vider le tableau de démo ?')){R=[];save();render()}">Réinitialiser la démo</button>
+      <p class="note" style="margin-top:6px">Visible sur le téléphone de l'équipe, même en plein service. Données de démo stockées sur cet appareil.</p>
+    </div>
   </div>
+</div></section>
 
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(micro-brasserie-baltha-8b50)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+<section id="roi"><div class="wrap">
+  <h2 class="sec-t">Ce que ça change concrètement pour Micro-brasserie Balthazar</h2>
+  <p class="sec-s">Un outil simple, pensé pour une salle qui tourne.</p>
+  <div class="roi">
+    <div><span class="ic">⏱️</span><h3>Moins d'appels en plein rush</h3><p>Plus besoin de décrocher entre deux pressions : les demandes arrivent écrites, complètes, et se confirment d'un clic.</p></div>
+    <div><span class="ic">🌙</span><h3>Les clients du soir & du week-end captés</h3><p>Ceux qui cherchent « bar à bière Ménilmontant » à 23h ou le dimanche réservent tout de suite, au lieu d'aller ailleurs.</p></div>
+    <div><span class="ic">💸</span><h3>Zéro commission, zéro abonnement</h3><p>Pas de frais par couvert reversés à une plateforme : chaque réservation vous appartient, avec le contact client.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="sec-t">Nous trouver</h2>
+  <div class="contact">
+    <div class="panel">
+      <p><b>Micro-brasserie Balthazar</b></p>
+      <p>📍 90 Boulevard de Ménilmontant, 75020 Paris</p>
+      <p>📞 <a href="tel:+33664133439">+33 6 64 13 34 39</a></p>
+      <p>✉️ <a href="mailto:mbbalthazar@gmail.com">mbbalthazar@gmail.com</a></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn wa" href="https://wa.me/33664133439?text=Bonjour%20Balthazar%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn ghost" href="tel:+33664133439">📞 Appeler</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=90+Boulevard+de+M%C3%A9nilmontant+75020+Paris" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+    <div class="map"><iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=2.379%2C48.858%2C2.391%2C48.866&layer=mapnik&marker=48.862%2C2.385"></iframe></div>
+  </div>
+</div></section>
+
+<footer>© 2026 Micro-brasserie Balthazar · 90 Bd de Ménilmontant, Paris 20e · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br><span style="font-size:12px">Démo réalisée sur mesure · <a href="mailto:yliesmess@gmail.com">Me répondre</a></span></footer>
+
+<button id="bot-btn" onclick="tgBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">💬 Assistant Balthazar <button onclick="tgBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions, même quand l'équipe est en service.</div><div class="qs" id="qs"></div></div>
 </div>
+
+<script>
+const WA='33664133439';
+const $=id=>document.getElementById(id);
+const SL={Midi:['12:00','12:30','13:00','13:30','14:00'],Soir:['18:30','19:00','19:30','20:00','20:30','21:00','21:30']};
+let svc='Midi',slot='',zone='Salle';
+let R=[];try{R=JSON.parse(localStorage.getItem('balthazar_resa')||'[]')}catch(e){R=[]}
+const save=()=>{try{localStorage.setItem('balthazar_resa',JSON.stringify(R))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date(),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+$('date').min=iso(today);$('date').value=iso(today);
+for(let i=1;i<=12;i++)$('cv').add(new Option(i+(i>1?' personnes':' personne'),i));$('cv').value=2;
+$('cv').add(new Option('Groupe 13+ (on vous rappelle)','13+'));
+function fmtDate(v){if(!v)return'';const [y,m,d]=v.split('-');return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;[...$(id).children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v)})}
+function drawSlots(){
+  const now=new Date(),isToday=$('date').value===iso(now);
+  $('slots').innerHTML=SL[svc].map(t=>{const[h,m]=t.split(':');const past=isToday&&(+h*60+ +m)<=now.getHours()*60+now.getMinutes()+30;
+    return `<button type="button" data-v="${t}" ${past?'disabled':''} class="${t===slot?'on':''}">${t}</button>`}).join('');
+  if(!SL[svc].includes(slot)||$('slots').querySelector('button.on')===null)slot='';recap();
+}
+seg('svc',v=>{svc=v;slot='';drawSlots()});
+seg('slots',v=>{slot=v;recap()});
+seg('zone',v=>{zone=v;recap()});
+$('date').addEventListener('change',drawSlots);$('cv').addEventListener('change',recap);
+function recap(){$('recap').innerHTML=`🗓️ <b>${esc(fmtDate($('date').value))}</b> · ${svc} ${slot?'à <b>'+slot+'</b>':'<i>(choisissez un créneau)</i>'} · ${esc($('cv').value)} couvert(s) · ${zone}`}
+drawSlots();
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),em=$('em').value.trim(),msg=$('msg').value.trim(),date=$('date').value;
+  let er='';
+  if(!date||date<iso(new Date()))er='Choisissez une date à venir.';
+  else if(!slot)er='Choisissez un créneau horaire.';
+  else if(nom.length<2)er='Indiquez votre nom.';
+  else if(tel.replace(/\D/g,'').length<9)er='Indiquez un téléphone valide.';
+  else if(em&&!/^\S+@\S+\.\S+$/.test(em))er='Email invalide.';
+  $('err').textContent=er;if(er)return;
+  const r={id:Date.now(),date,svc,slot,cv:$('cv').value,zone,nom,tel,em,msg,ok:false};
+  R.unshift(r);save();render();showG(r);
+});
+
+let cur=null;
+function showG(r){
+  cur=r.id;
+  const txt=`🍺 NOUVELLE RÉSERVATION\n📅 ${fmtDate(r.date)} · ${r.svc} ${r.slot}\n👥 ${r.cv} couvert(s) · ${r.zone}\n👤 ${r.nom} · ${r.tel}${r.em?'\n✉️ '+r.em:''}${r.msg?'\n📝 '+r.msg:''}`;
+  $('gtxt').textContent=txt;
+  $('gmail').innerHTML=`<b>📧 Email aussi reçu sur mbbalthazar@gmail.com</b><br>Objet : Réservation ${esc(r.cv)} pers. — ${esc(fmtDate(r.date))} ${esc(r.slot)} (${esc(r.nom)})`;
+  $('gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Bonjour Balthazar, je souhaite réserver :\n'+txt.replace('🍺 NOUVELLE RÉSERVATION\n',''));
+  $('gok').style.display='none';$('gconf').style.display='flex';
+  $('gerant').style.display='block';
+  $('gerant').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('gconf').onclick=()=>{confirmR(cur)};
+function confirmR(id){const r=R.find(x=>x.id===id);if(!r)return;r.ok=true;save();render();
+  if(id===cur){$('gconf').style.display='none';$('gok').style.display='block'}}
+function render(){
+  $('tb').innerHTML=R.map(r=>`<tr><td><b>${esc(r.slot)}</b><br><small style="color:var(--mute)">${esc(fmtDate(r.date))}</small></td>
+  <td>${esc(r.nom)}<br><small style="color:var(--mute)">${esc(r.cv)} pers. · <a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}">${esc(r.tel)}</a></small>${r.msg?'<br><small style="color:var(--amber2)">📝 '+esc(r.msg)+'</small>':''}</td>
+  <td class="hm">${esc(r.zone)}</td>
+  <td>${r.ok?'<span class="st c">✅ Confirmée</span>':`<span class="st w">⏳ En attente</span><br><button class="mini" style="margin-top:6px" onclick="confirmR(${r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('');
+  $('empty').style.display=R.length?'none':'block';
+  $('k1').textContent=R.length;$('k2').textContent=R.filter(r=>!r.ok).length;
+  $('k3').textContent=R.reduce((s,r)=>s+(parseInt(r.cv)||0),0);
+}
+render();
+
+/* Assistant */
+const FAQ=[
+ ['🕒 Horaires & adresse ?','Nous sommes au <b>90 Boulevard de Ménilmontant, 75020 Paris</b>. Services du midi et du soir — les créneaux disponibles s\'affichent directement dans le module de réservation. <a href="https://www.google.com/maps/search/?api=1&query=90+Boulevard+de+M%C3%A9nilmontant+75020+Paris" target="_blank" rel="noopener">Itinéraire →</a>'],
+ ['🍺 La carte & les allergies ?','Bières maison à la pression, planches à partager et cuisine de brasserie. Une allergie ou un régime ? Indiquez-le dans le champ « précision » de la réservation, l\'équipe en tient compte. <a href="#carte">Voir la carte →</a>'],
+ ['📅 Réserver une table','Choisissez date, service, créneau et salle/terrasse : c\'est direct, sans frais. <a href="#resa" onclick="tgBot()">Réserver maintenant →</a>'],
+ ['💬 Parler au gérant','Bien sûr ! <a href="https://wa.me/33664133439?text=Bonjour%20Balthazar%2C%20j%27ai%20une%20question." target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+33664133439">+33 6 64 13 34 39</a> · <a href="mailto:mbbalthazar@gmail.com">mbbalthazar@gmail.com</a>']
+];
+$('qs').innerHTML=FAQ.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join('');
+function ask(i){const bb=$('bb'),qs=$('qs');
+  qs.insertAdjacentHTML('beforebegin',`<div class="msg me">${FAQ[i][0]}</div><div class="msg">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight}
+function tgBot(){const b=$('bot');b.style.display=b.style.display==='block'?'none':'block'}
+</script>
 <script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/micro-brasserie-baltha-8b50';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
 </body>
 </html>
