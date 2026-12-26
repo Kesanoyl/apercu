@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbier Saint Louis — Réservez votre style 24h/24</title>
+<meta name="description" content="Barbier Saint Louis, artisan barbier rue Jean-Jacques Rousseau, Paris 1er. Prise de rendez-vous en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121110;--ink2:#1d1b19;--gold:#c8a25e;--gold2:#e3c68d;--cream:#f6f1e8;--mut:#8b847a;--ok:#25a35a;--wa:#25D366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--gold);color:var(--ink);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{font-weight:700}
+#topbar .acts{display:inline-flex;gap:10px;margin-left:8px;flex-wrap:wrap;justify-content:center}
+#topbar .go{background:var(--ink);color:var(--gold2);padding:4px 11px;border-radius:20px;font-weight:600;font-size:12px;text-decoration:none}
+#topbar .rep{font-size:12px;text-decoration:underline}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px;width:28px;height:28px}
+/* header */
+header{background:var(--ink);color:var(--cream);position:sticky;top:0;z-index:40;border-bottom:1px solid #2c2925}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto;filter:brightness(0) invert(1) sepia(.4)}
+.brand .nm{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:.04em}
+.brand .nm small{display:block;font-family:Inter;font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:40px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn.sm{padding:8px 15px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(180deg,rgba(18,17,16,.78),rgba(18,17,16,.92)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=70') center/cover,#121110;color:var(--cream);padding:64px 0 56px}
+.hero .kick{color:var(--gold);letter-spacing:.25em;font-size:11px;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(32px,7vw,54px);margin:12px 0 14px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{max-width:560px;color:#d9d2c6;font-size:16px}
+.hero .quote{font-family:'Playfair Display',serif;font-style:italic;color:#bdb4a6;margin-top:16px;font-size:15px;border-left:2px solid var(--gold);padding-left:12px;max-width:520px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.pill{background:rgba(200,162,94,.14);border:1px solid rgba(200,162,94,.4);color:var(--gold2);font-size:13px;padding:6px 12px;border-radius:30px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:56px 0}
+.sec-t{text-align:center;margin-bottom:28px}
+.sec-t .kick{color:#9a7a3f;letter-spacing:.22em;font-size:11px;text-transform:uppercase;font-weight:700}
+.sec-t h2{font-size:clamp(26px,5vw,36px);margin-top:6px}
+.sec-t p{color:var(--mut);margin-top:6px}
+/* booking */
+.book{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 8px 30px rgba(18,17,16,.08);padding:20px;border:1px solid #ece4d6}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:4px;border-radius:4px;background:#ece4d6;transition:.3s}
+.steps span.on{background:var(--gold)}
+.st-t{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.step h3{font-size:22px;margin:4px 0 14px}
+.step{display:none;animation:fade .35s}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;border:1.5px solid #ece4d6;border-radius:12px;margin-bottom:9px;background:#fffdf9;transition:.2s}
+.svc:hover,.svc.sel{border-color:var(--gold);background:#fbf5ea}
+.svc b{display:block;font-size:15px}
+.svc small{color:var(--mut);font-size:13px}
+.svc .pr{font-weight:700;font-size:16px;white-space:nowrap}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{min-width:64px;padding:10px 6px;border:1.5px solid #ece4d6;border-radius:12px;text-align:center;background:#fffdf9}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{font-size:20px;font-family:'Playfair Display',serif}
+.day.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.day.sel small{color:var(--gold)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{padding:10px 0;border:1.5px solid #ece4d6;border-radius:10px;font-weight:600;font-size:14px;background:#fffdf9}
+.slot.sel{background:var(--gold);border-color:var(--gold)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
+input,textarea{width:100%;padding:12px 13px;border:1.5px solid #e4dccd;border-radius:10px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,textarea:focus{outline:0;border-color:var(--gold)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:#555}
+.chk input{width:auto;margin-top:3px}
+.nav-b{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.back{color:var(--mut);font-size:14px;text-decoration:underline}
+.recap{background:#fbf5ea;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:6px}
+.recap b{color:#7d5f27}
+.err{color:#b4382b;font-size:13px;margin-top:8px;min-height:18px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:62px;height:62px;border-radius:50%;background:#e7f6ec;color:var(--ok);display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+/* gérant */
+.mgr{background:var(--ink);color:var(--cream);border-radius:var(--r);padding:18px;position:sticky;top:80px}
+.mgr h3{font-size:18px;color:var(--gold2)}
+.mgr .sub{font-size:12px;color:#a39a8c;margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:18px;padding:12px;border:1px solid #2a2a2a}
+.wa-h{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #1f2c33;margin-bottom:10px}
+.wa-h .av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:700;color:#0b141a;font-size:13px}
+.wa-h small{display:block;color:#8696a0;font-size:11px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;line-height:1.5}
+.bub.r{background:#1f2c33}
+.bub .tm{display:block;text-align:right;font-size:10px;color:#9fb5ad;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:26px 10px}
+.cfm{width:100%;margin-top:6px;background:var(--wa);color:#0b141a;font-weight:700;padding:11px;border-radius:10px}
+.cfm.ok{background:#1f2c33;color:var(--wa)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kpi div{background:#1d1b19;border-radius:10px;padding:10px;font-size:12px;color:#a39a8c}
+.kpi b{display:block;color:var(--gold2);font-size:18px;font-family:'Playfair Display',serif}
+.pulse{animation:pl 1s 2}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(200,162,94,.35)}}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.roi .card{text-align:center}
+.roi .em{font-size:30px}
+.roi h3{font-size:19px;margin:8px 0 6px}
+.roi p{color:#5d574f;font-size:14.5px}
+/* contact */
+.contact{background:var(--ink);color:var(--cream)}
+.contact .sec-t p{color:#a39a8c}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ct a{display:block;background:#1d1b19;border:1px solid #2c2925;border-radius:12px;padding:16px;text-decoration:none;transition:.2s}
+.ct a:hover{border-color:var(--gold)}
+.ct small{display:block;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:4px}
+footer{background:#0c0b0a;color:#7a7368;text-align:center;font-size:12.5px;padding:22px 18px 90px}
+footer a{color:var(--gold)}
+/* assistant */
+#fab{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:var(--gold2);border:1px solid var(--gold);padding:11px 16px;border-radius:30px;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#chat{position:fixed;right:16px;bottom:72px;z-index:60;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;display:none;flex-direction:column;max-height:70vh}
+#chat.on{display:flex}
+#chat .hd{background:var(--ink);color:var(--cream);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .hd small{display:block;color:var(--gold);font-size:11px}
+#chat .bd{padding:12px;overflow-y:auto;flex:1;background:#faf6ef}
+.m{background:#fff;border:1px solid #ece4d6;border-radius:12px 12px 12px 3px;padding:9px 11px;font-size:13.5px;margin-bottom:8px;max-width:92%}
+.m.u{background:var(--gold);border-color:var(--gold);margin-left:auto;border-radius:12px 12px 3px 12px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-top:1px solid #ece4d6}
+.qs button{text-align:left;font-size:13px;padding:8px 11px;border:1px solid #e4dccd;border-radius:9px;background:#fffdf9}
+.qs button:hover{border-color:var(--gold)}
+@media(max-width:820px){.book{grid-template-columns:1fr}.mgr{position:static}.roi{grid-template-columns:1fr}.nav .btn{display:none}}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <b>Aperçu personnalisé conçu pour Barbier Saint Louis</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <span class="acts"><a class="go" href="#rdv">Tester la prise de RDV ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Barbier%20Saint%20Louis">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <img src="https://images.squarespace-cdn.com/content/v1/6842f3fd510c1f4df6309dce/32e61c9d-88ad-4c06-9ba8-c13e738a1dff/Logo+BSL.png?format=500w" alt="Logo Barbier Saint Louis" onerror="this.replaceWith(document.getElementById('lgfb').content.cloneNode(true))">
+      <span class="nm">Barbier Saint Louis<small>Artisan barbier · Paris 1er</small></span>
+    </a>
+    <a class="btn sm" href="#rdv">Prendre rendez-vous</a>
+  </div>
+</header>
+<template id="lgfb"><svg width="42" height="42" viewBox="0 0 64 64" aria-label="BSL"><circle cx="32" cy="32" r="30" fill="none" stroke="#c8a25e" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#c8a25e" stroke-width=".8"/><text x="32" y="38" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="17" fill="#e3c68d" font-weight="700">BSL</text><path d="M20 46l24-28M44 46L20 18" stroke="#c8a25e" stroke-width="1" opacity=".5"/></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kick">Salon de coiffure homme & barbier · Rue Jean-Jacques Rousseau</div>
+    <h1>Réservez votre style,<br><em>à toute heure.</em></h1>
+    <p>L’alliance parfaite entre tradition barbière et luxe contemporain, au cœur de Paris 1er. Vos clients choisissent leur prestation et leur créneau en 30 secondes — même à 23h ou le dimanche.</p>
+    <div class="quote">« Artisan barbier, au service des hommes exigeants. »</div>
+    <div class="pills"><span class="pill">🕐 RDV 24h/24</span><span class="pill">📲 Rappel WhatsApp J-1 anti-lapin</span><span class="pill">⭐ Relance avis Google</span></div>
+    <div class="ctas"><a class="btn" href="#rdv">Réserver mon créneau</a><a class="btn ghost" href="https://wa.me/33675696103" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <div class="sec-t"><div class="kick">Démo interactive</div><h2>Prendre rendez-vous en 4 étapes</h2><p>Testez comme un client… et regardez à droite ce que vous recevez.</p></div>
+    <div class="book">
+      <div class="card">
+        <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+        <div class="step on" data-s="1">
+          <div class="st-t">Étape 1 / 4</div><h3>Choisissez votre prestation</h3>
+          <div id="svcs"></div>
+          <p class="note">* Tarifs et durées indicatifs pour la démo — remplacés par votre grille réelle à la mise en ligne.</p>
+        </div>
+
+        <div class="step" data-s="2">
+          <div class="st-t">Étape 2 / 4</div><h3>Choisissez le jour</h3>
+          <div class="days" id="days"></div>
+          <div class="st-t" style="margin-top:18px">Créneaux disponibles</div>
+          <div class="slots" id="slots"><p class="note">Sélectionnez d’abord un jour.</p></div>
+          <div class="err" id="e2"></div>
+          <div class="nav-b"><button class="back" onclick="go(1)">← Prestation</button><button class="btn" onclick="toStep3()">Continuer →</button></div>
+        </div>
+
+        <div class="step" data-s="3">
+          <div class="st-t">Étape 3 / 4</div><h3>Vos coordonnées</h3>
+          <div class="recap" id="rc3"></div>
+          <label for="fn">Prénom et nom</label><input id="fn" autocomplete="name" placeholder="Ex : Thomas Martin">
+          <label for="ft">Mobile (pour le rappel WhatsApp/SMS)</label><input id="ft" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+          <label for="fm">Précision (facultatif)</label><input id="fm" placeholder="Ex : dégradé bas, barbe à garder longue…">
+          <label class="chk"><input type="checkbox" id="fr" checked> Je souhaite recevoir un rappel la veille de mon rendez-vous</label>
+          <div class="err" id="e3"></div>
+          <div class="nav-b"><button class="back" onclick="go(2)">← Créneau</button><button class="btn" onclick="confirmBk()">Confirmer le RDV ✓</button></div>
+        </div>
+
+        <div class="step" data-s="4">
+          <div class="done"><div class="ic">✓</div><div class="st-t">Étape 4 / 4</div><h3>Rendez-vous demandé !</h3>
+          <div class="recap" id="rc4" style="text-align:left"></div>
+          <p class="note">Le client reçoit immédiatement sa confirmation, puis un rappel automatique la veille. 👉 Voir l’aperçu côté gérant.</p>
+          <div class="nav-b" style="justify-content:center"><button class="btn ghost" style="color:#7d5f27" onclick="resetBk()">Faire un autre test</button></div></div>
+        </div>
+      </div>
+
+      <aside class="mgr" id="mgr">
+        <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="sub">Notification WhatsApp sur votre mobile pro (+33 6 75 69 61 03)</div>
+        <div class="phone">
+          <div class="wa-h"><div class="av">BSL</div><div><b style="font-size:14px">Assistant RDV · Barbier Saint Louis</b><small>en ligne</small></div></div>
+          <div id="feed"><div class="empty">📭 Aucun RDV pour l’instant.<br>Réservez un créneau à gauche pour voir la notification arriver ici en direct.</div></div>
+        </div>
+        <div class="kpi"><div><b id="k1">0</b>RDV reçus pendant la démo</div><div><b id="k2">0</b>appels évités</div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="background:#efe7d9">
+  <div class="wrap">
+    <div class="sec-t"><div class="kick">Retour sur investissement</div><h2>Ce que ça change concrètement pour Barbier Saint Louis</h2></div>
+    <div class="roi">
+      <div class="card"><div class="em">⏱️</div><h3>Ciseaux en main, pas téléphone</h3><p>Plus besoin de décrocher en pleine coupe : jusqu’à <b>1 h par jour</b> gagnée sur les appels et les messages de prise de RDV.</p></div>
+      <div class="card"><div class="em">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Une bonne partie des réservations se fait hors horaires d’ouverture. Chaque demande est enregistrée, même salon fermé. Le rappel J-1 réduit fortement les lapins.</p></div>
+      <div class="card"><div class="em">🔓</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend une part sur chaque client : l’outil est à vous, intégré à votre site, pour un prix unique de mise en place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="sec-t"><div class="kick" style="color:var(--gold)">Le salon</div><h2>Barbier Saint Louis</h2><p>Salon de coiffure & barbier pour hommes exigeants, Paris 1er</p></div>
+    <div class="ct">
+      <a href="https://wa.me/33675696103?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener"><small>WhatsApp</small>+33 6 75 69 61 03</a>
+      <a href="tel:+33675696103"><small>Téléphone</small>Appeler le salon</a>
+      <a href="mailto:barbierstlouis@outlook.com"><small>Email</small>barbierstlouis@outlook.com</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Barbier+Saint+Louis+Rue+Jean-Jacques+Rousseau+75001+Paris" target="_blank" rel="noopener"><small>Adresse</small>Rue Jean-Jacques Rousseau, 75001 Paris</a>
+      <a href="https://instagram.com/barbiersaintlouis" target="_blank" rel="noopener"><small>Instagram</small>@barbiersaintlouis</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Barbier Saint Louis · Paris 1er — Maquette de démonstration (prise de RDV 24/7, rappels anti-lapin, relance avis Google). <a href="mailto:yliesmess@gmail.com">Une question sur cette démo ?</a></footer>
+
+<button id="fab" onclick="tgChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant 24/7">
+  <div class="hd"><div><b>Assistant Barbier Saint Louis</b><small>● Répond 24h/24</small></div><button onclick="tgChat()" style="font-size:22px">×</button></div>
+  <div class="bd" id="cb"><div class="m">Bonjour 👋 Je suis l’assistant du salon. Que puis-je faire pour vous ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const SV=[
+ {n:'Coupe homme',d:'Diagnostic visagiste, shampoing, coiffage',t:30,p:35},
+ {n:'Taille de barbe',d:'Tracé, taille & soin',t:30,p:25},
+ {n:'Coupe + Barbe',d:'La formule complète',t:60,p:55},
+ {n:'Rasage traditionnel',d:'Serviette chaude, coupe-chou',t:45,p:40},
+ {n:'Coupe enfant (-12 ans)',d:'Coupe & coiffage',t:30,p:22}
+];
+const B={};const $=id=>document.getElementById(id);
+const JR=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function fmtD(d){return JR[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]}
+$('svcs').innerHTML=SV.map((s,i)=>`<button class="svc" onclick="pickS(${i},this)"><span><b>${s.n}</b><small>${s.d} · ${s.t} min</small></span><span class="pr">${s.p} €*</span></button>`).join('');
+function go(n){document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.s===n));document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<n));if(innerWidth<820)document.getElementById('rdv').scrollIntoView({behavior:'smooth'})}
+function pickS(i,el){B.s=SV[i];document.querySelectorAll('.svc').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');setTimeout(()=>go(2),180)}
+// jours (dimanche marqué fermé pour la démo)
+(function(){let h='',d=new Date();for(let i=0;i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const off=x.getDay()===0;h+=`<button class="day" ${off?'disabled title="Fermé"':''} data-t="${x.getTime()}" onclick="pickD(this)"><small>${i===0?'Auj.':JR[x.getDay()]}</small><b>${x.getDate()}</b><small>${MO[x.getMonth()]}</small></button>`}$('days').innerHTML=h})();
+function seed(n){let x=Math.sin(n)*1e4;return x-Math.floor(x)}
+function pickD(el){document.querySelectorAll('.day').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');B.d=new Date(+el.dataset.t);B.h=null;
+ const now=new Date(),today=B.d.toDateString()===now.toDateString();let h='';
+ for(let m=10*60;m<=19*60;m+=30){const hh=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');const past=today&&m<=now.getHours()*60+now.getMinutes()+30;const busy=seed(B.d.getDate()*97+m)<.3;h+=`<button class="slot" ${past||busy?'disabled':''} onclick="pickH('${hh}',this)">${hh}</button>`}
+ $('slots').innerHTML=h;if(!$('slots').querySelector('.slot:not([disabled])'))$('slots').innerHTML='<p class="note">Plus de créneau ce jour-là — choisissez un autre jour.</p>';$('e2').textContent=''}
+function pickH(h,el){B.h=h;document.querySelectorAll('.slot').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');$('e2').textContent=''}
+function rec(){return `<b>${B.s.n}</b> · ${B.s.t} min · ${B.s.p} €<br>📅 ${fmtD(B.d)} à <b>${B.h}</b><br>📍 Rue Jean-Jacques Rousseau, Paris 1er`}
+function toStep3(){if(!B.d||!B.h){$('e2').textContent='Choisissez un jour et un créneau horaire.';return}$('rc3').innerHTML=rec();go(3)}
+let cnt=0;
+function confirmBk(){const n=$('fn').value.trim(),t=$('ft').value.trim();
+ if(n.length<2){$('e3').textContent='Indiquez votre nom.';return}
+ if(t.replace(/\D/g,'').length<9){$('e3').textContent='Indiquez un numéro de mobile valide.';return}
+ $('e3').textContent='';B.n=n;B.t=t;B.m=$('fm').value.trim();B.r=$('fr').checked;
+ $('rc4').innerHTML=rec()+`<br>👤 ${esc(n)} · ${esc(t)}`;go(4);notify()}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function notify(){cnt++;const now=new Date(),tm=now.toTimeString().slice(0,5),j1=new Date(B.d);j1.setDate(j1.getDate()-1);const id='c'+cnt;
+ const html=`<div class="bub">🔔 <b>Nouveau RDV #${String(cnt).padStart(3,'0')}</b><br>✂️ ${B.s.n} (${B.s.t} min · ${B.s.p} €)<br>📅 ${fmtD(B.d)} à <b>${B.h}</b><br>👤 ${esc(B.n)}<br>📞 ${esc(B.t)}${B.m?'<br>📝 '+esc(B.m):''}<br>📲 Réservé en ligne à ${tm}${(now.getHours()>=20||now.getHours()<9)?' (salon fermé 🌙)':''}<button class="cfm" id="${id}" onclick="cf('${id}')">✅ Confirmer en 1 clic</button><span class="tm">${tm} ✓✓</span></div>
+ <div class="bub r">⏰ <b>Rappel auto J-1 programmé</b> — envoyé au client le ${fmtD(j1)} à 18:00 :<br><i>« Bonjour ${esc(B.n.split(' ')[0])}, petit rappel : votre ${B.s.n.toLowerCase()} demain à ${B.h} au Barbier Saint Louis. Répondez 1 pour confirmer, 2 pour décaler. »</i>${B.r?'':'<br><small>(client a refusé le rappel)</small>'}<span class="tm">programmé</span></div>
+ <div class="bub r">⭐ <b>Relance avis Google</b> programmée 2 h après la séance.<span class="tm">auto</span></div>`;
+ const f=$('feed');if(f.querySelector('.empty'))f.innerHTML='';f.insertAdjacentHTML('afterbegin',html);
+ $('k1').textContent=cnt;$('k2').textContent=cnt;const m=$('mgr');m.classList.remove('pulse');void m.offsetWidth;m.classList.add('pulse');
+ if(innerWidth<820)setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),900)}
+function cf(id){const b=$(id);b.textContent='✓ Confirmé — le client a reçu son SMS/WhatsApp de confirmation';b.classList.add('ok');b.disabled=true}
+function resetBk(){Object.keys(B).forEach(k=>delete B[k]);['fn','ft','fm'].forEach(i=>$(i).value='');document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));$('slots').innerHTML='<p class="note">Sélectionnez d’abord un jour.</p>';go(1)}
+// assistant
+const QA=[
+ ['💈 Tarifs et durées ?',()=>'Voici nos prestations :<br>'+SV.map(s=>`• ${s.n} — ${s.t} min — ${s.p} €*`).join('<br>')+'<br><small>* tarifs indicatifs de démo</small>'],
+ ['📍 Horaires et adresse ?',()=>'📍 Rue Jean-Jacques Rousseau, 75001 Paris (Paris 1er).<br>🕐 Les créneaux disponibles s’affichent en direct dans le module de réservation — réservable 24h/24.<br><a href="https://www.google.com/maps/search/?api=1&query=Barbier+Saint+Louis+Rue+Jean-Jacques+Rousseau+75001+Paris" target="_blank" rel="noopener">Ouvrir l’itinéraire →</a>'],
+ ['📅 Prendre rendez-vous',()=>{setTimeout(()=>{tgChat();location.hash='';document.getElementById('rdv').scrollIntoView({behavior:'smooth'})},900);return 'Parfait ! Je vous emmène vers la réservation : choisissez votre prestation, puis votre créneau ✂️'}],
+ ['📞 Contacter le barbier',()=>'Bien sûr :<br>💬 <a href="https://wa.me/33675696103" target="_blank" rel="noopener">WhatsApp +33 6 75 69 61 03</a><br>📞 <a href="tel:+33675696103">Appeler le salon</a><br>✉️ <a href="mailto:barbierstlouis@outlook.com">barbierstlouis@outlook.com</a>']
+];
+$('qs').innerHTML=QA.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join('');
+function ask(i){const b=$('cb');b.insertAdjacentHTML('beforeend',`<div class="m u">${QA[i][0]}</div>`);const a=QA[i][1]();setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="m">${a}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function tgChat(){$('chat').classList.toggle('on')}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/barbier-saint-louis-ce0a';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
