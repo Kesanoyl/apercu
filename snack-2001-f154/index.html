@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack 2001 — Click &amp; Collect · Bruxelles (Laeken)</title>
+<meta name="description" content="Snack 2001, 28 Rue de Wautier, 1020 Bruxelles. Commandez à emporter en ligne : carte, panier, retrait express 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#16110d">
+<style>
+:root{--bg:#16110d;--bg2:#211a14;--card:#2a211a;--line:#3a2e24;--txt:#f6efe6;--mut:#b9a998;--y:#ffc233;--r:#e8452c;--g:#2fbf71;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:140px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ffc233,#ffad1f);color:#1d140c;font-size:13px;position:relative;padding:10px 42px 10px 14px}
+#promo b{font-weight:800}
+#promo .pb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo .chips span{white-space:nowrap}
+#promo button.go{background:#1d140c;color:#ffc233;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+#promo a.me{color:#1d140c;text-decoration:underline;font-size:12px;font-weight:700}
+#promo .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.12);width:26px;height:26px;border-radius:50%;color:#1d140c;font-size:16px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,17,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.5px}
+.brand small{display:block;color:var(--mut);font-size:11px;margin-top:-3px}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kbtn .cnt{background:var(--r);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 34px;background:radial-gradient(circle at 85% 10%,rgba(232,69,44,.35),transparent 55%),radial-gradient(circle at 0 100%,rgba(255,194,51,.18),transparent 50%)}
+.hero .img{position:absolute;inset:0;opacity:.28}
+.hero .img img{width:100%;height:100%;object-fit:cover}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:rgba(255,194,51,.14);color:var(--y);border:1px solid rgba(255,194,51,.35);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,7.5vw,52px);line-height:1.08;margin:14px 0 12px;font-weight:900}
+h1 em{font-style:normal;color:var(--y)}
+.hero p{color:#e3d6c7;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px}
+.btn.y{background:var(--y);color:#1d140c}
+.btn.o{border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--txt)}
+.btn.g{background:#25d366;color:#062b18}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;max-width:640px}
+.ben div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mut)}
+.ben b{display:block;color:var(--txt);font-size:14px}
+/* menu */
+section{padding:36px 0}
+h2{font-size:clamp(22px,5vw,30px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:62px;background:var(--bg);z-index:30;scrollbar-width:none;margin-bottom:6px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;background:var(--card);color:var(--txt);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.cats button.on{background:var(--y);color:#1d140c;border-color:var(--y)}
+.lay{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.lay{grid-template-columns:1fr 360px}.cartbox{position:sticky;top:80px;align-self:start}#fab-cart{display:none!important}}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px;align-items:center;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.em{flex:0 0 58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#3a2c20,#251c15)}
+.item .in{flex:1;min-width:0}
+.item h4{font-size:15px}
+.item p{font-size:12px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:800;color:var(--y);font-size:15px;margin-top:3px}
+.add{background:var(--y);color:#1d140c;font-weight:800;border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-size:17px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+.note{font-size:11px;color:var(--mut);margin-top:10px}
+/* cart */
+.cartbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:16px}
+.cartbox h3{font-size:18px;margin-bottom:10px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .n{flex:1}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:12px 0}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+textarea{min-height:60px;resize:vertical}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:10px;font-size:13px;font-weight:700}
+.slots button.on{border-color:var(--y);color:var(--y);background:rgba(255,194,51,.08)}
+.pay{font-size:12px;color:var(--mut);margin-top:8px}
+.submit{width:100%;margin-top:14px;background:var(--r);color:#fff;font-weight:900;font-size:16px;padding:14px;border-radius:12px}
+.submit:disabled{opacity:.45}
+#fab-cart{position:fixed;left:12px;right:12px;bottom:70px;z-index:50;background:var(--y);color:#1d140c;font-weight:900;border-radius:14px;padding:14px 16px;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* confirmation + aperçu gérant */
+#ok{display:none;margin-top:16px}
+.okc{background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.4);border-radius:var(--rad);padding:14px;font-size:14px}
+.okc b{color:var(--g)}
+.mgr{margin-top:12px;background:#0f0c09;border:1px solid var(--line);border-radius:var(--rad);padding:14px}
+.mgr h4{font-size:13px;color:var(--y);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.wa{background:#0b3d2e;border-radius:12px;padding:10px;font-size:13px}
+.wa .top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#b8e8d0}
+.wa .top i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px;white-space:pre-line;color:#e9fff6;font-size:13px}
+.bub small{display:block;text-align:right;color:#9fd8c3;font-size:10px;margin-top:4px}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .acts button,.mgr .acts a{flex:1;min-width:130px;text-align:center;padding:11px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
+.c1{background:var(--g);color:#fff}.c1:disabled{opacity:.7}
+.c2{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.conf{display:none;margin-top:10px;background:rgba(47,191,113,.15);color:#8ff0bb;border-radius:10px;padding:10px;font-size:13px;font-weight:700}
+/* cuisine */
+#kitchen{background:#0d0b09;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8ff0bb;font-weight:700}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.stats{display:flex;gap:8px;font-size:12px;flex-wrap:wrap}
+.stats span{background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.prod{font-size:12px;color:var(--mut);background:var(--bg2);border-left:3px solid var(--y);padding:8px 12px;border-radius:8px;margin-bottom:14px}
+.kgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.kgrid{grid-template-columns:1fr 1fr 1fr}}
+.tk{background:#fffaf1;color:#1d140c;border-radius:12px;padding:14px;border-top:6px solid #f0a020;animation:in .4s}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.tk.prep{border-top-color:#2f7bdf}.tk.ready{border-top-color:var(--g);opacity:.85}
+.tk .h{display:flex;justify-content:space-between;align-items:baseline}
+.tk .h b{font-size:18px;font-family:ui-monospace,Consolas,monospace}
+.st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#ffe7b0}
+.prep .st{background:#d6e6ff}.ready .st{background:#c9f3dc}
+.tk ul{list-style:none;margin:8px 0;font-size:14px;border-top:1px dashed #d9cbb6;border-bottom:1px dashed #d9cbb6;padding:6px 0}
+.tk li{display:flex;justify-content:space-between}
+.tk .meta{font-size:12px;color:#5a4a3a}
+.tk .rq{font-size:12px;background:#fff0c9;padding:5px 8px;border-radius:6px;margin-top:6px}
+.tk .ab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.tk .ab button,.tk .ab a{padding:9px 6px;border-radius:8px;font-weight:800;font-size:12px;text-align:center;text-decoration:none}
+.tk .ab .a1{background:#2f7bdf;color:#fff}.tk .ab .a2{background:#e8452c;color:#fff}
+.tk .ab .a3{background:#25d366;color:#062b18;grid-column:1/-1}
+.tk .ab button:disabled{opacity:.35}
+.kempty{color:var(--mut);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.reset{background:none;color:var(--mut);font-size:12px;text-decoration:underline}
+/* roi */
+.roi{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.rc .ic{font-size:28px}
+.rc h3{font-size:17px;margin:6px 0 4px}
+.rc p{font-size:14px;color:var(--mut)}
+.rc b{color:var(--y)}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.ct{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.box p{margin:4px 0;font-size:15px}
+.box a{color:var(--y)}
+iframe{width:100%;height:230px;border:0;border-radius:var(--rad);filter:grayscale(.3) contrast(1.05)}
+footer{padding:24px 0 30px;color:var(--mut);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+/* assistant */
+#bot-btn{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:11px 14px;font-weight:800;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot{position:fixed;right:12px;bottom:66px;z-index:61;width:min(340px,calc(100vw - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden}
+#bot.open{display:block;animation:in .25s}
+.bh{background:var(--y);color:#1d140c;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between}
+.bh button{background:none;font-size:18px;color:#1d140c}
+.bb{padding:12px;max-height:45vh;overflow:auto;font-size:14px}
+.msg{background:var(--card);padding:9px 11px;border-radius:12px;margin-bottom:8px}
+.msg.u{background:rgba(255,194,51,.15);margin-left:30px;text-align:right}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{background:var(--bg);border:1px solid var(--line);color:var(--txt);text-align:left;padding:9px 11px;border-radius:10px;font-size:13px}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-80px);background:var(--g);color:#fff;padding:10px 16px;border-radius:99px;font-weight:800;font-size:14px;z-index:99;transition:transform .3s;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:420px){.ben{grid-template-columns:1fr}.ben div{display:flex;gap:8px;align-items:center}.ben b{display:inline}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pb">
+    <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Snack 2001</b></span>
+    <span class="chips"><span>✅ 0 % commission UberEats/Deliveroo</span> · <span>📱 Vraie carte + panier mobile en 30 s</span> · <span>📟 Commandes en direct cuisine / WhatsApp</span></span>
+    <button class="go" onclick="go('menu')">Tester la commande ↓</button>
+    <a class="me" href="mailto:yliesmess@gmail.com?subject=Snack%202001%20-%20Site%20Click%20%26%20Collect">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="Snack 2001">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset="1" stop-color="#e8452c"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/>
+        <path d="M20 22h24l-3 26a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3z" fill="#1d140c"/>
+        <path d="M24 22l-2-9M30 22l-1-11M35 22l1-10M40 22l3-8" stroke="#fff3c4" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="32" y="44" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#ffc233">2001</text>
+      </svg>
+      <div><strong>SNACK 2001</strong><small>Laeken · Bruxelles</small></div>
+    </a>
+    <button class="kbtn" onclick="go('kitchen')">📟 Cuisine <span class="cnt" id="hcnt">0</span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="img"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="wrap">
+    <span class="tag">🍟 Snack · Click &amp; Collect · 1020 Laeken</span>
+    <h1>Commandez chez <em>Snack 2001</em>,<br>récupérez sans attendre.</h1>
+    <p>Choisissez vos frites, mitraillettes, burgers ou pizzas en ligne, indiquez votre heure de retrait et payez au comptoir. Simple, rapide, sans application.</p>
+    <div class="cta">
+      <button class="btn y" onclick="go('menu')">🛒 Commander à emporter</button>
+      <button class="btn o" onclick="go('kitchen')">📟 Voir l’écran Cuisine / Commandes reçues</button>
+    </div>
+    <div class="ben">
+      <div><b>0 %</b> commission plateforme</div>
+      <div><b>30 s</b> pour commander</div>
+      <div><b>15-20 min</b> retrait express</div>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez. Paiement sur place au retrait.</p>
+    <div class="cats" id="cats"></div>
+    <div class="lay">
+      <div>
+        <div class="grid" id="items"></div>
+        <p class="note">* Carte et prix indicatifs pour la démo — remplacés par votre carte réelle en 48 h.</p>
+      </div>
+      <aside class="cartbox" id="cart">
+        <h3>🛍️ Ma commande</h3>
+        <div id="lines"></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="f" onsubmit="return order(event)">
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" data-s="time">🕐 Choisir l'heure<br><small>créneau précis</small></button>
+          </div>
+          <select id="hour" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+          <label for="nm">Prénom / Nom *</label>
+          <input id="nm" required autocomplete="name" placeholder="Ex : Yassine">
+          <label for="ph">Téléphone *</label>
+          <input id="ph" required type="tel" autocomplete="tel" placeholder="04xx xx xx xx" pattern="[0-9+ .]{8,}">
+          <label for="rq">Remarque (sauce, sans oignons, allergie…)</label>
+          <textarea id="rq" placeholder="Ex : sauce andalouse, pas de salade"></textarea>
+          <div class="pay">💳 Paiement au comptoir au moment du retrait · aucun frais</div>
+          <button class="submit" id="sb" disabled>Valider ma commande</button>
+        </form>
+        <div id="ok"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <div class="khead">
+      <div>
+        <h2>📟 Écran Cuisine — Commandes reçues</h2>
+        <span class="live">En direct</span>
+      </div>
+      <div class="stats"><span>⏳ <b id="s1">0</b> en attente</span><span>🔥 <b id="s2">0</b> en préparation</span><span>✅ <b id="s3">0</b> prêtes</span></div>
+    </div>
+    <p class="prod">💡 Voici ce que voit votre équipe derrière le comptoir. En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie.</p>
+    <div class="kgrid" id="tickets"></div>
+    <p style="margin-top:12px;text-align:right"><button class="reset" onclick="resetK()">Vider l'écran de démo</button></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Snack 2001</h2>
+    <p class="sub">Un outil à vous, pas une plateforme qui prélève une commission sur chaque commande.</p>
+    <div class="roi">
+      <div class="rc"><div class="ic">💶</div><h3>0 % de commission</h3><p>Sur une commande de 20 €, une plateforme de livraison garde souvent <b>5 à 6 €</b>. Ici, <b>tout reste dans votre caisse</b> — sans abonnement caché.</p></div>
+      <div class="rc"><div class="ic">📵</div><h3>Moins d'appels pendant le rush</h3><p>Les commandes arrivent écrites, claires, avec l'heure de retrait. <b>Fini les erreurs</b> au téléphone pendant le coup de feu.</p></div>
+      <div class="rc"><div class="ic">📈</div><h3>Panier moyen en hausse</h3><p>Boissons et desserts visibles en un coup d'œil : <b>+ 2 à 4 € par commande</b>, et des clients captés le soir et le week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap ct">
+    <div class="box">
+      <h2>Snack 2001</h2>
+      <p>📍 28 Rue de Wautier – de Wautierstraat<br>1020 Bruxelles – Brussel (Laeken)</p>
+      <p>📞 <a href="tel:+32489379857">+32 489 37 98 57</a></p>
+      <p>💬 <a href="https://wa.me/32489379857?text=Bonjour%20Snack%202001%2C%20je%20voudrais%20commander%20%C3%A0%20emporter" target="_blank" rel="noopener">Commander sur WhatsApp</a></p>
+      <p>👍 <a href="https://www.facebook.com/snack2001/" target="_blank" rel="noopener">facebook.com/snack2001</a></p>
+      <div class="cta">
+        <button class="btn y" onclick="go('menu')">🛒 Commander</button>
+        <a class="btn g" href="https://wa.me/32489379857" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Plan Snack 2001" src="https://www.openstreetmap.org/export/embed.html?bbox=4.3480%2C50.8790%2C4.3640%2C50.8870&amp;layer=mapnik"></iframe>
+  </div>
+</section>
+
+<footer>
+  © Snack 2001 · 28 Rue de Wautier, 1020 Bruxelles<br>
+  Démo Click &amp; Collect réalisée pour Snack 2001 · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a>
+</footer>
+
+<button id="fab-cart" onclick="go('cart')"><span>🛍️ Voir ma commande (<span id="fq">0</span>)</span><span id="ft">0,00 €</span></button>
+
+<button id="bot-btn" onclick="bot(!document.getElementById('bot').classList.contains('open'))">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">Assistant Snack 2001 <button onclick="bot(0)" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions, même pendant le rush. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"🍟 Frites",i:[
+  {id:"f1",n:"Frites petite",d:"Frites fraîches belges, double cuisson",p:3.00,e:"🍟"},
+  {id:"f2",n:"Frites grande",d:"Le grand cornet, croustillant",p:4.00,e:"🍟"},
+  {id:"f3",n:"Sauce",d:"Andalouse, samouraï, américaine, mayo…",p:0.80,e:"🥫"}]},
+ {c:"🥖 Mitraillettes",i:[
+  {id:"m1",n:"Mitraillette fricadelle",d:"Demi-baguette, frites, salade, sauce",p:7.50,e:"🥖"},
+  {id:"m2",n:"Mitraillette poulet",d:"Poulet grillé, frites, crudités, sauce",p:8.50,e:"🥖"},
+  {id:"m3",n:"Mitraillette mixte",d:"Viande hachée & poulet, frites, sauce",p:9.00,e:"🥖"}]},
+ {c:"🍔 Burgers",i:[
+  {id:"b1",n:"Cheeseburger",d:"Steak, cheddar, oignons, sauce maison",p:6.50,e:"🍔"},
+  {id:"b2",n:"Burger 2001",d:"Double steak, cheddar, bacon de dinde",p:9.50,e:"🍔"},
+  {id:"b3",n:"Chicken burger",d:"Poulet croustillant, salade, cheddar",p:7.50,e:"🍗"}]},
+ {c:"🌯 Dürüm & Pitas",i:[
+  {id:"d1",n:"Dürüm poulet",d:"Galette roulée, crudités, sauce",p:8.00,e:"🌯"},
+  {id:"d2",n:"Pita viande",d:"Pain pita, viande grillée, salade",p:7.50,e:"🥙"},
+  {id:"d3",n:"Assiette mixte",d:"Viande, frites, salade, sauces",p:13.00,e:"🍽️"}]},
+ {c:"🍕 Pizzas",i:[
+  {id:"p1",n:"Pizza Margherita",d:"Tomate, mozzarella, origan",p:9.00,e:"🍕"},
+  {id:"p2",n:"Pizza Poulet",d:"Poulet, poivrons, oignons, mozzarella",p:11.50,e:"🍕"}]},
+ {c:"🥤 Boissons & desserts",i:[
+  {id:"s1",n:"Canette 33 cl",d:"Coca-Cola, Fanta, Ice Tea…",p:2.00,e:"🥤"},
+  {id:"s2",n:"Eau 50 cl",d:"Plate ou pétillante",p:1.80,e:"💧"},
+  {id:"s3",n:"Tiramisu",d:"Spéculoos ou classique",p:4.00,e:"🍰"}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cart={},cat=0,slot='asap';
+const WA='32489379857';
+
+function go(id){const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'smooth'})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function renderCats(){$('#cats').innerHTML=MENU.map((c,k)=>`<button class="${k===cat?'on':''}" onclick="cat=${k};renderCats();renderItems()">${c.c}</button>`).join('')}
+function renderItems(){
+  $('#items').innerHTML=MENU[cat].i.map(x=>{const q=cart[x.id]||0;
+   return `<div class="item"><div class="em">${x.e}</div><div class="in"><h4>${x.n}</h4><p>${x.d}</p><div class="pr">${eur(x.p)}</div></div>
+   ${q?`<div class="qty"><button onclick="chg('${x.id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${x.id}',1)" aria-label="Ajouter">+</button></div>`
+      :`<button class="add" onclick="chg('${x.id}',1)">+ Ajouter</button>`}</div>`}).join('')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✓ '+ALL[id].n+' ajouté');renderItems();renderCart()}
+function totals(){let q=0,t=0;for(const k in cart){q+=cart[k];t+=cart[k]*ALL[k].p}return{q,t}}
+function renderCart(){
+  const ks=Object.keys(cart),{q,t}=totals();
+  $('#lines').innerHTML=ks.length?ks.map(k=>`<div class="cl"><span class="n">${ALL[k].n}</span><div class="qty"><button onclick="chg('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chg('${k}',1)">+</button></div><b>${eur(cart[k]*ALL[k].p)}</b></div>`).join('')
+    :'<p class="empty">Votre panier est vide — ajoutez un plat de la carte 🍟</p>';
+  $('#total').textContent=eur(t);$('#fq').textContent=q;$('#ft').textContent=eur(t);
+  $('#sb').disabled=!q;$('#sb').textContent=q?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+  $('#fab-cart').style.display=q?'flex':'none';
+}
+function hours(){
+  const n=new Date();n.setMinutes(Math.ceil((n.getMinutes()+25)/15)*15,0,0);let o='';
+  for(let i=0;i<16;i++){const d=new Date(n.getTime()+i*900000);o+=`<option>${d.toTimeString().slice(0,5)}</option>`}
+  $('#hour').innerHTML=o;
+}
+document.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;
+  $('#hour').style.display=slot==='time'?'block':'none';if(slot==='time')hours();
+});
+
+/* --- commandes / écran cuisine (localStorage) --- */
+const KEY='snack2001_orders';
+let orders=[];try{orders=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){orders=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(orders))}catch(e){}}
+function nextNum(){return orders.reduce((a,o)=>Math.max(a,o.num),100)+1}
+function recap(o){
+  return `🛎️ Nouvelle commande #CMD-${o.num}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+
+  `\n💶 Total : ${eur(o.total)} (à payer au comptoir)\n🕐 Retrait : ${o.when}\n👤 ${o.name} · ${o.phone}`+(o.rq?`\n📝 ${o.rq}`:'');
+}
+function order(e){
+  e.preventDefault();const {t}=totals();if(!t)return false;
+  const when=slot==='asap'?'Dès que possible (15-20 min)':'à '+$('#hour').value;
+  const o={num:nextNum(),items:Object.keys(cart).map(k=>({n:ALL[k].n,q:cart[k],p:ALL[k].p})),total:t,when,
+    name:$('#nm').value.trim(),phone:$('#ph').value.trim(),rq:$('#rq').value.trim(),st:'wait',at:new Date().toTimeString().slice(0,5)};
+  orders.unshift(o);save();renderK();
+  const msg=recap(o);
+  $('#ok').style.display='block';
+  $('#ok').innerHTML=`<div class="okc">🎉 <b>Commande #CMD-${o.num} envoyée !</b><br>Merci ${esc(o.name)}, retrait ${esc(when)} au 28 Rue de Wautier. Paiement au comptoir.</div>
+  <div class="mgr"><h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+   <div class="wa"><div class="top"><i>💬</i> WhatsApp · Snack 2001 — Commandes</div>
+   <div class="bub">${esc(msg)}<small>${o.at} ✓✓</small></div></div>
+   <div class="acts"><button class="c1" onclick="confirmO(${o.num},this)">✅ Confirmer en 1 clic</button>
+   <a class="c2" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">📲 Tester sur WhatsApp</a></div>
+   <div class="conf" id="cf${o.num}"></div>
+   <p class="note">La même commande vient d'apparaître sur l'écran cuisine ↓</p></div>`;
+  cart={};renderItems();renderCart();$('#f').reset();
+  toast('Commande #CMD-'+o.num+' reçue en cuisine 📟');
+  setTimeout(()=>go('ok'),150);
+  return false;
+}
+function confirmO(n,b){
+  setSt(n,'prep');b.disabled=true;b.textContent='✓ Commande confirmée';
+  const c=document.getElementById('cf'+n);c.style.display='block';
+  c.textContent='✅ #CMD-'+n+' confirmée — le client reçoit : « Votre commande est acceptée, prête dans 15 min chez Snack 2001 ».';
+}
+function setSt(n,s){const o=orders.find(x=>x.num===n);if(!o)return;o.st=s;
+  if(s==='prep'){o.eta=new Date(Date.now()+900000).toTimeString().slice(0,5)}save();renderK();
+  toast(s==='prep'?'🔥 #CMD-'+n+' en préparation':'✅ #CMD-'+n+' prête — client prévenu')}
+function renderK(){
+  const L={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+  $('#tickets').innerHTML=orders.length?orders.map(o=>`<div class="tk ${o.st}">
+   <div class="h"><b>#CMD-${o.num}</b><span class="st">${L[o.st]}</span></div>
+   <div class="meta">Reçue à ${o.at} · Retrait : <b>${esc(o.when)}</b>${o.eta?` · Prête vers ${o.eta}`:''}</div>
+   <ul>${o.items.map(i=>`<li><span>${i.q}× ${esc(i.n)}</span><span>${eur(i.q*i.p)}</span></li>`).join('')}</ul>
+   <div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)} · <b>${eur(o.total)}</b> au comptoir</div>
+   ${o.rq?`<div class="rq">📝 ${esc(o.rq)}</div>`:''}
+   <div class="ab"><button class="a1" ${o.st!=='wait'?'disabled':''} onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>
+   <button class="a2" ${o.st==='ready'?'disabled':''} onclick="setSt(${o.num},'ready')">🔥 Prête</button>
+   <a class="a3" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join('')
+   :'<div class="kempty">Aucune commande pour l\'instant.<br>Passez une commande test dans la carte ci-dessus : elle apparaîtra ici en direct.</div>';
+  const c=s=>orders.filter(o=>o.st===s).length;
+  $('#s1').textContent=c('wait');$('#s2').textContent=c('prep');$('#s3').textContent=c('ready');
+  $('#hcnt').textContent=c('wait')+c('prep');
+}
+function resetK(){if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}}
+addEventListener('storage',e=>{if(e.key===KEY){try{orders=JSON.parse(e.newValue||'[]')}catch(x){orders=[]}renderK()}});
+
+/* --- assistant 24/7 --- */
+const FAQ=[
+ ["📍 Adresse & horaires ?","Snack 2001 se trouve au <b>28 Rue de Wautier, 1020 Bruxelles (Laeken)</b>. Pour les horaires du jour, voyez notre <a href='https://www.facebook.com/snack2001/' target='_blank' rel='noopener' style='color:#ffc233'>page Facebook</a> ou appelez le <a href='tel:+32489379857' style='color:#ffc233'>+32 489 37 98 57</a>."],
+ ["🍔 Carte & allergènes ?","Toute la carte est en ligne avec les prix. Pour un allergène (gluten, lait, sésame…), indiquez-le dans le champ <b>« Remarque »</b> : l'équipe le voit directement sur l'écran cuisine."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », comptez <b>15-20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, sans frais."],
+ ["👤 Parler au gérant","Bien sûr ! Écrivez directement sur <a href='https://wa.me/32489379857' target='_blank' rel='noopener' style='color:#25d366'>WhatsApp</a> ou appelez le <a href='tel:+32489379857' style='color:#ffc233'>+32 489 37 98 57</a>."]
+];
+$('#qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('#bb');b.insertAdjacentHTML('beforeend',`<div class="msg u">${FAQ[i][0]}</div>`);b.scrollTop=b.scrollHeight;
+  setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350)}
+function bot(o){$('#bot').classList.toggle('open',!!o)}
+
+renderCats();renderItems();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-2001-f154';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
