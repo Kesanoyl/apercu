@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Maison Du Kebab — Click & Collect · Saint-Nicolas (Liège)</title>
+<meta name="description" content="Commandez à emporter chez La Maison Du Kebab, 1 Rue Murébure 4420 Saint-Nicolas. Click & Collect direct, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#16110d">
+<style>
+:root{--bg:#16110d;--bg2:#211912;--card:#2a2018;--line:#3b2e22;--txt:#f7efe6;--mut:#b9a896;--gold:#f4a52a;--red:#d8452b;--green:#2fb36d;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#3a1f0f,#5a2a14);border-bottom:1px solid #6b3a1d;font-size:13px;position:relative}
+#promo .wrap{padding:10px 40px 10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo b{color:var(--gold)}
+#promo .pills{display:flex;flex-wrap:wrap;gap:6px}
+#promo .pills span{background:rgba(255,255,255,.08);padding:2px 8px;border-radius:99px;font-size:12px}
+#promo .acts{display:flex;gap:10px;align-items:center}
+#promo .acts button{background:var(--gold);color:#1a120a;font-weight:700;padding:4px 10px;border-radius:99px;font-size:12px}
+#promo .acts a{font-size:12px;opacity:.85}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;font-size:18px;opacity:.7}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,17,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:16px;letter-spacing:.3px;line-height:1.1}
+.brand small{display:block;color:var(--gold);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.hbtn{display:flex;gap:8px}
+.hbtn a{font-size:13px;font-weight:600;padding:8px 12px;border-radius:99px;text-decoration:none;border:1px solid var(--line)}
+.hbtn .wa{background:var(--wa);color:#062b14;border-color:var(--wa)}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:34px 0 26px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 10%,rgba(244,165,42,.22),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(216,69,43,.18),transparent 70%)}
+.hero .wrap{position:relative;display:grid;gap:22px}
+.tag{display:inline-flex;gap:6px;align-items:center;background:rgba(47,179,109,.14);color:#7fe0a9;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
+.hero h1{font-size:clamp(28px,7vw,48px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--gold),#e8791f);color:#1a120a;box-shadow:0 8px 24px rgba(244,165,42,.25)}
+.btn.s{border:1px solid var(--line);background:var(--bg2)}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.benef div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mut)}
+.benef b{display:block;color:var(--txt);font-size:14px}
+.heroart{display:none}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center}.heroart{display:block}}
+/* Tabs */
+.tabs{position:sticky;top:62px;z-index:30;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px}
+.tab{flex:1;padding:11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;display:flex;justify-content:center;align-items:center;gap:6px}
+.tab.on{background:var(--txt);color:var(--bg)}
+.cnt{background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;min-width:20px}
+.cnt.z{background:#555}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut)}
+.cat.on{background:var(--gold);color:#1a120a;border-color:var(--gold)}
+section{padding:26px 0}
+h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.note{font-size:12px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line);padding:8px 12px;border-radius:10px;margin:8px 0}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center}
+.ico{width:64px;height:64px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 30% 30%,#4a3524,#2a1d13)}
+.item h3{font-size:15px}
+.item p{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;color:var(--gold)}
+.add{background:var(--gold);color:#1a120a;font-weight:700;font-size:13px;padding:7px 12px;border-radius:10px}
+.qty{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--bg2);font-weight:800}
+.qty span{min-width:16px;text-align:center;font-weight:700}
+/* Cart bar */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:linear-gradient(135deg,var(--gold),#e8791f);color:#1a120a;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s;max-width:560px;margin:0 auto}
+#bar.show{transform:none}
+/* Drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg2);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s;max-width:620px;margin:0 auto;padding:18px 16px 28px}
+.drawer.show{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dh button{width:34px;height:34px;border-radius:50%;background:var(--card);font-size:18px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:12px 0}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:13px;background:var(--bg)}
+.slot b{display:block;font-size:14px}
+.slot.on{border-color:var(--gold);background:rgba(244,165,42,.12)}
+.pay{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-top:12px}
+.full{width:100%;margin-top:16px}
+/* Success + manager preview */
+.ok{text-align:center;padding:6px 0 10px}
+.ok .num{font-size:26px;font-weight:900;color:var(--gold)}
+.mgr{background:#0f1a14;border:1px solid #1f4a33;border-radius:18px;padding:14px;margin-top:16px}
+.mgr h4{font-size:14px;color:#7fe0a9;margin-bottom:10px}
+.notif{background:#fff;color:#111;border-radius:14px;padding:12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.notif .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:6px}
+.notif .wa-i{width:22px;height:22px;border-radius:6px;background:var(--wa);display:grid;place-items:center;color:#fff;font-size:13px}
+.notif pre{white-space:pre-wrap;font-family:inherit;line-height:1.45}
+.conf{background:var(--wa);color:#062b14;font-weight:800;padding:12px;border-radius:12px;width:100%;margin-top:10px}
+.conf.done{background:#1f4a33;color:#bff3d4}
+/* Kitchen */
+#cuisine{display:none}
+.kh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7fe0a9}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--txt)}
+.order{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px;animation:in .4s}
+.order.prep{border-left-color:#3b8de0}.order.ready{border-left-color:var(--green);opacity:.85}
+@keyframes in{from{transform:translateY(-8px);opacity:0}}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.oh b{font-size:17px}
+.st{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(244,165,42,.18);color:var(--gold);white-space:nowrap}
+.prep .st{background:rgba(59,141,224,.18);color:#8cc0f5}.ready .st{background:rgba(47,179,109,.18);color:#7fe0a9}
+.order ul{list-style:none;margin:8px 0;font-size:14px}
+.order .meta{font-size:12px;color:var(--mut)}
+.order .rem{font-size:12px;background:rgba(216,69,43,.15);color:#ffb3a3;padding:6px 8px;border-radius:8px;margin-top:6px}
+.oa{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.oa button,.oa a{flex:1;min-width:110px;font-size:12px;font-weight:700;padding:9px;border-radius:10px;text-align:center;text-decoration:none;background:var(--bg);border:1px solid var(--line)}
+.oa .g{background:var(--green);border-color:var(--green);color:#04210f}
+.oa .o{background:var(--red);border-color:var(--red);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;border:1px dashed var(--line);border-radius:14px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .e{font-size:28px}
+.roi h3{font-size:16px;margin:6px 0 4px}
+.roi p{font-size:13px;color:var(--mut)}
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cbox p{margin:6px 0;font-size:14px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:220px;background:var(--bg2)}
+.map iframe{width:100%;height:100%;min-height:220px;border:0;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px 30px;border-top:1px solid var(--line)}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:86px;z-index:55}
+#botb{background:var(--txt);color:var(--bg);font-weight:700;font-size:13px;padding:10px 14px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#botp{position:absolute;right:0;bottom:52px;width:min(320px,calc(100vw - 28px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#botp.show{display:block;animation:in .25s}
+.msg{background:var(--card);border-radius:12px 12px 12px 4px;padding:10px;font-size:13px;margin:8px 0}
+.msg.me{background:var(--gold);color:#1a120a;border-radius:12px 12px 4px 12px;margin-left:30px}
+.qs{display:flex;flex-direction:column;gap:6px}
+.qs button{text-align:left;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-150%);background:var(--green);color:#04210f;font-weight:700;padding:10px 16px;border-radius:12px;z-index:90;transition:transform .3s;font-size:14px;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo" role="note">
+  <div class="wrap">
+    <span>Aperçu Click & Collect personnalisé conçu pour <b>La Maison Du Kebab</b> —</span>
+    <span class="pills"><span>✅ 0 % commission UberEats/Deliveroo</span><span>📱 Carte + panier mobile en 30 s</span><span>📟 Commandes en direct cuisine / WhatsApp</span></span>
+    <span class="acts"><button onclick="go('carte')">Tester la commande ↓</button><a href="mailto:yliesmess@gmail.com?subject=La%20Maison%20Du%20Kebab%20-%20Click%20%26%20Collect">Me répondre →</a></span>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="La Maison Du Kebab">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a52a"/><stop offset="1" stop-color="#d8452b"/></linearGradient></defs>
+        <path d="M32 4 L58 24 V58 a2 2 0 0 1-2 2 H8 a2 2 0 0 1-2-2 V24 Z" fill="url(#lg)"/>
+        <rect x="30.5" y="12" width="3" height="44" rx="1.5" fill="#16110d"/>
+        <path d="M22 22 h20 l-2 7 h-16 z M21 31 h22 l-2 7 h-18 z M22 40 h20 l-2 7 h-16 z" fill="#16110d" opacity=".85"/>
+        <circle cx="32" cy="10" r="3" fill="#16110d"/>
+      </svg>
+      <span><strong>La Maison Du Kebab</strong><small>Saint-Nicolas · Liège</small></span>
+    </a>
+    <div class="hbtn">
+      <a href="tel:+32465708735" aria-label="Appeler">📞</a>
+      <a class="wa" href="https://wa.me/32465708735?text=Bonjour%20La%20Maison%20Du%20Kebab%2C%20" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">🟢 Click & Collect · Paiement au comptoir</span>
+      <h1>Votre kebab <em>prêt en 15-20 min</em>, sans attendre au comptoir.</h1>
+      <p>Choisissez sur la carte, validez en 30 secondes, récupérez chaud au 1 Rue Murébure à Saint-Nicolas. Zéro appli, zéro frais.</p>
+      <div class="cta">
+        <button class="btn p" onclick="go('carte')">🥙 Commander à emporter</button>
+        <button class="btn s" onclick="showTab('cuisine');go('tabs')">📟 Voir l’écran Cuisine</button>
+      </div>
+      <div class="benef">
+        <div><b>0 %</b>commission plateformes</div>
+        <div><b>30 s</b>pour commander</div>
+        <div><b>Live</b>écran cuisine + WhatsApp</div>
+      </div>
+    </div>
+    <div class="heroart" aria-hidden="true">
+      <svg viewBox="0 0 320 300" width="100%">
+        <circle cx="160" cy="150" r="130" fill="#2a2018"/>
+        <circle cx="160" cy="150" r="100" fill="none" stroke="#f4a52a" stroke-opacity=".3" stroke-dasharray="4 8"/>
+        <path d="M110 70 Q160 40 210 70 L190 250 Q160 265 130 250 Z" fill="#e9c58c"/>
+        <path d="M122 90 Q160 70 198 90 L192 140 Q160 125 128 140 Z" fill="#8b4a22"/>
+        <path d="M128 140 Q160 125 192 140 L188 175 Q160 162 132 175Z" fill="#3e9b4f"/>
+        <circle cx="145" cy="150" r="7" fill="#d8452b"/><circle cx="175" cy="155" r="7" fill="#d8452b"/>
+        <path d="M132 175 Q160 162 188 175 L185 200 Q160 190 135 200Z" fill="#fff6e6"/>
+        <text x="160" y="290" text-anchor="middle" fill="#f4a52a" font-size="14" font-weight="700" font-family="system-ui">Fait minute · Saint-Nicolas</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="wrap">
+    <button class="tab on" id="t-carte" onclick="showTab('carte')">🥙 Carte & Commande</button>
+    <button class="tab" id="t-cuisine" onclick="showTab('cuisine')">📟 Écran Cuisine <span class="cnt z" id="kc">0</span></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="carte">
+    <h2>La carte à emporter</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez. Retrait sur place, paiement au comptoir.</p>
+    <p class="note">ℹ️ Démo : plats & prix d’exemple typiques d’un snack kebab — remplacés par votre vraie carte en 48 h.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+  </section>
+
+  <section id="cuisine">
+    <div class="kh">
+      <div><h2>📟 Espace Cuisine — Commandes reçues</h2><span class="live"><i></i> En direct · mis à jour automatiquement</span></div>
+      <button class="btn s" style="padding:8px 12px;font-size:12px" onclick="clearOrders()">🗑️ Vider la démo</button>
+    </div>
+    <p class="note">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec un bip sonore.</p>
+    <div class="stats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>En préparation</div><div><b id="s3">0</b>Prêtes</div></div>
+    <div class="grid" id="orders"></div>
+  </section>
+
+  <section id="roi">
+    <h2>Ce que ça change concrètement pour La Maison Du Kebab</h2>
+    <p class="sub">Un outil qui travaille pour vous, même quand la file d’attente déborde.</p>
+    <div class="roi">
+      <div><span class="e">💸</span><h3>0 % commission, zéro abonnement</h3><p>Sur une commande de 25 €, UberEats/Deliveroo prennent souvent 25-30 %. Ici, 100 % du ticket reste chez vous.</p></div>
+      <div><span class="e">📵</span><h3>Moins d’appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, claire, avec l’heure de retrait. Moins d’erreurs, plus de rythme.</p></div>
+      <div><span class="e">📈</span><h3>Panier moyen en hausse</h3><p>Clients du soir et du week-end captés depuis Google, qui ajoutent frites, boissons et desserts en un clic.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <div class="cbox">
+        <p>📍 <b>1 Rue Murébure, 4420 Saint-Nicolas</b> (Liège, Belgique)</p>
+        <p>📞 <a href="tel:+32465708735">+32 465 70 87 35</a></p>
+        <p>🛍️ À emporter · Click & Collect · paiement au comptoir</p>
+        <div class="cta">
+          <a class="btn p" href="https://wa.me/32465708735?text=Bonjour%20La%20Maison%20Du%20Kebab%2C%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn s" href="tel:+32465708735">📞 Appeler</a>
+          <a class="btn s" href="https://www.google.com/maps/search/?api=1&query=1+Rue+Mur%C3%A9bure+4420+Saint-Nicolas" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=5.52%2C50.62%2C5.55%2C50.64&layer=mapnik&marker=50.63%2C5.535"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> La Maison Du Kebab · Saint-Nicolas (Liège) — Aperçu de démonstration · <a href="mailto:yliesmess@gmail.com">Une question sur cet aperçu ?</a></footer>
+
+<button id="bar" onclick="openCart()"><span id="barq">0 article</span><span>Voir le panier · <span id="bart">0,00 €</span> →</span></button>
+
+<div class="ov" id="ov" onclick="closeCart()"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Panier"><div id="dc"></div></div>
+
+<div id="bot">
+  <div id="botp">
+    <b>💬 Assistant La Maison Du Kebab</b>
+    <div class="msg">Bonjour 👋 Une question avant de commander ?</div>
+    <div id="botlog"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="botb" onclick="document.getElementById('botp').classList.toggle('show')">💬 Assistant 24/7</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const PHONE='32465708735';
+const MENU=[
+ {c:'Kebabs & Dürüms',i:[
+  {id:'k1',n:'Pita Kebab',d:'Viande grillée, salade, tomate, oignon, sauce au choix',p:7.5,e:'🥙'},
+  {id:'k2',n:'Dürüm Kebab',d:'Galette roulée, viande, crudités, sauce',p:8.5,e:'🌯'},
+  {id:'k3',n:'Dürüm Poulet',d:'Poulet mariné, crudités, sauce blanche',p:8.5,e:'🌯'},
+  {id:'k4',n:'Pita Falafel (végé)',d:'Falafels maison, crudités, sauce tahini',p:7,e:'🧆'}]},
+ {c:'Assiettes',i:[
+  {id:'a1',n:'Assiette Kebab',d:'Viande, frites, salade, sauce',p:13.5,e:'🍽️'},
+  {id:'a2',n:'Assiette Mixte',d:'Kebab + poulet, frites, salade',p:15,e:'🍽️'}]},
+ {c:'Burgers & Snacks',i:[
+  {id:'b1',n:'Cheeseburger',d:'Steak, cheddar, oignons, sauce maison',p:6.5,e:'🍔'},
+  {id:'b2',n:'Mitraillette Kebab',d:'Demi-baguette, viande, frites, sauce',p:9,e:'🥖'},
+  {id:'b3',n:'Nuggets x6',d:'Croustillants, sauce au choix',p:5,e:'🍗'}]},
+ {c:'Frites & Menus',i:[
+  {id:'f1',n:'Frites moyennes',d:'Frites belges, sauce au choix',p:3.5,e:'🍟'},
+  {id:'f2',n:'Formule Menu',d:'+ frites + boisson 33cl avec un sandwich',p:4,e:'🥤'}]},
+ {c:'Boissons & Desserts',i:[
+  {id:'d1',n:'Canette 33cl',d:'Coca, Fanta, Ice Tea, eau',p:2,e:'🥫'},
+  {id:'d2',n:'Ayran',d:'Boisson lactée traditionnelle',p:2,e:'🥛'},
+  {id:'d3',n:'Baklava x2',d:'Feuilleté miel & pistache',p:3.5,e:'🍯'}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+let cart={},cat=0,slot='asap';
+const $=id=>document.getElementById(id);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function go(id){const el=$(id);if(id==='carte')showTab('carte');setTimeout(()=>{const y=$(id).getBoundingClientRect().top+scrollY-(id==='tabs'?62:124);scrollTo({top:y,behavior:'smooth'})},30)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+function renderCats(){$('cats').innerHTML=['Tout'].concat(MENU.map(c=>c.c)).map((n,i)=>`<button class="cat ${i===cat?'on':''}" onclick="cat=${i};renderCats();renderMenu()">${n}</button>`).join('')}
+function renderMenu(){
+ const list=cat===0?MENU.flatMap(c=>c.i):MENU[cat-1].i;
+ $('menu').innerHTML=list.map(x=>`<div class="item"><div class="ico">${x.e}</div><div style="flex:1;min-width:0"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">${eur(x.p)}</span>${cart[x.id]?`<span class="qty"><button onclick="chg('${x.id}',-1)" aria-label="Moins">−</button><span>${cart[x.id]}</span><button onclick="chg('${x.id}',1)" aria-label="Plus">+</button></span>`:`<button class="add" onclick="chg('${x.id}',1)">+ Ajouter</button>`}</div></div></div>`).join('');
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✅ '+ALL[id].n+' ajouté');renderMenu();renderBar();if($('drawer').classList.contains('show'))renderCart()}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[k,q])=>a+ALL[k].p*q,0);
+function renderBar(){const n=count();$('bar').classList.toggle('show',n>0);$('barq').textContent=n+' article'+(n>1?'s':'');$('bart').textContent=eur(total())}
+
+function slots(){const out=[],d=new Date(Date.now()+35*60000);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);for(let i=0;i<10;i++){out.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}return out}
+function openCart(){renderCart();$('ov').classList.add('show');$('drawer').classList.add('show');document.body.style.overflow='hidden'}
+function closeCart(){$('ov').classList.remove('show');$('drawer').classList.remove('show');document.body.style.overflow=''}
+function renderCart(){
+ if(!count()){$('dc').innerHTML=`<div class="dh"><h2>Votre panier</h2><button onclick="closeCart()">×</button></div><p class="empty">Panier vide — ajoutez un kebab 🥙</p>`;return}
+ const s=slots();
+ $('dc').innerHTML=`<div class="dh"><h2>Votre commande</h2><button onclick="closeCart()" aria-label="Fermer">×</button></div>
+ ${Object.entries(cart).map(([k,q])=>`<div class="line"><span>${ALL[k].e} ${ALL[k].n}<br><small style="color:var(--mut)">${eur(ALL[k].p)}</small></span><span class="qty"><button onclick="chg('${k}',-1)">−</button><span>${q}</span><button onclick="chg('${k}',1)">+</button></span><b>${eur(ALL[k].p*q)}</b></div>`).join('')}
+ <div class="tot"><span>Total</span><span>${eur(total())}</span></div>
+ <form id="f" onsubmit="return order(event)">
+  <label>⏱️ Retrait</label>
+  <div class="slots"><button type="button" class="slot ${slot==='asap'?'on':''}" onclick="slot='asap';renderCart()"><b>⚡ Dès que possible</b>15-20 min</button><button type="button" class="slot ${slot!=='asap'?'on':''}" onclick="slot='${s[0]}';renderCart()"><b>🕒 Heure précise</b>Choisir un créneau</button></div>
+  ${slot!=='asap'?`<select id="hr" style="margin-top:8px">${s.map(h=>`<option ${h===slot?'selected':''}>${h}</option>`).join('')}</select>`:''}
+  <label for="nm">Prénom / Nom *</label><input id="nm" required autocomplete="name" placeholder="Ex : Karim" value="${esc(localStorage.mdk_nm||'')}">
+  <label for="tl">Téléphone *</label><input id="tl" required type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ .]{8,}" placeholder="Ex : 0470 12 34 56" value="${esc(localStorage.mdk_tl||'')}">
+  <label for="rm">Remarque (sauce, sans oignon, allergie…)</label><textarea id="rm" rows="2" placeholder="Ex : sauce samouraï, sans oignon"></textarea>
+  <div class="pay">💶 Paiement au comptoir au retrait (espèces / carte)</div>
+  <button class="btn p full" type="submit">Valider ma commande · ${eur(total())}</button>
+ </form>`;
+}
+
+let orders=JSON.parse(localStorage.mdk_orders||'[]');
+const save=()=>localStorage.mdk_orders=JSON.stringify(orders);
+function nextNum(){const n=+(localStorage.mdk_n||100)+1;localStorage.mdk_n=n;return 'CMD-'+n}
+function order(e){
+ e.preventDefault();
+ const nm=$('nm').value.trim(),tl=$('tl').value.trim(),rm=$('rm').value.trim();
+ const now=new Date(),asap=slot==='asap';
+ const pick=asap?new Date(now.getTime()+18*60000).toTimeString().slice(0,5):($('hr')?$('hr').value:slot);
+ const o={num:nextNum(),nm,tl,rm,asap,pick,at:now.toTimeString().slice(0,5),items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),total:total(),st:0};
+ localStorage.mdk_nm=nm;localStorage.mdk_tl=tl;
+ orders.unshift(o);save();renderOrders();
+ const txt=`🛎️ Nouvelle commande #${o.num}\n👤 ${nm} · ${tl}\n⏱️ Retrait : ${asap?'Dès que possible (~'+pick+')':pick}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}${rm?'\n📝 '+rm:''}\n💶 Total : ${eur(o.total)} — à payer au comptoir`;
+ $('dc').innerHTML=`<div class="dh"><span></span><button onclick="closeCart()">×</button></div>
+ <div class="ok"><div style="font-size:44px">✅</div><h2>Commande envoyée !</h2><div class="num">#${o.num}</div><p class="sub">Retrait ${asap?'dans 15-20 min (vers '+pick+')':'à '+pick} · 1 Rue Murébure, Saint-Nicolas<br>Total ${eur(o.total)} — paiement au comptoir</p></div>
+ <div class="mgr"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+  <div class="notif"><div class="top"><span class="wa-i">✆</span><b>WhatsApp</b> · La Maison Du Kebab · maintenant</div><pre>${esc(txt)}</pre></div>
+  <button class="conf" id="cf" onclick="confirmMgr('${o.num}')">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <p class="sub" style="margin:8px 0 0;font-size:12px">+ affichage instantané sur l’écran cuisine ↓ et copie par email/tablette si souhaité.</p>
+ </div>
+ <button class="btn s full" onclick="closeCart();showTab('cuisine');go('tabs')">📟 Voir la commande sur l’écran Cuisine</button>`;
+ cart={};slot='asap';renderMenu();renderBar();toast('🛎️ #'+o.num+' reçue en cuisine');
+ return false;
+}
+function confirmMgr(num){const o=orders.find(x=>x.num===num);if(o&&o.st===0){o.st=1;save();renderOrders()}const b=$('cf');b.classList.add('done');b.textContent='✔️ Confirmée — le client reçoit « Votre commande sera prête dans 15 min »';b.disabled=true}
+
+const ST=['⏳ En attente','🔥 En préparation','✅ Prête'],CL=['','prep','ready'];
+function setSt(i,s){orders[i].st=s;save();renderOrders();toast(s===1?'Commande acceptée — 15 min':'Commande prête 🔥')}
+function waLink(o){let p=o.tl.replace(/[^\d+]/g,'');if(p.startsWith('+'))p=p.slice(1);else if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='32'+p.slice(1);
+ const m=o.st===2?`Bonjour ${o.nm}, votre commande #${o.num} est prête ✅ À tout de suite au 1 Rue Murébure ! Total : ${eur(o.total)} — La Maison Du Kebab`:`Bonjour ${o.nm}, votre commande #${o.num} est bien reçue 👍 Retrait prévu ${o.pick}. Récap : ${o.items.map(i=>i.q+'× '+i.n).join(', ')} — Total ${eur(o.total)}. La Maison Du Kebab`;
+ return 'https://wa.me/'+p+'?text='+encodeURIComponent(m)}
+function renderOrders(){
+ const c=[0,0,0];orders.forEach(o=>c[o.st]++);
+ $('s1').textContent=c[0];$('s2').textContent=c[1];$('s3').textContent=c[2];
+ const live=c[0]+c[1];$('kc').textContent=live;$('kc').classList.toggle('z',!live);
+ $('orders').innerHTML=orders.length?orders.map((o,i)=>`<div class="order ${CL[o.st]}"><div class="oh"><div><b>#${o.num}</b><div class="meta">👤 ${esc(o.nm)} · ${esc(o.tl)}</div></div><span class="st">${ST[o.st]}</span></div>
+ <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${x.n}</li>`).join('')}</ul>
+ ${o.rm?`<div class="rem">📝 ${esc(o.rm)}</div>`:''}
+ <div class="meta" style="margin-top:6px">🕒 Reçue ${o.at} · Retrait <b style="color:var(--txt)">${o.asap?'ASAP ~'+o.pick:o.pick}</b> · 💶 ${eur(o.total)} au comptoir</div>
+ <div class="oa">${o.st===0?`<button class="g" onclick="setSt(${i},1)">✅ Accepter 15 min</button>`:''}${o.st<2?`<button class="o" onclick="setSt(${i},2)">🔥 Prête</button>`:''}<a href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join('')
+ :`<div class="empty">Aucune commande pour l’instant.<br>Passez une commande test depuis la carte : elle apparaît ici instantanément 🛎️<br><br><button class="btn p" onclick="go('carte')">🥙 Passer une commande test</button></div>`;
+}
+function clearOrders(){if(confirm('Vider les commandes de démonstration ?')){orders=[];save();localStorage.mdk_n=100;renderOrders()}}
+function showTab(t){$('carte').style.display=t==='carte'?'':'none';$('cuisine').style.display=t==='cuisine'?'block':'none';$('t-carte').classList.toggle('on',t==='carte');$('t-cuisine').classList.toggle('on',t==='cuisine')}
+addEventListener('storage',e=>{if(e.key==='mdk_orders'){orders=JSON.parse(e.newValue||'[]');renderOrders();toast('🛎️ Nouvelle commande reçue')}});
+
+const FAQ=[
+ ['📍 Adresse & horaires ?','Nous sommes au <b>1 Rue Murébure, 4420 Saint-Nicolas</b> (Liège). Pour les horaires du jour, un message WhatsApp suffit : <a href="https://wa.me/'+PHONE+'" target="_blank" rel="noopener">écrire au gérant</a>.'],
+ ['🌶️ Carte, sauces & allergènes ?','Toute la carte est sur cette page. Indiquez vos allergies ou préférences (sans oignon, sauce…) dans le champ <b>Remarque</b> : la cuisine les voit en rouge sur sa commande.'],
+ ['⏱️ Délai de retrait ?','En « Dès que possible », comptez <b>15-20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir au retrait.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+PHONE+'" target="_blank" rel="noopener">💬 WhatsApp</a> ou <a href="tel:+'+PHONE+'">📞 +32 465 70 87 35</a>.']
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){$('botlog').innerHTML+=`<div class="msg me">${FAQ[i][0]}</div><div class="msg">${FAQ[i][1]}</div>`;const p=$('botp');p.scrollTop=p.scrollHeight}
+$('botp').style.maxHeight='70vh';$('botp').style.overflowY='auto';
+
+$('yr').textContent=new Date().getFullYear();
+renderCats();renderMenu();renderBar();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-maison-du-kebab-d287';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
