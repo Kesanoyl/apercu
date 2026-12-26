@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack pita standard — Click & Collect à Liège</title>
+<meta name="description" content="Snack pita standard, Rue Ernest Solvay, 4000 Liège. Commandez vos pitas, durums et assiettes en ligne et retirez au comptoir.">
+<meta name="theme-color" content="#1c1410">
+<style>
+:root{--bg:#fbf6ef;--ink:#1c1410;--mut:#6f6258;--card:#fff;--line:#eadfd2;--brand:#d9481c;--brand2:#f2a93b;--ok:#1f9d55;--wa:#25d366;--r:16px;--sh:0 8px 30px rgba(28,20,16,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau prospect */
+#promo{background:var(--ink);color:#f7eadb;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 40px 9px 16px}
+#promo b{color:var(--brand2)}
+#promo .pts{opacity:.85}
+#promo .go{background:var(--brand);color:#fff;padding:4px 10px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap}
+#promo .me{color:#f7eadb;opacity:.8;white-space:nowrap}
+#promo .x{position:absolute;right:8px;top:6px;font-size:20px;color:#f7eadb;width:28px;height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo .t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:16px}
+.logo .t small{display:block;font-weight:600;font-size:10.5px;color:var(--brand);letter-spacing:.14em;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.kbtn .n{background:var(--brand);border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1a12,#4a2617 60%,#7a3417);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:48px 16px 40px}
+.tag{display:inline-block;background:rgba(242,169,59,.18);color:var(--brand2);border:1px solid rgba(242,169,59,.4);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(30px,8vw,52px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 10px;max-width:640px}
+.hero h1 span{color:var(--brand2)}
+.hero p{opacity:.9;max-width:520px;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brand);color:#fff;box-shadow:0 6px 20px rgba(217,72,28,.35)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.wa{background:var(--wa);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px}
+.chips span{background:rgba(0,0,0,.28);padding:6px 11px;border-radius:99px}
+/* Menu */
+section{padding:40px 0}
+h2{font-size:clamp(24px,5.5vw,34px);letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--mut);margin-top:6px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:30}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px;margin-top:10px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.item .ic{flex:0 0 52px;height:52px;border-radius:12px;background:#fdeee2;display:grid;place-items:center;font-size:26px}
+.item .bd{flex:1;min-width:0}
+.item h3{font-size:15.5px;line-height:1.25}
+.item p{font-size:13px;color:var(--mut);margin:3px 0 8px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800}
+.add{background:var(--brand);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:13.5px}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#fdeee2;border-radius:10px}
+.qty button{width:32px;height:32px;font-size:18px;font-weight:700;color:var(--brand)}
+.qty b{min-width:20px;text-align:center}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;background:#fff3d6;color:#8a5a00;padding:1px 7px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.cat-h{font-size:18px;margin:18px 0 10px;grid-column:1/-1}
+/* Cart */
+.cartbox{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.cartbox h3{font-size:18px;display:flex;justify-content:space-between}
+.lines{margin:12px 0;display:grid;gap:8px;max-height:260px;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:center}
+.line .q{display:flex;align-items:center;gap:6px}
+.line .q button{width:26px;height:26px;border-radius:8px;background:#fdeee2;color:var(--brand);font-weight:800}
+.empty{color:var(--mut);font-size:14px;padding:14px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed var(--line);padding-top:12px}
+form{display:grid;gap:10px;margin-top:14px}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdfa}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand2);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;color:var(--ink);font-size:13.5px;cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--brand);background:#fff4ee}
+.note{font-size:12px;color:var(--mut)}
+.submit{background:var(--brand);color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:16px}
+.submit:disabled{opacity:.45}
+/* Floating cart bar (mobile) */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirmation + manager preview */
+#confirm{display:none;margin-top:16px}
+#confirm.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.okbox{background:#eafaf0;border:1px solid #bfe9cf;border-radius:14px;padding:14px;font-size:14px}
+.okbox b.num{font-size:20px;display:block;color:var(--ok)}
+.mgr{margin-top:12px;border-radius:16px;background:#0b141a;color:#e9edef;padding:14px;font-size:13.5px}
+.mgr .hd{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand2);font-weight:800;margin-bottom:8px}
+.bubble{background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;white-space:pre-line;line-height:1.45}
+.bubble small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:4px}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .acts button,.mgr .acts a{flex:1;padding:10px;border-radius:10px;font-weight:700;text-align:center;text-decoration:none;font-size:13.5px}
+.c1{background:var(--wa);color:#08321c}
+.c2{background:#2a3942;color:#e9edef}
+/* Kitchen */
+#kitchen{position:fixed;inset:0;z-index:80;background:#111;color:#f4f4f4;display:none;flex-direction:column}
+#kitchen.show{display:flex}
+.kh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #2a2a2a;gap:8px}
+.kh h2{font-size:19px}
+.kh .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7ee2a8}
+.kh .live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.kstats{display:flex;gap:8px;padding:10px 16px;font-size:12.5px;flex-wrap:wrap}
+.kstats span{background:#1e1e1e;padding:6px 10px;border-radius:8px}
+.kinfo{margin:0 16px;font-size:12.5px;background:#1d2a20;color:#a9e5bf;padding:9px 12px;border-radius:10px}
+.klist{flex:1;overflow:auto;padding:14px 16px 30px;display:grid;gap:12px;align-content:start}
+@media(min-width:760px){.klist{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:#1c1c1c;border:1px solid #2c2c2c;border-left:5px solid #f2a93b;border-radius:14px;padding:14px;animation:pop .35s}
+.ord.prep{border-left-color:#3b82f6}.ord.ready{border-left-color:#2ecc71;opacity:.85}
+.ord .top{display:flex;justify-content:space-between;align-items:baseline}
+.ord .top b{font-size:18px}
+.st{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#3a2c10;color:#f2c06b}
+.prep .st{background:#14264a;color:#93b8ff}.ready .st{background:#123822;color:#7ee2a8}
+.ord ul{list-style:none;margin:10px 0;font-size:14.5px}
+.ord li{padding:3px 0;border-bottom:1px dashed #2c2c2c}
+.ord .meta{font-size:12.5px;color:#aaa}
+.ord .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{padding:9px 4px;border-radius:9px;font-size:12.5px;font-weight:700;background:#2a2a2a;color:#fff;text-align:center;text-decoration:none}
+.ord .acts .a1{background:#1f4f8a}.ord .acts .a2{background:#8a3a12}.ord .acts .a3{background:#14532d}
+.kempty{color:#888;text-align:center;padding:40px 10px}
+/* ROI */
+.roi{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi b{display:block;font-size:26px;color:var(--brand);letter-spacing:-.02em}
+.roi h3{font-size:16px;margin:2px 0 4px}
+.roi p{font-size:14px;color:var(--mut)}
+/* Contact */
+.contact{background:var(--ink);color:#f7eadb;border-radius:22px;padding:24px;display:grid;gap:16px}
+@media(min-width:760px){.contact{grid-template-columns:1.2fr 1fr;align-items:center}}
+.contact p{opacity:.85}
+.contact .cta{margin-top:0}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:22px 16px 30px}
+/* Assistant */
+#asstBtn{position:fixed;right:12px;bottom:12px;z-index:60;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-radius:99px;padding:11px 14px;font-weight:700;font-size:13.5px}
+#asst{position:fixed;right:12px;bottom:70px;z-index:61;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#asst.show{display:flex;animation:pop .25s}
+#asst .ah{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#asst .msgs{padding:12px;display:grid;gap:8px;overflow:auto;font-size:14px}
+#asst .m{background:#f6efe6;padding:9px 11px;border-radius:12px 12px 12px 3px;max-width:92%}
+#asst .m.u{background:var(--brand);color:#fff;justify-self:end;border-radius:12px 12px 3px 12px}
+#asst .qs{display:grid;gap:6px;padding:0 12px 12px}
+#asst .qs button{text-align:left;border:1px solid var(--line);padding:8px 10px;border-radius:10px;font-size:13.5px;background:#fffdfa}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:99;font-size:14px;box-shadow:var(--sh);transition:opacity .3s}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>Aperçu personnalisé conçu pour <b>Snack pita standard</b> —</span>
+  <span class="pts">✅ Click & Collect direct (0 % commission UberEats/Deliveroo) • 📱 Vraie carte + panier mobile en 30 secondes • 📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+  <a class="go" href="#carte">Tester la commande ↓</a>
+  <a class="me" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Snack%20pita%20standard">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#promo').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#" aria-label="Snack pita standard">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#1c1410"/>
+      <path d="M11 27c0-7 6-13 13-13s13 6 13 13" fill="none" stroke="#f2a93b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M11 27h26l-3 6a4 4 0 0 1-3.6 2.2H17.6A4 4 0 0 1 14 33z" fill="#d9481c"/>
+      <circle cx="18" cy="23" r="2" fill="#7fc85a"/><circle cx="24" cy="21" r="2" fill="#f2a93b"/><circle cx="30" cy="23" r="2" fill="#e23b3b"/>
+      <text x="24" y="44" text-anchor="middle" font-size="6" font-weight="800" fill="#f2a93b" font-family="system-ui">SPS</text>
+    </svg>
+    <span class="t">Snack pita<br>standard<small>Liège · Pitas & snacks</small></span>
+  </a>
+  <button class="kbtn" onclick="openK()">📟 Écran Cuisine <span class="n" id="kcount">0</span></button>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🥙 CLICK & COLLECT · RUE ERNEST SOLVAY · LIÈGE</span>
+    <h1>Ta pita chaude,<br><span>prête quand tu arrives.</span></h1>
+    <p>Commande en 30 secondes depuis ton téléphone, choisis ton heure de retrait, paie au comptoir. Pas de file, pas d'appli, pas de frais.</p>
+    <div class="cta">
+      <a class="btn p" href="#carte">🛒 Commander à emporter</a>
+      <button class="btn g" onclick="openK()">📟 Voir l'écran Cuisine / Commandes reçues</button>
+    </div>
+    <div class="chips"><span>⏱ Retrait express 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 Rue Ernest Solvay, 4000 Liège</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Carte de démonstration — vos vrais produits & prix sont intégrés en 48 h.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div class="grid" id="menu"></div>
+    <aside class="cartbox" id="cart">
+      <h3>🛒 Ma commande <span id="ccount" style="color:var(--mut);font-size:14px"></span></h3>
+      <div class="lines" id="lines"></div>
+      <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+      <form id="form" autocomplete="on">
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible (15-20 min)</label>
+          <label><input type="radio" name="slot" value="time"> 🕒 Heure précise</label>
+        </div>
+        <select id="time" style="display:none" aria-label="Heure de retrait"></select>
+        <div><label for="name">Prénom / Nom</label><input id="name" required placeholder="Ex : Sami" autocomplete="name"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="04xx xx xx xx" autocomplete="tel" pattern="[0-9+ .]{8,}"></div>
+        <div><label for="rem">Remarque (optionnel)</label><textarea id="rem" rows="2" placeholder="Sans oignons, sauce à part…"></textarea></div>
+        <p class="note">💶 Paiement au comptoir (cash / Bancontact) au moment du retrait.</p>
+        <button class="submit" id="submit" type="submit" disabled>Valider ma commande</button>
+      </form>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Snack pita standard</h2>
+  <div class="roi">
+    <div><b>0 %</b><h3>de commission</h3><p>Pas les 25-30 % d'UberEats/Deliveroo : sur 20 commandes à 12 € par jour, c'est jusqu'à <strong>~1 800 €/mois</strong> qui restent dans votre caisse. Aucun abonnement.</p></div>
+    <div><b>−70 %</b><h3>d'appels pendant le rush</h3><p>Les commandes arrivent écrites sur l'écran cuisine/WhatsApp : plus d'erreurs de sauce, plus de téléphone qui sonne pendant que vous êtes à la broche.</p></div>
+    <div><b>+15 %</b><h3>de panier moyen</h3><p>Le client voit frites, boissons et menus en un clic : il ajoute plus qu'au téléphone. Et il commande aussi le soir et le week-end, même quand c'est fermé.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Snack pita standard</h2>
+      <p style="margin-top:8px">📍 Rue Ernest Solvay, 4000 Liège (Belgique)<br>📞 +32 496 75 31 60</p>
+    </div>
+    <div class="cta">
+      <a class="btn wa" href="https://wa.me/32496753160?text=Bonjour%20Snack%20pita%20standard%2C%20je%20voudrais%20commander%20%C3%A0%20emporter." target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn g" href="tel:+32496753160">📞 Appeler</a>
+      <a class="btn g" href="https://www.openstreetmap.org/node/13810188852" target="_blank" rel="noopener">🗺 Itinéraire</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Snack pita standard · Liège — Démo Click & Collect réalisée pour vous · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="barQ">0 article</span><span>Voir le panier · <span id="barT">0,00 €</span> →</span></div>
+
+<!-- Kitchen screen -->
+<div id="kitchen" role="dialog" aria-label="Écran cuisine">
+  <div class="kh">
+    <div><h2>📟 Espace Cuisine — Commandes reçues</h2><span class="live">En direct</span></div>
+    <button class="kbtn" style="background:#2a2a2a" onclick="closeK()">✕ Fermer</button>
+  </div>
+  <div class="kstats" id="kstats"></div>
+  <p class="kinfo">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine — avec sonnerie.</p>
+  <div class="klist" id="klist"></div>
+  <div style="padding:0 16px 16px;text-align:right"><button style="color:#777;font-size:12px;text-decoration:underline" onclick="resetK()">Vider la démo</button></div>
+</div>
+
+<!-- Assistant -->
+<button id="asstBtn" onclick="toggleA()">💬 Assistant 24/7</button>
+<div id="asst" role="dialog" aria-label="Assistant">
+  <div class="ah"><span>💬 Assistant Snack pita standard</span><button onclick="toggleA()" style="color:#fff;font-size:18px">×</button></div>
+  <div class="msgs" id="msgs"><div class="m">Bonjour 👋 Je réponds tout de suite, même pendant le rush. Une question ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const WA='32496753160';
+const MENU=[
+ {c:'Pitas',i:'🥙',items:[
+  ['p1','Pita poulet','Poulet mariné, crudités, sauce au choix',7.5,'Top'],
+  ['p2','Pita kebab (mixte)','Viande à la broche, salade, tomate, oignons',7.5],
+  ['p3','Pita falafel','Falafels maison, crudités, sauce blanche',7,'Végé'],
+  ['p4','Pita Standard XL','Double viande, cheddar, frites dedans',9.5,'Maison']]},
+ {c:'Durums',i:'🌯',items:[
+  ['d1','Durum poulet','Galette roulée, poulet, crudités, sauce',8.5],
+  ['d2','Durum kebab','Galette roulée, viande broche, crudités',8.5,'Top'],
+  ['d3','Durum fromage','Viande au choix + feta gratinée',9]]},
+ {c:'Assiettes',i:'🍽️',items:[
+  ['a1','Assiette pita','Viande, frites, salade, sauce, pain pita',13.5],
+  ['a2','Assiette mixte grill','Kebab + poulet, frites, crudités',15,'Faim XL']]},
+ {c:'Menus',i:'⭐',items:[
+  ['m1','Menu Pita','Pita au choix + frites + boisson 33 cl',11,'-1,50 €'],
+  ['m2','Menu Durum','Durum au choix + frites + boisson 33 cl',12]]},
+ {c:'Frites & extras',i:'🍟',items:[
+  ['f1','Frites (moyenne)','Frites fraîches, sel',3.5],
+  ['f2','Frites + sauce','Andalouse, samouraï, mayo, cocktail…',4.2],
+  ['f3','Falafels x5','Croustillants, sauce blanche',4.5]]},
+ {c:'Boissons',i:'🥤',items:[
+  ['b1','Canette 33 cl','Coca, Fanta, Ice Tea…',2],
+  ['b2','Eau 50 cl','Plate ou pétillante',1.8],
+  ['b3','Ayran','Boisson au yaourt',2]]}
+];
+const ALL={};MENU.forEach(g=>g.items.forEach(x=>ALL[x[0]]={id:x[0],n:x[1],d:x[2],p:x[3],b:x[4],i:g.i}));
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cart={};
+
+function renderCats(){
+  $('cats').innerHTML=MENU.map((g,k)=>`<button class="${k?'':'on'}" data-k="${k}">${g.i} ${g.c}</button>`).join('');
+  $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    [...$('cats').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const t=$('cat'+b.dataset.k);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});}
+}
+function ctrl(id){const q=cart[id]||0;
+  return q?`<span class="qty"><button aria-label="Retirer" onclick="chg('${id}',-1)">−</button><b>${q}</b><button aria-label="Ajouter" onclick="chg('${id}',1)">+</button></span>`
+          :`<button class="add" onclick="chg('${id}',1)">+ Ajouter</button>`}
+function renderMenu(){
+  $('menu').innerHTML=MENU.map((g,k)=>`<h3 class="cat-h" id="cat${k}">${g.i} ${g.c}</h3>`+g.items.map(x=>{const it=ALL[x[0]];
+    return `<div class="item"><div class="ic">${it.i}</div><div class="bd"><h3>${it.n}${it.b?`<span class="badge">${it.b}</span>`:''}</h3><p>${it.d}</p><div class="row"><span class="price">${eur(it.p)}</span><span id="c_${it.id}">${ctrl(it.id)}</span></div></div></div>`}).join('')).join('');
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];$('c_'+id).innerHTML=ctrl(id);renderCart();}
+function totals(){let q=0,t=0;for(const id in cart){q+=cart[id];t+=cart[id]*ALL[id].p}return{q,t}}
+function renderCart(){
+  const ids=Object.keys(cart),{q,t}=totals();
+  $('lines').innerHTML=ids.length?ids.map(id=>`<div class="line"><span>${ALL[id].n}</span><span class="q"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button><b style="min-width:62px;text-align:right">${eur(cart[id]*ALL[id].p)}</b></span></div>`).join('')
+    :'<p class="empty">Ton panier est vide — ajoute une pita 🥙</p>';
+  $('total').textContent=eur(t);$('ccount').textContent=q?`(${q})`:'';
+  $('submit').disabled=!q;$('submit').textContent=q?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+  $('bar').classList.toggle('show',q>0);$('barQ').textContent=q+' article'+(q>1?'s':'');$('barT').textContent=eur(t);
+}
+function fillTimes(){
+  const s=$('time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+20)/15)*15,0,0);let h='';
+  for(let i=0;i<12;i++){const v=d.toTimeString().slice(0,5);h+=`<option value="${v}">${v}</option>`;d.setMinutes(d.getMinutes()+15)}
+  s.innerHTML=h;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$('time').style.display=r.value==='time'&&r.checked?'block':'none'});
+
+// Orders storage
+const KEY='sps_orders_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function nextNum(){const o=load();return o.length?Math.max(...o.map(x=>x.num))+1:101}
+function recap(o){return `🥙 Nouvelle commande #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏱ Retrait : ${o.pick}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (paiement au comptoir)`+(o.rem?`\n📝 ${o.rem}`:'')}
+function clientMsg(o){return `Bonjour ${o.name}, ici Snack pita standard 👋 Votre commande #CMD-${o.num} (${eur(o.total)}) est ${o.status==='ready'?'PRÊTE ✅ Vous pouvez venir la récupérer Rue Ernest Solvay.':'bien reçue et en préparation 🔥 Retrait : '+o.pick+'.'}`}
+function waLink(tel,txt){let n=String(tel).replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='32'+n.slice(1);return `https://wa.me/${n}?text=${encodeURIComponent(txt)}`}
+
+$('form').onsubmit=e=>{
+  e.preventDefault();const{t}=totals();if(!t)return;
+  const asap=document.querySelector('input[name=slot]:checked').value==='asap';
+  const now=new Date();const eta=new Date(now.getTime()+18*60000).toTimeString().slice(0,5);
+  const o={num:nextNum(),name:$('name').value.trim(),tel:$('tel').value.trim(),rem:$('rem').value.trim(),
+    pick:asap?`Dès que possible (~${eta})`:$('time').value,items:Object.keys(cart).map(id=>({n:ALL[id].n,q:cart[id]})),
+    total:t,status:'new',at:now.toTimeString().slice(0,5)};
+  const all=load();all.unshift(o);save(all);
+  showConfirm(o);cart={};renderMenu();renderCart();$('rem').value='';renderK();ping();
+};
+function showConfirm(o){
+  const c=$('confirm');
+  c.innerHTML=`<div class="okbox">✅ Commande envoyée !<b class="num">#CMD-${o.num}</b>Retrait : <strong>${esc(o.pick)}</strong> · ${eur(o.total)} à régler au comptoir.<br>Vous recevrez un message dès qu'elle est prête.</div>
+  <div class="mgr"><div class="hd">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+    <div style="font-size:12px;opacity:.7;margin-bottom:6px">WhatsApp · Snack pita standard · maintenant</div>
+    <div class="bubble">${esc(recap(o))}<small>${o.at} ✓✓</small></div>
+    <div class="acts"><button class="c1" id="mgrOk" onclick="mgrConfirm(${o.num})">✅ Confirmer en 1 clic</button><button class="c2" onclick="openK()">📟 Ouvrir l'écran cuisine</button></div>
+  </div>`;
+  c.classList.add('show');c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function mgrConfirm(n){setStatus(n,'prep');const b=$('mgrOk');if(b){b.textContent='✓ Confirmée — client prévenu (prête dans 15 min)';b.disabled=true;b.style.opacity=.85}}
+function setStatus(n,s){const a=load();const o=a.find(x=>x.num===n);if(!o)return;o.status=s;save(a);renderK();toast(s==='prep'?`#CMD-${n} acceptée · prête dans 15 min`:`#CMD-${n} prête 🔥`)}
+
+const ST={new:'En attente',prep:'En préparation',ready:'Prête ✅'};
+function renderK(){
+  const a=load(),cnt=k=>a.filter(o=>o.status===k).length;
+  $('kcount').textContent=cnt('new')+cnt('prep');
+  const ca=a.reduce((s,o)=>s+o.total,0);
+  $('kstats').innerHTML=`<span>🟠 En attente : <b>${cnt('new')}</b></span><span>🔵 En préparation : <b>${cnt('prep')}</b></span><span>🟢 Prêtes : <b>${cnt('ready')}</b></span><span>💶 CA démo : <b>${eur(ca)}</b> · 0 € de commission</span>`;
+  $('klist').innerHTML=a.length?a.map(o=>`<div class="ord ${o.status==='prep'?'prep':o.status==='ready'?'ready':''}">
+    <div class="top"><b>#CMD-${o.num}</b><span class="st">${ST[o.status]}</span></div>
+    <div class="meta">Reçue à ${o.at} · ⏱ ${esc(o.pick)}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+    ${o.rem?`<div class="meta" style="color:#f2c06b">📝 ${esc(o.rem)}</div>`:''}
+    <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · <b style="color:#fff">${eur(o.total)}</b></div>
+    <div class="acts"><button class="a1" onclick="setStatus(${o.num},'prep')">✅ Accepter 15 min</button><button class="a2" onclick="setStatus(${o.num},'ready')">🔥 Prête</button><a class="a3" target="_blank" rel="noopener" href="${waLink(o.tel,clientMsg(o))}">📲 Récap WhatsApp</a></div>
+  </div>`).join(''):'<div class="kempty">Aucune commande pour l\'instant.<br>Passez une commande test depuis la carte : elle apparaît ici en direct 👇</div>';
+}
+function openK(){renderK();$('kitchen').classList.add('show');document.body.style.overflow='hidden'}
+function closeK(){$('kitchen').classList.remove('show');document.body.style.overflow=''}
+function resetK(){if(confirm('Vider les commandes de démonstration ?')){save([]);renderK()}}
+window.addEventListener('storage',e=>{if(e.key===KEY)renderK()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeK()});
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),300)},2200)}
+function ping(){toast('🔔 Nouvelle commande reçue en cuisine');try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.18)}catch(e){}}
+
+// Assistant
+const FAQ=[
+ ['📍 Adresse & horaires ?','Nous sommes Rue Ernest Solvay, 4000 Liège. Pour les horaires du jour, le plus simple est un message WhatsApp au +32 496 75 31 60 — on répond vite !'],
+ ['🥙 Carte & allergènes ?','Pitas, durums, assiettes, menus, frites et boissons sont sur la carte ci-dessus. Allergie (gluten, sésame, lait…) ? Indiquez-le dans « Remarque », on adapte et on vous confirme.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir au retrait.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+WA+'?text=Bonjour%2C%20j%27ai%20une%20question%20pour%20Snack%20pita%20standard" target="_blank" rel="noopener" style="color:#d9481c;font-weight:700">💬 Écrire sur WhatsApp</a> ou <a href="tel:+32496753160" style="color:#d9481c;font-weight:700">📞 appeler</a>.']
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button data-i="${i}">${f[0]}</button>`).join('');
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.i];
+  $('msgs').insertAdjacentHTML('beforeend',`<div class="m u">${f[0]}</div>`);
+  setTimeout(()=>{$('msgs').insertAdjacentHTML('beforeend',`<div class="m">${f[1]}</div>`);$('msgs').scrollTop=1e6},350)};
+function toggleA(){$('asst').classList.toggle('show')}
+
+renderCats();renderMenu();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-pita-standard-dd9d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
