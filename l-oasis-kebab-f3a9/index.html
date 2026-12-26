@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'oasis Kebab Colomiers — Click & Collect, commande à emporter</title>
+<meta name="description" content="L'oasis, kebab à Colomiers (Passage du Lioran). Commandez en ligne et récupérez au comptoir en 15-20 min. Paiement sur place.">
+<meta name="theme-color" content="#1b1410">
+<style>
+:root{--bg:#fbf6ef;--ink:#1b1410;--mut:#6f625a;--card:#fff;--acc:#e8641c;--acc2:#f4a52a;--green:#1f8a4c;--line:#eadfd2;--r:16px;--sh:0 8px 30px rgba(40,20,5,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:var(--ink);color:#fbe9d6;font-size:13px;padding:9px 40px 9px 14px;position:relative}
+#promo b{color:var(--acc2)}
+#promo .pl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#promo a,#promo button.go{color:#fff;text-decoration:underline;font-weight:600}
+#promo .x{position:absolute;right:8px;top:6px;font-size:20px;color:#fff;width:28px;height:28px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(251,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--ink);color:#fff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kbtn .cnt{background:var(--acc);border-radius:999px;padding:0 7px;font-size:12px}
+/* hero */
+.hero{padding:28px 0 18px;display:grid;gap:22px}
+.hero h1{font-size:clamp(30px,7vw,50px);line-height:1.05;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);margin-top:10px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.b1{background:var(--acc);color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;box-shadow:0 6px 18px rgba(232,100,28,.35);text-decoration:none}
+.b2{background:#fff;border:1px solid var(--line);padding:13px 18px;border-radius:12px;font-weight:600;text-decoration:none}
+.hv{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#3a2414,#e8641c)}
+.hv img{width:100%;height:100%;object-fit:cover;display:block}
+.hv .tag{position:absolute;left:12px;bottom:12px;background:rgba(27,20,16,.82);color:#fff;padding:8px 12px;border-radius:12px;font-size:13px}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:48px 0 30px}}
+/* sections */
+section{padding:28px 0}
+h2{font-size:clamp(23px,4.5vw,32px);letter-spacing:-.5px}
+.sub{color:var(--mut);margin:4px 0 16px}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:62px;background:var(--bg);z-index:20;padding-top:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lay{display:grid;gap:20px}
+@media(min-width:900px){.lay{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:12px;box-shadow:var(--sh);border:1px solid #f1e8dd}
+.ic{width:62px;height:62px;flex:none;border-radius:14px;background:#fff3e6;display:grid;place-items:center;font-size:32px}
+.item h3{font-size:16px}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr{font-weight:800;font-size:16px}
+.add{background:var(--acc);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px;transition:transform .15s}
+.add:active{transform:scale(.94)}
+.qt{display:flex;align-items:center;gap:8px;background:#fff3e6;border-radius:10px;padding:3px}
+.qt button{width:30px;height:30px;border-radius:8px;background:#fff;font-weight:800;font-size:17px}
+.qt span{min-width:18px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* cart */
+#cart{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px}
+#cart h3{display:flex;justify-content:space-between}
+.cl{margin:12px 0;display:grid;gap:8px;max-height:260px;overflow:auto}
+.cl .li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:6px 0 14px}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc2);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:13px;font-weight:600;text-align:left;background:#fffdf9}
+.slot.on{border-color:var(--acc);background:#fff3e6}
+.pay{font-size:13px;background:#f3f8f4;color:var(--green);padding:9px 11px;border-radius:10px;margin-top:12px;font-weight:600}
+.sbm{width:100%;margin-top:14px;background:var(--acc);color:#fff;padding:15px;border-radius:12px;font-weight:800;font-size:16px}
+.sbm:disabled{opacity:.45}
+.err{color:#c0392b;font-size:13px;margin-top:6px;min-height:1em}
+/* mobile bar */
+#mbar{position:fixed;left:10px;right:86px;bottom:12px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(min-width:900px){#mbar{display:none!important}}
+/* confirmation + gérant */
+#conf{display:none;margin-top:20px}
+.okc{background:#fff;border-radius:20px;padding:18px;border:2px solid var(--green);box-shadow:var(--sh)}
+.okc h3{color:var(--green)}
+.mgr{margin-top:14px;background:#0b141a;color:#e9edef;border-radius:20px;padding:16px;font-size:14px}
+.mgr .t{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8fd3b0;font-weight:700}
+.bub{background:#005c4b;border-radius:12px 12px 12px 2px;padding:12px;margin:10px 0;white-space:pre-line;font-size:13.5px;line-height:1.45}
+.bub small{display:block;text-align:right;color:#a7c7bd;font-size:11px;margin-top:4px}
+.c1{background:#25d366;color:#0b141a;font-weight:800;padding:12px;border-radius:10px;width:100%}
+.c1.done{background:#e9edef}
+/* cuisine */
+#kitchen{background:#15100c;color:#f5ebe0;border-radius:24px;padding:18px;margin-top:10px}
+#kitchen h2{color:#fff}
+.kst{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kst span{background:#2a1f17;padding:6px 10px;border-radius:999px;font-size:13px}
+.kinfo{font-size:13px;color:#d6b89a;background:#2a1f17;border-left:3px solid var(--acc2);padding:9px 12px;border-radius:8px;margin-bottom:12px}
+.kl{display:grid;gap:12px}
+@media(min-width:700px){.kl{grid-template-columns:1fr 1fr}}
+.ord{background:#231a13;border:1px solid #3a2b20;border-radius:16px;padding:14px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.ord .h{display:flex;justify-content:space-between;align-items:center}
+.ord .n{font-weight:800;font-size:17px;color:var(--acc2)}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700}
+.st.w{background:#5a3b12;color:#ffd38a}.st.p{background:#123d5a;color:#9fd4ff}.st.r{background:#14482c;color:#8ff0b5}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord .meta{font-size:13px;color:#c9b39e}
+.ab{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ab button,.ab a{flex:1 1 auto;padding:9px 8px;border-radius:9px;font-size:13px;font-weight:700;background:#3a2b20;color:#fff;text-decoration:none;text-align:center}
+.ab .a1{background:#1f6f42}.ab .a2{background:#b5470f}
+.ab button:disabled{opacity:.35}
+.kempty{color:#a8927f;text-align:center;padding:24px;font-size:14px}
+/* roi */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.rc b{font-size:28px;color:var(--acc);display:block}
+.rc p{font-size:14px;color:var(--mut)}
+/* contact */
+.ct{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--sh);display:grid;gap:10px}
+.ct a.l{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--bg);text-decoration:none;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 16px}
+/* assistant */
+#fab{position:fixed;right:14px;bottom:12px;z-index:50;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:999px;padding:12px 14px;font-weight:700;font-size:14px}
+#fab .lb{display:none}
+@media(min-width:600px){#fab .lb{display:inline}}
+#bot{position:fixed;right:14px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden;display:none;border:1px solid var(--line)}
+#bot.on{display:block;animation:pop .25s}
+#bot .bh{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;font-weight:700}
+#bot .bb{padding:12px;max-height:320px;overflow:auto;font-size:14px;display:grid;gap:8px}
+.msg{background:#f4ede4;padding:9px 11px;border-radius:12px 12px 12px 2px}
+.msg.me{background:var(--acc);color:#fff;border-radius:12px 12px 2px 12px;justify-self:end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{border:1px solid var(--line);background:#fffaf4;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;transition:transform .3s;font-weight:600}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pl">
+    <span>✨ <b>Aperçu Click & Collect personnalisé pour L'oasis</b></span>
+    <span>✅ 0 % commission UberEats/Deliveroo</span>
+    <span>📱 Carte + panier mobile en 30 s</span>
+    <span>📟 Commandes en direct cuisine / WhatsApp</span>
+    <button class="go" onclick="go('menu')">Tester la commande ↓</button>
+    <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20L'oasis">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="L'oasis Kebab">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a52a"/><stop offset="1" stop-color="#e8641c"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="#1b1410"/>
+        <circle cx="32" cy="24" r="9" fill="url(#lg)"/>
+        <path d="M14 40c6-3 12-3 18 0s12 3 18 0" stroke="#f4a52a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M30 34v-6M30 28c-4-5-10-5-13-3 4 0 8 1 13 3zM30 28c3-6 9-7 13-5-4 0-9 2-13 5z" stroke="#7fd39a" stroke-width="2.4" fill="#7fd39a" stroke-linejoin="round"/>
+        <path d="M44 14l2 34" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+        <text x="32" y="57" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#fbe9d6" letter-spacing="1.5">OASIS</text>
+      </svg>
+      <span><strong>L'oasis</strong><small>Kebab · Colomiers</small></span>
+    </a>
+    <button class="kbtn" onclick="go('kitchen')">📟 <span>Cuisine</span> <span class="cnt" id="kc">0</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Ton kebab <em>prêt quand tu arrives</em>, sans attendre.</h1>
+      <p>Commande en ligne chez L'oasis, Passage du Lioran à Colomiers. Récupère au comptoir en 15-20 min et paie sur place.</p>
+      <div class="chips"><span class="chip">⏱️ Prêt en 15-20 min</span><span class="chip">💶 Paiement au comptoir</span><span class="chip">📍 Colomiers</span></div>
+      <div class="cta"><button class="b1" onclick="go('menu')">🥙 Commander maintenant</button><a class="b2" href="https://wa.me/33688121874" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+    </div>
+    <div class="hv">
+      <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1100&q=75" alt="Kebab maison" loading="eager" onerror="this.remove()">
+      <div class="tag">🔥 Viande grillée · Frites maison · Sauces au choix</div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <h2>La carte</h2>
+    <p class="sub">Ajoute au panier, choisis ton heure de retrait, c'est envoyé direct en cuisine.</p>
+    <div class="cats" id="cats"></div>
+    <div class="lay">
+      <div>
+        <div class="grid" id="grid"></div>
+        <p class="note">ℹ️ Carte et prix d'exemple pour la démo — remplacés par la carte réelle de L'oasis à la mise en ligne.</p>
+      </div>
+      <aside id="cart">
+        <h3>🛒 Ton panier <span id="cn" style="color:var(--mut);font-size:14px"></span></h3>
+        <div class="cl" id="cl"></div>
+        <div class="tot"><span>Total</span><span id="tt">0,00 €</span></div>
+        <form id="f" novalidate>
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" class="slot" data-s="time">🕒 Choisir une heure<br><small>créneau précis</small></button>
+          </div>
+          <select id="hr" style="display:none;margin-top:8px"></select>
+          <label for="nm">Prénom / Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Karim">
+          <label for="tl">Téléphone</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+          <label for="rq">Remarque (sauce, sans oignon…)</label><textarea id="rq" rows="2" placeholder="Sauce blanche, sans oignon"></textarea>
+          <div class="pay">💶 Paiement au comptoir au retrait (CB / espèces)</div>
+          <div class="err" id="er"></div>
+          <button class="sbm" id="sb" disabled>Valider ma commande</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="conf">
+      <div class="okc">
+        <h3>✅ Commande <span id="cno"></span> envoyée !</h3>
+        <p id="ctx" style="font-size:14px;color:var(--mut);margin-top:4px"></p>
+      </div>
+      <div class="mgr">
+        <div class="t">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <div class="bub" id="bub"></div>
+        <button class="c1" id="c1">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+        <p style="font-size:12px;color:#8696a0;margin-top:8px">Le client reçoit aussitôt « Votre commande est acceptée ». Même notification sur WhatsApp, email ou tablette cuisine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen">
+    <h2>📟 Écran Cuisine — Commandes reçues</h2>
+    <div class="kst"><span>🟠 En attente : <b id="s1">0</b></span><span>🔵 En préparation : <b id="s2">0</b></span><span>🟢 Prêtes : <b id="s3">0</b></span></div>
+    <div class="kinfo">En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec une sonnerie.</div>
+    <div class="kl" id="kl"></div>
+    <div style="text-align:right;margin-top:10px"><button style="font-size:12px;color:#a8927f;text-decoration:underline" onclick="resetK()">Vider l'écran démo</button></div>
+  </section>
+
+  <section>
+    <h2>Ce que ça change concrètement pour L'oasis</h2>
+    <p class="sub">Un outil à vous, pas une plateforme qui prend sa part.</p>
+    <div class="roi">
+      <div class="rc"><b>0 %</b><h3>de commission</h3><p>Pas de 25-30 % UberEats/Deliveroo. Chaque commande en ligne vous rapporte 100 % du ticket, sans abonnement.</p></div>
+      <div class="rc"><b>− d'appels</b><h3>pendant le rush</h3><p>Plus besoin de décrocher en pleine préparation : la commande arrive écrite, avec la sauce et l'heure de retrait.</p></div>
+      <div class="rc"><b>+ panier</b><h3>moyen en hausse</h3><p>Menus, boissons et desserts proposés au bon moment. Et des clients captés le soir et le week-end via Google.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>L'oasis Kebab</h2>
+    <div class="ct">
+      <a class="l" href="https://www.google.com/maps/search/?api=1&query=Passage%20du%20Lioran%2031770%20Colomiers" target="_blank" rel="noopener">📍 Passage du Lioran, 31770 Colomiers</a>
+      <a class="l" href="tel:+33688121874">📞 06 88 12 18 74</a>
+      <a class="l" href="https://wa.me/33688121874?text=Bonjour%20L'oasis%2C%20je%20voudrais%20commander" target="_blank" rel="noopener">💬 Commander sur WhatsApp</a>
+      <a class="l" href="https://www.facebook.com/LOasis-Colomiers-1477049185856804/" target="_blank" rel="noopener">👍 Facebook L'oasis Colomiers</a>
+    </div>
+  </section>
+</main>
+
+<footer>© L'oasis Kebab — Colomiers · Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Ce site vous plaît ? Me répondre</a></footer>
+
+<div id="mbar" onclick="go('cart')"><span>🛒 <span id="mq">0</span> article(s)</span><span id="mt">Voir le panier · 0,00 €</span></div>
+
+<button id="fab" onclick="tb()">💬 <span class="lb">Assistant 24/7</span></button>
+<div id="bot">
+  <div class="bh"><span>💬 Assistant L'oasis 24/7</span><button onclick="tb()" aria-label="Fermer" style="color:#fff;font-size:18px">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Salut 👋 Je réponds à tes questions sur L'oasis. Choisis une question :</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Kebabs",i:"🥙",n:"Kebab classique",d:"Pain maison, viande grillée, salade, tomate, oignon",p:6.5},
+ {c:"Kebabs",i:"🥙",n:"Kebab XL",d:"Double viande, crudités, sauce au choix",p:8.5},
+ {c:"Kebabs",i:"🌯",n:"Galette kebab",d:"Galette roulée, viande, crudités, sauce",p:7},
+ {c:"Kebabs",i:"🍗",n:"Kebab poulet",d:"Poulet mariné, crudités, sauce blanche",p:6.5},
+ {c:"Menus",i:"🍟",n:"Menu kebab",d:"Kebab + frites + boisson 33 cl",p:9},
+ {c:"Menus",i:"🍽️",n:"Assiette kebab",d:"Viande, frites, salade, pain à part",p:11},
+ {c:"Menus",i:"🍔",n:"Menu burger",d:"Burger maison + frites + boisson",p:9.5},
+ {c:"Tacos & Burgers",i:"🌮",n:"Tacos 1 viande",d:"Sauce fromagère, frites, viande au choix",p:7},
+ {c:"Tacos & Burgers",i:"🌮",n:"Tacos 2 viandes",d:"Deux viandes, sauce fromagère, frites",p:9},
+ {c:"Tacos & Burgers",i:"🍔",n:"Cheeseburger",d:"Steak, cheddar, salade, sauce maison",p:5.5},
+ {c:"Accompagnements",i:"🍟",n:"Frites",d:"Portion de frites croustillantes",p:3},
+ {c:"Accompagnements",i:"🧀",n:"Nuggets x6",d:"Avec sauce au choix",p:4.5},
+ {c:"Boissons & Desserts",i:"🥤",n:"Canette 33 cl",d:"Coca, Oasis, Ice Tea, Orangina",p:1.5},
+ {c:"Boissons & Desserts",i:"💧",n:"Eau 50 cl",d:"Plate ou gazeuse",p:1},
+ {c:"Boissons & Desserts",i:"🍰",n:"Tiramisu",d:"Fait maison",p:3}
+];
+const CATS=["Tout",...new Set(MENU.map(m=>m.c))];
+const cart={};let cat="Tout",slot="asap";
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function go(id){const e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+function rCats(){$("cats").innerHTML=CATS.map(c=>`<button class="cat${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("")}
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;rCats();rGrid()};
+function rGrid(){
+ $("grid").innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat==="Tout"||o.m.c===cat).map(({m,i})=>{
+  const q=cart[i]||0;
+  const ctl=q?`<div class="qt"><button data-a="-" data-i="${i}" aria-label="Retirer">−</button><span>${q}</span><button data-a="+" data-i="${i}" aria-label="Ajouter">+</button></div>`:`<button class="add" data-a="+" data-i="${i}">+ Ajouter</button>`;
+  return `<div class="item"><div class="ic">${m.i}</div><div style="flex:1"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="pr">${eur(m.p)}</span>${ctl}</div></div></div>`}).join("");
+}
+function mod(i,a){i=+i;cart[i]=(cart[i]||0)+(a==="+"?1:-1);if(cart[i]<=0)delete cart[i];if(a==="+")toast("✅ "+MENU[i].n+" ajouté");rGrid();rCart()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a][data-i]");if(b)mod(b.dataset.i,b.dataset.a)});
+function totals(){let q=0,t=0;for(const i in cart){q+=cart[i];t+=cart[i]*MENU[i].p}return{q,t}}
+function rCart(){
+ const {q,t}=totals();const keys=Object.keys(cart);
+ $("cl").innerHTML=keys.length?keys.map(i=>`<div class="li"><span><b>${cart[i]}×</b> ${MENU[i].n}</span><span style="display:flex;gap:8px;align-items:center"><b>${eur(cart[i]*MENU[i].p)}</b><span class="qt"><button data-a="-" data-i="${i}">−</button><button data-a="+" data-i="${i}">+</button></span></span></div>`).join(""):`<div class="empty">Ton panier est vide.<br>Ajoute un kebab 🥙</div>`;
+ $("tt").textContent=eur(t);$("cn").textContent=q?`(${q})`:"";
+ $("sb").disabled=!q;$("sb").textContent=q?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("mq").textContent=q;$("mt").textContent="Voir le panier · "+eur(t);
+ $("mbar").style.display=q?"flex":"none";
+}
+function slots(){const s=$("hr"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h="";
+ for(let k=0;k<12;k++){const x=new Date(d.getTime()+k*9e5);const v=x.toTimeString().slice(0,5);h+=`<option value="${v}">${v.replace(":","h")}</option>`}s.innerHTML=h}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("hr").style.display=slot==="time"?"block":"none"});
+
+/* commandes */
+const KEY="oasis_cmds_v1";
+let orders=[];try{orders=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(orders))}catch(e){}};
+function nextNo(){return orders.reduce((m,o)=>Math.max(m,o.no),100)+1}
+function pickup(){if(slot==="time")return $("hr").value.replace(":","h");const d=new Date(Date.now()+18*6e4);return "Dès que possible (~"+d.toTimeString().slice(0,5).replace(":","h")+")"}
+
+$("f").onsubmit=e=>{
+ e.preventDefault();const {q,t}=totals();const nm=$("nm").value.trim(),tl=$("tl").value.trim();
+ if(!q)return $("er").textContent="Ajoute au moins un article.";
+ if(nm.length<2)return $("er").textContent="Indique ton prénom pour le retrait.";
+ if(tl.replace(/\D/g,"").length<10)return $("er").textContent="Numéro de téléphone invalide.";
+ $("er").textContent="";
+ const o={no:nextNo(),nm,tl,rq:$("rq").value.trim(),pk:pickup(),items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i]})),t,st:"w",at:new Date().toTimeString().slice(0,5)};
+ orders.unshift(o);save();rK();
+ showConf(o);
+ for(const k in cart)delete cart[k];rGrid();rCart();$("rq").value="";
+};
+function recap(o){return `🔔 NOUVELLE COMMANDE #CMD-${o.no}\n👤 ${o.nm} · ${o.tl}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n⏱️ Retrait : ${o.pk}${o.rq?`\n📝 ${o.rq}`:""}\n💶 Total : ${eur(o.t)} — paiement au comptoir`}
+function showConf(o){
+ $("conf").style.display="block";$("cno").textContent="#CMD-"+o.no;
+ $("ctx").textContent=`Merci ${o.nm} ! Retrait : ${o.pk} · ${eur(o.t)} à régler au comptoir · Passage du Lioran, Colomiers.`;
+ $("bub").innerHTML=esc(recap(o))+`<small>${o.at} ✓✓</small>`;
+ const c=$("c1");c.className="c1";c.disabled=false;c.textContent="✅ Confirmer en 1 clic (prête dans 15 min)";
+ c.onclick=()=>{setSt(o.no,"p");c.className="c1 done";c.disabled=true;c.textContent="✔️ Confirmée — client prévenu, en préparation";toast("Commande #CMD-"+o.no+" acceptée")};
+ setTimeout(()=>$("conf").scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function setSt(no,st){const o=orders.find(x=>x.no===no);if(o){o.st=st;save();rK()}}
+function rK(){
+ const L={w:["En attente","w"],p:["En préparation","p"],r:["Prête","r"]};
+ $("kl").innerHTML=orders.length?orders.map(o=>{
+  const wa=`https://wa.me/${o.tl.replace(/\D/g,"").replace(/^0/,"33")}?text=${encodeURIComponent(`Bonjour ${o.nm}, ici L'oasis Kebab 🥙 Votre commande #CMD-${o.no} (${eur(o.t)}) est ${o.st==="r"?"PRÊTE, vous pouvez venir la récupérer":"bien reçue, retrait : "+o.pk}. Passage du Lioran, Colomiers.`)}`;
+  return `<div class="ord"><div class="h"><span class="n">#CMD-${o.no}</span><span class="st ${L[o.st][1]}">${L[o.st][0]}</span></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  <div class="meta">⏱️ ${esc(o.pk)} · reçue à ${o.at}<br>👤 ${esc(o.nm)} · ${esc(o.tl)}${o.rq?`<br>📝 ${esc(o.rq)}`:""}<br><b style="color:#fff">${eur(o.t)}</b> · paiement comptoir</div>
+  <div class="ab"><button class="a1" ${o.st!=="w"?"disabled":""} onclick="setSt(${o.no},'p')">✅ Accepter 15 min</button><button class="a2" ${o.st==="r"?"disabled":""} onclick="setSt(${o.no},'r')">🔥 Prête</button><a href="${wa}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join(""):`<div class="kempty">Aucune commande pour l'instant.<br>Passe une commande test dans la carte ci-dessus : elle s'affiche ici en direct.</div>`;
+ const c=s=>orders.filter(o=>o.st===s).length;
+ $("s1").textContent=c("w");$("s2").textContent=c("p");$("s3").textContent=c("r");$("kc").textContent=c("w")+c("p");
+}
+function resetK(){if(confirm("Vider les commandes de démo ?")){orders=[];save();rK()}}
+window.addEventListener("storage",e=>{if(e.key===KEY){try{orders=JSON.parse(e.newValue)||[]}catch(x){}rK()}});
+
+/* assistant */
+const FAQ=[
+ ["📍 Adresse & horaires","L'oasis se trouve Passage du Lioran, 31770 Colomiers. Pour les horaires du jour, le plus simple est d'écrire sur WhatsApp au 06 88 12 18 74 (affichés ici dès la mise en ligne)."],
+ ["🥙 Carte & allergènes","Kebabs, galettes, tacos, burgers, menus, frites et boissons. Pour un allergène (gluten, lait, sésame…), indique-le dans la remarque de commande ou demande au gérant."],
+ ["⏱️ Délai de retrait","En « Dès que possible », ta commande est prête en 15-20 min. Tu peux aussi choisir une heure précise. Paiement au comptoir au retrait."],
+ ["💬 Parler au gérant",'Bien sûr ! <a href="https://wa.me/33688121874" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Écrire sur WhatsApp →</a> ou <a href="tel:+33688121874" style="color:var(--acc);font-weight:700">appeler</a>.']
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join("");
+$("qs").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const f=FAQ[b.dataset.q],bb=$("bb");
+ bb.insertAdjacentHTML("beforeend",`<div class="msg me">${f[0]}</div>`);
+ setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="msg">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight};
+function tb(){$("bot").classList.toggle("on")}
+
+rCats();rGrid();rCart();slots();rK();setInterval(slots,6e4);
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/l-oasis-kebab-f3a9';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
