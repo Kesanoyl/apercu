@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Casa du Burger — Click & Collect à Aubagne</title>
+<meta name="description" content="La Casa du Burger, Rue de la Maïre à Aubagne : commandez vos burgers en ligne et retirez-les sur place, paiement au comptoir.">
+<meta name="theme-color" content="#16110d">
+<style>
+:root{--bg:#16110d;--bg2:#211912;--card:#2a2018;--line:#3a2d22;--txt:#f7efe6;--mut:#bfae9c;--acc:#f5a524;--acc2:#e4572e;--ok:#3fbf7f;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+.promo{background:linear-gradient(90deg,#3b2410,#4a1f14);border-bottom:1px solid var(--line);font-size:13px;position:relative}
+.promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+.promo b{color:var(--acc)}
+.promo .pills{display:flex;flex-wrap:wrap;gap:6px}
+.promo .pills span{background:#0003;border:1px solid #ffffff1a;border-radius:99px;padding:2px 9px;font-size:12px}
+.promo .go{background:var(--acc);color:#1a1006;border-radius:99px;padding:4px 12px;font-weight:700;font-size:12px;text-decoration:none}
+.promo .reply{color:var(--mut);font-size:12px}
+.promo .x{position:absolute;right:8px;top:8px;background:#0004;color:var(--txt);width:28px;height:28px;border-radius:50%;font-size:16px}
+/* Header */
+header{position:sticky;top:0;z-index:30;background:#16110df0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.3px;line-height:1.1}
+.brand small{display:block;color:var(--acc);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.badge{background:var(--acc2);color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;font-size:12px;display:inline-grid;place-items:center}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:42px 0 34px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#e4572e55,transparent 55%),linear-gradient(180deg,#16110d33,#16110d)}
+.hero .wrap{position:relative}
+.tag{display:inline-block;background:#f5a52422;color:var(--acc);border:1px solid #f5a52455;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.05;letter-spacing:-.5px;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);max-width:560px;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0c04}
+.btn-g{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btn-wa{background:var(--wa);color:#062b14}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:12.5px;background:#ffffff0d;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mut)}
+/* Sections */
+section{padding:34px 0}
+h2{font-size:clamp(23px,5.5vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:14.5px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;z-index:5;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:600;font-size:14px}
+.cats button.on{background:var(--acc);color:#1a1006;border-color:var(--acc)}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.item .ic{flex:none;width:54px;height:54px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-size:28px}
+.item h3{font-size:15.5px;margin-bottom:2px}
+.item p{font-size:13px;color:var(--mut);margin-bottom:8px}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--acc)}
+.add{background:#f5a5241f;color:var(--acc);border:1px solid #f5a52466;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13.5px}
+.add.done{background:var(--ok);color:#04210f;border-color:var(--ok)}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* Cart */
+.cartbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cartbox h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--card);color:var(--txt);border:1px solid var(--line);font-weight:800}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+textarea{min-height:60px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:13.5px;font-weight:600}
+.slots button.on{border-color:var(--acc);background:#f5a5241f;color:var(--acc)}
+.pay{font-size:12.5px;color:var(--mut);margin:10px 0;display:flex;gap:6px}
+.submit{width:100%;margin-top:6px}
+.submit:disabled{opacity:.45}
+/* Manager preview */
+.mgr{display:none;margin-top:18px;background:#0e1a14;border:1px solid #25d36655;border-radius:var(--r);padding:16px;animation:pop .35s}
+.mgr.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mgr h4{font-size:15px;margin-bottom:4px}
+.mgr .s{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.wa-card{background:#0b141a;border-radius:14px;overflow:hidden;border:1px solid #1f2c33}
+.wa-top{background:#1f2c33;padding:9px 12px;display:flex;align-items:center;gap:9px;font-size:13.5px}
+.wa-top i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal;color:#062b14;font-weight:800;font-size:13px}
+.wa-msg{margin:12px;background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.wa-msg small{display:block;text-align:right;color:#cfe;opacity:.7;font-size:11px;margin-top:4px}
+.mgr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-state{display:none;background:#3fbf7f22;border:1px solid var(--ok);color:#b9f5d4;border-radius:10px;padding:10px;font-size:13.5px;margin-top:10px}
+/* Kitchen */
+.kitchen{background:#0f0c0a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);font-weight:700}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kstats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px}
+.kstats b{color:var(--acc)}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.ticket{background:#fffaf2;color:#241a12;border-radius:12px;padding:14px;border-top:6px solid #9c8f80;animation:pop .35s}
+.ticket.st-prep{border-top-color:var(--acc)}
+.ticket.st-ready{border-top-color:var(--ok)}
+.ticket .th{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}
+.ticket .meta{font-size:12.5px;color:#6d5d4e;margin-bottom:8px}
+.ticket ul{list-style:none;font-size:14px;margin-bottom:8px}
+.ticket li{padding:3px 0;border-bottom:1px dotted #d8ccbd}
+.ticket .rem{font-size:12.5px;background:#fff0d6;border-radius:6px;padding:5px 8px;margin-bottom:8px}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px;background:#e9e1d6}
+.st-prep .st{background:#ffe2a8}.st-ready .st{background:#c7f1da}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tb button,.tb a{flex:1 1 auto;font-size:12.5px;font-weight:700;border-radius:8px;padding:8px 6px;text-align:center;text-decoration:none;background:#efe6da;color:#241a12}
+.tb .a1{background:#ffd48a}.tb .a2{background:#9fe3bf}.tb .a3{background:var(--wa);color:#062b14}
+.kempty{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;font-size:14px}
+.prodnote{margin-top:14px;font-size:13px;color:var(--mut);background:var(--card);border-left:3px solid var(--acc);padding:10px 12px;border-radius:8px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .big{font-size:30px;font-weight:900;color:var(--acc);line-height:1}
+.roi h3{font-size:16px;margin:8px 0 4px}
+.roi p{font-size:13.5px;color:var(--mut)}
+/* Contact */
+.contact{display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.cc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cc p{color:var(--mut);font-size:14px;margin:4px 0}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 0 10px}
+/* Mobile cart bar */
+.mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:40;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0c04;border-radius:14px;padding:13px 16px;font-weight:800;display:none;justify-content:space-between;box-shadow:0 10px 30px #0008}
+.mbar.show{display:flex}
+@media(min-width:900px){.mbar{display:none!important}}
+/* Assistant */
+.bot-btn{position:fixed;right:12px;bottom:12px;z-index:45;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:12px 14px;font-size:13px;font-weight:700;box-shadow:0 10px 30px #0008}
+.bot{position:fixed;right:12px;bottom:70px;z-index:46;width:min(340px,calc(100vw - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 50px #000a;display:none;overflow:hidden}
+.bot.show{display:block;animation:pop .25s}
+.bot-h{background:var(--card);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.bot-h button{background:none;color:var(--mut);font-size:20px}
+.bot-b{padding:12px;max-height:46vh;overflow-y:auto;font-size:13.5px}
+.bm{background:var(--card);border-radius:12px 12px 12px 2px;padding:9px 11px;margin-bottom:8px}
+.bm.u{background:#f5a52433;border-radius:12px 12px 2px 12px;margin-left:30px}
+.bq{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.bq button{background:transparent;border:1px solid var(--line);color:var(--txt);text-align:left;border-radius:10px;padding:9px 11px;font-size:13px}
+.bq button:hover{border-color:var(--acc)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--ok);color:#04210f;font-weight:800;padding:10px 16px;border-radius:12px;z-index:60;transition:transform .3s;font-size:14px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <div class="wrap">
+    <span>✨ <b>Aperçu Click & Collect personnalisé pour La Casa du Burger</b></span>
+    <span class="pills"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct cuisine / WhatsApp</span></span>
+    <a href="#carte" class="go">Tester la carte ↓</a>
+    <a class="reply" href="mailto:yliesmess@gmail.com?subject=La%20Casa%20du%20Burger%20-%20Click%20%26%20Collect">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="La Casa du Burger">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a524"/><stop offset="1" stop-color="#e4572e"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+        <path d="M14 30 L32 15 L50 30" fill="none" stroke="#1a0c04" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 33h26a0 0 0 0 1 0 0c0-5-6-8-13-8s-13 3-13 8z" fill="#1a0c04"/>
+        <rect x="18" y="36" width="28" height="4" rx="2" fill="#fff6e6"/>
+        <path d="M18 43h28l-2 3H20z" fill="#5a2a10"/>
+        <rect x="19" y="47" width="26" height="4.5" rx="2.2" fill="#1a0c04"/>
+      </svg>
+      <span><strong>La Casa du Burger</strong><small>Aubagne · Click & Collect</small></span>
+    </a>
+    <button class="kbtn" onclick="goKitchen()">📟 Cuisine <span class="badge" id="kBadge">0</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍔 Burgers à emporter · Rue de la Maïre, Aubagne</span>
+    <h1>Commandez en 30 s,<br><em>récupérez chaud</em> sans attendre.</h1>
+    <p>Choisissez vos burgers, menus et sides, sélectionnez votre heure de retrait et payez au comptoir. Pas d’application, pas de commission, pas de file.</p>
+    <div class="cta">
+      <a href="#carte" class="btn btn-p">🛒 Commander à emporter</a>
+      <a href="https://wa.me/33628780301?text=Bonjour%20La%20Casa%20du%20Burger%20!" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+      <a href="tel:+33628780301" class="btn btn-g">📞 Appeler</a>
+    </div>
+    <div class="chips"><span>⏱️ Prêt en 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 13400 Aubagne</span></div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="sub">Ajoutez vos articles : le panier se met à jour en direct.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div>
+        <div class="grid" id="menu"></div>
+        <p class="note">Carte d’exemple pour la démo : vos vrais produits, photos et prix sont intégrés à la mise en ligne.</p>
+      </div>
+      <aside class="cartbox" id="panier">
+        <h3>🛒 Votre commande <span class="badge" id="cBadge">0</span></h3>
+        <div id="lines"><p class="empty">Votre panier est vide. Ajoutez un burger 🍔</p></div>
+        <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="form" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="on" data-slot="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" data-slot="time">🕒 Heure précise<br><small>choisir un créneau</small></button>
+          </div>
+          <select id="slotTime" style="display:none;margin-top:8px" aria-label="Créneau de retrait"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+          <label for="ph">Téléphone</label>
+          <input id="ph" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" pattern="[0-9 +.\-]{9,}" autocomplete="tel">
+          <label for="rm">Remarque (optionnel)</label>
+          <textarea id="rm" placeholder="Sans oignons, sauce à part, allergie…"></textarea>
+          <div class="pay">💶 <span>Paiement sur place au comptoir (CB / espèces). Aucun prépaiement.</span></div>
+          <button class="btn btn-p submit" id="sub" disabled>Valider ma commande</button>
+        </form>
+        <div class="mgr" id="mgr">
+          <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+          <p class="s">Notification WhatsApp pré-remplie + ticket sur l’écran cuisine.</p>
+          <div class="wa-card">
+            <div class="wa-top"><i>CB</i><div><b>Commandes · La Casa du Burger</b><br><small style="color:#8aa">en ligne</small></div></div>
+            <div class="wa-msg" id="waMsg"></div>
+          </div>
+          <div class="acts">
+            <button class="btn btn-wa" id="mgrOk" style="flex:1">✅ Confirmer en 1 clic</button>
+            <button class="btn btn-g" onclick="goKitchen()" style="flex:1">📟 Écran cuisine</button>
+          </div>
+          <div class="ok-state" id="okState"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="kitchen" id="cuisine">
+  <div class="wrap">
+    <div class="khead">
+      <div><h2>📟 Espace Cuisine / Commandes reçues</h2><span class="live">En direct</span></div>
+      <button class="kbtn" onclick="clearDone()">🧹 Retirer les commandes prêtes</button>
+    </div>
+    <div class="kstats">
+      <div>⏳ En attente : <b id="sW">0</b></div>
+      <div>🔥 En préparation : <b id="sP">0</b></div>
+      <div>✅ Prêtes : <b id="sR">0</b></div>
+      <div>💶 CA du jour : <b id="sCA">0,00 €</b></div>
+    </div>
+    <div class="kgrid" id="kgrid"></div>
+    <p class="prodnote">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie. Les commandes de cette démo restent enregistrées sur cet appareil (localStorage).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour La Casa du Burger</h2>
+    <p class="sub">Un outil simple, qui rapporte dès la première semaine.</p>
+    <div class="roi">
+      <div><div class="big">0 %</div><h3>de commission</h3><p>Sur une commande de 25 €, UberEats/Deliveroo prélève souvent 25-30 %. Ici, chaque euro reste dans votre caisse. Zéro abonnement imposé.</p></div>
+      <div><div class="big">−50 %</div><h3>d’appels pendant le rush</h3><p>Les clients commandent seuls, la commande arrive écrite sur l’écran cuisine : plus d’erreur de prise au téléphone, plus de temps derrière le grill.</p></div>
+      <div><div class="big">+ panier</div><h3>moyen & clients du soir</h3><p>Suggestions menus, sides et boissons visibles + commande possible même quand vous êtes fermés au téléphone : vous captez le soir et le week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:6px">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <div class="contact">
+      <div class="cc">
+        <h3>📍 La Casa du Burger</h3>
+        <p>Rue de la Maïre, 13400 Aubagne</p>
+        <p>📞 <a href="tel:+33628780301">06 28 78 03 01</a></p>
+        <div class="cta" style="margin-top:12px">
+          <a class="btn btn-wa" href="https://wa.me/33628780301?text=Bonjour%20La%20Casa%20du%20Burger%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=La+Casa+du+Burger+Rue+de+la+Ma%C3%AFre+13400+Aubagne" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+        </div>
+      </div>
+      <div class="cc">
+        <h3>🚀 Cette démo vous plaît ?</h3>
+        <p>Site Click & Collect + écran commandes cuisine, avec votre vraie carte, livré en 48 h.</p>
+        <div class="cta" style="margin-top:12px"><a class="btn btn-p" href="mailto:yliesmess@gmail.com?subject=La%20Casa%20du%20Burger%20-%20Je%20veux%20le%20Click%20%26%20Collect">✉️ Me répondre</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© La Casa du Burger · Aubagne — Aperçu de démonstration</footer>
+
+<a href="#panier" class="mbar" id="mbar"><span>🛒 <span id="mQ">0</span> article(s) · Voir le panier</span><span id="mT">0,00 €</span></a>
+
+<button class="bot-btn" id="botBtn">💬 Assistant 24/7</button>
+<div class="bot" id="bot" role="dialog" aria-label="Assistant">
+  <div class="bot-h"><span>💬 Assistant La Casa du Burger</span><button id="botX" aria-label="Fermer">×</button></div>
+  <div class="bot-b" id="botB"><div class="bm">Bonjour 👋 Je réponds 24h/24. Que voulez-vous savoir ?</div></div>
+  <div class="bq" id="botQ"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PHONE='33628780301';
+const MENU=[
+ {c:'Burgers',i:'🍔',n:'Le Classic Casa',d:'Steak haché frais, cheddar, salade, tomate, oignons, sauce maison',p:7.5},
+ {c:'Burgers',i:'🍔',n:'Le Double Cheese',d:'2 steaks, double cheddar fondu, pickles, oignons, ketchup-moutarde',p:9.5},
+ {c:'Burgers',i:'🥓',n:'Le Bacon BBQ',d:'Steak, bacon croustillant, cheddar, oignons frits, sauce barbecue',p:10},
+ {c:'Burgers',i:'🐔',n:'Le Chicken Crispy',d:'Filet de poulet pané, salade, tomate, sauce blanche',p:8.5},
+ {c:'Burgers',i:'🌶️',n:'Le Spicy Casa',d:'Steak, cheddar, jalapeños, sauce samouraï, oignons rouges',p:9.5},
+ {c:'Menus',i:'🍟',n:'Menu Classic',d:'Le Classic Casa + frites + boisson 33 cl',p:10.5},
+ {c:'Menus',i:'🍟',n:'Menu Bacon BBQ',d:'Le Bacon BBQ + frites + boisson 33 cl',p:13},
+ {c:'Menus',i:'🧒',n:'Menu Enfant',d:'Cheeseburger + petite frite + Capri-Sun + surprise',p:6.5},
+ {c:'Sides',i:'🍟',n:'Frites maison',d:'Portion généreuse, sel de Guérande',p:3},
+ {c:'Sides',i:'🧀',n:'Cheddar fries',d:'Frites nappées de cheddar fondu et oignons frits',p:4.5},
+ {c:'Sides',i:'🍗',n:'Nuggets x6',d:'Poulet croustillant + sauce au choix',p:4.5},
+ {c:'Boissons',i:'🥤',n:'Soda 33 cl',d:'Coca-Cola, Coca Zéro, Fanta, Ice Tea',p:2},
+ {c:'Boissons',i:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5},
+ {c:'Desserts',i:'🍫',n:'Cookie XXL',d:'Pépites de chocolat, cœur fondant',p:2.5},
+ {c:'Desserts',i:'🍰',n:'Tiramisu maison',d:'Recette du chef, Speculoos ou classique',p:3.5}
+];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cart={},cat='Tous',slot='asap',lastOrder=null;
+let orders=[];try{orders=JSON.parse(localStorage.getItem('casa_orders')||'[]')}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem('casa_orders',JSON.stringify(orders))}catch(e){}};
+
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2000)}
+
+/* Carte */
+function renderCats(){
+  const cs=['Tous',...new Set(MENU.map(m=>m.c))];
+  $('cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+function renderMenu(){
+  $('menu').innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat==='Tous'||o.m.c===cat).map(({m,i})=>`
+  <div class="item"><div class="ic">${m.i}</div><div style="flex:1">
+   <h3>${m.n}</h3><p>${m.d}</p>
+   <div class="row"><span class="price">${eur(m.p)}</span><button class="add" data-i="${i}">+ Ajouter</button></div>
+  </div></div>`).join('');
+}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderCats();renderMenu()};
+$('menu').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const i=+b.dataset.i;cart[i]=(cart[i]||0)+1;
+  b.textContent='✓ Ajouté';b.classList.add('done');setTimeout(()=>{b.textContent='+ Ajouter';b.classList.remove('done')},800);renderCart()};
+
+/* Panier */
+function totals(){let q=0,t=0;for(const i in cart){q+=cart[i];t+=cart[i]*MENU[i].p}return{q,t}}
+function renderCart(){
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);
+  $('lines').innerHTML=ks.length?ks.map(i=>`<div class="line"><span class="n">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p*cart[i])}</small></span>
+   <span class="qty"><button data-d="-1" data-i="${i}" aria-label="Retirer">−</button><b>${cart[i]}</b><button data-d="1" data-i="${i}" aria-label="Ajouter">+</button></span></div>`).join('')
+   :'<p class="empty">Votre panier est vide. Ajoutez un burger 🍔</p>';
+  const {q,t}=totals();
+  $('total').textContent=eur(t);$('cBadge').textContent=q;$('mQ').textContent=q;$('mT').textContent=eur(t);
+  $('mbar').classList.toggle('show',q>0);$('sub').disabled=q===0;
+}
+$('lines').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;const i=b.dataset.i;cart[i]=(cart[i]||0)+ +b.dataset.d;if(cart[i]<=0)delete cart[i];renderCart()};
+
+/* Créneaux */
+function fillSlots(){
+  const s=$('slotTime');s.innerHTML='';const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+  for(let k=0;k<12;k++){const h=d.toTimeString().slice(0,5);s.insertAdjacentHTML('beforeend',`<option value="${h}">${h}</option>`);d.setMinutes(d.getMinutes()+15)}
+}
+document.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.slot;
+  $('slotTime').style.display=slot==='time'?'block':'none';if(slot==='time')fillSlots();
+});
+function asapTime(){const d=new Date(Date.now()+20*60000);return d.toTimeString().slice(0,5)}
+
+/* Commande */
+$('form').onsubmit=e=>{
+  e.preventDefault();const {q,t}=totals();if(!q)return;
+  const nm=$('nm').value.trim(),ph=$('ph').value.trim();
+  if(!nm||ph.replace(/\D/g,'').length<9){toast('Merci d’indiquer nom et téléphone');return}
+  let seq=+(localStorage.getItem('casa_seq')||100)+1;try{localStorage.setItem('casa_seq',seq)}catch(e){}
+  const o={id:'#CMD-'+seq,nm,ph,rm:$('rm').value.trim(),items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i]})),
+    total:t,slot:slot==='asap'?'Dès que possible (~'+asapTime()+')':$('slotTime').value,at:new Date().toTimeString().slice(0,5),st:'wait'};
+  orders.unshift(o);save();lastOrder=o;renderKitchen();
+  $('waMsg').innerHTML=esc(`🔔 Nouvelle commande ${o.id}\n👤 ${o.nm} · ${o.ph}\n🕒 Retrait : ${o.slot}\n\n${o.items.map(x=>x.q+'× '+x.n).join('\n')}\n\n💶 Total : ${eur(o.total)} (à régler au comptoir)${o.rm?'\n📝 '+o.rm:''}`)+`<small>${o.at} ✓✓</small>`;
+  $('okState').style.display='none';$('mgrOk').disabled=false;$('mgrOk').textContent='✅ Confirmer en 1 clic';
+  $('mgr').classList.add('show');
+  cart={};renderCart();$('form').reset();
+  toast('Commande '+o.id+' envoyée en cuisine 🍔');
+  setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'center'}),150);
+};
+$('mgrOk').onclick=()=>{
+  if(!lastOrder)return;setStatus(lastOrder.id,'prep');
+  $('mgrOk').textContent='✔ Confirmée';$('mgrOk').disabled=true;
+  $('okState').style.display='block';
+  $('okState').innerHTML=`✅ Commande ${esc(lastOrder.id)} acceptée — le client reçoit : « Votre commande est en préparation, prête dans 15 min 👌 ». Statut passé à <b>En préparation</b> sur l’écran cuisine.`;
+};
+
+/* Cuisine */
+const ST={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function waLink(o){
+  let d=o.ph.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);
+  const txt=`Bonjour ${o.nm}, ici La Casa du Burger 🍔\nCommande ${o.id} : ${o.items.map(x=>x.q+'× '+x.n).join(', ')}\nTotal ${eur(o.total)} à régler au comptoir.\n${o.st==='ready'?'✅ Elle est PRÊTE, à tout de suite !':'Retrait : '+o.slot}\nRue de la Maïre, Aubagne`;
+  return 'https://wa.me/'+(/^33[67]\d{8}$/.test(d)?d:PHONE)+'?text='+encodeURIComponent(txt);
+}
+function renderKitchen(){
+  const c={wait:0,prep:0,ready:0};let ca=0;orders.forEach(o=>{c[o.st]++;ca+=o.total});
+  $('sW').textContent=c.wait;$('sP').textContent=c.prep;$('sR').textContent=c.ready;$('sCA').textContent=eur(ca);
+  $('kBadge').textContent=c.wait+c.prep;
+  $('kgrid').innerHTML=orders.length?orders.map(o=>`
+  <div class="ticket st-${o.st}">
+   <div class="th"><span>${esc(o.id)}</span><span class="st">${ST[o.st]}</span></div>
+   <div class="meta">👤 ${esc(o.nm)} · 📞 ${esc(o.ph)}<br>🕒 Retrait : <b>${esc(o.slot)}</b> · reçue à ${o.at}</div>
+   <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+   ${o.rm?`<div class="rem">📝 ${esc(o.rm)}</div>`:''}
+   <b>Total : ${eur(o.total)}</b> <small>· paiement comptoir</small>
+   <div class="tb">
+    ${o.st==='wait'?`<button class="a1" data-a="prep" data-id="${o.id}">✅ Accepter 15 min</button>`:''}
+    ${o.st!=='ready'?`<button class="a2" data-a="ready" data-id="${o.id}">🔥 Prête</button>`:''}
+    <a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a>
+   </div>
+  </div>`).join(''):'<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test depuis la carte ci-dessus : elle apparaît ici instantanément 👆</div>';
+}
+function setStatus(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;save();renderKitchen();toast(id+' → '+ST[st])}
+$('kgrid').onclick=e=>{const b=e.target.closest('button[data-a]');if(b)setStatus(b.dataset.id,b.dataset.a)};
+function clearDone(){orders=orders.filter(o=>o.st!=='ready');save();renderKitchen()}
+function goKitchen(){$('cuisine').scrollIntoView({behavior:'smooth'})}
+window.addEventListener('storage',e=>{if(e.key==='casa_orders'){try{orders=JSON.parse(e.newValue||'[]')}catch(_){orders=[]}renderKitchen()}});
+
+/* Assistant */
+const FAQ=[
+ ['📍 Adresse & horaires ?','Nous sommes Rue de la Maïre, 13400 Aubagne. Pour les horaires du jour, le plus simple est un petit message WhatsApp au 06 28 78 03 01 — et vous pouvez commander en ligne à tout moment pour un retrait pendant l’ouverture.'],
+ ['🥗 Carte & allergènes ?','Toute la carte est ci-dessus avec les prix. Allergie ou intolérance (gluten, lactose, sésame…) ? Indiquez-la dans « Remarque » au moment de commander, l’équipe adapte votre burger.'],
+ ['⏱️ Délai de retrait ?','En « Dès que possible », votre commande est prête en 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, CB ou espèces.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+PHONE+'?text=Bonjour%2C%20j%27ai%20une%20question" target="_blank" rel="noopener" style="color:var(--wa);font-weight:700">💬 WhatsApp</a> ou <a href="tel:+33628780301" style="color:var(--acc);font-weight:700">📞 appeler le 06 28 78 03 01</a>.']
+];
+$('botQ').innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join('');
+$('botQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.q];const bb=$('botB');
+  bb.insertAdjacentHTML('beforeend',`<div class="bm u">${f[0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="bm">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight};
+$('botBtn').onclick=()=>$('bot').classList.toggle('show');
+$('botX').onclick=()=>$('bot').classList.remove('show');
+
+renderCats();renderMenu();renderCart();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-casa-du-burger-ddea';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
