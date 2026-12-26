@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie La Hulotte — Réservez votre table en direct</title>
+<meta name="description" content="Brasserie La Hulotte, près de Nantes : réservez votre table de dégustation en direct, 0 % commission.">
+<style>
+:root{--g:#00d084;--b:#0693e3;--o:#f90;--t:#1ea0c3;--ink:#16202a;--mut:#5d6b78;--bg:#f6f4ef;--card:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--ink);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--g)}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--g);color:var(--ink);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:700}
+#promo .rep{color:#9fd8ff;font-size:12px}
+#promo button{position:absolute;right:8px;top:7px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%}
+.brand strong{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:12px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--o);color:#fff;font-weight:700;padding:12px 20px;border-radius:30px;text-decoration:none;font-size:15px}
+.btn.g{background:var(--g);color:var(--ink)}.btn.s{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{padding:8px 14px;font-size:13px}
+/* hero */
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#243442 linear-gradient(135deg,#1c2b38,#0b5d7a)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding:60px 18px 40px}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.1;max-width:640px}
+.hero p{max-width:560px;margin:12px 0 20px;font-size:17px;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:6px 12px;border-radius:20px;font-size:13px}
+section{padding:56px 0}
+h2{font-size:clamp(22px,4.5vw,32px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1.2fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+/* reservation */
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #dcdcdc;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--t)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:80px;padding:11px;border:1.5px solid #dcdcdc;background:#fff;border-radius:10px;cursor:pointer;font:inherit;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{padding:10px 0;border:1.5px solid #dcdcdc;background:#fff;border-radius:10px;cursor:pointer;font:inherit;font-weight:600}
+.slots button.on{background:var(--g);border-color:var(--g)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cnt{display:flex;align-items:center;gap:14px}
+.cnt button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:22px;cursor:pointer}
+.cnt b{font-size:22px;min-width:30px;text-align:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#c62828;font-size:14px;margin-top:10px;min-height:20px}
+.ok{background:#e8fbf3;border:1.5px solid var(--g);border-radius:12px;padding:14px;margin-top:14px;display:none}
+/* gérant */
+#gerant{display:none;margin-top:18px;border:2px dashed var(--t);border-radius:var(--r);padding:16px;background:#f2fbfe}
+#gerant h3{font-size:16px;margin-bottom:10px}
+.notif{background:#e7ffdb;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.08);position:relative}
+.notif .hd{display:flex;align-items:center;gap:8px;font-weight:700;color:#075e54;margin-bottom:6px;font-size:13px}
+.notif .hd i{width:24px;height:24px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-style:normal}
+.notif time{position:absolute;right:12px;top:12px;font-size:11px;color:var(--mut)}
+.mail{background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:10px;border:1px solid #e3e3e3}
+.conf{background:#e8fbf3!important;color:#0a7a4f!important;border:1.5px solid var(--g)!important}
+/* panel */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;color:var(--mut)}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.tag.w{background:#fff3e0;color:#b36b00}.tag.c{background:#e8fbf3;color:#0a7a4f}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stats div{flex:1;min-width:90px;background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+@media(max-width:600px){.hide-m{display:none}}
+.offer img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#dfe7ea}
+.offer h3{font-size:17px}.offer p{color:var(--mut);font-size:14px}
+.roi .card b{font-size:30px;color:var(--b);display:block}
+.contact a.btn{margin:6px 6px 0 0}
+footer{background:var(--ink);color:#c9d3dc;padding:28px 0;font-size:13px;text-align:center}
+/* widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;font-size:14px}
+#chat{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat .ch{background:var(--t);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .ch button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#msgs{max-height:300px;overflow:auto;padding:12px;font-size:14px}
+.m{padding:9px 12px;border-radius:12px;margin:6px 0;max-width:88%}
+.m.bot{background:#f1f3f5}.m.me{background:var(--g);margin-left:auto}
+#faq{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#faq button{text-align:left;padding:9px 12px;border:1.5px solid #e3e3e3;background:#fff;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}
+#faq button:hover{border-color:var(--t)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Brasserie La Hulotte</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <br><a href="#reserver" class="pb">Tester la réservation ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Brasserie%20La%20Hulotte">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2022/10/cropped-LA-HULOTTE-PICTO.png" alt="Logo La Hulotte" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+    <span><strong>La Hulotte</strong><small>Brasserie &amp; Distillerie</small></span>
+  </a>
+  <a href="#reserver" class="btn sm">Réserver une table</a>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="La Hulotte"><circle cx="24" cy="24" r="24" fill="#16202a"/><path d="M14 16l5 4h10l5-4v14a10 10 0 01-20 0z" fill="#00d084"/><circle cx="20" cy="26" r="3.2" fill="#fff"/><circle cx="28" cy="26" r="3.2" fill="#fff"/><circle cx="20" cy="26" r="1.4" fill="#16202a"/><circle cx="28" cy="26" r="1.4" fill="#16202a"/><path d="M22.5 30l1.5 2 1.5-2z" fill="#f90"/></svg></template>
+
+<section class="hero" style="padding:0">
+  <img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2026/11/NIC00899-2-copie-RET-WEB-1024x428.jpg" alt="Brasserie La Hulotte" onerror="this.remove()">
+  <div class="wrap">
+    <h1>Votre table à La Hulotte, réservée en 30 secondes.</h1>
+    <p>Bières artisanales brassées sur place, gin maison et accords mets &amp; bières, près de Nantes. Choisissez votre date, votre service et votre créneau : la salle reçoit votre demande instantanément.</p>
+    <a href="#reserver" class="btn">🍺 Réserver ma table</a>
+    <div class="pills"><span>⭐ 4,9/5 sur Google (+550 avis)</span><span>✅ 0 % commission</span><span>🕐 Réservable 24h/24</span></div>
+  </div>
+</section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Réserver une table</h2>
+  <p class="sub">Réservation directe auprès de la brasserie — sans plateforme, sans frais, confirmation rapide.</p>
+  <div class="grid g2">
+    <form class="card" id="form" novalidate>
+      <label for="date">📅 Date</label>
+      <input type="date" id="date" required>
+      <label>🍽️ Service</label>
+      <div class="seg" id="service"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+      <label>👥 Nombre de couverts</label>
+      <div class="cnt"><button type="button" id="minus">−</button><b id="nb">2</b><button type="button" id="plus">+</button><small style="color:var(--mut)">au-delà de 12 : privatisation</small></div>
+      <label>🕐 Créneau horaire</label>
+      <div class="slots" id="slots"></div>
+      <label>📍 Préférence</label>
+      <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤷 Indifférent</button></div>
+      <div class="row2">
+        <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Martin"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+      </div>
+      <label for="note">Occasion / allergies (optionnel)</label>
+      <input id="note" placeholder="Anniversaire, sans gluten…">
+      <div class="err" id="err"></div>
+      <button class="btn" style="width:100%;margin-top:4px" type="submit">Envoyer ma demande de réservation</button>
+      <div class="ok" id="ok"></div>
+
+      <div id="gerant">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <div class="notif"><div class="hd"><i>✓</i>WhatsApp · Réservations La Hulotte</div><time id="nTime"></time><div id="nBody"></div></div>
+        <div class="mail" id="mBody"></div>
+        <button type="button" class="btn g" id="conf1" style="width:100%;margin-top:12px">✅ Confirmer en 1 clic</button>
+        <p style="font-size:12px;color:var(--mut);margin-top:8px">Le client reçoit automatiquement sa confirmation par SMS/WhatsApp. Notifications envoyées sur le WhatsApp pro du +33 6 19 44 63 21.</p>
+      </div>
+    </form>
+
+    <div class="card" id="panel">
+      <h3 style="margin-bottom:12px">📟 Gestion réservations côté salle</h3>
+      <div class="stats"><div><b id="sTot">0</b>reçues</div><div><b id="sWait">0</b>à confirmer</div><div><b id="sCov">0</b>couverts</div></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Quand</th><th class="hide-m">Place</th><th>Statut</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p style="font-size:12px;color:var(--mut);margin-top:12px">Données de démo enregistrées dans votre navigateur (localStorage). <a href="#" id="reset">Réinitialiser</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>À vivre à La Hulotte</h2>
+  <p class="sub">Les expériences de la brasserie, désormais réservables en direct.</p>
+  <div class="grid g4">
+    <div class="offer"><img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2022/10/20221018_173940_2-1024x715.jpg" alt="Atelier de brassage" onerror="this.style.display='none'"><h3>Atelier de brassage</h3><p>2 ou 4 heures, matériel et ingrédients fournis. Dès 99 € pour 1 ou 2 participants, 6 duos max.</p></div>
+    <div class="offer"><img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2022/10/DISTILLERIE-NANTES-1024x1024.jpg" alt="Distillerie" onerror="this.style.display='none'"><h3>Atelier distillation de gin</h3><p>Fabriquez votre propre gin à la distillerie La Hulotte.</p></div>
+    <div class="offer"><img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2022/10/REFROIDISSEMENT-1024-1024x1024.jpg" alt="Accords mets et bières" onerror="this.style.display='none'"><h3>Accords mets &amp; bières</h3><p>Une dégustation conviviale pour découvrir comment bières et mets se répondent.</p></div>
+    <div class="offer"><img src="https://www.brasserie-lahulotte.fr/wp-content/uploads/2026/11/6293828e30fb025780ee2960-NB2-300x157.png" alt="Visite et dégustation" onerror="this.style.display='none'"><h3>Visite &amp; dégustation</h3><p>Visite de la brasserie suivie d'une dégustation — en journée, en soirée ou le week-end.</p></div>
+  </div>
+</div></section>
+
+<section class="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Brasserie La Hulotte</h2>
+  <p class="sub">Moins de téléphone pendant le rush, plus de tables remplies.</p>
+  <div class="grid g3">
+    <div class="card"><b>⏱️ ~5 h / sem.</b><h3>Temps gagné</h3><p>Fini les appels pendant le brassage ou le service : chaque demande arrive complète (date, couverts, créneau, téléphone).</p></div>
+    <div class="card"><b>🌙 24h/24</b><h3>Clients captés le soir &amp; le week-end</h3><p>Ceux qui réservent à 23 h depuis leur canapé ne tombent plus sur un répondeur — ils réservent chez vous.</p></div>
+    <div class="card"><b>0 %</b><h3>Zéro commission, zéro abonnement</h3><p>Pas de plateforme qui prélève par couvert : la relation client et les données restent à vous.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" style="background:#fff"><div class="wrap">
+  <h2>Contact &amp; accès</h2>
+  <div class="grid g2">
+    <div>
+      <p><strong>Brasserie La Hulotte</strong><br>18 Rue du Moulin, 44880 Nantes (Sautron)</p>
+      <p style="margin-top:8px">📞 <a href="tel:+33619446321">06 19 44 63 21</a><br>✉️ <a href="mailto:bonjour@brasserie-lahulotte.fr">bonjour@brasserie-lahulotte.fr</a></p>
+      <a class="btn g" href="https://wa.me/33619446321?text=Bonjour%20La%20Hulotte%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn s" href="tel:+33619446321">📞 Appeler</a>
+      <a class="btn s" href="mailto:bonjour@brasserie-lahulotte.fr">✉️ Email</a>
+      <p style="margin-top:14px"><a href="https://www.instagram.com/lahulotte44" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lahulotte44" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.brasserie-lahulotte.fr/" target="_blank" rel="noopener">Site actuel</a></p>
+    </div>
+    <div class="card" style="background:var(--bg)">
+      <h3>⭐ Bonus inclus : booster d'avis Google</h3>
+      <p style="color:var(--mut);font-size:14px;margin-top:6px">Après chaque visite, un message WhatsApp automatique invite vos clients satisfaits à laisser un avis 5★ — pour faire grandir vos +550 avis à 4,9/5. QR code menu inclus.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Brasserie La Hulotte · Nantes — Démo de réservation directe · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="fab">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="ch">Assistant La Hulotte <button id="xchat" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m bot">Bonjour 👋 Je réponds 24h/24 pour la Brasserie La Hulotte. Que puis-je faire pour vous ?</div></div>
+  <div id="faq">
+    <button data-q="0">📍 Horaires &amp; adresse ?</button>
+    <button data-q="1">🍺 La carte / allergies ?</button>
+    <button data-q="2">📅 Réserver une table</button>
+    <button data-q="3">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='hulotte_resas_v1';
+const SLOTS={Midi:['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45'],Soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30']};
+let st={service:'Midi',zone:'Salle',nb:2,slot:null};
+let resas=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!resas){const d=new Date();d.setDate(d.getDate()+1);const ds=d.toISOString().slice(0,10);
+  resas=[{id:1,nom:'Lefèvre',tel:'06 •• •• •• 12',date:ds,service:'Soir',slot:'20:00',nb:4,zone:'Terrasse',note:'Anniversaire',ok:true},
+         {id:2,nom:'Garnier',tel:'07 •• •• •• 48',date:ds,service:'Midi',slot:'12:30',nb:2,zone:'Salle',note:'',ok:false}];save();}
+function save(){localStorage.setItem(KEY,JSON.stringify(resas))}
+const today=new Date().toISOString().slice(0,10);
+$('#date').min=today;$('#date').value=today;
+function fmt(d){return new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';
+  const isToday=$('#date').value===today;const now=new Date();const cur=now.getHours()*60+now.getMinutes();
+  SLOTS[st.service].forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=h;
+    const [hh,mm]=h.split(':').map(Number);
+    const full=resas.filter(r=>r.date===$('#date').value&&r.slot===h).reduce((a,r)=>a+r.nb,0)>=20;
+    if((isToday&&hh*60+mm<cur+30)||full)b.disabled=true;
+    if(st.slot===h&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{st.slot=h;renderSlots()};box.appendChild(b)});
+  if(st.slot&&!SLOTS[st.service].includes(st.slot))st.slot=null;
+}
+function seg(id,key){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset.v;
+  if(key==='service'){st.slot=null;renderSlots()}})}
+seg('#service','service');seg('#zone','zone');
+$('#date').onchange=()=>{st.slot=null;renderSlots()};
+$('#minus').onclick=()=>{st.nb=Math.max(1,st.nb-1);$('#nb').textContent=st.nb};
+$('#plus').onclick=()=>{st.nb=Math.min(12,st.nb+1);$('#nb').textContent=st.nb};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderPanel(){
+  const list=[...resas].sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  $('#rows').innerHTML=list.map(r=>`<tr><td><b>${esc(r.nom)}</b><br><small>${r.nb} couv.${r.note?' · '+esc(r.note):''}</small></td><td>${fmt(r.date)}<br><small>${r.service} ${r.slot}</small></td><td class="hide-m">${r.zone}</td><td>${r.ok?'<span class="tag c">Confirmée</span>':`<button class="btn g sm" data-c="${r.id}">✅ Confirmer en 1 clic</button>`}</td></tr>`).join('')||'<tr><td colspan="4">Aucune réservation</td></tr>';
+  $('#sTot').textContent=resas.length;$('#sWait').textContent=resas.filter(r=>!r.ok).length;$('#sCov').textContent=resas.reduce((a,r)=>a+r.nb,0);
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>confirmR(+b.dataset.c));
+}
+let lastId=null;
+function confirmR(id){const r=resas.find(x=>x.id===id);if(!r)return;r.ok=true;save();renderPanel();
+  if(id===lastId){const c=$('#conf1');c.textContent='✅ Réservation confirmée — client notifié';c.classList.add('conf');c.disabled=true;
+    $('#ok').innerHTML=`🎉 <b>Table confirmée !</b> ${esc(r.nom)}, nous vous attendons le ${fmt(r.date)} à ${r.slot}.`;}}
+$('#form').onsubmit=e=>{e.preventDefault();const err=$('#err');err.textContent='';
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),date=$('#date').value;
+  if(!date||date<today)return err.textContent='Choisissez une date à venir.';
+  if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+  if(nom.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<10)return err.textContent='Indiquez un téléphone valide (10 chiffres).';
+  const r={id:Date.now(),nom,tel,date,service:st.service,slot:st.slot,nb:st.nb,zone:st.zone,note:$('#note').value.trim(),ok:false};
+  resas.push(r);save();lastId=r.id;renderPanel();renderSlots();
+  $('#ok').style.display='block';$('#ok').innerHTML=`📩 <b>Demande envoyée !</b> ${r.nb} couvert(s) le ${fmt(date)} à ${r.slot} (${r.zone.toLowerCase()}). Vous recevrez la confirmation par SMS/WhatsApp.`;
+  const n=new Date();$('#nTime').textContent=n.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('#nBody').innerHTML=`🔔 <b>Nouvelle réservation</b><br>👤 ${esc(nom)} · 📞 ${esc(tel)}<br>📅 ${fmt(date)} · ${r.service} <b>${r.slot}</b><br>👥 ${r.nb} couverts · 📍 ${r.zone}${r.note?'<br>📝 '+esc(r.note):''}<br><small>Répondez <b>OK</b> pour confirmer.</small>`;
+  $('#mBody').innerHTML=`✉️ <b>À :</b> bonjour@brasserie-lahulotte.fr<br><b>Objet :</b> [Réservation] ${esc(nom)} — ${fmt(date)} ${r.slot} — ${r.nb} pers.`;
+  const c=$('#conf1');c.textContent='✅ Confirmer en 1 clic';c.classList.remove('conf');c.disabled=false;c.onclick=()=>confirmR(r.id);
+  $('#gerant').style.display='block';$('#gerant').scrollIntoView({behavior:'smooth',block:'center'});
+  st.slot=null;renderSlots();
+};
+$('#reset').onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);location.reload()};
+renderSlots();renderPanel();
+/* chat */
+const A=[
+ 'La Hulotte vous accueille au <b>18 Rue du Moulin, 44880 Nantes</b> (Sautron). Pour les horaires du jour, réservez directement un créneau ci-dessus : seuls les créneaux disponibles sont affichés.',
+ 'Nos bières sont brassées sur place, avec gin maison et accords mets &amp; bières. 🌾 Allergies (gluten…) : indiquez-les dans le champ « Occasion / allergies » de la réservation, l\'équipe vous répond.',
+ 'Avec plaisir ! <a href="#reserver" onclick="document.getElementById(\'chat\').style.display=\'none\'"><b>→ Ouvrir la réservation</b></a> : date, service, couverts, créneau — 30 secondes.',
+ 'Bien sûr : <a href="https://wa.me/33619446321" target="_blank" rel="noopener"><b>💬 WhatsApp</b></a> · <a href="tel:+33619446321"><b>📞 06 19 44 63 21</b></a> · <a href="mailto:bonjour@brasserie-lahulotte.fr"><b>✉️ Email</b></a>'];
+$('#fab').onclick=()=>{const c=$('#chat');c.style.display=c.style.display==='block'?'none':'block'};
+$('#xchat').onclick=()=>$('#chat').style.display='none';
+document.querySelectorAll('#faq button').forEach(b=>b.onclick=()=>{const m=$('#msgs');
+  m.insertAdjacentHTML('beforeend',`<div class="m me">${b.innerHTML}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m bot">${A[b.dataset.q]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-la-hulotte-2538';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
