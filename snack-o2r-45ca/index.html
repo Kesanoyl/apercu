@@ -1,223 +1,413 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snack O2R — Snacks, Pizzerias &amp; Fast-Food à Aix-en-Provence</title>
-  <style>
-    :root {
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.09);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .demo-banner {
-      background: #1e293b;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header {
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-      border: none;
-    }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: rgba(255,255,255,0.06); }
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 650px; margin: 0 auto 30px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .trust {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin: 42px 0;
-    }
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      font-size: 14px;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-    section { padding: 54px 0; }
-    h2 { font-size: 28px; margin-bottom: 26px; text-align: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-    .card h3 { font-size: 19px; margin-bottom: 10px; color: #ffffff; }
-    .card p { color: var(--muted); font-size: 15px; }
-    .contact-box {
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin: 22px 0 28px;
-      color: #e2e8f0;
-      font-size: 15px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snack O2R — Click & Collect Aix-en-Provence</title>
+<meta name="description" content="Commandez en ligne chez Snack O2R, retrait en 15-20 min, paiement au comptoir. 4 Rue André-Marie Ampère, Aix-en-Provence.">
+<meta name="theme-color" content="#37474f">
+<style>
+:root{--ink:#263238;--slate:#37474f;--blue:#178fe5;--sky:#3af;--accent:#c50;--bg:#f4f6f8;--card:#fff;--muted:#6b7a83;--ok:#1f9d55;--r:16px;--sh:0 6px 24px rgba(38,50,56,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:86px;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,#1d2a30,#37474f);color:#e8f4fd;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 16px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(51,170,255,.18);border:1px solid rgba(51,170,255,.35);padding:2px 8px;border-radius:99px;white-space:nowrap}
+#promo .act{display:flex;gap:10px;align-items:center}
+#promo .go{background:var(--sky);color:#06213a;font-weight:700;padding:5px 12px;border-radius:99px}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;color:#fff;font-size:20px;background:rgba(255,255,255,.1)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e3e8ec}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;flex:none;background:var(--slate);display:grid;place-items:center}
+.brand .logo img{width:100%;height:100%;object-fit:cover}
+.brand strong{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:12px}
+.tabs{display:flex;background:#eef2f5;border-radius:99px;padding:4px}
+.tabs button{padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;position:relative}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;margin-left:4px}
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 10%,rgba(51,170,255,.35),transparent 45%),linear-gradient(135deg,#263238,#37474f 60%,#455a64);color:#fff;padding:34px 0 30px}
+.hero h1{font-size:clamp(26px,6vw,42px);line-height:1.1;margin:8px 0 10px}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p{color:#cfd8dc;max-width:560px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);padding:5px 12px;border-radius:99px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.benef{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:20px 0}
+.benef div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;font-size:14px}
+.benef b{display:block;color:#fff;font-size:15px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(204,85,0,.35)}
+.btn-b{background:var(--blue);color:#fff}
+.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-l{background:#eef2f5;color:var(--ink)}
+section{padding:34px 0}
+h2{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:18px}
+/* Carte */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid #dde4e9;font-weight:600;font-size:14px}
+.cats button.on{background:var(--slate);color:#fff;border-color:var(--slate)}
+.layout{display:grid;gap:22px}
+@media(min-width:920px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:80px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.item{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.item .ph{height:130px;background:linear-gradient(135deg,#cfe8fb,#ffe2cc);position:relative}
+.item .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.item .tag{position:absolute;left:10px;top:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.item .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:16px}
+.item p{font-size:13px;color:var(--muted);flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.price{font-weight:800;font-size:17px;color:var(--slate)}
+.add{background:var(--blue);color:#fff;padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px;background:#eef6fd;border-radius:10px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:8px;background:#fff;font-weight:800;font-size:17px;color:var(--blue)}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+/* Panier */
+.box{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.box h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #e3e8ec;font-size:14px}
+.line .n{flex:1}
+.empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:12px 0}
+.save{background:#ecfdf3;color:#166534;font-size:12px;padding:8px 10px;border-radius:10px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dde3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfd}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;border:2px solid #dde4e9;border-radius:12px;padding:10px;font-weight:600;cursor:pointer;font-size:13px}
+.slots input{display:none}
+.slots label:has(input:checked){border-color:var(--blue);background:#eef6fd}
+.pay{font-size:13px;color:var(--muted);margin:10px 0;display:flex;gap:6px}
+.full{width:100%}
+/* Confirmation + gérant */
+#confirm{display:none;margin-top:18px}
+.okc{background:#ecfdf3;border:1px solid #bbf7d0;border-radius:var(--r);padding:16px;text-align:center}
+.okc .num{font-size:28px;font-weight:900;color:var(--ok);letter-spacing:1px}
+.mgr{margin-top:14px;border-radius:var(--r);background:#e5ddd5;padding:14px;position:relative}
+.mgr .ttl{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.wa{background:#fff;border-radius:4px 14px 14px 14px;padding:12px;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line}
+.wa .from{color:#075e54;font-weight:700;font-size:13px;margin-bottom:4px}
+.wa time{display:block;text-align:right;font-size:11px;color:#8a9aa3}
+.mgr .btn{margin-top:10px}
+.done{background:var(--ok)!important}
+/* Cuisine */
+#kitchen{display:none}
+.kh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats div{background:#fff;border-radius:12px;padding:8px 14px;box-shadow:var(--sh);font-size:13px}
+.stats b{font-size:18px;display:block}
+.info{background:#eef6fd;border-left:4px solid var(--blue);padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:16px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ord{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px;border-top:5px solid #f59e0b;animation:fade .3s}
+.ord.prep{border-color:var(--blue)}.ord.ready{border-color:var(--ok)}
+.ord .top{display:flex;justify-content:space-between;align-items:center}
+.ord .id{font-weight:900;font-size:18px}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#fef3c7;color:#92400e}
+.prep .st{background:#dbeafe;color:#1e40af}.ready .st{background:#dcfce7;color:#166534}
+.ord ul{list-style:none;margin:10px 0;font-size:14px}
+.ord li{padding:3px 0}
+.ord .meta{font-size:13px;color:var(--muted)}
+.ord .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ord .acts button,.ord .acts a{padding:10px 6px;border-radius:10px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;background:#eef2f5}
+.ord .acts .wa-b{grid-column:1/-1;background:#25d366;color:#fff}
+.ord button:disabled{opacity:.4;cursor:default}
+.kempty{background:#fff;border-radius:var(--r);padding:30px;text-align:center;color:var(--muted);box-shadow:var(--sh)}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.roi div{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.roi .ic{font-size:28px}
+.roi b{display:block;font-size:22px;color:var(--accent);margin:6px 0 2px}
+.roi p{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact{background:var(--slate);color:#fff;border-radius:20px;padding:22px;display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact a.btn{width:100%;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 30px}
+/* Barre panier mobile */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--accent);color:#fff;border-radius:14px;padding:14px 16px;display:none;justify-content:space-between;font-weight:800;box-shadow:0 10px 28px rgba(204,85,0,.45)}
+@media(min-width:920px){#bar{display:none!important}}
+/* Assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--slate);color:#fff;border-radius:99px;height:56px;min-width:56px;padding:0 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}
+#botBtn .t{display:none}
+@media(min-width:600px){#botBtn .t{display:inline}}
+#bot{position:fixed;right:14px;bottom:80px;z-index:61;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden;display:none;animation:fade .25s}
+#bot .bh{background:var(--slate);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bb{padding:12px;max-height:300px;overflow-y:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#eef2f5;padding:9px 12px;border-radius:12px 12px 12px 4px;max-width:90%}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+#bot .q{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#bot .q button{border:1px solid #cfe3f5;background:#f5faff;color:var(--blue);padding:7px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:99;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;top:24px}
+</style>
 </head>
 <body>
-  <div class="demo-banner">
-    Aperçu personnalisé réalisé pour <strong>Snack O2R</strong> (Aix-en-Provence) — Version démo prête à mettre en ligne
+
+<div id="promo"><div class="wrap">
+  <span>✨ <b>Aperçu Click & Collect personnalisé conçu pour Snack O2R</b></span>
+  <span class="chips"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct cuisine / WhatsApp</span></span>
+  <span class="act"><a href="#carte" class="go">Tester la commande ↓</a><a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Snack%20O2R">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" onclick="showTab('order')">
+    <span class="logo"><img src="https://cdn.website.dish.co/media/5d/5a/825462.jpg" alt="Logo Snack O2R" onerror="this.replaceWith(svgLogo())"></span>
+    <span><strong>Snack O2R</strong><small>Fait maison · Aix-en-Provence</small></span>
+  </a>
+  <nav class="tabs">
+    <button id="tOrder" class="on" onclick="showTab('order')">🍔 Commander</button>
+    <button id="tKitchen" onclick="showTab('kitchen')">📟 Cuisine<span class="badge" id="kBadge">0</span></button>
+  </nav>
+</div></header>
+
+<main id="orderView">
+<div class="hero"><div class="wrap">
+  <span class="pill"><span class="dot"></span> Commande en ligne ouverte · retrait 15-20 min</span>
+  <h1>Commandez chez <em>Snack O2R</em>,<br>récupérez sans attendre.</h1>
+  <p>Sandwichs, plats faits maison, buffet de salades & donuts. Choisissez, validez en 30 secondes, payez au comptoir.</p>
+  <div class="benef">
+    <div><b>💸 0 % commission</b>Commande directe, sans UberEats ni Deliveroo</div>
+    <div><b>📱 30 secondes</b>Carte + panier pensés pour le mobile</div>
+    <div><b>📟 Direct en cuisine</b>Chaque commande arrive sur l'écran cuisine & WhatsApp</div>
   </div>
-
-  <div class="container">
-    <header>
-      <div class="brand">Snack O2R <span>•</span> Aix-en-Provence</div>
-      <a class="btn btn-primary" href="https://wa.me/33644894077?text=Bonjour%20Snack%20O2R%2C%20je%20souhaite%20avoir%20des%20informations.">Contacter sur WhatsApp</a>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div class="pill">Expertise locale &amp; proximité — Snacks, Pizzerias &amp; Fast-Food</div>
-        <h1>Un accompagnement fiable, clair et orienté résultat</h1>
-        <p>Contactez-nous directement pour obtenir des informations précises ou planifier votre demande.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://wa.me/33644894077?text=Bonjour%20Snack%20O2R%2C%20je%20souhaite%20avoir%20des%20informations.">Contacter sur WhatsApp</a>
-          <a class="btn btn-outline" href="#services">Voir nos prestations</a>
-        </div>
-
-        <div class="trust">
-          <div class="trust-item">📍 Basé à Aix-en-Provence</div>
-          <div class="trust-item">⚡ Réponse rapide</div>
-          <div class="trust-item">📱 100% adapté mobile</div>
-          <div class="trust-item">✅ Contact direct sans intermédiaire</div>
-        </div>
-      </div>
-
-      <section id="services">
-        <h2>Nos engagements pour vous</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Écoute &amp; Conseil</h3>
-            <p>Une réponse claire et rapide adaptée à votre situation exacte.</p>
-          </div>
-          <div class="card">
-            <h3>Qualité de Service</h3>
-            <p>Un suivi sérieux du premier contact jusqu’à la réalisation finale.</p>
-          </div>
-          <div class="card">
-            <h3>Proximité Locale</h3>
-            <p>Disponible sur votre ville et les environs avec prise de contact directe.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <h2>Questions fréquentes</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Comment obtenir une réponse rapide ?</h3>
-            <p>Cliquez sur le bouton de contact direct ci-dessous pour échanger immédiatement.</p>
-          </div>
-          <div class="card">
-            <h3>Intervenez-vous dans les environs ?</h3>
-            <p>Oui, nous couvrons toute la zone locale et les communes voisines.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-box">
-          <h2>Contactez Snack O2R</h2>
-          <p style="color: var(--muted); max-width: 560px; margin: 10px auto 0;">
-            Échangez directement avec nous pour toute question, prise de rendez-vous ou demande de tarif.
-          </p>
-          <div class="contact-info">
-            <span>📍 4 Rue André-Marie Ampère 13880 Aix-en-Provence</span>
-            <span>📞 +33 6 44 89 40 77</span>
-            <span>✉️ o2r.velaux@gmail.com</span>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://wa.me/33644894077?text=Bonjour%20Snack%20O2R%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
-            <a class="btn btn-outline" href="tel:+33644894077">📞 Appeler maintenant</a>
-            <a class="btn btn-outline" href="mailto:o2r.velaux@gmail.com?subject=Demande%20d&#39;information%20-%20Snack%20O2R">✉️ Envoyer un email</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 Snack O2R — Snacks, Pizzerias &amp; Fast-Food à Aix-en-Provence. Tous droits réservés.
-    </footer>
+  <div class="cta">
+    <a href="#carte" class="btn btn-p">🛒 Voir la carte & commander</a>
+    <button class="btn btn-g" onclick="showTab('kitchen')">📟 Voir l’écran Cuisine / Commandes reçues</button>
   </div>
+</div></div>
 
-<div id="leadradar-reply-pill" style="position:fixed;bottom:14px;left:14px;z-index:99999;max-width:calc(100vw - 96px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.94);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:7px 12px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,0.32);backdrop-filter:blur(8px);">
-  <span style="opacity:.9;">Aperçu personnalisé</span>
-  <a href="mailto:yliesmess@gmail.com?subject=Suite%20%C3%A0%20l'aper%C3%A7u%20(snack-o2r-45ca)" style="color:#60a5fa;font-weight:700;text-decoration:none;white-space:nowrap;">Répondre à Ylies →</a>
-  <button type="button" aria-label="Fermer" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;">×</button>
+<section id="carte"><div class="wrap">
+  <h2>La carte à emporter</h2>
+  <p class="sub">Ajoutez vos produits, ajustez les quantités : le total se met à jour en direct.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div class="grid" id="menu"></div>
+    <aside id="cartBox" class="box">
+      <h3>🛒 Votre commande <span class="badge" id="cCount">0</span></h3>
+      <div id="lines"></div>
+      <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+      <div class="save" id="save" style="display:none"></div>
+      <form id="form" autocomplete="on">
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br><small>15-20 min</small></label>
+          <label><input type="radio" name="slot" value="time"> 🕒 Heure précise<br><small>créneau</small></label>
+        </div>
+        <select id="hour" style="display:none;margin-top:8px"></select>
+        <label for="nm">Prénom / Nom</label>
+        <input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+        <label for="tel">Téléphone</label>
+        <input id="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,17}" autocomplete="tel">
+        <label for="rq">Remarque (optionnel)</label>
+        <textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+        <p class="pay">💳 Paiement au comptoir au moment du retrait (CB / espèces)</p>
+        <button class="btn btn-p full" type="submit">✅ Valider ma commande</button>
+      </form>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Snack O2R</h2>
+  <p class="sub">Un outil simple, à vous, sans abonnement plateforme.</p>
+  <div class="roi">
+    <div><span class="ic">💸</span><b>0 % commission</b><p>Au lieu de 25–30 % reversés aux plateformes. Sur 20 commandes de 15 € par jour, c’est jusqu’à <strong>~2 500 € gardés par mois</strong>.</p></div>
+    <div><span class="ic">📵</span><b>Moins d’appels au rush</b><p>Plus besoin de décrocher en plein service : la commande arrive écrite, complète, avec l’heure de retrait.</p></div>
+    <div><span class="ic">📈</span><b>Panier moyen en hausse</b><p>Les clients voient toute la carte (desserts, donuts, boissons) et ajoutent en 1 clic. Commandes captées aussi le soir et le week-end, 24/7.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Snack O2R</h2>
+      <p>📍 4 Rue André-Marie Ampère<br>13880 Aix-en-Provence</p>
+      <p style="margin-top:8px">📞 +33 6 44 89 40 77<br>✉️ o2r.velaux@gmail.com</p>
+      <p style="margin-top:8px;color:#cfd8dc;font-size:14px">Cuisine française faite maison · buffet de salades · sandwichs · desserts & donuts · à emporter</p>
+    </div>
+    <div>
+      <a class="btn" style="background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/33644894077?text=Bonjour%20Snack%20O2R%20!">💬 WhatsApp</a>
+      <a class="btn btn-b" href="tel:+33644894077">📞 Appeler</a>
+      <a class="btn btn-g" href="mailto:o2r.velaux@gmail.com">✉️ Envoyer un email</a>
+      <a class="btn btn-g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=4%20Rue%20Andr%C3%A9-Marie%20Amp%C3%A8re%2013880">🗺️ Itinéraire</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<main id="kitchen"><section><div class="wrap">
+  <div class="kh">
+    <div><h2>📟 Écran Cuisine — Commandes reçues</h2><p class="sub" style="margin:0">Mise à jour en direct · à afficher sur une tablette en cuisine</p></div>
+    <div class="stats">
+      <div><b id="sW">0</b>En attente</div><div><b id="sP">0</b>En préparation</div><div><b id="sR">0</b>Prêtes</div>
+    </div>
+  </div>
+  <div class="info">ℹ️ En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec une sonnerie. Statuts : <b>En attente → En préparation → Prête</b>.</div>
+  <div class="kgrid" id="orders"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+    <button class="btn btn-b" onclick="showTab('order');location.hash='carte'">➕ Passer une commande test</button>
+    <button class="btn btn-l" onclick="resetDemo()">🗑️ Vider la démo</button>
+  </div>
+</div></section></main>
+
+<footer>© Snack O2R · Aix-en-Provence — Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Contact créateur</a></footer>
+
+<button id="bar" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})"><span id="barN">0 article</span><span>Voir le panier · <span id="barT">0,00 €</span></span></button>
+
+<button id="botBtn" onclick="toggleBot()">💬<span class="t"> Assistant 24/7</span></button>
+<div id="bot">
+  <div class="bh"><b>💬 Assistant Snack O2R</b><button onclick="toggleBot()" style="font-size:20px">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds 24/7. Une question avant de commander ?</div></div>
+  <div class="q" id="qs"></div>
 </div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG=id=>`https://images.unsplash.com/${id}?w=600&q=70&auto=format&fit=crop`;
+const MENU=[
+ {id:1,c:"Sandwichs",n:"Sandwich jambon-beurre maison",d:"Baguette tradition, jambon de Paris, beurre doux, cornichons",p:5.5,i:IMG("photo-1553909489-cd47e0907980"),t:"Classique"},
+ {id:2,c:"Sandwichs",n:"Sandwich poulet crudités",d:"Poulet rôti, salade, tomates, sauce maison",p:6.5,i:IMG("photo-1528735602780-2552fd46c7af")},
+ {id:3,c:"Sandwichs",n:"Panini chèvre-miel",d:"Chèvre, miel, noix, tomates confites",p:6.9,i:IMG("photo-1509722747041-616f39b57569")},
+ {id:4,c:"Plats maison",n:"Plat du jour fait maison",d:"Recette française du jour, garniture de saison",p:12.9,i:IMG("photo-1547592180-85f173990554"),t:"Fait maison"},
+ {id:5,c:"Plats maison",n:"Burger O2R & frites",d:"Steak haché frais, cheddar, oignons confits, frites maison",p:11.5,i:IMG("photo-1568901346375-23c9450c58cd"),t:"Best-seller"},
+ {id:6,c:"Plats maison",n:"Quiche lorraine & salade",d:"Quiche maison servie avec salade verte",p:8.9,i:IMG("photo-1608039829572-78524f79c4c7")},
+ {id:7,c:"Salades",n:"Bol buffet de salades",d:"Composez au buffet : crudités fraîches, céréales, protéines",p:9.5,i:IMG("photo-1512621776951-a57141f2eefd"),t:"Fraîcheur"},
+ {id:8,c:"Salades",n:"Salade César",d:"Poulet, parmesan, croûtons, sauce César maison",p:10.5,i:IMG("photo-1550304943-4f24f54ddde9")},
+ {id:9,c:"Desserts",n:"Donut glacé",d:"Nos délicieux donuts maison, parfum du jour",p:2.8,i:IMG("photo-1551024601-bec78aea704b"),t:"Gourmand"},
+ {id:10,c:"Desserts",n:"Fondant au chocolat",d:"Cœur coulant, fait maison",p:4.5,i:IMG("photo-1606313564200-e75d5e30476c")},
+ {id:11,c:"Boissons",n:"Soda 33 cl",d:"Coca-Cola, Orangina, Ice Tea…",p:2.5,i:IMG("photo-1622483767028-3f66f32aef97")},
+ {id:12,c:"Boissons",n:"Eau minérale 50 cl",d:"Plate ou gazeuse",p:1.8,i:IMG("photo-1564419320461-6870880221ad")},
+ {id:13,c:"Formules",n:"Formule midi",d:"Sandwich au choix + boisson + donut",p:9.9,i:IMG("photo-1539252554453-80ab65ce3586"),t:"Économique"}
+];
+const FALL="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130"><defs><linearGradient id="g"><stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#ffe2cc"/></linearGradient></defs><rect width="300" height="130" fill="url(#g)"/><text x="150" y="80" font-size="46" text-anchor="middle">🍽️</text></svg>');
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat="Tout";
+let orders=JSON.parse(localStorage.getItem("o2r_orders")||"[]");
+let seq=+localStorage.getItem("o2r_seq")||100;
+
+function svgLogo(){const d=document.createElement("div");d.innerHTML='<svg viewBox="0 0 48 48" width="42" height="42"><rect width="48" height="48" rx="12" fill="#37474f"/><circle cx="24" cy="24" r="15" fill="none" stroke="#3af" stroke-width="2.5"/><path d="M15 27h18c0 5-4 8-9 8s-9-3-9-8z" fill="#c50"/><text x="24" y="24" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#fff" text-anchor="middle">O2R</text></svg>';return d.firstChild}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1900)}
+
+function renderCats(){
+ const cs=["Tout",...new Set(MENU.map(m=>m.c))];
+ $("#cats").innerHTML=cs.map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join("");
+}
+function renderMenu(){
+ $("#menu").innerHTML=MENU.filter(m=>cat==="Tout"||m.c===cat).map(m=>{
+  const q=cart[m.id]||0;
+  return `<article class="item"><div class="ph"><img loading="lazy" src="${m.i}" alt="${esc(m.n)}" onerror="this.onerror=null;this.src=FALL">${m.t?`<span class="tag">${m.t}</span>`:""}</div>
+  <div class="bd"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${eur(m.p)}</span>
+  ${q?`<div class="qty"><button onclick="chg(${m.id},-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg(${m.id},1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg(${m.id},1)">+ Ajouter</button>`}
+  </div></div></article>`}).join("");
+}
+function chg(id,d){
+ cart[id]=(cart[id]||0)+d; if(cart[id]<=0)delete cart[id];
+ if(d>0)toast("✓ Ajouté au panier");
+ renderMenu();renderCart();
+}
+function cartData(){const items=Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);return{n:m.n,p:m.p,q,id:m.id}});return{items,total:items.reduce((s,i)=>s+i.p*i.q,0),count:items.reduce((s,i)=>s+i.q,0)}}
+function renderCart(){
+ const {items,total,count}=cartData();
+ $("#lines").innerHTML=items.length?items.map(i=>`<div class="line"><span class="n">${i.n}<br><small style="color:var(--muted)">${eur(i.p)}</small></span><div class="qty"><button type="button" onclick="chg(${i.id},-1)">−</button><span>${i.q}</span><button type="button" onclick="chg(${i.id},1)">+</button></div><b>${eur(i.p*i.q)}</b></div>`).join(""):`<div class="empty">Votre panier est vide.<br>Ajoutez un produit de la carte 👈</div>`;
+ $("#total").textContent=eur(total);$("#cCount").textContent=count;
+ $("#barN").textContent=count+" article"+(count>1?"s":"");$("#barT").textContent=eur(total);
+ $("#bar").style.display=count&&!document.getElementById("kitchen").style.display.includes("block")?"flex":"none";
+ const s=$("#save");if(total){s.style.display="block";s.innerHTML=`💡 Commande directe : <b>${eur(total*.28)}</b> de commission plateforme économisés par Snack O2R.`}else s.style.display="none";
+}
+function fillHours(){
+ const sel=$("#hour"),now=new Date(),t=new Date(now.getTime()+30*60000);
+ t.setMinutes(Math.ceil(t.getMinutes()/15)*15,0,0);let o="";
+ for(let k=0;k<16;k++){const h=new Date(t.getTime()+k*15*60000);if(h.getHours()>=22||h.getDate()!==now.getDate())break;const s=h.toTimeString().slice(0,5);o+=`<option>${s}</option>`}
+ sel.innerHTML=o||"<option>Demain 11:30</option><option>Demain 12:00</option><option>Demain 12:30</option>";
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$("#hour").style.display=r.value==="time"&&r.checked?"block":"none"});
+
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const {items,total}=cartData();
+ if(!items.length){toast("Ajoutez au moins un produit 🙂");document.getElementById("carte").scrollIntoView({behavior:"smooth"});return}
+ const asap=document.querySelector('input[name=slot]:checked').value==="asap";
+ const now=new Date();
+ const pickup=asap?"Dès que possible (15-20 min) · ~"+new Date(now.getTime()+18*60000).toTimeString().slice(0,5):$("#hour").value;
+ seq++;localStorage.setItem("o2r_seq",seq);
+ const o={id:"CMD-"+seq,items,total,pickup,name:$("#nm").value.trim(),tel:$("#tel").value.trim(),rq:$("#rq").value.trim(),at:now.toTimeString().slice(0,5),st:"wait"};
+ orders.unshift(o);save();
+ showConfirm(o);
+ cart={};renderMenu();renderCart();$("#form").reset();$("#hour").style.display="none";
+};
+function recap(o){return `🧾 Nouvelle commande #${o.id}\n👤 ${o.name} · ${o.tel}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n💶 Total : ${eur(o.total)} (paiement au comptoir)\n🕒 Retrait : ${o.pickup}${o.rq?`\n📝 ${o.rq}`:""}`}
+function showConfirm(o){
+ const c=$("#confirm");c.style.display="block";
+ c.innerHTML=`<div class="okc"><div>🎉 Commande envoyée !</div><div class="num">#${o.id}</div><div style="font-size:14px">Retrait : <b>${esc(o.pickup)}</b><br>4 Rue André-Marie Ampère · paiement au comptoir</div></div>
+ <div class="mgr"><div class="ttl">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa"><div class="from">WhatsApp · Click & Collect O2R</div>${esc(recap(o))}<time>${o.at} ✓✓</time></div>
+ <button class="btn btn-b full" id="cBtn" onclick="mgrConfirm('${o.id}',this)">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+ <button class="btn btn-l full" style="margin-top:8px" onclick="showTab('kitchen')">📟 Voir la commande sur l’écran Cuisine</button>
+ <p style="font-size:12px;color:#4b5a62;margin-top:8px">Également envoyée par email à o2r.velaux@gmail.com en production.</p></div>`;
+ c.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function mgrConfirm(id,b){setSt(id,"prep");b.classList.add("done");b.textContent="✔ Confirmée — le client est prévenu : prête dans 15 min";b.disabled=true}
+function save(){localStorage.setItem("o2r_orders",JSON.stringify(orders.slice(0,40)));renderKitchen()}
+function setSt(id,st){const o=orders.find(x=>x.id===id);if(o){o.st=st;save();toast(st==="prep"?"🔥 #"+id+" en préparation":"✅ #"+id+" prête !")}}
+function waLink(o){let n=o.tel.replace(/[^\d+]/g,"");if(n.startsWith("0"))n="33"+n.slice(1);n=n.replace("+","");
+ const msg=o.st==="ready"?`Bonjour ${o.name}, votre commande #${o.id} est prête ✅ À tout de suite chez Snack O2R, 4 Rue André-Marie Ampère. Total : ${eur(o.total)}`:`Bonjour ${o.name}, Snack O2R a bien reçu votre commande #${o.id} 👍 Retrait : ${o.pickup}. Total : ${eur(o.total)} (paiement au comptoir).`;
+ return (n.length>=10?`https://wa.me/${n}`:`https://wa.me/33644894077`)+"?text="+encodeURIComponent(msg)}
+function renderKitchen(){
+ const L={wait:"En attente",prep:"En préparation",ready:"Prête"};
+ const cnt=s=>orders.filter(o=>o.st===s).length;
+ $("#sW").textContent=cnt("wait");$("#sP").textContent=cnt("prep");$("#sR").textContent=cnt("ready");
+ const live=cnt("wait")+cnt("prep");$("#kBadge").textContent=live;$("#kBadge").style.display=live?"inline-grid":"none";
+ $("#orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st}"><div class="top"><span class="id">#${o.id}</span><span class="st">${L[o.st]}</span></div>
+ <div class="meta">Reçue à ${o.at} · 👤 ${esc(o.name)} · ${esc(o.tel)}</div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+ ${o.rq?`<div class="meta">📝 ${esc(o.rq)}</div>`:""}
+ <div class="meta" style="margin-top:6px">🕒 <b style="color:var(--ink)">${esc(o.pickup)}</b> · 💶 <b style="color:var(--ink)">${eur(o.total)}</b> au comptoir</div>
+ <div class="acts"><button onclick="setSt('${o.id}','prep')" ${o.st!=="wait"?"disabled":""}>✅ Accepter 15 min</button>
+ <button onclick="setSt('${o.id}','ready')" ${o.st==="ready"?"disabled":""}>🔥 Prête</button>
+ <a class="wa-b" target="_blank" rel="noopener" href="${waLink(o)}">📲 Récap WhatsApp au client</a></div></div>`).join(""):`<div class="kempty">📭 Aucune commande pour l’instant.<br>Passez une commande test depuis la carte : elle apparaîtra ici instantanément.</div>`;
+}
+function resetDemo(){if(confirm("Vider toutes les commandes de la démo ?")){orders=[];seq=100;localStorage.setItem("o2r_seq",100);save()}}
+function showTab(t){
+ const k=t==="kitchen";$("#orderView").style.display=k?"none":"block";$("#kitchen").style.display=k?"block":"none";
+ $("#tOrder").classList.toggle("on",!k);$("#tKitchen").classList.toggle("on",k);
+ if(k){renderKitchen();scrollTo({top:0,behavior:"smooth"})}renderCart();
+}
+window.addEventListener("storage",e=>{if(e.key==="o2r_orders"){orders=JSON.parse(e.newValue||"[]");renderKitchen()}});
+
+/* Assistant */
+const FAQ=[
+ ["📍 Horaires & adresse ?","Nous sommes au <b>4 Rue André-Marie Ampère, 13880 Aix-en-Provence</b>. Petit-déjeuner, brunch, déjeuner et à emporter. Pour les horaires du jour, un message WhatsApp suffit : <a href='https://wa.me/33644894077' target='_blank' rel='noopener'><b>écrire au +33 6 44 89 40 77</b></a>."],
+ ["🥗 Carte & allergènes ?","Tout est <b>fait maison</b> : sandwichs, plats du jour, buffet de salades, desserts & donuts. Pour un allergène (gluten, lactose, fruits à coque…), indiquez-le dans la <b>remarque</b> de votre commande : la cuisine le voit directement."],
+ ["⏱️ Délai de retrait ?","En <b>« Dès que possible »</b>, comptez <b>15-20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, sans frais ni commission."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! <a href='https://wa.me/33644894077?text=Bonjour%20Snack%20O2R' target='_blank' rel='noopener'><b>💬 WhatsApp</b></a> · <a href='tel:+33644894077'><b>📞 Appeler</b></a> · <a href='mailto:o2r.velaux@gmail.com'><b>✉️ Email</b></a>"]
+];
+$("#qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const b=$("#bb");b.insertAdjacentHTML("beforeend",`<div class="msg me">${FAQ[i][0]}</div>`);b.scrollTop=b.scrollHeight;
+ setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="msg">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},450)}
+function toggleBot(){const b=$("#bot");b.style.display=b.style.display==="block"?"none":"block"}
+
+renderCats();renderMenu();renderCart();fillHours();renderKitchen();
+</script>
 <script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-o2r-45ca';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
 </body>
 </html>
