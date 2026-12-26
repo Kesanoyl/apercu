@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snack Semsem Resto — Click & Collect Bruxelles</title>
+<meta name="description" content="Snack Semsem Resto, Chaussée d'Anvers, Bruxelles. Commandez à emporter en ligne : Click & Collect direct, paiement au comptoir.">
+<meta name="theme-color" content="#1a1210">
+<style>
+:root{--bg:#fffaf3;--ink:#1a1210;--mut:#6f625b;--red:#d6361f;--red2:#b42815;--gold:#f4b223;--card:#fff;--line:#eee2d3;--ok:#1f9d55;--r:16px;--sh:0 8px 28px rgba(40,20,10,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:#1a1210;color:#fbe9d0;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 40px 9px 16px}
+#promo b{color:var(--gold)}
+#promo .pb{display:flex;flex-wrap:wrap;gap:4px 12px;opacity:.9}
+#promo .act{display:flex;gap:10px;align-items:center}
+#promo .go{background:var(--gold);color:#1a1210;font-weight:700;padding:4px 10px;border-radius:99px;font-size:12px}
+#promo .rep{font-size:12px;text-decoration:underline;opacity:.85}
+#promo .x{position:absolute;right:8px;top:6px;font-size:20px;width:30px;height:30px;color:#fbe9d0}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,250,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:17px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.kbtn .n{background:var(--red);border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:#2a1712}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,16,.35),rgba(26,18,16,.85))}
+.hero .wrap{position:relative;z-index:2;padding:54px 16px 46px}
+.tag{display:inline-block;background:rgba(244,178,35,.18);border:1px solid rgba(244,178,35,.5);color:var(--gold);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-1px;margin-bottom:12px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:540px;opacity:.92;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px;max-width:640px}
+.ben div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.3}
+.ben b{display:block;color:var(--gold);font-size:15px}
+/* Menu */
+section{padding:44px 0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.6px;line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:5;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;background:linear-gradient(135deg,#fde7c4,#f9c98b);display:grid;place-items:center;font-size:30px}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15px;line-height:1.25}
+.item p{font-size:12.5px;color:var(--mut);line-height:1.35;margin:2px 0 4px}
+.item .pr{font-weight:800;color:var(--red)}
+.add{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.add.done{background:var(--ok)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#f4ebe0;font-weight:800;font-size:16px}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* Cart */
+.cartbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.cartbox h3{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.cl{margin:12px 0;display:grid;gap:10px;max-height:260px;overflow:auto}
+.cl .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.cl .row .nm{flex:1}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:18px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{border:1.5px solid var(--line);border-radius:11px;padding:10px 6px;font-size:13px;font-weight:600;background:#fffdf9;line-height:1.25}
+.slots button.on{border-color:var(--red);background:#fff1ee;color:var(--red2)}
+.pay{font-size:12.5px;background:#f6f0e7;border-radius:10px;padding:8px 10px;margin-top:10px}
+.submit{width:100%;margin-top:14px;padding:15px;font-size:16px}
+.submit:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red2);font-size:13px;margin-top:6px;min-height:18px}
+/* Sticky mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirm + manager preview */
+#conf{display:none;margin-top:22px}
+.okc{background:#eefaf2;border:1px solid #bfe8cd;border-radius:18px;padding:18px;margin-bottom:16px}
+.okc h3{color:var(--ok);font-size:20px}
+.mgr{background:#0f1a14;color:#e7f5ec;border-radius:20px;padding:18px}
+.mgr h4{font-size:15px;color:#9ff0bf;margin-bottom:4px}
+.mgr .sm{font-size:12.5px;opacity:.75;margin-bottom:12px}
+.wa{background:#e6ddd3;border-radius:14px;padding:12px;color:#111}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wa .hd i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
+.bub{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.bub time{display:block;text-align:right;font-size:11px;opacity:.55}
+.mgr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mgr .acts .btn{padding:11px 14px;font-size:14px}
+.btn.wag{background:#25d366;color:#08311a}
+.btn.dk{background:rgba(255,255,255,.1);color:#fff}
+.confd{display:none;margin-top:10px;background:rgba(37,211,102,.15);border:1px solid #25d366;border-radius:12px;padding:10px;font-size:13.5px}
+/* Kitchen */
+#kitchen{background:#141110;color:#f3ece6}
+#kitchen .sub{color:#b5a89f}
+.khead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:#231d1a;border:1px solid #3a302b;padding:6px 10px;border-radius:10px;font-size:13px}
+.stats b{color:var(--gold)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9ff0bf}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#25d366;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.tk{background:#201a17;border:1px solid #3a302b;border-left:5px solid var(--gold);border-radius:14px;padding:14px;animation:in .4s ease}
+.tk.prep{border-left-color:#ff8a3d}.tk.ready{border-left-color:#25d366;opacity:.85}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.tk .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tk .id{font-weight:800;font-size:17px}
+.st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#4a3b12;color:var(--gold)}
+.prep .st{background:#4a2612;color:#ffb27a}.ready .st{background:#123d24;color:#8ff0b5}
+.tk .meta{font-size:12.5px;color:#b5a89f;margin-bottom:8px}
+.tk ul{list-style:none;font-size:14px;border-top:1px dashed #3a302b;border-bottom:1px dashed #3a302b;padding:8px 0;margin-bottom:8px}
+.tk .rm{font-size:12.5px;background:#2b231f;border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.tk .ab{display:flex;gap:6px;flex-wrap:wrap}
+.tk .ab button,.tk .ab a{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:9px;background:#2e2622;text-decoration:none}
+.tk .ab .a1{background:#ff8a3d;color:#1a1210}.tk .ab .a2{background:#25d366;color:#08311a}
+.kempty{border:1px dashed #3a302b;border-radius:14px;padding:26px;text-align:center;color:#b5a89f}
+.prod{margin-top:16px;font-size:13px;background:#231d1a;border-radius:12px;padding:10px 12px;color:#d9cfc7}
+.kclear{font-size:12px;color:#b5a89f;text-decoration:underline;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .e{font-size:28px}.roi h3{font-size:17px;margin:6px 0 4px}.roi p{font-size:14px;color:var(--mut)}
+.roi b{color:var(--red)}
+/* Contact */
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cc p{margin:4px 0;font-size:15px}
+.cc .cta{margin-top:12px}
+.cc .btn.o{border:1.5px solid var(--ink);color:var(--ink)}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 16px}
+/* Assistant */
+#ast{position:fixed;right:14px;bottom:14px;z-index:60}
+#astb{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-size:24px;box-shadow:0 10px 26px rgba(214,54,31,.45);position:relative}
+#astb small{position:absolute;right:62px;top:15px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;white-space:nowrap;box-shadow:var(--sh)}
+#astp{display:none;position:absolute;right:0;bottom:70px;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+#astp.open{display:block;animation:in .25s}
+#astp .h{background:var(--ink);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#astp .m{padding:12px;max-height:300px;overflow:auto;display:grid;gap:8px;font-size:14px}
+.bot{background:#f4ebe0;border-radius:12px 12px 12px 3px;padding:9px 11px}
+.me{background:var(--red);color:#fff;border-radius:12px 12px 3px 12px;padding:9px 11px;justify-self:end}
+#astp .q{padding:0 12px 12px;display:grid;gap:6px}
+#astp .q button{text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fffdf9}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;transition:transform .3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>✨ Aperçu Click & Collect personnalisé conçu pour <b>Snack Semsem Resto</b></span>
+  <span class="pb"><span>✅ 0 % commission UberEats/Deliveroo</span><span>📱 Carte + panier mobile en 30 s</span><span>📟 Commandes en direct cuisine / WhatsApp</span></span>
+  <span class="act"><a href="#menu" class="go">Tester la carte ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Snack%20Semsem%20Resto%20-%20Click%20%26%20Collect">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" aria-label="Snack Semsem Resto">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="31" fill="#1a1210"/>
+      <circle cx="32" cy="32" r="26" fill="none" stroke="#f4b223" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <path d="M17 38c0-9 7-16 15-16s15 7 15 16z" fill="#f4b223"/>
+      <rect x="15" y="39" width="34" height="4" rx="2" fill="#d6361f"/>
+      <path d="M17 45h30c0 4-3 6-6 6H23c-3 0-6-2-6-6z" fill="#f4b223"/>
+      <g fill="#1a1210"><ellipse cx="26" cy="29" rx="1.3" ry=".8"/><ellipse cx="32" cy="27" rx="1.3" ry=".8"/><ellipse cx="38" cy="29" rx="1.3" ry=".8"/><ellipse cx="29" cy="33" rx="1.3" ry=".8"/><ellipse cx="35" cy="33" rx="1.3" ry=".8"/></g>
+      <text x="32" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#f4b223">SS</text>
+    </svg>
+    <span><b>Snack Semsem</b><small>Resto · Bruxelles</small></span>
+  </a>
+  <a href="#kitchen" class="kbtn">📟 Cuisine <span class="n" id="kcount">0</span></a>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🥡 Click & Collect · Chaussée d'Anvers</span>
+    <h1>Commandez en ligne,<br><span>récupérez sans attendre.</span></h1>
+    <p>La carte de Snack Semsem Resto sur votre téléphone : choisissez, validez, et passez prendre votre commande à l'heure voulue. Paiement au comptoir.</p>
+    <div class="cta">
+      <a href="#menu" class="btn p">🍔 Commander à emporter</a>
+      <a href="#kitchen" class="btn g">📟 Voir l’écran Cuisine / Commandes reçues</a>
+    </div>
+    <div class="ben">
+      <div><b>0 %</b>commission plateformes</div>
+      <div><b>30 s</b>pour commander sur mobile</div>
+      <div><b>Live</b>écran cuisine + WhatsApp</div>
+    </div>
+  </div>
+</div>
+
+<section id="menu"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Ajoutez vos articles, choisissez votre heure de retrait — prêt en 15-20 min.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div>
+      <div class="grid" id="grid"></div>
+      <p class="note">ℹ️ Carte de démonstration (plats typiques de snack bruxellois) — vos vrais plats, prix et photos sont intégrés à la mise en ligne.</p>
+    </div>
+    <aside class="cartbox" id="cart">
+      <h3>🛍️ Votre commande <small id="ccount" style="font-size:13px;color:var(--mut)"></small></h3>
+      <div class="cl" id="cl"></div>
+      <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+      <form id="form" novalidate>
+        <label>Retrait</label>
+        <div class="slots" id="slots">
+          <button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+          <button type="button" data-s="time">🕒 Heure précise<br><small>au choix</small></button>
+        </div>
+        <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+        <label for="nm">Nom</label><input id="nm" autocomplete="name" placeholder="Ex : Karim">
+        <label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 0470 12 34 56">
+        <label for="rmk">Remarque (facultatif)</label><textarea id="rmk" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+        <div class="pay">💳 Paiement au comptoir lors du retrait (cash ou carte)</div>
+        <div class="err" id="err"></div>
+        <button class="btn p submit" id="sub" disabled>Valider ma commande</button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="conf">
+    <div class="okc">
+      <h3>✅ Commande <span id="cid"></span> envoyée !</h3>
+      <p id="ctxt"></p>
+    </div>
+    <div class="mgr">
+      <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+      <p class="sm">Notification WhatsApp pré-remplie + ticket sur l'écran cuisine, en même temps.</p>
+      <div class="wa">
+        <div class="hd"><i>✓</i> Snack Semsem — Commandes</div>
+        <div class="bub" id="wamsg"></div>
+      </div>
+      <div class="acts">
+        <button class="btn wag" id="mconf">✅ Confirmer en 1 clic</button>
+        <a class="btn dk" href="#kitchen">📟 Voir sur l'écran cuisine</a>
+      </div>
+      <div class="confd" id="confd">✅ Confirmée ! Le client reçoit : « Votre commande est acceptée, prête dans 15 min chez Snack Semsem Resto. » — statut passé à <b>En préparation</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="khead">
+    <div><h2>📟 Espace Cuisine / Commandes reçues</h2><span class="live">Réception en direct</span></div>
+    <div class="stats"><span>En attente <b id="s0">0</b></span><span>En préparation <b id="s1">0</b></span><span>Prêtes <b id="s2">0</b></span></div>
+  </div>
+  <p class="sub">Chaque commande passée sur la carte apparaît ici immédiatement. Testez : passez une commande ci-dessus 👆</p>
+  <div class="kgrid" id="kgrid"></div>
+  <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec sonnerie, même en plein rush.</div>
+  <button class="kclear" id="kclear">Réinitialiser la démo</button>
+</div></section>
+
+<section id="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Snack Semsem Resto</h2>
+  <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+  <div class="roi">
+    <div><span class="e">💶</span><h3>0 % de commission</h3><p>UberEats/Deliveroo prennent souvent <b>25 à 30 %</b> par commande. Ici, <b>100 % du panier</b> reste dans votre caisse, sans abonnement plateforme.</p></div>
+    <div><span class="e">📵</span><h3>Moins d'appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, complète, avec l'heure de retrait. <b>Zéro erreur de prise de note.</b></p></div>
+    <div><span class="e">📈</span><h3>Panier moyen en hausse</h3><p>Le client voit toute la carte : boissons, desserts, suppléments… Les commandes du <b>soir et du week-end</b> se prennent même quand vous êtes débordé.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <h2>Snack Semsem Resto</h2>
+  <div class="contact">
+    <div class="cc">
+      <p>📍 Chaussée d'Anvers - Antwerpsesteenweg<br>1000 Bruxelles - Brussel</p>
+      <p>📞 <a href="tel:+32479321861">+32 479 32 18 61</a></p>
+      <div class="cta">
+        <a class="btn wag" href="https://wa.me/32479321861?text=Bonjour%20Snack%20Semsem%2C%20je%20souhaite%20commander%20%C3%A0%20emporter" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn o" href="tel:+32479321861">📞 Appeler</a>
+        <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Snack+Semsem+Chauss%C3%A9e+d%27Anvers+1000+Bruxelles" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+    <div class="cc">
+      <p><b>Vous êtes le gérant ?</b></p>
+      <p style="font-size:14px;color:var(--mut)">Ce site Click & Collect + écran cuisine peut être en ligne sous 48 h, avec votre vraie carte et vos prix. Sans commission sur vos commandes.</p>
+      <div class="cta"><a class="btn p" href="mailto:yliesmess@gmail.com?subject=Snack%20Semsem%20Resto%20-%20Je%20suis%20int%C3%A9ress%C3%A9">✉️ Je veux ce site</a></div>
+    </div>
+  </div>
+</div></section>
+<footer>© 2026 Snack Semsem Resto · Bruxelles — Aperçu de démonstration</footer>
+
+<a href="#cart" id="bar"><span id="bartxt">Voir mon panier</span><span id="bartot">0,00 €</span></a>
+
+<div id="ast">
+  <div id="astp" role="dialog" aria-label="Assistant">
+    <div class="h"><span>💬 Assistant Semsem 24/7</span><button onclick="tg()" aria-label="Fermer" style="color:#fff">×</button></div>
+    <div class="m" id="astm"><div class="bot">Bonjour 👋 Je réponds à vos questions sur Snack Semsem Resto. Choisissez :</div></div>
+    <div class="q" id="astq"></div>
+  </div>
+  <button id="astb" onclick="tg()" aria-label="Assistant 24/7">💬<small>Assistant 24/7</small></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Sandwichs & Durum",i:[
+  {id:"mit",n:"Mitraillette",d:"Demi-baguette, viande au choix, frites, crudités, sauce",p:9.5,e:"🥖"},
+  {id:"dur",n:"Durum poulet",d:"Galette roulée, poulet mariné, crudités, sauce blanche",p:8,e:"🌯"},
+  {id:"pit",n:"Pita kebab",d:"Pain pita, viande grillée, salade, tomate, oignons",p:7.5,e:"🥙"},
+  {id:"fal",n:"Durum falafel",d:"Falafels maison, houmous, crudités — végétarien",p:7.5,e:"🧆"}]},
+ {c:"Burgers",i:[
+  {id:"bcl",n:"Burger classique",d:"Steak haché, cheddar, salade, tomate, sauce maison",p:7,e:"🍔"},
+  {id:"bdb",n:"Double cheese",d:"Double steak, double cheddar, oignons",p:9.5,e:"🍔"},
+  {id:"bch",n:"Chicken burger",d:"Poulet croustillant, salade, sauce andalouse",p:7.5,e:"🍗"}]},
+ {c:"Assiettes",i:[
+  {id:"ake",n:"Assiette kebab",d:"Viande, frites, salade, pain, 2 sauces",p:14,e:"🍽️"},
+  {id:"amx",n:"Assiette mixte grill",d:"Poulet + kefta, riz ou frites, salade",p:15.5,e:"🍢"}]},
+ {c:"Frites & Snacks",i:[
+  {id:"frm",n:"Frites (moyen)",d:"Frites fraîches, sauce au choix",p:3.5,e:"🍟"},
+  {id:"frg",n:"Frites (grand)",d:"Grand cornet, sauce au choix",p:4.5,e:"🍟"},
+  {id:"ngt",n:"Nuggets x6",d:"Poulet pané croustillant",p:5,e:"🍗"},
+  {id:"fri",n:"Fricadelle",d:"Le classique belge",p:3,e:"🌭"}]},
+ {c:"Boissons & Desserts",i:[
+  {id:"can",n:"Canette 33 cl",d:"Coca, Fanta, Sprite, Ice Tea",p:2,e:"🥤"},
+  {id:"eau",n:"Eau 50 cl",d:"Plate ou pétillante",p:1.5,e:"💧"},
+  {id:"the",n:"Thé à la menthe",d:"Préparé minute",p:2.5,e:"🍵"},
+  {id:"tir",n:"Tiramisu maison",d:"Le dessert du chef",p:4,e:"🍰"}]}
+];
+const ALL={};MENU.forEach(g=>g.i.forEach(x=>ALL[x.id]=x));
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat=MENU[0].c,slot="asap",lastId=null;
+const KEY="semsem_orders_v1";
+let orders=[];try{orders=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(orders))}catch(e){}};
+
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)}
+
+function renderCats(){$("#cats").innerHTML=MENU.map(g=>`<button class="${g.c===cat?"on":""}" data-c="${g.c}">${g.c}</button>`).join("")}
+$("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderCats();renderGrid()};
+
+function renderGrid(){
+ const g=MENU.find(x=>x.c===cat);
+ $("#grid").innerHTML=g.i.map(x=>{const q=cart[x.id]||0;return `<div class="item"><div class="ico">${x.e}</div><div class="t"><h3>${x.n}</h3><p>${x.d}</p><span class="pr">${eur(x.p)}</span></div>${q?`<div class="qty"><button data-m="${x.id}" aria-label="Retirer">−</button><span>${q}</span><button data-a="${x.id}" aria-label="Ajouter">+</button></div>`:`<button class="add" data-a="${x.id}">+ Ajouter</button>`}</div>`}).join("");
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]");
+ if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;if(cart[a.dataset.a]===1)toast("✅ "+ALL[a.dataset.a].n+" ajouté");update()}
+ if(m){cart[m.dataset.m]--;if(cart[m.dataset.m]<=0)delete cart[m.dataset.m];update()}
+});
+function total(){return Object.entries(cart).reduce((s,[k,q])=>s+ALL[k].p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function update(){
+ renderGrid();
+ const ks=Object.keys(cart);
+ $("#cl").innerHTML=ks.length?ks.map(k=>`<div class="row"><span class="nm">${ALL[k].e} ${ALL[k].n}</span><div class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-a="${k}">+</button></div><b style="min-width:62px;text-align:right">${eur(ALL[k].p*cart[k])}</b></div>`).join(""):`<div class="empty">Votre panier est vide.<br>Ajoutez un plat 👈</div>`;
+ const t=total(),n=count();
+ $("#tot").textContent=eur(t);$("#ccount").textContent=n?`(${n} article${n>1?"s":""})`:"";
+ $("#sub").disabled=!n;$("#sub").textContent=n?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("#bar").classList.toggle("show",n>0);$("#bartxt").textContent=`🛍️ ${n} article${n>1?"s":""} · Commander`;$("#bartot").textContent=eur(t);
+}
+
+function fillTimes(){
+ const s=$("#time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ let h="";for(let i=0;i<16;i++){const t=new Date(d.getTime()+i*15*60000);const v=t.toTimeString().slice(0,5);h+=`<option value="${v}">${v}</option>`}
+ s.innerHTML=h;
+}
+$("#slots").onclick=e=>{const b=e.target.closest("button");if(!b)return;slot=b.dataset.s;document.querySelectorAll("#slots button").forEach(x=>x.classList.toggle("on",x===b));$("#time").style.display=slot==="time"?"block":"none";if(slot==="time")fillTimes()};
+
+function pickupLabel(o){return o.slot==="asap"?`Dès que possible (vers ${o.eta})`:`à ${o.time}`}
+
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const nm=$("#nm").value.trim(),tel=$("#tel").value.trim(),rmk=$("#rmk").value.trim();
+ if(!count()){$("#err").textContent="Ajoutez au moins un article.";return}
+ if(nm.length<2){$("#err").textContent="Indiquez votre nom.";$("#nm").focus();return}
+ if(tel.replace(/\D/g,"").length<8){$("#err").textContent="Indiquez un numéro de téléphone valide.";$("#tel").focus();return}
+ $("#err").textContent="";
+ const max=orders.reduce((m,o)=>Math.max(m,o.num),100);
+ const now=new Date(),eta=new Date(now.getTime()+18*60000).toTimeString().slice(0,5);
+ const o={num:max+1,id:"#CMD-"+(max+1),items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),total:total(),name:nm,tel,rmk,slot,time:$("#time").value,eta,at:now.toTimeString().slice(0,5),st:0};
+ orders.unshift(o);save();lastId=o.num;
+ cart={};update();$("#rmk").value="";
+ $("#cid").textContent=o.id;
+ $("#ctxt").innerHTML=`Merci ${esc(nm)} ! Retrait ${esc(pickupLabel(o))} chez Snack Semsem Resto, Chaussée d'Anvers. Total <b>${eur(o.total)}</b> à régler au comptoir.`;
+ $("#wamsg").innerHTML=`🔔 <b>Nouvelle commande ${o.id}</b>\n👤 ${esc(nm)} — ${esc(tel)}\n🕒 Retrait : ${esc(pickupLabel(o))}\n${o.items.map(i=>`• ${i.q}× ${esc(i.n)}`).join("\n")}${rmk?`\n📝 ${esc(rmk)}`:""}\n💶 Total : <b>${eur(o.total)}</b> (paiement comptoir)<time>${o.at} ✓✓</time>`;
+ $("#confd").style.display="none";$("#mconf").disabled=false;$("#mconf").textContent="✅ Confirmer en 1 clic";
+ $("#conf").style.display="block";renderK();
+ setTimeout(()=>$("#conf").scrollIntoView({behavior:"smooth",block:"start"}),60);
+ toast("📟 "+o.id+" reçue en cuisine !");
+};
+$("#mconf").onclick=()=>{const o=orders.find(x=>x.num===lastId);if(o&&o.st===0){o.st=1;save();renderK()}$("#confd").style.display="block";$("#mconf").disabled=true;$("#mconf").textContent="✔ Confirmée"};
+
+const ST=["⏳ En attente","🔥 En préparation","✅ Prête"],CL=["","prep","ready"];
+function recap(o){
+ const t=`Bonjour ${o.name}, ici Snack Semsem Resto 👋\nVotre commande ${o.id} ${o.st===2?"est PRÊTE ✅ Vous pouvez passer la récupérer !":"est bien reçue, prête vers "+(o.slot==="asap"?o.eta:o.time)+"."}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\nTotal : ${eur(o.total)} (paiement au comptoir)\n📍 Chaussée d'Anvers, 1000 Bruxelles`;
+ let d=o.tel.replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="32"+d.slice(1);
+ return `https://wa.me/${d}?text=${encodeURIComponent(t)}`;
+}
+function renderK(){
+ const c=[0,0,0];orders.forEach(o=>c[o.st]++);
+ $("#s0").textContent=c[0];$("#s1").textContent=c[1];$("#s2").textContent=c[2];$("#kcount").textContent=c[0]+c[1];
+ $("#kgrid").innerHTML=orders.length?orders.map(o=>`<div class="tk ${CL[o.st]}"><div class="top"><span class="id">${o.id}</span><span class="st">${ST[o.st]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)}<br>🕒 Reçue ${o.at} · Retrait <b style="color:#fff">${o.slot==="asap"?"ASAP ~"+o.eta:o.time}</b></div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+ ${o.rmk?`<div class="rm">📝 ${esc(o.rmk)}</div>`:""}
+ <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px"><span>Total comptoir</span><span>${eur(o.total)}</span></div>
+ <div class="ab">${o.st===0?`<button class="a1" data-k="${o.num}" data-s="1">✅ Accepter 15 min</button>`:""}${o.st===1?`<button class="a2" data-k="${o.num}" data-s="2">🔥 Prête</button>`:""}${o.st===2?`<button data-k="${o.num}" data-s="-1">🗑️ Retirée</button>`:""}<a href="${recap(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join(""):`<div class="kempty">Aucune commande pour l'instant.<br>Passez une commande test sur la carte : elle apparaîtra ici en direct 📟</div>`;
+}
+$("#kgrid").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const n=+b.dataset.k,s=+b.dataset.s;
+ if(s<0)orders=orders.filter(o=>o.num!==n);else{const o=orders.find(x=>x.num===n);if(o)o.st=s;toast(s===1?"🔥 Acceptée — prête dans 15 min":"✅ Commande prête !")}
+ save();renderK()};
+$("#kclear").onclick=()=>{if(confirm("Effacer toutes les commandes de démo ?")){orders=[];save();renderK()}};
+window.addEventListener("storage",e=>{if(e.key===KEY){try{orders=JSON.parse(e.newValue)||[]}catch(x){orders=[]}renderK()}});
+
+const FAQ=[
+ ["📍 Adresse & horaires ?","Snack Semsem Resto se trouve Chaussée d'Anvers (Antwerpsesteenweg), 1000 Bruxelles. Pour les horaires du jour, le plus simple est un message WhatsApp au +32 479 32 18 61 — ils seront affichés ici à la mise en ligne."],
+ ["🥙 Carte & allergènes ?","Toute la carte est consultable ci-dessus par catégorie (durum, burgers, assiettes, frites…). Pour un allergène précis (gluten, sésame, lait…), indiquez-le dans la remarque de commande ou demandez au comptoir."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir lors du retrait."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Écrivez directement sur WhatsApp : <a href='https://wa.me/32479321861' target='_blank' rel='noopener' style='color:var(--red);font-weight:700'>+32 479 32 18 61</a> ou appelez le <a href='tel:+32479321861' style='color:var(--red);font-weight:700'>+32 479 32 18 61</a>."]
+];
+$("#astq").innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join("");
+$("#astq").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const f=FAQ[+b.dataset.q],m=$("#astm");
+ m.insertAdjacentHTML("beforeend",`<div class="me">${f[0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="bot">${f[1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight};
+function tg(){$("#astp").classList.toggle("open");const s=$("#astb small");if(s)s.remove()}
+
+renderCats();update();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-semsem-resto-21f2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
