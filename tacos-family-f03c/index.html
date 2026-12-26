@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tacos Family Grenoble — Click & Collect, commandez à emporter</title>
+<meta name="description" content="Tacos Family, Avenue Jean Perrot à Grenoble : commandez vos tacos en ligne et récupérez-les sur place. Paiement au comptoir.">
+<meta name="theme-color" content="#1a0f0a">
+<style>
+:root{--bg:#160d08;--card:#22140c;--card2:#2c1a10;--line:#3d2617;--txt:#fbefe3;--mut:#c9b09b;--or:#ff7a1a;--ye:#ffc23d;--gr:#2fd27a;--rd:#ff4d4d;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#ff7a1a,#ffb02e);color:#1a0f0a;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center;font-weight:600}
+#promo a{font-weight:800}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.15);width:26px;height:26px;border-radius:50%;font-size:16px;color:#1a0f0a}
+#promo .go{background:#1a0f0a;color:#ffc23d;padding:3px 10px;border-radius:20px;margin-left:6px;font-size:12px;text-decoration:none;display:inline-block}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,13,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:19px;letter-spacing:.5px;font-weight:900}
+.brand b span{color:var(--or)}
+.brand small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:-3px}
+.kbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;position:relative;white-space:nowrap}
+.kbtn .cnt{background:var(--rd);color:#fff;border-radius:20px;padding:0 6px;font-size:11px;margin-left:4px}
+/* Hero */
+.hero{padding:34px 0 26px;background:radial-gradient(circle at 85% 10%,rgba(255,122,26,.25),transparent 55%),radial-gradient(circle at 0% 100%,rgba(255,194,61,.12),transparent 50%)}
+.hero h1{font-size:clamp(30px,8vw,52px);line-height:1.05;font-weight:900;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--mut);margin:12px 0 18px;max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:30px;font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#1a0f0a;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+.cta.sec{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.hero-grid{display:grid;gap:22px;align-items:center}
+.hero-art{display:flex;justify-content:center}
+@media(min-width:820px){.hero-grid{grid-template-columns:1.2fr 1fr}.hero{padding:60px 0 40px}}
+/* Sections */
+section{padding:34px 0}
+h2{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;font-size:15px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--bg);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:30px;font-weight:700;font-size:14px}
+.cat.on{background:var(--or);color:#1a0f0a;border-color:var(--or)}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.item .ico{font-size:30px;width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:var(--card2);display:grid;place-items:center}
+.item h3{font-size:16px;font-weight:800}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:900;color:var(--ye)}
+.add{background:var(--or);color:#1a0f0a;font-weight:800;padding:7px 12px;border-radius:10px;font-size:13px;transition:transform .15s}
+.add:active{transform:scale(.94)}
+.tag{font-size:10px;background:#3b2412;color:var(--ye);padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* Cart */
+.cartbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.cartbox h3{font-size:18px;margin-bottom:10px}
+.cl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;gap:8px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:900}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:10px;font-size:13px;font-weight:700}
+.slot.on{border-color:var(--or);background:rgba(255,122,26,.12);color:var(--ye)}
+.submit{width:100%;background:var(--gr);color:#08200f;font-weight:900;padding:14px;border-radius:12px;margin-top:14px;font-size:16px}
+.submit:disabled{opacity:.45}
+.pay{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+/* Mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:45;background:var(--or);color:#1a0f0a;border-radius:14px;padding:13px 16px;font-weight:900;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirmation + gérant */
+#confirm{display:none;margin-top:16px}
+.ok{background:rgba(47,210,122,.1);border:1px solid var(--gr);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.ok b{color:var(--gr);font-size:20px}
+.mgr{background:#0b141a;border-radius:var(--r);overflow:hidden;border:1px solid #1f2c33}
+.mgr .top{background:#202c33;padding:10px 14px;font-size:13px;color:#d1d7db;display:flex;justify-content:space-between}
+.bubble{background:#005c4b;color:#e9edef;margin:14px;padding:12px;border-radius:0 12px 12px 12px;font-size:14px;white-space:pre-line}
+.mgr .act{padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.mgr .act button,.mgr .act a{flex:1;min-width:140px;text-align:center;padding:11px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none}
+.b1{background:var(--gr);color:#08200f}
+.b2{background:#2a3942;color:#e9edef}
+/* Kitchen */
+#kitchen{background:#0e0906;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gr);font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--gr);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ks{background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:12px;font-size:13px}
+.ks b{font-size:18px;margin-right:4px}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ye);border-radius:14px;padding:14px;animation:in .4s}
+.ord.prep{border-left-color:var(--or)}.ord.done{border-left-color:var(--gr);opacity:.8}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.ord .h{display:flex;justify-content:space-between;font-weight:900;margin-bottom:6px}
+.st{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:800;background:#3b2c0c;color:var(--ye)}
+.prep .st{background:#3b1f0c;color:var(--or)}.done .st{background:#0c3b22;color:var(--gr)}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord .meta{font-size:12px;color:var(--mut)}
+.ord .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .btns button,.ord .btns a{flex:1;min-width:90px;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:800;text-align:center;text-decoration:none;background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.ord .btns .g{background:var(--gr);color:#08200f;border:0}
+.ord .btns .o{background:var(--or);color:#1a0f0a;border:0}
+.prodnote{font-size:13px;color:var(--mut);background:var(--card);border:1px dashed var(--line);padding:10px 12px;border-radius:12px;margin-top:14px}
+.kempty{color:var(--mut);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .e{font-size:28px}.rc h3{font-size:17px;margin:6px 0 4px}.rc p{font-size:14px;color:var(--mut)}
+.rc strong{color:var(--ye)}
+/* Contact */
+.contact{display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:repeat(3,1fr)}}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;display:block}
+.cc span{font-size:12px;color:var(--mut);display:block}.cc b{font-size:16px}
+footer{padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+/* Assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;color:#1a0f0a;font-weight:800;border-radius:30px;padding:12px 14px;box-shadow:0 8px 26px rgba(0,0,0,.45);font-size:14px}
+#botBtn .t{display:none}
+@media(min-width:600px){#botBtn .t{display:inline}}
+#bot{position:fixed;right:12px;bottom:76px;z-index:60;width:min(340px,calc(100vw - 24px));background:#fff;color:#1a0f0a;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;display:none}
+#bot .bh{background:var(--or);padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+#bot .bh button{background:none;font-size:18px}
+#bot .msgs{padding:12px;max-height:46vh;overflow:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:#f3ece6}.m.u{background:#ffe2cc;align-self:flex-end}
+#bot .qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#bot .qs button{background:#fff;border:1px solid #f0c9a8;border-radius:10px;padding:8px 10px;text-align:left;font-size:13px;font-weight:600;color:#1a0f0a}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--gr);color:#08200f;font-weight:800;padding:10px 16px;border-radius:12px;z-index:99;transition:transform .3s;font-size:14px}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">Aperçu Click & Collect personnalisé conçu pour <b>Tacos Family</b> — 0 % commission UberEats/Deliveroo • Vraie carte + panier mobile en 30 s • Commandes en direct sur écran cuisine / WhatsApp
+<a class="go" href="#carte">Tester la commande ↓</a> <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Tacos%20Family" style="margin-left:6px">Me répondre →</a>
+<button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button></div>
+
+<header><div class="wrap hd">
+ <a class="brand" href="#top" aria-label="Tacos Family">
+  <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#2c1a10"/><path d="M10 40a22 22 0 0 1 44 0z" fill="url(#lg)"/><path d="M16 38c3-6 6-8 9-6s5-4 8-3 4 4 7 2 5 2 7 7" fill="none" stroke="#2fd27a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="34" r="2" fill="#ff4d4d"/><circle cx="38" cy="33" r="2" fill="#ff4d4d"/><text x="32" y="56" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="12" fill="#fbefe3">TF</text></svg>
+  <div><b>TACOS <span>FAMILY</span></b><small>Grenoble · à emporter</small></div>
+ </a>
+ <button class="kbtn" onclick="go('kitchen')">📟 Cuisine <span class="cnt" id="kc">0</span></button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <div class="pills"><span class="pill">📍 Av. Jean Perrot, Grenoble</span><span class="pill">⏱ Prêt en 15-20 min</span><span class="pill">💳 Paiement au comptoir</span></div>
+  <h1>Ton tacos <em>commandé en 30 s</em>, prêt quand tu arrives.</h1>
+  <p>Choisis ta viande, ta sauce, ton menu — et récupère ta commande chez Tacos Family sans attendre au comptoir. Zéro appli, zéro frais.</p>
+  <a class="cta" href="#carte">🌮 Commander à emporter</a>
+  <a class="cta sec" href="https://wa.me/33744265023" target="_blank" rel="noopener" style="margin-left:6px">WhatsApp</a>
+ </div>
+ <div class="hero-art">
+  <svg viewBox="0 0 320 240" width="100%" style="max-width:380px" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e08a1e"/></linearGradient></defs><ellipse cx="160" cy="215" rx="130" ry="14" fill="#000" opacity=".35"/><rect x="60" y="70" width="200" height="130" rx="30" fill="url(#t1)"/><path d="M60 110h200M60 150h200" stroke="#b8650f" stroke-width="3" opacity=".5"/><path d="M75 75c20-18 40 8 60-6s40 10 60-4 40 6 50 8" stroke="#2fd27a" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="110" cy="72" r="9" fill="#ff4d4d"/><circle cx="190" cy="68" r="9" fill="#ff4d4d"/><rect x="40" y="185" width="240" height="20" rx="10" fill="#3d2617"/><g font-family="Arial Black,Arial" font-weight="900"><text x="160" y="146" text-anchor="middle" font-size="30" fill="#5a2c05">TACOS</text></g><circle cx="270" cy="50" r="28" fill="#ff7a1a"/><text x="270" y="47" text-anchor="middle" font-size="11" font-weight="900" fill="#1a0f0a" font-family="Arial">0 %</text><text x="270" y="61" text-anchor="middle" font-size="8" font-weight="700" fill="#1a0f0a" font-family="Arial">commission</text></svg>
+ </div>
+</div></div>
+
+<section id="carte"><div class="wrap">
+ <h2>La carte 🌮</h2>
+ <p class="sub">Ajoute, ajuste les quantités, valide : c'est envoyé direct en cuisine.</p>
+ <div class="cats" id="cats"></div>
+ <div class="layout">
+  <div><div class="items" id="items"></div>
+   <p class="note">ℹ️ Carte de démonstration : produits & prix seront remplacés par la vraie carte Tacos Family en 48 h.</p></div>
+  <aside class="cartbox" id="cart">
+   <h3>🛒 Ma commande</h3>
+   <div id="lines"></div>
+   <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+   <form id="f" autocomplete="on">
+    <label>Retrait</label>
+    <div class="slots"><button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" class="slot" data-s="time">🕒 Heure précise<br><small>choisir</small></button></div>
+    <select id="time" style="display:none;margin-top:8px"></select>
+    <label for="nm">Prénom / Nom</label><input id="nm" required placeholder="Ex : Karim">
+    <label for="tl">Téléphone</label><input id="tl" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,}">
+    <label for="rm">Remarque (option)</label><textarea id="rm" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+    <button class="submit" id="sb" disabled>Valider ma commande</button>
+    <p class="pay">💳 Paiement sur place au comptoir (CB / espèces) · aucun frais</p>
+   </form>
+   <div id="confirm"></div>
+  </aside>
+ </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+ <div class="khead"><div><h2>📟 Écran Cuisine / Commandes reçues</h2><span class="live"><i></i>En direct · <span id="kc2">0</span> commande(s) active(s)</span></div>
+ <button class="kbtn" onclick="clearK()">🧹 Vider la démo</button></div>
+ <div class="kstats"><div class="ks"><b id="s1">0</b>En attente</div><div class="ks"><b id="s2">0</b>En préparation</div><div class="ks"><b id="s3">0</b>Prêtes</div><div class="ks"><b id="s4">0 €</b>CA du jour</div></div>
+ <div class="orders" id="orders"></div>
+ <p class="prodnote">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec un bip sonore. Aucun abonnement, aucune commission.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Ce que ça change concrètement pour Tacos Family</h2>
+ <p class="sub">Les chiffres qui comptent pour un snack à emporter.</p>
+ <div class="roi">
+  <div class="rc"><div class="e">💸</div><h3>0 % de commission</h3><p>Sur un tacos à 9 €, UberEats/Deliveroo prennent jusqu'à <strong>~30 %</strong>. Ici, <strong>100 % reste dans votre caisse</strong>, sans abonnement.</p></div>
+  <div class="rc"><div class="e">📵</div><h3>Moins d'appels pendant le rush</h3><p>Les commandes arrivent écrites, claires, avec l'heure de retrait. <strong>Plus de téléphone qui sonne</strong> en plein service du soir.</p></div>
+  <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Le client voit menus, boissons et desserts : <strong>il ajoute plus</strong> qu'au téléphone. Et il commande aussi le soir et le week-end, même quand vous êtes débordé.</p></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Nous trouver</h2>
+ <p class="sub">Tacos Family — à emporter à Grenoble.</p>
+ <div class="contact">
+  <a class="cc" href="https://www.google.com/maps/search/?api=1&query=Tacos+Family+Avenue+Jean+Perrot+38100+Grenoble" target="_blank" rel="noopener"><span>📍 Adresse</span><b>Avenue Jean Perrot, 38100 Grenoble</b></a>
+  <a class="cc" href="tel:+33744265023"><span>📞 Téléphone</span><b>07 44 26 50 23</b></a>
+  <a class="cc" href="https://wa.me/33744265023?text=Bonjour%20Tacos%20Family%20!" target="_blank" rel="noopener"><span>💬 WhatsApp</span><b>Écrire sur WhatsApp</b></a>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Tacos Family · Grenoble<br>Démo Click & Collect réalisée pour Tacos Family — <a href="mailto:yliesmess@gmail.com?subject=Tacos%20Family%20-%20Click%20%26%20Collect">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="go('cart')"><span id="barq">🛒 0 article</span><span id="bart">0,00 € →</span></div>
+
+<button id="botBtn" onclick="toggleBot()">💬 <span class="t">Assistant 24/7</span></button>
+<div id="bot" role="dialog" aria-label="Assistant">
+ <div class="bh">💬 Assistant Tacos Family <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+ <div class="msgs" id="msgs"><div class="m b">Salut 👋 Je réponds 24h/24. Une question ?</div></div>
+ <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33744265023';
+const MENU=[
+ {c:'Tacos',i:[
+  {id:'t1',n:'Tacos M — 1 viande',d:'Viande au choix, frites, sauce fromagère maison',p:7.5,e:'🌮'},
+  {id:'t2',n:'Tacos L — 2 viandes',d:'2 viandes, frites, sauce fromagère, sauce au choix',p:9.5,e:'🌮',tag:'Best-seller'},
+  {id:'t3',n:'Tacos XL — 3 viandes',d:'3 viandes, double fromage, frites',p:12,e:'🔥'},
+  {id:'t4',n:'Tacos Gratiné',d:'Tacos L gratiné au cheddar fondu',p:10.5,e:'🧀'}]},
+ {c:'Menus',i:[
+  {id:'m1',n:'Menu Tacos M',d:'Tacos M + frites + boisson 33 cl',p:9.5,e:'🍟'},
+  {id:'m2',n:'Menu Tacos L',d:'Tacos L + frites + boisson 33 cl',p:11.5,e:'🍟',tag:'Le + pris'},
+  {id:'m3',n:'Menu Family (x4)',d:'4 tacos M + 2 grandes frites + 1,5 L',p:34,e:'👨‍👩‍👧‍👦'}]},
+ {c:'Burgers & Sandwichs',i:[
+  {id:'b1',n:'Cheeseburger',d:'Steak, cheddar, oignons, sauce burger',p:6.5,e:'🍔'},
+  {id:'b2',n:'Sandwich Kebab',d:'Pain maison, viande, crudités, sauce au choix',p:7,e:'🥙'},
+  {id:'b3',n:'Wrap Poulet',d:'Poulet mariné, salade, tomate, sauce blanche',p:6.5,e:'🌯'}]},
+ {c:'À côté',i:[
+  {id:'s1',n:'Frites',d:'Portion croustillante',p:2.5,e:'🍟'},
+  {id:'s2',n:'Nuggets x6',d:'Avec sauce au choix',p:4,e:'🍗'},
+  {id:'s3',n:'Tenders x4',d:'Poulet pané croustillant',p:5,e:'🍗'}]},
+ {c:'Boissons & Desserts',i:[
+  {id:'d1',n:'Canette 33 cl',d:'Coca, Oasis, Ice Tea, Orangina…',p:1.5,e:'🥤'},
+  {id:'d2',n:'Bouteille 1,5 L',d:'Idéal pour le Menu Family',p:3.5,e:'🧃'},
+  {id:'d3',n:'Tiramisu maison',d:'Speculoos ou Nutella',p:3,e:'🍰'}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+let cart=JSON.parse(localStorage.getItem('tf_cart')||'{}');
+let orders=JSON.parse(localStorage.getItem('tf_orders')||'[]');
+let slot='asap',cur=0;
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function renderCats(){$('#cats').innerHTML=MENU.map((c,i)=>`<button class="cat ${i===cur?'on':''}" onclick="cur=${i};renderCats();renderItems()">${c.c}</button>`).join('')}
+function renderItems(){$('#items').innerHTML=MENU[cur].i.map(x=>`<div class="item"><div class="ico">${x.e}</div><div style="flex:1"><h3>${x.n}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h3><p>${x.d}</p><div class="row"><span class="price">${eur(x.p)}</span><button class="add" onclick="add('${x.id}')">+ Ajouter</button></div></div></div>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;save();toast('✓ '+ALL[id].n+' ajouté')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save()}
+function save(){localStorage.setItem('tf_cart',JSON.stringify(cart));renderCart()}
+function totals(){let q=0,t=0;for(const k in cart){if(!ALL[k])continue;q+=cart[k];t+=cart[k]*ALL[k].p}return{q,t}}
+function renderCart(){
+ const ks=Object.keys(cart).filter(k=>ALL[k]);
+ $('#lines').innerHTML=ks.length?ks.map(k=>`<div class="cl"><span style="flex:1">${ALL[k].n}</span><div class="qty"><button onclick="chg('${k}',-1)" aria-label="Moins">−</button><b>${cart[k]}</b><button onclick="chg('${k}',1)" aria-label="Plus">+</button></div><b style="min-width:62px;text-align:right">${eur(cart[k]*ALL[k].p)}</b></div>`).join(''):'<p class="empty">Ton panier est vide — ajoute un tacos 🌮</p>';
+ const {q,t}=totals();$('#total').textContent=eur(t);$('#sb').disabled=!q;
+ $('#bar').style.display=q?'flex':'none';$('#barq').textContent='🛒 '+q+' article'+(q>1?'s':'');$('#bart').textContent=eur(t)+' →';
+}
+function fillTimes(){const s=$('#time');s.innerHTML='';const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);for(let i=0;i<16;i++){const h=d.toTimeString().slice(0,5);s.innerHTML+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;$('#time').style.display=slot==='time'?'block':'none'});
+
+function nextNum(){const n=parseInt(localStorage.getItem('tf_num')||'100')+1;localStorage.setItem('tf_num',n);return n}
+function recap(o){return `🌮 *Commande #CMD-${o.num}* — Tacos Family\n👤 ${o.name} · ${o.tel}\n⏱ Retrait : ${o.pickup}\n\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.rem?`\n📝 ${o.rem}`:''}`}
+
+$('#f').onsubmit=e=>{
+ e.preventDefault();const {q,t}=totals();if(!q)return;
+ const name=$('#nm').value.trim(),tel=$('#tl').value.trim();if(!name||!tel)return;
+ const now=new Date();let pickup;
+ if(slot==='asap'){const a=new Date(now.getTime()+15*6e4),b=new Date(now.getTime()+20*6e4);pickup='Dès que possible ('+a.toTimeString().slice(0,5)+'-'+b.toTimeString().slice(0,5)+')'}else pickup='à '+$('#time').value;
+ const o={num:nextNum(),name,tel,rem:$('#rm').value.trim(),pickup,total:t,at:now.toTimeString().slice(0,5),status:'wait',items:Object.keys(cart).filter(k=>ALL[k]).map(k=>({n:ALL[k].n,q:cart[k]}))};
+ orders.unshift(o);saveO();
+ showConfirm(o);
+ cart={};save();$('#f').reset();$('#f').style.display='none';
+ $('#cart').scrollIntoView({behavior:'smooth',block:'start'});
+};
+function showConfirm(o){
+ const c=$('#confirm');c.style.display='block';
+ c.innerHTML=`<div class="ok"><b>✅ Commande #CMD-${o.num} envoyée !</b><p style="font-size:14px;margin-top:6px">Merci ${esc(o.name)} 🙌 Retrait ${esc(o.pickup)} au comptoir — Avenue Jean Perrot. Paiement sur place.</p></div>
+ <p style="font-size:13px;font-weight:800;color:var(--ye);margin-bottom:8px">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</p>
+ <div class="mgr"><div class="top"><span>🟢 WhatsApp · Tacos Family Pro</span><span>${o.at}</span></div>
+ <div class="bubble">${esc(recap(o)).replace(/\*/g,'')}</div>
+ <div class="act"><button class="b1" id="c1" onclick="mgrOk(${o.num},this)">✅ Confirmer en 1 clic</button><a class="b2" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Envoyer sur WhatsApp</a></div></div>
+ <button class="submit" style="background:var(--card2);color:var(--txt);border:1px solid var(--line)" onclick="newOrder()">🌮 Nouvelle commande</button>
+ <button class="submit" style="background:var(--or);color:#1a0f0a" onclick="go('kitchen')">📟 Voir l'écran Cuisine</button>`;
+}
+function newOrder(){$('#confirm').style.display='none';$('#f').style.display='block';go('carte')}
+function mgrOk(n,b){setSt(n,'prep');b.textContent='✔ Confirmée · client prévenu (prête dans 15 min)';b.disabled=true;b.style.opacity='.85';toast('Commande #CMD-'+n+' confirmée')}
+
+function saveO(){localStorage.setItem('tf_orders',JSON.stringify(orders));renderK()}
+function setSt(n,s){const o=orders.find(x=>x.num===n);if(o){o.status=s;saveO()}}
+function clearK(){if(confirm('Vider les commandes de démonstration ?')){orders=[];localStorage.removeItem('tf_num');saveO()}}
+const LBL={wait:'⏳ En attente',prep:'🔥 En préparation',done:'✅ Prête'};
+function renderK(){
+ const c={wait:0,prep:0,done:0};let ca=0;orders.forEach(o=>{c[o.status]++;ca+=o.total});
+ $('#s1').textContent=c.wait;$('#s2').textContent=c.prep;$('#s3').textContent=c.done;$('#s4').textContent=eur(ca).replace(',00','');
+ const act=c.wait+c.prep;$('#kc').textContent=act;$('#kc2').textContent=act;
+ $('#orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}"><div class="h"><span>#CMD-${o.num}</span><span class="st">${LBL[o.status]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)} · reçue ${o.at}</div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+ ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:''}
+ <div class="meta" style="color:var(--txt);margin-top:4px">⏱ Retrait ${esc(o.pickup)} · <b style="color:var(--ye)">${eur(o.total)}</b></div>
+ <div class="btns">${o.status==='wait'?`<button class="g" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>`:''}${o.status!=='done'?`<button class="o" onclick="setSt(${o.num},'done')">🔥 Prête</button>`:''}<a href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join(''):'<div class="kempty">Aucune commande pour l\'instant.<br>Passe une commande test dans la carte ci-dessus : elle apparaît ici en direct ⚡</div>';
+}
+window.addEventListener('storage',e=>{if(e.key==='tf_orders'){orders=JSON.parse(e.newValue||'[]');renderK()}});
+
+/* Assistant */
+const FAQ=[
+ ['📍 Adresse & horaires ?','Tacos Family se trouve Avenue Jean Perrot, 38100 Grenoble. Pour les horaires du jour, le plus simple : <a href="tel:+33744265023"><b>07 44 26 50 23</b></a> 😉'],
+ ['🌮 Carte & allergènes ?','Tacos M/L/XL, menus, burgers, sides et desserts sont dans <a href="#carte" onclick="toggleBot()"><b>la carte</b></a>. Allergie (gluten, lait, arachide…) ? Indique-la dans « Remarque », la cuisine adapte ou te rappelle.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », ta commande est prête en <b>15-20 min</b>. Tu peux aussi choisir une heure précise. Paiement au comptoir, sans frais.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! Écris directement sur <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener"><b>WhatsApp</b></a> ou appelle le <a href="tel:+33744265023"><b>07 44 26 50 23</b></a>.']
+];
+$('#qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const m=$('#msgs');m.innerHTML+=`<div class="m u">${FAQ[i][0]}</div>`;setTimeout(()=>{m.innerHTML+=`<div class="m b">${FAQ[i][1]}</div>`;m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+function toggleBot(){const b=$('#bot');b.style.display=b.style.display==='block'?'none':'block'}
+
+$('#yr').textContent=new Date().getFullYear();
+renderCats();renderItems();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/tacos-family-f03c';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
