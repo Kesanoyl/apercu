@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Fancy — Click & Collect Bordeaux | Pizzas, Burgers & Snacks à emporter</title>
+<meta name="description" content="La Fancy, 34 Rue de la Croix Blanche à Bordeaux : commandez en ligne et retirez votre commande en 15-20 min. Paiement au comptoir.">
+<meta name="theme-color" content="#16110e">
+<style>
+:root{--bg:#16110e;--bg2:#211914;--card:#2a201a;--line:#3a2d24;--txt:#f7efe6;--mut:#b9a999;--acc:#ff5a2c;--acc2:#ffb627;--ok:#2ecc71;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#ff5a2c,#ff8a2c);color:#1b0d05;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{font-weight:800}#promo .bn{display:inline-flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:4px 0}
+#promo .bn span{white-space:nowrap}
+#promo a.go{background:#1b0d05;color:#fff;padding:4px 10px;border-radius:99px;text-decoration:none;font-weight:700;margin:2px 4px;display:inline-block}
+#promo a.rep{font-weight:700}
+#promo .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.15);width:26px;height:26px;border-radius:50%;font-size:16px;color:#1b0d05}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(22,17,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:20px;letter-spacing:.5px;font-weight:900}.brand strong em{color:var(--acc);font-style:normal}
+.brand small{display:block;font-size:10px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;margin-top:-3px}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kbtn .cnt{background:var(--acc);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:46px 0 38px;background:radial-gradient(ellipse at 80% 0,#4a1f10 0,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+.tag{display:inline-block;background:rgba(255,90,44,.14);color:var(--acc2);border:1px solid rgba(255,182,39,.3);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(32px,8vw,54px);line-height:1.05;margin:14px 0 12px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:16px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:10px;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(255,90,44,.35)}
+.btn.s{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btn.wa{background:var(--wa);color:#05290f}
+.heroimg{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#ff5a2c,#7a2410);position:relative;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg .badge{position:absolute;left:12px;bottom:12px;background:rgba(22,17,14,.85);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+/* Section */
+section{padding:44px 0}
+h2{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px;font-size:14px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:9px 15px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:130px}}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center}
+.item .em{font-size:34px;width:56px;height:56px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;flex-shrink:0}
+.item h3{font-size:15px;font-weight:800}.item p{font-size:12.5px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:900;color:var(--acc2);margin-top:4px;font-size:15px}
+.item .info{flex:1;min-width:0}
+.add{background:var(--acc);color:#fff;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;white-space:nowrap}
+.add.done{background:var(--ok)}
+.qrow{display:flex;align-items:center;gap:8px}
+.qrow button{width:30px;height:30px;border-radius:10px;background:var(--bg2);color:var(--txt);border:1px solid var(--line);font-size:17px;font-weight:800}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* Cart */
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h3{font-size:18px;margin-bottom:10px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .n{flex:1}.cl .n small{color:var(--mut);display:block}
+.empty{color:var(--mut);font-size:14px;padding:14px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:14px 0}
+.tot span:last-child{color:var(--acc2)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:var(--mut)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--txt);cursor:pointer;font-size:13px}
+.slots input{display:none}.slots label:has(input:checked){border-color:var(--acc);background:rgba(255,90,44,.12)}
+.pay{font-size:12.5px;color:var(--mut);margin:10px 0;display:flex;gap:6px}
+#submit{width:100%;margin-top:6px}
+#submit:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* Mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:50;background:var(--acc);color:#fff;border-radius:16px;padding:13px 16px;font-weight:800;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:899px){#bar.show{display:flex}}
+/* Manager preview */
+#mgr{display:none;margin-top:18px;border:2px solid var(--wa);border-radius:20px;padding:16px;background:#0f1a13;animation:pop .35s ease}
+#mgr.show{display:block}
+#mgr h4{font-size:15px;color:var(--wa);margin-bottom:10px}
+.wa-card{background:#0b141a;border-radius:14px;padding:12px;font-size:13.5px}
+.wa-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #1f2c33;margin-bottom:8px}
+.wa-head i{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px;white-space:pre-line;line-height:1.45}
+.bubble small{display:block;text-align:right;opacity:.6;font-size:11px}
+.mgr-act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr-act .btn{padding:11px 14px;font-size:14px;flex:1}
+.conf{background:var(--ok)!important;color:#04220f!important}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Kitchen */
+#kitchen{background:#0d0a08;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ok)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--txt)}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:1fr 1fr}}
+.ord{background:var(--card);border-radius:16px;padding:14px;border-left:5px solid var(--acc2);animation:pop .35s}
+.ord.prep{border-color:var(--acc)}.ord.ready{border-color:var(--ok);opacity:.85}
+.ord .t{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:16px}
+.st{font-size:11px;padding:4px 9px;border-radius:99px;font-weight:800;background:rgba(255,182,39,.18);color:var(--acc2)}
+.prep .st{background:rgba(255,90,44,.18);color:var(--acc)}.ready .st{background:rgba(46,204,113,.18);color:var(--ok)}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}.ord li{padding:2px 0}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:90px;padding:9px 8px;border-radius:10px;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none;background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+.ord .acts .a1{background:var(--acc2);color:#2a1700;border:0}.ord .acts .a2{background:var(--acc);color:#fff;border:0}.ord .acts .a3{background:var(--wa);color:#05290f;border:0}
+.prod{font-size:12.5px;color:var(--mut);background:var(--card);border:1px dashed var(--line);padding:10px 12px;border-radius:12px;margin-top:14px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.roi .ic{font-size:28px}.roi h3{font-size:17px;margin:8px 0 4px}.roi p{font-size:14px;color:var(--mut)}
+/* Contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact .box p{margin:6px 0;font-size:15px}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:220px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:240px;border:0;display:block;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px}
+/* Assistant */
+#ast-btn{position:fixed;right:14px;bottom:14px;z-index:60;background:#fff;color:#16110e;border-radius:99px;padding:0 14px;height:56px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:6px}
+@media(max-width:899px){#ast-btn{width:56px;padding:0;justify-content:center;font-size:24px}#ast-btn span{display:none}}
+#ast{position:fixed;right:14px;bottom:80px;z-index:60;width:min(340px,calc(100vw - 28px));background:var(--bg2);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden;animation:pop .25s}
+#ast.show{display:block}
+#ast .h{background:var(--acc);padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+#ast .h button{background:none;color:#fff;font-size:18px}
+#ast .body{padding:12px;max-height:46vh;overflow-y:auto;font-size:14px}
+.msg{background:var(--card);padding:9px 11px;border-radius:12px;margin-bottom:8px}
+.msg.me{background:rgba(255,90,44,.2);margin-left:30px;text-align:right}
+.faq{display:grid;gap:6px;padding:0 12px 12px}
+.faq button{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px;text-align:left;font-size:13px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:var(--ok);color:#04220f;padding:11px 18px;border-radius:12px;font-weight:800;z-index:90;transition:transform .3s;font-size:14px}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu Click & Collect personnalisé conçu pour La Fancy</b>
+  <div class="bn"><span>✅ 0 % commission UberEats/Deliveroo</span><span>📱 Vraie carte + panier mobile en 30 s</span><span>📟 Commandes en direct sur écran cuisine / WhatsApp</span></div>
+  <a href="#carte" class="go">Tester la commande ↓</a> <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20La%20Fancy" class="rep">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="La Fancy">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb627"/><stop offset="1" stop-color="#ff5a2c"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="url(#lg)"/>
+        <path d="M32 10 L54 46 Q32 56 10 46 Z" fill="#16110e" opacity=".9"/>
+        <path d="M32 16 L49 44 Q32 51 15 44 Z" fill="#ffcf6b"/>
+        <circle cx="27" cy="34" r="3" fill="#ff5a2c"/><circle cx="37" cy="38" r="3" fill="#ff5a2c"/><circle cx="32" cy="27" r="2.6" fill="#ff5a2c"/>
+        <text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="11" fill="#16110e">LF</text>
+      </svg>
+      <div><strong>La <em>Fancy</em></strong><small>Bordeaux · à emporter</small></div>
+    </a>
+    <a href="#kitchen" class="kbtn">📟 Écran Cuisine <span class="cnt" id="kcount">0</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🛍️ Click & Collect · Retrait 15-20 min</span>
+      <h1>Commandez en ligne,<br><span>récupérez chaud.</span></h1>
+      <p>Pizzas, burgers & snacks de La Fancy, 34 Rue de la Croix Blanche à Bordeaux. Composez votre commande en 30 secondes, payez sur place au comptoir.</p>
+      <div class="chips"><span>⚡ Prête en 15-20 min</span><span>💳 Paiement au comptoir</span><span>📍 Bordeaux 33000</span></div>
+      <div class="cta">
+        <a href="#carte" class="btn p">🍕 Voir la carte & commander</a>
+        <a href="https://wa.me/33780244618?text=Bonjour%20La%20Fancy%2C%20je%20souhaite%20passer%20une%20commande%20%C3%A0%20emporter" class="btn wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="heroimg">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=75" alt="Pizza sortant du four" loading="eager" onerror="this.remove()">
+      <div class="badge">🔥 Commandes en direct en cuisine</div>
+    </div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte 🍕🍔</h2>
+    <p class="sub">Ajoutez vos articles, choisissez votre heure de retrait, c'est envoyé en cuisine.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div>
+        <div class="items" id="items"></div>
+        <p class="note">Carte d'exemple pour la démo — vos vrais produits & prix seront intégrés avant la mise en ligne.</p>
+      </div>
+      <div class="box" id="cartBox">
+        <h3>🛒 Votre commande</h3>
+        <div id="cartList"><div class="empty">Votre panier est vide.<br>Ajoutez un article de la carte 👈</div></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="form" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br><small>15-20 min</small></label>
+            <label><input type="radio" name="slot" value="time"> 🕒 Choisir<br><small>une heure</small></label>
+          </div>
+          <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+          <label for="name">Prénom / Nom</label>
+          <input id="name" required placeholder="Ex : Sarah" maxlength="40">
+          <label for="tel">Téléphone</label>
+          <input id="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{9,}" maxlength="20">
+          <label for="rem">Remarque (optionnel)</label>
+          <textarea id="rem" rows="2" placeholder="Sans oignons, allergie, sauce à part…" maxlength="160"></textarea>
+          <div class="pay">💳 Paiement sur place au comptoir (CB / espèces) — aucune avance demandée.</div>
+          <button class="btn p" id="submit" disabled>Valider ma commande</button>
+        </form>
+        <div id="mgr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <div class="khead">
+      <div><h2>📟 Écran Cuisine — Commandes reçues</h2><span class="live">EN DIRECT</span></div>
+      <button class="kbtn" id="clear">🗑️ Vider la démo</button>
+    </div>
+    <p class="sub">Ce que voit l'équipe de La Fancy sur la tablette du comptoir. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="stats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>En préparation</div><div><b id="s3">0</b>Prêtes</div></div>
+    <div class="orders" id="orders"></div>
+    <div class="prod">📲 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie. Le client reçoit un SMS/WhatsApp quand c'est prêt.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour La Fancy</h2>
+    <p class="sub">Un outil simple qui travaille pour vous, même pendant le rush.</p>
+    <div class="roi">
+      <div><div class="ic">💸</div><h3>0 % de commission</h3><p>Sur une commande de 25 €, UberEats/Deliveroo prennent souvent 25-30 %. Ici, chaque euro reste dans votre caisse. Pas d'abonnement.</p></div>
+      <div><div class="ic">📵</div><h3>Moins d'appels pendant le rush</h3><p>Plus besoin de noter au téléphone entre deux pizzas : la commande arrive écrite, claire, avec l'heure de retrait. Moins d'erreurs.</p></div>
+      <div><div class="ic">📈</div><h3>Panier moyen en hausse</h3><p>Le client voit toute la carte, ajoute boisson et dessert en 1 clic. Et vous captez les commandes du soir et du week-end trouvées sur Google.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <p class="sub">Retrait au comptoir.</p>
+    <div class="contact">
+      <div class="box">
+        <p>📍 <b>34 Rue de la Croix Blanche, 33000 Bordeaux</b></p>
+        <p>📞 <a href="tel:+33780244618">+33 7 80 24 46 18</a></p>
+        <div class="cta" style="margin-top:14px">
+          <a href="https://wa.me/33780244618" class="btn wa" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+          <a href="tel:+33780244618" class="btn s">📞 Appeler</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=34+Rue+de+la+Croix+Blanche+33000+Bordeaux" class="btn s" target="_blank" rel="noopener">🧭 Itinéraire</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Plan La Fancy" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5960%2C44.8380%2C-0.5820%2C44.8460&layer=mapnik&marker=44.8420%2C-0.5890"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>© La Fancy · Bordeaux — Démo Click & Collect réalisée par <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a> · Mise en ligne en 48h</footer>
+
+<div id="bar" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})"><span id="barQ">🛒 0 article</span><span id="barT">0,00 € →</span></div>
+
+<button id="ast-btn" aria-label="Assistant">💬 <span>Assistant 24/7</span></button>
+<div id="ast" role="dialog" aria-label="Assistant La Fancy">
+  <div class="h">💬 Assistant La Fancy 24/7 <button id="ast-x" aria-label="Fermer">×</button></div>
+  <div class="body" id="astBody"><div class="msg">Bonjour 👋 Je réponds tout de suite, même quand le resto est en plein rush. Que voulez-vous savoir ?</div></div>
+  <div class="faq" id="faq"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Pizzas",e:"🍕",items:[["Margherita","Tomate, mozzarella, basilic",9.5],["Reine","Tomate, mozzarella, jambon, champignons",11],["4 Fromages","Crème, mozzarella, chèvre, bleu, emmental",12],["Fancy Spéciale","Tomate, mozza, poulet, poivrons, oignons, sauce maison",13.5]]},
+ {c:"Burgers",e:"🍔",items:[["Classic Burger","Steak, cheddar, salade, tomate, sauce maison",8.5],["Double Cheese","2 steaks, double cheddar, oignons",10.5],["Chicken Crispy","Poulet pané croustillant, salade, sauce",9]]},
+ {c:"Snacks",e:"🌯",items:[["Tacos Poulet","Poulet, frites, sauce fromagère",8],["Wings x6","Ailes de poulet épicées",6.5],["Frites maison","Portion généreuse",3.5]]},
+ {c:"Menus",e:"🍟",items:[["Menu Burger","Burger + frites + boisson",12.5],["Menu Pizza Duo","2 pizzas au choix + 2 boissons",24]]},
+ {c:"Boissons & Desserts",e:"🥤",items:[["Soda 33cl","Coca, Fanta, Ice Tea…",2],["Eau 50cl","Plate ou gazeuse",1.5],["Tiramisu maison","Fait maison",4],["Cookie","Chocolat",2.5]]}
+];
+const ITEMS=[];MENU.forEach((m,ci)=>m.items.forEach((it,i)=>ITEMS.push({id:ci+"-"+i,cat:m.c,e:m.e,n:it[0],d:it[1],p:it[2]})));
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat=MENU[0].c;
+let orders=JSON.parse(localStorage.getItem("lf_orders")||"[]");
+let seq=+localStorage.getItem("lf_seq")||100;
+
+function renderCats(){$("#cats").innerHTML=MENU.map(m=>`<button class="${m.c===cat?"on":""}" data-c="${m.c}">${m.e} ${m.c}</button>`).join("")}
+function renderItems(){
+ $("#items").innerHTML=ITEMS.filter(i=>i.cat===cat).map(i=>{const q=cart[i.id]||0;
+ return `<div class="item"><div class="em">${i.e}</div><div class="info"><h3>${i.n}</h3><p>${i.d}</p><div class="pr">${eur(i.p)}</div></div>
+ ${q?`<div class="qrow"><button data-m="${i.id}" aria-label="Retirer">−</button><b>${q}</b><button data-a="${i.id}" aria-label="Ajouter">+</button></div>`:`<button class="add" data-a="${i.id}">+ Ajouter</button>`}</div>`}).join("");
+}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+ITEMS.find(i=>i.id===id).p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){
+ const ids=Object.keys(cart);
+ $("#cartList").innerHTML=ids.length?ids.map(id=>{const i=ITEMS.find(x=>x.id===id);return `<div class="cl"><div class="n">${i.n}<small>${eur(i.p)} × ${cart[id]}</small></div><div class="qrow"><button data-m="${id}">−</button><b>${cart[id]}</b><button data-a="${id}">+</button></div></div>`}).join(""):'<div class="empty">Votre panier est vide.<br>Ajoutez un article de la carte 👈</div>';
+ const t=total(),n=count();
+ $("#total").textContent=eur(t);$("#submit").disabled=!n;
+ $("#submit").textContent=n?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("#barQ").textContent=`🛒 ${n} article${n>1?"s":""}`;$("#barT").textContent=eur(t)+" →";
+ $("#bar").classList.toggle("show",n>0);
+}
+function refresh(){renderItems();renderCart()}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]"),c=e.target.closest("[data-c]");
+ if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1;refresh();if(navigator.vibrate)navigator.vibrate(15)}
+ if(m){const id=m.dataset.m;cart[id]--;if(cart[id]<=0)delete cart[id];refresh()}
+ if(c){cat=c.dataset.c;renderCats();renderItems()}
+});
+// créneaux
+(function(){const s=$("#time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ for(let k=0;k<12;k++){const t=new Date(d.getTime()+k*15*60000);const v=t.toTimeString().slice(0,5).replace(":","h");s.innerHTML+=`<option>${v}</option>`}})();
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>$("#time").style.display=r.value==="time"&&r.checked?"block":"none");
+
+function pickup(){const v=document.querySelector('input[name=slot]:checked').value;
+ if(v==="time")return $("#time").value;const t=new Date(Date.now()+20*60000);return "Dès que possible (~"+t.toTimeString().slice(0,5).replace(":","h")+")"}
+
+$("#form").onsubmit=e=>{
+ e.preventDefault();if(!count())return;
+ const name=$("#name").value.trim(),tel=$("#tel").value.trim();
+ if(!name||!tel){toast("Merci d'indiquer nom et téléphone");return}
+ seq++;localStorage.setItem("lf_seq",seq);
+ const o={id:"CMD-"+seq,name,tel,rem:$("#rem").value.trim(),pick:pickup(),
+  lines:Object.entries(cart).map(([id,q])=>{const i=ITEMS.find(x=>x.id===id);return{n:i.n,q,p:i.p}}),
+  total:total(),st:"wait",at:new Date().toTimeString().slice(0,5).replace(":","h")};
+ orders.unshift(o);save();renderOrders();showMgr(o);
+ cart={};refresh();$("#rem").value="";
+ toast("✅ Commande #"+o.id+" envoyée en cuisine !");
+};
+function recap(o){return `🛍️ Nouvelle commande #${o.id}\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pick}\n\n${o.lines.map(l=>`${l.q}× ${l.n} — ${eur(l.p*l.q)}`).join("\n")}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.rem?"\n📝 "+o.rem:""}`}
+function showMgr(o){
+ const m=$("#mgr");
+ m.innerHTML=`<h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+ <div class="wa-card"><div class="wa-head"><i>💬</i><div><b>Click & Collect La Fancy</b><br><small style="opacity:.6">WhatsApp · à l'instant</small></div></div>
+ <div class="bubble">${esc(recap(o))}<small>${o.at} ✓✓</small></div></div>
+ <div class="mgr-act"><button class="btn p" id="mgrOk">✅ Confirmer en 1 clic</button>
+ <a class="btn s" href="#kitchen">📟 Voir en cuisine</a></div>
+ <p class="note">Le client reçoit alors automatiquement : « Votre commande #${o.id} est confirmée, prête à ${esc(o.pick)} ».</p>`;
+ m.classList.add("show");m.scrollIntoView({behavior:"smooth",block:"nearest"});
+ $("#mgrOk").onclick=function(){setStatus(o.id,"prep");this.textContent="✔️ Confirmée — client prévenu";this.classList.add("conf");this.disabled=true};
+}
+function save(){localStorage.setItem("lf_orders",JSON.stringify(orders.slice(0,30)))}
+const ST={wait:"🕐 En attente",prep:"🔥 En préparation",ready:"✅ Prête"};
+function setStatus(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;if(st==="prep")o.eta=new Date(Date.now()+15*60000).toTimeString().slice(0,5).replace(":","h");save();renderOrders();
+ toast(st==="prep"?"Commande #"+id+" acceptée (15 min)":"Commande #"+id+" prête 🎉")}
+function renderOrders(){
+ const box=$("#orders");
+ box.innerHTML=orders.length?orders.map(o=>{
+  const waTxt=encodeURIComponent(`Bonjour ${o.name}, ici La Fancy 🍕 Votre commande #${o.id} (${eur(o.total)}) est ${o.st==="ready"?"PRÊTE, vous pouvez venir la chercher":"bien reçue, prête vers "+(o.eta||o.pick)}. À tout de suite ! 34 Rue de la Croix Blanche.`);
+  const telNum=o.tel.replace(/[^0-9]/g,"").replace(/^0/,"33");
+  return `<div class="ord ${o.st==="prep"?"prep":o.st==="ready"?"ready":""}">
+  <div class="t">#${o.id}<span class="st">${ST[o.st]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · reçue à ${o.at}</div>
+  <ul>${o.lines.map(l=>`<li><b>${l.q}×</b> ${esc(l.n)}</li>`).join("")}</ul>
+  ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:""}
+  <div class="meta">🕒 Retrait : <b style="color:var(--txt)">${esc(o.eta?"vers "+o.eta:o.pick)}</b> · 💶 <b style="color:var(--acc2)">${eur(o.total)}</b></div>
+  <div class="acts">${o.st==="wait"?`<button class="a1" data-s="${o.id}|prep">✅ Accepter 15 min</button>`:""}
+  ${o.st!=="ready"?`<button class="a2" data-s="${o.id}|ready">🔥 Prête</button>`:""}
+  <a class="a3" target="_blank" rel="noopener" href="https://wa.me/${telNum}?text=${waTxt}">📲 Récap WhatsApp</a></div></div>`}).join("")
+  :'<div class="empty" style="grid-column:1/-1">Aucune commande pour l\'instant. Passez une commande test dans la carte ci-dessus ☝️</div>';
+ const c=s=>orders.filter(o=>o.st===s).length;
+ $("#s1").textContent=c("wait");$("#s2").textContent=c("prep");$("#s3").textContent=c("ready");
+ $("#kcount").textContent=c("wait")+c("prep");
+}
+$("#orders").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){const[id,st]=b.dataset.s.split("|");setStatus(id,st)}});
+$("#clear").onclick=()=>{if(confirm("Vider les commandes de démonstration ?")){orders=[];save();renderOrders()}};
+window.addEventListener("storage",e=>{if(e.key==="lf_orders"){orders=JSON.parse(e.newValue||"[]");renderOrders()}});
+
+let tt;function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>x.classList.remove("show"),2600)}
+
+// Assistant
+const FAQ=[
+ ["📍 Adresse & horaires ?","Nous sommes au <b>34 Rue de la Croix Blanche, 33000 Bordeaux</b>. Pour les horaires du jour, le plus simple : <a href='https://wa.me/33780244618?text=Bonjour%2C%20vous%20%C3%AAtes%20ouverts%20aujourd%27hui%20%3F' target='_blank' rel='noopener'><b>demandez-nous sur WhatsApp</b></a>."],
+ ["🍕 Carte & allergènes ?","Toute la carte est en ligne juste au-dessus. Allergie ou intolérance (gluten, lactose…) ? Indiquez-le dans le champ <b>Remarque</b> de la commande, l'équipe adapte ou vous prévient."],
+ ["⏱️ Délai de retrait ?","En moyenne <b>15-20 min</b> après confirmation. Vous pouvez aussi choisir une heure précise. Paiement sur place au comptoir, CB ou espèces."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! <a href='https://wa.me/33780244618' target='_blank' rel='noopener'><b>💬 WhatsApp</b></a> ou <a href='tel:+33780244618'><b>📞 07 80 24 46 18</b></a>."]
+];
+$("#faq").innerHTML=FAQ.map((f,i)=>`<button data-f="${i}">${f[0]}</button>`).join("");
+$("#faq").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=FAQ[b.dataset.f],body=$("#astBody");
+ body.innerHTML+=`<div class="msg me">${f[0]}</div>`;setTimeout(()=>{body.innerHTML+=`<div class="msg">${f[1]}</div>`;body.scrollTop=1e5},350);body.scrollTop=1e5};
+$("#ast-btn").onclick=()=>$("#ast").classList.toggle("show");
+$("#ast-x").onclick=()=>$("#ast").classList.remove("show");
+
+renderCats();refresh();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-fancy-21f7';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
