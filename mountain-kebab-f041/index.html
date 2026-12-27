@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mountain Kebab — Click & Collect Strasbourg</title>
+<meta name="description" content="Mountain Kebab, 5 Rue de Wasselonne Strasbourg : commandez en ligne et retirez au comptoir. Click & Collect direct, sans commission.">
+<meta name="theme-color" content="#14110f">
+<style>
+:root{--bg:#14110f;--bg2:#1d1916;--card:#241f1b;--line:#3a322c;--txt:#f6efe7;--mut:#b8aa9b;--acc:#ff7a1a;--acc2:#ffb347;--ok:#2ecc71;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#ff7a1a,#e8510a);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative}
+#promo b{font-weight:700}
+#promo .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:1100px;margin:0 auto}
+#promo a,#promo button.go{background:rgba(0,0,0,.22);color:#fff;border-radius:99px;padding:3px 10px;text-decoration:none;font-size:12px;font-weight:600}
+#promo .x{position:absolute;right:8px;top:7px;background:none;color:#fff;font-size:20px;line-height:1;width:26px;height:26px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(20,17,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:18px;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{color:var(--acc2);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kbtn .cnt{background:var(--acc);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 36px;background:radial-gradient(circle at 80% 0%,rgba(255,122,26,.25),transparent 55%),var(--bg)}
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:clamp(30px,8vw,52px);line-height:1.05;letter-spacing:-1px}
+.hero h1 span{color:var(--acc)}
+.hero p.lead{color:var(--mut);margin:12px 0 18px;font-size:16px;max-width:520px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+.cta.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.heroimg{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#3a2414,#1d1916);position:relative;border:1px solid var(--line)}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(20,17,15,.85);border:1px solid var(--line);padding:8px 12px;border-radius:12px;font-size:13px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+/* sections */
+section{padding:38px 0}
+h2{font-size:clamp(24px,6vw,34px);letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:30;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.cat.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.layout{display:grid;gap:22px;margin-top:12px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;background:linear-gradient(135deg,#3a2414,#2a201a);display:grid;place-items:center;font-size:30px}
+.item h3{font-size:15px}
+.item p{color:var(--mut);font-size:12.5px;line-height:1.35}
+.item .bot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:800;color:var(--acc2)}
+.add{background:var(--acc);color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.add.done{background:var(--ok)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* panier */
+#cart{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px}
+#cart h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:16px 0}
+.line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--card);color:var(--txt);border:1px solid var(--line);font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:54px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:13px;font-weight:600}
+.slot.on{border-color:var(--acc);background:rgba(255,122,26,.15)}
+.submit{width:100%;background:var(--acc);color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:16px;margin-top:14px}
+.submit:disabled{opacity:.4}
+.pay{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+/* barre mobile */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--acc);color:#fff;border-radius:14px;padding:13px 16px;display:none;justify-content:space-between;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(min-width:900px){#mbar{display:none!important}}
+/* confirmation + gérant */
+#confirm{display:none;margin-top:22px}
+.okbox{background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(46,204,113,.04));border:1px solid rgba(46,204,113,.4);border-radius:20px;padding:18px;margin-bottom:16px}
+.okbox h3{color:var(--ok)}
+.mgr{background:#0b141a;border:1px solid #23343d;border-radius:20px;padding:16px}
+.mgr .hd{font-size:13px;color:#8fb3c4;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.wa{background:#005c4b;border-radius:12px 12px 12px 2px;padding:12px;font-size:14px;white-space:pre-line;max-width:420px;position:relative}
+.wa small{display:block;text-align:right;color:#9fc9bd;font-size:11px;margin-top:4px}
+.mgr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.b-ok{background:var(--ok);color:#06200f}.b-wa{background:var(--wa);color:#062a14}.b-gh{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.b-fire{background:var(--acc);color:#fff}
+/* cuisine */
+#kitchen{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.khd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.stat b{font-size:18px;display:block}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.orders{grid-template-columns:repeat(3,1fr)}}
+.ord{background:var(--card);border:1px solid var(--line);border-left:5px solid #f1c40f;border-radius:14px;padding:14px;animation:pop .4s}
+.ord.prep{border-left-color:var(--acc)}.ord.ready{border-left-color:var(--ok);opacity:.85}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.ord .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#f1c40f;color:#2a2000;text-transform:uppercase}
+.prep .st{background:var(--acc);color:#fff}.ready .st{background:var(--ok);color:#06200f}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.ord .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ord .acts .btn{padding:7px 10px;font-size:12.5px}
+.prod{font-size:13px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+/* roi */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .e{font-size:28px}.rc h3{margin:6px 0 4px;font-size:17px}.rc p{color:var(--mut);font-size:14px}
+/* contact */
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:repeat(3,1fr)}}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;display:block}
+.cc b{display:block;margin-bottom:2px}.cc span{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 16px 40px;border-top:1px solid var(--line)}
+footer a{color:var(--acc2)}
+/* assistant */
+#botbtn{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:12px 14px;font-weight:700;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot{position:fixed;right:12px;bottom:70px;z-index:50;width:min(340px,calc(100vw - 24px));background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;overflow:hidden}
+#bot .bh{background:var(--acc);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;color:#fff;font-size:18px}
+#bot .bb{padding:12px;max-height:50vh;overflow:auto;font-size:14px}
+.msg{background:var(--card);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:rgba(255,122,26,.18);margin-left:30px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--ok);color:#06200f;font-weight:700;padding:10px 16px;border-radius:12px;z-index:60;transition:transform .3s}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="row">
+  <span>✨ <b>Aperçu Click & Collect personnalisé conçu pour Mountain Kebab</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+  <button class="go" onclick="go('#carte')">Tester la commande ↓</button>
+  <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20Mountain%20Kebab">Me répondre →</a>
+</div><button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Mountain Kebab">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e8510a"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="30" fill="#241f1b" stroke="url(#lg)" stroke-width="3"/>
+      <path d="M10 44 L24 22 L31 32 L38 18 L54 44 Z" fill="url(#lg)"/>
+      <path d="M38 18 L42 25 L36 25 Z M24 22 L27 27 L21 27 Z" fill="#fff" opacity=".9"/>
+      <rect x="30.5" y="10" width="3" height="40" rx="1.5" fill="#f6efe7"/>
+      <text x="32" y="56" text-anchor="middle" font-size="8" font-weight="800" fill="#f6efe7" font-family="system-ui">MK</text>
+    </svg>
+    <span><b>MOUNTAIN KEBAB</b><small>Strasbourg</small></span>
+  </a>
+  <button class="kbtn" onclick="go('#kitchen')">📟 Cuisine <span class="cnt" id="kcount">0</span></button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Ton kebab, <span>commandé en 30 sec</span>, prêt à emporter.</h1>
+    <p class="lead">Mountain Kebab, 5 Rue de Wasselonne à Strasbourg. Choisis, valide, récupère au comptoir — sans attente au téléphone, paiement sur place.</p>
+    <div class="pills"><span class="pill">⚡ Retrait 15-20 min</span><span class="pill">💶 Paiement au comptoir</span><span class="pill">📍 Strasbourg</span></div>
+    <div class="ctas"><a class="cta" href="#carte">🥙 Commander maintenant</a><a class="cta ghost" href="#kitchen">📟 Voir l’écran Cuisine</a></div>
+  </div>
+  <div class="heroimg">
+    <svg viewBox="0 0 400 300" aria-hidden="true"><defs><radialGradient id="rg" cx=".5" cy=".4"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".5"/><stop offset="1" stop-color="#1d1916" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#rg)"/><text x="200" y="185" font-size="120" text-anchor="middle">🥙</text></svg>
+    <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=70" alt="Kebab préparé à Strasbourg" loading="lazy" onerror="this.remove()">
+    <div class="badge">🔥 Commande directe — 0 % commission</div>
+  </div>
+</div></div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Ajoute tes produits, ajuste les quantités, valide ton retrait.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div>
+      <div class="grid" id="menu"></div>
+      <p class="note">ℹ️ Carte de démonstration : noms et prix seront remplacés par votre vraie carte en 48h.</p>
+    </div>
+    <aside id="cart">
+      <h3>🛍️ Mon panier <span class="price" id="ctot">0,00 €</span></h3>
+      <div id="lines"><div class="empty">Ton panier est vide.<br>Ajoute un kebab 🥙</div></div>
+      <form id="form" autocomplete="on">
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <label>Retrait</label>
+        <div class="slots"><button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" class="slot" data-s="time">🕒 Heure précise<br><small>choisir</small></button></div>
+        <select id="time" style="display:none;margin-top:8px"></select>
+        <label for="name">Prénom / Nom</label><input id="name" required placeholder="Ex : Yanis">
+        <label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,}">
+        <label for="rem">Remarque (sans oignon, sauce à part…)</label><textarea id="rem" placeholder="Optionnel"></textarea>
+        <button class="submit" id="sub" disabled>Valider ma commande</button>
+        <p class="pay">💶 Paiement au comptoir au retrait · Aucun frais</p>
+      </form>
+    </aside>
+  </div>
+  <div id="confirm"></div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="khd">
+    <div><h2>📟 Écran Cuisine / Commandes reçues</h2><p class="sub" style="margin:0">Ce que l’équipe voit en live derrière le comptoir.</p></div>
+    <div class="stats"><div class="stat"><b id="s1">0</b>En attente</div><div class="stat"><b id="s2">0</b>En préparation</div><div class="stat"><b id="s3">0</b>Prêtes</div><div class="stat"><b id="s4">0 €</b>CA direct</div></div>
+  </div>
+  <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec un bip sonore.</div>
+  <div class="orders" id="orders"></div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-gh" onclick="demoOrder()">➕ Simuler une commande client</button><button class="btn b-gh" onclick="clearOrders()">🗑️ Vider l’écran</button></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Mountain Kebab</h2>
+  <p class="sub">Un outil simple, à vous, sans intermédiaire.</p>
+  <div class="roi">
+    <div class="rc"><div class="e">💶</div><h3>0 % commission</h3><p>UberEats/Deliveroo prennent ~30 % par commande. Ici, 100 % du ticket reste chez vous. Zéro abonnement imposé.</p></div>
+    <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, claire, avec l’heure de retrait. Moins d’erreurs, du temps gagné.</p></div>
+    <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Boissons, frites et desserts proposés à chaque commande + clients captés le soir et le week-end via Google & Instagram.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">Mountain Kebab — Strasbourg</p>
+  <div class="contact">
+    <a class="cc" href="https://maps.google.com/?q=5+Rue+de+Wasselonne+67000+Strasbourg" target="_blank" rel="noopener"><b>📍 Adresse</b><span>5 Rue de Wasselonne, 67000 Strasbourg</span></a>
+    <a class="cc" href="https://wa.me/33674559506?text=Bonjour%20Mountain%20Kebab%20!" target="_blank" rel="noopener"><b>💬 WhatsApp / Tél.</b><span>+33 6 74 55 95 06</span></a>
+    <a class="cc" href="https://instagram.com/mountainkebab" target="_blank" rel="noopener"><b>📸 Instagram</b><span>@mountainkebab</span></a>
+  </div>
+</div></section>
+
+<footer>© Mountain Kebab · Strasbourg · <a href="tel:+33674559506">Appeler</a><br>Démo Click & Collect conçue sur mesure — <a href="mailto:yliesmess@gmail.com?subject=Mountain%20Kebab%20-%20Click%20%26%20Collect">yliesmess@gmail.com</a> · livré en 48h</footer>
+
+<div id="mbar" onclick="go('#cart')"><span id="mq">0 article</span><span>Voir le panier · <span id="mt">0,00 €</span></span></div>
+
+<button id="botbtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot"><div class="bh">💬 Assistant Mountain Kebab<button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Salut 👋 Je réponds tout de suite. Une question ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">📍 Horaires & adresse ?</button>
+    <button onclick="ask(1)">🥙 Carte & allergènes ?</button>
+    <button onclick="ask(2)">⏱️ Délai de retrait ?</button>
+    <button onclick="ask(3)">📞 Parler au gérant</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Kebabs",i:"🥙",n:"Kebab classique",d:"Pain maison, viande grillée, salade, tomate, oignon, sauce au choix",p:7.5},
+ {c:"Kebabs",i:"🥙",n:"Kebab Mountain XL",d:"Double viande, cheddar fondu, sauce samouraï",p:9.9},
+ {c:"Kebabs",i:"🌯",n:"Dürüm galette",d:"Galette roulée, viande, crudités, sauce blanche",p:8},
+ {c:"Kebabs",i:"🍽️",n:"Assiette kebab",d:"Viande, frites, salade, pain, 2 sauces",p:12.5},
+ {c:"Burgers & Tacos",i:"🍔",n:"Cheese burger",d:"Steak, cheddar, oignons, sauce burger",p:6.5},
+ {c:"Burgers & Tacos",i:"🌮",n:"Tacos 1 viande",d:"Sauce fromagère, frites, viande au choix",p:7.5},
+ {c:"Burgers & Tacos",i:"🌮",n:"Tacos 2 viandes",d:"Sauce fromagère, frites, 2 viandes",p:9.5},
+ {c:"Menus",i:"🎒",n:"Menu Kebab",d:"Kebab classique + frites + boisson 33cl",p:10},
+ {c:"Menus",i:"🎒",n:"Menu Tacos",d:"Tacos 1 viande + frites + boisson 33cl",p:10},
+ {c:"Accompagnements",i:"🍟",n:"Frites",d:"Portion croustillante",p:3},
+ {c:"Accompagnements",i:"🧀",n:"Nuggets x6",d:"Avec sauce au choix",p:4.5},
+ {c:"Boissons",i:"🥤",n:"Canette 33cl",d:"Coca, Fanta, Ice Tea, Oasis",p:2},
+ {c:"Boissons",i:"🥛",n:"Ayran",d:"Boisson lactée traditionnelle",p:2},
+ {c:"Desserts",i:"🍯",n:"Baklava x2",d:"Pistache & miel",p:3.5},
+ {c:"Desserts",i:"🍰",n:"Tiramisu maison",d:"Spéculoos ou nature",p:3.5}
+];
+const WA="33674559506";
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat="Tous",slot="asap";
+let orders=JSON.parse(localStorage.getItem("mk_orders")||"[]");
+let seq=+localStorage.getItem("mk_seq")||100;
+function go(s){const el=$(s);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* carte */
+function renderCats(){const cs=["Tous",...new Set(MENU.map(m=>m.c))];
+ $("#cats").innerHTML=cs.map(c=>`<button class="cat ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ $("#menu").innerHTML=MENU.map((m,i)=>({m,i})).filter(o=>cat==="Tous"||o.m.c===cat).map(({m,i})=>`
+ <div class="item"><div class="ico">${m.i}</div><div style="flex:1;min-width:0"><h3>${m.n}</h3><p>${m.d}</p>
+ <div class="bot"><span class="price">${eur(m.p)}</span><button class="add" id="a${i}" onclick="add(${i})">+ Ajouter</button></div></div></div>`).join("")}
+function add(i){cart[i]=(cart[i]||0)+1;renderCart();const b=$("#a"+i);if(b){b.textContent="✓ Ajouté";b.classList.add("done");setTimeout(()=>{b.textContent="+ Ajouter";b.classList.remove("done")},900)}if(navigator.vibrate)navigator.vibrate(15)}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+MENU[i].p*q,0)}
+function renderCart(){
+ const ent=Object.entries(cart),t=total(),n=ent.reduce((s,[,q])=>s+q,0);
+ $("#lines").innerHTML=ent.length?ent.map(([i,q])=>`<div class="line"><span class="n">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p*q)}</small></span>
+ <div class="qty"><button type="button" onclick="chg(${i},-1)" aria-label="Moins">−</button><b>${q}</b><button type="button" onclick="chg(${i},1)" aria-label="Plus">+</button></div></div>`).join(""):`<div class="empty">Ton panier est vide.<br>Ajoute un kebab 🥙</div>`;
+ $("#total").textContent=$("#ctot").textContent=$("#mt").textContent=eur(t);
+ $("#mq").textContent=n+" article"+(n>1?"s":"");
+ $("#mbar").style.display=n?"flex":"none";
+ $("#sub").disabled=!n;
+}
+/* créneaux */
+function buildTimes(){const s=$("#time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h="";
+ for(let k=0;k<12;k++){const t=d.toTimeString().slice(0,5);h+=`<option>${t}</option>`;d.setMinutes(d.getMinutes()+15)}s.innerHTML=h}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("#time").style.display=slot==="time"?"block":"none"});
+function pickup(){if(slot==="time")return $("#time").value;const d=new Date(Date.now()+18*60000);return "Dès que possible (~"+d.toTimeString().slice(0,5)+")"}
+
+/* commande */
+$("#form").onsubmit=e=>{e.preventDefault();if(!Object.keys(cart).length)return;
+ const o={id:"CMD-"+(++seq),name:$("#name").value.trim(),tel:$("#tel").value.trim(),rem:$("#rem").value.trim(),
+  items:Object.entries(cart).map(([i,q])=>({n:MENU[i].n,q,p:MENU[i].p})),total:total(),pickup:pickup(),at:new Date().toTimeString().slice(0,5),st:"wait"};
+ orders.unshift(o);save();renderOrders();showConfirm(o);
+ cart={};renderCart();$("#rem").value="";toast("✅ Commande #"+o.id+" envoyée en cuisine");
+};
+function recap(o){return `🥙 Nouvelle commande #${o.id}\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pickup}\n`+o.items.map(x=>`• ${x.q}× ${x.n}`).join("\n")+`\n💶 Total : ${eur(o.total)} (paiement au comptoir)`+(o.rem?`\n📝 ${o.rem}`:"")}
+function showConfirm(o){
+ const c=$("#confirm");c.style.display="block";
+ c.innerHTML=`<div class="okbox"><h3>✅ Commande #${esc(o.id)} confirmée !</h3><p>Merci ${esc(o.name)}, retrait : <b>${esc(o.pickup)}</b> · 5 Rue de Wasselonne. Total ${eur(o.total)} à régler au comptoir.</p></div>
+ <div class="mgr"><div class="hd">👁️ Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa">${esc(recap(o))}<small>WhatsApp · ${o.at} ✓✓</small></div>
+ <div class="acts" id="mgracts"><button class="btn b-ok" onclick="mgrConfirm('${o.id}')">✅ Confirmer en 1 clic</button>
+ <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Ouvrir dans WhatsApp</a>
+ <button class="btn b-gh" onclick="go('#kitchen')">📟 Voir l’écran Cuisine</button></div></div>`;
+ setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"start"}),100);
+}
+function mgrConfirm(id){setSt(id,"prep");const a=$("#mgracts");if(a)a.insertAdjacentHTML("afterbegin",`<div class="btn b-ok" style="width:100%;justify-content:center">✔️ Confirmée — le client est prévenu : prête dans 15 min</div>`);const b=a&&a.querySelector("button.b-ok");if(b)b.remove()}
+
+/* cuisine */
+function save(){localStorage.setItem("mk_orders",JSON.stringify(orders.slice(0,30)));localStorage.setItem("mk_seq",seq)}
+function setSt(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;save();renderOrders();toast(st==="prep"?"👨‍🍳 #"+id+" acceptée — prête dans 15 min":"🔥 #"+id+" prête !")}
+const LBL={wait:"En attente",prep:"En préparation",ready:"Prête"};
+function renderOrders(){
+ const box=$("#orders");
+ box.innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st==="prep"?"prep":o.st==="ready"?"ready":""}">
+ <div class="top"><b>#${esc(o.id)}</b><span class="st">${LBL[o.st]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)}<br>🕒 Retrait : <b style="color:var(--txt)">${esc(o.pickup)}</b> · reçue ${o.at}</div>
+ <ul>${o.items.map(x=>`<li>• <b>${x.q}×</b> ${esc(x.n)}</li>`).join("")}</ul>
+ ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:""}
+ <div class="meta" style="margin-top:4px"><b style="color:var(--acc2)">${eur(o.total)}</b> · paiement comptoir</div>
+ <div class="acts">${o.st==="wait"?`<button class="btn b-ok" onclick="setSt('${o.id}','prep')">✅ Accepter 15 min</button>`:""}
+ ${o.st!=="ready"?`<button class="btn b-fire" onclick="setSt('${o.id}','ready')">🔥 Prête</button>`:""}
+ <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join("")
+ :`<div class="prod" style="margin:0">Aucune commande pour l’instant. Passe une commande dans la carte ci-dessus (ou clique « Simuler ») et regarde-la arriver ici en direct 👇</div>`;
+ const c=s=>orders.filter(o=>o.st===s).length;
+ $("#s1").textContent=c("wait");$("#s2").textContent=c("prep");$("#s3").textContent=c("ready");
+ $("#s4").textContent=eur(orders.reduce((s,o)=>s+o.total,0)).replace(",00","");
+ $("#kcount").textContent=c("wait")+c("prep");
+}
+function demoOrder(){const names=["Inès","Karim","Lucas","Sarah","Mehdi"],pick=[[1,1],[9,1],[11,2]],alt=[[7,2],[13,1]];
+ const p=Math.random()<.5?pick:alt;
+ const o={id:"CMD-"+(++seq),name:names[seq%5],tel:"06 •• •• •• ••",rem:Math.random()<.5?"Sauce samouraï à part":"",items:p.map(([i,q])=>({n:MENU[i].n,q,p:MENU[i].p})),pickup:"Dès que possible (~"+new Date(Date.now()+18*60000).toTimeString().slice(0,5)+")",at:new Date().toTimeString().slice(0,5),st:"wait"};
+ o.total=o.items.reduce((s,x)=>s+x.p*x.q,0);orders.unshift(o);save();renderOrders();toast("🔔 Nouvelle commande #"+o.id)}
+function clearOrders(){if(confirm("Vider l’écran cuisine ?")){orders=[];save();renderOrders()}}
+window.addEventListener("storage",e=>{if(e.key==="mk_orders"){orders=JSON.parse(e.newValue||"[]");renderOrders()}});
+
+/* assistant */
+const QA=[
+ ["Horaires & adresse ?","📍 Mountain Kebab — 5 Rue de Wasselonne, 67000 Strasbourg. Les horaires d’ouverture seront affichés ici (et sur Google) dès la mise en ligne. En attendant : <a href='https://wa.me/"+WA+"' target='_blank' style='color:var(--acc2)'>écris-nous sur WhatsApp</a>."],
+ ["Carte & allergènes ?","🥙 Toute la carte est dans la section « La carte » avec les prix. Allergènes (gluten, lait, sésame, œuf…) : précise-les dans la remarque de commande, l’équipe adapte ta préparation."],
+ ["Délai de retrait ?","⏱️ En « Dès que possible », ta commande est prête en 15-20 min. Tu peux aussi choisir une heure précise. Paiement au comptoir, sans frais."],
+ ["Parler au gérant","📞 Directement : <a href='tel:+33674559506' style='color:var(--acc2)'>+33 6 74 55 95 06</a> ou <a href='https://wa.me/"+WA+"?text=Bonjour%2C%20j%27ai%20une%20question' target='_blank' style='color:var(--acc2)'>WhatsApp</a>."]
+];
+function toggleBot(){const b=$("#bot");b.style.display=b.style.display==="block"?"none":"block"}
+function ask(k){const bb=$("#bb");bb.insertAdjacentHTML("beforeend",`<div class="msg me">${QA[k][0]}</div>`);
+ setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="msg">${QA[k][1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+
+renderCats();renderMenu();renderCart();buildTimes();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/mountain-kebab-f041';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
