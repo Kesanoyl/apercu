@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Azzopardi — Mécanique & entretien auto à Fontaine (Grenoble)</title>
+<meta name="description" content="Garage Azzopardi, 3b Rue Jean Pain, 38600 Fontaine. Entretien, réparation, freinage, diagnostic. Devis express en ligne et contact WhatsApp.">
+<style>
+:root{--bg:#0e1116;--card:#161b22;--card2:#1d232c;--line:#2a313c;--txt:#e9edf2;--mut:#9aa4b2;--acc:#f5a524;--acc2:#ffcf6b;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2b1f05,#3a2a08);border-bottom:1px solid #5a4210;font-size:.85rem;color:#ffe2a8;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 44px 9px 18px}
+#promo b{color:#fff}
+#promo .bens{opacity:.9}
+#promo .go{background:var(--acc);color:#1a1200;border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:.8rem}
+#promo .rep{font-size:.78rem;text-decoration:underline;opacity:.8}
+#promo .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#ffe2a8;font-size:1.3rem;cursor:pointer;width:30px;height:30px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .n{font-weight:800;letter-spacing:.5px;font-size:1.05rem;line-height:1.1}
+.brand .n small{display:block;font-weight:500;color:var(--mut);font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--acc);color:#1a1200}
+.btn-acc:hover{filter:brightness(1.08)}
+.btn-wa{background:var(--ok);color:#06210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn-sm{padding:9px 14px;font-size:.9rem;border-radius:10px}
+.hide-m{display:none}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,22,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:1;padding:54px 18px 46px}
+.tag{display:inline-block;background:rgba(245,165,36,.12);color:var(--acc2);border:1px solid rgba(245,165,36,.35);border-radius:20px;padding:4px 12px;font-size:.8rem;font-weight:600}
+h1{font-size:2rem;line-height:1.15;margin:14px 0 12px;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+.hero p{color:#c6cdd6;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.82rem;color:var(--mut)}
+section{padding:50px 0}
+h2{font-size:1.55rem;letter-spacing:-.3px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+/* calculator */
+.grid2{display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+label.l{display:block;font-size:.85rem;font-weight:600;color:#cfd6df;margin:14px 0 7px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.88rem;cursor:pointer;height:100%}
+.opt span em{display:block;font-style:normal;color:var(--mut);font-size:.75rem}
+.opt input:checked+span{border-color:var(--acc);background:rgba(245,165,36,.1);box-shadow:0 0 0 1px var(--acc) inset}
+.opt input:focus-visible+span{outline:2px solid var(--acc2)}
+input.f,select.f,textarea.f{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font-size:1rem;font-family:inherit}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{margin-top:18px;background:linear-gradient(135deg,#231a07,#1a1406);border:1px solid #5a4210;border-radius:14px;padding:16px;text-align:center}
+.est small{color:#d8bf8a;font-size:.8rem}
+.est .p{font-size:2rem;font-weight:800;color:var(--acc2);margin:2px 0}
+.est .d{color:#c9b890;font-size:.8rem}
+.err{color:var(--red);font-size:.85rem;margin-top:8px;min-height:1em}
+/* manager preview */
+.mgr h3{font-size:1.05rem;margin-bottom:4px}
+.mgr .note{color:var(--mut);font-size:.82rem;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:22px;border:1px solid #233038;padding:14px;max-width:420px;margin:0 auto}
+.phone .top{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #1f2c33;margin-bottom:12px}
+.phone .av{width:36px;height:36px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#06210f;font-weight:800}
+.phone .top b{font-size:.92rem}.phone .top small{display:block;color:#8696a0;font-size:.72rem}
+.bubble{background:#1f2c33;border-radius:0 12px 12px 12px;padding:12px 13px;font-size:.88rem;color:#e9edef;position:relative}
+.bubble .hd{color:var(--ok);font-weight:700;margin-bottom:6px}
+.bubble dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.bubble dt{color:#8696a0}.bubble dd{font-weight:600;word-break:break-word}
+.bubble .time{text-align:right;color:#8696a0;font-size:.7rem;margin-top:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:700}
+.b-hot{background:rgba(229,72,77,.2);color:#ff8a8d}.b-mid{background:rgba(245,165,36,.18);color:var(--acc2)}.b-low{background:rgba(37,211,102,.15);color:#6ee7a0}
+.mgr .acts{display:grid;gap:8px;margin-top:12px}
+.confirmed{display:none;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#8ff0b5;border-radius:12px;padding:12px;font-size:.88rem;margin-top:10px}
+.confirmed.on{display:block;animation:pop .35s}
+.ghost-state{color:var(--mut);font-size:.88rem;text-align:center;padding:30px 10px;border:1px dashed var(--line);border-radius:14px}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.flash{animation:fl 1s}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.svc b{display:block;font-size:.95rem}.svc small{color:var(--mut)}
+.svc i{font-style:normal;font-size:1.4rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.photos img{width:100%;height:170px;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--card2)}
+/* roi */
+.roi{display:grid;gap:14px}
+.roi .card b.k{font-size:1.6rem;color:var(--acc);display:block}
+.roi .card p{color:var(--mut);font-size:.9rem}
+.guar{display:grid;gap:10px;margin-top:18px}
+.guar div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.9rem}
+.map{border:0;width:100%;height:240px;border-radius:14px;margin-top:16px;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.85rem}
+footer .wrap{display:grid;gap:14px}
+/* sticky mobile bar */
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(14,17,22,.96);border-top:1px solid var(--line)}
+.mbar a,.mbar button{padding:11px 4px;font-size:.85rem;border-radius:10px}
+@media(min-width:820px){
+ h1{font-size:2.9rem}.hero .wrap{padding:90px 18px 70px}
+ .grid2{grid-template-columns:1.1fr .9fr;align-items:start}
+ .mgr{position:sticky;top:84px}
+ .svc{grid-template-columns:repeat(4,1fr)}
+ .photos{grid-template-columns:repeat(3,1fr)}.photos img{height:200px}
+ .roi{grid-template-columns:repeat(3,1fr)}.guar{grid-template-columns:repeat(3,1fr)}
+ .hide-m{display:inline-flex}.mbar{display:none}body{padding-bottom:0}
+ footer .wrap{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+ <div class="wrap">
+  <span><b>Aperçu personnalisé conçu pour Garage Azzopardi</b> — <span class="bens">Devis déjà qualifiés avant de rappeler • Gain de temps énorme au téléphone à l'atelier • Clients locaux captés 24h/24 sur mobile</span></span>
+  <button class="go" onclick="goCalc()">Tester le devis express ↓</button>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Garage%20Azzopardi">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#promo').remove()">×</button>
+ </div>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Garage Azzopardi">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#161b22" stroke="url(#lg)" stroke-width="2.5"/>
+    <g fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round">
+     <circle cx="32" cy="32" r="17" stroke-dasharray="5 4" opacity=".55"/>
+    </g>
+    <text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="url(#lg)">GA</text>
+    <path d="M44 14l6 6-3 3-6-6z" fill="#ffcf6b"/>
+   </svg>
+   <span class="n">AZZOPARDI<small>Garage · Fontaine</small></span>
+  </a>
+  <div style="display:flex;gap:8px">
+   <a class="btn btn-ghost btn-sm hide-m" href="#calc">Devis express</a>
+   <a class="btn btn-acc btn-sm" href="tel:+33616315907">📞 Appeler</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img class="bgimg" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">🔧 Garage indépendant · Fontaine / Grenoble</span>
+  <h1>Votre voiture entre de <span>bonnes mains</span>, à deux pas de Grenoble.</h1>
+  <p>Entretien, freinage, diagnostic, embrayage, pneus… Obtenez une <b>estimation en 30 secondes</b> et envoyez votre demande directement au garage — sans attendre au téléphone.</p>
+  <div class="cta-row">
+   <a class="btn btn-acc" href="#calc">⚡ Estimer ma réparation</a>
+   <a class="btn btn-wa" href="https://wa.me/33616315907?text=Bonjour%20Garage%20Azzopardi%2C%20j%27aimerais%20un%20devis%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener">💬 WhatsApp</a>
+   <a class="btn btn-ghost" href="tel:+33616315907">🚨 Urgence : 06 16 31 59 07</a>
+  </div>
+  <div class="chips"><span>📍 3b Rue Jean Pain, 38600 Fontaine</span><span>🧾 Devis avant intervention</span><span>🚗 Toutes marques</span></div>
+ </div>
+</section>
+
+<section id="calc">
+ <div class="wrap">
+  <h2>Devis express réparation</h2>
+  <p class="sub">3 choix, une fourchette instantanée. Le garage reçoit votre demande complète et vous recontacte.</p>
+  <div class="grid2">
+   <form class="card" id="f" novalidate>
+    <label class="l">1. Type d'intervention</label>
+    <div class="opts" id="types"></div>
+
+    <label class="l">2. Votre véhicule</label>
+    <div class="row2">
+     <select class="f" id="cat" aria-label="Catégorie">
+      <option value="1">Citadine</option><option value="1.15" selected>Berline / compacte</option><option value="1.3">SUV / 4x4</option><option value="1.4">Utilitaire</option>
+     </select>
+     <input class="f" id="model" placeholder="Modèle (ex : Clio 4)" aria-label="Modèle">
+    </div>
+
+    <label class="l">3. Délai souhaité</label>
+    <div class="opts" id="urg">
+     <label class="opt"><input type="radio" name="u" value="1"><span>Flexible<em>sous 2 semaines</em></span></label>
+     <label class="opt"><input type="radio" name="u" value="1.05" checked><span>Cette semaine<em>délai normal</em></span></label>
+     <label class="opt"><input type="radio" name="u" value="1.15"><span>🚨 Urgent<em>véhicule immobilisé</em></span></label>
+     <label class="opt"><input type="radio" name="u" value="1.1"><span>Je ne sais pas<em>diagnostic d'abord</em></span></label>
+    </div>
+
+    <div class="est" aria-live="polite">
+     <small>Estimation indicative pièces + main d'œuvre</small>
+     <div class="p" id="price">—</div>
+     <div class="d" id="pdesc">Choisissez une intervention</div>
+    </div>
+
+    <label class="l">4. Vos coordonnées pour recevoir le devis exact</label>
+    <div class="row2">
+     <input class="f" id="name" placeholder="Prénom" autocomplete="given-name">
+     <input class="f" id="tel" type="tel" placeholder="06 …" autocomplete="tel">
+    </div>
+    <textarea class="f" id="msg" rows="2" placeholder="Symptôme, bruit, voyant… (facultatif)" style="margin-top:10px"></textarea>
+    <div class="err" id="err"></div>
+    <button class="btn btn-acc" style="width:100%;margin-top:6px" type="submit">Envoyer ma demande au garage →</button>
+    <p style="color:var(--mut);font-size:.75rem;margin-top:8px;text-align:center">Estimation non contractuelle — le prix exact est confirmé par le garage après contrôle.</p>
+   </form>
+
+   <aside class="card mgr" id="mgr">
+    <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p class="note">Démo pour Garage Azzopardi : chaque demande arrive sur votre WhatsApp, déjà triée. Plus besoin de poser 10 questions au téléphone.</p>
+    <div id="mgrBody">
+     <div class="ghost-state">Remplissez le devis à gauche et cliquez sur <b>Envoyer</b> :<br>la fiche client apparaît ici en temps réel.</div>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <div class="wrap">
+  <h2>Nos interventions</h2>
+  <p class="sub">Entretien courant et réparations mécaniques, toutes marques.</p>
+  <div class="svc">
+   <div><i>🛢️</i><b>Vidange & révision</b><small>Filtres, niveaux, contrôle</small></div>
+   <div><i>🛑</i><b>Freinage</b><small>Plaquettes, disques</small></div>
+   <div><i>🔍</i><b>Diagnostic</b><small>Voyant, valise électronique</small></div>
+   <div><i>⚙️</i><b>Embrayage & distribution</b><small>Kit complet</small></div>
+  </div>
+  <div class="photos">
+   <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=70" alt="Mécanicien au travail" loading="lazy" onerror="this.style.display='none'">
+   <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=800&q=70" alt="Atelier de réparation automobile" loading="lazy" onerror="this.style.display='none'">
+   <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=800&q=70" alt="Contrôle d'un véhicule" loading="lazy" onerror="this.style.display='none'">
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Garage Azzopardi</h2>
+  <p class="sub">Un site pro, trouvé sur Google, qui travaille pendant que vous êtes sous une voiture.</p>
+  <div class="roi">
+   <div class="card"><b class="k">⏱️ −5 min</b><b>par appel évité</b><p>Le client a déjà indiqué véhicule, intervention et délai. Vous rappelez seulement pour confirmer le rendez-vous — sans lâcher l'outil.</p></div>
+   <div class="card"><b class="k">🌙 24h/24</b><b>clients captés le soir & week-end</b><p>Celui qui cherche « garage Fontaine » à 22h tombe sur vous et envoie sa demande, au lieu d'appeler le concurrent le lendemain.</p></div>
+   <div class="card"><b class="k">0 €</b><b>d'abonnement ni de commission</b><p>Pas de plateforme intermédiaire : les demandes arrivent directement sur votre WhatsApp. Le site vous appartient.</p></div>
+  </div>
+  <div class="guar">
+   <div>🧾<span><b>Devis clair avant travaux</b><br><small style="color:var(--mut)">Aucune intervention sans votre accord.</small></span></div>
+   <div>📍<span><b>Zone desservie</b><br><small style="color:var(--mut)">Fontaine, Grenoble, Seyssinet-Pariset, Sassenage, Échirolles…</small></span></div>
+   <div>🔧<span><b>Toutes marques</b><br><small style="color:var(--mut)">Citadines, SUV, utilitaires.</small></span></div>
+  </div>
+  <iframe class="map" loading="lazy" title="Carte Garage Azzopardi" src="https://www.openstreetmap.org/export/embed.html?bbox=5.66%2C45.18%2C5.70%2C45.20&layer=mapnik&marker=45.19%2C5.68"></iframe>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:var(--txt)">Garage Azzopardi</b><br>3b Rue Jean Pain, 38600 Fontaine (agglomération de Grenoble)</div>
+  <div>📞 <a href="tel:+33616315907">06 16 31 59 07</a><br>💬 <a href="https://wa.me/33616315907" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div style="font-size:.75rem">Démo réalisée pour Garage Azzopardi · <a href="mailto:yliesmess@gmail.com">Me répondre</a></div>
+ </div>
+</footer>
+
+<nav class="mbar">
+ <a class="btn btn-acc" href="tel:+33616315907">📞 Urgence</a>
+ <a class="btn btn-wa" href="https://wa.me/33616315907" target="_blank" rel="noopener">💬 WhatsApp</a>
+ <button class="btn btn-ghost" onclick="goCalc()">⚡ Devis</button>
+</nav>
+
+<script>
+const TYPES=[
+ {id:'vid',ic:'🛢️',n:'Vidange + révision',min:110,max:190,t:'1h'},
+ {id:'frf',ic:'🛑',n:'Plaquettes avant',min:90,max:160,t:'1h'},
+ {id:'frd',ic:'🛑',n:'Disques + plaquettes',min:200,max:340,t:'1h30'},
+ {id:'diag',ic:'🔍',n:'Diagnostic voyant',min:50,max:90,t:'30-45 min'},
+ {id:'emb',ic:'⚙️',n:'Embrayage',min:550,max:950,t:'1 jour'},
+ {id:'dis',ic:'⛓️',n:'Courroie distribution',min:420,max:780,t:'½ à 1 jour'},
+ {id:'pn',ic:'🛞',n:'Pneus (x2) + montage',min:140,max:280,t:'45 min'},
+ {id:'clim',ic:'❄️',n:'Recharge clim',min:70,max:120,t:'1h'}
+];
+const $=s=>document.querySelector(s);
+const tWrap=$('#types');
+tWrap.innerHTML=TYPES.map((t,i)=>`<label class="opt"><input type="radio" name="t" value="${t.id}"${i===0?' checked':''}><span>${t.ic} ${t.n}<em>~${t.t}</em></span></label>`).join('');
+const r5=v=>Math.round(v/5)*5;
+const urgLbl={'1':'Flexible (2 sem.)','1.05':'Cette semaine','1.15':'🚨 URGENT – immobilisé','1.1':'Diagnostic d\'abord'};
+function calc(){
+ const t=TYPES.find(x=>x.id===document.querySelector('input[name=t]:checked').value);
+ const c=parseFloat($('#cat').value),u=parseFloat(document.querySelector('input[name=u]:checked').value);
+ const lo=r5(t.min*c*u),hi=r5(t.max*c*u);
+ $('#price').textContent=lo+' € – '+hi+' €';
+ $('#pdesc').textContent=t.n+' · '+$('#cat').selectedOptions[0].text+' · durée ~'+t.t;
+ return {t,lo,hi,u};
+}
+document.getElementById('f').addEventListener('input',calc);
+document.getElementById('f').addEventListener('change',calc);
+calc();
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function goCalc(){document.getElementById('calc').scrollIntoView({behavior:'smooth'})}
+
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#name').value.trim(),tel=$('#tel').value.trim();
+ const telOk=/^(\+33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/.test(tel);
+ if(!name){$('#err').textContent='Indiquez votre prénom.';$('#name').focus();return}
+ if(!telOk){$('#err').textContent='Numéro de téléphone invalide (ex : 06 12 34 56 78).';$('#tel').focus();return}
+ $('#err').textContent='';
+ const {t,lo,hi,u}=calc();
+ const urg=document.querySelector('input[name=u]:checked').value;
+ const prio=u>=1.15?['b-hot','Priorité HAUTE']:u>=1.05?['b-mid','À traiter cette semaine']:['b-low','Flexible'];
+ const model=$('#model').value.trim()||'Non précisé';
+ const veh=$('#cat').selectedOptions[0].text+' – '+model;
+ const msg=$('#msg').value.trim();
+ const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const ref='GA-'+String(Math.floor(1000+Math.random()*9000));
+ const telClean=tel.replace(/[\s.-]/g,'').replace(/^0/,'+33');
+ const waTxt=encodeURIComponent(`Demande de devis ${ref}\nNom : ${name}\nTél : ${tel}\nIntervention : ${t.n}\nVéhicule : ${veh}\nDélai : ${urgLbl[urg]}\nEstimation affichée : ${lo}–${hi} €${msg?'\nMessage : '+msg:''}`);
+ $('#mgrBody').innerHTML=`
+  <div class="phone flash">
+   <div class="top"><div class="av">GA</div><div><b>Nouvelle demande · Site web</b><small>WhatsApp pro · reçu à ${hh}</small></div></div>
+   <div class="bubble">
+    <div class="hd">🔔 Devis ${ref} <span class="badge ${prio[0]}">${prio[1]}</span></div>
+    <dl>
+     <dt>Client</dt><dd>${esc(name)}</dd>
+     <dt>Tél.</dt><dd>${esc(tel)}</dd>
+     <dt>Travaux</dt><dd>${t.ic} ${t.n}</dd>
+     <dt>Véhicule</dt><dd>${esc(veh)}</dd>
+     <dt>Délai</dt><dd>${urgLbl[urg]}</dd>
+     <dt>Estimé</dt><dd style="color:var(--acc2)">${lo} – ${hi} €</dd>
+     <dt>Durée</dt><dd>~${t.t} d'atelier</dd>
+     ${msg?`<dt>Note</dt><dd>${esc(msg)}</dd>`:''}
+    </dl>
+    <div class="time">${hh} ✓✓</div>
+   </div>
+  </div>
+  <div class="acts">
+   <button class="btn btn-wa" id="okBtn">✅ Confirmer en 1 clic</button>
+   <div class="row2">
+    <a class="btn btn-ghost btn-sm" href="tel:${esc(telClean)}">📞 Rappeler</a>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/33616315907?text=${waTxt}" target="_blank" rel="noopener">📤 Envoyer (réel)</a>
+   </div>
+  </div>
+  <div class="confirmed" id="conf">✅ <b>Rendez-vous confirmé.</b> ${esc(name)} reçoit automatiquement : « Bonjour ${esc(name)}, le Garage Azzopardi a bien reçu votre demande (${t.n}). Nous vous rappelons très vite pour fixer le créneau. »<br><small style="opacity:.8">Relance automatique prévue sous 48h si le client ne répond pas.</small></div>`;
+ document.getElementById('okBtn').onclick=function(){this.textContent='✓ Confirmé — client prévenu';this.disabled=true;this.style.opacity='.75';document.getElementById('conf').classList.add('on')};
+ if(window.innerWidth<820)$('#mgr').scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-azzopardi-3e6f';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
