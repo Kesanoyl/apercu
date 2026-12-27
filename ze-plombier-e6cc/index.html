@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ze Plombier Nantes — Estimation express plomberie & chauffage à vélo</title>
+<meta name="description" content="Plombier·es chauffagistes à vélo à Nantes depuis 2010. Estimez votre intervention en 30 secondes : dépannage, chaudière gaz, chauffe-eau.">
+<style>
+:root{--b:#1a9fd4;--bd:#0e6f97;--g:#059669;--wa:#25d366;--ink:#0f2433;--mut:#5b7183;--bg:#f4f9fc;--card:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau démo */
+#demoBar{background:#0f2433;color:#dff3fb;font-size:13px;position:relative}
+#demoBar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 40px 9px 18px}
+#demoBar b{color:#fff}
+#demoBar .ben{opacity:.9}
+#demoBar .go{background:var(--b);color:#fff;border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:12.5px}
+#demoBar .rep{font-size:12px;opacity:.8}
+#demoBar .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}
+/* header */
+header{background:#fff;border-bottom:1px solid #e3eef5;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:20px;letter-spacing:-.3px}
+.brand strong span{color:var(--b)}
+.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-3px}
+.hcall{background:#e11d48;color:#fff;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:30px;font-size:14px;display:flex;gap:6px;align-items:center;box-shadow:0 4px 14px #e11d4855}
+/* hero */
+.hero{background:linear-gradient(135deg,#0e6f97,#1a9fd4 60%,#3fb8e6);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:26px;padding:38px 18px 44px}
+.hero h1{font-size:clamp(28px,6.5vw,46px);line-height:1.1;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;background:#fff;color:var(--bd);padding:0 8px;border-radius:8px}
+.hero p.lead{font-size:17px;opacity:.95;margin:14px 0 18px;max-width:540px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.badges span{background:#ffffff22;border:1px solid #ffffff44;padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 20px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.w{background:#fff;color:var(--bd)}
+.btn.wa{background:var(--wa);color:#063;}
+.btn.red{background:#e11d48;color:#fff}
+.btn.pri{background:var(--b);color:#fff;width:100%}
+.btn.ok{background:var(--g);color:#fff}
+.heroimg{border-radius:20px;overflow:hidden;min-height:220px;background:linear-gradient(160deg,#0b5577,#1a9fd4);position:relative;box-shadow:0 20px 50px #0004}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.heroimg svg{position:absolute;inset:0;margin:auto;width:70%;height:70%}
+.heroimg .tag{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;z-index:2}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;padding:60px 18px}}
+/* sections */
+section{padding:46px 0}
+h2{font-size:clamp(23px,4.5vw,32px);letter-spacing:-.5px;line-height:1.2}
+.sub{color:var(--mut);margin:8px 0 24px}
+.grid2{display:grid;gap:22px}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 6px 24px #0f243314;padding:22px;border:1px solid #e6f0f6}
+/* calculateur */
+.step{font-size:12px;font-weight:800;color:var(--b);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{border:2px solid #dbe8f0;background:#fff;border-radius:12px;padding:11px 10px;text-align:left;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);transition:.15s}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.chip.on{border-color:var(--b);background:#e8f6fc;box-shadow:0 0 0 3px #1a9fd422}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+label.f{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;border:2px solid #dbe8f0;border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.estim{margin:18px 0 14px;background:linear-gradient(135deg,#e8f6fc,#e7f8f1);border-radius:14px;padding:16px;text-align:center;border:1px dashed #9fd3ea}
+.estim .lab{font-size:13px;color:var(--mut);font-weight:600}
+.estim .val{font-size:34px;font-weight:900;color:var(--bd);letter-spacing:-1px}
+.estim .det{font-size:12.5px;color:var(--mut)}
+.err{color:#e11d48;font-size:13px;font-weight:600;min-height:18px;margin-top:6px}
+/* aperçu gérant */
+.mgr{position:sticky;top:80px}
+.mgr h3{font-size:18px;margin-bottom:4px}
+.mgr .hint{font-size:13px;color:var(--mut);margin-bottom:14px}
+.phone{background:#0b141a;border-radius:28px;padding:12px;max-width:390px;margin:0 auto;box-shadow:0 20px 50px #0003}
+.phtop{display:flex;align-items:center;gap:10px;color:#fff;padding:6px 8px 10px;font-size:14px}
+.phtop .av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:900;color:#063}
+.phtop small{display:block;font-size:11px;opacity:.7}
+.chat{background:#efeae2;border-radius:18px;padding:12px;min-height:300px}
+.bub{background:#fff;border-radius:4px 12px 12px 12px;padding:11px 12px;font-size:13.5px;box-shadow:0 1px 1px #0002;color:#111}
+.bub .t{font-weight:800;color:var(--g);margin-bottom:6px}
+.bub table{width:100%;border-collapse:collapse}
+.bub td{padding:3px 0;vertical-align:top;border-bottom:1px solid #f0f0f0}
+.bub td:first-child{color:#667;width:42%;font-size:12.5px}
+.bub .tm{text-align:right;font-size:11px;color:#889;margin-top:6px}
+.prio{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;font-weight:800}
+.prio.hi{background:#ffe4e6;color:#be123c}.prio.md{background:#fef3c7;color:#92400e}.prio.lo{background:#dcfce7;color:#166534}
+.empty{color:#778;font-size:13.5px;text-align:center;padding:60px 10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts .btn{font-size:14px;padding:12px 8px}
+.confirmed{margin-top:10px;background:#dcfce7;color:#14532d;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;display:none}
+.mgrnote{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+/* bénéfices */
+.cards3{display:grid;gap:14px}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#e8f6fc;margin-bottom:10px}
+.cards3 h3{font-size:17px;margin-bottom:6px}
+.cards3 p{color:var(--mut);font-size:14.5px}
+.big{font-size:28px;font-weight:900;color:var(--b)}
+.guar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.guar span{background:#fff;border:1px solid #dbe8f0;border-radius:30px;padding:8px 14px;font-size:14px;font-weight:600}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.svc div{background:#fff;border-radius:14px;padding:14px;border:1px solid #e3eef5;font-weight:700;font-size:14.5px}
+.svc div span{display:block;font-size:24px;margin-bottom:4px}
+/* contact */
+.contact{background:#0f2433;color:#e6f3fa}
+.contact .card{background:#13314a;border-color:#1d4563;color:#e6f3fa}
+.contact a.l{color:#7fd3f5}
+footer{background:#0b1b27;color:#8aa4b6;font-size:13px;padding:22px 0;text-align:center}
+/* barre mobile fixe */
+.fixbar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:#fff;box-shadow:0 -4px 20px #0002;z-index:30}
+.fixbar a{text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;padding:12px 4px;border-radius:12px}
+.fixbar .c{background:#e11d48;color:#fff}.fixbar .w{background:var(--wa);color:#063}.fixbar .d{background:var(--b);color:#fff}
+@media(min-width:900px){.fixbar{display:none}body{padding-bottom:0}}
+.pulse{animation:p 1.8s infinite}@keyframes p{0%{box-shadow:0 0 0 0 #e11d4877}70%{box-shadow:0 0 0 12px #e11d4800}100%{box-shadow:0 0 0 0 #e11d4800}}
+.flash{animation:fl .8s}@keyframes fl{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="demoBar">
+  <div class="wrap">
+    <span><b>Aperçu personnalisé conçu pour Ze Plombier</b></span>
+    <span class="ben">✅ Devis déjà qualifiés avant de rappeler • ⏱️ Gain de temps énorme au téléphone sur chantier/atelier • 📱 Clients locaux captés 24h/24 sur mobile</span>
+    <button class="go" onclick="document.getElementById('calc').scrollIntoView()">Tester le calculateur ↓</button>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Ze%20Plombier">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-label="Logo Ze Plombier">
+        <circle cx="32" cy="32" r="31" fill="#1a9fd4"/>
+        <path d="M32 11c7 9 12 15.5 12 22a12 12 0 0 1-24 0c0-6.5 5-13 12-22z" fill="#fff"/>
+        <circle cx="20" cy="47" r="6" fill="none" stroke="#0f2433" stroke-width="3"/>
+        <circle cx="44" cy="47" r="6" fill="none" stroke="#0f2433" stroke-width="3"/>
+        <path d="M20 47l8-10h10l6 10M28 37l-3-4h-3" fill="none" stroke="#0f2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="32" y="35" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="12" fill="#1a9fd4">ZP</text>
+      </svg>
+      <div><strong>Ze <span>Plombier</span></strong><small>Plombier·es chauffagistes à vélo · Nantes</small></div>
+    </a>
+    <a class="hcall pulse" href="tel:+33667175879">📞 <span>Urgence</span></a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <div class="badges"><span>★ 4,8/5 · 373 avis Google</span><span>🚲 À vélo cargo depuis 2010</span><span>Devis gratuit</span></div>
+      <h1>Fuite, chaudière, chauffe-eau ?<br><em>Votre prix en 30 s.</em></h1>
+      <p class="lead">Les plombier·es chauffagistes salarié·es de Ze Plombier interviennent dans tout Nantes intra-muros. Décrivez votre besoin, obtenez une fourchette immédiate et on vous rappelle avec tout en main.</p>
+      <div class="ctas">
+        <a class="btn w" href="#calc">💶 Estimer mon intervention</a>
+        <a class="btn red" href="tel:+33667175879">📞 Appel d’urgence</a>
+        <a class="btn wa" href="https://wa.me/33667175879?text=Bonjour%20Ze%20Plombier%2C%20j%27ai%20besoin%20d%27une%20intervention%20%C3%A0%20Nantes." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="heroimg">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><circle cx="45" cy="105" r="22"/><circle cx="160" cy="105" r="22"/><path d="M45 105l30-40h50l35 40M75 65l-8-14h-14M125 65V45h45v35h-25"/></g><path d="M147 20c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z" fill="#fff"/></svg>
+      <img src="https://www.zeplombier.fr/web/image/336589-f60f28bb/253A1726.webp" alt="Plombier Ze Plombier à vélo cargo à Nantes" onerror="this.remove()">
+      <div class="tag">🚲 Zéro bouchon, zéro CO₂ — on arrive vite</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>Estimation express de votre intervention</h2>
+    <p class="sub">3 clics, une fourchette indicative immédiate — puis un·e plombier·e vous recontacte avec votre dossier déjà complet.</p>
+    <div class="grid2">
+      <form class="card" id="f" onsubmit="send(event)">
+        <div class="step">1 · Type d’intervention</div>
+        <div class="chips" id="type"></div>
+        <div class="step">2 · Délai souhaité</div>
+        <div class="chips c3" id="urg"></div>
+        <div class="step">3 · Votre logement</div>
+        <div class="chips c3" id="log"></div>
+        <div class="estim" id="estim">
+          <div class="lab">Fourchette estimative TTC</div>
+          <div class="val" id="val">—</div>
+          <div class="det" id="det">Choisissez un type d’intervention</div>
+        </div>
+        <div class="step">4 · Pour vous rappeler</div>
+        <div class="row2">
+          <div><label class="f" for="nom">Prénom / Nom</label><input id="nom" required placeholder="Ex : Julie Martin" autocomplete="name"></div>
+          <div><label class="f" for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel"></div>
+        </div>
+        <label class="f" for="quart">Quartier / adresse à Nantes</label>
+        <select id="quart"><option>Centre-ville</option><option>Hauts-Pavés – Saint-Félix</option><option>Doulon – Bottière</option><option>Île de Nantes</option><option>Chantenay – Bellevue</option><option>Nantes Nord</option><option>Nantes Erdre</option><option>Malakoff – Saint-Donatien</option><option>Breil – Barberie</option><option>Nantes Sud</option></select>
+        <label class="f" for="desc">Précisions (facultatif)</label>
+        <textarea id="desc" rows="2" placeholder="Ex : chaudière Saunier Duval en panne, plus d’eau chaude depuis ce matin"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn pri" type="submit">Envoyer ma demande · rappel rapide</button>
+        <p style="font-size:12px;color:var(--mut);margin-top:8px;text-align:center">Estimation indicative, prix définitif confirmé par le/la plombier·e. Sans engagement.</p>
+      </form>
+
+      <div class="mgr">
+        <div class="card">
+          <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <p class="hint">Remplissez le calculateur à gauche : la fiche se construit en direct, puis arrive sur votre WhatsApp en 10 s.</p>
+          <div class="phone">
+            <div class="phtop"><div class="av">ZP</div><div>Nouvelles demandes · Ze Plombier<small>via votre site · en ligne</small></div></div>
+            <div class="chat" id="chat"><div class="empty">📭 En attente d’une demande…<br>Choisissez une intervention pour voir la fiche se remplir.</div></div>
+          </div>
+          <div class="acts" id="acts" style="display:none">
+            <button class="btn ok" type="button" onclick="confirmJob()">✅ Confirmer en 1 clic</button>
+            <a class="btn wa" id="waLink" target="_blank" rel="noopener" href="#">💬 Répondre WhatsApp</a>
+          </div>
+          <div class="confirmed" id="conf"></div>
+          <p class="mgrnote">Relance automatique J+2 des devis restés sans réponse · Copie possible par email</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2>Nos interventions à Nantes</h2>
+    <p class="sub">Dépannage, entretien de chaudière et remplacement d’équipements raccordés à l’eau ou au gaz.</p>
+    <div class="svc">
+      <div><span>💧</span>Fuite & dépannage</div>
+      <div><span>🔥</span>Entretien chaudière gaz</div>
+      <div><span>🛁</span>Chauffe-eau / ballon</div>
+      <div><span>♨️</span>Remplacement chaudière</div>
+      <div><span>🚽</span>WC & débouchage</div>
+      <div><span>🚰</span>Robinetterie & sanitaires</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Ze Plombier</h2>
+    <p class="sub">Un site qui rassure, estime et qualifie à votre place — pendant que vos équipes pédalent et réparent.</p>
+    <div class="cards3">
+      <div class="card"><div class="ic">⏱️</div><div class="big">−5 h / sem.</div><h3>Moins de temps au téléphone</h3><p>Type de panne, urgence, quartier, logement : tout est déjà renseigné. Vous rappelez pour confirmer, pas pour questionner.</p></div>
+      <div class="card"><div class="ic">🌙</div><div class="big">24h/24</div><h3>Clients captés le soir & le week-end</h3><p>Le dimanche soir, la chaudière lâche : le client obtient un prix tout de suite et vous choisit au lieu d’appeler un concurrent.</p></div>
+      <div class="card"><div class="ic">💶</div><div class="big">0 %</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme intermédiaire : les demandes arrivent directement chez vous, sur votre WhatsApp pro.</p></div>
+    </div>
+    <div class="guar">
+      <span>📍 Nantes intra-muros</span><span>🚲 Intervention à vélo cargo</span><span>👷 Plombier·es salarié·es formé·es</span><span>🧾 Devis gratuit</span><span>★ 4,8/5 sur 373 avis</span><span>🔒 Site sécurisé HTTPS</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap grid2">
+    <div>
+      <h2>Une urgence ? On décroche.</h2>
+      <p style="opacity:.85;margin:10px 0 20px">Ze Plombier — l’agence historique du réseau, à Nantes depuis 2010.</p>
+      <div class="ctas">
+        <a class="btn red pulse" href="tel:+33667175879">📞 06 67 17 58 79</a>
+        <a class="btn wa" href="https://wa.me/33667175879?text=Bonjour%20Ze%20Plombier%2C%20j%27ai%20besoin%20d%27une%20intervention." target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="card">
+      <p>📍 Avenue de Wattignies, 44262 Nantes</p>
+      <p style="margin-top:8px">📞 <a class="l" href="tel:+33667175879">+33 6 67 17 58 79</a></p>
+      <p style="margin-top:8px">📸 <a class="l" href="https://instagram.com/ze_plombier" target="_blank" rel="noopener">@ze_plombier</a> · 👍 <a class="l" href="https://facebook.com/ZePlombier" target="_blank" rel="noopener">Facebook</a></p>
+      <p style="margin-top:8px">🌐 <a class="l" href="http://www.zeplombier.fr/" target="_blank" rel="noopener">zeplombier.fr</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>© Ze Plombier · Plombier·es chauffagistes à vélo · Nantes — Démo de refonte mobile-first</footer>
+
+<nav class="fixbar">
+  <a class="c" href="tel:+33667175879">📞 Urgence</a>
+  <a class="w" href="https://wa.me/33667175879" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="d" href="#calc">💶 Estimer</a>
+</nav>
+
+<script>
+const PHONE='33667175879';
+const TYPES=[
+ {k:'fuite',n:'Fuite / dépannage',s:'eau, joint, canalisation',min:90,max:220},
+ {k:'entretien',n:'Entretien chaudière',s:'visite annuelle gaz',min:110,max:160,noUrg:1},
+ {k:'cumulus',n:'Chauffe-eau',s:'réparation ou remplacement',min:180,max:1400},
+ {k:'chaudiere',n:'Remplacement chaudière',s:'gaz à condensation',min:2800,max:5200,noUrg:1},
+ {k:'wc',n:'WC / débouchage',s:'fuite, mécanisme, bouchon',min:80,max:250},
+ {k:'robinet',n:'Robinetterie',s:'mitigeur, évier, douche',min:90,max:280}
+];
+const URG=[{k:'std',n:'Sous 1 sem.',s:'tarif normal',f:1,p:'lo',pl:'Planifiable'},{k:'48h',n:'Sous 48 h',s:'+10 %',f:1.1,p:'md',pl:'Sous 48 h'},{k:'now',n:'Aujourd’hui',s:'urgence',f:1.35,p:'hi',pl:'URGENT – aujourd’hui'}];
+const LOG=[{k:'studio',n:'Studio / T1',s:'',f:1},{k:'appt',n:'T2 – T4',s:'',f:1.05},{k:'maison',n:'Maison',s:'',f:1.12}];
+const st={type:null,urg:URG[0],log:LOG[1]};
+function chips(id,arr,key){
+  const el=document.getElementById(id);
+  arr.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=o.n+(o.s?'<small>'+o.s+'</small>':'');
+    if(st[key]===o)b.classList.add('on');
+    b.onclick=()=>{st[key]=o;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');update();};el.appendChild(b);});
+}
+chips('type',TYPES,'type');chips('urg',URG,'urg');chips('log',LOG,'log');
+const r10=x=>Math.round(x/10)*10;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function range(){
+  const t=st.type;if(!t)return null;
+  const f=(t.noUrg?1:st.urg.f)*st.log.f;
+  return [r10(t.min*f),r10(t.max*f)];
+}
+let sent=false;
+function update(){
+  const r=range(),v=document.getElementById('val'),d=document.getElementById('det');
+  if(!r){v.textContent='—';d.textContent='Choisissez un type d’intervention';}
+  else{v.textContent=r[0].toLocaleString('fr-FR')+' – '+r[1].toLocaleString('fr-FR')+' €';
+    d.textContent=st.type.n+' · '+st.urg.n+' · '+st.log.n+' · déplacement à vélo inclus';
+    const e=document.getElementById('estim');e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');}
+  render();
+}
+['nom','tel','quart','desc'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+function render(){
+  const r=range();if(!r)return;
+  const g=id=>document.getElementById(id).value.trim();
+  const now=new Date(),hh=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const u=st.type.noUrg?{p:'lo',pl:'Planifiable'}:st.urg;
+  document.getElementById('chat').innerHTML='<div class="bub flash"><div class="t">🔔 '+(sent?'Nouvelle demande reçue':'Fiche en cours de saisie…')+'</div><table>'+
+   '<tr><td>Client</td><td><b>'+esc(g('nom')||'…')+'</b></td></tr>'+
+   '<tr><td>Téléphone</td><td>'+esc(g('tel')||'…')+'</td></tr>'+
+   '<tr><td>Intervention</td><td>'+esc(st.type.n)+'</td></tr>'+
+   '<tr><td>Priorité</td><td><span class="prio '+u.p+'">'+u.pl+'</span></td></tr>'+
+   '<tr><td>Logement</td><td>'+esc(st.log.n)+'</td></tr>'+
+   '<tr><td>Quartier</td><td>'+esc(g('quart'))+'</td></tr>'+
+   '<tr><td>Estimation affichée</td><td><b>'+r[0].toLocaleString('fr-FR')+' – '+r[1].toLocaleString('fr-FR')+' €</b></td></tr>'+
+   (g('desc')?'<tr><td>Précisions</td><td>'+esc(g('desc'))+'</td></tr>':'')+
+   '</table><div class="tm">'+hh+(sent?' ✓✓':'')+'</div></div>';
+}
+function send(e){
+  e.preventDefault();
+  const err=document.getElementById('err');
+  if(!st.type){err.textContent='Choisissez d’abord un type d’intervention.';document.getElementById('type').scrollIntoView({block:'center'});return;}
+  const tel=document.getElementById('tel').value.replace(/\D/g,'');
+  if(tel.length<9){err.textContent='Merci d’indiquer un numéro valide pour être rappelé.';return;}
+  err.textContent='';sent=true;render();
+  const r=range(),nom=document.getElementById('nom').value.trim();
+  const msg='Nouvelle demande via le site\nClient : '+nom+'\nTél : '+document.getElementById('tel').value+'\nIntervention : '+st.type.n+'\nDélai : '+st.urg.n+'\nLogement : '+st.log.n+'\nQuartier : '+document.getElementById('quart').value+'\nEstimation : '+r[0]+' – '+r[1]+' €'+(document.getElementById('desc').value?'\nPrécisions : '+document.getElementById('desc').value:'');
+  document.getElementById('waLink').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  document.getElementById('acts').style.display='grid';
+  document.getElementById('conf').style.display='none';
+  if(innerWidth<900)document.querySelector('.mgr').scrollIntoView({behavior:'smooth'});
+}
+function confirmJob(){
+  const nom=document.getElementById('nom').value.trim()||'le client';
+  const c=document.getElementById('conf');
+  c.innerHTML='✅ Intervention confirmée ! SMS automatique envoyé à '+esc(nom)+' : « Ze Plombier a bien reçu votre demande, un·e plombier·e arrive à vélo — on vous rappelle sous 15 min. » · Ajouté à l’agenda.';
+  c.style.display='block';c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+  document.querySelector('#acts .ok').textContent='✔ Confirmé';
+}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/ze-plombier-e6cc';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
