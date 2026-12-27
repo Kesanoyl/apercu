@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Su Pâtisserie Paris — Click & Collect · 15 Rue Volta, Paris 3e</title>
+<meta name="description" content="Su Pâtisserie Paris, 15 Rue Volta 75003 Paris : commandez vos pains, viennoiseries, pâtisseries et gâteaux en Click & Collect, retrait sans attente.">
+<meta name="theme-color" content="#3b2a24">
+<style>
+:root{--cream:#fbf6ef;--paper:#fff;--choco:#3b2a24;--choco2:#5a4036;--rose:#d98c8c;--rose2:#f4dcd6;--gold:#c9a063;--sage:#5f8b6e;--ink:#2a201c;--mute:#7a6a62;--line:#eadfd3;--r:18px;--sh:0 10px 30px -12px rgba(59,42,36,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--choco);color:#f6eadf;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:#fff}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.1);border-radius:99px;padding:2px 9px;font-size:12px}
+#promo .go{background:var(--gold);color:var(--choco);font-weight:700;border-radius:99px;padding:5px 12px;text-decoration:none;font-size:12px}
+#promo .rep{font-size:12px;opacity:.8}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;color:#fff;opacity:.7}
+#promo .x:hover{opacity:1;background:rgba(255,255,255,.1)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:22px;letter-spacing:.3px;color:var(--choco);line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.hcart{position:relative;background:var(--choco);color:#fff;border-radius:99px;padding:9px 15px;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.hcart i{font-style:normal;background:var(--rose);border-radius:99px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px}
+/* Hero */
+.hero{padding:34px 0 26px}
+.hero .wrap{display:grid;gap:26px}
+.eyebrow{display:inline-flex;gap:6px;align-items:center;background:var(--rose2);color:var(--choco);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.02;color:var(--choco);margin:14px 0 12px;font-weight:600}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero p.lead{color:var(--mute);font-size:16px;max-width:520px}
+.benefits{display:grid;gap:8px;margin:18px 0 22px}
+.benefits div{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:500}
+.benefits div span{font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--choco);color:#fff;box-shadow:var(--sh)}
+.btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--choco)}
+.btn-wa{background:#25d366;color:#fff}
+.hero-visual{position:relative;border-radius:26px;overflow:hidden;min-height:260px;background:linear-gradient(135deg,#f4dcd6,#e9cfa9);box-shadow:var(--sh)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-visual svg.fb{position:absolute;inset:0;width:100%;height:100%}
+.hero-badge{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:var(--sh)}
+.hero-badge b{display:block;color:var(--choco)}
+/* Section */
+section{padding:34px 0}
+.sh{margin-bottom:18px}
+.sh h2{font-size:clamp(28px,6vw,40px);color:var(--choco);font-weight:600;line-height:1.1}
+.sh p{color:var(--mute);font-size:14px;margin-top:6px}
+/* Shop */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--choco2)}
+.tab.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.shop{display:grid;gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.card .ph{height:96px;display:grid;place-items:center;font-size:44px;position:relative}
+.card .tag{position:absolute;top:8px;left:8px;background:var(--choco);color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:15px;color:var(--choco);line-height:1.2}
+.card p{font-size:12px;color:var(--mute);flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:800;color:var(--choco)}
+.add{background:var(--rose);color:#fff;border-radius:99px;width:34px;height:34px;font-size:20px;font-weight:700;display:grid;place-items:center;transition:transform .15s}
+.add:active{transform:scale(.85)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--rose2);border-radius:99px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:50%;background:#fff;font-weight:800;color:var(--choco)}
+.qty span{min-width:14px;text-align:center;font-weight:700;font-size:14px}
+.note{font-size:12px;color:var(--mute);margin-top:10px;font-style:italic}
+/* Cart */
+.cart{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh);align-self:start}
+.cart h3{font-size:22px;color:var(--choco);display:flex;justify-content:space-between;align-items:center}
+.lines{margin:12px 0;display:grid;gap:8px;max-height:240px;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.line small{color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;text-align:center;padding:16px;background:var(--cream);border-radius:12px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:var(--choco);margin:8px 0 14px}
+.f{display:grid;gap:10px}
+.f label{font-size:12px;font-weight:700;color:var(--choco2);display:grid;gap:4px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:flex;gap:6px;overflow-x:auto}
+.day{flex:1;min-width:70px;border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;font-size:12px;background:var(--cream)}
+.day b{display:block;font-size:15px;color:var(--choco)}
+.day.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.day.on b{color:#fff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.warn{font-size:12px;background:#fff4e0;border:1px solid #f1d6a4;color:#7a5418;border-radius:10px;padding:8px 10px}
+.err{color:#b23b3b;font-size:13px;min-height:1px}
+/* Manager preview */
+#preview{display:none;margin-top:16px;border:2px dashed var(--gold);border-radius:20px;padding:14px;background:#fffaf2}
+#preview.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#preview h4{font-size:14px;color:var(--choco);margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:10px}
+.wa-top{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-10px -10px 10px;padding:8px 10px;border-radius:14px 14px 0 0;font-size:13px}
+.wa-top .av{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:13px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-left:18px}
+.bubble time{display:block;text-align:right;font-size:10px;color:#6b7d6b;margin-top:4px}
+.pv-actions{display:grid;gap:8px;margin-top:10px}
+.confirm{background:var(--sage);color:#fff;border-radius:12px;padding:12px;font-weight:700}
+.confirm.done{background:#2f6b45}
+.pv-note{font-size:11px;color:var(--mute);text-align:center}
+/* Board */
+#board{background:var(--choco);color:#f6eadf;border-radius:26px;padding:20px 16px}
+#board .sh h2{color:#fff}
+#board .sh p{color:#d9c8bb}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.07);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:#fff}
+.stat span{font-size:11px;opacity:.8}
+.orders{display:grid;gap:10px}
+.order{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;border-left:6px solid var(--gold);animation:pop .35s ease}
+.order.valid{border-left-color:#3d7ccf}
+.order.ready{border-left-color:var(--sage);opacity:.85}
+.order .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.order .oh b{color:var(--choco)}
+.st{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#fff0d6;color:#8a5a10}
+.valid .st{background:#e1edfb;color:#24589c}
+.ready .st{background:#e2f1e7;color:#2f6b45}
+.order ul{list-style:none;font-size:13px;color:var(--mute);margin:6px 0}
+.order .meta{font-size:12px;color:var(--choco2)}
+.oa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.oa button{flex:1;min-width:110px;border-radius:10px;padding:9px;font-weight:700;font-size:13px;background:var(--cream);border:1px solid var(--line)}
+.oa button:disabled{opacity:.35;cursor:default}
+.oa .b-ok{background:#e1edfb;border-color:#c7dbf4}
+.oa .b-rd{background:#e2f1e7;border-color:#c5e2cf}
+.board-empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:16px;padding:22px;text-align:center;font-size:14px;color:#d9c8bb}
+.reset{margin-top:12px;font-size:12px;color:#d9c8bb;text-decoration:underline}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi span{font-size:28px}
+.roi h3{color:var(--choco);font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--mute)}
+/* Contact */
+.contact{display:grid;gap:12px}
+.ci{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none}
+.ci span{font-size:22px;width:42px;height:42px;border-radius:12px;background:var(--rose2);display:grid;place-items:center;flex-shrink:0}
+.ci small{display:block;color:var(--mute);font-size:12px}
+.ci b{color:var(--choco);font-size:15px}
+footer{background:var(--choco);color:#d9c8bb;text-align:center;font-size:12px;padding:26px 18px 90px}
+footer a{color:#fff}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;justify-content:space-between;align-items:center;background:var(--choco);color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);font-weight:700}
+.fab.show{display:flex}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);background:var(--choco);color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:600;z-index:60;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+@media(min-width:820px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .hero-visual{min-height:420px}
+ .benefits{grid-template-columns:1fr}
+ .shop{grid-template-columns:1fr 360px}
+ .cart{position:sticky;top:80px}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:repeat(2,1fr)}
+ .fab{display:none!important}
+ #board{padding:28px}
+ .orders{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="promo" role="region" aria-label="Aperçu personnalisé">
+ <div class="wrap">
+  <span>✨ Aperçu personnalisé conçu pour <b>Su Pâtisserie Paris</b></span>
+  <span class="chips"><span>🥐 Click & Collect sans attente</span><span>🎂 Gâteaux & plateaux à l’avance</span><span>📲 Commandes reçues instantanément</span></span>
+  <a href="#carte" class="go">Tester la carte →</a>
+  <a href="mailto:yliesmess@gmail.com?subject=Su%20P%C3%A2tisserie%20Paris%20%E2%80%94%20site%20Click%20%26%20Collect" class="rep">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a href="#" class="brand" aria-label="Su Pâtisserie Paris">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#3b2a24"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#c9a063" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <path d="M18 36h28l-3 9a3 3 0 0 1-3 2H24a3 3 0 0 1-3-2z" fill="#d98c8c"/>
+    <path d="M17 36c0-7 7-12 15-12s15 5 15 12z" fill="#fbf6ef"/>
+    <circle cx="32" cy="20" r="3.4" fill="#d98c8c"/>
+    <path d="M32 17c1-3 3-4 5-4" stroke="#5f8b6e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <text x="32" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#3b2a24">Su</text>
+   </svg>
+   <span><strong class="serif">Su Pâtisserie</strong><small>Paris · Marais</small></span>
+  </a>
+  <a href="#panier" class="hcart">🛍️ Panier <i id="hcount">0</i></a>
+ </div>
+</header>
+
+<main>
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">📍 15 Rue Volta · Paris 3e</span>
+   <h1 class="serif">Vos douceurs, <em>prêtes</em> à votre arrivée.</h1>
+   <p class="lead">Commandez en ligne pains, viennoiseries et pâtisseries, ou réservez votre gâteau pour une date précise. On prépare, vous passez récupérer — sans faire la queue.</p>
+   <div class="benefits">
+    <div><span>🥐</span>Click & Collect pains, viennoiseries & pâtisseries sans attente</div>
+    <div><span>🎂</span>Commandes de gâteaux / plateaux préparées à l’avance</div>
+    <div><span>📲</span>Réception instantanée des commandes côté boutique</div>
+   </div>
+   <div class="cta">
+    <a href="#carte" class="btn btn-main">Commander maintenant</a>
+    <a href="#boutique" class="btn btn-ghost">📟 Voir l’écran boutique</a>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#f4dcd6"/><circle cx="320" cy="60" r="90" fill="#e9cfa9"/><g transform="translate(200 170)"><ellipse cy="70" rx="120" ry="16" fill="#3b2a24" opacity=".12"/><rect x="-80" y="-10" width="160" height="70" rx="10" fill="#fbf6ef"/><rect x="-80" y="15" width="160" height="12" fill="#d98c8c"/><path d="M-80 -10q20 18 40 0t40 0 40 0 40 0" fill="#d98c8c"/><circle cy="-30" r="12" fill="#b8434b"/></g></svg>
+   <img src="https://images.unsplash.com/photo-1558024920-b41e1887dc32?auto=format&fit=crop&w=1000&q=75" alt="Pâtisseries fines en vitrine" loading="eager" onerror="this.remove()">
+   <div class="hero-badge"><b>⏱️ Retrait express</b>Commande prête à l’heure choisie</div>
+  </div>
+ </div>
+</div>
+
+<section id="carte">
+ <div class="wrap">
+  <div class="sh"><h2 class="serif">La carte Click & Collect</h2><p>Ajoutez vos produits, choisissez votre jour et votre créneau de retrait. Les gâteaux sur commande se réservent 48 h à l’avance.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="shop">
+   <div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Carte d’exemple pour la démo — remplacée par vos vraies spécialités et vos prix en quelques minutes.</p>
+   </div>
+
+   <aside class="cart" id="panier">
+    <h3 class="serif">Votre commande <small id="ccount" style="font-family:system-ui;font-size:13px;color:var(--mute)"></small></h3>
+    <div class="lines" id="lines"></div>
+    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+    <form class="f" id="form" novalidate>
+     <div id="cakeWarn" class="warn" hidden>🎂 Votre panier contient un gâteau sur commande : retrait possible à partir du <b id="cakeMin"></b>.</div>
+     <label>Jour de retrait<div class="days" id="days"></div></label>
+     <label id="dateWrap" hidden>Autre date (gâteau / événement)<input type="date" id="customDate"></label>
+     <label>Créneau<select id="slot"></select></label>
+     <div class="two">
+      <label>Prénom<input id="name" autocomplete="given-name" placeholder="Camille" required></label>
+      <label>Téléphone<input id="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+     </div>
+     <label>Message (inscription gâteau, allergies…)<textarea id="msg" rows="2" placeholder="« Joyeux anniversaire Léa » · sans fruits à coque"></textarea></label>
+     <div class="err" id="err"></div>
+     <button class="btn btn-main" type="submit">Valider ma commande · <span id="btnTotal">0,00 €</span></button>
+     <p class="pv-note">Paiement au retrait en boutique · aucune commission</p>
+    </form>
+
+    <div id="preview" aria-live="polite">
+     <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+     <div class="wa">
+      <div class="wa-top"><span class="av">🧁</span><div><b>Nouvelle commande</b><br><small>Su Pâtisserie Paris · Click & Collect</small></div></div>
+      <div class="bubble" id="bubble"></div>
+     </div>
+     <div class="pv-actions">
+      <button class="confirm" id="confirmBtn">✅ Confirmer en 1 clic</button>
+      <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener">Envoyer aussi sur WhatsApp</a>
+      <p class="pv-note">Le client reçoit sa confirmation par SMS/WhatsApp. La commande apparaît aussi sur l’écran boutique ↓</p>
+     </div>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="boutique">
+ <div class="wrap">
+  <div id="board">
+   <div class="sh"><h2 class="serif">📟 Écran Boutique / Commandes reçues</h2><p>Ce que votre équipe voit en temps réel sur la tablette du comptoir. Testez : passez une commande ci-dessus, puis validez-la et marquez-la prête.</p></div>
+   <div class="stats">
+    <div class="stat"><b id="sWait">0</b><span>En attente</span></div>
+    <div class="stat"><b id="sValid">0</b><span>En préparation</span></div>
+    <div class="stat"><b id="sReady">0</b><span>Prêtes</span></div>
+   </div>
+   <div class="orders" id="orders"></div>
+   <button class="reset" id="resetBtn">Vider les commandes de test</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh"><h2 class="serif">Ce que ça change concrètement pour Su Pâtisserie Paris</h2></div>
+  <div class="roi">
+   <div><span>⏱️</span><h3>Moins de temps au téléphone</h3><p>Les commandes arrivent déjà détaillées (produits, créneau, inscription sur le gâteau). Fini les appels pendant le rush du matin et les erreurs de prise de note.</p></div>
+   <div><span>🌙</span><h3>Des commandes même boutique fermée</h3><p>Le soir et le week-end, vos clients réservent leur gâteau d’anniversaire ou leurs viennoiseries du dimanche. Vous retrouvez tout au réveil.</p></div>
+   <div><span>💶</span><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend 20 à 30 % sur chaque vente. Le site est à vous, les clients et les marges aussi.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="sh"><h2 class="serif">Nous trouver</h2><p>Retrait des commandes en boutique, au cœur du Marais.</p></div>
+  <div class="contact">
+   <a class="ci" href="https://www.google.com/maps/search/?api=1&query=Su+P%C3%A2tisserie+15+Rue+Volta+75003+Paris" target="_blank" rel="noopener"><span>📍</span><div><small>Adresse</small><b>15 Rue Volta, 75003 Paris</b></div></a>
+   <a class="ci" href="https://wa.me/33614884444?text=Bonjour%20Su%20P%C3%A2tisserie%20%21%20Je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener"><span>💬</span><div><small>WhatsApp</small><b>+33 6 14 88 44 44</b></div></a>
+   <a class="ci" href="tel:+33614884444"><span>📞</span><div><small>Téléphone</small><b>06 14 88 44 44</b></div></a>
+   <a class="ci" href="https://www.instagram.com/supatisserieparis/" target="_blank" rel="noopener"><span>📸</span><div><small>Instagram</small><b>@supatisserieparis</b></div></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p><b style="color:#fff">Su Pâtisserie Paris</b> · 15 Rue Volta, 75003 Paris</p>
+ <p style="margin-top:6px">Démo réalisée pour Su Pâtisserie Paris — <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a></p>
+</footer>
+
+<a href="#panier" class="fab" id="fab"><span>🛍️ <span id="fabCount">0</span> article(s)</span><span id="fabTotal">0,00 €</span></a>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const SHOP_WA='33614884444';
+const CATS=[['pains','🥖 Pains'],['vien','🥐 Viennoiseries'],['patis','🍰 Pâtisseries'],['gateaux','🎂 Gâteaux sur commande']];
+const P=[
+ {id:'p1',c:'pains',n:'Baguette tradition',d:'Levain naturel, croûte croustillante',p:1.40,e:'🥖',bg:'#f3e3c7'},
+ {id:'p2',c:'pains',n:'Pain de campagne',d:'Farine T80, 500 g',p:4.20,e:'🍞',bg:'#efdcc0'},
+ {id:'p3',c:'pains',n:'Pain aux céréales',d:'Graines de lin, sésame, tournesol',p:3.80,e:'🌾',bg:'#ece2c8'},
+ {id:'v1',c:'vien',n:'Croissant pur beurre',d:'Feuilletage AOP Charentes',p:1.50,e:'🥐',bg:'#f8e6c6',t:'Best-seller'},
+ {id:'v2',c:'vien',n:'Pain au chocolat',d:'Deux barres de chocolat noir',p:1.70,e:'🍫',bg:'#ecd9c6'},
+ {id:'v3',c:'vien',n:'Brioche feuilletée',d:'Beurre & sucre perlé',p:2.60,e:'🧈',bg:'#f6e8cf'},
+ {id:'t1',c:'patis',n:'Éclair au chocolat',d:'Choux, crème pâtissière grand cru',p:4.50,e:'🍫',bg:'#f1dccf'},
+ {id:'t2',c:'patis',n:'Tarte aux fraises',d:'Sablé breton, crème vanille',p:5.20,e:'🍓',bg:'#f9dcd9',t:'Du jour'},
+ {id:'t3',c:'patis',n:'Paris-Brest',d:'Praliné noisette maison',p:5.50,e:'🌰',bg:'#efdcc6'},
+ {id:'t4',c:'patis',n:'Flan pâtissier',d:'Vanille de Madagascar, part',p:3.80,e:'🍮',bg:'#fbecc8'},
+ {id:'g1',c:'gateaux',n:'Fraisier 6 parts',d:'Fraises fraîches, mousseline',p:32,e:'🎂',bg:'#f9dcd9',cake:1},
+ {id:'g2',c:'gateaux',n:'Entremets chocolat 8 parts',d:'Mousse noire, croustillant praliné',p:38,e:'🍰',bg:'#ead6cb',cake:1},
+ {id:'g3',c:'gateaux',n:'Plateau 24 mignardises',d:'Assortiment pour réception',p:42,e:'🧁',bg:'#f4dcd6',cake:1,t:'Événement'}
+];
+const SLOTS=['08:00 – 09:00','09:00 – 10:00','10:00 – 11:00','11:00 – 12:00','12:00 – 13:00','14:00 – 15:00','15:00 – 16:00','16:00 – 17:00','17:00 – 18:00','18:00 – 19:00'];
+const KEY='supatisserie_orders_v1';
+let cat='pains',cart={},selDay=0,lastId=null;
+const $=id=>document.getElementById(id);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const addDays=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d};
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hasCake=()=>Object.keys(cart).some(id=>P.find(p=>p.id===id).cake);
+
+function tabs(){$('tabs').innerHTML=CATS.map(([k,l])=>`<button class="tab${k===cat?' on':''}" data-c="${k}">${l}</button>`).join('')}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.c;tabs();grid()};
+function grid(){
+ $('grid').innerHTML=P.filter(p=>p.c===cat).map(p=>{const q=cart[p.id]||0;return `<article class="card"><div class="ph" style="background:${p.bg}">${p.t?`<span class="tag">${p.t}</span>`:''}${p.e}</div><div class="bd"><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">${eur(p.p)}</span>${q?`<div class="qty"><button data-m="${p.id}" aria-label="Retirer">−</button><span>${q}</span><button data-a="${p.id}" aria-label="Ajouter">+</button></div>`:`<button class="add" data-a="${p.id}" aria-label="Ajouter ${p.n}">+</button>`}</div></div></article>`}).join('');
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');
+ if(a){const id=a.dataset.a;cart[id]=(cart[id]||0)+1;if(cart[id]===1)toast('Ajouté : '+P.find(p=>p.id===id).n);refresh()}
+ if(m){const id=m.dataset.m;cart[id]--;if(cart[id]<=0)delete cart[id];refresh()}
+});
+function refresh(){
+ grid();
+ const ids=Object.keys(cart);let tot=0,cnt=0;
+ $('lines').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id),q=cart[id];tot+=p.p*q;cnt+=q;return `<div class="line"><span>${q} × ${p.n}<br><small>${eur(p.p)} l’unité</small></span><span style="display:flex;gap:6px;align-items:center"><b>${eur(p.p*q)}</b><span class="qty"><button data-m="${id}">−</button><button data-a="${id}">+</button></span></span></div>`}).join(''):'<div class="empty">Votre panier est vide.<br>Ajoutez une viennoiserie ou un gâteau ✨</div>';
+ ['total','btnTotal','fabTotal'].forEach(k=>$(k).textContent=eur(tot));
+ $('hcount').textContent=cnt;$('fabCount').textContent=cnt;$('ccount').textContent=cnt?`(${cnt})`:'';
+ $('fab').classList.toggle('show',cnt>0);
+ days();
+}
+function days(){
+ const cake=hasCake(),min=cake?2:0;
+ $('cakeWarn').hidden=!cake;$('cakeMin').textContent=fmtD(addDays(2));
+ if(selDay>=0&&selDay<min)selDay=min;
+ let h='';for(let i=0;i<5;i++){const d=addDays(i);const lbl=i===0?'Auj.':i===1?'Demain':d.toLocaleDateString('fr-FR',{weekday:'short'});h+=`<button type="button" class="day${selDay===i?' on':''}" data-d="${i}" ${i<min?'disabled':''}>${lbl}<b>${d.getDate()}</b></button>`}
+ h+=`<button type="button" class="day${selDay===-1?' on':''}" data-d="-1">Autre<b>📅</b></button>`;
+ $('days').innerHTML=h;$('dateWrap').hidden=selDay!==-1;
+ $('customDate').min=iso(addDays(min));
+ slots();
+}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;selDay=+b.dataset.d;days()};
+function slots(){
+ const now=new Date(),cur=$('slot').value;
+ const list=SLOTS.filter(s=>selDay!==0||parseInt(s)>now.getHours());
+ $('slot').innerHTML=list.length?list.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join(''):'<option value="">Plus de créneau aujourd’hui — choisissez demain</option>';
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();const err=$('err');err.textContent='';
+ const ids=Object.keys(cart);
+ if(!ids.length)return err.textContent='Ajoutez au moins un produit à votre panier.';
+ let date;
+ if(selDay===-1){if(!$('customDate').value)return err.textContent='Choisissez une date de retrait.';date=new Date($('customDate').value+'T00:00');if(date<addDays(hasCake()?2:0))return err.textContent='Les gâteaux sur commande nécessitent 48 h de délai.'}
+ else date=addDays(selDay);
+ const slot=$('slot').value;if(!slot)return err.textContent='Aucun créneau disponible ce jour-là.';
+ const name=$('name').value.trim(),phone=$('phone').value.trim();
+ if(name.length<2)return err.textContent='Indiquez votre prénom.';
+ if(phone.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+ const items=ids.map(id=>{const p=P.find(x=>x.id===id);return{n:p.n,q:cart[id],p:p.p}});
+ const total=items.reduce((s,i)=>s+i.p*i.q,0);
+ const o={id:'C'+String(Date.now()).slice(-4),name,phone,msg:$('msg').value.trim(),date:fmtD(date),slot,items,total,status:'wait',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ const all=load();all.unshift(o);save(all);lastId=o.id;
+ const txt=`🛎️ Commande ${o.id}\n👤 ${o.name} · ${o.phone}\n📅 Retrait ${o.date}\n⏰ ${o.slot}\n\n${items.map(i=>`• ${i.q} × ${i.n}`).join('\n')}\n\n💶 Total : ${eur(total)} (paiement au retrait)${o.msg?'\n📝 '+o.msg:''}`;
+ $('bubble').innerHTML=esc(txt)+`<time>${o.at} ✓✓</time>`;
+ $('waLink').href='https://wa.me/'+SHOP_WA+'?text='+encodeURIComponent(txt);
+ const cb=$('confirmBtn');cb.classList.remove('done');cb.textContent='✅ Confirmer en 1 clic';cb.disabled=false;
+ $('preview').classList.add('show');
+ cart={};refresh();board();toast('Commande envoyée à la boutique 🎉');
+ setTimeout(()=>$('preview').scrollIntoView({behavior:'smooth',block:'center'}),150);
+};
+$('confirmBtn').onclick=()=>{setStatus(lastId,'valid');const cb=$('confirmBtn');cb.classList.add('done');cb.textContent='✔️ Commande confirmée — le client est prévenu';cb.disabled=true};
+function setStatus(id,s){const all=load();const o=all.find(x=>x.id===id);if(o){o.status=s;save(all);board()}if(id===lastId&&s!=='wait'){const cb=$('confirmBtn');cb.classList.add('done');cb.textContent=s==='ready'?'🎁 Commande prête — client notifié':'✔️ Commande confirmée — le client est prévenu';cb.disabled=true}}
+function board(){
+ const all=load();const L={wait:'⏳ En attente',valid:'👩‍🍳 En préparation',ready:'🎁 Prête'};
+ $('sWait').textContent=all.filter(o=>o.status==='wait').length;
+ $('sValid').textContent=all.filter(o=>o.status==='valid').length;
+ $('sReady').textContent=all.filter(o=>o.status==='ready').length;
+ $('orders').innerHTML=all.length?all.map(o=>`<div class="order ${o.status}"><div class="oh"><b>#${esc(o.id)} · ${esc(o.name)}</b><span class="st">${L[o.status]}</span></div><ul>${o.items.map(i=>`<li>${i.q} × ${esc(i.n)}</li>`).join('')}</ul><div class="meta">📅 ${esc(o.date)} · ⏰ ${esc(o.slot)}<br>📞 ${esc(o.phone)} · 💶 <b>${eur(o.total)}</b>${o.msg?'<br>📝 '+esc(o.msg):''}</div><div class="oa"><button class="b-ok" data-s="valid" data-id="${esc(o.id)}" ${o.status!=='wait'?'disabled':''}>✅ Valider</button><button class="b-rd" data-s="ready" data-id="${esc(o.id)}" ${o.status==='ready'?'disabled':''}>🎁 Prête</button></div></div>`).join(''):'<div class="board-empty">Aucune commande pour l’instant.<br>Passez une commande test dans la carte ci-dessus : elle s’affichera ici instantanément. 👆</div>';
+}
+$('orders').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;setStatus(b.dataset.id,b.dataset.s);toast(b.dataset.s==='ready'?'Client prévenu : commande prête 🎁':'Commande validée ✅')};
+$('resetBtn').onclick=()=>{if(confirm('Supprimer toutes les commandes de test ?')){save([]);board()}};
+window.addEventListener('storage',e=>{if(e.key===KEY)board()});
+tabs();refresh();board();
+})();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/su-patisserie-paris-7316';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
