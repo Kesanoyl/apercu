@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie - pâtisserie - sandwicherie · Click &amp; Collect · Liège</title>
+<meta name="description" content="Commandez vos pains, couques, sandwichs et pâtisseries en Click & Collect — 291 Rue Ernest Solvay, 4000 Liège. Paiement au comptoir.">
+<meta name="theme-color" content="#3b2414">
+<style>
+:root{--brun:#3b2414;--brun2:#5a3820;--or:#d9a441;--or2:#f3d28b;--creme:#fbf6ee;--creme2:#f3e9d8;--txt:#2a1b10;--mute:#7a6553;--vert:#2f8f5b;--rouge:#c8553d;--r:16px;--sh:0 8px 28px rgba(59,36,20,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#1f130a,#3b2414);color:#f7ead3;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--or2)}
+#promo .bn{display:flex;flex-wrap:wrap;gap:4px 12px;opacity:.92}
+#promo .go{background:var(--or);color:#1f130a;padding:5px 12px;border-radius:99px;font-weight:700;font-size:12.5px}
+#promo .rep{text-decoration:underline;opacity:.85;font-size:12.5px}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;color:#f7ead3}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--creme2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand svg{flex:none}
+.brand .t{font-family:Georgia,serif;font-weight:700;font-size:15px;line-height:1.1;color:var(--brun)}
+.brand .t small{display:block;font-family:system-ui;font-weight:500;font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--brun);color:#fff;padding:9px 13px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;position:relative}
+.kbtn .cnt{background:var(--or);color:var(--brun);min-width:20px;height:20px;border-radius:99px;font-size:11.5px;display:grid;place-items:center;padding:0 5px;font-weight:800}
+.kbtn .cnt.pulse{animation:pulse 1s ease 2}
+@keyframes pulse{50%{transform:scale(1.35)}}
+/* hero */
+.hero{padding:28px 0 18px}
+.hero .wrap{display:grid;gap:22px}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--creme2);padding:5px 11px;border-radius:99px;font-size:12.5px;color:var(--brun2);font-weight:600}
+.hero h1{font-size:clamp(28px,7vw,46px);color:var(--brun);margin:12px 0 10px}
+.hero h1 em{color:var(--or);font-style:italic}
+.hero p.lead{color:var(--mute);font-size:16px;max-width:520px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pill{background:#fff;border-radius:12px;padding:8px 11px;font-size:13px;box-shadow:var(--sh);font-weight:600}
+.pill i{font-style:normal;margin-right:4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brun);color:#fff;box-shadow:0 6px 18px rgba(59,36,20,.3)}
+.btn.s{background:#fff;color:var(--brun);border:1.5px solid var(--creme2)}
+.btn.g{background:var(--vert);color:#fff}
+.gallery{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:280px}
+.ph{border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#e9c98f,#b87a3d);position:relative}
+.ph:first-child{grid-row:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700;color:var(--brun)}
+/* menu */
+section{padding:30px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sh h2{font-size:clamp(24px,5.5vw,32px);color:var(--brun)}
+.sh p{color:var(--mute);font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:64px;background:var(--creme);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--creme2);font-weight:600;font-size:14px;color:var(--brun2)}
+.cat.on{background:var(--brun);color:#fff;border-color:var(--brun)}
+.layout{display:grid;gap:22px}
+.items{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:var(--r);padding:12px;box-shadow:0 2px 10px rgba(59,36,20,.06);transition:box-shadow .2s}
+.item.in{box-shadow:0 0 0 2px var(--or)}
+.item .ic{width:56px;height:56px;border-radius:14px;background:var(--creme2);display:grid;place-items:center;font-size:28px;flex:none}
+.item .inf{flex:1;min-width:0}
+.item h3{font-family:system-ui;font-size:15px;font-weight:700}
+.item p{font-size:12.5px;color:var(--mute);line-height:1.35}
+.item .pr{font-weight:800;color:var(--brun);font-size:15px;margin-top:2px}
+.add{background:var(--or);color:var(--brun);font-weight:800;padding:9px 13px;border-radius:12px;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px;background:var(--creme2);border-radius:12px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:10px;background:#fff;font-weight:800;font-size:17px;color:var(--brun)}
+.qty b{min-width:22px;text-align:center}
+/* panier */
+.cart{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px;align-self:start}
+.cart h3{font-size:21px;color:var(--brun);display:flex;justify-content:space-between;align-items:center}
+.cart .empty{color:var(--mute);font-size:14px;padding:16px 0;text-align:center}
+.cl{list-style:none;margin:10px 0;max-height:240px;overflow:auto}
+.cl li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--creme2);font-size:14px}
+.cl li .n{flex:1}
+.cl .qty button{width:27px;height:27px;font-size:15px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:10px 0;color:var(--brun)}
+form label{display:block;font-size:12.5px;font-weight:700;color:var(--brun2);margin:10px 0 4px}
+form input,form textarea,form select{width:100%;padding:12px;border:1.5px solid var(--creme2);border-radius:12px;font:inherit;font-size:16px;background:var(--creme);color:var(--txt)}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--or)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{padding:11px 8px;border-radius:12px;border:1.5px solid var(--creme2);font-size:13px;font-weight:700;text-align:center;background:var(--creme)}
+.slot.on{border-color:var(--brun);background:var(--brun);color:#fff}
+.pay{display:flex;gap:8px;align-items:center;background:#eef7f1;color:#22603f;font-size:13px;padding:10px;border-radius:12px;margin:12px 0;font-weight:600}
+.submit{width:100%;margin-top:4px}
+.submit:disabled{opacity:.45;pointer-events:none}
+/* confirmation + gérant */
+#confirm{display:none;margin-top:16px}
+.okbox{background:#eef7f1;border:1.5px solid #bfe3cd;border-radius:16px;padding:14px;text-align:center}
+.okbox .num{font-size:24px;font-weight:900;color:var(--vert);font-family:ui-monospace,monospace}
+.mgr{margin-top:14px;background:#111b21;border-radius:18px;padding:14px;color:#e9edef}
+.mgr .hd{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--or2);font-weight:800;margin-bottom:8px}
+.notif{background:#202c33;border-radius:14px;padding:12px}
+.notif .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#8696a0;margin-bottom:6px}
+.notif .top .wa{width:20px;height:20px;border-radius:6px;background:#25d366;display:grid;place-items:center;font-size:11px;color:#fff;font-weight:900}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .c1{flex:1;background:#25d366;color:#0b141a;font-weight:800;padding:11px;border-radius:12px}
+.mgr .c1.done{background:#2a3942;color:#25d366}
+.mgr small{display:block;color:#8696a0;font-size:11.5px;margin-top:8px}
+/* bottom bar mobile */
+#bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--brun);color:#fff;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .3s}
+#bar.show{transform:none}
+#bar .b{background:var(--or);color:var(--brun);padding:7px 12px;border-radius:10px;font-size:14px}
+/* cuisine */
+#kitchen{position:fixed;inset:0;z-index:60;background:#14100c;color:#f3ece2;transform:translateX(100%);transition:transform .35s ease;overflow:auto;padding-bottom:30px}
+#kitchen.open{transform:none}
+.kh{position:sticky;top:0;background:#1d1711;border-bottom:1px solid #33291f;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.kh h2{font-size:19px;font-family:system-ui}
+.kh .close{background:#33291f;padding:8px 14px;border-radius:10px;font-weight:700}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px}
+.kstats div{background:#221b14;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:#b8a892}
+.kstats b{display:block;font-size:22px;color:#fff}
+.knote{margin:0 18px 12px;padding:10px 12px;border-radius:12px;background:#2a2116;color:var(--or2);font-size:12.5px}
+.orders{display:grid;gap:12px;padding:0 18px}
+.ord{background:#221b14;border-radius:16px;padding:14px;border-left:5px solid var(--or);animation:inn .4s ease}
+@keyframes inn{from{opacity:0;transform:translateY(-10px)}}
+.ord.prep{border-color:#e08a2e}.ord.ready{border-color:#3fbf7f;opacity:.85}
+.ord .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .id{font-family:ui-monospace,monospace;font-weight:900;font-size:17px}
+.st{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:#3b2f1f;color:var(--or2)}
+.st.prep{background:#4a2f12;color:#ffb86b}.st.ready{background:#163826;color:#6fe0a5}
+.ord .meta{font-size:12.5px;color:#b8a892;margin:6px 0}
+.ord ul{list-style:none;font-size:14.5px;margin:6px 0}
+.ord ul li{padding:3px 0;border-bottom:1px solid #2e251b}
+.ord .rem{font-size:12.5px;background:#2e251b;border-radius:8px;padding:6px 9px;margin-top:6px;color:#f3d28b}
+.ord .ka{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .ka button,.ord .ka a{flex:1;min-width:92px;padding:10px 8px;border-radius:10px;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none}
+.k1{background:#3fbf7f;color:#0d2318}.k2{background:#e08a2e;color:#2a1605}.k3{background:#25d366;color:#0b141a}
+.ka button:disabled{opacity:.3}
+.kempty{text-align:center;color:#8a7a66;padding:40px 18px}
+.kfoot{display:flex;gap:8px;padding:16px 18px}
+.kfoot button{background:#33291f;padding:9px 13px;border-radius:10px;font-size:13px;font-weight:700}
+/* ROI */
+.roi{display:grid;gap:12px}
+.rc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.rc .e{font-size:28px}
+.rc h3{font-size:19px;color:var(--brun);margin:6px 0 4px}
+.rc p{font-size:14px;color:var(--mute)}
+.rc b{color:var(--vert)}
+/* contact */
+.contact{background:var(--brun);color:#f7ead3;border-radius:22px;padding:24px;display:grid;gap:16px}
+.contact h2{color:#fff;font-size:26px}
+.contact .ln{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.contact .ln a{color:var(--or2);font-weight:700}
+.contact .btns{display:flex;flex-wrap:wrap;gap:10px}
+.contact .note{font-size:12.5px;opacity:.75}
+footer{text-align:center;font-size:12.5px;color:var(--mute);padding:24px 18px}
+footer a{color:var(--brun2)}
+/* assistant */
+#ast-btn{position:fixed;right:14px;bottom:84px;z-index:50;background:#fff;color:var(--brun);border:2px solid var(--or);padding:11px 15px;border-radius:99px;font-weight:800;font-size:14px;box-shadow:var(--sh)}
+#ast{position:fixed;right:14px;bottom:140px;z-index:55;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden;display:none}
+#ast.open{display:block;animation:inn .25s}
+#ast .ah{background:var(--brun);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#ast .ab{padding:12px;max-height:300px;overflow:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+#ast .m{background:var(--creme2);padding:9px 11px;border-radius:12px 12px 12px 3px;max-width:92%}
+#ast .m.u{align-self:flex-end;background:var(--brun);color:#fff;border-radius:12px 12px 3px 12px}
+#ast .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#ast .qs button{background:var(--creme);border:1.5px solid var(--creme2);padding:7px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-150%);background:var(--brun);color:#fff;padding:11px 16px;border-radius:12px;z-index:90;font-weight:700;font-size:14px;transition:transform .3s;box-shadow:var(--sh)}
+.toast.show{transform:translate(-50%,0)}
+@media(min-width:860px){
+  body{padding-bottom:0}
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}
+  .gallery{height:380px}
+  .layout{grid-template-columns:1fr 380px}
+  .cart{position:sticky;top:84px}
+  .items{grid-template-columns:1fr 1fr}
+  #bar{display:none}
+  #ast-btn{bottom:20px}#ast{bottom:76px}
+  .roi{grid-template-columns:repeat(3,1fr)}
+  .contact{grid-template-columns:1.2fr 1fr;align-items:center;padding:34px}
+  .orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>✨ <b>Aperçu personnalisé conçu pour Boulangerie - pâtisserie - sandwicherie</b></span>
+    <span class="bn"><span>✅ Click &amp; Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 s</span><span>📟 Commandes en direct sur écran cuisine / WhatsApp</span></span>
+    <a href="#carte" class="go">Tester la commande ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20-%20Boulangerie%20Rue%20Ernest%20Solvay" class="rep">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Accueil">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#3b2414"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path d="M14 36c0-9 8-15 18-15s18 6 18 15c0 3-2 5-5 5H19c-3 0-5-2-5-5z" fill="#d9a441"/>
+        <path d="M22 26l3 9M30 23l2 11M39 24l-2 10" stroke="#3b2414" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="32" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#f3d28b" letter-spacing="1.5">B·P·S</text>
+      </svg>
+      <span class="t">Boulangerie · Pâtisserie<br>Sandwicherie<small>Rue Ernest Solvay · Liège</small></span>
+    </a>
+    <button class="kbtn" onclick="openK()" aria-label="Voir l'écran cuisine">📟 <span class="hide-s">Cuisine</span> <span class="cnt" id="kcnt">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🥐 291 Rue Ernest Solvay · 4000 Liège</span>
+      <h1>Votre pain, vos couques &amp; sandwichs <em>prêts quand vous arrivez.</em></h1>
+      <p class="lead">Commandez en 30 secondes depuis votre téléphone, passez récupérer sans faire la file. Paiement au comptoir, sans frais.</p>
+      <div class="pills">
+        <span class="pill"><i>⚡</i>Prêt en 15-20 min</span>
+        <span class="pill"><i>💶</i>Paiement au comptoir</span>
+        <span class="pill"><i>🚫</i>0 % commission</span>
+      </div>
+      <div class="cta">
+        <a href="#carte" class="btn p">🛒 Commander à emporter</a>
+        <button class="btn s" onclick="openK()">📟 Voir l’écran Cuisine / Commandes reçues</button>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=75" alt="Pains artisanaux" loading="lazy" onerror="this.remove()"><span>Pains du jour</span></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=75" alt="Croissants et couques" loading="lazy" onerror="this.remove()"><span>Couques</span></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=75" alt="Sandwichs garnis" loading="lazy" onerror="this.remove()"><span>Sandwichs</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sh"><div><h2>La carte à emporter</h2><p>Exemple de carte — prix et produits ajustés avec vous en 10 min.</p></div></div>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div class="items" id="items"></div>
+      <aside class="cart" id="panier">
+        <h3>Mon panier <span id="cc" style="font-size:14px;color:var(--mute);font-family:system-ui"></span></h3>
+        <div id="cartBody"></div>
+        <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+        <form id="f" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small style="font-weight:500">15-20 min</small></button>
+            <button type="button" class="slot" data-s="time">🕐 Choisir<br><small style="font-weight:500">un horaire</small></button>
+          </div>
+          <select id="hour" style="display:none;margin-top:8px" aria-label="Horaire de retrait"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Julie" autocomplete="name">
+          <label for="tl">Téléphone</label>
+          <input id="tl" required type="tel" placeholder="Ex : 0470 12 34 56" autocomplete="tel">
+          <label for="rm">Remarque (optionnel)</label>
+          <textarea id="rm" rows="2" placeholder="Ex : pain bien cuit, sans beurre, coupé en tranches…"></textarea>
+          <div class="pay">💶 Paiement sur place au comptoir (cash / Bancontact)</div>
+          <button class="btn p submit" id="sub" disabled>Valider ma commande</button>
+        </form>
+        <div id="confirm"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><div><h2>Ce que ça change concrètement pour Boulangerie - pâtisserie - sandwicherie</h2></div></div>
+    <div class="roi">
+      <div class="rc"><div class="e">💶</div><h3>0 % commission, 0 abonnement</h3><p>Sur un sandwich à 5 €, les plateformes prennent jusqu’à <b>30 %</b>. Ici, <b>100 % du panier reste à la boulangerie</b>.</p></div>
+      <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Les commandes du midi arrivent <b>écrites et claires</b> sur l’écran cuisine : plus de téléphone qui sonne pendant que la file s’allonge.</p></div>
+      <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Les clients voient toute la carte : sandwich + boisson + couque. On ajoute <b>+1 article</b> bien plus souvent qu’au comptoir — et on capte aussi les commandes passées la veille au soir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Boulangerie - pâtisserie - sandwicherie</h2>
+        <div class="ln" style="margin-top:12px">📍 <span>291 Rue Ernest Solvay<br>4000 Liège, Belgique</span></div>
+        <div class="ln" style="margin-top:8px">📞 <a href="tel:+3242313182">+32 4 231 31 82</a></div>
+        <p class="note" style="margin-top:10px">Horaires d’ouverture : à compléter ensemble avant la mise en ligne.</p>
+      </div>
+      <div>
+        <div class="btns">
+          <a class="btn g" href="tel:+3242313182">📞 Appeler la boulangerie</a>
+          <a class="btn s" href="https://www.google.com/maps/search/?api=1&query=291+Rue+Ernest+Solvay+4000+Li%C3%A8ge" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+        </div>
+        <p class="note" style="margin-top:12px">Ligne fixe : les commandes arrivent sur l’écran cuisine + notification gérant. Connectable à votre WhatsApp pro en 2 min.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Boulangerie - pâtisserie - sandwicherie · Liège — Démo Click &amp; Collect réalisée sur mesure ·
+  <a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20-%20Boulangerie%20Rue%20Ernest%20Solvay">Une question ? Me répondre</a>
+</footer>
+
+<button id="bar" onclick="document.getElementById('panier').scrollIntoView({behavior:'smooth'})"><span id="barTxt">🛒 0 article</span><span class="b">Valider · <span id="barTot">0,00 €</span></span></button>
+
+<button id="ast-btn" onclick="toggleAst()">💬 Assistant 24/7</button>
+<div id="ast" role="dialog" aria-label="Assistant">
+  <div class="ah"><span>💬 Assistant de la boulangerie</span><button onclick="toggleAst()" aria-label="Fermer" style="font-size:20px">×</button></div>
+  <div class="ab" id="ab"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<div id="kitchen" aria-label="Écran cuisine">
+  <div class="kh"><h2>📟 Espace Cuisine · Commandes reçues</h2><button class="close" onclick="closeK()">← Retour</button></div>
+  <div class="kstats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>En préparation</div><div><b id="s3">0</b>Prêtes</div></div>
+  <p class="knote">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine — avec un signal sonore.</p>
+  <div class="orders" id="orders"></div>
+  <div class="kfoot"><button onclick="demoOrder()">➕ Simuler une commande client</button><button onclick="clearK()">🗑️ Vider la démo</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Pains",i:"🥖",n:"Baguette tradition",d:"Croûte croustillante, mie alvéolée",p:1.40},
+ {c:"Pains",i:"🍞",n:"Pain blanc tranché (800 g)",d:"Le classique, tranché à la demande",p:2.60},
+ {c:"Pains",i:"🌾",n:"Pain gris multicéréales",d:"Graines de lin, tournesol, sésame",p:3.20},
+ {c:"Pains",i:"🥯",n:"Pistolets (x4)",d:"Petits pains du dimanche",p:2.20},
+ {c:"Couques",i:"🥐",n:"Croissant au beurre",d:"Pur beurre, feuilleté maison",p:1.30},
+ {c:"Couques",i:"🍫",n:"Couque au chocolat",d:"Deux barres de chocolat noir",p:1.50},
+ {c:"Couques",i:"🌀",n:"Couque suisse",d:"Crème pâtissière & pépites de chocolat",p:1.90},
+ {c:"Couques",i:"🧇",n:"Gaufre de Liège",d:"Au sucre perlé, la vraie liégeoise",p:1.80},
+ {c:"Sandwichs",i:"🥪",n:"Dagobert",d:"Jambon, fromage, crudités, mayonnaise",p:4.80},
+ {c:"Sandwichs",i:"🥩",n:"Américain préparé",d:"Filet américain, oignons, câpres",p:4.90},
+ {c:"Sandwichs",i:"🐔",n:"Poulet curry",d:"Poulet curry maison, salade",p:4.70},
+ {c:"Sandwichs",i:"🧀",n:"Jambon-fromage",d:"Baguette ou demi-pain gris",p:3.90},
+ {c:"Sandwichs",i:"🥗",n:"Thon cocktail",d:"Thon, sauce cocktail, crudités",p:4.50},
+ {c:"Pâtisseries",i:"🥧",n:"Tarte au riz (part)",d:"La spécialité belge, crémeuse",p:2.60},
+ {c:"Pâtisseries",i:"🍰",n:"Éclair au café",d:"Pâte à choux, crème café",p:2.80},
+ {c:"Pâtisseries",i:"🍞",n:"Cramique aux raisins",d:"Brioche moelleuse, sucre perlé",p:4.50},
+ {c:"Pâtisseries",i:"🎂",n:"Merveilleux",d:"Meringue, crème fouettée, copeaux",p:3.20},
+ {c:"Boissons",i:"☕",n:"Café à emporter",d:"Expresso ou lungo",p:2.00},
+ {c:"Boissons",i:"🥤",n:"Soda 33 cl",d:"Coca-Cola, Fanta, Ice Tea",p:1.80},
+ {c:"Boissons",i:"💧",n:"Eau 50 cl",d:"Plate ou pétillante",p:1.20}
+];
+MENU.forEach((m,i)=>m.id=i);
+const CATS=["Tout",...new Set(MENU.map(m=>m.c))];
+let cat="Tout",cart={},slot="asap";
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderCats(){$("#cats").innerHTML=CATS.map(c=>`<button class="cat ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderCats();renderItems()}
+function renderItems(){
+ $("#items").innerHTML=MENU.filter(m=>cat==="Tout"||m.c===cat).map(m=>{
+  const q=cart[m.id]||0;
+  return `<div class="item ${q?"in":""}"><div class="ic">${m.i}</div><div class="inf"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>${q?`<div class="qty"><button onclick="chg(${m.id},-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg(${m.id},1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg(${m.id},1)">+ Ajouter</button>`}</div>`}).join("");
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderItems();renderCart()}
+function totals(){let n=0,t=0;for(const id in cart){n+=cart[id];t+=cart[id]*MENU[id].p}return{n,t}}
+function renderCart(){
+ const {n,t}=totals(),ids=Object.keys(cart);
+ $("#cartBody").innerHTML=ids.length?`<ul class="cl">${ids.map(id=>`<li><span class="n">${MENU[id].n}</span><div class="qty"><button type="button" onclick="chg(${id},-1)">−</button><b>${cart[id]}</b><button type="button" onclick="chg(${id},1)">+</button></div><b style="min-width:58px;text-align:right">${eur(cart[id]*MENU[id].p)}</b></li>`).join("")}</ul>`:`<p class="empty">Votre panier est vide.<br>Ajoutez une baguette, une couque ou un sandwich 🥖</p>`;
+ $("#tot").textContent=eur(t);$("#cc").textContent=n?`${n} article${n>1?"s":""}`:"";
+ $("#sub").disabled=!n;$("#sub").textContent=n?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("#barTxt").textContent=`🛒 ${n} article${n>1?"s":""}`;$("#barTot").textContent=eur(t);
+ $("#bar").classList.toggle("show",n>0);
+}
+function fillHours(){
+ const s=$("#hour"),now=new Date();let d=new Date(now);d.setMinutes(Math.ceil((now.getMinutes()+30)/15)*15,0,0);
+ const o=[];for(let i=0;i<16;i++){o.push(`<option>${d.toLocaleDateString("fr-BE",{weekday:"short"})} ${String(d.getHours()).padStart(2,"0")}h${String(d.getMinutes()).padStart(2,"0")}</option>`);d=new Date(d.getTime()+15*60000)}
+ s.innerHTML=o.join("");
+}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("#hour").style.display=slot==="time"?"block":"none"});
+
+/* ---- Commandes (localStorage) ---- */
+const KEY="bps_liege_orders";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let orders=load();
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function pickup(){if(slot==="asap"){const d=new Date(Date.now()+18*60000);return`Dès que possible (~${String(d.getHours()).padStart(2,"0")}h${String(d.getMinutes()).padStart(2,"0")})`}return $("#hour").value}
+function recap(o){return`🥖 Nouvelle commande #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n🕐 Retrait : ${o.pickup}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}${o.rem?`\n📝 ${o.rem}`:""}\n💶 Total : ${eur(o.total)} — paiement au comptoir`}
+
+$("#f").onsubmit=e=>{
+ e.preventDefault();const {t}=totals();if(!t)return;
+ const name=$("#nm").value.trim(),tel=$("#tl").value.trim();if(!name||!tel)return;
+ const o={num:nextNum(),name,tel,rem:$("#rm").value.trim(),pickup:pickup(),items:Object.keys(cart).map(id=>({n:MENU[id].n,q:cart[id]})),total:t,status:"wait",at:Date.now()};
+ orders.unshift(o);save(orders);renderK(true);
+ showConfirm(o);cart={};renderItems();renderCart();$("#rm").value="";
+};
+function showConfirm(o){
+ const c=$("#confirm");c.style.display="block";
+ c.innerHTML=`<div class="okbox"><div>✅ Commande envoyée à la boulangerie</div><div class="num">#CMD-${o.num}</div><div style="font-size:13.5px;color:var(--mute)">Retrait : <b>${esc(o.pickup)}</b> · ${eur(o.total)} à régler au comptoir</div></div>
+ <div class="mgr"><div class="hd">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+  <div class="notif"><div class="top"><span class="wa">✓</span>WhatsApp Business · maintenant</div><div class="bubble">${esc(recap(o))}</div></div>
+  <div class="notif" style="margin-top:8px"><div class="top"><span class="wa" style="background:#ea4335">@</span>Email · copie automatique</div><div style="font-size:13px">Objet : <b>Commande #CMD-${o.num} — retrait ${esc(o.pickup)}</b></div></div>
+  <div class="acts"><button class="c1" id="c1" onclick="confirm1(${o.num})">✅ Confirmer en 1 clic</button><button class="c1" style="background:#2a3942;color:#e9edef;flex:none;padding:11px 14px" onclick="openK()">📟 Écran cuisine</button></div>
+  <small>Connectable à votre WhatsApp pro en 2 min — le client reçoit alors automatiquement « Votre commande est confirmée ».</small></div>`;
+ c.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function confirm1(num){setStatus(num,"prep");const b=$("#c1");if(b){b.classList.add("done");b.textContent="✔ Confirmée · prête dans 15 min";b.disabled=true}toast("Client prévenu : commande confirmée ✅")}
+function setStatus(num,s){const o=orders.find(x=>x.num===num);if(!o)return;o.status=s;save(orders);renderK()}
+const ST={wait:["En attente",""],prep:["En préparation","prep"],ready:["Prête ✅","ready"]};
+function renderK(pulse){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.status]++);
+ $("#s1").textContent=c.wait;$("#s2").textContent=c.prep;$("#s3").textContent=c.ready;
+ const k=$("#kcnt");k.textContent=c.wait+c.prep;if(pulse){k.classList.remove("pulse");void k.offsetWidth;k.classList.add("pulse")}
+ $("#orders").innerHTML=orders.length?orders.map(o=>{const[l,cl]=ST[o.status];const t=new Date(o.at);
+  return`<div class="ord ${cl}"><div class="r1"><span class="id">#CMD-${o.num}</span><span class="st ${cl}">${l}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)}<br>🕐 Retrait : <b style="color:#fff">${esc(o.pickup)}</b> · reçue à ${t.getHours()}h${String(t.getMinutes()).padStart(2,"0")}</div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  ${o.rem?`<div class="rem">📝 ${esc(o.rem)}</div>`:""}
+  <div class="meta" style="margin-top:8px">💶 ${eur(o.total)} · paiement au comptoir</div>
+  <div class="ka"><button class="k1" onclick="setStatus(${o.num},'prep')" ${o.status!=="wait"?"disabled":""}>✅ Accepter 15 min</button><button class="k2" onclick="setStatus(${o.num},'ready');toast('🔥 #CMD-${o.num} prête — client prévenu')" ${o.status==="ready"?"disabled":""}>🔥 Prête</button><a class="k3" href="https://wa.me/?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join(""):`<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande depuis la carte ou simulez-en une 👇</div>`;
+}
+function demoOrder(){
+ const names=["Sophie","Mehdi","Laurent","Amélie","Karim"],pick=MENU.slice().sort(()=>Math.random()-.5).slice(0,3);
+ const items=pick.map(m=>({n:m.n,q:1+Math.floor(Math.random()*2)}));
+ const total=items.reduce((s,i)=>s+i.q*MENU.find(m=>m.n===i.n).p,0);slot="asap";
+ orders.unshift({num:nextNum(),name:names[Math.floor(Math.random()*names.length)],tel:"04xx xx xx xx",rem:"",pickup:pickup(),items,total,status:"wait",at:Date.now()});
+ save(orders);renderK(true);toast("🔔 Nouvelle commande reçue !");
+}
+function clearK(){orders=[];save(orders);renderK()}
+function openK(){renderK();$("#kitchen").classList.add("open");document.body.style.overflow="hidden"}
+function closeK(){$("#kitchen").classList.remove("open");document.body.style.overflow=""}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2400)}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=load();renderK(true)}});
+
+/* ---- Assistant ---- */
+const FAQ=[
+ ["📍 Horaires & adresse","Nous sommes au <b>291 Rue Ernest Solvay, 4000 Liège</b>. Les horaires d’ouverture seront affichés ici. En cas de doute : <a href='tel:+3242313182'>+32 4 231 31 82</a>."],
+ ["🥜 Carte & allergènes","Toute la carte est <a href='#carte' onclick='toggleAst()'>ici</a>. Gluten, œufs, lait, fruits à coque, sésame : précisez vos allergies dans la <b>remarque</b> de la commande, nous vous conseillerons au retrait."],
+ ["⏱️ Délai de retrait","En « Dès que possible », votre commande est prête en <b>15-20 min</b>. Vous pouvez aussi choisir un horaire précis (ex : pour le midi ou le lendemain matin). Paiement au comptoir."],
+ ["📞 Parler au gérant","Bien sûr ! Appelez directement la boulangerie : <a href='tel:+3242313182'><b>+32 4 231 31 82</b></a>."]
+];
+$("#qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const b=$("#ab");b.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="m">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function toggleAst(){$("#ast").classList.toggle("open")}
+
+renderCats();renderItems();renderCart();fillHours();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boulangerie-f203';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
