@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzeria Chez Pablo — Click &amp; Collect à Nîmes</title>
+<meta name="description" content="Pizzeria Chez Pablo, Rue de la Tapie à Nîmes : commandez vos pizzas en Click & Collect, retrait 15-20 min, paiement au comptoir, sans commission.">
+<meta name="theme-color" content="#1d1410">
+<style>
+:root{--bg:#fbf6ef;--ink:#1d1410;--muted:#6f6058;--red:#c8361d;--red2:#a72a14;--basil:#2f6b3a;--gold:#e9a23b;--card:#fff;--line:#eadfd2;--r:16px;--sh:0 8px 28px rgba(40,20,10,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+/* Promo bar */
+#promo{background:var(--ink);color:#f5e9dc;font-size:13px;padding:10px 40px 10px 14px;position:relative}
+#promo b{color:var(--gold)}
+#promo .pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#promo .pills span{background:rgba(255,255,255,.08);border-radius:99px;padding:2px 9px;font-size:12px}
+#promo .act{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#promo .act button{background:var(--gold);color:var(--ink);font-weight:700;border-radius:99px;padding:4px 12px;font-size:12px}
+#promo .act a{font-size:12px;opacity:.85}
+#promo .x{position:absolute;top:6px;right:8px;font-size:20px;color:#fff;opacity:.7;width:30px;height:30px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand b{font-family:Georgia,serif;font-size:18px;display:block;line-height:1}
+.brand small{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kbtn{background:var(--ink);color:#fff;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kbtn i{font-style:normal;background:var(--red);border-radius:99px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#3a1d12,#7a2814 60%,#c8361d)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.35),rgba(20,10,5,.85))}
+.hero .wrap{position:relative;z-index:1;padding:54px 16px 44px}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:12px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,54px);max-width:640px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{margin:14px 0 22px;max-width:540px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-wa{background:#25D366;color:#073b1c}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px}
+.badges span{background:rgba(0,0,0,.3);border-radius:10px;padding:6px 10px}
+/* Sections */
+section{padding:44px 0}
+.st{font-size:clamp(24px,5vw,34px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:5;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:14px;white-space:nowrap;font-weight:600}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:80px}}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;border:1px solid transparent;transition:border .2s}
+.item.has{border-color:var(--basil)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-size:17px}
+.item .pr{font-weight:800;color:var(--red);white-space:nowrap}
+.item p{font-size:13px;color:var(--muted);flex:1}
+.item .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.item .lbl{font-size:11px;background:#f3ebe1;border-radius:6px;padding:2px 7px;color:var(--muted)}
+.add{background:var(--red);color:#fff;border-radius:10px;padding:8px 13px;font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px;background:#f3ebe1;border-radius:10px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:8px;background:#fff;font-weight:800;font-size:16px}
+.qty b{min-width:18px;text-align:center}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* Cart */
+#cartBox{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+#cartBox h3{font-size:20px;margin-bottom:10px}
+.cl{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:center}
+.cl .qty button{width:26px;height:26px}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:16px;background:#fffdfa}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot label.opt{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.slot input{width:auto}
+.pay{background:#f1f7f0;color:var(--basil);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:10px}
+.submit{width:100%;margin-top:14px;font-size:16px}
+.submit:disabled{opacity:.5;cursor:not-allowed}
+/* Mobile cart bar */
+#bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirmation / manager preview */
+#confirm{display:none;margin-top:18px}
+#confirm.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ok{background:#f1f7f0;border:1px solid #cfe3cc;border-radius:var(--r);padding:16px}
+.ok h4{font-size:18px;color:var(--basil)}
+.mgr{margin-top:14px;background:#0b141a;border-radius:var(--r);padding:14px;color:#e9edef}
+.mgr .h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:10px;font-weight:700}
+.wa{background:#005c4b;border-radius:10px 10px 10px 2px;padding:11px;font-size:13.5px;white-space:pre-line;font-family:system-ui}
+.wa small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:4px}
+.mgr .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr .row .btn{padding:10px 14px;font-size:14px;flex:1}
+.done{background:var(--basil)!important;color:#fff!important}
+/* Kitchen */
+#kitchen{background:#17110e;color:#f3e9de}
+#kitchen .sub{color:#b9a89a}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.kstats span{background:#2a201b;border-radius:10px;padding:8px 12px;font-size:13px}
+.kstats b{color:var(--gold);font-size:16px}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:#231a15;border-radius:14px;padding:14px;border-left:5px solid var(--gold);animation:pop .4s}
+.ord.prep{border-color:#e46a2e}.ord.ready{border-color:#3fae5a;opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .oh b{font-size:17px;font-family:monospace}
+.st-b{font-size:11px;border-radius:99px;padding:3px 9px;font-weight:700;background:var(--gold);color:#231a15}
+.prep .st-b{background:#e46a2e;color:#fff}.ready .st-b{background:#3fae5a;color:#fff}
+.ord ul{list-style:none;font-size:14px;margin:6px 0;border-top:1px dashed #3a2e27;padding-top:6px}
+.ord .meta{font-size:12.5px;color:#b9a89a}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:90px;border-radius:9px;padding:9px 6px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;background:#3a2e27;color:#fff}
+.ord .acts .a1{background:#e9a23b;color:#231a15}.ord .acts .a2{background:#3fae5a}
+.kempty{background:#231a15;border:1px dashed #4a3b33;border-radius:14px;padding:24px;text-align:center;color:#b9a89a}
+.prod{margin-top:16px;font-size:13px;background:#2a201b;border-radius:10px;padding:10px 12px;color:#d9cabd}
+.kclear{font-size:12px;color:#b9a89a;text-decoration:underline;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.roi .ic{font-size:26px}
+.roi h3{font-size:18px;margin:6px 0}
+.roi p{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:grid;gap:14px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.contact iframe{width:100%;height:220px;border:0;border-radius:12px;background:#eee}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px}
+/* Assistant */
+#asstBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+body.hasbar #asstBtn{bottom:78px}
+@media(min-width:900px){body.hasbar #asstBtn{bottom:14px}}
+#asst{position:fixed;right:14px;bottom:70px;z-index:51;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+body.hasbar #asst{bottom:134px}
+#asst.show{display:block;animation:pop .25s}
+#asst .ah{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#asst .ab{padding:12px;max-height:50vh;overflow:auto;font-size:14px}
+.msg{background:#f3ebe1;border-radius:12px 12px 12px 3px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--ink);color:#fff;border-radius:12px 12px 3px 12px;margin-left:30px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{border:1px solid var(--line);border-radius:10px;padding:9px;text-align:left;font-size:13px;font-weight:600;background:#fffdfa}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--basil);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;z-index:60;transition:transform .3s;font-size:14px;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>👋 <b>Aperçu Click &amp; Collect personnalisé conçu pour Pizzeria Chez Pablo</b></div>
+  <div class="pills"><span>✅ Click &amp; Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 secondes</span><span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="act"><button onclick="go('menu')">Tester une commande ↓</button><a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Pizzeria%20Chez%20Pablo">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Pizzeria Chez Pablo">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1d1410"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#e9a23b" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path d="M32 12 L50 44 Q32 52 14 44 Z" fill="#e9a23b"/>
+        <path d="M32 18 L46 42 Q32 48 18 42 Z" fill="#c8361d"/>
+        <circle cx="29" cy="32" r="2.6" fill="#fbf6ef"/><circle cx="36" cy="38" r="2.6" fill="#fbf6ef"/><circle cx="27" cy="41" r="2" fill="#2f6b3a"/><circle cx="33" cy="27" r="2" fill="#2f6b3a"/>
+        <text x="32" y="60" text-anchor="middle" font-family="Georgia" font-size="7" fill="#e9a23b" font-weight="700">CP</text>
+      </svg>
+      <span><b>Chez Pablo</b><small>Pizzeria · Nîmes</small></span>
+    </a>
+    <button class="kbtn" onclick="go('kitchen')">📟 Cuisine <i id="kCount">0</i></button>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍕 Rue de la Tapie · Nîmes · À emporter</span>
+    <h1>Vos pizzas Chez Pablo, <em>commandées en 30 secondes</em>, prêtes à récupérer.</h1>
+    <p>Choisissez sur la carte, indiquez votre heure de retrait et payez au comptoir. Pas d'appli, pas de compte, pas de commission.</p>
+    <div class="cta">
+      <button class="btn btn-red" onclick="go('menu')">🛒 Commander à emporter</button>
+      <a class="btn btn-ghost" href="tel:+33789082844">📞 07 89 08 28 44</a>
+    </div>
+    <div class="badges"><span>⏱ Retrait 15-20 min</span><span>💶 Paiement au comptoir</span><span>0 % commission</span></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 class="st">La carte</h2>
+    <p class="sub">Ajoutez vos envies, ajustez les quantités : le total se met à jour en direct.</p>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div>
+        <div class="items" id="items"></div>
+        <p class="note">ℹ️ Carte de démonstration (spécialités & prix indicatifs) — remplacée par votre vraie carte et vos vrais prix en 48 h.</p>
+      </div>
+      <aside id="cartBox">
+        <h3>🧺 Votre commande</h3>
+        <div id="cartLines"></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="orderForm" novalidate>
+          <label>Heure de retrait</label>
+          <div class="slot">
+            <label class="opt"><input type="radio" name="when" value="asap" checked> ⚡ Dès que possible (15-20 min)</label>
+            <label class="opt"><input type="radio" name="when" value="time"> 🕒 Horaire précis</label>
+          </div>
+          <select id="slotTime" style="display:none;margin-top:8px" aria-label="Créneau"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Julien" autocomplete="name">
+          <label for="ph">Téléphone</label>
+          <input id="ph" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel" inputmode="tel">
+          <label for="rq">Remarque (optionnel)</label>
+          <textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite, allergie…"></textarea>
+          <div class="pay">💶 Paiement sur place au retrait (CB / espèces)</div>
+          <button class="btn btn-red submit" id="sendBtn" disabled>Valider ma commande</button>
+        </form>
+        <div id="confirm"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2 class="st">📟 Écran Cuisine — Commandes reçues</h2>
+    <p class="sub">Voici ce que voit votre équipe en direct sur la tablette du comptoir. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="kstats"><span>⏳ En attente <b id="sWait">0</b></span><span>🔥 En préparation <b id="sPrep">0</b></span><span>✅ Prêtes <b id="sReady">0</b></span><span>💶 CA du jour <b id="sCa">0 €</b></span></div>
+    <div class="orders" id="orders"></div>
+    <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie. Le client reçoit un SMS/WhatsApp « Votre commande est prête ».</div>
+    <button class="kclear" onclick="clearOrders()">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="st">Ce que ça change concrètement pour Pizzeria Chez Pablo</h2>
+    <p class="sub">Un outil simple, pensé pour le rush du soir.</p>
+    <div class="roi">
+      <div><span class="ic">💶</span><h3>0 % de commission</h3><p>Sur une pizza à 12 €, les plateformes prennent souvent 25-30 %. Ici, chaque euro de la commande reste chez vous. Pas d'abonnement mensuel.</p></div>
+      <div><span class="ic">📵</span><h3>Moins d'appels pendant le rush</h3><p>Les clients commandent seuls, sans erreur de prise de note. Votre équipe reste au four, la commande arrive écrite et lisible.</p></div>
+      <div><span class="ic">📈</span><h3>Panier moyen en hausse</h3><p>Boissons et desserts proposés à côté de chaque pizza : les clients ajoutent plus facilement, même tard le soir et le week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="st">Nous trouver</h2>
+    <div class="contact">
+      <div>
+        <h3 style="font-size:20px">Pizzeria Chez Pablo</h3>
+        <p style="margin:8px 0;color:var(--muted)">📍 Rue de la Tapie, 30210 Nîmes</p>
+        <p style="margin-bottom:14px;color:var(--muted)">📞 +33 7 89 08 28 44</p>
+        <div class="cta">
+          <a class="btn btn-wa" href="https://wa.me/33789082844?text=Bonjour%20Chez%20Pablo%2C%20je%20souhaite%20passer%20une%20commande%20%C3%A0%20emporter." target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-red" href="tel:+33789082844">📞 Appeler</a>
+        </div>
+      </div>
+      <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=4.30%2C43.80%2C4.40%2C43.86&amp;layer=mapnik&amp;marker=43.83%2C4.35"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>© Pizzeria Chez Pablo · Nîmes — Démo Click &amp; Collect · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="go('cartBox')"><span>🧺 <span id="barN">0</span> article(s) · <span id="barT">0,00 €</span></span><span>Voir le panier →</span></div>
+
+<button id="asstBtn" onclick="toggleAsst()">💬 Assistant 24/7</button>
+<div id="asst" role="dialog" aria-label="Assistant">
+  <div class="ah"><span>💬 Assistant Chez Pablo</span><button onclick="toggleAsst()" aria-label="Fermer" style="color:#fff;font-size:20px">×</button></div>
+  <div class="ab" id="ab"><div class="msg">Bonjour 👋 Je réponds tout de suite, même quand la pizzeria est fermée. Une question ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Pizzas base tomate",i:[
+  ["margherita","Margherita","Sauce tomate, mozzarella, basilic, origan",9.5,"Végé"],
+  ["reine","Reine","Tomate, mozzarella, jambon, champignons frais",11.5],
+  ["pablo","La Pablo ★","Tomate, mozzarella, chorizo, poivrons grillés, oignons, olives",13.5,"Signature"],
+  ["4fromages","4 Fromages","Tomate, mozzarella, chèvre, gorgonzola, emmental",12.5,"Végé"],
+  ["orientale","Orientale","Tomate, mozzarella, merguez, poivrons, œuf",12.5]]},
+ {c:"Pizzas base crème",i:[
+  ["savoyarde","Savoyarde","Crème, mozzarella, pommes de terre, lardons, reblochon",13.5],
+  ["chevremiel","Chèvre-Miel","Crème, mozzarella, chèvre, miel, noix",12.5,"Végé"],
+  ["poulet","Poulet Curry","Crème, mozzarella, poulet mariné, curry doux, oignons",13]]},
+ {c:"Boissons",i:[
+  ["coca","Coca-Cola 33 cl","Bien frais",2.5],["eau","Eau minérale 50 cl","Plate ou gazeuse",1.8],["ice","Ice Tea 33 cl","Pêche",2.5]]},
+ {c:"Desserts",i:[
+  ["tiramisu","Tiramisu maison","Mascarpone, café, cacao",4.5],["nutella","Pizza Nutella","Pâte à pizza, Nutella, sucre glace",7.5]]}
+];
+const P={};MENU.forEach(g=>g.i.forEach(x=>P[x[0]]={id:x[0],n:x[1],d:x[2],p:x[3],l:x[4]}));
+let cart={},cat=0;
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function go(id){const e=$(id);if(e){const y=e.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'smooth'})}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+function renderCats(){$('cats').innerHTML=MENU.map((g,k)=>`<button class="${k===cat?'on':''}" onclick="setCat(${k})">${g.c}</button>`).join('')}
+function setCat(k){cat=k;renderCats();renderItems()}
+function renderItems(){
+ $('items').innerHTML=MENU[cat].i.map(x=>{const it=P[x[0]],q=cart[it.id]||0;
+  return `<div class="item ${q?'has':''}"><div class="top"><h3>${it.n}</h3><span class="pr">${eur(it.p)}</span></div><p>${it.d}</p>
+  <div class="ft">${it.l?`<span class="lbl">${it.l}</span>`:'<span></span>'}${q?`<div class="qty"><button onclick="chg('${it.id}',-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg('${it.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${it.id}',1)">+ Ajouter</button>`}</div></div>`}).join('')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✅ '+P[id].n+' ajouté');renderItems();renderCart()}
+function totals(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*P[k].p}return{n,t}}
+function renderCart(){
+ const ks=Object.keys(cart),{n,t}=totals();
+ $('cartLines').innerHTML=ks.length?ks.map(k=>`<div class="cl"><span>${P[k].n}<br><small style="color:var(--muted)">${eur(P[k].p*cart[k])}</small></span><div class="qty"><button type="button" onclick="chg('${k}',-1)">−</button><b>${cart[k]}</b><button type="button" onclick="chg('${k}',1)">+</button></div></div>`).join(''):'<p class="empty">Votre panier est vide — ajoutez une pizza 🍕</p>';
+ $('total').textContent=eur(t);$('barN').textContent=n;$('barT').textContent=eur(t);
+ $('sendBtn').disabled=!n;$('sendBtn').textContent=n?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+ $('bar').classList.toggle('show',n>0);document.body.classList.toggle('hasbar',n>0);
+}
+function fillSlots(){
+ const s=$('slotTime'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h='';
+ for(let k=0;k<12;k++){const t=new Date(d.getTime()+k*15*60000);const v=t.toTimeString().slice(0,5).replace(':','h');h+=`<option>${v}</option>`}
+ s.innerHTML=h;
+}
+document.querySelectorAll('input[name=when]').forEach(r=>r.onchange=()=>{$('slotTime').style.display=r.value==='time'&&r.checked?'block':'none'});
+
+/* Orders */
+const KEY='pablo_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function recap(o){return `🍕 Nouvelle commande #CMD-${o.num}\n👤 ${o.name} · ${o.phone}\n🕒 Retrait : ${o.when}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.rq?`\n📝 ${o.rq}`:''}`}
+function waLink(o){let p=o.phone.replace(/\D/g,'');if(p.startsWith('0'))p='33'+p.slice(1);
+ const msg=o.status==='ready'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est prête chez Pizzeria Chez Pablo (Rue de la Tapie, Nîmes). À tout de suite ! 🍕`:`Bonjour ${o.name}, votre commande #CMD-${o.num} est bien reçue chez Pizzeria Chez Pablo ✅ Retrait : ${o.when}. Total : ${eur(o.total)}, paiement au comptoir.`;
+ return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`}
+
+$('orderForm').onsubmit=e=>{
+ e.preventDefault();const {n,t}=totals();if(!n)return;
+ const name=$('nm').value.trim(),phone=$('ph').value.trim();
+ if(!name){$('nm').focus();toast('⚠️ Indiquez votre prénom');return}
+ if(phone.replace(/\D/g,'').length<10){$('ph').focus();toast('⚠️ Numéro de téléphone invalide');return}
+ const asap=document.querySelector('input[name=when]:checked').value==='asap';
+ const o={num:nextNum(),name,phone,rq:$('rq').value.trim(),when:asap?'Dès que possible (15-20 min)':$('slotTime').value,
+  items:Object.keys(cart).map(k=>({n:P[k].n,q:cart[k]})),total:t,at:new Date().toTimeString().slice(0,5),status:'wait'};
+ orders.unshift(o);save();renderOrders();
+ const c=$('confirm');
+ c.innerHTML=`<div class="ok"><h4>✅ Commande #CMD-${o.num} envoyée !</h4><p style="font-size:14px;margin-top:4px">Merci ${esc(name)} — retrait <b>${esc(o.when)}</b> au Rue de la Tapie. Paiement au comptoir : <b>${eur(t)}</b>.</p></div>
+ <div class="mgr"><div class="h">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+ <div class="wa">${esc(recap(o))}<small>WhatsApp · ${o.at} ✓✓</small></div>
+ <div class="row"><button class="btn btn-wa" id="cf1" onclick="mgrConfirm(${o.num},this)">✅ Confirmer en 1 clic</button><button class="btn" style="background:#2a3942;color:#fff" onclick="go('kitchen')">📟 Voir l'écran cuisine</button></div>
+ <p style="font-size:12px;opacity:.7;margin-top:8px">Reçu aussi par email et sur la tablette cuisine. Le client est prévenu automatiquement.</p></div>`;
+ c.classList.add('show');
+ cart={};renderItems();renderCart();$('rq').value='';
+ toast('🎉 Commande #CMD-'+o.num+' reçue en cuisine');
+ setTimeout(()=>go('confirm'),150);
+};
+function mgrConfirm(num,b){setStatus(num,'prep');b.textContent='✔ Confirmée — prête dans 15 min';b.classList.add('done');b.disabled=true;toast('📲 Client prévenu : commande acceptée')}
+function setStatus(num,s){const o=orders.find(x=>x.num===num);if(!o)return;o.status=s;save();renderOrders();
+ if(s==='ready')toast('🔥 #CMD-'+num+' prête — client notifié');else if(s==='prep')toast('✅ #CMD-'+num+' acceptée (15 min)')}
+function renderOrders(){
+ const L={wait:'En attente',prep:'En préparation',ready:'Prête'};
+ $('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}"><div class="oh"><b>#CMD-${o.num}</b><span class="st-b">${L[o.status]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.phone)}<br>🕒 Retrait : <b style="color:#fff">${esc(o.when)}</b> · reçue à ${o.at}</div>
+  <ul>${o.items.map(i=>`<li>${i.q}× ${esc(i.n)}</li>`).join('')}</ul>
+  ${o.rq?`<div class="meta">📝 ${esc(o.rq)}</div>`:''}<div class="meta" style="margin-top:4px">💶 ${eur(o.total)} · à payer au comptoir</div>
+  <div class="acts">${o.status==='wait'?`<button class="a1" onclick="setStatus(${o.num},'prep')">✅ Accepter 15 min</button>`:''}${o.status!=='ready'?`<button class="a2" onclick="setStatus(${o.num},'ready')">🔥 Prête</button>`:''}<a href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join('')
+  :'<div class="kempty">Aucune commande pour l\'instant.<br>Passez une commande test dans la carte ci-dessus 👆</div>';
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('sWait').textContent=c('wait');$('sPrep').textContent=c('prep');$('sReady').textContent=c('ready');
+ $('sCa').textContent=eur(orders.reduce((a,o)=>a+o.total,0));
+ $('kCount').textContent=c('wait')+c('prep');
+}
+function clearOrders(){if(confirm('Effacer les commandes de démonstration ?')){orders=[];save();renderOrders()}}
+addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderOrders()}});
+
+/* Assistant */
+const FAQ=[
+ ["📍 Où êtes-vous et quels sont vos horaires ?","Nous sommes Rue de la Tapie, 30210 Nîmes. Pour les horaires du jour, le plus simple est d'appeler le 07 89 08 28 44 ou d'écrire sur WhatsApp — le gérant les affichera ici."],
+ ["🧀 Carte & allergènes ?","Toute la carte est en ligne juste au-dessus, avec les ingrédients de chaque pizza. Allergie (gluten, lactose…) ? Notez-la dans « Remarque » au moment de commander, la cuisine la verra en direct."],
+ ["⏱ Combien de temps pour le retrait ?","En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Le paiement se fait au comptoir, sur place."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! <a href='https://wa.me/33789082844' target='_blank' rel='noopener' style='color:var(--red);font-weight:700'>💬 WhatsApp</a> ou <a href='tel:+33789082844' style='color:var(--red);font-weight:700'>📞 07 89 08 28 44</a>."]
+];
+$('qs').innerHTML=FAQ.map((f,k)=>`<button onclick="ask(${k})">${f[0]}</button>`).join('');
+function ask(k){const ab=$('ab');ab.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[k][0]}</div>`);
+ setTimeout(()=>{ab.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[k][1]}</div>`);ab.scrollTop=ab.scrollHeight},350);ab.scrollTop=ab.scrollHeight}
+function toggleAsst(){$('asst').classList.toggle('show')}
+
+renderCats();renderItems();renderCart();fillSlots();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-chez-pablo-565a';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
