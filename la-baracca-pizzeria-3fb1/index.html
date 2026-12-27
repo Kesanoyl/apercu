@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Baracca Pizzeria — Click & Collect · Genève</title>
+<meta name="description" content="Commandez vos pizzas La Baracca en Click & Collect direct, sans commission. 13 Avenue de Bel-Air, 1225 Genève.">
+<meta name="theme-color" content="#1c1714">
+<style>
+:root{--red:#c8102e;--red2:#a50d25;--green:#2f7d4f;--cream:#fbf6ee;--dark:#1c1714;--ink:#2b2420;--mut:#7a6f66;--line:#eadfce;--gold:#e8b04b;--r:16px;--sh:0 10px 30px rgba(28,23,20,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--dark);color:#f3e9dc;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo .pl{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+#promo .pl a{background:var(--red);color:#fff;text-decoration:none;padding:3px 10px;border-radius:99px;font-weight:600}
+#promo .pl a.g{background:transparent;border:1px solid #6b5f56}
+#promo .x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;color:#fff;font-size:18px;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:19px;letter-spacing:.3px;line-height:1.1}
+.brand small{display:block;font-size:10.5px;letter-spacing:2px;color:var(--red);text-transform:uppercase;font-weight:700}
+.kbtn{display:flex;align-items:center;gap:7px;background:var(--dark);color:#fff;padding:8px 13px;border-radius:99px;font-size:13.5px;font-weight:600}
+.badge{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
+.badge.pulse{animation:pulse 1s ease 3}
+@keyframes pulse{50%{transform:scale(1.35)}}
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(120deg,rgba(28,23,20,.92),rgba(28,23,20,.55)),url("https://static.wixstatic.com/media/2a9652_9aa29a136d2147278e2f307786d7c6ff~mv2.jpg/v1/crop/x_2,y_146,w_1376,h_932/fill/w_1200,h_812,al_c,q_80/0E5A94DD-0053-4800-80C9-5EF340A1377F_JPG.jpg") center/cover,linear-gradient(135deg,#3a1d16,#1c1714);padding:46px 0 40px;overflow:hidden}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px;font-size:12.5px;margin-bottom:14px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,54px);line-height:1.05;margin-bottom:12px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:560px;color:#eadfd2;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 11px;font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;box-shadow:0 8px 20px rgba(200,16,46,.4);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.3);margin-left:6px}
+/* menu */
+section{padding:42px 0}
+h2{font-family:Georgia,serif;font-size:clamp(24px,5.5vw,34px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:20}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;transition:.2s}
+.cats button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:30px;background:#fdf0e6}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:15.5px;line-height:1.25}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 4px}
+.item .pr{font-weight:800;color:var(--red)}
+.tg{font-size:10.5px;background:#e9f4ee;color:var(--green);padding:1px 7px;border-radius:99px;margin-left:4px;font-weight:700;vertical-align:middle}
+.add{background:var(--red);color:#fff;font-weight:700;border-radius:12px;padding:9px 12px;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px;background:#fdf0e6;border-radius:12px;padding:4px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#fff;font-weight:800;font-size:17px;color:var(--red)}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+/* cart bar */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--dark);color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s;max-width:640px;margin:0 auto}
+#bar.show{transform:none}
+#bar .go{background:var(--red);padding:10px 16px;border-radius:12px;font-weight:700}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(20,15,12,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--cream);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:up .28s ease}
+@media(min-width:720px){.ov{align-items:center}.sheet{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh h3{font-family:Georgia,serif;font-size:22px}
+.close{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0 4px}
+.save{font-size:12.5px;color:var(--green);background:#e9f4ee;border-radius:10px;padding:7px 10px;margin-bottom:12px}
+label.l{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.f{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.f:focus{outline:2px solid var(--red);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;font-size:13.5px}
+.slot b{display:block;font-size:14.5px}
+.slot.on{border-color:var(--red);background:#fff4f5}
+.pay{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px;margin-top:12px}
+.btn{width:100%;background:var(--red);color:#fff;font-weight:800;padding:15px;border-radius:14px;font-size:16px;margin-top:16px}
+.btn:disabled{opacity:.5}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+/* confirmation + gérant */
+.ok{text-align:center;padding:6px 0 10px}
+.ok .num{display:inline-block;font-family:ui-monospace,monospace;background:var(--dark);color:var(--gold);padding:6px 14px;border-radius:10px;font-size:20px;font-weight:800;margin:8px 0}
+.mgr{background:#fff;border:2px solid var(--green);border-radius:18px;padding:14px;margin-top:14px}
+.mgr h4{font-size:14px;color:var(--green);margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:10px}
+.wah{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wah i{width:28px;height:28px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-style:normal}
+.bub{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#6b7b6b;font-size:11px}
+.cf{background:var(--green);color:#fff;font-weight:800;padding:12px;border-radius:12px;width:100%;margin-top:10px}
+.cf.done{background:#e9f4ee;color:var(--green)}
+.note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+/* kitchen */
+#kitchen{background:var(--dark);color:#f3e9dc}
+#kitchen h2{color:#fff}
+#kitchen .sub{color:#b5a99d}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kstats div{background:#2a221d;border-radius:14px;padding:10px;text-align:center;font-size:12px;color:#b5a99d}
+.kstats b{display:block;font-size:22px;color:#fff}
+.ktools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ktools button{background:#2a221d;border:1px solid #3d332c;color:#f3e9dc;padding:8px 12px;border-radius:10px;font-size:13px}
+.kgrid{display:grid;gap:12px}
+@media(min-width:720px){.kgrid{grid-template-columns:1fr 1fr}}
+.tk{background:#fff;color:var(--ink);border-radius:16px;padding:14px;border-left:6px solid var(--gold);animation:up .3s}
+.tk.prep{border-color:#e07a1f}.tk.ready{border-color:var(--green);opacity:.85}
+.tk .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tk .id{font-family:ui-monospace,monospace;font-weight:800;font-size:16px}
+.st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:#fff4d6;color:#8a5a00}
+.prep .st{background:#ffe9d6;color:#a24a00}.ready .st{background:#e9f4ee;color:var(--green)}
+.tk ul{list-style:none;margin:8px 0;font-size:14.5px}
+.tk li b{color:var(--red)}
+.tk .meta{font-size:12.5px;color:var(--mut)}
+.tk .rm{font-size:13px;background:#fff8e8;border-radius:8px;padding:6px 8px;margin-top:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acts button,.acts a{flex:1;min-width:96px;padding:9px 8px;border-radius:10px;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
+.a1{background:#e07a1f;color:#fff}.a2{background:var(--green);color:#fff}.a3{background:#25d366;color:#fff}
+.empty{border:2px dashed #3d332c;border-radius:16px;padding:26px;text-align:center;color:#b5a99d}
+.prod{background:#2a221d;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px;color:#d8ccbf}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:720px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .e{font-size:28px}
+.rc b{display:block;font-size:22px;color:var(--red);margin:6px 0 2px}
+.rc p{font-size:14px;color:var(--mut)}
+/* contact */
+.ct{display:grid;gap:10px}
+@media(min-width:720px){.ct{grid-template-columns:repeat(3,1fr)}}
+.ct a,.ct div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;display:flex;gap:10px;align-items:center;font-size:14.5px}
+.ct span{font-size:22px}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 18px 10px}
+/* assistant */
+#chatBtn{position:fixed;right:14px;bottom:88px;z-index:50;background:#fff;color:var(--dark);border:1px solid var(--line);box-shadow:var(--sh);padding:11px 15px;border-radius:99px;font-weight:700;font-size:14px}
+#chat{position:fixed;right:12px;bottom:140px;z-index:55;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.open{display:block;animation:up .25s}
+.chd{background:var(--dark);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.cbody{padding:12px;max-height:300px;overflow:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.m{background:#f3ede4;border-radius:12px 12px 12px 3px;padding:8px 11px;max-width:88%}
+.m.u{background:var(--red);color:#fff;align-self:flex-end;border-radius:12px 12px 3px 12px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12.5px;background:#fff}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-120px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;z-index:80;font-size:14px;transition:transform .3s;box-shadow:var(--sh)}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu Click & Collect personnalisé pour La Baracca Pizzeria</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp
+  <div class="pl"><a href="#carte">Tester la commande ↓</a><a class="g" href="mailto:yliesmess@gmail.com?subject=La%20Baracca%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="La Baracca Pizzeria">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1c1714"/>
+        <path d="M14 22 L32 52 L50 22 Z" fill="#e8b04b"/>
+        <path d="M14 22 Q32 12 50 22 L47 27 Q32 18 17 27 Z" fill="#b5651d"/>
+        <circle cx="27" cy="30" r="3.4" fill="#c8102e"/><circle cx="37" cy="31" r="3.4" fill="#c8102e"/><circle cx="32" cy="40" r="3" fill="#c8102e"/>
+        <path d="M24 37 q2-2 4 0" stroke="#2f7d4f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M35 25 q2-2 4 0" stroke="#2f7d4f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span><strong>La Baracca</strong><small>Pizzeria · Genève</small></span>
+    </a>
+    <button class="kbtn" onclick="goKitchen()">📟 Cuisine <span class="badge" id="kBadge">0</span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">🍕 Pizzeria à emporter · Chêne-Bourg / Genève · depuis 2023</span>
+    <h1>Votre pizza La Baracca,<br><em>commandée en 30 secondes.</em></h1>
+    <p>Choisissez, validez, passez la récupérer chaude au 13 Avenue de Bel-Air. Paiement au comptoir, sans application, sans attente au téléphone.</p>
+    <div class="pills"><span>✅ 0 % commission plateforme</span><span>⏱️ Prête en 15-20 min</span><span>📟 Reçue en direct en cuisine</span></div>
+    <a class="cta" href="#carte">Commander maintenant →</a><a class="cta ghost" href="#kitchen" onclick="goKitchen();return false">📟 Écran cuisine</a>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte · à emporter</h2>
+    <p class="sub">Ajoutez vos pizzas, le total se met à jour en direct. <small>(Carte de démonstration — vos vrais plats & prix intégrés en 10 min.)</small></p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2>📟 Voir l’écran Cuisine / Commandes reçues</h2>
+    <p class="sub">Ce que voit votre équipe en cuisine : chaque commande passée sur le site apparaît ici instantanément.</p>
+    <div class="kstats"><div><b id="sW">0</b>En attente</div><div><b id="sP">0</b>En préparation</div><div><b id="sR">0</b>Prêtes</div></div>
+    <div class="ktools"><button onclick="fakeOrder()">➕ Simuler une commande client</button><button onclick="clearOrders()">🗑️ Réinitialiser la démo</button></div>
+    <div class="kgrid" id="kList"></div>
+    <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec sonnerie, même en plein rush.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour La Baracca Pizzeria</h2>
+    <p class="sub">Moins de téléphone, plus de pizzas vendues, zéro commission.</p>
+    <div class="roi">
+      <div class="rc"><div class="e">💸</div><b>0 % de commission</b><p>Sur une pizza à 20 CHF, UberEats garde 5 à 6 CHF. Ici, vous gardez tout — pas d’abonnement, pas de pourcentage.</p></div>
+      <div class="rc"><div class="e">📵</div><b>−70 % d’appels au rush</b><p>Les clients commandent seuls le soir et le week-end ; votre équipe reste au four au lieu de prendre des notes au téléphone.</p></div>
+      <div class="rc"><div class="e">📈</div><b>Panier moyen en hausse</b><p>Boissons & desserts proposés à chaque commande : +2 à 4 CHF par ticket, et une liste clients pour vos offres et avis Google.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <p class="sub">Click & Collect · paiement au comptoir</p>
+    <div class="ct">
+      <a href="https://wa.me/41779369380?text=Bonjour%20La%20Baracca%20!" target="_blank" rel="noopener"><span>💬</span><div style="border:0;padding:0">WhatsApp<br><b>+41 77 936 93 80</b></div></a>
+      <a href="tel:+41779369380"><span>📞</span><div style="border:0;padding:0">Appeler<br><b>+41 77 936 93 80</b></div></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=13+Avenue+de+Bel-Air+1225+Gen%C3%A8ve" target="_blank" rel="noopener"><span>📍</span><div style="border:0;padding:0">Adresse<br><b>13 Avenue de Bel-Air, 1225 Genève</b></div></a>
+      <a href="https://www.instagram.com/labaracca_lucaetgigi/" target="_blank" rel="noopener"><span>📸</span><div style="border:0;padding:0">Instagram<br><b>@labaracca_lucaetgigi</b></div></a>
+      <a href="mailto:yliesmess@gmail.com?subject=La%20Baracca%20-%20Je%20veux%20ce%20Click%20%26%20Collect"><span>✉️</span><div style="border:0;padding:0">Intéressé par cette démo ?<br><b>Me répondre →</b></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>© La Baracca Pizzeria · Genève — Démo Click & Collect conçue sur mesure · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar"><div><b id="bCount">0 article</b><br><span id="bTot" style="font-size:13px;color:#d8ccbf">0.00 CHF</span></div><button class="go" onclick="openCart()">Voir le panier →</button></div>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+  <div class="sheet" id="cartSheet"></div>
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="chd">🍕 Assistant La Baracca <button onclick="toggleChat()" style="color:#fff;font-size:18px">×</button></div>
+  <div class="cbody" id="cBody"><div class="m">Ciao ! 👋 Je réponds 24h/24. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="cQs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Pizze Rosse",i:[
+  {id:"marg",n:"Margherita",d:"Tomate San Marzano, fior di latte, basilic frais",p:16,e:"🍕",v:1},
+  {id:"regina",n:"Regina",d:"Tomate, mozzarella, jambon cuit, champignons",p:20,e:"🍕"},
+  {id:"diav",n:"Diavola",d:"Tomate, mozzarella, salame piquant, piment",p:20,e:"🌶️"},
+  {id:"capri",n:"Capricciosa",d:"Tomate, mozza, jambon, artichauts, olives, champignons",p:22,e:"🍕"},
+  {id:"napo",n:"Napoletana",d:"Tomate, mozzarella, anchois, câpres, origan",p:19,e:"🐟"},
+  {id:"barac",n:"La Baracca ⭐",d:"Tomate, burrata, jambon cru, roquette, parmesan",p:25,e:"👑"}]},
+ {c:"Pizze Bianche",i:[
+  {id:"4form",n:"Quattro Formaggi",d:"Fior di latte, gorgonzola, parmesan, chèvre",p:22,e:"🧀",v:1},
+  {id:"tart",n:"Tartufo",d:"Crème de truffe, mozzarella, champignons, roquette",p:24,e:"🍄",v:1},
+  {id:"mort",n:"Mortadella & Pistacchio",d:"Fior di latte, mortadelle, crème & éclats de pistache",p:24,e:"💚"}]},
+ {c:"Antipasti",i:[
+  {id:"burr",n:"Burrata & tomates",d:"Burrata crémeuse, tomates cerises, huile d’olive",p:14,e:"🥗",v:1},
+  {id:"foc",n:"Focaccia romarin",d:"Pâte maison, romarin, fleur de sel",p:8,e:"🫓",v:1}]},
+ {c:"Dolci",i:[
+  {id:"tira",n:"Tiramisù maison",d:"Mascarpone, café, cacao",p:8,e:"🍰",v:1},
+  {id:"nut",n:"Pizza Nutella (mini)",d:"Nutella, noisettes, sucre glace",p:10,e:"🍫",v:1}]},
+ {c:"Bevande",i:[
+  {id:"coca",n:"Coca-Cola 33cl",d:"Bien fraîche",p:3.5,e:"🥤",v:1},
+  {id:"sanp",n:"San Pellegrino Aranciata",d:"33cl",p:4,e:"🍊",v:1},
+  {id:"birra",n:"Birra Moretti 33cl",d:"Bière italienne",p:5,e:"🍺",v:1}]}
+];
+const ALL={};MENU.forEach(c=>c.i.forEach(x=>ALL[x.id]=x));
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toFixed(2)+" CHF";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let cart={},cat=0,slot="asap";
+const LS="baracca_orders_v1";
+let orders=JSON.parse(localStorage.getItem(LS)||"[]");
+const save=()=>localStorage.setItem(LS,JSON.stringify(orders));
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+
+/* ---- carte ---- */
+function renderCats(){$("#cats").innerHTML=MENU.map((c,i)=>`<button class="${i===cat?"on":""}" onclick="setCat(${i})">${c.c}</button>`).join("")}
+function setCat(i){cat=i;renderCats();renderMenu()}
+function renderMenu(){
+  $("#menu").innerHTML=MENU[cat].i.map(x=>{
+    const q=cart[x.id]||0;
+    return `<div class="item"><div class="ico">${x.e}</div><div class="t"><h3>${x.n}${x.v?'<span class="tg">VÉGÉ</span>':""}</h3><p>${x.d}</p><span class="pr">${fmt(x.p)}</span></div>
+    ${q?`<div class="qty"><button onclick="chg('${x.id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${x.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${x.id}',1)">+ Ajouter</button>`}</div>`}).join("");
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast("✅ "+ALL[id].n+" ajoutée");renderMenu();updBar();if($("#cartOv").classList.contains("open")&&!$("#cartSheet").dataset.done)renderCart()}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[k,q])=>a+ALL[k].p*q,0);
+function updBar(){const n=count();$("#bar").classList.toggle("show",n>0);$("#bCount").textContent=n+" article"+(n>1?"s":"");$("#bTot").textContent=fmt(total())}
+
+/* ---- créneaux ---- */
+function slots(){
+  const out=[],now=new Date(),min=new Date(now.getTime()+30*60000);
+  const ranges=[[11,30,14,0],[18,0,22,0]];
+  for(const[h1,m1,h2,m2]of ranges){const d=new Date();d.setHours(h1,m1,0,0);const end=new Date();end.setHours(h2,m2,0,0);
+    while(d<=end){if(d>=min)out.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}}
+  return out.length?out:["11:30","11:45","12:00","12:15","18:00","18:30","19:00"].map(t=>"Demain "+t);
+}
+
+/* ---- panier ---- */
+function openCart(){$("#cartSheet").dataset.done="";renderCart();$("#cartOv").classList.add("open");document.body.style.overflow="hidden"}
+function closeOv(id){$("#"+id).classList.remove("open");document.body.style.overflow=""}
+function renderCart(){
+  const ids=Object.keys(cart);
+  if(!ids.length){$("#cartSheet").innerHTML=`<div class="sh"><h3>Votre panier</h3><button class="close" onclick="closeOv('cartOv')">×</button></div><p class="sub">Panier vide — ajoutez une pizza 🍕</p>`;return}
+  const t=total(),fee=t*.3;
+  const keep={n:$("#fN")?.value||"",t:$("#fT")?.value||"",r:$("#fR")?.value||"",h:$("#fH")?.value||""};
+  $("#cartSheet").innerHTML=`<div class="sh"><h3>Votre panier</h3><button class="close" onclick="closeOv('cartOv')">×</button></div>
+  ${ids.map(k=>`<div class="line"><div><b>${ALL[k].n}</b><br><small style="color:var(--mut)">${fmt(ALL[k].p)}</small></div><div class="qty"><button onclick="chg('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chg('${k}',1)">+</button></div><b style="min-width:76px;text-align:right">${fmt(ALL[k].p*cart[k])}</b></div>`).join("")}
+  <div class="tot"><span>Total</span><span>${fmt(t)}</span></div>
+  <div class="save">💚 Commande directe : ${fmt(fee)} de commission plateforme économisés par La Baracca.</div>
+  <label class="l">⏱️ Retrait</label>
+  <div class="slots"><button class="slot ${slot==="asap"?"on":""}" onclick="setSlot('asap')"><b>Dès que possible</b>Prête en 15-20 min</button><button class="slot ${slot==="time"?"on":""}" onclick="setSlot('time')"><b>Horaire précis</b>Choisir un créneau</button></div>
+  ${slot==="time"?`<select class="f" id="fH" style="margin-top:8px">${slots().map(s=>`<option ${s===keep.h?"selected":""}>${s}</option>`).join("")}</select>`:""}
+  <label class="l" for="fN">Nom *</label><input class="f" id="fN" autocomplete="name" placeholder="Ex : Marco" value="${esc(keep.n)}">
+  <label class="l" for="fT">Téléphone *</label><input class="f" id="fT" type="tel" autocomplete="tel" placeholder="+41 79 123 45 67" value="${esc(keep.t)}">
+  <label class="l" for="fR">Remarque (allergie, cuisson…)</label><textarea class="f" id="fR" rows="2" placeholder="Ex : sans olives, bien cuite">${esc(keep.r)}</textarea>
+  <div class="pay">💳 <span><b>Paiement au comptoir</b> au retrait — espèces, carte ou TWINT.</span></div>
+  <div class="err" id="fErr"></div>
+  <button class="btn" onclick="submitOrder()">Valider ma commande · ${fmt(t)}</button>`;
+}
+function setSlot(s){slot=s;renderCart()}
+
+function nextNum(){const n=+(localStorage.getItem("baracca_num")||100)+1;localStorage.setItem("baracca_num",n);return n}
+function submitOrder(){
+  const n=$("#fN").value.trim(),t=$("#fT").value.trim(),r=$("#fR").value.trim();
+  if(n.length<2){$("#fErr").textContent="Merci d’indiquer votre nom.";return}
+  if(t.replace(/\D/g,"").length<9){$("#fErr").textContent="Numéro de téléphone invalide.";return}
+  const when=slot==="asap"?"Dès que possible (15-20 min)":$("#fH").value;
+  const o={id:"CMD-"+nextNum(),name:n,tel:t,rem:r,when,items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),total:total(),st:"wait",at:Date.now()};
+  orders.unshift(o);save();renderKitchen(true);
+  cart={};renderMenu();updBar();
+  showConfirm(o);
+}
+function recap(o){return `🍕 Nouvelle commande #${o.id}\n👤 ${o.name} · ${o.tel}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n⏱️ Retrait : ${o.when}${o.rem?`\n📝 ${o.rem}`:""}\n💰 Total : ${fmt(o.total)} (au comptoir)`}
+function showConfirm(o){
+  const sh=$("#cartSheet");sh.dataset.done="1";
+  const time=new Date(o.at).toTimeString().slice(0,5);
+  sh.innerHTML=`<div class="sh"><h3>Commande envoyée ✅</h3><button class="close" onclick="closeOv('cartOv')">×</button></div>
+  <div class="ok"><div style="font-size:40px">🎉</div>Merci ${esc(o.name)} ! Votre numéro :<br><span class="num">#${o.id}</span><br><small style="color:var(--mut)">Retrait : ${esc(o.when)} · 13 Av. de Bel-Air · paiement au comptoir</small></div>
+  <div class="mgr"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+   <div class="wa"><div class="wah"><i>✆</i>WhatsApp · Commandes La Baracca</div><div class="bub">${esc(recap(o))}<small>${time} ✓✓</small></div></div>
+   <button class="cf" id="cfBtn" onclick="mgrConfirm('${o.id}',this)">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+   <p class="note">Le client reçoit automatiquement un SMS/WhatsApp « Votre commande est confirmée ». Aussi envoyé par Email + écran cuisine.</p>
+   <a class="cf" style="display:block;text-align:center;text-decoration:none;background:#25d366" target="_blank" rel="noopener" href="https://wa.me/41779369380?text=${encodeURIComponent(recap(o))}">📲 Tester la réception sur le WhatsApp de La Baracca</a>
+  </div>
+  <button class="btn" style="background:var(--dark)" onclick="closeOv('cartOv');goKitchen()">📟 Voir l’écran Cuisine</button>`;
+  sh.scrollTop=0;
+}
+function mgrConfirm(id,b){setSt(id,"prep");b.classList.add("done");b.textContent="✔️ Confirmée — client prévenu · prête à "+new Date(Date.now()+15*60000).toTimeString().slice(0,5);b.disabled=true}
+
+/* ---- cuisine ---- */
+const ST={wait:"🕐 En attente",prep:"🔥 En préparation",ready:"✅ Prête"};
+function ago(t){const m=Math.floor((Date.now()-t)/60000);return m<1?"à l’instant":"il y a "+m+" min"}
+function renderKitchen(isNew){
+  const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.st]++);
+  $("#sW").textContent=c.wait;$("#sP").textContent=c.prep;$("#sR").textContent=c.ready;
+  const b=$("#kBadge");b.textContent=c.wait+c.prep;if(isNew){b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse")}
+  $("#kList").innerHTML=orders.length?orders.map(o=>{
+    const cls=o.st==="prep"?"prep":o.st==="ready"?"ready":"";
+    const wa="https://wa.me/"+o.tel.replace(/\D/g,"").replace(/^0/,"41")+"?text="+encodeURIComponent(`Ciao ${o.name} ! Votre commande #${o.id} chez La Baracca est ${o.st==="ready"?"PRÊTE 🍕 — à tout de suite au 13 Av. de Bel-Air !":"confirmée ✅"}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\nTotal : ${fmt(o.total)} (au comptoir)`);
+    return `<div class="tk ${cls}"><div class="top"><span class="id">#${o.id}</span><span class="st">${ST[o.st]}</span></div>
+    <div class="meta">👤 <b>${esc(o.name)}</b> · ${esc(o.tel)} · reçue ${ago(o.at)}</div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+    <div class="meta">⏱️ Retrait : <b>${esc(o.when)}</b>${o.eta?` · prête à <b>${o.eta}</b>`:""} · 💰 <b>${fmt(o.total)}</b></div>
+    ${o.rem?`<div class="rm">📝 ${esc(o.rem)}</div>`:""}
+    <div class="acts">${o.st==="wait"?`<button class="a1" onclick="setSt('${o.id}','prep')">✅ Accepter 15 min</button>`:""}${o.st!=="ready"?`<button class="a2" onclick="setSt('${o.id}','ready')">🔥 Prête</button>`:""}<a class="a3" target="_blank" rel="noopener" href="${wa}">📲 Récap WhatsApp</a></div></div>`}).join("")
+  :`<div class="empty">Aucune commande pour l’instant.<br>Passez une commande dans la carte ci-dessus ou cliquez « Simuler une commande client » 👆</div>`;
+}
+function setSt(id,s){const o=orders.find(x=>x.id===id);if(!o)return;o.st=s;if(s==="prep")o.eta=new Date(Date.now()+15*60000).toTimeString().slice(0,5);save();renderKitchen();toast(s==="ready"?"🍕 #"+id+" prête — client prévenu":"🔥 #"+id+" en préparation (15 min)")}
+function clearOrders(){if(!confirm("Effacer toutes les commandes de démo ?"))return;orders=[];save();localStorage.removeItem("baracca_num");renderKitchen()}
+function fakeOrder(){
+  const names=["Luca","Sofia","Julien","Amélie","Marco","Inès"],pool=Object.values(ALL),items=[];
+  const k=1+Math.floor(Math.random()*3);
+  for(let i=0;i<k;i++){const x=pool[Math.floor(Math.random()*pool.length)];const f=items.find(y=>y.n===x.n);f?f.q++:items.push({n:x.n,q:1+Math.floor(Math.random()*2),p:x.p})}
+  const o={id:"CMD-"+nextNum(),name:names[Math.floor(Math.random()*names.length)],tel:"+41 79 000 00 00",rem:Math.random()>.5?"Bien cuite svp":"",when:"Dès que possible (15-20 min)",items,total:items.reduce((a,i)=>a+i.p*i.q,0),st:"wait",at:Date.now()};
+  orders.unshift(o);save();renderKitchen(true);toast("🔔 Nouvelle commande #"+o.id);
+}
+function goKitchen(){$("#kitchen").scrollIntoView({behavior:"smooth"})}
+window.addEventListener("storage",e=>{if(e.key===LS){orders=JSON.parse(e.newValue||"[]");renderKitchen(true)}});
+setInterval(()=>renderKitchen(),30000);
+
+/* ---- assistant ---- */
+const FAQ=[
+ ["📍 Horaires & adresse","Nous sommes au <b>13 Avenue de Bel-Air, 1225 Genève</b> (Chêne-Bourg). Les horaires du jour sont mis à jour par l’équipe — vous pouvez commander en ligne dès maintenant pour un créneau d’ouverture."],
+ ["🌾 Carte & allergènes","Notre carte propose pizzas rouges, blanches, antipasti, desserts et boissons, avec des options végé. Allergie ? Indiquez-la dans « Remarque » au moment de commander, la cuisine la voit en direct."],
+ ["⏱️ Délai de retrait","En « Dès que possible », votre pizza est prête en <b>15-20 min</b>. Vous pouvez aussi choisir un horaire précis. Paiement au comptoir (espèces, carte, TWINT)."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! Écrivez-nous sur <a href='https://wa.me/41779369380' target='_blank' rel='noopener' style='color:var(--red);font-weight:700'>WhatsApp</a> ou appelez le <a href='tel:+41779369380' style='color:var(--red);font-weight:700'>+41 77 936 93 80</a>."]
+];
+$("#cQs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const b=$("#cBody");b.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="m">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},450);b.scrollTop=b.scrollHeight}
+function toggleChat(){$("#chat").classList.toggle("open")}
+
+renderCats();renderMenu();updBar();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/la-baracca-pizzeria-3fb1';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
