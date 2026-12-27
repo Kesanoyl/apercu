@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach Sportif à Distance — Nice | Réservez votre séance en ligne 24h/24</title>
+<meta name="description" content="Coach Sportif à Distance, Nice : coaching en visio et suivi personnalisé. Réservez votre séance en ligne 24h/24.">
+<style>
+:root{--bg:#0d1117;--card:#161b24;--card2:#1d2430;--line:#2a3342;--txt:#eef2f7;--mut:#9aa6b8;--acc:#c6f432;--acc2:#18c3a4;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#1b2a10,#10302a);border-bottom:1px solid #2f4a22;font-size:13.5px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--acc)}
+#promo .mb{color:#d6e4c6}
+#promo .go{background:var(--acc);color:#111;border:0;border-radius:99px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#promo .rep{color:var(--mut);font-size:12.5px}
+#promo .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:16px;letter-spacing:.2px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:11.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:.15s}
+.btn-acc{background:var(--acc);color:#111}.btn-acc:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn-wa{background:var(--wa);color:#06200f}
+.btn-sm{padding:8px 13px;font-size:13.5px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;padding:44px 18px 36px}
+.tag{display:inline-block;background:rgba(198,244,50,.12);color:var(--acc);border:1px solid rgba(198,244,50,.3);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600}
+h1{font-size:clamp(30px,7vw,50px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);font-size:17px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:#cfd8e3}
+.pills span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 11px}
+.hero-img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#1d2a12,#103a33);position:relative;border:1px solid var(--line)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .badge{position:absolute;left:14px;bottom:14px;background:rgba(13,17,23,.85);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13px}
+.hero-img .badge b{color:var(--acc)}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding:70px 18px 56px}}
+section{padding:46px 0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.3px;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:24px}
+/* booking */
+#rdv{background:linear-gradient(180deg,var(--bg),#0f1520)}
+.bk-grid{display:grid;gap:20px}
+@media(min-width:900px){.bk-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps div{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps div.on{background:var(--acc)}
+.stp-t{font-size:13px;color:var(--mut);margin-bottom:4px}
+.stp h3{font-size:19px;margin-bottom:12px}
+.svc{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;color:var(--txt);cursor:pointer;font:inherit}
+.opt:hover{border-color:#3d4a5f}
+.opt.sel{border-color:var(--acc);background:rgba(198,244,50,.07)}
+.opt b{display:block;font-size:15px}.opt small{color:var(--mut);font-size:12.5px}
+.opt .pr{font-weight:800;color:var(--acc);white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 62px;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;color:var(--txt);cursor:pointer;font:inherit}
+.day small{display:block;color:var(--mut);font-size:11.5px;text-transform:capitalize}
+.day b{font-size:19px}
+.day.sel{border-color:var(--acc);background:rgba(198,244,50,.09)}
+.day.we small{color:var(--acc2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.slot{background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);cursor:pointer;font:inherit;font-weight:600}
+.slot.sel{background:var(--acc);color:#111;border-color:var(--acc)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:12px;color:var(--txt);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:6px;border:1px dashed var(--line)}
+.recap b{color:var(--acc)}
+.ok-box{text-align:center;padding:10px 0}
+.ok-box .ic{width:62px;height:62px;border-radius:50%;background:rgba(198,244,50,.14);display:grid;place-items:center;margin:0 auto 12px;font-size:30px}
+.hidden{display:none!important}
+/* gérant */
+.mgr h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.live{width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.7);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+.mgr .sub2{color:var(--mut);font-size:13px;margin-bottom:14px}
+.phone{background:#0b141a;border:1px solid #233138;border-radius:18px;padding:12px}
+.wa-h{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #1f2c33;margin-bottom:10px;font-size:13.5px}
+.wa-h .av{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#062;font-weight:800}
+.bub{background:#1f2c33;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line;animation:in .35s ease}
+.bub.r{background:#005c4b;border-radius:12px 0 12px 12px;margin-left:24px}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#8fa3ad;margin-top:4px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.empty{color:var(--mut);font-size:13.5px;text-align:center;padding:26px 10px;border:1px dashed #2a3a42;border-radius:12px}
+.confirmed{background:rgba(37,211,102,.14);border:1px solid var(--wa);color:#9ff0bf;border-radius:11px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+/* features & roi */
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .n{font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
+.card h4{font-size:16.5px;margin:6px 0}
+.card p{color:var(--mut);font-size:14.5px}
+.ph{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#1d2a12,#103a33);margin-bottom:12px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.ct-l{list-style:none;display:grid;gap:12px;font-size:15px}
+.ct-l li{display:flex;gap:10px;align-items:flex-start}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* assistant */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--acc);color:#111;border:0;border-radius:99px;padding:13px 18px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;font-size:14.5px}
+#bot{position:fixed;right:16px;bottom:78px;z-index:50;width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden}
+#bot .bh{background:var(--card2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh button{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+#bot .bb{padding:12px;max-height:46vh;overflow-y:auto;font-size:14px}
+#bot .q{display:grid;gap:7px;padding:0 12px 12px}
+#bot .q button{text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;font-size:13.5px}
+#bot .q button:hover{border-color:var(--acc)}
+.m{background:var(--card2);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.m.u{background:rgba(198,244,50,.14);margin-left:30px;text-align:right}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Coach Sportif à Distance</b> —</span>
+    <span class="mb">✅ Prise de RDV 24h/24 même hors ouverture • 📵 Moins d’appels manqués et de lapins • 📋 Fiche complète reçue en 1 clic côté gérant</span>
+    <button class="go" onclick="goRdv()">Tester la prise de RDV ↓</button>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Coach%20Sportif%20à%20Distance">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Coach Sportif à Distance">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6f432"/><stop offset="1" stop-color="#18c3a4"/></linearGradient></defs>
+        <rect width="48" height="48" rx="13" fill="#161b24" stroke="url(#g)" stroke-width="2"/>
+        <rect x="9" y="20" width="4" height="8" rx="1.5" fill="url(#g)"/><rect x="35" y="20" width="4" height="8" rx="1.5" fill="url(#g)"/>
+        <rect x="13" y="22.5" width="22" height="3" rx="1.5" fill="url(#g)"/>
+        <path d="M17 35 a10 10 0 0 1 14 0" fill="none" stroke="#c6f432" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path d="M14 38.5 a14 14 0 0 1 20 0" fill="none" stroke="#18c3a4" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        <text x="24" y="16" text-anchor="middle" font-family="system-ui,Arial" font-weight="800" font-size="10" fill="#eef2f7">CSD</text>
+      </svg>
+      <span><strong>Coach Sportif à Distance</strong><small>Coaching personnalisé • Nice</small></span>
+    </a>
+    <button class="btn btn-acc btn-sm" onclick="goRdv()">Réserver</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="tag">🏋️ Coaching en visio & suivi personnalisé — Nice</span>
+      <h1>Votre coach sportif,<br><em>où que vous soyez.</em></h1>
+      <p class="lead">Séances en visio, programmes sur mesure et suivi régulier pour progresser durablement. Réservez votre créneau en 30 secondes, même à 23h ou le dimanche.</p>
+      <div class="cta">
+        <button class="btn btn-acc" onclick="goRdv()">📅 Réserver ma séance</button>
+        <a class="btn btn-wa" href="https://wa.me/33629978954?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20le%20coaching%20%C3%A0%20distance." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="pills"><span>⏱️ Réservation 24h/24</span><span>🔔 Rappel auto la veille</span><span>📍 Avenue Jean Lorrain, Nice</span></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1100&q=75" alt="Séance de coaching sportif" onerror="this.remove()">
+      <div class="badge">🟢 <b>Prochain créneau dispo :</b> <span id="nextSlot">demain 7h00</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2>Réservez votre séance en ligne</h2>
+    <p class="sub">Testez comme un client : choisissez une prestation, un jour, un créneau → regardez à droite ce que le coach reçoit instantanément.</p>
+    <div class="bk-grid">
+      <div class="panel">
+        <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+
+        <div class="stp" data-s="1">
+          <div class="stp-t">Étape 1/4</div><h3>Quelle séance vous intéresse ?</h3>
+          <div class="svc" id="svc"></div>
+          <p class="hint">Prestations & tarifs d’exemple — remplacés par les vôtres en 5 minutes.</p>
+        </div>
+
+        <div class="stp hidden" data-s="2">
+          <div class="stp-t">Étape 2/4</div><h3>Choisissez le jour</h3>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <p class="hint">Les créneaux barrés sont déjà réservés — zéro double réservation.</p>
+        </div>
+
+        <div class="stp hidden" data-s="3">
+          <div class="stp-t">Étape 3/4</div><h3>Vos coordonnées</h3>
+          <div class="recap" id="recap"></div>
+          <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Julie Martin">
+          <label for="ft">Téléphone mobile * (pour le rappel)</label><input id="ft" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+          <label for="fo">Votre objectif</label>
+          <select id="fo"><option>Perte de poids</option><option>Remise en forme</option><option>Prise de muscle</option><option>Préparation sportive</option><option>Mal de dos / mobilité</option></select>
+          <label for="fm">Message (blessure, niveau, matériel…)</label><textarea id="fm" rows="2" placeholder="Facultatif"></textarea>
+        </div>
+
+        <div class="stp hidden" data-s="4">
+          <div class="ok-box">
+            <div class="ic">✅</div>
+            <h3>C’est réservé !</h3>
+            <p class="sub" style="margin:6px 0 12px" id="okTxt"></p>
+            <div class="recap" style="text-align:left">🔔 Vous recevrez un rappel WhatsApp/SMS la veille avec le lien visio.<br>↩️ Empêchement ? Un lien permet d’annuler ou décaler en 1 clic.</div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="resetBk()">Faire une autre réservation</button>
+          </div>
+        </div>
+
+        <div class="nav" id="nav">
+          <button class="btn btn-ghost" id="prev" onclick="step(-1)" style="visibility:hidden">← Retour</button>
+          <button class="btn btn-acc" id="next" onclick="step(1)" disabled>Continuer →</button>
+        </div>
+      </div>
+
+      <div class="panel mgr" id="mgr">
+        <h3><span class="live"></span> Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="sub2">Notification WhatsApp sur votre mobile, fiche client complète, rappel automatique J-1.</p>
+        <div class="phone">
+          <div class="wa-h"><div class="av">CSD</div><div><b>Réservations — Coach Sportif à Distance</b><br><small style="color:#8fa3ad">Assistant automatique</small></div></div>
+          <div id="feed"><div class="empty">⏳ En attente d’une réservation…<br>Complétez le module à gauche pour voir la notification arriver ici.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Le coaching qui s’adapte à votre vie</h2>
+    <p class="sub">Depuis votre salon, au parc ou en déplacement : un vrai suivi, sans contrainte de trajet.</p>
+    <div class="cards">
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=70" alt="Entraînement à domicile" loading="lazy" onerror="this.remove()"></div><h4>Séances en visio</h4><p>Le coach vous corrige en direct, exercice par exercice, avec le matériel que vous avez.</p></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=70" alt="Programme d'entraînement" loading="lazy" onerror="this.remove()"></div><h4>Programme sur mesure</h4><p>Un plan construit selon votre objectif, votre niveau et votre emploi du temps.</p></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1434682881908-b43d0467b798?auto=format&fit=crop&w=700&q=70" alt="Suivi des progrès" loading="lazy" onerror="this.remove()"></div><h4>Suivi & motivation</h4><p>Bilans réguliers, ajustements et échanges WhatsApp pour ne rien lâcher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0f1520">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Coach Sportif à Distance</h2>
+    <p class="sub">Pendant que vous coachez, le site travaille pour vous.</p>
+    <div class="cards">
+      <div class="card"><div class="n">≈ 4 h</div><h4>gagnées chaque semaine</h4><p>Fini les allers-retours par messages pour caler un créneau : le client réserve seul, vous recevez la fiche complète.</p></div>
+      <div class="card"><div class="n">+ 30 %</div><h4>de clients captés le soir & week-end</h4><p>Beaucoup de demandes arrivent après 20h. Plus d’appels manqués : chaque visiteur peut réserver immédiatement.</p></div>
+      <div class="card"><div class="n">0 €</div><h4>d’abonnement, 0 commission</h4><p>Pas de plateforme qui prélève un % sur vos séances. Rappels J-1 automatiques = beaucoup moins de lapins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="sub">Une question avant de réserver ? Écrivez directement au coach.</p>
+      <ul class="ct-l">
+        <li>📍 <span>Avenue Jean Lorrain<br>06300 Nice</span></li>
+        <li>📱 <a href="tel:+33629978954">+33 6 29 97 89 54</a></li>
+        <li>🌐 <a href="https://www.coach-sportif-a-distance.fr/" target="_blank" rel="noopener">coach-sportif-a-distance.fr</a></li>
+      </ul>
+    </div>
+    <div class="panel" style="display:grid;gap:10px;align-content:center">
+      <a class="btn btn-wa" href="https://wa.me/33629978954?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20s%C3%A9ance%20de%20coaching." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+33629978954">📞 Appeler le coach</a>
+      <button class="btn btn-acc" onclick="goRdv()">📅 Réserver en ligne 24h/24</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Coach Sportif à Distance — Nice • Démo de refonte personnalisée • <a href="mailto:yliesmess@gmail.com">Me répondre →</a></footer>
+
+<button id="fab" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" class="hidden" role="dialog" aria-label="Assistant 24/7">
+  <div class="bh"><span>💬 Assistant 24/7</span><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="m">Bonjour 👋 Je réponds à vos questions sur le coaching, même la nuit. Que souhaitez-vous savoir ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💶 Tarifs et durée des séances ?</button>
+    <button onclick="ask(1)">📍 Horaires et adresse ?</button>
+    <button onclick="ask(2)">📅 Prendre rendez-vous</button>
+    <button onclick="ask(3)">📱 Contacter le coach</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Séance découverte en visio",d:30,p:"Offerte",i:"🎁"},
+ {n:"Coaching individuel en visio",d:60,p:"45 €",i:"💪"},
+ {n:"Bilan forme + programme sur mesure",d:45,p:"60 €",i:"📋"},
+ {n:"Suivi mensuel (4 séances + WhatsApp)",d:60,p:"160 €",i:"🔥"}];
+const S={s:1,svc:null,day:null,slot:null};
+const $=q=>document.querySelector(q);
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+function goRdv(){document.getElementById('rdv').scrollIntoView({behavior:'smooth'})}
+
+// étape 1
+$('#svc').innerHTML=SVC.map((s,i)=>`<button class="opt" data-i="${i}"><span><b>${s.i} ${s.n}</b><small>⏱️ ${s.d} min</small></span><span class="pr">${s.p}</span></button>`).join('');
+$('#svc').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.svc=SVC[b.dataset.i];upd();setTimeout(()=>step(1),220)};
+
+// étape 2
+const days=[];for(let i=1;i<=14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);days.push(d)}
+$('#days').innerHTML=days.map((d,i)=>`<button class="day ${[0,6].includes(d.getDay())?'we':''}" data-i="${i}"><small>${d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</small></button>`).join('');
+const HOURS=["07:00","08:00","09:00","12:15","13:00","17:30","18:30","19:30","20:30"];
+function seed(n){let x=Math.sin(n)*10000;return x-Math.floor(x)}
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.day=days[b.dataset.i];S.slot=null;
+ const k=S.day.getDate()*31+S.day.getMonth();
+ $('#slots').innerHTML=HOURS.map((h,j)=>`<button class="slot" ${seed(k+j*7)<.3?'disabled':''}>${h}</button>`).join('');upd()};
+$('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.slot=b.textContent;upd()};
+$('#nextSlot').textContent='demain '+HOURS[0].replace(':','h');
+
+// étape 3
+['#fn','#ft'].forEach(q=>$(q).addEventListener('input',upd));
+function valid(){
+ if(S.s===1)return!!S.svc;
+ if(S.s===2)return!!(S.day&&S.slot);
+ if(S.s===3)return $('#fn').value.trim().length>1&&$('#ft').value.replace(/\D/g,'').length>=9;
+ return true}
+function upd(){
+ $('#next').disabled=!valid();
+ $('#next').textContent=S.s===3?'✅ Confirmer la réservation':'Continuer →';
+ $('#prev').style.visibility=S.s>1&&S.s<4?'visible':'hidden';
+ $('#nav').classList.toggle('hidden',S.s===4);
+ document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<S.s));
+ if(S.s===3)$('#recap').innerHTML=`${S.svc.i} <b>${S.svc.n}</b> (${S.svc.d} min — ${S.svc.p})<br>📅 ${fmtD(S.day)} à <b>${S.slot}</b>`}
+function step(n){
+ if(n>0&&!valid())return;
+ S.s+=n;
+ if(S.s===4)done();
+ document.querySelectorAll('.stp').forEach(x=>x.classList.toggle('hidden',+x.dataset.s!==S.s));
+ upd();
+ if(S.s>1)document.querySelector('#rdv .panel').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// gérant
+function now(){return new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function done(){
+ const n=esc($('#fn').value.trim()),t=esc($('#ft').value.trim()),o=esc($('#fo').value),m=esc($('#fm').value.trim());
+ const j1=new Date(S.day);j1.setDate(j1.getDate()-1);
+ $('#okTxt').innerHTML=`Merci ${n.split(' ')[0]} ! <b>${S.svc.n}</b><br>${fmtD(S.day)} à ${S.slot}`;
+ const feed=$('#feed');feed.innerHTML='';
+ const add=(h,c='',dl=0)=>setTimeout(()=>{const d=document.createElement('div');d.className='bub '+c;d.innerHTML=h;feed.appendChild(d)},dl);
+ add(`🆕 <b>Nouvelle réservation</b>\n👤 ${n}\n📱 ${t}\n🏋️ ${S.svc.n} (${S.svc.d} min)\n💶 ${S.svc.p}\n📅 ${fmtD(S.day)} à ${S.slot}\n🎯 Objectif : ${o}${m?'\n💬 « '+m+' »':''}<span class="tm">${now()} ✓✓</span>`,'',300);
+ add(`🔔 <b>Rappel anti-lapin programmé</b>\nEnvoi auto au client le ${fmtD(j1)} à 18h00 :\n« Bonjour ${n.split(' ')[0]}, rappel de votre séance demain à ${S.slot} 💪 Lien visio ci-joint. Répondez 1 pour confirmer, 2 pour décaler. »<span class="tm">programmé ✓</span>`,'',1100);
+ add(`⭐ Après la séance : demande d’avis Google envoyée automatiquement.<span class="tm">auto</span>`,'',1800);
+ setTimeout(()=>{const w=document.createElement('div');w.id='cfw';w.innerHTML=`<button class="btn btn-wa" style="width:100%;margin-top:4px" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>`;feed.appendChild(w);
+  if(innerWidth<900)$('#mgr').scrollIntoView({behavior:'smooth',block:'start'})},2300)}
+function confirmRdv(){
+ $('#cfw').innerHTML=`<div class="confirmed">✔️ RDV confirmé — le client a reçu sa confirmation + lien visio</div>`;
+ const d=document.createElement('div');d.className='bub r';d.innerHTML=`Message envoyé au client :\n« C’est confirmé ✅ À ${S.day.toLocaleDateString('fr-FR',{weekday:'long'})} ${S.slot} ! — Coach Sportif à Distance »<span class="tm">${now()} ✓✓</span>`;$('#feed').appendChild(d)}
+function resetBk(){
+ Object.assign(S,{s:1,svc:null,day:null,slot:null});
+ document.querySelectorAll('.opt,.day').forEach(x=>x.classList.remove('sel'));$('#slots').innerHTML='';
+ ['#fn','#ft','#fm'].forEach(q=>$(q).value='');
+ document.querySelectorAll('.stp').forEach(x=>x.classList.toggle('hidden',x.dataset.s!=='1'));upd()}
+
+// assistant
+const A=[
+ ["Tarifs et durée des séances ?",()=>SVC.map(s=>`${s.i} ${s.n} — ${s.d} min — <b>${s.p}</b>`).join('<br>')+'<br><small>(tarifs d’exemple, à personnaliser)</small>'],
+ ["Horaires et adresse ?",()=>"📍 Avenue Jean Lorrain, 06300 Nice.<br>🕖 Séances en visio du lundi au samedi, tôt le matin, le midi et le soir.<br>📅 La réservation en ligne, elle, est ouverte <b>24h/24, 7j/7</b>."],
+ ["Prendre rendez-vous",()=>{setTimeout(()=>{toggleBot();goRdv()},900);return"Parfait ! Je vous emmène au module de réservation 👇 (30 secondes chrono)"}],
+ ["Contacter le coach",()=>`📱 <a href="tel:+33629978954">+33 6 29 97 89 54</a><br><a class="btn btn-wa btn-sm" style="margin-top:8px" href="https://wa.me/33629978954?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20le%20coaching." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>`]];
+function toggleBot(){$('#bot').classList.toggle('hidden')}
+function ask(i){const bb=$('#bb');bb.insertAdjacentHTML('beforeend',`<div class="m u">${A[i][0]}</div>`);
+ setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="m">${A[i][1]()}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+upd();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coach-sportif-a-distan-72e2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
