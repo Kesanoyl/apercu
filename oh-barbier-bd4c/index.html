@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôh Barbier — Barbier Paris 6e · Réservation en ligne 24h/24</title>
+<meta name="description" content="Ôh Barbier, rue Littré 75006 Paris. Réservez votre coupe ou taille de barbe en ligne, 24h/24.">
+<style>
+:root{--bg:#121110;--bg2:#1b1917;--card:#23201d;--gold:#c9a25b;--gold2:#e4c48a;--txt:#f3eee6;--mut:#a79f93;--ok:#3fbf7f;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2a2218,#3a2e1c);border-bottom:1px solid #5a4626;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold2)}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--gold);color:#1a140b;border:0;border-radius:20px;padding:4px 12px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none}
+#promo .rep{color:var(--gold2);font-size:12px}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(18,17,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2b2723}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand span{font-size:21px;letter-spacing:.5px}
+.brand small{display:block;font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-family:system-ui}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--gold);color:#1a140b;border:0;border-radius:40px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid #4a4239}
+.btn.wa{background:var(--wa);color:#05230f}
+.btn.sm{padding:8px 16px;font-size:13px}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 70% 30%,#3b2f1f,#121110 70%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:60px 18px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:30px;padding:4px 12px;font-size:12px;letter-spacing:1px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin-bottom:14px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#d9d1c4;max-width:520px;margin-bottom:22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{background:rgba(0,0,0,.45);border:1px solid #3a342d;border-radius:30px;padding:6px 12px;font-size:13px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+/* booking */
+#rdv{background:var(--bg2)}
+.grid{display:grid;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:1.25fr 1fr}}
+.box{background:var(--card);border:1px solid #332e28;border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:5px;background:#3a342d}
+.steps div.on{background:var(--gold)}
+.st h3{font-size:17px;margin-bottom:12px}
+.st h3 i{color:var(--gold);font-style:normal}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#1c1a17;border:1px solid #38322b;border-radius:12px;padding:13px 14px;color:var(--txt);margin-bottom:9px;cursor:pointer;font-size:15px}
+.svc small{display:block;color:var(--mut);font-size:12px}
+.svc b{color:var(--gold2);white-space:nowrap}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--gold);background:#3a2e1c}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 62px;scroll-snap-align:start;background:#1c1a17;border:1px solid #38322b;border-radius:12px;padding:8px 4px;text-align:center;color:var(--txt);cursor:pointer}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{font-size:20px}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{background:#1c1a17;border:1px solid #38322b;border-radius:10px;padding:10px 0;color:var(--txt);cursor:pointer;font-size:14px}
+.slot:disabled{text-decoration:line-through;opacity:.3;cursor:not-allowed}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;background:#1c1a17;border:1px solid #38322b;border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.recap{background:#1c1a17;border-radius:10px;padding:10px 12px;font-size:13px;color:#d9d1c4;margin-top:12px}
+.hide{display:none!important}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:58px;height:58px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 12px;font-size:28px;color:#fff}
+/* gérant */
+.mgr h3{font-size:16px;margin-bottom:4px}
+.mgr .lead{color:var(--mut);font-size:13px;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:18px;padding:12px;border:1px solid #2a3942}
+.wahead{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #22313a;margin-bottom:10px;font-size:13px}
+.wahead .av{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#05230f;font-weight:700}
+.bub{background:#1f2c34;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;margin-bottom:10px;color:#e9edef;white-space:pre-line}
+.bub.me{background:#005c4b;border-radius:12px 0 12px 12px;margin-left:24px}
+.bub time{display:block;text-align:right;font-size:10px;color:#8696a0;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:30px 10px}
+.okst{background:rgba(63,191,127,.15);border:1px solid var(--ok);color:#9be7bf;border-radius:10px;padding:10px;font-size:13px;margin-top:10px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.pulse{animation:p 1s ease 2}
+@keyframes p{50%{box-shadow:0 0 0 6px rgba(201,162,91,.35)}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal div{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3a2e1c,#1b1917)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* roi */
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid #332e28;border-radius:var(--r);padding:22px}
+.card .ic{font-size:28px}
+.card h3{margin:8px 0 6px;font-size:18px;color:var(--gold2)}
+.card p{color:#cfc7ba;font-size:14px}
+/* contact */
+#contact{background:var(--bg2)}
+.ct{display:grid;gap:14px}
+@media(min-width:760px){.ct{grid-template-columns:1fr 1fr}}
+.ct .box p{margin-bottom:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px 90px}
+/* chat */
+#chatbtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--gold);color:#1a140b;border:0;border-radius:40px;padding:13px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;font-size:14px}
+#chat{position:fixed;right:16px;bottom:76px;z-index:50;width:min(340px,calc(100vw - 32px));background:#1d1a17;border:1px solid #3a342d;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+#chat .hd{background:#2a2218;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .hd button{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+#chat .bd{padding:12px;max-height:46vh;overflow-y:auto;font-size:14px}
+#chat .m{background:#2b2622;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+#chat .m.u{background:#3a2e1c;margin-left:30px;text-align:right}
+#chat .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#chat .q button{background:#121110;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✂️ <b>Aperçu personnalisé conçu pour Ôh Barbier</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <a href="#rdv" class="pb">Tester la prise de RDV ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Ôh%20Barbier">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Ôh Barbier">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1b1917" stroke="#c9a25b" stroke-width="2"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a25b" stroke-width=".7" stroke-dasharray="2 3"/>
+        <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" fill="#e4c48a">ÔB</text>
+        <g stroke="#c9a25b" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <circle cx="24" cy="49" r="2.6"/><circle cx="40" cy="49" r="2.6"/>
+          <path d="M26 47.5 L38 42 M38 47.5 L26 42"/>
+        </g>
+        <path d="M32 9 l2 4 h-4z" fill="#c9a25b"/>
+      </svg>
+      <div><span class="serif">Ôh Barbier</span><small>Paris 6e</small></div>
+    </a>
+    <a href="#rdv" class="btn sm">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">BARBIER · RUE LITTRÉ · 75006 PARIS</span>
+    <h1 class="serif">Coupe nette,<br>barbe <em>sculptée.</em></h1>
+    <p>Votre barbier de quartier à deux pas de Montparnasse. Choisissez votre prestation et votre créneau en 30 secondes — même à minuit, même le dimanche.</p>
+    <div class="cta">
+      <a href="#rdv" class="btn">📅 Prendre RDV en ligne</a>
+      <a href="https://wa.me/33669201923?text=Bonjour%20%C3%94h%20Barbier%2C%20je%20souhaite%20un%20rendez-vous." class="btn wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="pills"><span>🕒 Réservation 24h/24</span><span>🔔 Rappel auto la veille</span><span>📍 Rue Littré, Paris 6e</span></div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2 class="serif">Réservez votre fauteuil</h2>
+    <p class="sub">4 étapes, zéro appel. Testez-le : à droite, voyez ce que le gérant reçoit en direct.</p>
+    <div class="grid">
+      <div class="box" id="booker">
+        <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+
+        <div class="st" data-s="1">
+          <h3><i>1.</i> Choisissez votre prestation</h3>
+          <div id="svcs"></div>
+          <p class="note">Tarifs et durées indicatifs pour la démo — ajustés à votre vraie grille.</p>
+        </div>
+
+        <div class="st hide" data-s="2">
+          <h3><i>2.</i> Choisissez le jour</h3>
+          <div class="days" id="days"></div>
+          <h3 style="margin-top:16px"><i>3.</i> Choisissez l’heure</h3>
+          <div class="slots" id="slots"><p class="note" style="grid-column:1/-1">Sélectionnez d’abord un jour.</p></div>
+          <div class="nav"><button class="btn ghost sm" onclick="go(1)">← Retour</button><button class="btn sm" id="n2" disabled onclick="go(3)">Continuer →</button></div>
+        </div>
+
+        <div class="st hide" data-s="3">
+          <h3><i>4.</i> Vos coordonnées</h3>
+          <form id="f">
+            <label for="nm">Prénom & nom</label><input id="nm" required placeholder="Ex : Thomas Martin" autocomplete="name">
+            <label for="tl">Téléphone mobile (pour le rappel)</label><input id="tl" required type="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9+ .]{10,}">
+            <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Ex : dégradé bas, barbe à garder longue…"></textarea>
+            <div class="recap" id="recap"></div>
+            <div class="nav"><button type="button" class="btn ghost sm" onclick="go(2)">← Retour</button><button class="btn" type="submit">Confirmer mon RDV ✓</button></div>
+          </form>
+        </div>
+
+        <div class="st hide" data-s="4">
+          <div class="done">
+            <div class="ck">✓</div>
+            <h3 class="serif" style="font-size:22px">C’est réservé !</h3>
+            <p id="doneTxt" style="color:#d9d1c4;margin:8px 0 14px"></p>
+            <p class="note">Le client reçoit un SMS/WhatsApp de confirmation, puis un rappel automatique la veille.</p>
+            <button class="btn ghost sm" style="margin-top:14px" onclick="resetB()">Faire un autre test</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box mgr" id="mgr">
+        <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="lead">Sur votre WhatsApp pro (+33 6 69 20 19 23), sans rien noter à la main.</p>
+        <div class="phone">
+          <div class="wahead"><div class="av">ÔB</div><div><b>Ôh Barbier · Réservations</b><br><span style="color:#8696a0;font-size:11px">Assistant automatique</span></div></div>
+          <div id="feed"><div class="empty">En attente d’une réservation…<br>👈 Faites un test à gauche</div></div>
+        </div>
+        <div id="mgrAct" class="hide">
+          <div class="nav"><button class="btn" id="cbtn" onclick="confirmMgr()">✅ Confirmer en 1 clic</button><a class="btn wa sm" id="waLink" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a></div>
+          <div id="okst" class="okst hide"></div>
+        </div>
+        <p class="note">+ Bonus inclus : après la séance, demande d’avis Google envoyée automatiquement au client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif">L’atelier</h2>
+    <p class="sub">Tondeuse, ciseaux, rasoir — le travail bien fait, rue Littré.</p>
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=70" alt="Taille de barbe" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=70" alt="Coupe homme" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=70" alt="Salon de barbier" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif">Ce que ça change concrètement pour Ôh Barbier</h2>
+    <p class="sub">Pas un gadget : du temps et des clients en plus, chaque semaine.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">⏱️</div><h3>Fini le téléphone en pleine coupe</h3><p>Les clients réservent seuls : plus besoin de lâcher la tondeuse pour décrocher. Environ 1 h de gagnée par semaine.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Les clients du soir & du week-end</h3><p>Une bonne partie des réservations se fait hors ouverture. Ce sont des créneaux remplis au lieu d’appels perdus — et le rappel J-1 réduit les lapins.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend un % sur chaque client. Le site et l’outil vous appartiennent, pour un tarif unique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="serif">Nous trouver</h2>
+    <p class="sub">Une question ? Écrivez-nous directement.</p>
+    <div class="ct">
+      <div class="box">
+        <p>📍 <b>Rue Littré, 75006 Paris</b></p>
+        <p>📞 <a href="tel:+33669201923">+33 6 69 20 19 23</a></p>
+        <div class="nav" style="justify-content:flex-start;flex-wrap:wrap">
+          <a class="btn wa sm" href="https://wa.me/33669201923?text=Bonjour%20%C3%94h%20Barbier%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn ghost sm" href="tel:+33669201923">Appeler</a>
+          <a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=%C3%94h+Barbier+Rue+Littr%C3%A9+75006+Paris" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <div class="box">
+        <p><b>Réservez sans attendre</b></p>
+        <p style="color:var(--mut);font-size:14px">Le module en ligne est ouvert 24h/24, 7j/7. Vous recevez la confirmation tout de suite et un rappel la veille.</p>
+        <a href="#rdv" class="btn sm" style="margin-top:8px">📅 Prendre RDV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Ôh Barbier · Rue Littré, 75006 Paris<br>Démo personnalisée — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<button id="chatbtn" onclick="tgl()">💬 Assistant 24/7</button>
+<div id="chat" class="hide">
+  <div class="hd">Assistant Ôh Barbier <button onclick="tgl()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="cb"><div class="m">Bonjour 👋 Je réponds 24h/24. Que voulez-vous savoir ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💈 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter le barbier</button>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:"Coupe homme",d:30,p:28},
+ {n:"Taille de barbe",d:20,p:18},
+ {n:"Coupe + barbe",d:50,p:42},
+ {n:"Rasage à l’ancienne (serviette chaude)",d:30,p:30},
+ {n:"Coupe enfant (-12 ans)",d:25,p:20}
+];
+const B={s:null,d:null,t:null};
+const $=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+$('svcs').innerHTML=S.map((s,i)=>`<button class="svc" onclick="pickS(${i},this)"><span>${s.n}<small>⏱ ${s.d} min</small></span><b>${s.p} €</b></button>`).join('');
+function go(n){document.querySelectorAll('.st').forEach(e=>e.classList.toggle('hide',+e.dataset.s!==n));document.querySelectorAll('.steps div').forEach((e,i)=>e.classList.toggle('on',i<n));if(n===3)recap();$('booker').scrollIntoView({behavior:'smooth',block:'start'})}
+function pickS(i,el){B.s=S[i];document.querySelectorAll('.svc').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');setTimeout(()=>go(2),180)}
+// jours
+(function(){const t=new Date();let h='';for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);const off=d.getDay()===1;h+=`<button class="day" ${off?'disabled title="Fermé (démo)"':''} data-i="${i}" onclick="pickD(${i},this)"><small>${i===0?'Auj.':d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}$('days').innerHTML=h})();
+function pickD(i,el){const d=new Date();d.setDate(d.getDate()+i);B.d=d;B.t=null;$('n2').disabled=true;document.querySelectorAll('.day').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
+ const now=new Date();let h='';for(let m=10*60;m<=19*60;m+=30){const hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');const past=i===0&&m<=now.getHours()*60+now.getMinutes()+30;const taken=((d.getDate()*7+m/30)%5)===0;h+=`<button class="slot" ${past||taken?'disabled':''} onclick="pickT('${hh}',this)">${hh}</button>`}$('slots').innerHTML=h}
+function pickT(t,el){B.t=t;document.querySelectorAll('.slot').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');$('n2').disabled=false}
+function recap(){$('recap').innerHTML=`✂️ <b>${B.s.n}</b> · ${B.s.d} min · ${B.s.p} €<br>📅 ${fmt(B.d)} à <b>${B.t}</b><br>📍 Ôh Barbier, rue Littré 75006 Paris`}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const nm=esc($('nm').value.trim()),tl=esc($('tl').value.trim()),nt=esc($('nt').value.trim());
+ const now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ const j1=new Date(B.d);j1.setDate(j1.getDate()-1);
+ $('doneTxt').innerHTML=`${nm.split(' ')[0]}, rendez-vous le <b>${fmt(B.d)} à ${B.t}</b> pour « ${B.s.n} ».`;
+ go(4);
+ $('feed').innerHTML=`<div class="bub">🔔 <b>NOUVEAU RDV</b>
+👤 ${nm}
+📞 ${tl}
+✂️ ${B.s.n} (${B.s.d} min · ${B.s.p} €)
+📅 ${fmt(B.d)} à ${B.t}${nt?'\n📝 '+nt:''}
+<time>${now}</time></div><div class="bub me">⏰ <b>Rappel auto programmé</b> — envoyé au client ${B.d.toDateString()===new Date().toDateString()?'2 h avant':'la veille ('+j1.toLocaleDateString('fr-FR',{weekday:'long'})+') à 18:00'} :
+« Bonjour ${nm.split(' ')[0]}, petit rappel de votre RDV chez Ôh Barbier ${B.t} 💈 Répondez 1 pour confirmer, 2 pour décaler. »
+<time>programmé ✓✓</time></div>`;
+ const msg=`Nouveau RDV Ôh Barbier\n${$('nm').value} - ${$('tl').value}\n${B.s.n} (${B.s.d} min, ${B.s.p} €)\n${fmt(B.d)} à ${B.t}`;
+ $('waLink').href='https://wa.me/33669201923?text='+encodeURIComponent(msg);
+ $('mgrAct').classList.remove('hide');$('okst').classList.add('hide');$('cbtn').disabled=false;$('cbtn').textContent='✅ Confirmer en 1 clic';
+ const m=$('mgr');m.classList.remove('pulse');void m.offsetWidth;m.classList.add('pulse');
+ if(innerWidth<900)setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),1400);
+});
+function confirmMgr(){$('cbtn').disabled=true;$('cbtn').textContent='✓ Confirmé';const o=$('okst');o.classList.remove('hide');o.innerHTML=`✅ <b>RDV confirmé</b> — le client vient de recevoir sa confirmation. Créneau bloqué dans votre agenda, rappel J-1 actif. Après la séance : demande d’avis Google automatique.`}
+function resetB(){Object.assign(B,{s:null,d:null,t:null});$('f').reset();document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));$('slots').innerHTML='<p class="note" style="grid-column:1/-1">Sélectionnez d’abord un jour.</p>';$('n2').disabled=true;go(1)}
+// chat
+function tgl(){$('chat').classList.toggle('hide')}
+const Q=["Tarifs & durées","Horaires & adresse","Prendre RDV","Contacter le barbier"];
+const A=[
+ ()=>S.map(s=>`• ${s.n} — ${s.d} min — <b>${s.p} €</b>`).join('<br>')+'<br><small style="color:#a79f93">Tarifs indicatifs (démo).</small>',
+ ()=>`📍 Rue Littré, 75006 Paris (près de Montparnasse).<br>🕒 Les créneaux disponibles sont visibles en direct dans le module de réservation. <a href="https://www.google.com/maps/search/?api=1&query=%C3%94h+Barbier+Rue+Littr%C3%A9+75006+Paris" target="_blank" rel="noopener" style="color:#e4c48a">Itinéraire →</a>`,
+ ()=>{setTimeout(()=>{tgl();location.hash='rdv'},900);return '📅 Je vous emmène au module : choisissez prestation, jour et heure — c’est fait en 30 secondes.'},
+ ()=>`📞 <a href="tel:+33669201923" style="color:#e4c48a">+33 6 69 20 19 23</a><br>💬 <a href="https://wa.me/33669201923?text=Bonjour%20%C3%94h%20Barbier%20!" target="_blank" rel="noopener" style="color:#25d366">Écrire sur WhatsApp →</a>`
+];
+function ask(i){const b=$('cb');b.insertAdjacentHTML('beforeend',`<div class="m u">${Q[i]}</div>`);setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="m">${A[i]()}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/oh-barbier-bd4c';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
