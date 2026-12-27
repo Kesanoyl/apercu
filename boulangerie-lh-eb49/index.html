@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie LH — Click &amp; Collect à Rezé</title>
+<meta name="description" content="Boulangerie LH, 58 Rue Ernest Sauvestre à Rezé : commandez pains, viennoiseries, pâtisseries et gâteaux en Click & Collect.">
+<meta name="theme-color" content="#2B1A10">
+<style>
+:root{--cream:#FBF6EE;--paper:#fff;--brown:#5B3A21;--deep:#2B1A10;--gold:#C8923C;--gold2:#E6B868;--muted:#8a7565;--line:#eadfce;--green:#1f9d55;--wa:#25D366;--r:16px;--sh:0 10px 30px rgba(43,26,16,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--deep);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--deep);color:#f3e6d3;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:10px;padding-bottom:10px;padding-right:44px}
+#promo b{color:var(--gold2)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.08);border-radius:20px;padding:2px 9px}
+#promo .go{background:var(--gold);color:var(--deep);font-weight:700;border-radius:20px;padding:4px 12px;text-decoration:none}
+#promo .rep{color:#d9c4a6;text-decoration:underline;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;color:#fff;font-size:20px;line-height:1}
+#promo .x:hover{background:rgba(255,255,255,.1)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:20px;display:block;line-height:1}
+.brand small{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav{display:flex;gap:6px;align-items:center}
+nav a.l{display:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px}
+nav a.l:hover{background:#f1e6d6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--deep);box-shadow:0 6px 18px rgba(200,146,60,.35)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-wa{background:var(--wa);color:#063;}
+.btn-ghost{border:1.5px solid var(--line);background:#fff}
+.btn-sm{padding:8px 12px;font-size:14px;border-radius:10px}
+/* hero */
+.hero{padding:34px 0 26px}
+.hero .wrap{display:grid;gap:26px}
+.tag{display:inline-block;background:#f1e3cc;color:var(--brown);font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;letter-spacing:.04em}
+.hero h1{font-size:clamp(32px,8vw,54px);line-height:1.05;margin:14px 0 12px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{color:#5d4a3c;font-size:17px;max-width:520px}
+.bens{display:grid;gap:10px;margin:20px 0 22px}
+.bens div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:15px}
+.bens i{font-style:normal;font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.photo{border-radius:24px;min-height:260px;background:linear-gradient(135deg,#d9a65b,#7a4a24);background-size:cover;background-position:center;box-shadow:var(--sh);position:relative;overflow:hidden}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,26,16,.55))}
+.photo .badge{position:absolute;z-index:2;left:14px;bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:var(--sh)}
+.photo .badge b{display:block;font-size:15px}
+/* sections */
+section{padding:34px 0}
+.sh{margin-bottom:18px}
+.sh h2{font-size:clamp(26px,6vw,36px);line-height:1.1}
+.sh p{color:var(--muted);margin-top:6px}
+/* carte */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:9px 15px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.shop{display:grid;gap:20px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.prod{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;transition:box-shadow .2s,border-color .2s}
+.prod.in{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,146,60,.15)}
+.emo{width:56px;height:56px;flex:none;border-radius:14px;background:linear-gradient(135deg,#fbe9cc,#f0cf98);display:grid;place-items:center;font-size:28px}
+.prod .info{flex:1;min-width:0}
+.prod h3{font-family:inherit;font-size:15px;font-weight:700}
+.prod p{font-size:13px;color:var(--muted);line-height:1.35}
+.prod .pr{font-weight:800;color:var(--brown);margin-top:2px;font-size:15px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:10px;background:#f4ead9;font-size:18px;font-weight:700}
+.qty button.add{background:var(--gold);color:var(--deep)}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+/* panier */
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);align-self:start}
+.cart h3{font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.cart .empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.lines{margin:10px 0;max-height:240px;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:8px 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.modes button{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:700;background:#fffaf3;text-align:center}
+.modes button.on{border-color:var(--gold);background:#fdf1dc}
+label{display:block;font-size:12px;font-weight:700;color:var(--brown);margin:8px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fffdf9;color:var(--deep)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:#b4311f;font-size:13px;margin-top:8px;min-height:18px}
+.cart .btn{width:100%;margin-top:6px}
+/* aperçu gérant */
+#preview{display:none;margin-top:22px;background:linear-gradient(180deg,#ecf8ef,#fff);border:2px solid #bfe7cb;border-radius:22px;padding:18px;animation:pop .4s ease}
+#preview.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#preview h3{font-size:20px}
+#preview .sub{font-size:13px;color:#3e6b4d;margin:4px 0 14px}
+.notif{background:#fff;border-radius:16px;box-shadow:var(--sh);overflow:hidden;max-width:460px}
+.notif .top{background:#075E54;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px}
+.notif .top .av{width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;color:var(--deep)}
+.notif .body{background:#e5ddd5;padding:14px}
+.bubble{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:14px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble small{display:block;text-align:right;color:#999;font-size:11px;margin-top:4px}
+.notif .acts{padding:12px;display:grid;gap:8px}
+.ok{display:none;background:#e7f7ed;color:#145c33;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.ok.show{display:block;animation:pop .3s}
+/* écran boutique */
+.kds{background:var(--deep);color:#f3e6d3;border-radius:24px;padding:18px}
+.kds .head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.kds h2{color:#fff;font-size:clamp(22px,5.5vw,30px)}
+.stats{display:flex;gap:6px;flex-wrap:wrap}
+.stats span{background:rgba(255,255,255,.08);border-radius:20px;padding:4px 10px;font-size:12px}
+.orders{display:grid;gap:12px}
+.ord{background:#3a2518;border:1px solid #57392a;border-radius:16px;padding:14px;animation:pop .35s}
+.ord.validee{border-color:var(--gold)}
+.ord.prete{border-color:var(--green);background:#1f2d22}
+.ord .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ord .t b{font-size:16px;color:#fff}
+.st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.st.attente{background:#f5c56b;color:#3a2518}
+.st.validee{background:#6bb7f5;color:#0c2a45}
+.st.prete{background:#4ade80;color:#0d3b1e}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord .meta{font-size:13px;color:#d9c4a6}
+.ord .b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ord .b button{flex:1;min-width:110px;padding:10px;border-radius:10px;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);color:#fff}
+.ord .b button.v{background:var(--gold);color:var(--deep)}
+.ord .b button.p{background:var(--green)}
+.ord .b button:disabled{opacity:.35;cursor:default}
+.kempty{text-align:center;padding:26px 10px;color:#bfa78a;border:1.5px dashed #57392a;border-radius:16px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.roi i{font-style:normal;font-size:28px}
+.roi h3{font-size:19px;margin:6px 0 4px}
+.roi p{font-size:14px;color:#5d4a3c}
+.roi strong{color:var(--gold)}
+/* contact */
+.contact{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:16px}
+.contact .it{display:flex;gap:12px;align-items:flex-start}
+.contact .it i{font-style:normal;font-size:22px;width:40px;height:40px;border-radius:12px;background:#f6ecdb;display:grid;place-items:center;flex:none}
+.contact .it small{display:block;color:var(--muted);font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px}
+/* barre panier mobile */
+#bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+#bar.show{transform:none}
+#bar b{color:var(--gold2)}
+@media(min-width:760px){
+ nav a.l{display:inline-block}
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .photo{min-height:420px}
+ .grid{grid-template-columns:1fr 1fr}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .orders{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+ .contact{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1000px){
+ .shop{grid-template-columns:1fr 360px}
+ .cart{position:sticky;top:80px}
+ #bar{display:none}
+ body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div id="promo" role="region" aria-label="Aperçu personnalisé">
+ <div class="wrap">
+  <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Boulangerie LH</b></span>
+  <span class="chips"><span>🥐 Click &amp; Collect sans attente</span><span>🎂 Gâteaux / plateaux à l’avance</span><span>📲 Commandes reçues instantanément</span></span>
+  <a class="go" href="#carte">Tester la carte ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Boulangerie%20LH%20-%20Aper%C3%A7u%20Click%20%26%20Collect">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Boulangerie LH">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6B868"/><stop offset="1" stop-color="#C8923C"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="#2B1A10"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <g transform="rotate(-28 32 20)"><ellipse cx="32" cy="20" rx="13" ry="5" fill="url(#lg)"/><path d="M24 18.5l3 3M29 17.5l3 3.2M34 17.3l3 3.2M39 17.8l2.5 2.8" stroke="#7a4a24" stroke-width="1.4" stroke-linecap="round"/></g>
+    <text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#FBF6EE" letter-spacing="1">LH</text>
+   </svg>
+   <span><strong>Boulangerie LH</strong><small>Rezé · Nantes</small></span>
+  </a>
+  <nav>
+   <a class="l" href="#carte">La carte</a>
+   <a class="l" href="#boutique">Écran boutique</a>
+   <a class="l" href="#contact">Contact</a>
+   <a class="btn btn-gold btn-sm" href="#carte">Commander</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">🥖 BOULANGERIE · PÂTISSERIE · REZÉ</span>
+   <h1>Votre pain chaud,<br><em>prêt à l’heure</em> où vous passez.</h1>
+   <p class="lead">Commandez en 30 secondes vos baguettes, viennoiseries, pâtisseries ou gâteaux d’anniversaire chez Boulangerie LH — on prépare, vous récupérez sans faire la queue.</p>
+   <div class="bens">
+    <div><i>🥐</i><span><b>Click &amp; Collect sans attente</b> — pains, viennoiseries &amp; pâtisseries réservés au créneau choisi.</span></div>
+    <div><i>🎂</i><span><b>Gâteaux &amp; plateaux à l’avance</b> — choisissez la date, c’est noté et préparé.</span></div>
+    <div><i>📲</i><span><b>Réception instantanée côté boutique</b> — chaque commande arrive sur WhatsApp et l’écran du comptoir.</span></div>
+   </div>
+   <div class="cta">
+    <a class="btn btn-gold" href="#carte">🛒 Commander en Click &amp; Collect</a>
+    <a class="btn btn-ghost" href="#boutique">📟 Voir l’écran boutique</a>
+   </div>
+  </div>
+  <div class="photo" id="heroPhoto">
+   <div class="badge"><b>📍 58 Rue Ernest Sauvestre</b>44400 Rezé</div>
+  </div>
+ </div>
+</section>
+
+<section id="carte">
+ <div class="wrap">
+  <div class="sh"><h2>La carte Click &amp; Collect</h2><p>Ajoutez vos produits, choisissez votre créneau de retrait ou la date de votre gâteau.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="shop">
+   <div>
+    <div class="grid" id="grid"></div>
+    <p class="note">ℹ️ Produits et prix indicatifs pour la démo — remplacés par votre vraie carte et vos tarifs à la mise en ligne.</p>
+   </div>
+   <aside class="cart" id="cart">
+    <h3>🧺 Mon panier <span id="cCount" style="font-size:14px;color:var(--muted)">0 article</span></h3>
+    <div class="lines" id="lines"></div>
+    <div class="total"><span>Total</span><span id="cTotal">0,00 €</span></div>
+    <div class="modes">
+     <button type="button" id="mCC" class="on" onclick="setMode('cc')">🥖 Retrait<br><small>aujourd’hui / demain</small></button>
+     <button type="button" id="mCake" onclick="setMode('cake')">🎂 Gâteau<br><small>pour une date</small></button>
+    </div>
+    <form id="form" novalidate>
+     <div id="ccFields" class="row2">
+      <div><label for="day">Jour</label><select id="day"></select></div>
+      <div><label for="slot">Créneau</label><select id="slot"></select></div>
+     </div>
+     <div id="cakeFields" style="display:none">
+      <div class="row2">
+       <div><label for="cDate">Date de retrait</label><input type="date" id="cDate"></div>
+       <div><label for="cHour">Heure</label><select id="cHour"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
+      </div>
+      <label for="msg">Inscription sur le gâteau (option)</label>
+      <input id="msg" maxlength="40" placeholder="Joyeux anniversaire Léa">
+     </div>
+     <div class="row2">
+      <div><label for="name">Prénom</label><input id="name" autocomplete="given-name" placeholder="Camille"></div>
+      <div><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+     </div>
+     <label for="note2">Remarque (option)</label>
+     <input id="note2" placeholder="Baguette bien cuite, sans sésame…">
+     <div class="err" id="err"></div>
+     <button class="btn btn-gold" type="submit">Valider ma commande · <span id="btnTotal">0,00 €</span></button>
+     <p class="note" style="text-align:center">Paiement sur place au retrait · aucun compte à créer</p>
+    </form>
+   </aside>
+  </div>
+
+  <div id="preview" aria-live="polite">
+   <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+   <p class="sub">Dès qu’un client valide, Boulangerie LH reçoit ce message sur WhatsApp (+ copie sur l’écran du comptoir ci-dessous).</p>
+   <div class="notif">
+    <div class="top"><div class="av">LH</div><div><b>Commandes · Boulangerie LH</b><br><small style="opacity:.8">WhatsApp · maintenant</small></div></div>
+    <div class="body"><div class="bubble" id="bubble"></div></div>
+    <div class="acts">
+     <button class="btn btn-dark" id="confirmBtn" type="button">✅ Confirmer en 1 clic</button>
+     <div class="ok" id="okMsg">✅ Commande confirmée ! Le client reçoit automatiquement : « Votre commande chez Boulangerie LH est confirmée, à tout à l’heure 🥐 »</div>
+     <a class="btn btn-wa btn-sm" id="waLink" target="_blank" rel="noopener">💬 Tester l’envoi réel sur le WhatsApp de la boutique</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="boutique">
+ <div class="wrap">
+  <div class="kds">
+   <div class="head">
+    <div><h2>📟 Écran Boutique / Commandes reçues</h2><p style="font-size:13px;color:#bfa78a">À afficher sur la tablette ou le téléphone du comptoir · sauvegardé sur cet appareil</p></div>
+    <div class="stats" id="stats"></div>
+   </div>
+   <div class="orders" id="orders"></div>
+   <div style="text-align:right;margin-top:12px"><button class="btn btn-sm" style="color:#bfa78a;border:1px solid #57392a" onclick="clearDone()">🧹 Archiver les commandes prêtes</button></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh"><h2>Ce que ça change concrètement pour Boulangerie LH</h2></div>
+  <div class="roi">
+   <div><i>⏱️</i><h3>Moins de queue, plus de temps</h3><p>Les commandes arrivent déjà préparées et triées par créneau : <strong>fini les gâteaux notés sur un coin de papier</strong> et les appels pendant le rush du matin.</p></div>
+   <div><i>🌙</i><h3>Des clients captés le soir &amp; le week-end</h3><p>Vos clients commandent leur pain du lendemain ou leur fraisier du dimanche <strong>même boutique fermée</strong>, depuis leur canapé.</p></div>
+   <div><i>💶</i><h3>Zéro abonnement, zéro commission</h3><p>Votre propre site, sur Google, sans plateforme qui prend <strong>15 à 30 % sur chaque commande</strong>. Les commandes arrivent directement sur votre WhatsApp.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="sh"><h2>Nous trouver</h2></div>
+  <div class="contact">
+   <div class="it"><i>📍</i><div><small>Adresse</small><b>58 Rue Ernest Sauvestre<br>44400 Rezé</b><br><a href="https://www.openstreetmap.org/node/1678949696" target="_blank" rel="noopener" style="font-size:13px;color:var(--brown)">Voir sur la carte →</a></div></div>
+   <div class="it"><i>📞</i><div><small>Téléphone</small><a href="tel:+33662504224"><b>06 62 50 42 24</b></a></div></div>
+   <div class="it"><i>💬</i><div><small>WhatsApp</small><a class="btn btn-wa btn-sm" href="https://wa.me/33662504224?text=Bonjour%20Boulangerie%20LH%2C%20je%20souhaite%20passer%20une%20commande%20%F0%9F%A5%90" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ © 2026 Boulangerie LH · Rezé (44) — Aperçu de démonstration · <a href="mailto:yliesmess@gmail.com">Me répondre →</a>
+</footer>
+
+<button id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span>🧺 <span id="bCount">0</span> article(s) · <b id="bTotal">0,00 €</b></span><span>Valider →</span></button>
+
+<script>
+const WA='33662504224';
+const CATS=[['pains','🥖 Pains'],['vien','🥐 Viennoiseries'],['pat','🍰 Pâtisseries'],['gat','🎂 Gâteaux sur commande']];
+const P=[
+ {id:1,c:'pains',e:'🥖',n:'Baguette tradition',d:'Croustillante, mie alvéolée',p:1.30},
+ {id:2,c:'pains',e:'🥖',n:'Baguette classique',d:'La baguette de tous les jours',p:1.10},
+ {id:3,c:'pains',e:'🍞',n:'Pain de campagne',d:'Farine de seigle, 500 g',p:3.20},
+ {id:4,c:'pains',e:'🌾',n:'Pain aux céréales',d:'Graines de lin, tournesol, sésame',p:3.60},
+ {id:5,c:'pains',e:'🍞',n:'Boule au levain',d:'Longue fermentation, 600 g',p:4.20},
+ {id:6,c:'vien',e:'🥐',n:'Croissant pur beurre',d:'Feuilletage maison',p:1.20},
+ {id:7,c:'vien',e:'🍫',n:'Pain au chocolat',d:'Deux barres de chocolat noir',p:1.30},
+ {id:8,c:'vien',e:'🌀',n:'Pain aux raisins',d:'Crème pâtissière & raisins',p:1.60},
+ {id:9,c:'vien',e:'🥯',n:'Brioche tressée',d:'Au beurre, à partager',p:5.50},
+ {id:10,c:'pat',e:'🍫',n:'Éclair au chocolat',d:'Crème onctueuse, glaçage brillant',p:3.20},
+ {id:11,c:'pat',e:'🍓',n:'Tartelette aux fraises',d:'Sablé breton, crème vanille',p:3.80},
+ {id:12,c:'pat',e:'🍮',n:'Flan pâtissier',d:'Vanille, la part',p:2.90},
+ {id:13,c:'pat',e:'🥨',n:'Paris-Brest',d:'Praliné noisette',p:4.20},
+ {id:14,c:'gat',e:'👑',n:'Galette des rois frangipane',d:'6 parts · avec fève & couronne',p:18,cake:1},
+ {id:15,c:'gat',e:'🍓',n:'Fraisier',d:'6 parts · fraises & mousseline',p:24,cake:1},
+ {id:16,c:'gat',e:'🎂',n:'Entremets 3 chocolats',d:'6 parts · idéal anniversaire',p:26,cake:1},
+ {id:17,c:'gat',e:'🥧',n:'Tarte aux fruits de saison',d:'8 parts',p:22,cake:1},
+ {id:18,c:'gat',e:'🧁',n:'Plateau 30 mignardises',d:'Assortiment sucré pour vos réceptions',p:39,cake:1}
+];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='pains',mode='cc',cart={},lastId=null;
+
+/* photo hero avec fallback dégradé */
+(()=>{const i=new Image();i.onload=()=>{$('heroPhoto').style.backgroundImage=`url(${i.src}),linear-gradient(135deg,#d9a65b,#7a4a24)`};i.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=75';})();
+
+function renderTabs(){$('tabs').innerHTML=CATS.map(([k,l])=>`<button class="${k===cat?'on':''}" onclick="setCat('${k}')">${l}</button>`).join('')}
+function setCat(k){cat=k;renderTabs();renderGrid();if(k==='gat')setMode('cake')}
+function renderGrid(){
+ $('grid').innerHTML=P.filter(x=>x.c===cat).map(x=>{const q=cart[x.id]||0;return `<div class="prod ${q?'in':''}"><div class="emo">${x.e}</div><div class="info"><h3>${x.n}</h3><p>${x.d}</p><div class="pr">${eur(x.p)}</div></div><div class="qty">${q?`<button aria-label="Retirer" onclick="chg(${x.id},-1)">−</button><span>${q}</span>`:''}<button class="add" aria-label="Ajouter" onclick="chg(${x.id},1)">+</button></div></div>`}).join('');
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];renderGrid();renderCart();if(d>0&&P.find(x=>x.id===id).cake&&mode!=='cake')setMode('cake')}
+function items(){return Object.entries(cart).map(([id,q])=>{const x=P.find(p=>p.id==id);return{n:x.n,q,p:x.p,cake:!!x.cake}})}
+function renderCart(){
+ const it=items(),n=it.reduce((a,b)=>a+b.q,0),t=it.reduce((a,b)=>a+b.q*b.p,0);
+ $('lines').innerHTML=it.length?it.map(i=>`<div class="line"><span>${i.q} × ${i.n}</span><b>${eur(i.q*i.p)}</b></div>`).join(''):'<div class="empty">Votre panier est vide.<br>Ajoutez une baguette ou un croissant 🥐</div>';
+ [$('cTotal'),$('btnTotal'),$('bTotal')].forEach(e=>e.textContent=eur(t));
+ $('cCount').textContent=n+(n>1?' articles':' article');$('bCount').textContent=n;
+ $('bar').classList.toggle('show',n>0);
+}
+function setMode(m){mode=m;$('mCC').classList.toggle('on',m==='cc');$('mCake').classList.toggle('on',m==='cake');$('ccFields').style.display=m==='cc'?'grid':'none';$('cakeFields').style.display=m==='cake'?'block':'none'}
+
+/* jours & créneaux */
+const SLOTS=['07:00','07:30','08:00','08:30','09:00','10:00','11:30','12:00','12:30','16:30','17:00','17:30','18:00','18:30','19:00'];
+const dayLbl=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function initDates(){
+ const now=new Date(),opts=[];
+ for(let i=0;i<3;i++){const d=new Date(now);d.setDate(d.getDate()+i);opts.push(`<option value="${i}">${i===0?'Aujourd’hui':i===1?'Demain':'Après-demain'} (${d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})})</option>`)}
+ $('day').innerHTML=opts.join('');
+ const min=new Date(now);min.setDate(min.getDate()+2);
+ const iso=min.toISOString().slice(0,10);$('cDate').min=iso;$('cDate').value=iso;
+ fillSlots();
+}
+function fillSlots(){
+ const today=$('day').value==='0',now=new Date(),cur=now.getHours()*60+now.getMinutes()+30;
+ let s=SLOTS.filter(h=>!today||(+h.slice(0,2)*60+ +h.slice(3))>=cur);
+ if(!s.length&&today){$('day').value='1';s=SLOTS}
+ $('slot').innerHTML=s.map(h=>`<option>${h}</option>`).join('');
+}
+$('day').addEventListener('change',fillSlots);
+
+/* stockage */
+const KEY='lh_orders_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const err=$('err');err.textContent='';
+ const it=items();if(!it.length){err.textContent='Ajoutez au moins un produit à votre panier.';return}
+ const name=$('name').value.trim(),tel=$('tel').value.trim();
+ if(name.length<2){err.textContent='Indiquez votre prénom.';$('name').focus();return}
+ if(tel.replace(/\D/g,'').length<10){err.textContent='Indiquez un numéro de téléphone valide.';$('tel').focus();return}
+ let when;
+ if(mode==='cake'){const v=$('cDate').value;if(!v||v<$('cDate').min){err.textContent='Les gâteaux se commandent au moins 48 h à l’avance.';return}
+  when='🎂 Retrait le '+dayLbl(new Date(v+'T12:00'))+' à '+$('cHour').value;}
+ else{if(it.some(i=>i.cake)){err.textContent='Les gâteaux sur commande nécessitent l’onglet « 🎂 Gâteau » (48 h à l’avance).';return}
+  const d=new Date();d.setDate(d.getDate()+ +$('day').value);when='🥖 Retrait '+dayLbl(d)+' à '+$('slot').value;}
+ const orders=load(),num=(orders.reduce((m,o)=>Math.max(m,o.num||0),100))+1;
+ const o={id:Date.now(),num,name,tel,items:it.map(({n,q,p})=>({n,q,p})),total:it.reduce((a,b)=>a+b.q*b.p,0),mode,when,msg:mode==='cake'?$('msg').value.trim():'',note:$('note2').value.trim(),status:'attente',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ orders.unshift(o);save(orders);lastId=o.id;renderOrders();showPreview(o);
+ cart={};renderGrid();renderCart();$('msg').value='';$('note2').value='';
+});
+
+function txt(o){return `🔔 Nouvelle commande #${o.num}\n👤 ${o.name} · ${o.tel}\n${o.when}\n\n${o.items.map(i=>`• ${i.q} × ${i.n}`).join('\n')}${o.msg?`\n✍️ Inscription : « ${o.msg} »`:''}${o.note?`\n📝 ${o.note}`:''}\n\n💶 Total : ${eur(o.total)} (paiement au retrait)`}
+function showPreview(o){
+ $('bubble').innerHTML=esc(txt(o))+`<small>${o.at} ✓✓</small>`;
+ $('okMsg').classList.remove('show');const b=$('confirmBtn');b.disabled=false;b.style.display='';b.textContent='✅ Confirmer en 1 clic';
+ $('waLink').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt(o))}`;
+ const p=$('preview');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
+ setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+$('confirmBtn').addEventListener('click',()=>{setStatus(lastId,'validee');$('confirmBtn').style.display='none';$('okMsg').classList.add('show')});
+
+function setStatus(id,s){const o=load(),x=o.find(v=>v.id===id);if(x){x.status=s;save(o);renderOrders()}}
+function delOrder(id){save(load().filter(v=>v.id!==id));renderOrders()}
+function clearDone(){save(load().filter(v=>v.status!=='prete'));renderOrders()}
+const LBL={attente:'⏳ En attente',validee:'✅ Validée',prete:'🎁 Prête'};
+function renderOrders(){
+ const o=load(),c=s=>o.filter(v=>v.status===s).length;
+ $('stats').innerHTML=`<span>⏳ ${c('attente')} en attente</span><span>✅ ${c('validee')} validée(s)</span><span>🎁 ${c('prete')} prête(s)</span>`;
+ $('orders').innerHTML=o.length?o.map(v=>`<div class="ord ${v.status}"><div class="t"><div><b>#${v.num} · ${esc(v.name)}</b><div class="meta">Reçue à ${v.at} · <a href="tel:${esc(v.tel.replace(/[^\d+]/g,''))}" style="color:#E6B868">${esc(v.tel)}</a></div></div><span class="st ${v.status}">${LBL[v.status]}</span></div>
+ <div class="meta" style="margin-top:6px;color:#fff">${esc(v.when)}</div>
+ <ul>${v.items.map(i=>`<li>• ${i.q} × ${esc(i.n)}</li>`).join('')}</ul>
+ ${v.msg?`<div class="meta">✍️ « ${esc(v.msg)} »</div>`:''}${v.note?`<div class="meta">📝 ${esc(v.note)}</div>`:''}
+ <div class="meta" style="margin-top:4px"><b style="color:#E6B868">${eur(v.total)}</b> · paiement au retrait</div>
+ <div class="b"><button class="v" ${v.status!=='attente'?'disabled':''} onclick="setStatus(${v.id},'validee')">✅ Valider</button><button class="p" ${v.status==='prete'?'disabled':''} onclick="setStatus(${v.id},'prete')">🎁 Prête</button><button aria-label="Supprimer" style="flex:0;min-width:44px" onclick="delOrder(${v.id})">🗑</button></div></div>`).join('')
+ :'<div class="kempty">Aucune commande pour l’instant.<br>👉 Passez une commande test dans la carte ci-dessus : elle apparaît ici instantanément.</div>';
+}
+window.addEventListener('storage',e=>{if(e.key===KEY)renderOrders()});
+
+renderTabs();renderGrid();renderCart();initDates();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boulangerie-lh-eb49';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
