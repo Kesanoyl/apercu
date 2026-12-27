@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andalouse Beauté Institut — Institut de beauté à Nîmes | Réservation en ligne 24h/24</title>
+<meta name="description" content="Andalouse Beauté Institut, 37 Avenue Jean Jaurès à Nîmes. Réservez votre soin en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#2b1d1a;--mut:#7a6660;--gold:#b8875a;--rose:#c9786a;--deep:#5a2e2a;--line:#eadfd5;--ok:#2e8b57;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;color:var(--deep);line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* banner */
+#topbar{background:var(--deep);color:#f7e9dc;font-size:13px;padding:10px 40px 10px 14px;position:relative}
+#topbar b{color:#f3c99c}
+#topbar .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center}
+#topbar .go{background:#f3c99c;color:var(--deep);padding:5px 12px;border-radius:20px;font-weight:600;text-decoration:none;white-space:nowrap}
+#topbar .rep{color:#f3c99c;font-size:12px;white-space:nowrap}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:#f7e9dc;font-size:20px;line-height:1;padding:2px 6px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(251,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--deep);display:block;line-height:1}
+.brand small{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:#fff;padding:12px 20px;border-radius:30px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--rose)}
+.btn.ghost{background:transparent;border:1.5px solid var(--deep);color:var(--deep)}
+.btn.wa{background:var(--wa)}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{display:grid;gap:26px;padding:34px 0 20px;align-items:center}
+.hero h1{font-size:40px}
+.hero p.lead{color:var(--mut);margin:12px 0 20px;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pills span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:13px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#e9c9b4,#c9786a);box-shadow:0 20px 50px -20px rgba(90,46,42,.45)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:40px 0}
+.kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sec-h{font-size:32px;margin:6px 0 8px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* booking */
+.book{display:grid;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px -18px rgba(90,46,42,.3)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.steps div.on{background:var(--gold)}
+.step{display:none}.step.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:24px;margin-bottom:4px}
+.note{font-size:12px;color:var(--mut);margin-bottom:12px}
+.svc{display:grid;gap:8px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fdfaf7;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.svc button.sel,.svc button:hover{border-color:var(--gold);background:#fbf0e6}
+.svc em{font-style:normal;font-size:12px;color:var(--mut);display:block}
+.svc b{color:var(--deep);white-space:nowrap}
+.cat{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days button{min-width:62px;background:#fdfaf7;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;color:var(--ink);text-align:center}
+.days button small{display:block;font-size:11px;color:var(--mut);text-transform:capitalize}
+.days button b{font-size:19px}
+.days button.sel{background:var(--deep);color:#fff;border-color:var(--deep)}.days button.sel small{color:#f3c99c}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slots button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 0;color:var(--ink);font-weight:500}
+.slots button.sel{background:var(--gold);border-color:var(--gold);color:#fff}
+.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fdfaf7}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#fbf0e6;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:6px}
+.err{color:#b33;font-size:13px;margin-top:6px;min-height:18px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 10px}
+/* gerant */
+.owner{background:#1f1716;color:#efe5dd;border-radius:20px;padding:20px;position:relative}
+.owner h3{color:#f3c99c;font-size:22px}
+.owner .tag{display:inline-block;font-size:11px;background:#3a2a27;padding:3px 9px;border-radius:10px;margin:6px 0 12px;color:#d9b89a}
+.ph{background:#0b141a;border-radius:16px;padding:12px;font-size:13.5px}
+.wa-h{display:flex;align-items:center;gap:8px;color:#e9edef;padding-bottom:8px;border-bottom:1px solid #22303a;margin-bottom:10px}
+.wa-h i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.bub{background:#005c4b;color:#e9edef;padding:10px 12px;border-radius:10px 10px 2px 10px;margin:0 0 8px auto;max-width:94%;white-space:pre-line}
+.bub.in{background:#202c33;border-radius:10px 10px 10px 2px;margin:0 auto 8px 0}
+.bub small{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:4px}
+.empty{color:#8c7d76;font-size:13.5px;text-align:center;padding:26px 10px;border:1px dashed #4a3a36;border-radius:14px}
+.okbtn{width:100%;margin-top:8px;background:var(--wa);color:#06281a;font-weight:700;padding:12px;border-radius:12px}
+.okbtn.is{background:#2b3a33;color:#9fe2b8}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:11.5px;text-align:center}
+.mini div{background:#2a201e;border-radius:10px;padding:8px 4px}.mini b{display:block;color:#f3c99c;font-size:16px}
+/* cards */
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .e{font-size:28px}.card h3{font-size:22px;margin:6px 0}.card p{color:var(--mut);font-size:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal div{border-radius:16px;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,#f0d9c8,#c9786a)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.contact{background:var(--deep);color:#f7e9dc;border-radius:22px;padding:26px}
+.contact h2{color:#fff;font-size:30px}
+.contact .l{display:grid;gap:10px;margin:16px 0}
+.contact .l a,.contact .l div{display:flex;gap:10px;align-items:center;text-decoration:none}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 90px}
+/* chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--deep);color:#fff;padding:13px 18px;border-radius:30px;font-weight:600;box-shadow:0 10px 25px -8px rgba(0,0,0,.4)}
+#chat{position:fixed;right:16px;bottom:76px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35);display:none;overflow:hidden}
+#chat.on{display:block;animation:fade .25s}
+#chat .h{background:var(--deep);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .h button{background:none;color:#fff;font-size:20px}
+#chat .b{padding:12px;max-height:300px;overflow-y:auto;font-size:13.5px}
+#chat .m{background:#f6ede6;padding:9px 11px;border-radius:12px;margin-bottom:8px}
+#chat .m.u{background:var(--gold);color:#fff;margin-left:30px}
+#chat .q{display:grid;gap:6px;padding:0 12px 12px}
+#chat .q button{background:#fdfaf7;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;font-size:13px}
+@media(min-width:820px){
+ .hero{grid-template-columns:1.05fr .95fr;padding:56px 0 30px}.hero h1{font-size:54px}
+ .book{grid-template-columns:1.1fr .9fr;align-items:start}.owner{position:sticky;top:80px}
+ .cards{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:repeat(3,1fr)}
+ .slots{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="row">
+    <span>✨ Aperçu personnalisé conçu pour <b>Andalouse Beauté Institut</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant</span>
+    <a class="go" href="#rdv">Tester la prise de RDV ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Andalouse%20Beauté%20Institut">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a877"/><stop offset="1" stop-color="#5a2e2a"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="none" stroke="url(#lg)" stroke-width="2"/>
+        <path d="M32 9c3 5 8 7 8 13s-4 9-8 9-8-3-8-9 5-8 8-13z" fill="url(#lg)" opacity=".9"/>
+        <path d="M20 22c-4 2-6 6-5 10 3-1 6-1 9 1M44 22c4 2 6 6 5 10-3-1-6-1-9 1" fill="none" stroke="#b8875a" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="32" y="52" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" font-weight="700" fill="#5a2e2a">AB</text>
+      </svg>
+      <span><strong>Andalouse Beauté</strong><small>Institut · Nîmes</small></span>
+    </a>
+    <a class="btn sm" href="#rdv">Réserver</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker">Institut de beauté · Nîmes</span>
+      <h1>Votre moment beauté, réservé en 30 secondes.</h1>
+      <p class="lead">Soins du visage, épilations, beauté du regard, mains &amp; pieds — au 37 Avenue Jean Jaurès à Nîmes. Choisissez votre soin et votre créneau, même à 23h ou le dimanche.</p>
+      <div class="pills"><span>🕐 Réservation 24h/24</span><span>📲 Confirmation WhatsApp</span><span>🔔 Rappel la veille</span></div>
+      <div class="cta">
+        <a class="btn" href="#rdv">Prendre rendez-vous</a>
+        <a class="btn ghost" href="https://wa.me/33641187559?text=Bonjour%20Andalouse%20Beaut%C3%A9%2C%20je%20souhaite%20un%20renseignement." target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1100&q=80&auto=format&fit=crop" alt="Soin du visage en institut" onerror="this.remove()"></div>
+  </div>
+
+  <section id="rdv">
+    <span class="kicker">Réservation en ligne</span>
+    <h2 class="sec-h">Prenez rendez-vous en 4 étapes</h2>
+    <p class="sub">Testez-le comme une cliente : à droite, voyez en direct ce que l’institut reçoit.</p>
+    <div class="book">
+      <div class="panel">
+        <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+
+        <div class="step on" data-s="1">
+          <h3>1. Choisissez votre soin</h3>
+          <p class="note">Carte d’exemple (tarifs indicatifs) — remplacée par vos vraies prestations et vos vrais prix.</p>
+          <div class="svc" id="svc"></div>
+        </div>
+
+        <div class="step" data-s="2">
+          <h3>2. Date &amp; créneau</h3>
+          <p class="note">Les créneaux déjà pris sont automatiquement grisés.</p>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <div class="err" id="e2"></div>
+        </div>
+
+        <div class="step" data-s="3">
+          <h3>3. Vos coordonnées</h3>
+          <div class="recap" id="recap"></div>
+          <label for="nm">Prénom &amp; nom</label><input id="nm" placeholder="Ex : Sarah Martin" autocomplete="name">
+          <label for="tl">Mobile (pour la confirmation &amp; le rappel)</label><input id="tl" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+          <label for="ms">Une précision ? (facultatif)</label><textarea id="ms" rows="2" placeholder="Peau sensible, première visite…"></textarea>
+          <div class="err" id="e3"></div>
+        </div>
+
+        <div class="step" data-s="4">
+          <div class="done">
+            <div class="ic">✓</div>
+            <h3>Demande envoyée !</h3>
+            <p class="note" id="doneTxt"></p>
+            <p style="font-size:13.5px;margin:10px 0 14px">Vous recevrez la confirmation sur WhatsApp, puis un rappel automatique la veille.</p>
+            <button class="btn ghost sm" onclick="resetB()">Nouveau rendez-vous</button>
+          </div>
+        </div>
+
+        <div class="nav" id="nav">
+          <button class="btn ghost sm" id="prev" style="visibility:hidden">← Retour</button>
+          <button class="btn sm" id="next" disabled>Continuer →</button>
+        </div>
+      </div>
+
+      <aside class="owner" id="owner">
+        <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <span class="tag">📲 Sur votre WhatsApp au 06 41 18 75 59 — simulation</span>
+        <div id="ownerBody"><div class="empty">👈 Faites une réservation test à gauche :<br>la fiche cliente complète apparaîtra ici, en direct.</div></div>
+        <div class="mini"><div><b>0</b>appel à décrocher</div><div><b>24/7</b>réservations</div><div><b>J-1</b>rappel auto</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=75&auto=format&fit=crop" alt="Beauté des mains" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=600&q=75&auto=format&fit=crop" alt="Soin du regard" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=75&auto=format&fit=crop" alt="Cabine de soin" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">Les bénéfices</span>
+    <h2 class="sec-h">Ce que ça change concrètement pour Andalouse Beauté Institut</h2>
+    <div class="cards">
+      <div class="card"><div class="e">⏱️</div><h3>Du temps rendu</h3><p>Plus besoin de décrocher en pleine épilation : les clientes réservent seules, vous recevez la fiche complète. Environ 3 à 5 h de téléphone gagnées par semaine.</p></div>
+      <div class="card"><div class="e">🌙</div><h3>Les clientes du soir &amp; du week-end</h3><p>Une grande partie des réservations beauté se décide le soir, quand l’institut est fermé. Elles réservent à 22h au lieu d’aller chez le concurrent.</p></div>
+      <div class="card"><div class="e">💸</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prélève sur chaque RDV : l’outil est à vous. Le rappel automatique la veille réduit fortement les lapins.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contact">
+      <span class="kicker" style="color:#f3c99c">Nous trouver</span>
+      <h2>Andalouse Beauté Institut</h2>
+      <div class="l">
+        <a href="https://www.google.com/maps/search/?api=1&query=37+Avenue+Jean+Jaur%C3%A8s+30900+N%C3%AEmes" target="_blank" rel="noopener">📍 37 Avenue Jean Jaurès, 30900 Nîmes</a>
+        <a href="tel:+33641187559">📞 06 41 18 75 59</a>
+        <a href="https://wa.me/33641187559" target="_blank" rel="noopener">💬 WhatsApp : 06 41 18 75 59</a>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn wa" href="https://wa.me/33641187559?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+        <a class="btn ghost" style="border-color:#f3c99c;color:#f3c99c" href="tel:+33641187559">📞 Appeler</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© Andalouse Beauté Institut · Nîmes — Démo personnalisée · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="h"><span>💬 Assistant Andalouse Beauté</span><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="b" id="cb"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💅 Tarifs &amp; durées des soins</button>
+    <button onclick="ask(1)">📍 Horaires &amp; adresse</button>
+    <button onclick="ask(2)">📅 Prendre rendez-vous</button>
+    <button onclick="ask(3)">📲 Contacter l’institut</button>
+  </div>
+</div>
+
+<script>
+const SV=[
+ {c:"Visage",n:"Soin du visage éclat",d:60,p:55},
+ {c:"Visage",n:"Nettoyage de peau profond",d:75,p:65},
+ {c:"Regard",n:"Restructuration sourcils",d:20,p:15},
+ {c:"Regard",n:"Rehaussement de cils + teinture",d:60,p:55},
+ {c:"Épilation",n:"Épilation jambes complètes",d:40,p:30},
+ {c:"Épilation",n:"Épilation maillot + aisselles",d:30,p:28},
+ {c:"Mains & pieds",n:"Pose semi-permanent mains",d:45,p:30},
+ {c:"Mains & pieds",n:"Beauté des pieds complète",d:60,p:40}
+];
+const B={s:null,day:null,slot:null},$=id=>document.getElementById(id);
+let step=1;
+// services
+(function(){let h="",lc="";SV.forEach((s,i)=>{if(s.c!==lc){h+=`<div class="cat">${s.c}</div>`;lc=s.c}
+h+=`<button data-i="${i}"><span>${s.n}<em>⏱ ${s.d} min</em></span><b>${s.p} €</b></button>`});$("svc").innerHTML=h;
+$("svc").onclick=e=>{const b=e.target.closest("button");if(!b)return;B.s=SV[b.dataset.i];
+$("svc").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("next").disabled=false;setTimeout(()=>go(2),220)}})();
+// days
+const DN=["dim","lun","mar","mer","jeu","ven","sam"],MN=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+function buildDays(){let h="",t=new Date();for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);const off=d.getDay()===0;
+h+=`<button data-t="${d.toISOString()}" ${off?"disabled title='Fermé'":""}><small>${i===0?"auj.":DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`}
+$("days").innerHTML=h;$("slots").innerHTML='<p class="note" style="grid-column:1/-1">Sélectionnez une date ☝️</p>'}
+$("days").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;B.day=new Date(b.dataset.t);B.slot=null;$("next").disabled=true;
+$("days").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));buildSlots()};
+function buildSlots(){const hs=["09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30"];
+const seed=B.day.getDate()*7,now=new Date(),today=B.day.toDateString()===now.toDateString();
+$("slots").innerHTML=hs.map((h,i)=>{const[H,M]=h.split(":").map(Number);const past=today&&(H*60+M)<=now.getHours()*60+now.getMinutes()+30;
+const taken=((seed+i*13)%5===0)||past;return `<button ${taken?"disabled":""}>${h}</button>`}).join("")}
+$("slots").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;B.slot=b.textContent;
+$("slots").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("next").disabled=false;$("e2").textContent=""};
+const fmt=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function go(n){step=n;document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n));
+document.querySelectorAll(".steps div").forEach((s,i)=>s.classList.toggle("on",i<n));
+$("prev").style.visibility=n>1&&n<4?"visible":"hidden";$("nav").style.display=n===4?"none":"flex";
+$("next").textContent=n===3?"Confirmer mon RDV ✓":"Continuer →";
+if(n===1)$("next").disabled=!B.s;
+if(n===2){if(!$("days").children.length)buildDays();$("next").disabled=!B.slot}
+if(n===3){$("recap").innerHTML=`<b>${B.s.n}</b> · ${B.s.d} min · ${B.s.p} €<br>📅 ${fmt(B.day)} à ${B.slot}`;$("next").disabled=false}
+if(window.innerWidth<820)document.querySelector("#rdv .panel").scrollIntoView({behavior:"smooth",block:"start"})}
+$("prev").onclick=()=>go(step-1);
+$("next").onclick=()=>{if(step===1&&B.s)go(2);else if(step===2){if(!B.slot){$("e2").textContent="Choisissez un créneau.";return}go(3)}
+else if(step===3)submit()};
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function submit(){const nm=$("nm").value.trim(),tl=$("tl").value.trim(),ms=$("ms").value.trim();
+if(nm.length<2){$("e3").textContent="Indiquez votre nom.";return}
+if(tl.replace(/\D/g,"").length<10){$("e3").textContent="Indiquez un numéro de mobile valide.";return}
+$("e3").textContent="";$("doneTxt").textContent=`${B.s.n} — ${fmt(B.day)} à ${B.slot}`;go(4);showOwner(esc(nm),esc(tl),esc(ms))}
+function showOwner(nm,tl,ms){const t=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const j1=new Date(B.day);j1.setDate(j1.getDate()-1);
+$("ownerBody").innerHTML=`<div class="ph"><div class="wa-h"><i>✓</i><div><b>Réservations Andalouse Beauté</b><br><small style="opacity:.6">notification automatique</small></div></div>
+<div class="bub in">🆕 <b>Nouveau RDV en ligne</b>
+👤 ${nm}
+📞 ${tl}
+💆 ${B.s.n} (${B.s.d} min)
+💶 ${B.s.p} €
+📅 ${fmt(B.day)} à ${B.slot}${ms?"\n📝 "+ms:""}<small>${t}</small></div>
+<button class="okbtn" id="okb">✅ Confirmer en 1 clic</button>
+<div id="after"></div></div>
+<p style="font-size:12px;color:#a8958c;margin-top:10px">Aucun appel, aucune saisie : la fiche arrive complète.</p>`;
+$("okb").onclick=function(){if(this.classList.contains("is"))return;this.classList.add("is");this.textContent="✔ RDV confirmé — cliente prévenue";
+$("after").innerHTML=`<div class="bub" style="margin-top:10px">Bonjour ${nm.split(" ")[0]} 🌸 Votre RDV « ${B.s.n} » est confirmé le ${fmt(B.day)} à ${B.slot}.
+📍 37 Av. Jean Jaurès, Nîmes. À bientôt ! — Andalouse Beauté<small>envoyé à la cliente ✓✓</small></div>
+<div class="bub" style="opacity:.85">⏰ <b>Rappel auto programmé J-1</b> (${fmt(j1)}, 18h) :
+« Petit rappel 💕 RDV demain à ${B.slot}. Répondez 1 pour confirmer, 2 pour décaler. »<small>anti-lapin · programmé</small></div>
+<div class="bub in" style="opacity:.85">⭐ Après la séance : demande d’avis Google envoyée automatiquement.<small>programmé</small></div>`};
+if(window.innerWidth<820)setTimeout(()=>$("owner").scrollIntoView({behavior:"smooth",block:"start"}),900)}
+function resetB(){B.s=B.day=B.slot=null;["nm","tl","ms"].forEach(i=>$(i).value="");$("svc").querySelectorAll("button").forEach(x=>x.classList.remove("sel"));
+$("days").innerHTML="";go(1)}
+// chat
+function toggleChat(){$("chat").classList.toggle("on")}
+const A=[
+ ["Tarifs & durées","Exemples : soin du visage éclat 60 min · 55 € — sourcils 20 min · 15 € — semi-permanent mains 45 min · 30 €. Tous les soins, durées et prix sont affichés dans le module de réservation 👇"],
+ ["Horaires & adresse","📍 37 Avenue Jean Jaurès, 30900 Nîmes. Les horaires d’ouverture s’affichent ici (à compléter par l’institut) — et la réservation en ligne, elle, est ouverte 24h/24."],
+ ["Prendre RDV","Avec plaisir ! Je vous emmène au module : choisissez votre soin, la date puis le créneau. 30 secondes ⏱"],
+ ["Contacter l’institut",'📞 <a href="tel:+33641187559">06 41 18 75 59</a><br>💬 <a href="https://wa.me/33641187559" target="_blank" rel="noopener">Écrire sur WhatsApp</a>']
+];
+function ask(i){const cb=$("cb");cb.insertAdjacentHTML("beforeend",`<div class="m u">${A[i][0]}</div>`);
+setTimeout(()=>{cb.insertAdjacentHTML("beforeend",`<div class="m">${A[i][1]}</div>`);cb.scrollTop=cb.scrollHeight;
+if(i===2)setTimeout(()=>{toggleChat();location.hash="";document.getElementById("rdv").scrollIntoView({behavior:"smooth"})},900)},350);cb.scrollTop=cb.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/andalouse-beaute-insti-ccc1';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
