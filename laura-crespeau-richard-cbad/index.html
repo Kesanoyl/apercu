@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laura Crespeau-Richard — Ostéopathe DO & Fasciathérapeute à Trélazé</title>
+<meta name="description" content="Ostéopathe DO et fasciathérapeute en cabinet à Trélazé (Angers) et à domicile. Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--rose:#d98585;--rose-d:#b9686a;--peach:#ffedd5;--ink:#3a2f2f;--mut:#7a6a68;--bg:#fffaf5;--card:#fff;--ok:#25a35a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-p{background:var(--rose);color:#fff;box-shadow:0 6px 18px rgba(217,133,133,.35)}
+.btn-p:hover{background:var(--rose-d)}
+.btn-o{background:#fff;color:var(--rose-d);border:2px solid var(--rose)}
+.btn-wa{background:#25D366;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#3a2f2f,#5a4342);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--peach)}
+#promo .pb{display:inline-block;margin:4px 6px 0;background:var(--rose);color:#fff;border-radius:99px;padding:3px 12px;text-decoration:none;font-weight:700}
+#promo .rep{color:#ffd9c0;font-size:12px}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid #f1e2d6}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{display:block;font-size:16px;letter-spacing:.3px}
+.brand small{display:block;font-size:11.5px;color:var(--mut)}
+.nav .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{padding:34px 0 30px;background:radial-gradient(circle at 85% 10%,var(--peach),transparent 60%)}
+.hero-g{display:grid;gap:26px;align-items:center}
+.tag{display:inline-block;background:var(--peach);color:var(--rose-d);font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:12px 0}
+h1 span{color:var(--rose)}
+.hero p{color:var(--mut);font-size:16.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.pills span{background:#fff;border:1px solid #f1e2d6;padding:5px 11px;border-radius:99px}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(58,47,47,.15);aspect-ratio:4/3;background:var(--peach)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:46px 0}
+h2{font-size:clamp(23px,4.5vw,32px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* publics */
+.pub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pub div{background:#fff;border:1px solid #f1e2d6;border-radius:var(--r);padding:14px 8px;text-align:center;font-weight:600;font-size:14px}
+.pub div i{display:block;font-style:normal;font-size:26px}
+/* booking */
+#rdv{background:linear-gradient(180deg,var(--peach),var(--bg))}
+.book{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(58,47,47,.1);padding:20px;max-width:760px;margin:0 auto}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:6px;border-radius:9px;background:#f1e2d6}
+.steps div.on{background:var(--rose)}
+.st-t{font-weight:800;font-size:17px;margin-bottom:12px}
+.st-t em{font-style:normal;color:var(--rose);margin-right:6px}
+.svc{display:grid;gap:10px}
+.opt{border:2px solid #f1e2d6;border-radius:14px;padding:13px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt b{display:block}
+.opt small{color:var(--mut)}
+.opt .pr{font-weight:800;color:var(--rose-d);white-space:nowrap;font-size:14px}
+.opt.sel{border-color:var(--rose);background:#fff5f0}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;border:2px solid #f1e2d6;border-radius:14px;padding:8px 0;text-align:center;cursor:pointer;background:#fff;font:inherit;color:inherit}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{font-size:20px}
+.day.sel{border-color:var(--rose);background:var(--rose);color:#fff}
+.day.sel small{color:#fff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{border:2px solid #f1e2d6;border-radius:10px;padding:10px 0;cursor:pointer;background:#fff;font:inherit;font-weight:700;color:inherit}
+.slot.sel{background:var(--rose);border-color:var(--rose);color:#fff}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.f{display:grid;gap:10px}
+.f label{font-size:13px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;padding:12px;border:2px solid #f1e2d6;border-radius:12px;font:inherit;font-size:16px;margin-top:4px;background:#fff}
+.f input:focus,.f textarea:focus,.f select:focus{outline:0;border-color:var(--rose)}
+.recap{background:var(--peach);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.nav-b{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e6f6ec;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
+/* gérant */
+#gerant{display:none;max-width:760px;margin:22px auto 0;border:2px dashed var(--rose);border-radius:22px;padding:18px;background:#fff}
+#gerant h3{font-size:18px;margin-bottom:4px}
+.lbl{display:inline-block;background:#3a2f2f;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.phone{background:#e5ddd5;border-radius:18px;padding:12px;margin-top:12px}
+.wa-h{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;border-radius:12px 12px 0 0;padding:8px 12px;font-size:14px;font-weight:700;margin:-12px -12px 10px}
+.bub{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:14px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-bottom:8px;white-space:pre-line}
+.bub.me{background:#dcf8c6;border-radius:12px 0 12px 12px;margin-left:auto}
+.bub .t{display:block;text-align:right;font-size:11px;color:#888}
+.g-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.conf-ok{display:none;background:#e6f6ec;color:#17733f;border-radius:12px;padding:10px 12px;font-weight:700;margin-top:10px;font-size:14px}
+/* roi */
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r);padding:20px;border:1px solid #f1e2d6}
+.card i{font-style:normal;font-size:28px}
+.card h3{margin:6px 0 4px;font-size:17px}
+.card p{color:var(--mut);font-size:14.5px}
+/* contact */
+.ct{display:grid;gap:16px}
+.ct .card a{text-decoration:none}
+.map{border-radius:var(--r);overflow:hidden;min-height:200px;background:var(--peach)}
+.map img{width:100%;height:100%;object-fit:cover;display:block}
+footer{background:#3a2f2f;color:#e8d9d0;text-align:center;padding:24px 16px 90px;font-size:13px}
+/* chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:90;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-size:14.5px;box-shadow:0 10px 26px rgba(185,104,106,.45);cursor:pointer}
+#chat{position:fixed;right:12px;bottom:76px;z-index:91;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#chat.open{display:flex}
+.ch-h{background:var(--rose);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ch-h button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.ch-b{padding:12px;overflow-y:auto;flex:1;background:#fffaf5}
+.msg{background:#fff;border:1px solid #f1e2d6;border-radius:12px;padding:9px 11px;font-size:14px;margin-bottom:8px;max-width:90%}
+.msg.u{background:var(--rose);color:#fff;border:0;margin-left:auto}
+.msg a{color:var(--rose-d);font-weight:700}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid #f1e2d6}
+.qs button{border:1.5px solid var(--rose);background:#fff;color:var(--rose-d);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
+@media(min-width:760px){.hero-g{grid-template-columns:1.1fr .9fr}.pub{grid-template-columns:repeat(6,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.ct{grid-template-columns:1fr 1fr}.svc{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(6,1fr)}.book{padding:30px}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Laura Crespeau-Richard</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <a href="#rdv" class="pb">Tester la prise de RDV ↓</a>
+  <a href="mailto:yliesmess@gmail.com?subject=Démo%20prise%20de%20RDV%20-%20Laura%20Crespeau-Richard" class="rep">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Accueil">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#ffedd5" stroke="#d98585" stroke-width="2"/>
+        <path d="M32 12c-2 6-2 10 0 14s2 8 0 12-2 8 0 14" stroke="#d98585" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M20 22c6 2 10 2 12 0M44 22c-6 2-10 2-12 0M22 34c5 1.5 8 1.5 10 0M42 34c-5 1.5-8 1.5-10 0" stroke="#b9686a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <text x="32" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b9686a" font-weight="700">LCR</text>
+      </svg>
+      <span><strong>Laura Crespeau-Richard</strong><small>Ostéopathe DO • Fasciathérapeute</small></span>
+    </a>
+    <a href="#rdv" class="btn btn-p">Prendre RDV</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <span class="tag">📍 Cabinet à Trélazé (Angers) & à domicile</span>
+      <h1>Soyez acteur de votre santé, <span>en douceur</span>.</h1>
+      <p>Ostéopathie et fasciathérapie : une approche manuelle douce et globale pour soulager tensions, déséquilibres et douleurs — dans le respect et l’écoute de votre corps.</p>
+      <div class="cta">
+        <a href="#rdv" class="btn btn-p">📅 Réserver en ligne 24h/24</a>
+        <a href="tel:+33673663233" class="btn btn-o">📞 06 73 66 32 33</a>
+      </div>
+      <div class="pills"><span>✅ Confirmation immédiate</span><span>🔔 Rappel la veille</span><span>🏠 Déplacement à domicile</span></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://lauraosteo49.weebly.com/uploads/1/4/1/3/141364163/published/photo-cabinet.jpg?1650628151" alt="Cabinet d’ostéopathie de Laura Crespeau-Richard à Trélazé" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=900&q=75';this.addEventListener('error',function(){this.replaceWith(Object.assign(document.createElement('div'),{style:'height:100%;display:flex;align-items:center;justify-content:center;font-size:60px',textContent:'🌿'}))},{once:true})">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pour qui ?</h2>
+    <p class="sub">Une prise en charge adaptée à chaque étape de la vie.</p>
+    <div class="pub">
+      <div><i>👶</i>Nourrisson</div><div><i>🧒</i>Enfant</div><div><i>🧑</i>Adulte</div>
+      <div><i>🏃</i>Sportif</div><div><i>👵</i>Sénior</div><div><i>🤰</i>Femme enceinte</div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2 style="text-align:center">Prendre rendez-vous en ligne</h2>
+    <p class="sub" style="text-align:center">4 étapes, 30 secondes — même le soir ou le dimanche.</p>
+    <div class="book">
+      <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+      <div id="stepBox"></div>
+      <div class="nav-b" id="navB">
+        <button class="btn btn-o" id="prev" onclick="go(-1)">← Retour</button>
+        <button class="btn btn-p" id="next" onclick="go(1)" disabled>Continuer →</button>
+      </div>
+    </div>
+
+    <div id="gerant">
+      <span class="lbl">👁 DÉMO — VUE PRATICIENNE</span>
+      <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="hint" style="margin-top:0">Notification WhatsApp sur votre 06, fiche patient complète, rappel anti-lapin programmé automatiquement.</p>
+      <div class="phone">
+        <div class="wa-h">🟢 Assistant RDV — Cabinet LCR</div>
+        <div class="bub" id="gNotif"></div>
+        <div class="bub" id="gRappel" style="background:#fff8e1"></div>
+        <div class="bub me" id="gConfMsg" style="display:none"></div>
+      </div>
+      <div class="g-act">
+        <button class="btn btn-p" id="confBtn" onclick="confirmer()">✅ Confirmer en 1 clic</button>
+        <a class="btn btn-o" id="callPat" href="#">📞 Appeler le patient</a>
+      </div>
+      <div class="conf-ok" id="confOk">✅ RDV confirmé — le patient a reçu sa confirmation par SMS/WhatsApp. Rappel J-1 programmé. Créneau bloqué dans votre agenda.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Laura Crespeau-Richard</h2>
+    <p class="sub">Moins de téléphone pendant les séances, plus de patients dans l’agenda.</p>
+    <div class="cards">
+      <div class="card"><i>⏱️</i><h3>~3 h gagnées / semaine</h3><p>Plus besoin d’interrompre une séance pour décrocher ni de rappeler les messages vocaux : les patients réservent seuls, vous recevez une fiche prête.</p></div>
+      <div class="card"><i>🌙</i><h3>Patients captés le soir & le week-end</h3><p>Une maman qui cherche un ostéo pour son nourrisson à 22 h réserve immédiatement au lieu d’aller voir un autre cabinet. Rappel J-1 automatique = moins de lapins.</p></div>
+      <div class="card"><i>💶</i><h3>Zéro abonnement, zéro commission</h3><p>Votre propre module sur votre site, pas de plateforme qui prélève chaque mois. Paiement unique, l’outil vous appartient.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap ct">
+    <div class="card">
+      <h2>Contact</h2>
+      <p style="margin:8px 0">📍 <b>180 Avenue Pierre Mendès France<br>49800 Trélazé</b> (agglomération d’Angers)</p>
+      <p style="margin:8px 0">🏠 Consultations au cabinet et à domicile<br>🏢 Un thérapeute dans votre entreprise</p>
+      <div class="cta">
+        <a href="tel:+33673663233" class="btn btn-p">📞 06 73 66 32 33</a>
+        <a href="https://wa.me/33673663233?text=Bonjour%20Laura%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=180+Avenue+Pierre+Mendès+France+49800+Trélazé" target="_blank" rel="noopener" style="color:var(--rose-d);font-weight:700">Itinéraire Google Maps →</a>
+    </div>
+    <div class="map">
+      <img src="https://lauraosteo49.weebly.com/uploads/1/4/1/3/141364163/gpsv3_orig.jpg" alt="Plan d’accès au cabinet à Trélazé" onerror="this.parentElement.innerHTML='<div style=&quot;height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#b9686a;font-weight:700&quot;><span style=&quot;font-size:44px&quot;>📍</span>Trélazé — 180 av. Pierre Mendès France</div>'">
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Laura Crespeau-Richard — Ostéopathe DO & Fasciathérapeute • Trélazé / Angers<br>
+  <span style="opacity:.7">L’ostéopathie ne se substitue pas à un avis médical. Démo de refonte — maquette non officielle.</span>
+</footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="ch-h">💬 Assistant du cabinet <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="ch-b" id="chB"><div class="msg">Bonjour 👋 Je suis l’assistant de Laura Crespeau-Richard. Comment puis-je vous aider ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">💶 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter Laura</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Ostéopathie adulte",d:"45 min",p:"Tarif à préciser",i:"🧑"},
+ {n:"Ostéopathie nourrisson / enfant",d:"30 à 45 min",p:"Tarif à préciser",i:"👶"},
+ {n:"Femme enceinte",d:"45 min",p:"Tarif à préciser",i:"🤰"},
+ {n:"Sportif",d:"45 min",p:"Tarif à préciser",i:"🏃"},
+ {n:"Fasciathérapie",d:"45 min à 1 h",p:"Tarif à préciser",i:"🌿"},
+ {n:"Séance à domicile",d:"45 min + déplacement",p:"Tarif à préciser",i:"🏠"}
+];
+const SLOTS=["09:00","10:00","11:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+const S={step:0,svc:null,day:null,slot:null,nom:"",tel:"",pour:"Moi-même",motif:""};
+const box=document.getElementById('stepBox'),nx=document.getElementById('next'),pv=document.getElementById('prev');
+const JR=["dim","lun","mar","mer","jeu","ven","sam"],MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const days=[...Array(14)].map((_,k)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k+1);return d});
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function seeded(d,s){return ((d.getDate()*7+SLOTS.indexOf(s)*13)%5)===0}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ document.querySelectorAll('.steps div').forEach((e,i)=>e.classList.toggle('on',i<=S.step));
+ pv.style.visibility=S.step>0&&S.step<4?'visible':'hidden';
+ document.getElementById('navB').style.display=S.step===4?'none':'flex';
+ if(S.step===0){
+  box.innerHTML='<div class="st-t"><em>1/4</em>Choisissez votre consultation</div><div class="svc">'+SVC.map((s,i)=>`<button class="opt ${S.svc===i?'sel':''}" onclick="S.svc=${i};render()"><span><b>${s.i} ${s.n}</b><small>⏱ ${s.d}</small></span><span class="pr">${s.p}</span></button>`).join('')+'</div><p class="hint">Tarifs et durées configurables par la praticienne.</p>';
+  nx.disabled=S.svc===null;nx.textContent='Continuer →';
+ }else if(S.step===1){
+  box.innerHTML='<div class="st-t"><em>2/4</em>Choisissez une date</div><div class="days">'+days.map((d,i)=>`<button class="day ${S.day===i?'sel':''}" ${d.getDay()===0?'disabled':''} onclick="S.day=${i};S.slot=null;render()"><small>${JR[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()]}</small></button>`).join('')+'</div><p class="hint">← Faites glisser pour voir les 2 prochaines semaines. Fermé le dimanche.</p>';
+  nx.disabled=S.day===null;nx.textContent='Voir les créneaux →';
+ }else if(S.step===2){
+  const d=days[S.day],sat=d.getDay()===6;
+  box.innerHTML=`<div class="st-t"><em>3/4</em>Créneaux du ${fmt(d)}</div><div class="slots">`+SLOTS.map(s=>{const off=seeded(d,s)||(sat&&s>"12:00");return `<button class="slot ${S.slot===s?'sel':''}" ${off?'disabled':''} onclick="S.slot='${s}';render()">${s}</button>`}).join('')+'</div><p class="hint">Les créneaux barrés sont déjà réservés — synchronisé en temps réel avec votre agenda.</p>';
+  nx.disabled=!S.slot;nx.textContent='Continuer →';
+ }else if(S.step===3){
+  const s=SVC[S.svc];
+  box.innerHTML=`<div class="st-t"><em>4/4</em>Vos coordonnées</div><div class="recap">${s.i} <b>${s.n}</b> (${s.d})<br>📅 ${fmt(days[S.day])} à <b>${S.slot}</b><br>📍 ${S.svc===5?'À votre domicile':'Cabinet — 180 av. Pierre Mendès France, Trélazé'}</div>
+  <div class="f"><label>Nom et prénom *<input id="iN" value="${esc(S.nom)}" placeholder="Ex : Julie Martin" autocomplete="name"></label>
+  <label>Téléphone mobile * <small style="font-weight:400;color:#7a6a68">(pour la confirmation et le rappel)</small><input id="iT" type="tel" value="${esc(S.tel)}" placeholder="06 12 34 56 78" autocomplete="tel"></label>
+  <label>Le rendez-vous est pour<select id="iP">${["Moi-même","Mon bébé / enfant","Un proche"].map(o=>`<option ${S.pour===o?'selected':''}>${o}</option>`).join('')}</select></label>
+  <label>Motif (facultatif)<textarea id="iM" rows="2" placeholder="Ex : douleurs lombaires depuis 2 semaines">${esc(S.motif)}</textarea></label></div>`;
+  const chk=()=>{S.nom=iN.value.trim();S.tel=iT.value.trim();S.pour=iP.value;S.motif=iM.value.trim();nx.disabled=!(S.nom.length>1&&S.tel.replace(/\D/g,'').length>=10)};
+  ['iN','iT','iP','iM'].forEach(id=>document.getElementById(id).addEventListener('input',chk));chk();
+  nx.textContent='✅ Confirmer le rendez-vous';
+ }else{
+  const s=SVC[S.svc];
+  box.innerHTML=`<div class="done"><div class="ic">✓</div><div class="st-t">Demande de rendez-vous envoyée !</div><p>${esc(S.nom)}, votre RDV <b>${s.n}</b> du <b>${fmt(days[S.day])} à ${S.slot}</b> est enregistré.</p><p class="hint">📲 Confirmation envoyée au ${esc(S.tel)} • 🔔 Rappel automatique la veille</p><div class="cta" style="justify-content:center"><button class="btn btn-o" onclick="reset()">Nouveau RDV</button><a href="#gerant" class="btn btn-p">👁 Voir côté praticienne ↓</a></div></div>`;
+  showGerant();
+ }
+}
+function go(k){S.step=Math.max(0,Math.min(4,S.step+k));render();document.getElementById('rdv').scrollIntoView({behavior:'smooth'})}
+function reset(){Object.assign(S,{step:0,svc:null,day:null,slot:null,motif:""});document.getElementById('gerant').style.display='none';render()}
+function showGerant(){
+ const s=SVC[S.svc],d=days[S.day],now=new Date(),h=now.toTimeString().slice(0,5);
+ const veille=new Date(d);veille.setDate(d.getDate()-1);
+ gNotif.innerHTML=esc(`🆕 NOUVEAU RDV EN LIGNE\n👤 ${S.nom}\n📞 ${S.tel}\n👥 Pour : ${S.pour}\n🩺 ${s.n} (${s.d})\n📅 ${fmt(d)} à ${S.slot}\n📍 ${S.svc===5?'À domicile':'Cabinet Trélazé'}\n📝 Motif : ${S.motif||'—'}`)+`<span class="t">${h} ✓✓</span>`;
+ gRappel.innerHTML=esc(`⏰ RAPPEL ANTI-LAPIN PROGRAMMÉ\nEnvoi auto au patient le ${fmt(veille)} à 18:00 :\n« Bonjour ${S.nom.split(' ')[0]}, rappel de votre RDV demain à ${S.slot} avec Laura Crespeau-Richard, ostéopathe. Répondez 1 pour confirmer, 2 pour décaler. »\n⭐ + Demande d’avis Google 2 h après la séance`)+`<span class="t">programmé</span>`;
+ gConfMsg.style.display='none';confOk.style.display='none';confBtn.disabled=false;confBtn.textContent='✅ Confirmer en 1 clic';
+ callPat.href='tel:'+S.tel.replace(/[^\d+]/g,'');
+ const g=document.getElementById('gerant');g.style.display='block';
+ setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),500);
+}
+function confirmer(){
+ confBtn.disabled=true;confBtn.textContent='✔ Confirmé';
+ gConfMsg.innerHTML=esc(`✅ Confirmé. Message envoyé à ${S.nom} : « Votre RDV du ${fmt(days[S.day])} à ${S.slot} est confirmé. À bientôt ! — Laura »`)+'<span class="t">maintenant ✓✓</span>';
+ gConfMsg.style.display='block';confOk.style.display='block';
+}
+render();
+/* chat */
+const chB=document.getElementById('chB');
+function toggleChat(){document.getElementById('chat').classList.toggle('open')}
+const QA=[
+ ["Quels sont les tarifs et durées ?","Une séance d’ostéopathie dure en général 45 min (30 à 45 min pour les nourrissons et enfants). La fasciathérapie peut aller jusqu’à 1 h. Les tarifs exacts s’affichent dans le module de réservation. Beaucoup de mutuelles remboursent tout ou partie des séances."],
+ ["Où se trouve le cabinet ?","📍 180 Avenue Pierre Mendès France, 49800 Trélazé (agglomération d’Angers). Laura se déplace aussi <b>à domicile</b> et en entreprise. Les créneaux disponibles sont visibles 24h/24 dans le module de réservation. <a href='https://www.google.com/maps/search/?api=1&query=180+Avenue+Pierre+Mendès+France+49800+Trélazé' target='_blank' rel='noopener'>Itinéraire →</a>"],
+ ["Je veux prendre rendez-vous","Parfait ! Choisissez votre consultation, la date et le créneau : c’est confirmé en 30 secondes. <a href='#rdv' onclick='toggleChat()'>Ouvrir la prise de RDV →</a>"],
+ ["Comment contacter Laura ?","📞 <a href='tel:+33673663233'>06 73 66 32 33</a><br>💬 <a href='https://wa.me/33673663233?text=Bonjour%20Laura%2C%20' target='_blank' rel='noopener'>Écrire sur WhatsApp</a><br>Laura étant en séance, privilégiez la réservation en ligne ou un message."]
+];
+function ask(i){
+ chB.insertAdjacentHTML('beforeend',`<div class="msg u">${QA[i][0]}</div>`);
+ setTimeout(()=>{chB.insertAdjacentHTML('beforeend',`<div class="msg">${QA[i][1]}</div>`);chB.scrollTop=chB.scrollHeight},450);
+ chB.scrollTop=chB.scrollHeight;
+}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/laura-crespeau-richard-cbad';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
