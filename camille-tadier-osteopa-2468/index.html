@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camille Tadier — Ostéopathe à Reims | Prendre rendez-vous en ligne</title>
+<meta name="description" content="Camille Tadier, ostéopathe à Reims (34 Rue Alain Colas). Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--sage:#5f7f6e;--sage-d:#3f5a4c;--sage-l:#e8efe9;--sand:#f6f1ea;--ink:#1f2a25;--mut:#6b7570;--gold:#c49a6c;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Top banner */
+#topbar{background:var(--ink);color:#f1ede6;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold)}
+#topbar .acts{display:inline-flex;gap:10px;margin-left:8px;flex-wrap:wrap;justify-content:center}
+#topbar a{color:#fff;font-weight:600}
+#topbar .go{background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:20px;text-decoration:none}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;color:#fff;font-size:20px;width:28px;height:28px}
+/* Header */
+header{background:#fffdf9;border-bottom:1px solid #ece4d8;position:sticky;top:0;z-index:30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{display:block;font-family:Georgia,serif;font-size:18px;letter-spacing:.2px}
+.brand small{color:var(--mut);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sage);color:#fff;padding:12px 20px;border-radius:40px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--sage-d)}
+.btn.ghost{background:transparent;color:var(--sage-d);border:1.5px solid var(--sage)}
+.btn.wa{background:var(--wa)}
+.btn.sm{padding:9px 14px;font-size:14px}
+/* Hero */
+.hero{padding:42px 0 30px}
+.hero .wrap{display:grid;gap:28px}
+.tag{display:inline-block;background:var(--sage-l);color:var(--sage-d);font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px}
+h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,48px);line-height:1.12;margin:14px 0 12px}
+h1 em{color:var(--sage);font-style:italic}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:520px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.pills span{background:#fff;border:1px solid #e6dccd;padding:6px 11px;border-radius:20px}
+.visual{border-radius:24px;overflow:hidden;min-height:260px;background:linear-gradient(135deg,#dfe9e2,#f1e6d6);position:relative}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.visual .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.visual .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.visual .badge b{color:var(--sage-d)}
+section{padding:46px 0}
+h2{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:24px}
+/* Booking */
+#rdv{background:#fffdf9}
+.book{display:grid;gap:20px}
+.panel{background:#fff;border:1px solid #ebe3d6;border-radius:var(--r);padding:18px;box-shadow:0 6px 24px rgba(60,50,30,.05)}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps div{flex:1;height:5px;border-radius:4px;background:#ebe3d6}
+.steps div.on{background:var(--sage)}
+.stitle{font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.stitle button{background:none;color:var(--sage-d);font-size:14px;text-decoration:underline}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--sand);border:1.5px solid transparent;border-radius:12px;padding:14px;margin-bottom:10px}
+.svc:hover,.svc.sel{border-color:var(--sage);background:var(--sage-l)}
+.svc b{display:block}.svc small{color:var(--mut)}
+.svc .pr{font-weight:700;color:var(--sage-d);white-space:nowrap}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;background:var(--sand);border:1.5px solid transparent;border-radius:12px;padding:8px 4px;text-align:center;font-size:12px}
+.day b{display:block;font-size:20px}
+.day.sel{background:var(--sage);color:#fff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.slot{background:#fff;border:1.5px solid #d9e3dc;border-radius:10px;padding:10px 0;font-weight:600;color:var(--sage-d)}
+.slot:hover,.slot.sel{background:var(--sage);color:#fff;border-color:var(--sage)}
+.slot:disabled{background:#f3f0eb;color:#bbb;border-color:#eee;text-decoration:line-through;cursor:not-allowed}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border:1.5px solid #e2d9cb;border-radius:10px;font:inherit;background:#fff}
+form input:focus,form textarea:focus,form select:focus{outline:0;border-color:var(--sage)}
+.recap{background:var(--sage-l);border-radius:12px;padding:12px;font-size:14px;margin-bottom:6px}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+/* Manager preview */
+.mgr{background:#1f2a25;color:#eef2ef;border-radius:var(--r);padding:18px;position:relative}
+.mgr h3{font-size:16px;margin-bottom:4px}
+.mgr .hint{font-size:13px;color:#a9b8b0;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;max-width:380px;margin:0 auto}
+.wahead{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd8d4;border-bottom:1px solid #22313a;padding-bottom:8px;margin-bottom:10px}
+.wahead i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-weight:700}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line;animation:pop .35s ease}
+.bub.gray{background:#202c33}
+.bub small{display:block;text-align:right;color:#9fb7ae;font-size:11px;margin-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mgr .empty{text-align:center;color:#8fa199;font-size:14px;padding:28px 10px;border:1.5px dashed #3a4a42;border-radius:14px}
+.cbtn{width:100%;background:var(--wa);color:#05301f;font-weight:700;padding:12px;border-radius:10px;margin-top:4px}
+.cbtn.ok{background:#e8efe9;color:var(--sage-d)}
+.chip{display:inline-block;font-size:11px;background:#2c3b34;color:#cfe3d8;padding:3px 8px;border-radius:10px;margin:8px 4px 0 0}
+/* Cards */
+.grid3{display:grid;gap:14px}
+.card{background:#fff;border:1px solid #ebe3d6;border-radius:var(--r);padding:20px}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.card .big{font-family:Georgia,serif;font-size:28px;color:var(--sage-d);font-weight:700}
+#roi{background:var(--sage-l)}
+/* Contact */
+.contact{display:grid;gap:16px}
+.contact .card a.btn{margin-top:10px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid #e6dccd;min-height:240px;background:#e3e9e4}
+.map iframe{width:100%;height:100%;min-height:240px;border:0;display:block}
+footer{background:var(--ink);color:#b8c2bd;font-size:13px;padding:26px 0 90px;text-align:center}
+footer a{color:#fff}
+/* Assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;padding:12px 16px;border-radius:30px;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;display:none}
+#bot.open{display:block;animation:pop .25s}
+#bot .bh{background:var(--sage);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;color:#fff;font-size:20px}
+#bot .bb{padding:12px;max-height:320px;overflow-y:auto;font-size:14px}
+#bot .m{background:var(--sand);padding:9px 12px;border-radius:12px;margin-bottom:8px}
+#bot .m.u{background:var(--sage-l);margin-left:30px;text-align:right}
+#bot .q{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d9e3dc;color:var(--sage-d);padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:13.5px}
+#bot .q:hover{background:var(--sage-l)}
+@media(min-width:820px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .book{grid-template-columns:1.15fr .85fr;align-items:start}
+ .grid3{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr}
+ .mgr{position:sticky;top:80px}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+ Aperçu personnalisé conçu pour <b>Camille Tadier Ostéopathe</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+ <span class="acts"><a href="#rdv" class="go">Tester la prise de RDV ↓</a><a href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Camille%20Tadier%20Ostéopathe">Me répondre →</a></span>
+ <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a href="#" class="brand" aria-label="Camille Tadier Ostéopathe">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#5f7f6e"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#c49a6c" stroke-width="1.2"/>
+    <!-- colonne vertébrale stylisée -->
+    <g fill="#fffdf9">
+     <rect x="28" y="12" width="8" height="5" rx="2.5"/><rect x="27" y="19" width="10" height="5" rx="2.5"/>
+     <rect x="26.5" y="26" width="11" height="5" rx="2.5"/><rect x="27" y="33" width="10" height="5" rx="2.5"/>
+     <rect x="28" y="40" width="8" height="5" rx="2.5"/>
+    </g>
+    <path d="M18 50c6-5 22-5 28 0" stroke="#c49a6c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#fffdf9" letter-spacing="1">CT</text>
+   </svg>
+   <span><strong>Camille Tadier</strong><small>Ostéopathe · Reims</small></span>
+  </a>
+  <a href="#rdv" class="btn sm">Prendre RDV</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">🌿 Ostéopathie · Reims</span>
+   <h1>Retrouvez un corps <em>libre</em> et sans tension.</h1>
+   <p class="lead">Camille Tadier vous accueille au 34 Rue Alain Colas à Reims pour soulager douleurs de dos, cervicales, tensions, troubles posturaux — adultes, femmes enceintes, bébés et sportifs.</p>
+   <div class="ctas">
+    <a href="#rdv" class="btn">📅 Réserver ma séance en ligne</a>
+    <a href="https://wa.me/33769581293" target="_blank" rel="noopener" class="btn ghost">💬 WhatsApp</a>
+   </div>
+   <div class="pills"><span>✅ RDV 24h/24</span><span>⏱️ Créneaux en temps réel</span><span>🔔 Rappel la veille</span></div>
+  </div>
+  <div class="visual">
+   <div class="fb"><svg width="160" height="160" viewBox="0 0 100 100" opacity=".5"><circle cx="50" cy="22" r="9" fill="#5f7f6e"/><path d="M50 32v34M36 44c8 4 20 4 28 0M50 66l-10 20M50 66l10 20" stroke="#5f7f6e" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+   <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=75" alt="Séance d’ostéopathie" loading="lazy" onerror="this.remove()">
+   <div class="badge">Prochain créneau : <b id="nextSlot">demain</b></div>
+  </div>
+ </div>
+</section>
+
+<section id="rdv">
+ <div class="wrap">
+  <h2>Prendre rendez-vous en ligne</h2>
+  <p class="sub">4 étapes, moins d’une minute — même à 23h ou le dimanche. <em>Testez-le : c’est une démo, aucun RDV réel n’est envoyé.</em></p>
+  <div class="book">
+   <div class="panel">
+    <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+    <div id="stepBox"></div>
+   </div>
+   <aside class="mgr" id="mgr">
+    <h3>👁️ Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p class="hint">Dès qu’un patient valide, Camille reçoit la fiche complète sur son WhatsApp (+33 7 69 58 12 93).</p>
+    <div id="mgrBody"><div class="empty">📲 Réservez un créneau à gauche…<br>la notification apparaîtra ici en direct.</div></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Pour qui ?</h2>
+  <p class="sub">Une approche douce et globale, adaptée à chaque étape de la vie.</p>
+  <div class="grid3">
+   <div class="card"><div class="ic">🧍</div><h3>Adultes & actifs</h3><p>Lombalgies, cervicalgies, sciatiques, maux de tête, stress et tensions liées au travail sur écran.</p></div>
+   <div class="card"><div class="ic">🤰</div><h3>Femmes enceintes & bébés</h3><p>Accompagnement pendant la grossesse, après l’accouchement, et suivi du nourrisson (coliques, torticolis).</p></div>
+   <div class="card"><div class="ic">🏃</div><h3>Sportifs</h3><p>Préparation, récupération, prévention des blessures et retour à l’activité en douceur.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="roi">
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Camille Tadier Ostéopathe</h2>
+  <p class="sub">Un site qui travaille pendant que vous êtes en séance.</p>
+  <div class="grid3">
+   <div class="card"><div class="ic">⏱️</div><div class="big">~5 h / mois</div><h3>de temps gagné</h3><p>Plus besoin de décrocher en pleine séance ni de rappeler : le patient choisit lui-même son créneau.</p></div>
+   <div class="card"><div class="ic">🌙</div><div class="big">Soir & week-end</div><h3>clients captés hors ouverture</h3><p>Ceux qui cherchent « ostéopathe Reims » sur Google à 22h réservent directement chez vous, pas chez un concurrent.</p></div>
+   <div class="card"><div class="ic">💶</div><div class="big">0 % commission</div><h3>zéro abonnement imposé</h3><p>Votre site, votre agenda, vos patients. Rappel automatique la veille = beaucoup moins de lapins.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <h2>Cabinet & contact</h2>
+  <p class="sub">Camille Tadier Ostéopathe — Reims</p>
+  <div class="contact">
+   <div class="card">
+    <h3>📍 Adresse</h3><p>34 Rue Alain Colas<br>51450 Reims</p>
+    <h3 style="margin-top:14px">📞 Téléphone / WhatsApp</h3><p><a href="tel:+33769581293">+33 7 69 58 12 93</a></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <a class="btn wa sm" href="https://wa.me/33769581293?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20s%C3%A9ance%20d%E2%80%99ost%C3%A9opathie." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+     <a class="btn ghost sm" href="tel:+33769581293">📞 Appeler</a>
+     <a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=34+Rue+Alain+Colas+51450+Reims" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+    </div>
+   </div>
+   <div class="map"><iframe loading="lazy" title="Carte du cabinet" src="https://www.openstreetmap.org/export/embed.html?bbox=4.0%2C49.21%2C4.07%2C49.25&layer=mapnik&marker=49.23%2C4.035"></iframe></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <p>© <span id="yr"></span> Camille Tadier Ostéopathe · 34 Rue Alain Colas, 51450 Reims · <a href="tel:+33769581293">+33 7 69 58 12 93</a></p>
+ <p style="margin-top:6px">Maquette de démonstration — tarifs & horaires indicatifs, à ajuster par le praticien. · <a href="mailto:yliesmess@gmail.com">Me répondre →</a></p>
+</footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+ <div class="bh"><b>Assistant du cabinet</b><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+ <div class="bb" id="botBody"></div>
+</div>
+
+<script>
+const SERVICES=[
+ {id:'adulte',n:'Consultation adulte',d:45,p:60,desc:'Dos, cervicales, tensions, migraines'},
+ {id:'enceinte',n:'Femme enceinte / post-partum',d:45,p:60,desc:'Grossesse, après accouchement'},
+ {id:'bebe',n:'Nourrisson & enfant',d:30,p:50,desc:'Coliques, torticolis, sommeil'},
+ {id:'sport',n:'Sportif',d:45,p:60,desc:'Récupération, prévention blessures'}
+];
+const HOURS=['09:00','09:45','10:30','11:15','14:00','14:45','15:30','16:15','17:00','17:45','18:30'];
+const JOURS=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const st={step:0,svc:null,day:null,slot:null,info:{}};
+const box=document.getElementById('stepBox'),bars=document.querySelectorAll('.steps div');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function days(){const a=[],t=new Date();t.setHours(0,0,0,0);for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);a.push(d)}return a}
+function fmt(d){return JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]}
+function taken(d,h){const s=d.getDate()*7+HOURS.indexOf(h)*13;return s%5===0||s%7===1}
+function hoursFor(d){return d.getDay()===6?HOURS.slice(0,4):HOURS}
+(function(){const d=days().find(x=>x.getDay()!==0);const h=hoursFor(d).find(h=>!taken(d,h));document.getElementById('nextSlot').textContent=fmt(d)+' · '+h})();
+function setBars(){bars.forEach((b,i)=>b.classList.toggle('on',i<=st.step))}
+function render(){
+ setBars();
+ if(st.step===0){
+  box.innerHTML='<div class="stitle">1. Choisissez votre séance</div>'+SERVICES.map(s=>`<button class="svc ${st.svc&&st.svc.id===s.id?'sel':''}" data-id="${s.id}"><span><b>${s.n}</b><small>${s.desc} · ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join('')+'<p class="note">Tarifs et durées indicatifs pour la démo — personnalisables par Camille.</p>';
+  box.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{st.svc=SERVICES.find(s=>s.id===b.dataset.id);st.step=1;render()});
+ }else if(st.step===1){
+  const ds=days();
+  box.innerHTML=`<div class="stitle">2. Choisissez une date & un créneau <button id="back">← Retour</button></div><div class="recap">🩺 ${st.svc.n} · ${st.svc.d} min · ${st.svc.p} €</div><div class="days">${ds.map((d,i)=>`<button class="day ${st.day&&+st.day===+d?'sel':''}" data-i="${i}" ${d.getDay()===0?'disabled':''}>${JOURS[d.getDay()]}<b>${d.getDate()}</b>${MOIS[d.getMonth()]}</button>`).join('')}</div><div id="slotZone"><p class="note" style="margin-top:12px">👆 Sélectionnez un jour pour voir les créneaux libres.</p></div>`;
+  box.querySelector('#back').onclick=()=>{st.step=0;render()};
+  box.querySelectorAll('.day').forEach(b=>b.onclick=()=>{st.day=ds[+b.dataset.i];st.slot=null;box.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');slots()});
+  if(st.day)slots();
+ }else if(st.step===2){
+  box.innerHTML=`<div class="stitle">3. Vos coordonnées <button id="back">← Retour</button></div><div class="recap">🩺 ${st.svc.n} · ${st.svc.p} €<br>📅 ${fmt(st.day)} à ${st.slot}</div>
+  <form id="f"><label>Prénom & nom *</label><input name="nom" required autocomplete="name" placeholder="Ex : Julie Martin">
+  <label>Téléphone mobile * <small style="font-weight:400;color:#888">(pour le rappel la veille)</small></label><input name="tel" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78" pattern="[0-9 +.]{9,}">
+  <label>Motif de consultation</label><select name="motif"><option>Mal de dos / lombaires</option><option>Cervicales / nuque</option><option>Maux de tête</option><option>Suivi grossesse</option><option>Bébé (coliques, sommeil…)</option><option>Blessure sportive</option><option>Autre</option></select>
+  <label>Première consultation ?</label><select name="first"><option>Oui, première fois</option><option>Non, déjà patient(e)</option></select>
+  <label>Message (facultatif)</label><textarea name="msg" rows="2" placeholder="Douleur depuis quand, précisions…"></textarea>
+  <button class="btn" style="width:100%;margin-top:14px" type="submit">✅ Confirmer mon rendez-vous</button></form>`;
+  box.querySelector('#back').onclick=()=>{st.step=1;render()};
+  box.querySelector('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);st.info=Object.fromEntries(fd);st.step=3;render();manager()};
+ }else{
+  const i=st.info,wa=encodeURIComponent(`Bonjour Camille, je souhaite un RDV : ${st.svc.n} le ${fmt(st.day)} à ${st.slot}. ${i.nom} – ${i.tel}. Motif : ${i.motif}.`);
+  box.innerHTML=`<div class="done"><div class="ck">✓</div><h3>Merci ${esc(i.nom.split(' ')[0])}, c’est réservé !</h3><p class="note" style="font-size:14px">${st.svc.n}<br><b>${fmt(st.day)} à ${st.slot}</b> · 34 Rue Alain Colas, Reims</p><p class="note">Vous recevrez un rappel par SMS/WhatsApp la veille.</p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/33769581293?text=${wa}">💬 Envoyer aussi sur WhatsApp</a><button class="btn ghost sm" id="again">Refaire un test</button></div></div>`;
+  box.querySelector('#again').onclick=()=>{Object.assign(st,{step:0,svc:null,day:null,slot:null,info:{}});render()};
+  if(innerWidth<820)setTimeout(()=>document.getElementById('mgr').scrollIntoView({behavior:'smooth',block:'start'}),900);
+ }
+}
+function slots(){
+ const z=document.getElementById('slotZone');
+ z.innerHTML='<div class="slots">'+hoursFor(st.day).map(h=>`<button class="slot" ${taken(st.day,h)?'disabled':''} data-h="${h}">${h}</button>`).join('')+'</div><p class="note">Créneaux barrés = déjà réservés.</p>';
+ z.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{st.slot=b.dataset.h;st.step=2;render();document.getElementById('rdv').scrollIntoView({behavior:'smooth'})});
+}
+function manager(){
+ const i=st.info,now=new Date(),t=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+ const veille=new Date(st.day);veille.setDate(veille.getDate()-1);
+ const mb=document.getElementById('mgrBody');
+ mb.innerHTML=`<div class="phone"><div class="wahead"><i>CT</i><div><b style="color:#fff">Agenda Cabinet — Camille Tadier</b><br><span style="font-size:11px">notification automatique</span></div></div>
+ <div class="bub">🆕 <b>Nouveau RDV réservé en ligne</b>
+👤 ${esc(i.nom)}
+📞 ${esc(i.tel)}
+🩺 ${st.svc.n} (${st.svc.d} min · ${st.svc.p} €)
+📅 ${fmt(st.day)} à ${st.slot}
+📝 Motif : ${esc(i.motif)} · ${esc(i.first)}${i.msg?'\n💬 « '+esc(i.msg)+' »':''}<small>${t} ✓✓</small></div>
+ <div class="bub gray" id="rem">⏰ <b>Rappel auto programmé (J-1)</b>
+Envoi au patient le ${fmt(veille)} à 18:00 :
+« Bonjour ${esc(i.nom.split(' ')[0])}, rappel de votre séance d’ostéopathie demain à ${st.slot}, 34 Rue Alain Colas, Reims. Répondez 1 pour confirmer, 2 pour décaler. »<small>programmé</small></div>
+ <button class="cbtn" id="conf">✅ Confirmer en 1 clic</button>
+ <div><span class="chip">📆 Ajouté à l’agenda</span><span class="chip">⭐ Demande d’avis Google après séance</span><span class="chip">🚫 Anti-lapin actif</span></div></div>`;
+ document.getElementById('conf').onclick=function(){this.textContent='✔️ RDV confirmé — le patient a reçu sa confirmation';this.classList.add('ok');this.disabled=true;
+  const b=document.createElement('div');b.className='bub gray';b.innerHTML=`📤 Envoyé à ${esc(i.nom)} : « Votre RDV du ${fmt(st.day)} à ${st.slot} est confirmé. À bientôt ! — Camille Tadier, Ostéopathe »<small>${t} ✓✓</small>`;this.before(b)};
+}
+render();
+
+/* Assistant 24/7 */
+const QA=[
+ ['💶 Tarifs et durée d’une séance ?',()=>'Séance adulte, sportif ou femme enceinte : 45 min · 60 €. Nourrisson / enfant : 30 min · 50 € (tarifs indicatifs de démo). Beaucoup de mutuelles remboursent tout ou partie des séances d’ostéopathie.'],
+ ['📍 Adresse et horaires ?',()=>'Le cabinet est au 34 Rue Alain Colas, 51450 Reims. Les créneaux disponibles s’affichent en temps réel dans le module de réservation (horaires de démo, à ajuster par Camille).'],
+ ['📅 Prendre rendez-vous',()=>{setTimeout(()=>{toggleBot(false);document.getElementById('rdv').scrollIntoView({behavior:'smooth'})},900);return'Je vous emmène au module de réservation : choisissez votre séance, votre date et votre créneau 👇'}],
+ ['📞 Contacter Camille',()=>'Par téléphone ou WhatsApp au <a href="tel:+33769581293"><b>+33 7 69 58 12 93</b></a> — ou <a href="https://wa.me/33769581293" target="_blank" rel="noopener"><b>écrire sur WhatsApp</b></a>.']
+];
+const bb=document.getElementById('botBody');
+function botMenu(){bb.insertAdjacentHTML('beforeend',QA.map((q,i)=>`<button class="q" data-i="${i}">${q[0]}</button>`).join(''));bb.querySelectorAll('.q').forEach(b=>b.onclick=()=>ask(+b.dataset.i))}
+function ask(i){bb.querySelectorAll('.q').forEach(b=>b.remove());bb.insertAdjacentHTML('beforeend',`<div class="m u">${QA[i][0]}</div><div class="m">${QA[i][1]()}</div>`);botMenu();bb.scrollTop=bb.scrollHeight}
+bb.innerHTML='<div class="m">Bonjour 👋 Je suis l’assistant du cabinet de Camille Tadier, ostéopathe à Reims. Comment puis-je vous aider ?</div>';botMenu();
+function toggleBot(force){const b=document.getElementById('bot');b.classList.toggle('open',force===undefined?!b.classList.contains('open'):force)}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/camille-tadier-osteopa-2468';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
