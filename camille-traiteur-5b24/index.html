@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camille Traiteur — Traiteur événementiel à Lyon | Devis en 2 minutes</title>
+<meta name="description" content="Camille Traiteur, traiteur événementiel à Lyon : buffets, cocktails, mariages, séminaires. Configurez votre devis en 2 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a24;--green:#2f4a3a;--green2:#3e6250;--gold:#c9a45c;--cream:#faf6ee;--line:#e7dfcf;--muted:#6b7068;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--ink);color:#f3ecdc;font-size:13px;padding:10px 44px 10px 14px;position:relative}
+#promo b{color:var(--gold)}
+#promo .pb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo .bn{display:flex;flex-wrap:wrap;gap:4px 12px}
+#promo .bn span:before{content:"✓ ";color:var(--gold)}
+#promo .go{background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
+#promo .rep{color:#cfc6b2;font-size:12px;white-space:nowrap}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:30px;height:30px}
+/* Header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .t{font-family:"Playfair Display",serif;font-weight:700;font-size:20px;color:var(--green);line-height:1}
+.logo .s{display:block;font-family:Inter;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-top:3px}
+nav a{text-decoration:none;font-size:14px;margin-left:18px;color:var(--muted)}
+nav .cta{background:var(--green);color:#fff;padding:9px 14px;border-radius:99px;font-weight:600}
+@media(max-width:720px){nav a:not(.cta){display:none}}
+/* Hero */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#2f4a3a,#1f2a24)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:70px 18px 80px}
+.hero .k{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 12px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,56px);margin:16px 0 12px;max-width:720px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:560px;font-size:17px;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.green{background:var(--green);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:14px;opacity:.9}
+section{padding:60px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 32px}
+.sh .k{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.sh h2{font-size:clamp(26px,4.5vw,38px);margin:6px 0 8px;color:var(--green)}
+.sh p{color:var(--muted)}
+/* Prestations */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card .ph{height:170px;background:linear-gradient(135deg,#d9c9a3,#2f4a3a)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:16px 18px 20px}
+.card h3{font-size:20px;color:var(--green);margin-bottom:4px}
+.card p{color:var(--muted);font-size:14px}
+/* Configurateur */
+#devis{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cfg{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media(max-width:880px){.cfg{grid-template-columns:1fr}}
+form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step{margin-bottom:20px}
+.step>label,.lab{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.step>label i,.lab i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:12px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{padding:9px 13px;border:1.5px solid var(--line);background:#fff;border-radius:99px;font-size:14px;cursor:pointer;user-select:none}
+.chips input:checked+label{border-color:var(--green);background:var(--green);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+input[type=text],input[type=tel],input[type=date],input[type=email],select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)}
+.guests{display:flex;align-items:center;gap:10px}
+.guests input[type=range]{flex:1;accent-color:var(--green)}
+.guests output{min-width:84px;text-align:center;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px}
+.formules{display:grid;gap:8px}
+.formules input{display:none}
+.formules label{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.formules label small{display:block;color:var(--muted);font-weight:400}
+.formules input:checked+label{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,74,58,.12)}
+.formules b{white-space:nowrap;color:var(--green)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.opts input{accent-color:var(--green);width:18px;height:18px}
+.err{color:#b3261e;font-size:13px;margin-top:6px;display:none}
+.sum{position:sticky;top:80px}
+.box{background:var(--green);color:#fff;border-radius:var(--r);padding:20px}
+.box h3{font-size:22px;margin-bottom:10px}
+.box ul{list-style:none;font-size:14px}
+.box li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.box li span:last-child{text-align:right;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.tot strong{font-size:28px;color:var(--gold);font-family:"Playfair Display",serif}
+.box .note{font-size:12px;opacity:.75;margin-top:6px}
+.submit{width:100%;justify-content:center;margin-top:6px;font-size:16px;padding:15px}
+/* Aperçu gérant */
+#gerant{display:none;margin-top:26px;border:2px dashed var(--gold);border-radius:var(--r);padding:18px;background:#fffdf7}
+#gerant.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#gerant h3{color:var(--green);font-size:21px}
+#gerant .sub{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.notifs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.notifs{grid-template-columns:1fr}}
+.phone{background:#e5ddd5;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.phone .top{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:18px 18px 0 0;font-size:14px;font-weight:600}
+.phone .top .av{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--ink);font-weight:700;font-size:12px}
+.bubble{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble .tm{display:block;text-align:right;font-size:11px;color:#999;margin-top:4px}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.mail .hd{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.mail .hd b{color:var(--ink)}
+.mail table{width:100%;border-collapse:collapse}
+.mail td{padding:4px 0;border-bottom:1px solid #f1ece1;vertical-align:top}
+.mail td:first-child{color:var(--muted);width:42%}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ok{display:none;background:#e7f6ec;color:#1d6b3a;border:1px solid #b6e2c3;padding:10px 14px;border-radius:12px;font-size:14px;margin-top:12px}
+.ok.show{display:block}
+/* ROI */
+.roi .card{padding:22px;text-align:left}
+.roi .ic{font-size:30px}
+.roi .n{font-family:"Playfair Display",serif;font-size:30px;color:var(--gold);font-weight:700;margin:6px 0 2px}
+/* Contact */
+.contact{background:var(--ink);color:#efe8d8}
+.contact .sh h2{color:#fff}.contact .sh p{color:#cfc6b2}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ci{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:18px;text-decoration:none;display:block}
+.ci b{display:block;color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+footer{background:#151c18;color:#9a9f97;font-size:13px;text-align:center;padding:22px 18px 90px}
+/* Assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--green);color:#fff;border:0;border-radius:99px;padding:13px 18px;font:600 15px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:76px;z-index:60;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot.show{display:block;animation:pop .3s}
+#bot .bh{background:var(--green);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh small{display:block;opacity:.8;font-size:12px}
+#bot .bh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#msgs{padding:14px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--cream)}
+.m{padding:9px 12px;border-radius:12px;font-size:14px;max-width:88%}
+.m.b{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.u{background:var(--green);color:#fff;align-self:flex-end}
+#qs{padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px}
+#qs button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:14px Inter,sans-serif;cursor:pointer}
+#qs button:hover{border-color:var(--green)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pb">
+    <span>Aperçu personnalisé conçu pour <b>Camille Traiteur</b> —</span>
+    <span class="bn"><span>Demandes de devis qualifiées 24h/24 (convives, date, formule)</span><span>Zéro perte de temps au téléphone pour cadrer les événements</span><span>Fiche événement complète reçue instantanément</span></span>
+    <a class="go" href="#devis">Tester le configurateur ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Camille%20Traiteur">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Camille Traiteur">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="#2f4a3a"/>
+        <circle cx="22" cy="22" r="17.5" fill="none" stroke="#c9a45c" stroke-width="1"/>
+        <path d="M11 27h22a11 11 0 0 0-22 0z" fill="#c9a45c"/>
+        <rect x="9" y="28" width="26" height="2.2" rx="1.1" fill="#c9a45c"/>
+        <circle cx="22" cy="14.3" r="1.8" fill="#c9a45c"/>
+        <text x="22" y="25" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="9" font-weight="700" fill="#2f4a3a">CT</text>
+      </svg>
+      <span><span class="t">Camille Traiteur</span><span class="s">Lyon · Événementiel</span></span>
+    </a>
+    <nav><a href="#prestations">Prestations</a><a href="#contact">Contact</a><a class="cta" href="#devis">Mon devis</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="k">Traiteur événementiel · Lyon</span>
+    <h1>Vos réceptions, <em>sur mesure</em>, sans vous soucier de rien.</h1>
+    <p>Mariages, séminaires, anniversaires, cocktails d'entreprise : configurez votre buffet en 2 minutes et recevez une proposition personnalisée de Camille Traiteur.</p>
+    <div class="btns">
+      <a class="btn gold" href="#devis">Configurer mon devis →</a>
+      <a class="btn ghost" href="https://wa.me/33613802101?text=Bonjour%20Camille%20Traiteur%2C%20je%20souhaite%20un%20devis%20pour%20un%20%C3%A9v%C3%A9nement." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="trust"><span>✓ Réponse rapide</span><span>✓ De 10 à 500 convives</span><span>✓ Lyon & alentours</span></div>
+  </div>
+</section>
+
+<section id="prestations">
+  <div class="wrap">
+    <div class="sh"><span class="k">Nos prestations</span><h2>Une cuisine pour chaque occasion</h2><p>Du cocktail dînatoire au buffet de mariage, chaque prestation est préparée et adaptée à votre événement.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=70" alt="Réception de mariage" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Mariages & fêtes</h3><p>Vin d'honneur, buffet, pièce montée : un repas à la hauteur du grand jour.</p></div></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=800&q=70" alt="Buffet d'entreprise" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Entreprises & séminaires</h3><p>Plateaux-repas, petits-déjeuners, cocktails et buffets pour vos équipes et clients.</p></div></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Cocktail dînatoire" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Cocktails dînatoires</h3><p>Pièces salées et sucrées, verrines et mignardises, servies ou en libre-service.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <div class="sh"><span class="k">Devis en 2 minutes</span><h2>Configurez votre événement</h2><p>5 questions simples. Camille Traiteur reçoit votre fiche complète et vous recontacte avec une proposition sur mesure.</p></div>
+    <div class="cfg">
+      <form id="f" novalidate>
+        <div class="step"><span class="lab"><i>1</i>Type d'événement</span>
+          <div class="chips" id="type">
+            <input type="radio" name="type" id="t1" value="Mariage" checked><label for="t1">💍 Mariage</label>
+            <input type="radio" name="type" id="t2" value="Séminaire / entreprise"><label for="t2">💼 Entreprise</label>
+            <input type="radio" name="type" id="t3" value="Anniversaire"><label for="t3">🎂 Anniversaire</label>
+            <input type="radio" name="type" id="t4" value="Baptême / communion"><label for="t4">🕊️ Baptême</label>
+            <input type="radio" name="type" id="t5" value="Autre réception"><label for="t5">🎉 Autre</label>
+          </div>
+        </div>
+        <div class="step"><span class="lab"><i>2</i>Nombre de convives</span>
+          <div class="guests"><input type="range" id="g" min="10" max="300" step="5" value="60" aria-label="Nombre de convives"><output id="go">60 pers.</output></div>
+        </div>
+        <div class="step"><span class="lab"><i>3</i>Date & lieu</span>
+          <div class="row"><input type="date" id="d" aria-label="Date de l'événement"><input type="text" id="lieu" placeholder="Ville / salle (ex : Lyon 7e)"></div>
+          <div class="err" id="ed">Merci d'indiquer une date à venir.</div>
+        </div>
+        <div class="step"><span class="lab"><i>4</i>Formule</span>
+          <div class="formules">
+            <input type="radio" name="fm" id="f1" value="Cocktail dînatoire" data-p="22" checked><label for="f1"><span>Cocktail dînatoire<small>10 pièces salées & sucrées / pers.</small></span><b>dès 22 €</b></label>
+            <input type="radio" name="fm" id="f2" value="Buffet froid & chaud" data-p="32"><label for="f2"><span>Buffet froid & chaud<small>Entrées, 2 plats, fromages, desserts</small></span><b>dès 32 €</b></label>
+            <input type="radio" name="fm" id="f3" value="Repas servi à table" data-p="48"><label for="f3"><span>Repas servi à table<small>Entrée, plat, dessert, service inclus</small></span><b>dès 48 €</b></label>
+          </div>
+        </div>
+        <div class="step"><span class="lab"><i>5</i>Options</span>
+          <div class="opts">
+            <label><input type="checkbox" value="Service en salle" data-p="6">Service en salle</label>
+            <label><input type="checkbox" value="Boissons & softs" data-p="5">Boissons & softs</label>
+            <label><input type="checkbox" value="Vaisselle & nappage" data-p="4">Vaisselle & nappage</label>
+            <label><input type="checkbox" value="Pièce montée / gâteau" data-p="5">Gâteau / pièce montée</label>
+            <label><input type="checkbox" value="Options végétariennes" data-p="0">Options végé</label>
+            <label><input type="checkbox" value="Livraison & installation" data-p="0" data-fixe="80">Livraison & install.</label>
+          </div>
+        </div>
+        <div class="step"><span class="lab">Vos coordonnées</span>
+          <div class="row"><input type="text" id="nom" placeholder="Prénom & nom" autocomplete="name"><input type="tel" id="tel" placeholder="Téléphone" autocomplete="tel"></div>
+          <textarea id="msg" rows="2" placeholder="Précisions (allergies, thème, horaires…) — facultatif" style="margin-top:10px"></textarea>
+          <div class="err" id="ec">Merci d'indiquer votre nom et un téléphone valide.</div>
+        </div>
+        <button class="btn green submit" type="submit">Envoyer ma demande de devis →</button>
+      </form>
+
+      <aside class="sum">
+        <div class="box">
+          <h3>Votre événement</h3>
+          <ul id="recap"></ul>
+          <div class="tot"><span>Estimation</span><strong id="tot">—</strong></div>
+          <div class="note">Estimation indicative (tarifs d'exemple, à ajuster par Camille Traiteur). Le devis définitif vous est envoyé après échange.</div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="gerant" aria-live="polite">
+      <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Dès qu'un client valide le formulaire (même à 23h ou le dimanche), Camille Traiteur reçoit cette fiche complète sur son WhatsApp et par email. Plus besoin de 3 appels pour cadrer l'événement.</p>
+      <div class="notifs">
+        <div class="phone">
+          <div class="top"><span class="av">CT</span>Nouvelle demande de devis · WhatsApp</div>
+          <div class="bubble" id="waTxt"></div>
+        </div>
+        <div class="mail">
+          <div class="hd"><b>De :</b> Site Camille Traiteur<br><b>Objet :</b> <span id="mObj"></span></div>
+          <table id="mTab"></table>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn green" id="conf" type="button">✅ Confirmer en 1 clic</button>
+        <a class="btn wa" id="waLink" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>
+      </div>
+      <div class="ok" id="okMsg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <div class="sh"><span class="k">Votre retour sur investissement</span><h2>Ce que ça change concrètement pour Camille Traiteur</h2></div>
+    <div class="grid3">
+      <div class="card"><div class="ic">⏱️</div><div class="n">~3 h / sem.</div><h3>Temps gagné</h3><p>Chaque demande arrive déjà qualifiée : type, date, convives, formule, options. Fini les allers-retours téléphoniques pour cadrer l'événement.</p></div>
+      <div class="card"><div class="ic">🌙</div><div class="n">24h/24</div><h3>Clients captés le soir & week-end</h3><p>Les futurs mariés et RH préparent leurs événements le soir. Le configurateur prend leur demande pendant que vous êtes en cuisine.</p></div>
+      <div class="card"><div class="ic">💶</div><div class="n">0 %</div><h3>Zéro abonnement, zéro commission</h3><p>Les demandes vous parviennent directement, sans plateforme intermédiaire qui prélève un pourcentage sur vos prestations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sh"><span class="k">Contact</span><h2>Parlons de votre événement</h2><p>Camille Traiteur — traiteur événementiel à Lyon.</p></div>
+    <div class="cgrid">
+      <a class="ci" href="https://wa.me/33613802101?text=Bonjour%20Camille%20Traiteur%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener"><b>WhatsApp</b>💬 +33 6 13 80 21 01</a>
+      <a class="ci" href="tel:+33613802101"><b>Téléphone</b>📞 06 13 80 21 01</a>
+      <a class="ci" href="https://www.google.com/maps/search/?api=1&query=Impasse%20Pierre%20et%20Marie%20Curie%2069680" target="_blank" rel="noopener"><b>Adresse</b>📍 Impasse Pierre et Marie Curie, 69680 Lyon</a>
+      <div class="ci"><b>Réseaux</b><a href="https://instagram.com/camille_traiteur" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/Camille-Traiteur-292588491179630/" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Camille Traiteur · Traiteur événementiel à Lyon · Aperçu de démonstration — <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="bot-btn" aria-expanded="false">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant Camille Traiteur">
+  <div class="bh"><div><b>Assistant Camille Traiteur</b><small>Répond instantanément, 24h/24</small></div><button aria-label="Fermer" id="bot-x">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds à vos questions sur nos prestations traiteur. Que souhaitez-vous savoir ?</div></div>
+  <div id="qs"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+const today=new Date();today.setHours(0,0,0,0);
+const dIn=$('#d');dIn.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
+const eur=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
+const fmtDate=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'À définir';
+
+function data(){
+  const fm=$('input[name=fm]:checked'),g=+$('#g').value;
+  const opts=$$('.opts input:checked');
+  let pp=+fm.dataset.p,fixe=0;
+  opts.forEach(o=>{pp+=+o.dataset.p;fixe+=+(o.dataset.fixe||0)});
+  return{type:$('input[name=type]:checked').value,g,date:dIn.value,lieu:$('#lieu').value.trim(),fm:fm.value,
+    opts:opts.map(o=>o.value),pp,total:pp*g+fixe,nom:$('#nom').value.trim(),tel:$('#tel').value.trim(),msg:$('#msg').value.trim()};
+}
+function render(){
+  const x=data();$('#go').textContent=x.g+' pers.';
+  $('#recap').innerHTML=[['Événement',x.type],['Convives',x.g+' pers.'],['Date',x.date?fmtDate(x.date):'À définir'],['Lieu',x.lieu||'À définir'],['Formule',x.fm],['Options',x.opts.length?x.opts.join(', '):'Aucune'],['Prix / pers.','≈ '+eur(x.pp)]]
+    .map(([a,b])=>`<li><span>${a}</span><span>${esc(b)}</span></li>`).join('');
+  $('#tot').textContent='≈ '+eur(x.total);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#f').addEventListener('input',render);$('#f').addEventListener('change',render);render();
+
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();const x=data();let ok=true;
+  const dOk=x.date&&new Date(x.date+'T12:00')>today;$('#ed').style.display=dOk?'none':'block';if(!dOk)ok=false;
+  const cOk=x.nom.length>1&&x.tel.replace(/\D/g,'').length>=9;$('#ec').style.display=cOk?'none':'block';if(!cOk)ok=false;
+  if(!ok){(dOk?$('#nom'):dIn).focus();return}
+  const h=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const txt=`🔔 *Nouvelle demande de devis*
+👤 ${x.nom} · 📞 ${x.tel}
+🎉 ${x.type} — ${x.g} convives
+📅 ${fmtDate(x.date)}
+📍 ${x.lieu||'Lieu à préciser'}
+🍽️ ${x.fm}
+➕ ${x.opts.length?x.opts.join(', '):'Aucune option'}
+💶 Estimation : ≈ ${eur(x.total)} (${eur(x.pp)}/pers.)${x.msg?'\n📝 '+x.msg:''}`;
+  $('#waTxt').innerHTML=esc(txt).replace(/\*(.+?)\*/g,'<b>$1</b>')+`<span class="tm">${h} ✓✓</span>`;
+  $('#mObj').textContent=`Devis ${x.type} · ${x.g} pers. · ${fmtDate(x.date)}`;
+  $('#mTab').innerHTML=[['Client',x.nom],['Téléphone',x.tel],['Événement',x.type],['Convives',x.g],['Date',fmtDate(x.date)],['Lieu',x.lieu||'À préciser'],['Formule',x.fm],['Options',x.opts.join(', ')||'Aucune'],['Estimation','≈ '+eur(x.total)],['Précisions',x.msg||'—']]
+    .map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('');
+  $('#waLink').href='https://wa.me/33613802101?text='+encodeURIComponent(txt.replace(/\*/g,''));
+  $('#okMsg').classList.remove('show');const c=$('#conf');c.disabled=false;c.textContent='✅ Confirmer en 1 clic';
+  window._last=x;
+  const g=$('#gerant');g.classList.add('show');setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),80);
+});
+$('#conf').addEventListener('click',function(){
+  const x=window._last||data();this.disabled=true;this.textContent='✔ Confirmé';
+  const ok=$('#okMsg');ok.innerHTML=`<b>Demande confirmée.</b> ${esc(x.nom.split(' ')[0]||'Le client')} reçoit automatiquement : « Bonjour, Camille Traiteur a bien reçu votre demande pour votre ${esc(x.type.toLowerCase())} du ${esc(fmtDate(x.date))} (${x.g} convives). Nous vous envoyons votre devis détaillé très vite ! » — L'événement est ajouté à votre planning.`;
+  ok.classList.add('show');
+});
+
+/* Assistant */
+const QA=[
+ ['Combien de temps à l\'avance réserver ?','Idéalement 2 à 3 mois pour un mariage, 2 à 4 semaines pour un buffet ou cocktail d\'entreprise. Pour une demande urgente, écrivez-nous sur WhatsApp, on fait au mieux !'],
+ ['Gérez-vous les allergies et régimes ?','Oui : options végétariennes, sans gluten ou sans porc sur demande. Précisez-les dans le champ « Précisions » du configurateur.'],
+ ['Livrez-vous et faites-vous le service ?','Oui, livraison et installation sur Lyon et alentours, avec service en salle en option (personnel, vaisselle, nappage).'],
+ ['Comment obtenir mon devis ?','Remplissez le configurateur (2 min) : Camille Traiteur reçoit votre fiche complète et vous recontacte avec un devis détaillé.']
+];
+const bot=$('#bot'),bb=$('#bot-btn');
+const tog=v=>{bot.classList.toggle('show',v);bb.setAttribute('aria-expanded',v)};
+bb.onclick=()=>tog(!bot.classList.contains('show'));$('#bot-x').onclick=()=>tog(false);
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{
+  const m=$('#msgs');m.insertAdjacentHTML('beforeend',`<div class="m u">${q}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${a}${q.startsWith('Comment')?' <a href="#devis" onclick="document.getElementById(\'bot\').classList.remove(\'show\')"><b>Ouvrir le configurateur →</b></a>':''}</div>`);m.scrollTop=m.scrollHeight},350);
+  m.scrollTop=m.scrollHeight};$('#qs').appendChild(b)});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/camille-traiteur-5b24';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
