@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizzeria Cesar — Click & Collect à Toulouse | Commande à emporter sans commission</title>
+<meta name="description" content="Pizzeria Cesar, 5 Rue Carlos Gardel 31300 Toulouse. Commandez vos pizzas à emporter en ligne, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#1c1410">
+<style>
+:root{--red:#c8102e;--red2:#a50d25;--dark:#1c1410;--cream:#fbf6ee;--gold:#e3a83b;--green:#2e7d4f;--ink:#2a211c;--mut:#7a6d63;--line:#eadfd0;--r:16px;--sh:0 8px 28px rgba(28,20,16,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:var(--dark);color:#f5e9d8;font-size:13px;padding:10px 40px 10px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo .pl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:6px;align-items:center}
+#promo .pl a{background:var(--gold);color:var(--dark);padding:4px 12px;border-radius:99px;font-weight:700;text-decoration:none}
+#promo .pl .m{color:#f5e9d8;opacity:.8}
+#promo .x{position:absolute;right:8px;top:8px;font-size:20px;width:28px;height:28px;color:#fff;opacity:.7}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .t{font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1;color:var(--dark)}
+.logo .t small{display:block;font-family:system-ui;font-size:10px;letter-spacing:2.5px;color:var(--red);font-weight:700;margin-top:3px}
+.kbtn{background:var(--dark);color:#fff;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.kbtn .c{background:var(--red);border-radius:99px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#3a1f14,#1c1410)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero .wrap{position:relative;padding:56px 16px 48px}
+.tag{display:inline-block;background:rgba(227,168,59,.18);border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:.5px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(32px,8vw,56px);line-height:1.05;margin:14px 0 10px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:520px;opacity:.92;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{background:rgba(255,255,255,.12);backdrop-filter:blur(4px);padding:6px 12px;border-radius:99px;font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.r{background:var(--red);color:#fff;box-shadow:0 6px 20px rgba(200,16,46,.4)}
+.btn.w{background:#fff;color:var(--dark)}
+.btn.g{background:#25d366;color:#fff}
+.btn.o{border:2px solid var(--line);background:#fff;color:var(--dark)}
+section{padding:44px 0}
+h2{font-family:Georgia,serif;font-size:clamp(26px,6vw,36px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+/* Menu */
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cartBox{position:sticky;top:78px}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:5;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cats button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.it{background:#fff;border-radius:var(--r);padding:14px;display:flex;gap:12px;border:1px solid var(--line);align-items:center}
+.it .ic{width:56px;height:56px;border-radius:14px;background:#fdf0e0;display:grid;place-items:center;font-size:28px;flex:none}
+.it .in{flex:1;min-width:0}
+.it h4{font-size:15px}
+.it p{font-size:12.5px;color:var(--mut);line-height:1.35;margin:2px 0 6px}
+.it .pr{font-weight:800;color:var(--red)}
+.add{background:var(--red);color:#fff;border-radius:12px;padding:9px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:10px;background:var(--dark);color:#fff;font-weight:800;font-size:16px}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* Cart */
+.card{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px;border:1px solid var(--line)}
+.card h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:center}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:12px 0}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--red);background:#fff4f5}
+.pay{font-size:12.5px;background:#f6efe4;border-radius:10px;padding:8px 10px;margin-top:10px}
+/* Sticky mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--red);color:#fff;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;font-weight:700;box-shadow:0 10px 26px rgba(200,16,46,.45)}
+@media(min-width:900px){#bar{display:none!important}}
+/* Manager preview */
+#mgr{display:none;margin-top:16px}
+.mgrbox{background:linear-gradient(160deg,#0b141a,#1f2c33);color:#e9edef;border-radius:20px;padding:16px}
+.mgrbox h4{color:var(--gold);font-size:14px;margin-bottom:10px}
+.wa{background:#005c4b;border-radius:12px 12px 12px 2px;padding:12px;font-size:13.5px;white-space:pre-line;line-height:1.45}
+.wa .h{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:6px;font-size:12px;opacity:.85}
+.mgrbox .conf{margin-top:10px;width:100%;background:#25d366;color:#0b141a;padding:12px;border-radius:12px;font-weight:800}
+.mgrbox .conf.ok{background:#e9edef}
+.mgrbox small{display:block;margin-top:8px;opacity:.7;font-size:11.5px}
+/* Kitchen */
+#kitchen{background:var(--dark);color:#fff}
+#kitchen .sub{color:#c9b8a6}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kstats span{background:rgba(255,255,255,.08);padding:6px 12px;border-radius:99px;font-size:13px}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.tk{background:#2b211b;border-radius:16px;padding:14px;border-left:5px solid var(--gold);animation:pop .4s}
+.tk.prep{border-color:#ff8a3d}.tk.ready{border-color:#3ecf7a;opacity:.85}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.tk .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tk .num{font-weight:800;font-size:17px;font-family:ui-monospace,monospace}
+.st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--gold);color:var(--dark)}
+.prep .st{background:#ff8a3d}.ready .st{background:#3ecf7a}
+.tk ul{list-style:none;margin:8px 0;font-size:14px}
+.tk li{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.tk .meta{font-size:12.5px;color:#c9b8a6}
+.tk .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tk .acts button,.tk .acts a{flex:1;min-width:90px;padding:9px 6px;border-radius:10px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.1);text-align:center;text-decoration:none}
+.tk .acts .a1{background:var(--green)}.tk .acts .a2{background:#e0651c}
+.kempty{border:2px dashed rgba(255,255,255,.2);border-radius:16px;padding:26px;text-align:center;color:#c9b8a6}
+.prod{margin-top:16px;font-size:13px;background:rgba(227,168,59,.12);border:1px solid rgba(227,168,59,.4);padding:10px 12px;border-radius:12px;color:#f3dcb0}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.roi b{font-size:28px;display:block;color:var(--red);font-family:Georgia,serif}
+.roi h4{margin:4px 0}
+.roi p{font-size:14px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.gal img{width:100%;height:150px;object-fit:cover;border-radius:14px;background:#e9d9c3}
+/* Contact */
+.contact{display:grid;gap:14px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.contact .card p{margin:6px 0}
+footer{background:var(--dark);color:#c9b8a6;text-align:center;padding:24px 16px;font-size:13px}
+footer a{color:var(--gold)}
+/* Assistant */
+#bot{position:fixed;right:12px;bottom:12px;z-index:50}
+#botBtn{background:var(--dark);color:#fff;border-radius:99px;height:58px;padding:0 16px;font-weight:700;box-shadow:var(--sh);font-size:14px}
+#botPanel{display:none;position:absolute;right:0;bottom:68px;width:min(330px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);overflow:hidden}
+#botPanel.on{display:block;animation:pop .25s}
+.bh{background:var(--red);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+.bb{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.msg{background:#f4ede3;border-radius:12px 12px 12px 3px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--dark);color:#fff;margin-left:30px;border-radius:12px 12px 3px 12px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--green);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;z-index:99;box-shadow:var(--sh);display:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu Click &amp; Collect personnalisé conçu pour <b>Pizzeria Cesar</b> — Click &amp; Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp
+  <div class="pl"><a href="#carte">Tester une commande ↓</a><a class="m" href="mailto:yliesmess@gmail.com?subject=Pizzeria%20Cesar%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Pizzeria Cesar">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#1c1410"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#e3a83b" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <path d="M32 14 L48 44 Q32 50 16 44 Z" fill="#e3a83b"/>
+      <path d="M32 18 L45 42 Q32 46.5 19 42 Z" fill="#c8102e"/>
+      <circle cx="30" cy="30" r="2.6" fill="#fbf6ee"/><circle cx="36" cy="37" r="2.6" fill="#fbf6ee"/><circle cx="26" cy="39" r="2.2" fill="#2e7d4f"/>
+      <text x="32" y="60" text-anchor="middle" font-family="Georgia" font-size="7" font-weight="700" fill="#e3a83b">C</text>
+    </svg>
+    <span class="t">Pizzeria Cesar<small>TOULOUSE · À EMPORTER</small></span>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 <span class="hide-s">Cuisine</span><span class="c" id="kCount">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="Pizza au feu de bois" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍕 CLICK &amp; COLLECT · 5 RUE CARLOS GARDEL</span>
+    <h1>Vos pizzas <em>prêtes en 15-20 min</em>, sans attendre au téléphone.</h1>
+    <p>Choisissez sur la carte, validez en 30 secondes, récupérez à la Pizzeria Cesar (Toulouse 31300). Paiement sur place.</p>
+    <div class="chips"><span>✅ 0 % commission</span><span>⏱ Retrait express</span><span>💳 Paiement au comptoir</span></div>
+    <div class="cta">
+      <a class="btn r" href="#carte">Commander à emporter</a>
+      <a class="btn w" href="tel:+33619328431">📞 06 19 32 84 31</a>
+    </div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Ajoutez vos pizzas, le panier se met à jour en direct.</p>
+  <div class="layout">
+    <div>
+      <div class="cats" id="cats"></div>
+      <div class="items" id="items"></div>
+      <p class="note">ℹ️ Carte de démonstration : les noms et prix sont des exemples, remplacés par la vraie carte de Pizzeria Cesar à la mise en ligne.</p>
+    </div>
+    <aside id="cartBox">
+      <form class="card" id="form" autocomplete="on">
+        <h3>🛒 Votre commande <span id="cN" style="color:var(--mut);font-size:14px"></span></h3>
+        <div id="cart"></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> Dès que possible<br>15-20 min</label>
+          <label><input type="radio" name="slot" value="time"> Heure précise</label>
+        </div>
+        <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+        <label for="nm">Nom</label><input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+        <label for="tl">Téléphone</label><input id="tl" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{10,16}">
+        <label for="rq">Remarque (optionnel)</label><textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite…"></textarea>
+        <div class="pay">💳 Paiement au comptoir au moment du retrait (CB / espèces).</div>
+        <button class="btn r" style="width:100%;margin-top:12px" id="send">Valider ma commande</button>
+      </form>
+      <div id="mgr"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <h2>📟 Voir l’écran Cuisine / Commandes reçues</h2>
+  <p class="sub">Ce que voit l’équipe en cuisine, en live, dès qu’un client valide sa commande.</p>
+  <div class="kstats"><span>🟡 En attente : <b id="s0">0</b></span><span>🟠 En préparation : <b id="s1">0</b></span><span>🟢 Prêtes : <b id="s2">0</b></span><span>💶 CA du jour : <b id="ca">0 €</b></span></div>
+  <div class="kgrid" id="kgrid"></div>
+  <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec un « bip » sonore. <button style="text-decoration:underline;color:var(--gold);font-size:12px" onclick="clearK()">Vider la démo</button></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Pizzeria Cesar</h2>
+  <p class="sub">Un outil simple qui travaille pendant que vous enfournez.</p>
+  <div class="roi">
+    <div><b>0 %</b><h4>Zéro commission, zéro abonnement</h4><p>Les plateformes prennent jusqu’à 30 % par commande. Ici, chaque euro de la pizza reste à la pizzeria.</p></div>
+    <div><b>−50 %</b><h4>Moins d’appels pendant le rush</h4><p>Les commandes arrivent écrites, sans erreur de prise au téléphone, même le vendredi soir à 20h.</p></div>
+    <div><b>+15 %</b><h4>Panier moyen en hausse</h4><p>Boissons et desserts proposés au bon moment, clients captés le soir et le week-end via Google.</p></div>
+  </div>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=70" alt="Pizza margherita" loading="lazy" onerror="this.style.visibility='hidden'">
+    <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=700&q=70" alt="Pizza sortie du four" loading="lazy" onerror="this.style.visibility='hidden'">
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+    <div class="card">
+      <p><b>📍 Pizzeria Cesar</b><br>5 Rue Carlos Gardel, 31300 Toulouse</p>
+      <p>📞 <a href="tel:+33619328431">+33 6 19 32 84 31</a></p>
+      <div class="cta" style="margin-top:12px">
+        <a class="btn g" href="https://wa.me/33619328431?text=Bonjour%20Pizzeria%20Cesar%2C%20je%20souhaite%20commander%20%C3%A0%20emporter" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=5+Rue+Carlos+Gardel+31300+Toulouse" target="_blank" rel="noopener">🗺 Itinéraire</a>
+      </div>
+    </div>
+    <div class="card" style="background:var(--dark);color:#f5e9d8">
+      <p><b style="color:var(--gold)">Vous êtes le gérant ?</b></p>
+      <p style="font-size:14px">Cette démo peut devenir votre site en 48h : carte réelle, Click &amp; Collect, QR code menu et demande d’avis Google automatique.</p>
+      <a class="btn r" style="margin-top:10px" href="mailto:yliesmess@gmail.com?subject=Pizzeria%20Cesar%20-%20Je%20veux%20mon%20Click%20%26%20Collect">Me répondre →</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer>© Pizzeria Cesar · 5 Rue Carlos Gardel, 31300 Toulouse · Démo Click &amp; Collect — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<button id="bar" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})"><span id="barN">0 article</span><span>Voir le panier · <span id="barT">0 €</span></span></button>
+
+<div id="bot">
+  <div id="botPanel">
+    <div class="bh">💬 Assistant Pizzeria Cesar <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+    <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='33619328431';
+const MENU={
+ "🍕 Pizzas base tomate":[
+  {id:'p1',n:'Margherita',d:'Sauce tomate, mozzarella, basilic, origan',p:9},
+  {id:'p2',n:'Reine',d:'Tomate, mozzarella, jambon, champignons',p:10.5},
+  {id:'p3',n:'Cesar (Maison)',d:'Tomate, mozzarella, merguez, poivrons, œuf, olives',p:12.5},
+  {id:'p4',n:'4 Fromages',d:'Tomate, mozzarella, chèvre, roquefort, emmental',p:11.5},
+  {id:'p5',n:'Orientale',d:'Tomate, mozzarella, viande hachée, oignons, poivrons',p:11.5},
+  {id:'p6',n:'Végétarienne',d:'Tomate, mozzarella, légumes grillés, olives',p:10.5}],
+ "🧀 Base crème":[
+  {id:'c1',n:'Savoyarde',d:'Crème, mozzarella, pommes de terre, lardons, reblochon',p:12.5},
+  {id:'c2',n:'Chèvre-Miel',d:'Crème, mozzarella, chèvre, miel, noix',p:11.5},
+  {id:'c3',n:'Poulet Curry',d:'Crème, mozzarella, poulet, curry, oignons',p:12}],
+ "🥤 Boissons":[
+  {id:'b1',n:'Canette 33 cl',d:'Coca-Cola, Orangina, Ice Tea…',p:2},
+  {id:'b2',n:'Bouteille 1,5 L',d:'Coca-Cola ou Fanta',p:3.5},
+  {id:'b3',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5}],
+ "🍰 Desserts":[
+  {id:'d1',n:'Tiramisu maison',d:'Mascarpone, café, cacao',p:4},
+  {id:'d2',n:'Pizza Nutella',d:'Nutella, banane (à partager)',p:7.5}]
+};
+const ICON={p:'🍕',c:'🧀',b:'🥤',d:'🍰'};
+const ALL={};Object.values(MENU).flat().forEach(i=>ALL[i.id]=i);
+let cat=Object.keys(MENU)[0], cart={};
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+
+function renderCats(){$('cats').innerHTML=Object.keys(MENU).map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();renderItems()})}
+function renderItems(){$('items').innerHTML=MENU[cat].map(i=>{const q=cart[i.id]||0;
+ return `<div class="it"><div class="ic">${ICON[i.id[0]]}</div><div class="in"><h4>${i.n}</h4><p>${i.d}</p><span class="pr">${eur(i.p)}</span></div>
+ ${q?`<div class="qty"><button onclick="chg('${i.id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${i.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`}</div>`}).join('')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✓ '+ALL[id].n+' ajouté');renderItems();renderCart()}
+function totals(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*ALL[k].p}return{n,t}}
+function renderCart(){const ks=Object.keys(cart),{n,t}=totals();
+ $('cart').innerHTML=ks.length?ks.map(k=>`<div class="cl"><span>${ALL[k].n}<br><small style="color:var(--mut)">${eur(ALL[k].p)}</small></span><div class="qty"><button type="button" onclick="chg('${k}',-1)">−</button><span>${cart[k]}</span><button type="button" onclick="chg('${k}',1)">+</button></div><b style="min-width:62px;text-align:right">${eur(ALL[k].p*cart[k])}</b></div>`).join(''):'<p class="empty">Votre panier est vide — ajoutez une pizza 🍕</p>';
+ $('total').textContent=eur(t);$('cN').textContent=n?`(${n})`:'';
+ $('barN').textContent=n+' article'+(n>1?'s':'');$('barT').textContent=eur(t);
+ $('bar').style.display=n?'flex':'none'}
+
+// Créneaux
+function fillSlots(){const s=$('time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h='';
+ for(let i=0;i<12;i++){const x=new Date(d.getTime()+i*900000);const v=x.toTimeString().slice(0,5);h+=`<option>${v}</option>`}s.innerHTML=h}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$('time').style.display=r.value==='time'&&r.checked?'block':'none'});
+
+// Commandes
+const KEY='cesar_orders_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let orders=load();
+function nextNum(){return 101+orders.reduce((m,o)=>Math.max(m,o.num-100),0)}
+$('form').onsubmit=e=>{e.preventDefault();const{n,t}=totals();
+ if(!n){toast('Ajoutez au moins un article 🍕');go('carte');return}
+ const asap=document.querySelector('input[name=slot]:checked').value==='asap';
+ const o={num:nextNum(),items:Object.keys(cart).map(k=>({n:ALL[k].n,q:cart[k],p:ALL[k].p})),total:t,
+  slot:asap?'Dès que possible (15-20 min)':'À '+$('time').value,name:$('nm').value.trim(),tel:$('tl').value.trim(),rq:$('rq').value.trim(),st:0,at:new Date().toTimeString().slice(0,5)};
+ orders.unshift(o);save(orders);renderK();showMgr(o);
+ cart={};renderItems();renderCart();$('rq').value='';
+ toast('✅ Commande #CMD-'+o.num+' envoyée !')};
+function recap(o){return `🍕 Nouvelle commande #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏱ Retrait : ${o.slot}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (paiement au comptoir)`+(o.rq?`\n📝 ${o.rq}`:'')}
+function showMgr(o){const m=$('mgr');m.style.display='block';
+ m.innerHTML=`<div class="card" style="margin-bottom:12px;text-align:center"><div style="font-size:34px">✅</div><b>Merci ${esc(o.name)} ! Commande #CMD-${o.num} reçue.</b><p style="font-size:14px;color:var(--mut)">Retrait : ${esc(o.slot)} · 5 Rue Carlos Gardel · Total ${eur(o.total)}</p>
+ <a class="btn g" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}">💬 Envoyer aussi par WhatsApp</a></div>
+ <div class="mgrbox"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+ <div class="wa"><div class="h">🟢 WhatsApp · Pizzeria Cesar · ${o.at}</div>${esc(recap(o))}</div>
+ <button class="conf" id="cf">Confirmer en 1 clic</button>
+ <small>Le client reçoit automatiquement « Votre commande est confirmée, prête dans 15 min ». La commande apparaît aussi sur l’écran Cuisine ↓</small></div>`;
+ $('cf').onclick=function(){setSt(o.num,1);this.textContent='✅ Confirmée — client prévenu (prête dans 15 min)';this.classList.add('ok');this.disabled=true};
+ m.scrollIntoView({behavior:'smooth',block:'start'})}
+function setSt(num,s){const o=orders.find(x=>x.num===num);if(o){o.st=Math.max(o.st,s);save(orders);renderK()}}
+const ST=['En attente','En préparation','Prête ✓'],CL=['','prep','ready'];
+function renderK(){const c=[0,0,0];let ca=0;orders.forEach(o=>{c[o.st]++;ca+=o.total});
+ $('s0').textContent=c[0];$('s1').textContent=c[1];$('s2').textContent=c[2];$('ca').textContent=eur(ca);
+ $('kCount').textContent=c[0]+c[1];
+ $('kgrid').innerHTML=orders.length?orders.map(o=>`<div class="tk ${CL[o.st]}"><div class="top"><span class="num">#CMD-${o.num}</span><span class="st">${ST[o.st]}</span></div>
+ <div class="meta">⏱ ${esc(o.slot)} · reçue à ${o.at}<br>👤 ${esc(o.name)} · <a href="tel:${esc(o.tel.replace(/[^0-9+]/g,''))}">${esc(o.tel)}</a></div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>${o.rq?`<div class="meta">📝 ${esc(o.rq)}</div>`:''}
+ <div class="meta" style="margin-top:6px"><b style="color:#fff">${eur(o.total)}</b> · paiement au comptoir</div>
+ <div class="acts">${o.st<1?`<button class="a1" onclick="setSt(${o.num},1)">✅ Accepter 15 min</button>`:''}${o.st<2?`<button class="a2" onclick="setSt(${o.num},2)">🔥 Prête</button>`:''}
+ <a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o)+'\nStatut : '+ST[o.st])}">📲 Récap WhatsApp</a></div></div>`).join('')
+ :'<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test sur la carte ↑ : elle apparaîtra ici instantanément.</div>'}
+function clearK(){if(confirm('Vider les commandes de démonstration ?')){orders=[];save(orders);renderK()}}
+window.addEventListener('storage',e=>{if(e.key===KEY){orders=load();renderK()}});
+
+// Assistant
+const FAQ=[
+ ['📍 Adresse & horaires ?','Pizzeria Cesar se trouve 5 Rue Carlos Gardel, 31300 Toulouse. Pour les horaires du jour, appelez le <a href="tel:+33619328431">06 19 32 84 31</a> — ils seront affichés ici à la mise en ligne.'],
+ ['🍕 Carte & allergènes ?','Toute la carte est ci-dessus, par catégorie. Pour un allergène (gluten, lactose, fruits à coque…), indiquez-le dans « Remarque » ou demandez directement au pizzaiolo.'],
+ ['⏱ Délai de retrait ?','Comptez 15-20 min en « Dès que possible », ou choisissez une heure précise. Vous payez au comptoir en récupérant votre commande.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">💬 WhatsApp</a> ou <a href="tel:+33619328431">📞 appeler</a>.']];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('bb');b.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function toggleBot(){$('botPanel').classList.toggle('on')}
+
+renderCats();renderItems();renderCart();fillSlots();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-cesar-d1e0';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
