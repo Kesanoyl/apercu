@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie-Pâtisserie Arts & fils — Click & Collect à Soumagne</title>
+<meta name="description" content="Boulangerie-Pâtisserie Arts & fils, 29 Rue Louis Pasteur, 4630 Soumagne. Commandez pains, couques, pâtisseries et gâteaux en Click & Collect.">
+<meta name="theme-color" content="#3b2416">
+<style>
+:root{--brun:#3b2416;--brun2:#5a3a26;--creme:#fbf5ec;--creme2:#f3e7d4;--or:#c8913f;--or2:#e5b766;--vert:#2e7d4f;--rouge:#b6452c;--txt:#2a1c12;--mut:#7a6656;--r:16px;--sh:0 10px 30px rgba(59,36,22,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--brun);color:#f7e9d3;font-size:13px;position:relative;padding:10px 42px 10px 14px}
+#promo .in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo b{color:var(--or2)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.08);border-radius:20px;padding:2px 9px;font-size:12px}
+#promo a.go{background:var(--or);color:#fff;text-decoration:none;padding:4px 12px;border-radius:20px;font-weight:600;font-size:12px}
+#promo a.rep{color:#e8d2b0;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;color:#f7e9d3;font-size:22px;line-height:1;width:28px;height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,245,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--creme2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-weight:700;font-size:18px;color:var(--brun);line-height:1.05}
+.logo .n small{display:block;font-family:system-ui;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--or);font-weight:600}
+.cartbtn{position:relative;background:var(--brun);color:#fff;border-radius:30px;padding:9px 15px;font-weight:600;font-size:14px}
+.cartbtn i{font-style:normal;position:absolute;top:-6px;right:-6px;background:var(--or);border-radius:50%;min-width:22px;height:22px;font-size:12px;display:grid;place-items:center}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#5a3a26,#2a170c)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:64px 18px 56px}
+.hero .tag{display:inline-block;background:rgba(200,145,63,.9);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:14px 0 10px;max-width:680px}
+.hero p{max-width:540px;opacity:.92}
+.ben{display:grid;gap:10px;margin:22px 0;max-width:640px}
+.ben div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:14px;backdrop-filter:blur(4px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:#fff;padding:13px 22px;border-radius:30px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.btn.dark{background:var(--brun)}
+.btn.green{background:var(--vert)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+/* Sections */
+section{padding:52px 0}
+.st{text-align:center;margin-bottom:26px}
+.st h2{font-size:clamp(24px,5vw,34px);color:var(--brun)}
+.st p{color:var(--mut);max-width:560px;margin:6px auto 0}
+.daily{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.daily .d{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.daily .d .ph{height:150px;background:linear-gradient(135deg,var(--or2),var(--brun2));position:relative}
+.daily .d img{width:100%;height:100%;object-fit:cover;display:block}
+.daily .d .b{padding:12px 14px}
+.daily .d .b small{color:var(--or);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+/* Module */
+#commander{background:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;position:sticky;top:64px;background:#fff;z-index:5;padding-top:8px}
+.tabs button{flex:0 0 auto;background:var(--creme);color:var(--brun);padding:9px 15px;border-radius:30px;font-weight:600;font-size:14px;border:1px solid var(--creme2)}
+.tabs button.on{background:var(--brun);color:#fff;border-color:var(--brun)}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+.prods{display:grid;grid-template-columns:1fr;gap:10px}
+.p{display:flex;gap:12px;align-items:center;background:var(--creme);border-radius:14px;padding:10px;border:1px solid var(--creme2)}
+.p .em{flex:0 0 54px;height:54px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:28px}
+.p .i{flex:1;min-width:0}
+.p .i b{display:block;font-size:15px}
+.p .i span{font-size:12.5px;color:var(--mut)}
+.p .pr{font-weight:700;color:var(--brun);white-space:nowrap;font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;background:var(--brun);color:#fff;font-size:18px;line-height:1}
+.qty button.m{background:#fff;color:var(--brun);border:1px solid var(--creme2)}
+.qty em{font-style:normal;min-width:16px;text-align:center;font-weight:700}
+.cake{background:linear-gradient(135deg,#fff8ee,#f6e6cd);border:1px dashed var(--or);border-radius:var(--r);padding:16px;margin-top:6px}
+.cake h3{color:var(--brun);margin-bottom:8px}
+label{display:block;font-size:13px;font-weight:600;color:var(--brun2);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #dccbb2;background:#fff;font:inherit;font-size:16px;color:var(--txt)}
+textarea{resize:vertical;min-height:60px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cart{background:var(--creme);border-radius:var(--r);padding:16px;border:1px solid var(--creme2);align-self:start}
+.cart h3{color:var(--brun);display:flex;justify-content:space-between}
+.cl{list-style:none;margin:10px 0;font-size:14px}
+.cl li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed #e2d3bd}
+.cl .empty{color:var(--mut);justify-content:center;border:0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:var(--brun);margin:8px 0}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slots button{background:#fff;border:1px solid #dccbb2;border-radius:20px;padding:7px 11px;font-size:13px;color:var(--brun)}
+.slots button.on{background:var(--or);color:#fff;border-color:var(--or)}
+.err{color:var(--rouge);font-size:13px;margin-top:8px;min-height:18px}
+/* Gérant preview */
+#apercu{display:none;margin-top:22px;background:#0b141a;border-radius:20px;padding:16px;color:#e9edef;animation:pop .4s ease}
+#apercu.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#apercu h3{color:#fff;font-size:17px;margin-bottom:4px}
+#apercu .sub{font-size:12.5px;color:#8696a0;margin-bottom:12px}
+.wa{background:#202c33;border-radius:14px;overflow:hidden}
+.wa .top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1f2c34;border-bottom:1px solid #2a3942}
+.wa .av{width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.wa .msg{margin:12px;background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;white-space:pre-line;line-height:1.45}
+.wa .msg small{display:block;text-align:right;color:#a8d5c8;font-size:11px;margin-top:4px}
+.wa .act{display:flex;gap:8px;padding:0 12px 12px;flex-wrap:wrap}
+.mail{margin-top:10px;background:#fff;color:#222;border-radius:12px;padding:10px 12px;font-size:13px}
+.mail b{color:var(--brun)}
+.note{font-size:12px;color:#8696a0;margin-top:10px;text-align:center}
+/* Ecran boutique */
+#ecran{background:#1d130c;color:#f3e7d4}
+#ecran .st h2{color:#f7e2bd}
+#ecran .st p{color:#bfa98f}
+.kbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.kbar span{background:#2c1e14;border-radius:20px;padding:6px 12px;font-size:13px}
+.kbar b{color:var(--or2)}
+.orders{display:grid;gap:12px}
+.o{background:#2c1e14;border-radius:14px;padding:14px;border-left:5px solid var(--or);animation:pop .4s ease}
+.o.val{border-left-color:#4a90d9}
+.o.ok{border-left-color:#4caf50;opacity:.85}
+.o .h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.o .h b{font-size:16px;color:#fff}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:#5a3d1e;color:#ffd79a}
+.o.val .badge{background:#1f3c5c;color:#a9d2ff}
+.o.ok .badge{background:#1f4a2a;color:#a8e6b4}
+.o ul{list-style:none;margin:8px 0;font-size:14px;color:#e9d9c2}
+.o .meta{font-size:12.5px;color:#bfa98f}
+.o .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.o .act button{padding:9px 14px;border-radius:10px;font-weight:700;font-size:13.5px;background:#3d2a1c;color:#f3e7d4}
+.o .act button.v{background:#2b5d8f;color:#fff}
+.o .act button.r{background:var(--vert);color:#fff}
+.o .act button:disabled{opacity:.35;cursor:default}
+.kempty{text-align:center;color:#a8927a;padding:26px;border:1px dashed #4a3626;border-radius:14px}
+.kfoot{text-align:center;margin-top:14px}
+.kfoot button{background:none;color:#a8927a;text-decoration:underline;font-size:13px}
+/* ROI */
+.roi{display:grid;gap:14px}
+.roi div{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border-top:4px solid var(--or)}
+.roi .ic{font-size:30px}
+.roi h3{color:var(--brun);margin:6px 0 4px;font-size:19px}
+.roi p{color:var(--mut);font-size:14.5px}
+/* Contact */
+#contact{background:var(--creme2)}
+.cgrid{display:grid;gap:14px}
+.cc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.cc h3{color:var(--brun);margin-bottom:8px}
+.cc p{margin:4px 0;font-size:15px}
+.cc .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map{border:0;width:100%;height:240px;border-radius:var(--r);background:#e8dcc8}
+footer{background:var(--brun);color:#d8c3a5;text-align:center;padding:24px 18px 90px;font-size:13px}
+footer a{color:var(--or2)}
+/* Sticky mobile cart */
+#mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--brun);color:#fff;border-radius:40px;padding:12px 18px;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700}
+#mbar.show{display:flex}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--vert);color:#fff;padding:10px 18px;border-radius:30px;z-index:60;font-weight:600;font-size:14px;transition:transform .3s;box-shadow:var(--sh)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:760px){
+ .ben{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:1.5fr 1fr}
+ .cart{position:sticky;top:130px}
+ .prods{grid-template-columns:1fr 1fr}
+ .daily .d{flex:0 0 260px}
+ .orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .roi,.cgrid{grid-template-columns:repeat(3,1fr)}
+ .cgrid .map{grid-column:span 1;height:100%}
+ #mbar{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="promo" role="region" aria-label="Aperçu personnalisé">
+ <div class="in">
+  <span>✨ Aperçu Click & Collect personnalisé conçu pour <b>Boulangerie-Pâtisserie Arts & fils</b></span>
+  <span class="chips"><span>🥐 Click & Collect sans attente</span><span>🎂 Gâteaux & plateaux à l’avance</span><span>📟 Commandes reçues instantanément</span></span>
+  <a class="go" href="#commander">Tester la carte ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Arts%20%26%20fils">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Arts & fils">
+   <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#3b2416"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#c8913f" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <path d="M14 36c4-10 12-15 18-15s14 5 18 15c-3 3-9 5-18 5s-15-2-18-5z" fill="#e5b766"/>
+    <path d="M22 27l3 9M29 23l2 13M36 23l-1 13M43 27l-3 9" stroke="#a8682a" stroke-width="2" stroke-linecap="round"/>
+    <text x="32" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#fbf5ec">A&amp;F</text>
+   </svg>
+   <span class="n">Arts &amp; fils<small>Boulangerie · Pâtisserie</small></span>
+  </a>
+  <button class="cartbtn" onclick="goCart()">🧺 Panier <i id="cc">0</i></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">📍 Soumagne · Pays de Liège</span>
+  <h1>Votre pain chaud et vos gâteaux, prêts quand vous arrivez.</h1>
+  <p>Boulangerie-Pâtisserie Arts &amp; fils — commandez en ligne en 30 secondes, retirez en boutique au 29 Rue Louis Pasteur, sans faire la file.</p>
+  <div class="ben">
+   <div>🥖 <b>Click &amp; Collect</b><br>pains, couques &amp; pâtisseries sans attente</div>
+   <div>🎂 <b>Gâteaux &amp; plateaux</b><br>commandés pour la date de votre choix</div>
+   <div>📟 <b>Côté boutique</b><br>chaque commande reçue instantanément</div>
+  </div>
+  <div class="cta">
+   <a class="btn" href="#commander">Commander maintenant</a>
+   <a class="btn ghost" href="#ecran">Voir l’écran boutique</a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="st"><h2>Les spécialités du jour</h2><p>Mises à jour chaque matin par la boutique, en 10 secondes depuis le téléphone.</p></div>
+  <div class="daily">
+   <div class="d"><div class="ph"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=70" alt="Couques au beurre" loading="lazy" onerror="this.remove()"></div><div class="b"><small>Sortie du four 7h</small><h3>Couques au beurre</h3><p style="color:var(--mut);font-size:14px">Feuilletage pur beurre, doré à point.</p></div></div>
+   <div class="d"><div class="ph"><img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=70" alt="Pain de campagne" loading="lazy" onerror="this.remove()"></div><div class="b"><small>Pain du jour</small><h3>Campagne au levain</h3><p style="color:var(--mut);font-size:14px">Croûte craquante, mie alvéolée.</p></div></div>
+   <div class="d"><div class="ph"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=70" alt="Pâtisseries" loading="lazy" onerror="this.remove()"></div><div class="b"><small>Douceur du week-end</small><h3>Tarte au riz</h3><p style="color:var(--mut);font-size:14px">La spécialité de chez nous, crémeuse et vanillée.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="commander">
+ <div class="wrap">
+  <div class="st"><h2>Commander en Click &amp; Collect</h2><p>Choisissez, sélectionnez votre créneau, c’est prêt à votre arrivée. Paiement sur place.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid">
+   <div>
+    <div class="prods" id="prods"></div>
+    <div class="cake" id="cakeBox" style="display:none">
+     <h3>🎂 Gâteau sur commande</h3>
+     <p style="font-size:13.5px;color:var(--mut)">Anniversaire, communion, baptême… préparé pour la date de votre choix (48h minimum).</p>
+     <label for="cType">Gâteau</label>
+     <select id="cType"><option value="Fraisier|4.5">Fraisier — 4,50 €/part</option><option value="Forêt-Noire|4.2">Forêt-Noire — 4,20 €/part</option><option value="Trois chocolats|4.5">Trois chocolats — 4,50 €/part</option><option value="Moka|4">Moka — 4,00 €/part</option><option value="Merveilleux géant|4.2">Merveilleux géant — 4,20 €/part</option></select>
+     <div class="row2">
+      <div><label for="cParts">Nombre de parts</label><select id="cParts"><option>6</option><option selected>8</option><option>10</option><option>12</option><option>16</option><option>20</option></select></div>
+      <div><label for="cDate">Pour le</label><input type="date" id="cDate"></div>
+     </div>
+     <label for="cMsg">Inscription (facultatif)</label>
+     <input id="cMsg" maxlength="40" placeholder="Joyeux anniversaire Lucie !">
+     <button class="btn dark" style="margin-top:12px;width:100%" onclick="addCake()">Ajouter le gâteau au panier</button>
+    </div>
+   </div>
+
+   <aside class="cart" id="cart">
+    <h3><span>🧺 Mon panier</span><span id="cn" style="font-size:14px;color:var(--mut)"></span></h3>
+    <ul class="cl" id="cl"></ul>
+    <div class="tot"><span>Total</span><span id="tt">0,00 €</span></div>
+    <label>Jour de retrait</label>
+    <div class="slots" id="days"></div>
+    <label>Créneau</label>
+    <div class="slots" id="slots"></div>
+    <div class="row2">
+     <div><label for="nm">Prénom</label><input id="nm" autocomplete="given-name" placeholder="Marie"></div>
+     <div><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel" placeholder="0470 12 34 56"></div>
+    </div>
+    <label for="nt">Remarque</label>
+    <input id="nt" placeholder="Baguette bien cuite svp">
+    <div class="err" id="err"></div>
+    <button class="btn green" style="width:100%" onclick="submitOrder()">✅ Valider ma commande</button>
+    <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:8px">Paiement en boutique au retrait · Aucun frais</p>
+   </aside>
+  </div>
+
+  <div id="apercu" aria-live="polite">
+   <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+   <p class="sub">Au moment où le client valide, la boutique reçoit ceci sur son téléphone :</p>
+   <div class="wa">
+    <div class="top"><div class="av">A&amp;F</div><div><b style="font-size:14px">Commandes Arts &amp; fils</b><div style="font-size:11.5px;color:#8696a0">Notification WhatsApp pro · maintenant</div></div></div>
+    <div class="msg" id="waMsg"></div>
+    <div class="act">
+     <button class="btn green" id="confBtn" style="padding:10px 16px;font-size:14px" onclick="confirmFromNotif()">Confirmer en 1 clic</button>
+     <a class="btn ghost" style="padding:8px 14px;font-size:14px;color:#e9edef" href="#ecran">Voir l’écran boutique</a>
+    </div>
+   </div>
+   <div class="mail" id="mailBox"></div>
+   <p class="note">📲 Connectable à votre WhatsApp pro en 2 min — le client reçoit aussi un SMS « Votre commande est prête ».</p>
+  </div>
+ </div>
+</section>
+
+<section id="ecran">
+ <div class="wrap">
+  <div class="st"><h2>📟 Écran Boutique / Commandes reçues</h2><p>La tablette derrière le comptoir : chaque commande arrive ici en direct. Un clic pour valider, un clic quand c’est prêt.</p></div>
+  <div class="kbar"><span>⏳ En attente : <b id="k1">0</b></span><span>👩‍🍳 Validées : <b id="k2">0</b></span><span>🎁 Prêtes : <b id="k3">0</b></span><span>💶 CA du jour : <b id="k4">0 €</b></span></div>
+  <div class="orders" id="orders"></div>
+  <div class="kfoot"><button onclick="resetOrders()">Vider l’écran de démonstration</button></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="st"><h2>Ce que ça change concrètement pour Arts &amp; fils</h2></div>
+  <div class="roi">
+   <div><span class="ic">⏱️</span><h3>Moins de téléphone, plus de fournil</h3><p>Fini les commandes de gâteaux notées à la main pendant le rush. Tout arrive écrit, avec date, parts et inscription : ~1h gagnée par semaine et zéro oubli.</p></div>
+   <div><span class="ic">🌙</span><h3>Des clients captés le soir &amp; le week-end</h3><p>Le client commande à 22h depuis son canapé pour le dimanche matin. Votre boutique vend même fermée — et sur Google, on vous trouve enfin.</p></div>
+   <div><span class="ic">💶</span><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prélève 15–30 %. Le site est à vous, livré en 48h, et chaque euro commandé reste dans votre caisse.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="st"><h2>Nous trouver</h2></div>
+  <div class="cgrid">
+   <div class="cc">
+    <h3>📍 La boutique</h3>
+    <p><b>Boulangerie-Pâtisserie Arts &amp; fils</b></p>
+    <p>29 Rue Louis Pasteur<br>4630 Soumagne (Liège)</p>
+    <div class="btns"><a class="btn dark" style="padding:10px 16px;font-size:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=29+Rue+Louis+Pasteur+4630+Soumagne">Itinéraire</a></div>
+   </div>
+   <div class="cc">
+    <h3>📞 Contact</h3>
+    <p><a href="tel:+3243629923">+32 4 362 99 23</a></p>
+    <p><a href="https://www.facebook.com/BoulangerieArts/" target="_blank" rel="noopener">Facebook · BoulangerieArts</a></p>
+    <div class="btns">
+     <a class="btn" style="padding:10px 16px;font-size:14px" href="tel:+3243629923">Appeler la boutique</a>
+     <a class="btn ghost" style="padding:8px 14px;font-size:14px;color:var(--brun)" href="https://www.facebook.com/BoulangerieArts/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+   </div>
+   <iframe class="map" title="Carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.735%2C50.62%2C5.765%2C50.64&layer=mapnik"></iframe>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ © <span id="yr"></span> Boulangerie-Pâtisserie Arts &amp; fils · 29 Rue Louis Pasteur, 4630 Soumagne<br>
+ Démo Click &amp; Collect personnalisée · <a href="mailto:yliesmess@gmail.com?subject=Site%20Arts%20%26%20fils">Me répondre →</a>
+</footer>
+
+<div id="mbar" onclick="goCart()"><span>🧺 <span id="mbN">0</span> article(s)</span><span id="mbT">0,00 €</span><span>Voir →</span></div>
+<div id="toast"></div>
+
+<script>
+const CAT={
+ "🥖 Pains":[["Baguette tradition","Croustillante, levain naturel",1.3,"🥖"],["Campagne au levain","800 g, croûte épaisse",3.9,"🍞"],["Pain gris","Le classique belge, 800 g",3.2,"🍞"],["Cramique","Brioche aux raisins",4.8,"🍞"],["Craquelin","Brioche au sucre perlé",5.2,"🧁"],["Pain multicéréales","Graines de lin, tournesol",3.6,"🌾"]],
+ "🥐 Couques":[["Croissant pur beurre","",1.2,"🥐"],["Pain au chocolat","Deux barres de chocolat noir",1.4,"🍫"],["Couque suisse","Crème pâtissière & raisins",1.8,"🥮"],["Couque au beurre","Spécialité maison",1.5,"🥐"],["Gaufre de Liège","Au sucre perlé",1.9,"🧇"]],
+ "🍰 Pâtisseries":[["Tarte au riz","Part individuelle",2.8,"🥧"],["Éclair au chocolat","",2.9,"🍫"],["Merveilleux","Meringue & crème chantilly",3.2,"🍥"],["Tarte aux fraises","Part individuelle",3.4,"🍓"],["Mille-feuille","",3.3,"🍰"]],
+ "🎂 Gâteaux & plateaux":[["Plateau mignardises","24 pièces assorties",29,"🍱"],["Plateau couques","12 mini-viennoiseries",14.5,"🥐"],["Tarte au riz entière","8 parts",17,"🥧"]]
+};
+const SLOTS=["7:00–8:00","8:00–9:00","9:00–10:00","10:00–11:00","11:00–12:00","14:00–15:00","16:00–17:00","17:00–18:00"];
+const $=id=>document.getElementById(id);
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+let cart={}, tab=Object.keys(CAT)[0], day=0, slot=null, last=null;
+const KEY="artsfils_orders_v1";
+let orders=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function dayLabel(i){const d=new Date();d.setDate(d.getDate()+i);return i==0?"Aujourd’hui":i==1?"Demain":d.toLocaleDateString("fr-BE",{weekday:"short",day:"numeric"});}
+function dayDate(i){const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString("fr-BE",{weekday:"long",day:"numeric",month:"long"});}
+
+function renderTabs(){
+ $("tabs").innerHTML=Object.keys(CAT).map(k=>`<button class="${k==tab?"on":""}" onclick="setTab('${k}')">${k}</button>`).join("");
+}
+function setTab(k){tab=k;renderTabs();renderProds();}
+function renderProds(){
+ $("prods").innerHTML=CAT[tab].map(([n,d,p,e])=>{const q=cart[n]?cart[n].q:0;const id=n.replace(/'/g,"\\'");
+  return `<div class="p"><div class="em">${e}</div><div class="i"><b>${n}</b><span>${d||"&nbsp;"}</span><div class="pr">${eur(p)}</div></div>
+  <div class="qty">${q?`<button class="m" onclick="chg('${id}',-1)" aria-label="Retirer">−</button><em>${q}</em>`:""}<button onclick="chg('${id}',1,${p})" aria-label="Ajouter">+</button></div></div>`}).join("");
+ $("cakeBox").style.display=tab.includes("Gâteaux")?"block":"none";
+}
+function chg(n,d,p){
+ if(!cart[n]){if(d<0)return;cart[n]={q:0,p:p}}
+ cart[n].q+=d; if(cart[n].q<=0)delete cart[n];
+ renderProds();renderCart();
+ if(d>0)toast("Ajouté : "+n);
+}
+function addCake(){
+ const [t,pp]=$("cType").value.split("|"), parts=+$("cParts").value, dt=$("cDate").value, msg=$("cMsg").value.trim();
+ if(!dt){toast("Choisissez une date pour le gâteau","#b6452c");$("cDate").focus();return;}
+ const fd=new Date(dt+"T12:00").toLocaleDateString("fr-BE",{weekday:"short",day:"numeric",month:"short"});
+ const name=`🎂 ${t} ${parts} parts — pour le ${fd}${msg?` « ${msg} »`:""}`;
+ cart[name]={q:1,p:+pp*parts,cake:true};
+ renderCart();toast("Gâteau ajouté au panier");
+}
+function renderCart(){
+ const items=Object.entries(cart);let n=0,t=0;
+ $("cl").innerHTML=items.length?items.map(([k,v])=>{n+=v.q;t+=v.q*v.p;return `<li><span>${v.q}× ${k}</span><b>${eur(v.q*v.p)}</b></li>`}).join(""):'<li class="empty">Votre panier est vide — ajoutez un produit 🥐</li>';
+ $("tt").textContent=eur(t);$("cc").textContent=n;$("cn").textContent=n?n+" article(s)":"";
+ $("mbN").textContent=n;$("mbT").textContent=eur(t);
+ $("mbar").classList.toggle("show",n>0);
+}
+function renderDays(){
+ $("days").innerHTML=[0,1,2,3].map(i=>`<button class="${i==day?"on":""}" onclick="day=${i};renderDays();renderSlots()">${dayLabel(i)}</button>`).join("");
+}
+function renderSlots(){
+ const h=new Date().getHours();
+ const av=SLOTS.filter(s=>day>0||parseInt(s)>h);
+ if(!av.includes(slot))slot=null;
+ $("slots").innerHTML=av.length?av.map(s=>`<button class="${s==slot?"on":""}" onclick="slot='${s}';renderSlots()">${s}</button>`).join(""):'<span style="font-size:13px;color:var(--mut)">Plus de créneau aujourd’hui — choisissez demain.</span>';
+}
+function submitOrder(){
+ const items=Object.entries(cart);const err=$("err");
+ if(!items.length){err.textContent="Ajoutez au moins un produit au panier.";return;}
+ if(!slot){err.textContent="Choisissez un créneau de retrait.";return;}
+ const nm=$("nm").value.trim(),ph=$("ph").value.trim();
+ if(!nm||ph.replace(/\D/g,"").length<8){err.textContent="Indiquez votre prénom et un téléphone valide.";return;}
+ err.textContent="";
+ const total=items.reduce((s,[k,v])=>s+v.q*v.p,0);
+ const o={id:"A"+String(Date.now()).slice(-4),nm,ph,nt:$("nt").value.trim(),items:items.map(([k,v])=>({n:k,q:v.q,p:v.p})),total,day:dayDate(day),slot,st:0,at:new Date().toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"})};
+ orders.unshift(o);save();last=o.id;
+ showPreview(o);
+ cart={};renderCart();renderProds();$("nt").value="";
+ toast("Commande "+o.id+" envoyée à la boutique ✅");
+}
+function showPreview(o){
+ const lines=o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n");
+ $("waMsg").innerHTML=`🛎️ <b>Nouvelle commande ${o.id}</b>\n👤 ${esc(o.nm)} · ${esc(o.ph)}\n📅 Retrait ${o.day}, ${o.slot}\n${esc(lines)}\n💶 <b>Total : ${eur(o.total)}</b> (paiement en boutique)${o.nt?"\n📝 "+esc(o.nt):""}<small>${o.at} ✓✓</small>`;
+ $("mailBox").innerHTML=`✉️ <b>Copie e-mail</b> — Objet : « Commande ${o.id} – ${esc(o.nm)} – retrait ${o.slot} » · ajoutée automatiquement à l’écran boutique.`;
+ const b=$("confBtn");b.disabled=false;b.textContent="Confirmer en 1 clic";b.style.background="";
+ $("apercu").classList.add("show");
+ setTimeout(()=>$("apercu").scrollIntoView({behavior:"smooth",block:"start"}),150);
+}
+function confirmFromNotif(){
+ const o=orders.find(x=>x.id==last);if(o&&o.st<1){o.st=1;save();}
+ const b=$("confBtn");b.textContent="✅ Confirmée — SMS envoyé au client";b.disabled=true;b.style.background="#1f6b43";
+ toast("Commande confirmée · le client est prévenu");
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function save(){localStorage.setItem(KEY,JSON.stringify(orders));renderOrders();}
+function setSt(id,s){const o=orders.find(x=>x.id==id);if(o){o.st=s;save();if(s==2)toast("🎁 "+o.id+" prête — SMS envoyé à "+o.nm);}}
+function renderOrders(){
+ const L=["⏳ En attente","👩‍🍳 Validée","🎁 Prête"],C=["","val","ok"];
+ $("k1").textContent=orders.filter(o=>o.st==0).length;$("k2").textContent=orders.filter(o=>o.st==1).length;$("k3").textContent=orders.filter(o=>o.st==2).length;
+ $("k4").textContent=eur(orders.reduce((s,o)=>s+o.total,0));
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="o ${C[o.st]}"><div class="h"><b>#${o.id} · ${esc(o.nm)}</b><span class="badge">${L[o.st]}</span></div>
+ <div class="meta">📅 ${o.day} · ${o.slot} · reçue à ${o.at}</div>
+ <ul>${o.items.map(i=>`<li>${i.q}× ${esc(i.n)}</li>`).join("")}</ul>
+ ${o.nt?`<div class="meta">📝 ${esc(o.nt)}</div>`:""}
+ <div class="meta">📞 ${esc(o.ph)} · <b style="color:#ffd79a">${eur(o.total)}</b></div>
+ <div class="act"><button class="v" ${o.st>=1?"disabled":""} onclick="setSt('${o.id}',1)">✅ Valider</button><button class="r" ${o.st>=2?"disabled":""} onclick="setSt('${o.id}',2)">🎁 Prête</button>${o.st==2?`<button onclick="delO('${o.id}')">Retirée ✓</button>`:""}</div></div>`).join("")
+ :'<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test ci-dessus : elle apparaîtra ici instantanément 👆</div>';
+}
+function delO(id){orders=orders.filter(o=>o.id!=id);save();}
+function resetOrders(){if(confirm("Vider toutes les commandes de démonstration ?")){orders=[];save();}}
+function goCart(){$("cart").scrollIntoView({behavior:"smooth",block:"start"});}
+let tt;function toast(m,c){const t=$("toast");t.textContent=m;t.style.background=c||"";t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
+
+(function init(){
+ const min=new Date();min.setDate(min.getDate()+2);const iso=min.toISOString().slice(0,10);
+ $("cDate").min=iso;$("cDate").value=iso;
+ $("yr").textContent=new Date().getFullYear();
+ if(new Date().getHours()>=17)day=1;
+ renderTabs();renderProds();renderCart();renderDays();renderSlots();renderOrders();
+ window.addEventListener("storage",e=>{if(e.key==KEY){orders=JSON.parse(e.newValue||"[]");renderOrders();}});
+})();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boulangerie-patisserie-e767';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
