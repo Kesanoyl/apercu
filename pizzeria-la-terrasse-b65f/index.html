@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzeria La Terrasse — Click & Collect à Bordeaux</title>
+<meta name="description" content="Pizzeria La Terrasse, 3 Rue de l'Esplanade, Bordeaux. Commandez en ligne et retirez votre pizza sans attendre. Paiement au comptoir.">
+<meta name="theme-color" content="#1c1714">
+<style>
+:root{--ink:#1c1714;--ink2:#2a221d;--cream:#fbf5ec;--paper:#fff;--tomato:#d63f26;--tomato2:#b8321c;--basil:#2f6b3a;--gold:#e9b44c;--muted:#7a6d63;--line:#eadfd1;--r:16px;--sh:0 10px 30px rgba(28,23,20,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:84px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tomato)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,#2f6b3a,#24532d);color:#fff;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--gold)}
+#promo .pill{display:inline-flex;gap:8px;flex-wrap:wrap}
+#promo .pill span{background:rgba(255,255,255,.12);padding:2px 9px;border-radius:99px}
+#promo .acts{display:flex;gap:10px;align-items:center}
+#promo .acts button{background:var(--gold);color:var(--ink);font-weight:700;padding:5px 12px;border-radius:99px;font-size:12.5px}
+#promo .acts a{font-size:12.5px;opacity:.9}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;color:#fff;background:rgba(0,0,0,.15)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(28,23,20,.96);backdrop-filter:blur(8px);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:18px;letter-spacing:.3px;display:block;line-height:1}
+.brand small{font-size:11px;opacity:.7;letter-spacing:2px;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--ink2);border:1px solid #4a3d34;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.badge{background:var(--tomato);color:#fff;min-width:20px;height:20px;border-radius:99px;font-size:11.5px;display:inline-grid;place-items:center;padding:0 6px}
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--ink);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,23,20,.2),rgba(28,23,20,.92))}
+.hero .wrap{position:relative;z-index:2;padding:56px 18px 40px}
+.tag{display:inline-block;background:rgba(233,180,76,.18);color:var(--gold);border:1px solid rgba(233,180,76,.4);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,8vw,54px);margin-bottom:12px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{font-size:16.5px;opacity:.9;max-width:560px;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:12px;font-size:13.5px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--tomato);color:#fff}.btn-red:hover{background:var(--tomato2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-green{background:#25d366;color:#08311a}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-block{width:100%}
+/* Sections */
+section{padding:46px 0}
+.sh{margin-bottom:20px}
+.sh h2{font-size:clamp(26px,6vw,36px)}
+.sh p{color:var(--muted);margin-top:6px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--cream);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--paper);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(28,23,20,.05);border:1px solid var(--line)}
+.item .ic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:30px;background:#fdf0e3}
+.item .tx{flex:1;min-width:0}
+.item h3{font-size:16.5px;font-family:inherit;font-weight:700}
+.item p{font-size:13px;color:var(--muted);line-height:1.35}
+.item .pr{font-weight:800;color:var(--tomato);margin-top:4px}
+.add{background:var(--ink);color:#fff;padding:9px 13px;border-radius:12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:10px;background:#f2e8dc;font-weight:800;font-size:17px}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* Cart bar */
+#cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--tomato);color:#fff;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(214,63,38,.4);transform:translateY(130%);transition:transform .3s;max-width:560px;margin:0 auto}
+#cartbar.show{transform:none}
+/* Sheets */
+.ov{position:fixed;inset:0;background:rgba(20,15,12,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--cream);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-width:620px;margin:0 auto;padding:8px 18px 28px}
+.sheet.show{transform:none}
+.grab{width:44px;height:5px;background:#d8cbbb;border-radius:9px;margin:6px auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.shead h3{font-size:22px}
+.close{width:36px;height:36px;border-radius:50%;background:#efe4d6;font-size:20px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line .n{flex:1;font-weight:600;font-size:14.5px}
+.line .n small{display:block;color:var(--muted);font-weight:400}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:14px 0}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.seg label{border:1.5px solid var(--line);border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:13.5px;background:#fff;cursor:pointer}
+.seg input{display:none}
+.seg input:checked+label{border-color:var(--tomato);background:#fdeee9;color:var(--tomato2)}
+.pay{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+/* Confirmation + manager preview */
+.ok{text-align:center;padding:6px 0 14px}
+.ok .big{font-size:46px}
+.ok h3{font-size:24px;margin:4px 0}
+.num{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;padding:6px 14px;border-radius:10px;letter-spacing:1px;margin:6px 0}
+.mgr{background:#fff;border:2px solid var(--basil);border-radius:18px;padding:14px;margin-top:10px}
+.mgr h4{font-size:15px;color:var(--basil);margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:12px}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wa .hd i{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff}
+.bub{background:#dcf8c6;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub time{display:block;text-align:right;font-size:11px;color:#667}
+.mgr .acts{display:grid;gap:8px;margin-top:10px}
+.confd{background:#e6f4ea;color:var(--basil);border-radius:12px;padding:12px;font-weight:700;text-align:center;display:none}
+.mini{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+/* Kitchen */
+#cuisine{background:var(--ink);color:#fff}
+#cuisine .sh p{color:#b9aca1}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kstats div{background:var(--ink2);border:1px solid #3b312a;border-radius:14px;padding:12px;text-align:center}
+.kstats b{display:block;font-size:24px;color:var(--gold)}
+.kstats span{font-size:12px;color:#b9aca1}
+.kinfo{background:rgba(47,107,58,.25);border:1px solid rgba(80,160,95,.5);color:#cfe9d4;border-radius:12px;padding:11px 13px;font-size:13.5px;margin-bottom:16px}
+#orders{display:grid;gap:12px}
+@media(min-width:760px){#orders{grid-template-columns:1fr 1fr}}
+.ord{background:#fff;color:var(--ink);border-radius:16px;padding:14px;border-left:6px solid var(--gold);animation:pop .4s}
+.ord.prep{border-color:var(--tomato)}.ord.ready{border-color:var(--basil);opacity:.92}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.ord .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .top b{font-size:17px}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff4dc;color:#8a5a00}
+.prep .st{background:#fdeee9;color:var(--tomato2)}.ready .st{background:#e6f4ea;color:var(--basil)}
+.ord ul{list-style:none;font-size:14.5px;margin:6px 0;padding:8px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.ord .meta{font-size:13px;color:var(--muted)}
+.ord .rk{font-size:13px;background:#fff8e6;border-radius:8px;padding:6px 8px;margin-top:6px}
+.ord .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ord .bt button,.ord .bt a{flex:1;min-width:120px;padding:10px;border-radius:10px;font-weight:700;font-size:13px;text-align:center;text-decoration:none}
+.b1{background:#fff4dc;color:#8a5a00}.b2{background:var(--tomato);color:#fff}.b3{background:#25d366;color:#08311a}
+.empty{background:var(--ink2);border:1.5px dashed #4a3d34;border-radius:16px;padding:28px;text-align:center;color:#b9aca1}
+.ktools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ktools button{font-size:13px;padding:9px 14px;border-radius:10px;background:var(--ink2);border:1px solid #4a3d34}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line);box-shadow:var(--sh)}
+.card .e{font-size:30px}
+.card h3{font-size:19px;margin:8px 0 6px}
+.card p{font-size:14.5px;color:var(--muted)}
+.card b{color:var(--tomato)}
+/* Contact */
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1.2fr 1fr}}
+.cbox{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.cbox p{margin-bottom:10px;font-size:15px}
+.cbtns{display:grid;gap:8px}
+footer{background:var(--ink);color:#b9aca1;font-size:13px;text-align:center;padding:26px 18px 30px}
+footer a{color:var(--gold)}
+/* Assistant */
+#botBtn{position:fixed;right:14px;bottom:86px;z-index:50;background:var(--ink);color:#fff;border-radius:99px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);border:2px solid var(--gold)}
+#bot{position:fixed;right:12px;bottom:146px;z-index:55;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden;transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;transition:.25s;transform-origin:bottom right}
+#bot.show{transform:none;opacity:1;pointer-events:auto}
+#bot .bh{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bb{padding:12px;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#f7f1e8}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px}
+.msg.b{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.u{background:var(--tomato);color:#fff;align-self:flex-end}
+#bot .qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+#bot .qs button{font-size:12.5px;padding:7px 10px;border-radius:99px;background:#fdeee9;color:var(--tomato2);font-weight:600}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:90;font-weight:600;font-size:14px;transition:transform .3s;box-shadow:var(--sh);max-width:92vw}
+#toast.show{transform:translate(-50%,0)}
+@media(min-width:900px){body{padding-bottom:0}#botBtn{bottom:20px}#bot{bottom:80px}#cartbar{bottom:20px}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>✨ Aperçu personnalisé conçu pour <b>Pizzeria La Terrasse</b> —</span>
+    <span class="pill"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct cuisine / WhatsApp</span></span>
+    <span class="acts"><button onclick="go('carte')">Tester la commande ↓</button><a href="mailto:yliesmess@gmail.com?subject=Démo%20Click%20%26%20Collect%20-%20Pizzeria%20La%20Terrasse">Me répondre →</a></span>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pizzeria La Terrasse">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#d63f26"/>
+        <circle cx="32" cy="32" r="25" fill="#e9b44c"/>
+        <path d="M32 32 L32 7 A25 25 0 0 1 53.6 19.5 Z" fill="#fbf5ec" opacity=".9"/>
+        <circle cx="22" cy="26" r="3.2" fill="#d63f26"/><circle cx="38" cy="40" r="3.2" fill="#d63f26"/><circle cx="24" cy="42" r="3.2" fill="#d63f26"/><circle cx="43" cy="28" r="2.4" fill="#2f6b3a"/>
+        <path d="M16 50 Q32 58 48 50" stroke="#1c1714" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1c1714">LT</text>
+      </svg>
+      <span><strong>La Terrasse</strong><small>Pizzeria · Bordeaux</small></span>
+    </a>
+    <button class="kbtn" onclick="go('cuisine')">📟 Cuisine <span class="badge" id="kcount">0</span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍕 Click & Collect · 3 Rue de l'Esplanade, Bordeaux</span>
+    <h1>Votre pizza <em>prête</em><br>quand vous arrivez.</h1>
+    <p class="lead">Commandez en 30 secondes depuis votre téléphone, choisissez l'heure de retrait et payez directement au comptoir. Sans appli, sans frais.</p>
+    <div class="chips"><span>⚡ Retrait express 15-20 min</span><span>💶 Paiement au comptoir</span><span>📲 Confirmation immédiate</span></div>
+    <div class="ctas">
+      <button class="btn btn-red" onclick="go('carte')">Commander maintenant →</button>
+      <button class="btn btn-ghost" onclick="go('cuisine')">📟 Voir l’écran Cuisine / Commandes reçues</button>
+    </div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sh"><h2>La carte</h2><p>Touchez « + Ajouter », ajustez les quantités : votre total se met à jour en direct.</p></div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+    <p class="note">ℹ️ Carte de démonstration (le site actuel étant inaccessible) : noms et prix seront remplacés par votre vraie carte en quelques minutes. Allergènes affichés sur demande.</p>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap">
+    <div class="sh"><h2>📟 Espace Cuisine — Commandes reçues</h2><p>Ce que vous voyez sur la tablette du comptoir. Passez une commande plus haut : elle apparaît ici instantanément.</p></div>
+    <div class="kstats">
+      <div><b id="sWait">0</b><span>En attente</span></div>
+      <div><b id="sPrep">0</b><span>En préparation</span></div>
+      <div><b id="sReady">0</b><span>Prêtes</span></div>
+    </div>
+    <div class="kinfo">🔔 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec sonnerie.</div>
+    <div id="orders"></div>
+    <div class="ktools"><button onclick="demoOrder()">➕ Simuler une commande client</button><button onclick="clearOrders()">🗑️ Vider la démo</button></div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="sh"><h2>Ce que ça change concrètement pour Pizzeria La Terrasse</h2></div>
+    <div class="roi">
+      <div class="card"><div class="e">💶</div><h3>0 % de commission</h3><p>Sur une pizza à 12 €, les plateformes prennent <b>3 à 3,60 €</b>. Ici, chaque commande directe vous rapporte <b>100 % du ticket</b>. Aucun abonnement.</p></div>
+      <div class="card"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Fini le téléphone qui sonne à 20 h pendant que vous enfournez : la commande arrive <b>écrite, complète, sans erreur</b> de prise de note.</p></div>
+      <div class="card"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Le client voit desserts et boissons en un coup d’œil : <b>+15 à 20 %</b> de panier moyen constaté en ligne. Et vous captez les commandes du soir et du week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Nous trouver</h2></div>
+    <div class="contact">
+      <div class="cbox">
+        <p>📍 <b>3 Rue de l'Esplanade, 33270 Bordeaux</b></p>
+        <p>📞 <a href="tel:+33786432306">+33 7 86 43 23 06</a></p>
+        <p>👍 <a href="https://www.facebook.com/LaTerrasse33" target="_blank" rel="noopener">facebook.com/LaTerrasse33</a></p>
+        <p style="color:var(--muted);font-size:13.5px">Horaires : affichés ici dès validation avec le gérant.</p>
+      </div>
+      <div class="cbox cbtns">
+        <a class="btn btn-green" href="https://wa.me/33786432306?text=Bonjour%20La%20Terrasse%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-dark" href="tel:+33786432306">📞 Appeler</a>
+        <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=3+Rue+de+l'Esplanade+33270+Bordeaux" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Pizzeria La Terrasse · Bordeaux — Click & Collect sans commission<br>
+  Démo réalisée pour La Terrasse · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a>
+</footer>
+
+<button id="cartbar" onclick="openCart()"><span>🛒 <span id="cbN">0</span> article(s) · Voir le panier</span><span id="cbT">0,00 €</span></button>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="sheet" id="cart" role="dialog" aria-label="Panier">
+  <div class="grab"></div>
+  <div class="shead"><h3>Votre commande</h3><button class="close" onclick="closeAll()">×</button></div>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+  <form id="form" autocomplete="on">
+    <div class="f"><label>Retrait</label>
+      <div class="seg">
+        <input type="radio" name="when" id="w1" value="asap" checked><label for="w1">⚡ Dès que possible<br><small>15-20 min</small></label>
+        <input type="radio" name="when" id="w2" value="slot"><label for="w2">🕒 Heure précise<br><small>choisir un créneau</small></label>
+      </div>
+      <select id="slot" style="display:none"></select>
+    </div>
+    <div class="f"><label for="nm">Nom *</label><input id="nm" required placeholder="Ex : Julien" autocomplete="name"></div>
+    <div class="f"><label for="ph">Téléphone *</label><input id="ph" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{9,}"></div>
+    <div class="f"><label for="rk">Remarque</label><textarea id="rk" rows="2" placeholder="Sans olives, bien cuite…"></textarea></div>
+    <div class="pay">💶 <b>Paiement au comptoir</b> au moment du retrait (CB ou espèces). Aucun paiement en ligne.</div>
+    <button class="btn btn-red btn-block" type="submit">Valider ma commande · <span id="total2">0,00 €</span></button>
+  </form>
+</div>
+
+<div class="sheet" id="done" role="dialog" aria-label="Commande confirmée">
+  <div class="grab"></div>
+  <div class="shead"><h3>&nbsp;</h3><button class="close" onclick="closeAll()">×</button></div>
+  <div class="ok"><div class="big">✅</div><h3>Commande envoyée !</h3><div class="num" id="dNum">#CMD-101</div><p id="dTxt" style="color:var(--muted);font-size:14.5px"></p></div>
+  <div class="mgr">
+    <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+    <div class="wa"><div class="hd"><i>✓</i>WhatsApp · Commandes La Terrasse</div><div class="bub" id="dMsg"></div></div>
+    <div class="acts" id="mActs">
+      <button class="btn btn-red" onclick="mgrConfirm()">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+      <a class="btn btn-green" id="dWa" target="_blank" rel="noopener">📲 Recevoir ce message sur le WhatsApp de La Terrasse</a>
+    </div>
+    <div class="confd" id="mOk">✅ Confirmée ! Le client reçoit : « Votre commande est acceptée, prête à <span id="mT"></span> ». Elle passe « En préparation » à l’écran cuisine.</div>
+  </div>
+  <button class="btn btn-dark btn-block" style="margin-top:12px" onclick="closeAll();go('cuisine')">📟 Voir l’écran Cuisine</button>
+  <p class="mini">Notification email + tablette cuisine activables en option.</p>
+</div>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant La Terrasse</span><button onclick="toggleBot()" style="color:#fff;font-size:20px">×</button></div>
+  <div class="bb" id="bb"><div class="msg b">Bonjour 👋 Je réponds à vos questions, même quand la pizzeria est fermée. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33786432306';
+const MENU=[
+ {c:'Pizzas base tomate',i:[
+  ['margherita','Margherita','Tomate, mozzarella, basilic frais, huile d’olive',9.5,'🍕'],
+  ['reine','Reine','Tomate, mozzarella, jambon, champignons',11.5,'🍕'],
+  ['orientale','Orientale','Tomate, mozzarella, merguez, poivrons, oignons',12.5,'🌶️'],
+  ['4from','4 Fromages','Tomate, mozzarella, chèvre, gorgonzola, emmental',12.5,'🧀'],
+  ['terrasse','La Terrasse','Tomate, mozzarella, jambon cru, roquette, parmesan, burrata',14.5,'⭐']]},
+ {c:'Pizzas base crème',i:[
+  ['savoyarde','Savoyarde','Crème, mozzarella, pommes de terre, lardons, reblochon',13.5,'🥔'],
+  ['chevremiel','Chèvre-Miel','Crème, mozzarella, chèvre, miel, noix',12.5,'🍯'],
+  ['saumon','Saumon','Crème, mozzarella, saumon fumé, aneth, citron',14,'🐟']]},
+ {c:'Entrées & snacks',i:[
+  ['salade','Salade César','Poulet, croûtons, parmesan, sauce César',9,'🥗'],
+  ['ail','Pain à l’ail gratiné','Mozzarella, persil, huile d’olive',4.5,'🧄'],
+  ['wings','Chicken wings (6)','Marinade maison, sauce barbecue',6.5,'🍗']]},
+ {c:'Desserts',i:[
+  ['tiramisu','Tiramisu maison','Mascarpone, café, cacao',5,'🍰'],
+  ['nutella','Pizza Nutella','Nutella, banane, sucre glace',8,'🍫'],
+  ['pannacotta','Panna cotta','Coulis de fruits rouges',4.5,'🍮']]},
+ {c:'Boissons',i:[
+  ['coca','Coca-Cola 33 cl','',2.5,'🥤'],
+  ['eau','Eau plate 50 cl','',1.5,'💧'],
+  ['biere','Bière italienne 33 cl','Peroni',3.5,'🍺']]}
+];
+const P={};MENU.forEach(c=>c.i.forEach(x=>P[x[0]]={id:x[0],n:x[1],d:x[2],p:x[3],e:x[4],c:c.c}));
+let cart={},cat=0;
+let orders=JSON.parse(localStorage.getItem('lt_orders')||'[]');
+let seq=+localStorage.getItem('lt_seq')||100;
+let lastId=null;
+const $=s=>document.getElementById(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const hm=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function go(id){const el=$(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='carte'?60:58),behavior:'smooth'})}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+function renderCats(){$('cats').innerHTML=MENU.map((c,i)=>`<button class="${i===cat?'on':''}" onclick="setCat(${i})">${c.c}</button>`).join('')}
+function setCat(i){cat=i;renderCats();renderMenu()}
+function ctrl(id){const q=cart[id]||0;return q?`<div class="qty"><button onclick="chg('${id}',-1)" aria-label="Moins">−</button><span>${q}</span><button onclick="chg('${id}',1)" aria-label="Plus">+</button></div>`:`<button class="add" onclick="chg('${id}',1)">+ Ajouter</button>`}
+function renderMenu(){$('menu').innerHTML=MENU[cat].i.map(x=>{const p=P[x[0]];return`<div class="item"><div class="ic">${p.e}</div><div class="tx"><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<div class="pr">${eur(p.p)}</div></div><div id="c-${p.id}">${ctrl(p.id)}</div></div>`}).join('')}
+function chg(id,d){const was=cart[id]||0;cart[id]=Math.max(0,was+d);if(!cart[id])delete cart[id];if(d>0&&!was)toast('✓ '+P[id].n+' ajouté');const c=$('c-'+id);if(c)c.innerHTML=ctrl(id);renderCart()}
+function totals(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*P[k].p}return{n,t}}
+function renderCart(){const{n,t}=totals();$('cbN').textContent=n;$('cbT').textContent=eur(t);$('cartbar').classList.toggle('show',n>0);$('total').textContent=$('total2').textContent=eur(t);
+ $('lines').innerHTML=n?Object.keys(cart).map(k=>`<div class="line"><div class="n">${P[k].e} ${P[k].n}<small>${eur(P[k].p)} × ${cart[k]} = ${eur(P[k].p*cart[k])}</small></div><div class="qty"><button type="button" onclick="chg('${k}',-1)">−</button><span>${cart[k]}</span><button type="button" onclick="chg('${k}',1)">+</button></div></div>`).join(''):'<p style="color:var(--muted);padding:14px 0">Votre panier est vide.</p>';
+ if(!n&&$('cart').classList.contains('show'))setTimeout(closeAll,400)}
+function fillSlots(){const s=$('slot'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);let h='';for(let i=0;i<14;i++){const x=new Date(d.getTime()+i*9e5);h+=`<option>${hm(x)}</option>`}s.innerHTML=h}
+document.querySelectorAll('input[name=when]').forEach(r=>r.onchange=()=>{$('slot').style.display=$('w2').checked?'block':'none'});
+function openCart(){if(!totals().n)return;fillSlots();show('cart')}
+function show(id){$('ov').classList.add('show');$(id).classList.add('show');document.body.style.overflow='hidden'}
+function closeAll(){['cart','done'].forEach(i=>$(i).classList.remove('show'));$('ov').classList.remove('show');document.body.style.overflow=''}
+
+function save(){localStorage.setItem('lt_orders',JSON.stringify(orders));localStorage.setItem('lt_seq',seq)}
+function makeOrder(name,phone,when,note,items){seq++;const o={id:'CMD-'+seq,name,phone,when,note,items,total:items.reduce((s,x)=>s+x.p*x.q,0),at:Date.now(),st:'wait'};orders.unshift(o);save();renderKitchen();return o}
+function recap(o){return `🍕 NOUVELLE COMMANDE #${o.id}\n👤 ${o.name} · 📞 ${o.phone}\n🕒 Retrait : ${o.when}\n`+o.items.map(x=>`• ${x.q}× ${x.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (à régler au comptoir)`+(o.note?`\n📝 ${o.note}`:'')}
+
+$('form').onsubmit=e=>{e.preventDefault();const{n}=totals();if(!n)return;
+ const name=$('nm').value.trim(),phone=$('ph').value.trim(),note=$('rk').value.trim();
+ const asap=$('w1').checked;const when=asap?`Dès que possible (vers ${hm(new Date(Date.now()+18*6e4))})`:'À '+$('slot').value;
+ const items=Object.keys(cart).map(k=>({n:P[k].n,p:P[k].p,q:cart[k]}));
+ const o=makeOrder(name,phone,when,note,items);lastId=o.id;
+ $('dNum').textContent='#'+o.id;
+ $('dTxt').innerHTML=`Merci ${esc(name)} ! Retrait <b>${esc(when.toLowerCase())}</b> au 3 Rue de l'Esplanade.<br>Total à régler au comptoir : <b>${eur(o.total)}</b>`;
+ const r=recap(o);$('dMsg').innerHTML=esc(r)+`<time>${hm(new Date())} ✓✓</time>`;
+ $('dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(r);
+ $('mActs').style.display='grid';$('mOk').style.display='none';
+ cart={};renderMenu();renderCart();$('form').reset();$('slot').style.display='none';
+ $('cart').classList.remove('show');setTimeout(()=>{show('done');$('done').scrollTop=0},150);
+};
+function mgrConfirm(){const o=orders.find(x=>x.id===lastId);if(o)setSt(o.id,'prep');$('mT').textContent=hm(new Date(Date.now()+15*6e4));$('mActs').style.display='none';$('mOk').style.display='block'}
+
+function waClient(o){let d=o.phone.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);const t=o.st==='ready'?`Bonjour ${o.name}, votre commande #${o.id} est PRÊTE 🍕 Vous pouvez venir la récupérer au 3 Rue de l'Esplanade. Total : ${eur(o.total)}. À tout de suite ! — La Terrasse`:`Bonjour ${o.name}, nous avons bien reçu votre commande #${o.id} : `+o.items.map(x=>x.q+'× '+x.n).join(', ')+`. Retrait : ${o.when}. Total ${eur(o.total)} au comptoir. — La Terrasse`;return 'https://wa.me/'+d+'?text='+encodeURIComponent(t)}
+function setSt(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;if(st==='prep')o.eta=Date.now()+15*6e4;save();renderKitchen();toast(st==='prep'?'👨‍🍳 #'+id+' en préparation (15 min)':'🔥 #'+id+' prête !')}
+function renderKitchen(){const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.st]++);
+ $('sWait').textContent=c.wait;$('sPrep').textContent=c.prep;$('sReady').textContent=c.ready;
+ const live=c.wait+c.prep;$('kcount').textContent=live;
+ const L={wait:'⏳ En attente',prep:'👨‍🍳 En préparation',ready:'✅ Prête'};
+ $('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st==='prep'?'prep':o.st==='ready'?'ready':''}">
+  <div class="top"><b>#${o.id}</b><span class="st">${L[o.st]}</span></div>
+  <div class="meta">👤 <b>${esc(o.name)}</b> · ${esc(o.phone)} · reçue à ${hm(new Date(o.at))}</div>
+  <ul>${o.items.map(x=>`<li><b>${x.q}×</b> ${esc(x.n)}</li>`).join('')}</ul>
+  <div class="meta">🕒 Retrait : <b>${esc(o.when)}</b>${o.eta&&o.st==='prep'?` · prête vers <b>${hm(new Date(o.eta))}</b>`:''}<br>💶 ${eur(o.total)} · paiement au comptoir</div>
+  ${o.note?`<div class="rk">📝 ${esc(o.note)}</div>`:''}
+  <div class="bt">${o.st==='wait'?`<button class="b1" onclick="setSt('${o.id}','prep')">✅ Accepter 15 min</button>`:''}${o.st!=='ready'?`<button class="b2" onclick="setSt('${o.id}','ready')">🔥 Prête</button>`:''}<a class="b3" href="${waClient(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div>
+ </div>`).join(''):'<div class="empty">🍕 Aucune commande pour l’instant.<br>Passez une commande depuis la carte ou cliquez sur « Simuler une commande client ».</div>'}
+function demoOrder(){const names=['Camille','Yanis','Léa','Mehdi','Sarah','Thomas'];const pool=Object.values(P);const items=[];const k=1+Math.floor(Math.random()*3);for(let i=0;i<k;i++){const p=pool[Math.floor(Math.random()*pool.length)];const f=items.find(x=>x.n===p.n);f?f.q++:items.push({n:p.n,p:p.p,q:1+(Math.random()<.3?1:0)})}
+ const o=makeOrder(names[Math.floor(Math.random()*names.length)],'06 '+String(Math.floor(1e7+Math.random()*9e7)).replace(/(\d\d)(?=\d)/g,'$1 '),'Dès que possible (vers '+hm(new Date(Date.now()+18*6e4))+')',Math.random()<.4?'Bien cuite svp':'',items);toast('🔔 Nouvelle commande #'+o.id)}
+function clearOrders(){if(!confirm('Vider toutes les commandes de démonstration ?'))return;orders=[];seq=100;save();renderKitchen()}
+window.addEventListener('storage',e=>{if(e.key==='lt_orders'){orders=JSON.parse(e.newValue||'[]');renderKitchen()}});
+
+const FAQ=[
+ ['📍 Horaires & adresse',"Nous sommes au <b>3 Rue de l'Esplanade, 33270 Bordeaux</b>. Les horaires d’ouverture seront affichés ici. En attendant : <a href='tel:+33786432306'>07 86 43 23 06</a>."],
+ ['🍕 Carte & allergènes',"Toute la carte est en ligne avec les prix. Pour les allergènes (gluten, lactose, fruits à coque…), indiquez-le dans la remarque de commande ou demandez au comptoir : nous adaptons quand c’est possible."],
+ ['⏱️ Délai de retrait',"En « Dès que possible », comptez <b>15 à 20 min</b> (un peu plus le vendredi/samedi soir). Vous pouvez aussi choisir une heure précise. Paiement au comptoir."],
+ ['👨‍🍳 Parler au gérant',"Bien sûr ! Écrivez-nous sur <a href='https://wa.me/33786432306' target='_blank' rel='noopener'>WhatsApp</a> ou appelez le <a href='tel:+33786432306'>07 86 43 23 06</a>."]
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('bb');b.insertAdjacentHTML('beforeend',`<div class="msg u">${FAQ[i][0]}</div>`);setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg b">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function toggleBot(){$('bot').classList.toggle('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('bot').classList.remove('show')}});
+
+renderCats();renderMenu();renderCart();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-la-terrasse-b65f';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
