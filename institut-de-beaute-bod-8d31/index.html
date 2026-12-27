@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut de Beauté Bodyminute — Toulon | Réservez en ligne 24h/24</title>
+<meta name="description" content="Institut de Beauté Bodyminute, Place Besagne à Toulon. Épilation, soins visage, beauté des mains : réservez votre rendez-vous en ligne 24h/24.">
+<style>
+:root{--rose:#c9787f;--rose-d:#a85a62;--nude:#f7ece8;--cream:#fffaf7;--ink:#2b2024;--mute:#7a6a6e;--gold:#c8a165;--ok:#25a35a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Playfair Display","Times New Roman",serif;font-weight:500}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:#fbeee9;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold)}
+#topbar .acts{margin-top:5px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#topbar .acts a{background:var(--rose);color:#fff;padding:4px 12px;border-radius:20px;text-decoration:none;font-weight:600}
+#topbar .acts a.ghost{background:none;text-decoration:underline;color:#e8cfc9;font-weight:400}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:#fff;font-size:20px;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #f0e0db}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .t{line-height:1.05}.logo .t small{display:block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mute)}
+.logo .t span{font-family:Georgia,serif;font-size:21px;color:var(--rose-d)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#fff;padding:12px 20px;border-radius:40px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--rose-d)}
+.btn.sm{padding:9px 15px;font-size:14px}
+.btn.out{background:transparent;color:var(--rose-d);border:1.5px solid var(--rose)}
+.btn.wa{background:#25d366}
+/* hero */
+.hero{position:relative;padding:46px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.08}
+.hero h1 em{color:var(--rose-d);font-style:italic}
+.hero p.lead{color:var(--mute);font-size:17px;margin:14px 0 20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pills span{background:#fff;border:1px solid #f0dcd6;padding:6px 12px;border-radius:30px;font-size:13px}
+.hero-img{border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:460px;background:linear-gradient(135deg,#f3d9d3,#e8c1b8);box-shadow:0 20px 50px rgba(168,90,98,.2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+section{padding:54px 0}
+.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700}
+h2{font-size:clamp(26px,5vw,38px);margin:6px 0 10px}
+.sub{color:var(--mute);margin-bottom:26px}
+/* booking */
+#rdv{background:var(--nude)}
+.book{background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(43,32,36,.08);overflow:hidden}
+.steps{display:flex;border-bottom:1px solid #f2e4e0}
+.steps div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:var(--mute);font-weight:600;border-bottom:3px solid transparent}
+.steps div.on{color:var(--rose-d);border-color:var(--rose)}
+.steps div.done{color:var(--ok)}
+.pane{padding:22px 18px;display:none}.pane.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cat{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 8px;text-transform:uppercase;letter-spacing:1px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--cream);border:1.5px solid #f1e2dd;border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:.15s}
+.svc:hover,.svc.sel{border-color:var(--rose);background:#fff3f1}
+.svc b{display:block;font-weight:600}.svc small{color:var(--mute)}
+.svc .p{font-weight:700;color:var(--rose-d);white-space:nowrap}
+.note{font-size:12px;color:var(--mute);margin-top:8px;font-style:italic}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;background:var(--cream);border:1.5px solid #f1e2dd;border-radius:12px;padding:9px 4px;text-align:center}
+.day small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase}
+.day b{font-size:20px;display:block}
+.day.sel{background:var(--rose);color:#fff;border-color:var(--rose)}.day.sel small{color:#fde}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{padding:10px 0;border-radius:10px;border:1.5px solid #f1e2dd;background:#fff;font-weight:600}
+.slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.recap{background:var(--cream);border:1px dashed var(--rose);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid #ead8d3;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.err{color:#c0392b;font-size:13px;margin-top:6px;min-height:18px}
+.success{text-align:center;padding:10px 0}
+.success .ck{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 10px}
+/* gérant */
+#gerant{display:none;margin-top:26px}
+#gerant.on{display:block;animation:f .4s}
+.gtitle{background:var(--ink);color:#fff;border-radius:18px 18px 0 0;padding:14px 18px;font-weight:700}
+.gtitle small{display:block;font-weight:400;color:#d9c3be;font-size:12px}
+.gbody{background:#ece5dd;border-radius:0 0 18px 18px;padding:16px;display:grid;gap:14px}
+@media(min-width:760px){.gbody{grid-template-columns:1fr 1fr}}
+.wa-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.wa-head{background:#075e54;color:#fff;padding:10px 12px;font-size:14px;display:flex;align-items:center;gap:8px}
+.wa-head i{width:30px;height:30px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-style:normal;font-weight:700}
+.bubble{background:#dcf8c6;margin:12px;border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-line}
+.bubble.grey{background:#fff;border:1px solid #eee}
+.bubble time{display:block;text-align:right;font-size:11px;color:#888;margin-top:4px}
+.cbtn{margin:0 12px 12px;width:calc(100% - 24px);padding:12px;border-radius:10px;background:var(--ok);color:#fff;font-weight:700}
+.cbtn.done{background:#e9f7ef;color:var(--ok)}
+.tag{display:inline-block;font-size:11px;background:#fff3cd;color:#8a6d00;padding:2px 8px;border-radius:10px;margin:0 12px 10px}
+/* services / gallery */
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 6px 24px rgba(43,32,36,.06)}
+.card .ic{font-size:28px;margin-bottom:8px}
+.card h3{font-size:21px;margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+.ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#f3d9d3,#e7c4bb)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.roi .card{border-top:4px solid var(--rose)}
+.roi .big{font-family:Georgia,serif;font-size:34px;color:var(--rose-d)}
+/* contact */
+#contact{background:var(--ink);color:#f6e9e5}
+#contact .sub{color:#cdb9b4}
+.cgrid{display:grid;gap:14px}
+@media(min-width:760px){.cgrid{grid-template-columns:1fr 1fr}}
+.cbox{background:rgba(255,255,255,.06);border-radius:var(--r);padding:20px}
+.cbox p{margin-bottom:10px}
+.map{border-radius:var(--r);overflow:hidden;min-height:240px;border:0;width:100%}
+footer{background:#1d1518;color:#a8949a;font-size:13px;text-align:center;padding:22px 16px 90px}
+footer a{color:var(--gold)}
+/* sticky mobile */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.1)}
+.mbar a{flex:1;justify-content:center}
+@media(min-width:760px){.mbar{display:none}footer{padding-bottom:22px}}
+/* chat */
+#chatBtn{position:fixed;right:14px;bottom:78px;z-index:40;background:var(--ink);color:#fff;padding:11px 16px;border-radius:30px;font-weight:600;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+@media(min-width:760px){#chatBtn{bottom:20px}}
+#chat{position:fixed;right:14px;bottom:132px;z-index:41;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+@media(min-width:760px){#chat{bottom:74px}}
+#chat.on{display:block;animation:f .25s}
+.ch-h{background:var(--rose);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.ch-h button{background:none;color:#fff;font-size:20px}
+.ch-b{padding:12px;max-height:300px;overflow-y:auto;font-size:14px}
+.msg{background:var(--nude);border-radius:12px 12px 12px 2px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--ink);color:#fff;border-radius:12px 12px 2px 12px;margin-left:30px}
+.msg a{color:var(--rose-d);font-weight:600}
+.qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.qs button{background:#fff;border:1.5px solid var(--rose);color:var(--rose-d);border-radius:20px;padding:6px 10px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  ✨ Aperçu personnalisé conçu pour <b>Institut de Beauté Bodyminute</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="acts"><a href="#rdv">Tester la prise de RDV ↓</a><a class="ghost" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Bodyminute%20Toulon">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="logo" aria-label="Institut de Beauté Bodyminute">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d98c92"/><stop offset="1" stop-color="#a85a62"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="23" fill="url(#lg)"/>
+      <circle cx="24" cy="24" r="19.5" fill="none" stroke="#f3d9a8" stroke-width=".8"/>
+      <path d="M24 10c3 4 3 8 0 11-3-3-3-7 0-11z M13 17c5 0 8 3 9 7-4 1-8-1-9-7z M35 17c-5 0-8 3-9 7 4 1 8-1 9-7z" fill="#fff" opacity=".9"/>
+      <text x="24" y="39" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#fff" font-style="italic">Bm</text>
+    </svg>
+    <div class="t"><small>Institut de Beauté</small><span>Bodyminute</span></div>
+  </a>
+  <a href="#rdv" class="btn sm">Prendre RDV</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Place Besagne · Toulon</div>
+    <h1>Votre pause beauté,<br><em>réservée en 30 secondes.</em></h1>
+    <p class="lead">Épilation, soins du visage, beauté du regard et des mains au cœur de Toulon. Choisissez votre prestation et votre créneau en ligne, à toute heure.</p>
+    <div class="pills"><span>📅 Réservation 24h/24</span><span>✅ Confirmation immédiate</span><span>🔔 Rappel la veille</span></div>
+    <a href="#rdv" class="btn">Réserver maintenant →</a>
+    <a href="https://wa.me/33619914755?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20%C3%A0%20l%27institut%20Bodyminute." class="btn out" style="margin-left:6px" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=75" alt="Soin du visage en institut de beauté" onerror="this.remove()"></div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <div class="kicker">Réservation en ligne</div>
+  <h2>Prenez rendez-vous en 4 étapes</h2>
+  <p class="sub">Testez-le comme une cliente : le module complet fonctionne, et vous verrez juste en dessous ce que l’institut reçoit.</p>
+
+  <div class="book">
+    <div class="steps"><div id="s1" class="on">1. Prestation</div><div id="s2">2. Date</div><div id="s3">3. Créneau</div><div id="s4">4. Vos infos</div></div>
+
+    <div class="pane on" id="p1"><div id="svcList"></div>
+      <p class="note">Prestations et tarifs indicatifs pour la démo — remplacés par votre carte réelle à la mise en ligne.</p></div>
+
+    <div class="pane" id="p2">
+      <div class="recap" id="rc2"></div>
+      <div class="days" id="days"></div>
+      <p class="note">Fermé le dimanche (modifiable selon vos horaires).</p>
+      <div class="nav"><button class="btn out sm" onclick="go(1)">← Retour</button></div>
+    </div>
+
+    <div class="pane" id="p3">
+      <div class="recap" id="rc3"></div>
+      <div class="slots" id="slots"></div>
+      <div class="nav"><button class="btn out sm" onclick="go(2)">← Retour</button></div>
+    </div>
+
+    <div class="pane" id="p4">
+      <div class="recap" id="rc4"></div>
+      <form id="form" novalidate>
+        <label for="nm">Prénom & nom *</label><input id="nm" placeholder="Ex : Léa Martin" autocomplete="name">
+        <label for="tl">Téléphone mobile *</label><input id="tl" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+        <label for="cm">Précision (facultatif)</label><textarea id="cm" rows="2" placeholder="Première visite, peau sensible…"></textarea>
+        <div class="err" id="err"></div>
+        <div class="nav"><button type="button" class="btn out sm" onclick="go(3)">← Retour</button><button class="btn" type="submit">Confirmer mon RDV ✓</button></div>
+      </form>
+    </div>
+
+    <div class="pane" id="p5"><div class="success">
+      <div class="ck">✓</div>
+      <h3 class="serif" style="font-size:24px">Demande de RDV envoyée !</h3>
+      <p id="okTxt" style="color:var(--mute);margin:8px 0 16px"></p>
+      <a id="waClient" class="btn wa" target="_blank" rel="noopener">Envoyer aussi sur WhatsApp</a>
+      <div style="margin-top:12px"><button class="btn out sm" onclick="resetB()">Nouvelle réservation</button></div>
+    </div></div>
+  </div>
+
+  <div id="gerant">
+    <div class="gtitle">👁️ Aperçu côté gérant : ce que VOUS recevez instantanément<small>Sur votre WhatsApp pro (+33 6 19 91 47 55) — aucune appli à installer</small></div>
+    <div class="gbody">
+      <div class="wa-card">
+        <div class="wa-head"><i>Bm</i> Réservations Bodyminute · <small style="opacity:.8">à l’instant</small></div>
+        <div class="bubble" id="gMsg"></div>
+        <span class="tag" id="gTag">⏳ En attente de votre confirmation</span>
+        <button class="cbtn" id="cBtn" onclick="confirmG()">Confirmer en 1 clic</button>
+      </div>
+      <div class="wa-card">
+        <div class="wa-head"><i>⏰</i> Rappel automatique cliente</div>
+        <div class="bubble grey" id="gRem"></div>
+        <span class="tag" style="background:#e8f4fd;color:#1f6fa8">Programmé J-1 à 18h · anti-lapin</span>
+        <div class="bubble grey" id="gAvis" style="margin-top:0"></div>
+        <span class="tag" style="background:#f3e8fd;color:#6b2fa8">Envoyé 2h après la séance · avis Google</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Nos soins</div>
+  <h2>L’expertise beauté, à deux pas de Besagne</h2>
+  <p class="sub">Un institut de quartier pour prendre soin de vous, rapidement et sans attente.</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🌸</div><h3>Épilation</h3><p>Sourcils, visage, jambes, maillot, aisselles : des soins rapides et précis, pour elle et pour lui.</p></div>
+    <div class="card"><div class="ic">💆‍♀️</div><h3>Soins du visage</h3><p>Nettoyage, hydratation, éclat : une parenthèse de douceur adaptée à votre type de peau.</p></div>
+    <div class="card"><div class="ic">💅</div><h3>Regard & mains</h3><p>Teinture et rehaussement de cils, manucure et pose de vernis pour une allure soignée.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=700&q=70" alt="Cabine de soin" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=70" alt="Manucure" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=70" alt="Produits de soin" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section class="roi" style="background:var(--nude)"><div class="wrap">
+  <div class="kicker">Pour vous, gérant(e)</div>
+  <h2>Ce que ça change concrètement pour Institut de Beauté Bodyminute</h2>
+  <p class="sub">Un site trouvé sur Google « institut beauté Toulon » qui remplit votre agenda pendant que vous êtes en cabine.</p>
+  <div class="grid3">
+    <div class="card"><div class="big">≈ 1h/jour</div><h3>de téléphone en moins</h3><p>Plus besoin de décrocher entre deux clientes : les RDV arrivent déjà complets (prestation, date, créneau, numéro).</p></div>
+    <div class="card"><div class="big">Soir & dimanche</div><h3>des clientes captées</h3><p>Beaucoup réservent le soir sur leur canapé. Votre agenda continue de se remplir quand l’institut est fermé.</p></div>
+    <div class="card"><div class="big">0 €</div><h3>d’abonnement ni commission</h3><p>Un site à vous, sans frais mensuels de plateforme. Les rappels la veille réduisent les rendez-vous oubliés.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="kicker" style="color:var(--gold)">Nous trouver</div>
+  <h2>Institut de Beauté Bodyminute</h2>
+  <p class="sub">Au cœur de Toulon, Place Besagne.</p>
+  <div class="cgrid">
+    <div class="cbox">
+      <p>📍 <b>Place Besagne, 83000 Toulon</b></p>
+      <p>📱 <a href="tel:+33619914755">+33 6 19 91 47 55</a></p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn wa sm" href="https://wa.me/33619914755?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn sm" href="tel:+33619914755">📞 Appeler</a>
+        <a class="btn out sm" style="color:#fff;border-color:#fff" href="https://www.google.com/maps/search/?api=1&query=Place+Besagne+83000+Toulon" target="_blank" rel="noopener">Itinéraire</a>
+      </p>
+    </div>
+    <iframe class="map" loading="lazy" title="Carte Place Besagne Toulon" src="https://maps.google.com/maps?q=Place%20Besagne%2C%2083000%20Toulon&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+
+<footer>© 2026 Institut de Beauté Bodyminute · Place Besagne, 83000 Toulon<br>Maquette de démonstration réalisée sur mesure — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div class="mbar"><a class="btn sm" href="#rdv">📅 Réserver</a><a class="btn wa sm" href="https://wa.me/33619914755" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="ch-h"><b>Assistant Bodyminute</b><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="ch-b" id="chB"><div class="msg">Bonjour 👋 Je réponds à vos questions à toute heure. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">Tarifs & durées</button>
+    <button onclick="ask(1)">Adresse & horaires</button>
+    <button onclick="ask(2)">Prendre RDV</button>
+    <button onclick="ask(3)">Contacter l’institut</button>
+  </div>
+</div>
+
+<script>
+const WA='33619914755';
+const SVC=[
+ {c:'Épilation',n:'Sourcils (création ou entretien)',d:15,p:12},
+ {c:'Épilation',n:'Aisselles',d:15,p:10},
+ {c:'Épilation',n:'Demi-jambes',d:20,p:18},
+ {c:'Épilation',n:'Jambes complètes + maillot',d:45,p:39},
+ {c:'Soins du visage',n:'Soin éclat express',d:30,p:35},
+ {c:'Soins du visage',n:'Soin hydratant complet',d:60,p:59},
+ {c:'Regard & mains',n:'Teinture de cils',d:20,p:18},
+ {c:'Regard & mains',n:'Manucure + pose vernis',d:40,p:28}
+];
+const B={};const $=id=>document.getElementById(id);
+const JR=['dim','lun','mar','mer','jeu','ven','sam'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fmt=d=>JR[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()];
+const fmtL=d=>['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()];
+
+let h='',last='';
+SVC.forEach((s,i)=>{if(s.c!==last){h+='<div class="cat">'+s.c+'</div>';last=s.c}
+ h+='<button class="svc" onclick="pickS('+i+',this)"><span><b>'+s.n+'</b><small>⏱ '+s.d+' min</small></span><span class="p">'+s.p+' €</span></button>'});
+$('svcList').innerHTML=h;
+
+function go(n){for(let i=1;i<=5;i++){$('p'+i).classList.toggle('on',i===n);
+ if(i<=4){const s=$('s'+i);s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)}}
+ const r=B.s?'💆‍♀️ <b>'+B.s.n+'</b> · '+B.s.d+' min · '+B.s.p+' €':'';
+ if(n===2)$('rc2').innerHTML=r;
+ if(n===3)$('rc3').innerHTML=r+'<br>📅 '+fmtL(B.d);
+ if(n===4)$('rc4').innerHTML=r+'<br>📅 '+fmtL(B.d)+' à <b>'+B.t+'</b>';
+ if(n>1)$('rdv').scrollIntoView({behavior:'smooth'})}
+
+function pickS(i,el){B.s=SVC[i];document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');buildDays();setTimeout(()=>go(2),180)}
+
+function buildDays(){const c=$('days');c.innerHTML='';const t=new Date();t.setHours(0,0,0,0);
+ for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);const b=document.createElement('button');b.className='day';
+  b.innerHTML='<small>'+(i===0?'auj.':JR[d.getDay()])+'</small><b>'+d.getDate()+'</b><small>'+MO[d.getMonth()]+'</small>';
+  if(d.getDay()===0)b.disabled=true;
+  b.onclick=()=>{B.d=d;c.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');buildSlots();setTimeout(()=>go(3),180)};
+  c.appendChild(b)}}
+
+function buildSlots(){const c=$('slots');c.innerHTML='';const now=new Date();const today=B.d.toDateString()===now.toDateString();
+ const seed=B.d.getDate()*7+B.d.getMonth();let any=false;
+ for(let m=9*60;m<=18*60+30;m+=30){if(m>=12*60+30&&m<13*60+30)continue;
+  const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const b=document.createElement('button');b.className='slot';b.textContent=t;
+  const past=today&&(m<=now.getHours()*60+now.getMinutes()+30);
+  if(past||((seed+m/30)%4===0))b.disabled=true;else any=true;
+  b.onclick=()=>{B.t=t;c.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>go(4),180)};
+  c.appendChild(b)}
+ if(!any)c.innerHTML='<p style="grid-column:1/-1;color:var(--mute)">Plus de créneau ce jour-là, choisissez une autre date.</p>'}
+
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const nm=$('nm').value.trim(),tl=$('tl').value.replace(/[\s.\-]/g,''),cm=$('cm').value.trim();
+ if(nm.length<2){$('err').textContent='Merci d’indiquer votre nom.';return}
+ if(!/^(\+33|0)[67]\d{8}$/.test(tl)){$('err').textContent='Merci d’indiquer un numéro mobile valide (06/07).';return}
+ $('err').textContent='';B.nm=nm;B.tl=$('tl').value.trim();B.cm=cm;
+ const first=nm.split(' ')[0];
+ $('okTxt').innerHTML='Merci '+esc(first)+' ! <b>'+B.s.n+'</b> le '+fmtL(B.d)+' à '+B.t+'.<br>Vous recevrez la confirmation par WhatsApp/SMS et un rappel la veille.';
+ const txt='Bonjour, je souhaite réserver : '+B.s.n+' ('+B.s.d+' min, '+B.s.p+' €) le '+fmtL(B.d)+' à '+B.t+'. Nom : '+nm+' – Tél : '+B.tl+(cm?' – '+cm:'');
+ $('waClient').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ const hm=new Date().toTimeString().slice(0,5);
+ $('gMsg').innerHTML='🆕 <b>Nouveau RDV en ligne</b>\n\n👤 '+esc(nm)+'\n📱 '+esc(B.tl)+'\n💆‍♀️ '+B.s.n+'\n⏱ '+B.s.d+' min · 💶 '+B.s.p+' €\n📅 '+fmtL(B.d)+' à '+B.t+(cm?'\n📝 '+esc(cm):'')+'\n\nSource : site web · réservé à '+hm+'<time>'+hm+' ✓✓</time>';
+ const v=new Date(B.d);v.setDate(v.getDate()-1);
+ $('gRem').innerHTML='Bonjour '+esc(first)+' 🌸 Petit rappel : votre RDV <b>'+B.s.n+'</b> à l’Institut Bodyminute est <b>demain à '+B.t+'</b>, Place Besagne.\nRépondez 1 pour confirmer, 2 pour décaler.<time>'+fmt(v)+' · 18:00</time>';
+ $('gAvis').innerHTML='Merci pour votre visite '+esc(first)+' ✨ Votre avis nous aide beaucoup : ⭐ laisser un avis Google en 10 secondes.<time>après la séance</time>';
+ const cb=$('cBtn');cb.className='cbtn';cb.textContent='Confirmer en 1 clic';$('gTag').textContent='⏳ En attente de votre confirmation';
+ go(5);$('gerant').classList.add('on');
+ setTimeout(()=>$('gerant').scrollIntoView({behavior:'smooth',block:'start'}),900)});
+
+function confirmG(){const cb=$('cBtn');if(cb.classList.contains('done'))return;cb.classList.add('done');
+ cb.textContent='✅ RDV confirmé — la cliente est prévenue';$('gTag').textContent='✅ Ajouté à votre agenda · rappel J-1 programmé';$('gTag').style.background='#e9f7ef';$('gTag').style.color='#25a35a'}
+
+function resetB(){for(const k in B)delete B[k];$('form').reset();document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));$('gerant').classList.remove('on');go(1)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const QA=[
+ ['Tarifs & durées','Exemples : sourcils 12 € (15 min), demi-jambes 18 € (20 min), soin éclat 35 € (30 min), manucure 28 € (40 min). Tous les tarifs sont affichés dans le <a href="#rdv" onclick="toggleChat()">module de réservation</a>.'],
+ ['Adresse & horaires','📍 Place Besagne, 83000 Toulon. Les créneaux disponibles sont visibles en temps réel dans la <a href="#rdv" onclick="toggleChat()">réservation en ligne</a> — vous pouvez réserver 24h/24.'],
+ ['Prendre RDV','C’est simple : prestation → date → créneau → vos coordonnées. 30 secondes ! <a href="#rdv" onclick="toggleChat()">Réserver maintenant →</a>'],
+ ['Contacter l’institut','Écrivez-nous sur <a href="https://wa.me/33619914755" target="_blank" rel="noopener">WhatsApp</a> ou appelez le <a href="tel:+33619914755">06 19 91 47 55</a>.']
+];
+function toggleChat(){$('chat').classList.toggle('on')}
+function ask(i){const b=$('chB');b.insertAdjacentHTML('beforeend','<div class="msg me">'+QA[i][0]+'</div>');
+ setTimeout(()=>{b.insertAdjacentHTML('beforeend','<div class="msg">'+QA[i][1]+'</div>');b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/institut-de-beaute-bod-8d31';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
