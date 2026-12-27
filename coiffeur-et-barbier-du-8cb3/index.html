@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coiffeur et Barbier du Pairay — Seraing | Prise de RDV en ligne</title>
+<meta name="description" content="Coiffeur et Barbier du Pairay, 16 Place du Pairay à Seraing. Réservez votre coupe ou votre barbe en ligne 24h/24.">
+<style>
+:root{--bg:#141210;--bg2:#1d1a17;--card:#24201c;--line:#3a332c;--gold:#c9a26b;--gold2:#e4c48f;--txt:#f3ede4;--mut:#a99d8e;--ok:#3ecf8e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2b2218,#3a2c1b);border-bottom:1px solid var(--line);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold2)}
+#promo .pb{display:inline-block;margin:6px 4px 0;padding:5px 12px;border-radius:20px;background:var(--gold);color:#1a140c;font-weight:700;text-decoration:none;font-size:12px}
+#promo .rep{color:var(--mut);font-size:12px;margin-left:6px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.brand strong{font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;background:var(--gold);color:#1a140c;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sm{padding:9px 14px;font-size:13px}
+/* hero */
+.hero{position:relative;padding:56px 0 46px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background:linear-gradient(135deg,#2a2119,#141210)}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:4px 10px;border-radius:20px}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.1;margin:16px 0 12px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{color:#d8cfc3;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line);padding:6px 11px;border-radius:20px}
+section{padding:54px 0}
+h2{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* booking */
+#rdv{background:var(--bg2)}
+.book{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.steps div.on{background:var(--gold)}
+.stepT{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#1b1815;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;margin-bottom:9px;cursor:pointer;font-size:15px}
+.svc small{display:block;color:var(--mut);font-size:12px}
+.svc .pr{color:var(--gold2);font-weight:700;white-space:nowrap}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--gold);background:#2f261c}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;background:#1b1815;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.day b{display:block;font-size:20px}
+.day small{font-size:11px;color:var(--mut);text-transform:uppercase}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(min-width:520px){.slots{grid-template-columns:repeat(5,1fr)}}
+.slot{background:#1b1815;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 0;cursor:pointer;font-size:14px}
+.slot:disabled{text-decoration:line-through;opacity:.3;cursor:not-allowed}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,textarea{width:100%;background:#1b1815;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#1b1815;border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+.recap b{color:var(--gold2)}
+.done{text-align:center;padding:10px 0}
+.done .ic{font-size:44px}
+/* manager */
+.mgr h3{font-size:17px;margin-bottom:4px}
+.mgr .lead{font-size:13px;color:var(--mut);margin-bottom:14px}
+.phone{background:#0b141a;border-radius:18px;padding:12px;border:1px solid #23313a}
+.wahead{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #23313a;margin-bottom:10px}
+.wahead .av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.wahead small{display:block;color:#8696a0;font-size:11px}
+.bub{background:#1f2c34;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;max-width:95%}
+.bub.out{background:#005c4b;border-radius:10px 0 10px 10px;margin-left:auto}
+.bub .t{display:block;text-align:right;font-size:10px;color:#8696a0;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:30px 10px}
+.okbadge{display:inline-block;background:rgba(62,207,142,.15);color:var(--ok);border:1px solid var(--ok);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.kpi{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kpi span{font-size:12px;background:#1b1815;border:1px solid var(--line);padding:5px 9px;border-radius:8px;color:var(--mut)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal div{aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#3a2c1b,#1b1815)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .n{font-size:30px;color:var(--gold2);font-weight:800}
+.card h3{margin:4px 0 6px;font-size:17px}
+.card p{color:var(--mut);font-size:14px}
+/* contact */
+.contact{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact a.line{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--gold);color:#1a140c;border:0;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;font-size:14px}
+#chat{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;overflow:hidden}
+#chat.open{display:block}
+#chat .h{background:#2f261c;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .h button{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+#chatLog{max-height:260px;overflow-y:auto;padding:12px;font-size:14px}
+#chatLog .m{background:#1b1815;border-radius:10px;padding:9px 11px;margin-bottom:8px}
+#chatLog .m.u{background:#3a2c1b;margin-left:30px;text-align:right}
+#chat .q{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#chat .q button{background:#1b1815;border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:7px 11px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✂️ Aperçu personnalisé conçu pour <b>Coiffeur et Barbier du Pairay</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <br><a href="#rdv" class="pb">Tester la prise de RDV ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Coiffeur%20et%20Barbier%20du%20Pairay">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo Coiffeur et Barbier du Pairay">
+        <circle cx="32" cy="32" r="30" fill="#1b1815" stroke="#c9a26b" stroke-width="2"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a26b" stroke-width=".7" stroke-dasharray="2 3"/>
+        <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#e4c48f">CB</text>
+        <g stroke="#c9a26b" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <circle cx="24" cy="49" r="2.6"/><circle cx="40" cy="49" r="2.6"/>
+          <path d="M26 47 L38 41 M38 47 L26 41"/>
+        </g>
+        <text x="32" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="6" letter-spacing="1.5" fill="#c9a26b">PAIRAY</text>
+      </svg>
+      <span><small>Coiffeur &amp; Barbier</small><strong class="serif">du Pairay</strong></span>
+    </a>
+    <a href="#rdv" class="btn sm">Prendre RDV</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bgimg"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()"></div>
+  <div class="wrap">
+    <span class="tag">Seraing · Place du Pairay</span>
+    <h1 class="serif">Coupe nette, barbe soignée.<br><em>Réservez en 30 secondes.</em></h1>
+    <p>Coiffeur et barbier au 16 Place du Pairay à Seraing. Choisissez votre prestation, votre jour et votre créneau — même à 23h, même le dimanche. Plus besoin d’appeler.</p>
+    <div class="ctas">
+      <a href="#rdv" class="btn">📅 Réserver mon créneau</a>
+      <a href="https://wa.me/32466393107?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." class="btn wa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="chips"><span>⏱ RDV 24h/24</span><span>✂️ Coupe &amp; barbe</span><span>📍 4100 Seraing</span><span>🔔 Rappel la veille</span></div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2 class="serif">Prendre rendez-vous</h2>
+    <p class="sub">Testez le parcours complet comme un client — à droite, voyez ce que le gérant reçoit en direct.</p>
+    <div class="book">
+      <div class="panel" id="flow">
+        <div class="steps"><div></div><div></div><div></div><div></div></div>
+        <div id="stepBox"></div>
+      </div>
+      <div class="panel mgr">
+        <h3>👁 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="lead">Notification WhatsApp pro sur le +32 466 39 31 07 avec la fiche complète du client.</p>
+        <div class="phone">
+          <div class="wahead"><div class="av">CB</div><div><b style="font-size:14px">RDV Pairay · Assistant</b><small>en ligne</small></div></div>
+          <div id="mgrBox"><div class="empty">📭 Aucune demande pour l’instant.<br>Réservez un créneau à gauche pour voir la notification arriver ici.</div></div>
+        </div>
+        <div class="kpi"><span>✅ Confirmation client auto</span><span>🔔 Rappel J-1 anti-lapin</span><span>⭐ Relance avis Google</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif">L’atelier</h2>
+    <p class="sub">Dégradés, coupes classiques, tailles de barbe et rasage à l’ancienne.</p>
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=70" alt="Salon de barbier" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=70" alt="Taille de barbe" loading="lazy" onerror="this.remove()"></div>
+      <div><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=70" alt="Coupe homme" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="serif">Ce que ça change concrètement pour Coiffeur et Barbier du Pairay</h2>
+    <p class="sub">Un site à votre nom, trouvé sur Google, qui remplit votre agenda pendant que vous coupez.</p>
+    <div class="cards">
+      <div class="card"><div class="n">~1h/jour</div><h3>Moins de téléphone pendant les coupes</h3><p>Les clients réservent seuls : plus besoin de lâcher la tondeuse pour décrocher. Chaque RDV arrive déjà complet (prestation, heure, nom, numéro).</p></div>
+      <div class="card"><div class="n">Soir &amp; week-end</div><h3>Les clients captés quand vous êtes fermé</h3><p>Une bonne partie des recherches « barbier Seraing » se font le soir. Aujourd’hui ces clients vont ailleurs ; demain ils réservent chez vous. Et le rappel J-1 limite les lapins.</p></div>
+      <div class="card"><div class="n">0 €/mois</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend un pourcentage sur vos clients. Site livré en 48h pour 190 €, il vous appartient.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="serif">Nous trouver</h2>
+      <p class="sub">Coiffeur et Barbier du Pairay — Seraing (région de Liège)</p>
+      <a class="line" href="https://www.google.com/maps/search/?api=1&query=16+Place+du+Pairay+4100+Seraing" target="_blank" rel="noopener">📍 <span>16 Place du Pairay<br>4100 Seraing, Belgique</span></a>
+      <a class="line" href="tel:+32466393107">📞 <span>+32 466 39 31 07</span></a>
+      <a class="line" href="https://wa.me/32466393107?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 <span>Écrire sur WhatsApp</span></a>
+    </div>
+    <div class="panel" style="align-self:start">
+      <h3 style="margin-bottom:8px">Horaires</h3>
+      <p style="color:var(--mut);font-size:14px">Les horaires d’ouverture seront affichés ici (à nous communiquer). La réservation en ligne, elle, reste ouverte 24h/24, 7j/7.</p>
+      <a href="#rdv" class="btn" style="margin-top:14px">📅 Réserver maintenant</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Coiffeur et Barbier du Pairay · 16 Place du Pairay, 4100 Seraing<br>
+  <span style="font-size:12px">Démo personnalisée — tarifs et créneaux indicatifs, à ajuster par le salon. <a href="mailto:yliesmess@gmail.com">Me répondre →</a></span>
+</footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant 24/7">
+  <div class="h"><span>💬 Assistant du Pairay</span><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="chatLog"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💈 Tarifs &amp; durées</button>
+    <button onclick="ask(1)">📍 Horaires &amp; adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter le salon</button>
+  </div>
+</div>
+
+<script>
+const SV=[
+ {n:"Coupe homme",d:30,p:18,i:"✂️"},
+ {n:"Coupe + barbe",d:45,p:28,i:"💈"},
+ {n:"Taille de barbe",d:20,p:12,i:"🧔"},
+ {n:"Dégradé / Fade",d:40,p:22,i:"⚡"},
+ {n:"Coupe enfant (-12 ans)",d:25,p:14,i:"👦"},
+ {n:"Rasage à l’ancienne",d:30,p:20,i:"🪒"}
+];
+const S={step:0,svc:null,day:null,slot:null,name:"",tel:"",msg:""};
+const JR=["dim","lun","mar","mer","jeu","ven","sam"],MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const $=id=>document.getElementById(id);
+const days=[];for(let i=0;i<14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);days.push(d)}
+const fmt=d=>JR[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function slotsFor(d){const out=[];for(let h=9;h<19;h++)for(const m of[0,30]){if(h===12&&m===30||h===13&&m===0)continue;const t=String(h).padStart(2,"0")+":"+(m?"30":"00");const seed=(d.getDate()*31+h*7+m)%5;let taken=seed===0||seed===3&&h%2;const now=new Date();if(d.toDateString()===now.toDateString()&&(h<now.getHours()+1))taken=true;out.push({t,taken})}return out}
+function render(){
+ document.querySelectorAll(".steps div").forEach((e,i)=>e.classList.toggle("on",i<=S.step));
+ let h="";
+ if(S.step===0){
+  h='<div class="stepT">Étape 1 · Votre prestation</div>'+SV.map((s,i)=>`<button class="svc ${S.svc===i?"sel":""}" onclick="pick('svc',${i})"><span>${s.i} ${s.n}<small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join("")+'<p class="note">Tarifs indicatifs pour la démo — remplacés par vos vrais prix.</p>';
+ }else if(S.step===1){
+  h='<div class="stepT">Étape 2 · Jour &amp; créneau</div><div class="days">'+days.map((d,i)=>`<button class="day ${S.day===i?"sel":""}" ${d.getDay()===0?"disabled title='Fermé'":""} onclick="pick('day',${i})"><small>${JR[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()]}</small></button>`).join("")+'</div>';
+  if(S.day!==null){const sl=slotsFor(days[S.day]);h+='<div class="slots">'+sl.map(s=>`<button class="slot ${S.slot===s.t?"sel":""}" ${s.taken?"disabled":""} onclick="pick('slot','${s.t}')">${s.t}</button>`).join("")+'</div><p class="note">Les créneaux barrés sont déjà pris.</p>'}
+  else h+='<p class="note">Choisissez un jour pour voir les créneaux libres.</p>';
+ }else if(S.step===2){
+  h=`<div class="stepT">Étape 3 · Vos coordonnées</div>
+  <label for="fn">Prénom et nom *</label><input id="fn" autocomplete="name" value="${esc(S.name)}" placeholder="Ex : Karim D.">
+  <label for="ft">Téléphone (pour le rappel) *</label><input id="ft" type="tel" autocomplete="tel" value="${esc(S.tel)}" placeholder="Ex : 04xx xx xx xx">
+  <label for="fm">Précision (facultatif)</label><textarea id="fm" rows="2" placeholder="Ex : dégradé bas, barbe courte">${esc(S.msg)}</textarea>
+  <div class="recap">${SV[S.svc].i} <b>${SV[S.svc].n}</b> · ${SV[S.svc].d} min · ${SV[S.svc].p} €<br>📅 <b>${fmt(days[S.day])}</b> à <b>${S.slot}</b></div>`;
+ }else{
+  h=`<div class="done"><div class="ic">✅</div><h3 class="serif" style="font-size:22px;margin:6px 0">Demande envoyée, ${esc(S.name.split(" ")[0])} !</h3>
+  <p style="color:var(--mut)">${SV[S.svc].n} — ${fmt(days[S.day])} à ${S.slot}<br>Vous recevrez une confirmation, puis un rappel la veille.</p>
+  <div class="recap" style="text-align:left">📍 16 Place du Pairay, 4100 Seraing</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">
+  <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/32466393107?text=${encodeURIComponent(waText())}">Envoyer aussi sur WhatsApp</a>
+  <button class="btn ghost sm" onclick="reset()">Nouveau RDV</button></div></div>`;
+ }
+ if(S.step<3){
+  const can=S.step===0?S.svc!==null:S.step===1?S.slot!==null:true;
+  h+=`<div class="nav">${S.step>0?'<button class="btn ghost" onclick="go(-1)">← Retour</button>':'<span></span>'}<button class="btn" ${can?"":"disabled style='opacity:.4'"} onclick="go(1)">${S.step===2?"Confirmer le RDV ✓":"Continuer →"}</button></div>`;
+ }
+ $("stepBox").innerHTML=h;
+ if(S.step===1&&S.day!==null){const sel=document.querySelector(".day.sel");sel&&sel.scrollIntoView({block:"nearest",inline:"center"})}
+}
+function pick(k,v){S[k]=v;if(k==="day")S.slot=null;render();if(k==="svc")setTimeout(()=>go(1),180)}
+function go(n){
+ if(S.step===2&&n>0){S.name=$("fn").value.trim();S.tel=$("ft").value.trim();S.msg=$("fm").value.trim();
+  if(S.name.length<2){$("fn").focus();$("fn").style.outline="2px solid #e05555";return}
+  if(S.tel.replace(/\D/g,"").length<8){$("ft").focus();$("ft").style.outline="2px solid #e05555";return}
+  S.step=3;render();notify();if(innerWidth<900)setTimeout(()=>document.querySelector(".mgr").scrollIntoView({behavior:"smooth",block:"start"}),900);return}
+ if(S.step===2&&n<0){S.name=$("fn").value;S.tel=$("ft").value;S.msg=$("fm").value}
+ S.step=Math.max(0,S.step+n);render();
+}
+function waText(){const s=SV[S.svc];return `Bonjour, je souhaite confirmer mon RDV :\n• ${s.n} (${s.d} min, ${s.p} €)\n• ${fmt(days[S.day])} à ${S.slot}\n• ${S.name} — ${S.tel}${S.msg?"\n• "+S.msg:""}`}
+function now(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function notify(){
+ const s=SV[S.svc],veille=new Date(days[S.day]);veille.setDate(veille.getDate()-1);
+ $("mgrBox").innerHTML=`<div class="bub">🔔 <b>Nouveau RDV en ligne</b><br>👤 ${esc(S.name)}<br>📞 ${esc(S.tel)}<br>${s.i} ${s.n} · ${s.d} min · <b>${s.p} €</b><br>📅 ${fmt(days[S.day])} à <b>${S.slot}</b>${S.msg?"<br>📝 "+esc(S.msg):""}<span class="t">${now()}</span></div>
+ <div class="bub">⏰ <b>Rappel auto programmé</b> : SMS/WhatsApp envoyé au client le ${fmt(veille)} à 18:00 → « Rappel : votre RDV demain à ${S.slot} au Pairay. Répondez 1 pour confirmer, 2 pour annuler. »<span class="t">${now()}</span></div>
+ <div id="cfm" style="text-align:center;margin-top:10px"><button class="btn wa" onclick="confirmRdv()">✓ Confirmer en 1 clic</button></div>`;
+}
+function confirmRdv(){
+ $("cfm").innerHTML='<span class="okbadge">✅ RDV confirmé — ajouté à votre agenda</span>';
+ $("mgrBox").insertAdjacentHTML("beforeend",`<div class="bub out" style="margin-top:10px">Bonjour ${esc(S.name.split(" ")[0])}, votre RDV du ${fmt(days[S.day])} à ${S.slot} est confirmé ✂️ À bientôt au 16 Place du Pairay !<span class="t">${now()} ✓✓</span></div>`);
+}
+function reset(){Object.assign(S,{step:0,svc:null,day:null,slot:null,name:"",tel:"",msg:""});render()}
+render();
+
+const FAQ=[
+ ["Tarifs & durées",()=>SV.map(s=>`${s.i} ${s.n} — ${s.d} min — ${s.p} €`).join("<br>")+"<br><small style='color:var(--mut)'>(tarifs indicatifs de démo)</small>"],
+ ["Horaires & adresse",()=>"📍 16 Place du Pairay, 4100 Seraing.<br>La réservation en ligne est ouverte 24h/24, 7j/7. Les horaires d’ouverture du salon seront affichés ici. <a href='https://www.google.com/maps/search/?api=1&query=16+Place+du+Pairay+4100+Seraing' target='_blank' rel='noopener' style='color:var(--gold2)'>Itinéraire →</a>"],
+ ["Prendre RDV",()=>{setTimeout(()=>{toggleChat(false);location.hash="";document.getElementById("rdv").scrollIntoView({behavior:"smooth"})},900);return "Parfait ! Je vous emmène au module de réservation 📅 — 3 étapes, 30 secondes."}],
+ ["Contacter le salon",()=>"📞 <a href='tel:+32466393107' style='color:var(--gold2)'>+32 466 39 31 07</a><br>💬 <a href='https://wa.me/32466393107' target='_blank' rel='noopener' style='color:var(--gold2)'>Écrire sur WhatsApp</a>"]
+];
+function toggleChat(f){const c=$("chat");c.classList.toggle("open",f===undefined?!c.classList.contains("open"):f)}
+function ask(i){const l=$("chatLog");l.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);setTimeout(()=>{l.insertAdjacentHTML("beforeend",`<div class="m">${FAQ[i][1]()}</div>`);l.scrollTop=l.scrollHeight},350);l.scrollTop=l.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffeur-et-barbier-du-8cb3';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
