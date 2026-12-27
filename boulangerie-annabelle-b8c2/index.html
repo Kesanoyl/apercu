@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie Annabelle — Click & Collect à Saint-Martin-d'Hères</title>
+<meta name="description" content="Boulangerie Annabelle, Rue du Champ Roman à Saint-Martin-d'Hères : commandez pains, viennoiseries, pâtisseries et gâteaux en Click & Collect.">
+<meta name="theme-color" content="#5a3a22">
+<style>
+:root{--brun:#5a3a22;--brun2:#3d2716;--or:#c8923f;--or2:#e7b96a;--creme:#fbf5ec;--creme2:#f3e7d4;--txt:#2b1d12;--mut:#7a6656;--vert:#2f8f5b;--rouge:#c4493a;--r:16px;--sh:0 8px 28px rgba(61,39,22,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:var(--brun2)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--brun2);color:#f6e7cf;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--or2)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.08);border-radius:20px;padding:2px 9px}
+#promo a.go{background:var(--or);color:var(--brun2);font-weight:700;border-radius:20px;padding:4px 12px;text-decoration:none}
+#promo a.rep{color:var(--or2);font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;font-size:20px;color:#f6e7cf}
+#promo .x:hover{background:rgba(255,255,255,.1)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,245,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--creme2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-size:19px;color:var(--brun2);line-height:1}
+.logo .n small{display:block;font-family:system-ui,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+nav a{text-decoration:none;font-size:14px;margin-left:16px;color:var(--brun)}
+nav a.cta{background:var(--brun);color:#fff;padding:8px 14px;border-radius:30px}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#6b4428,#3d2716)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .wrap{position:relative;padding:56px 18px 60px;color:#fff}
+.hero .tag{display:inline-block;background:rgba(231,185,106,.2);border:1px solid var(--or2);color:var(--or2);border-radius:30px;padding:4px 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{color:#fff;font-size:clamp(32px,7vw,54px);margin:14px 0 10px;max-width:640px}
+.hero h1 em{color:var(--or2);font-style:italic}
+.hero p{max-width:540px;color:#f3e5d0;font-size:17px}
+.benef{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:24px 0;max-width:760px}
+.benef div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:14px;backdrop-filter:blur(4px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:var(--brun2);font-weight:700;border-radius:40px;padding:13px 22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff;margin-left:8px}
+.btn.dark{background:var(--brun);color:#fff}
+.btn.full{width:100%}
+section{padding:54px 0}
+.sh{text-align:center;margin-bottom:26px}
+.sh h2{font-size:clamp(26px,5vw,36px)}
+.sh p{color:var(--mut);margin-top:6px}
+/* carte */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;border:1.5px solid var(--creme2);background:#fff;border-radius:30px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--brun)}
+.tabs button.on{background:var(--brun);border-color:var(--brun);color:#fff}
+.cc{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.cc{grid-template-columns:1.5fr 1fr;align-items:start}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.prod{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.prod .vis{height:92px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,var(--creme2),#fff)}
+.prod .bd{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-size:15px;font-family:system-ui,sans-serif;font-weight:700}
+.prod p{font-size:12px;color:var(--mut);flex:1;margin:2px 0 8px}
+.prod .row{display:flex;align-items:center;justify-content:space-between}
+.prod .pr{font-weight:800;color:var(--brun)}
+.add{background:var(--brun);color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;transition:transform .15s}
+.add:active{transform:scale(.88)}
+.badge{font-size:10px;background:var(--or2);color:var(--brun2);border-radius:8px;padding:1px 6px;font-weight:700;align-self:flex-start;margin-bottom:4px}
+.note{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+/* panier */
+.cart{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px;position:sticky;top:80px}
+.cart h3{font-size:22px;margin-bottom:10px}
+.empty{color:var(--mut);font-size:14px;padding:14px 0;text-align:center}
+.li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--creme2);font-size:14px}
+.li .nm{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:50%;background:var(--creme2);font-weight:700}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0;color:var(--brun2)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mode button{border:1.5px solid var(--creme2);border-radius:12px;padding:10px 6px;font-size:13px;font-weight:600;background:var(--creme)}
+.mode button.on{border-color:var(--or);background:#fff6e6;color:var(--brun2)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--creme2);border-radius:10px;background:var(--creme);color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--rouge);font-size:13px;margin-top:8px;min-height:1px}
+.cakebox{background:#fff6e6;border-radius:12px;padding:10px 12px;margin-top:6px;border:1px solid var(--or2)}
+/* gérant */
+#gerant{display:none;margin-top:22px;animation:fade .4s}
+.gtitle{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brun);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.gtitle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 4px rgba(47,143,91,.2)}
+.phone{background:#e5ddd5;border-radius:20px;padding:12px;max-width:420px;box-shadow:var(--sh)}
+.wa-h{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:20px 20px 0 0;font-size:14px}
+.wa-h .av{width:32px;height:32px;border-radius:50%;background:var(--or2);display:flex;align-items:center;justify-content:center}
+.bub{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub .tm{display:block;text-align:right;font-size:11px;color:#8a8a8a;margin-top:4px}
+.confirm{margin-top:10px;width:100%;background:#25d366;color:#fff;font-weight:800;border-radius:12px;padding:12px}
+.confirm.done{background:#fff;color:var(--vert);border:2px solid var(--vert)}
+.mini{font-size:12px;color:var(--mut);margin-top:8px}
+.mini a{color:var(--brun);font-weight:600}
+/* écran boutique */
+#ecran{background:var(--brun2);color:#f6e7cf}
+#ecran h2{color:#fff}
+#ecran .sh p{color:#d9c3a3}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpis div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center}
+.kpis b{display:block;font-size:26px;color:var(--or2);font-family:Georgia,serif}
+.kpis span{font-size:12px}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ord{background:#fffaf2;color:var(--txt);border-radius:14px;padding:14px;border-left:6px solid var(--or);animation:fade .35s}
+.ord.validee{border-color:#3a7bd5}.ord.prete{border-color:var(--vert)}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ord .id{font-weight:800;font-family:Georgia,serif;font-size:17px}
+.st{font-size:11px;font-weight:800;border-radius:20px;padding:3px 9px;text-transform:uppercase}
+.st.attente{background:#fdebc8;color:#8a5a10}.st.validee{background:#dbe8fb;color:#1f4f96}.st.prete{background:#d6f0e1;color:#1d6b42}
+.ord ul{list-style:none;font-size:13.5px;margin:8px 0;border-top:1px dashed #e5d6bf;padding-top:8px}
+.ord .meta{font-size:12.5px;color:var(--mut)}
+.acts{display:flex;gap:6px;margin-top:10px}
+.acts button{flex:1;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;background:var(--creme2)}
+.acts .v{background:#3a7bd5;color:#fff}.acts .p{background:var(--vert);color:#fff}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts .d{flex:0 0 38px}
+.e-empty{text-align:center;padding:26px;border:2px dashed rgba(255,255,255,.2);border-radius:14px;color:#d9c3a3}
+.e-tools{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#c9b08d;flex-wrap:wrap;gap:8px}
+.e-tools button{color:var(--or2);text-decoration:underline}
+/* roi */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.roi div{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.roi .ic{font-size:30px}
+.roi h3{font-size:20px;margin:8px 0 6px}
+.roi p{color:var(--mut);font-size:14.5px}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cbox{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.cbox h3{font-size:18px;margin-bottom:8px}
+.cbox p{font-size:15px;color:var(--mut)}
+.cbox a.btn{margin-top:12px;font-size:14px;padding:10px 16px}
+footer{background:var(--brun2);color:#c9b08d;text-align:center;font-size:13px;padding:26px 18px}
+footer a{color:var(--or2)}
+/* barre mobile */
+#bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--brun);color:#fff;border-radius:40px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(120%);transition:transform .3s}
+#bar.show{transform:none}
+#bar a{background:var(--or);color:var(--brun2);border-radius:30px;padding:9px 16px;font-weight:800;text-decoration:none;font-size:14px}
+@media(min-width:900px){#bar{display:none}body{padding-bottom:0}}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-30px);opacity:0;background:var(--brun2);color:#fff;padding:9px 16px;border-radius:30px;font-size:14px;z-index:60;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo" role="region" aria-label="Aperçu personnalisé">
+  <div class="wrap">
+    <span>Aperçu Click & Collect personnalisé pour <b>Boulangerie Annabelle</b></span>
+    <span class="chips"><span>🥖 Click & Collect sans attente</span><span>🎂 Gâteaux & plateaux préparés à l’avance</span><span>📟 Commandes reçues instantanément</span></span>
+    <a class="go" href="#carte">Tester la carte ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Click%20%26%20Collect%20Boulangerie%20Annabelle">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Boulangerie Annabelle">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#5a3a22"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#e7b96a" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <g transform="rotate(-28 32 32)">
+          <ellipse cx="32" cy="40" rx="17" ry="6.5" fill="#e7b96a"/>
+          <path d="M22 38.5l4 3M29 37.5l4 3.4M36 37.5l4 3.2" stroke="#5a3a22" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" fill="#fbf5ec">A</text>
+        <path d="M24 14q8-5 16 0" stroke="#e7b96a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="n">Annabelle<small>Boulangerie · Pâtisserie</small></span>
+    </a>
+    <nav><a href="#carte">La carte</a><a href="#ecran">Écran boutique</a><a href="#contact">Contact</a><a class="cta" href="#carte">Commander</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Saint-Martin-d'Hères · Rue du Champ Roman</span>
+    <h1>Votre pain chaud, <em>réservé</em> avant même de partir.</h1>
+    <p>Commandez vos baguettes, viennoiseries et pâtisseries en 30 secondes, choisissez votre créneau, et passez simplement les récupérer chez Annabelle.</p>
+    <div class="benef">
+      <div>🥖 <b>Click & Collect</b> pains, viennoiseries & pâtisseries sans attente</div>
+      <div>🎂 <b>Gâteaux & plateaux</b> commandés pour une date précise</div>
+      <div>📟 <b>Réception instantanée</b> des commandes côté boutique</div>
+    </div>
+    <a class="btn" href="#carte">Commander maintenant</a><a class="btn ghost" href="#ecran">Voir l’écran boutique</a>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sh"><h2>La carte Click & Collect</h2><p>Ajoutez au panier, choisissez votre retrait — c’est prêt quand vous arrivez.</p></div>
+    <div class="cc">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="grid"></div>
+        <p class="note">Produits et prix d’exemple — remplacés par votre vraie carte à la mise en ligne.</p>
+      </div>
+      <aside class="cart" id="panier">
+        <h3>🧺 Mon panier</h3>
+        <div id="lines"></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <div class="mode" id="mode">
+          <button data-m="jour" class="on">🕐 Retrait du jour</button>
+          <button data-m="date">📅 Pour une date</button>
+        </div>
+        <div id="cakeInfo"></div>
+        <div class="two">
+          <div><label for="fDate">Jour</label><select id="fDate"></select><input type="date" id="fDate2" style="display:none"></div>
+          <div><label for="fSlot">Créneau</label><select id="fSlot"></select></div>
+        </div>
+        <div id="msgWrap" style="display:none"><label for="fMsg">Inscription sur le gâteau / précisions</label><input id="fMsg" maxlength="60" placeholder="Ex : Joyeux anniversaire Léa"></div>
+        <label for="fName">Votre prénom</label><input id="fName" autocomplete="given-name" placeholder="Ex : Camille">
+        <label for="fTel">Téléphone (pour vous prévenir)</label><input id="fTel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <div class="err" id="err"></div>
+        <button class="btn dark full" style="margin-top:12px" id="send">Valider ma commande · retrait en boutique</button>
+        <p class="mini">Paiement sur place au retrait. Aucun compte à créer.</p>
+
+        <div id="gerant">
+          <div class="gtitle">Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+          <div class="phone">
+            <div class="wa-h"><span class="av">🥖</span><div><b>Commandes Annabelle</b><br><small style="opacity:.8">Notification automatique</small></div></div>
+            <div class="bub" id="bub"></div>
+            <button class="confirm" id="conf">✅ Confirmer en 1 clic</button>
+          </div>
+          <p class="mini">📲 Connectable à votre WhatsApp pro en 2 min — ou reçu par email sur <a href="mailto:gestion@boulangerie-annabelle.fr">gestion@boulangerie-annabelle.fr</a>. <a href="#" id="mailLink">Voir l’email pré-rempli →</a></p>
+          <p class="mini">La commande vient aussi d’apparaître sur <a href="#ecran">l’écran boutique ↓</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="ecran">
+  <div class="wrap">
+    <div class="sh"><h2>📟 Écran Boutique / Commandes reçues</h2><p>Ce que votre équipe voit derrière le comptoir, sur tablette ou téléphone.</p></div>
+    <div class="kpis"><div><b id="k1">0</b><span>En attente</span></div><div><b id="k2">0</b><span>Validées</span></div><div><b id="k3">0</b><span>Prêtes</span></div></div>
+    <div class="orders" id="orders"></div>
+    <div class="e-tools"><span>💾 Commandes conservées sur cet appareil (démo)</span><button id="reset">Réinitialiser la démo</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Ce que ça change concrètement pour Boulangerie Annabelle</h2></div>
+    <div class="roi">
+      <div><span class="ic">⏱️</span><h3>Moins de file, plus de temps</h3><p>Les commandes arrivent déjà préparées par écrit : fini les appels pendant le coup de feu et les notes perdues. Le client entre, récupère, repart.</p></div>
+      <div><span class="ic">🌙</span><h3>Des clients captés le soir & le week-end</h3><p>Le dimanche matin se commande dès le samedi soir, les gâteaux d’anniversaire la semaine d’avant — même quand la boutique est fermée.</p></div>
+      <div><span class="ic">💶</span><h3>Zéro abonnement, zéro commission</h3><p>Votre site vous appartient : pas de plateforme qui prend 20 % sur chaque vente. Vous gardez 100 % de votre chiffre et de vos clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sh"><h2>Nous trouver</h2></div>
+    <div class="contact">
+      <div class="cbox"><h3>📍 Adresse</h3><p>Boulangerie Annabelle<br>Rue du Champ Roman<br>38400 Saint-Martin-d'Hères</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Boulangerie+Annabelle+Rue+du+Champ+Roman+38400+Saint-Martin-d'H%C3%A8res">Itinéraire</a></div>
+      <div class="cbox"><h3>✉️ Email</h3><p>Commandes spéciales, gâteaux, questions :<br>gestion@boulangerie-annabelle.fr</p><a class="btn dark" href="mailto:gestion@boulangerie-annabelle.fr?subject=Commande%20-%20Boulangerie%20Annabelle">Écrire un email</a></div>
+      <div class="cbox"><h3>👍 Facebook</h3><p>Spécialités du jour, nouveautés et fermetures exceptionnelles.</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.facebook.com/boulangerieannabelle">Suivre la boulangerie</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© Boulangerie Annabelle · Saint-Martin-d'Hères (Grenoble)<br>Aperçu de démonstration — <a href="mailto:yliesmess@gmail.com?subject=Démo%20Boulangerie%20Annabelle">une question ? Me répondre</a></footer>
+
+<div id="bar"><span id="barTxt">0 article · 0,00 €</span><a href="#panier">Voir le panier</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={pains:"🥖 Pains",vien:"🥐 Viennoiseries",pat:"🍰 Pâtisseries",gat:"🎂 Gâteaux sur commande"};
+const P=[
+ {id:1,c:"pains",n:"Baguette tradition",d:"Farine Label Rouge, levain",p:1.30,e:"🥖",b:"Best-seller"},
+ {id:2,c:"pains",n:"Baguette classique",d:"Croustillante, cuite toute la journée",p:1.10,e:"🥖"},
+ {id:3,c:"pains",n:"Pain de campagne",d:"Levain naturel, 500 g",p:3.40,e:"🍞"},
+ {id:4,c:"pains",n:"Pain aux céréales",d:"Graines de lin, tournesol, sésame",p:3.20,e:"🌾"},
+ {id:5,c:"pains",n:"Pain aux noix",d:"Idéal avec un fromage de Savoie",p:3.90,e:"🥜"},
+ {id:6,c:"vien",n:"Croissant pur beurre",d:"Feuilletage maison",p:1.20,e:"🥐",b:"Best-seller"},
+ {id:7,c:"vien",n:"Pain au chocolat",d:"Deux barres de chocolat noir",p:1.30,e:"🍫"},
+ {id:8,c:"vien",n:"Pain aux raisins",d:"Crème pâtissière vanille",p:1.60,e:"🌀"},
+ {id:9,c:"vien",n:"Chausson aux pommes",d:"Compote de pommes maison",p:1.80,e:"🍎"},
+ {id:10,c:"vien",n:"Brioche tressée",d:"Moelleuse, à partager",p:4.50,e:"🍞"},
+ {id:11,c:"pat",n:"Éclair au chocolat",d:"Crème chocolat intense",p:2.90,e:"🍫"},
+ {id:12,c:"pat",n:"Tarte aux fruits",d:"Fruits de saison, part",p:3.40,e:"🥧"},
+ {id:13,c:"pat",n:"Flan pâtissier",d:"Vanille, part généreuse",p:2.80,e:"🍮"},
+ {id:14,c:"pat",n:"Tarte aux noix",d:"Spécialité dauphinoise",p:3.20,e:"🌰",b:"Du coin"},
+ {id:15,c:"pat",n:"Millefeuille",d:"Crème vanille, fondant",p:3.30,e:"🍰"},
+ {id:16,c:"gat",n:"Fraisier 6 parts",d:"Génoise, crème mousseline, fraises",p:24,e:"🍓",k:1},
+ {id:17,c:"gat",n:"Forêt-noire 8 parts",d:"Chocolat, chantilly, griottes",p:28,e:"🎂",k:1},
+ {id:18,c:"gat",n:"Entremets 3 chocolats 8 parts",d:"Noir, lait, blanc",p:30,e:"🍫",k:1},
+ {id:19,c:"gat",n:"Plateau 24 mini-viennoiseries",d:"Réunions, brunchs, anniversaires",p:22,e:"🥐",k:1},
+ {id:20,c:"gat",n:"Plateau 20 mignardises",d:"Assortiment de petits fours sucrés",p:26,e:"🧁",k:1}
+];
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cat="pains",cart={},mode="jour",lastOrder=null;
+const KEY="annabelle_orders_v1";
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1600)}
+
+function renderTabs(){
+ $("#tabs").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="${k===cat?"on":""}" data-c="${k}">${v}</button>`).join("");
+}
+function renderGrid(){
+ $("#grid").innerHTML=P.filter(p=>p.c===cat).map(p=>`<div class="prod"><div class="vis">${p.e}</div><div class="bd">${p.b?`<span class="badge">${p.b}</span>`:""}${p.k?`<span class="badge">48 h à l’avance</span>`:""}<h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="pr">${eur(p.p)}</span><button class="add" data-id="${p.id}" aria-label="Ajouter ${p.n}">+</button></div></div></div>`).join("");
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderTabs();renderGrid();if(cat==="gat")setMode("date")};
+$("#grid").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const id=+b.dataset.id;cart[id]=(cart[id]||0)+1;renderCart();const p=P.find(x=>x.id===id);toast("✓ "+p.n+" ajouté");if(p.k&&mode!=="date")setMode("date")};
+
+const hasCake=()=>Object.keys(cart).some(id=>P.find(p=>p.id==id).k);
+function renderCart(){
+ const ids=Object.keys(cart);let tot=0,n=0;
+ $("#lines").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id),q=cart[id];tot+=p.p*q;n+=q;return `<div class="li"><span class="nm">${p.e} ${p.n}</span><span class="qty"><button data-q="-1" data-id="${id}">−</button><b>${q}</b><button data-q="1" data-id="${id}">+</button></span><b style="min-width:62px;text-align:right">${eur(p.p*q)}</b></div>`}).join(""):`<p class="empty">Votre panier est vide.<br>Touchez <b>+</b> sur un produit 🥐</p>`;
+ $("#total").textContent=eur(tot);
+ $("#barTxt").textContent=`${n} article${n>1?"s":""} · ${eur(tot)}`;
+ $("#bar").classList.toggle("show",n>0);
+ $("#cakeInfo").innerHTML=hasCake()?`<div class="cakebox">🎂 Votre panier contient un gâteau/plateau : choisissez une date à <b>48 h minimum</b>.</div>`:"";
+ if(hasCake()&&mode!=="date")setMode("date");else fillDates();
+}
+$("#lines").onclick=e=>{const b=e.target.closest("button[data-q]");if(!b)return;const id=b.dataset.id;cart[id]+= +b.dataset.q;if(cart[id]<=0)delete cart[id];renderCart()};
+
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fillDates(){
+ const sel=$("#fDate"),d2=$("#fDate2"),now=new Date();
+ if(mode==="jour"){
+  sel.style.display="";d2.style.display="none";$("#msgWrap").style.display="none";
+  const prev=sel.value;
+  sel.innerHTML=`<option value="today">Aujourd’hui</option><option value="tomorrow">Demain</option>`;
+  if(prev==="tomorrow")sel.value="tomorrow";
+ }else{
+  sel.style.display="none";d2.style.display="";$("#msgWrap").style.display="";
+  const min=new Date(now);min.setDate(min.getDate()+(hasCake()?2:1));
+  d2.min=iso(min);if(!d2.value||d2.value<d2.min)d2.value=d2.min;
+ }
+ fillSlots();
+}
+function fillSlots(){
+ const s=$("#fSlot"),prev=s.value,all=["07:00 – 08:00","08:00 – 09:00","09:00 – 10:00","10:00 – 11:00","11:00 – 12:00","12:00 – 13:00","16:00 – 17:00","17:00 – 18:00","18:00 – 19:00"];
+ let list=all;
+ if(mode==="jour"&&$("#fDate").value==="today"){const h=new Date().getHours()+1;list=all.filter(x=>+x.slice(0,2)>=h);if(!list.length)list=["Aucun créneau restant aujourd’hui"]}
+ s.innerHTML=list.map(x=>`<option>${x}</option>`).join("");if(list.includes(prev))s.value=prev;
+}
+function setMode(m){mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));fillDates()}
+$("#mode").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m==="jour"&&hasCake()){toast("Les gâteaux se commandent 48 h à l’avance");return}setMode(b.dataset.m)};
+$("#fDate").onchange=fillSlots;
+
+/* Écran boutique */
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function seed(){if(localStorage.getItem(KEY)===null){save([{id:"A-101",name:"Martine (exemple)",tel:"",items:[["Baguette tradition",2],["Croissant pur beurre",4]],total:7.4,when:"Aujourd’hui",slot:"08:00 – 09:00",msg:"",st:"attente",ts:Date.now()-600000}])}}
+const stLabel={attente:"⏳ En attente",validee:"✅ Validée",prete:"🎁 Prête"};
+function renderOrders(){
+ const o=load();
+ $("#k1").textContent=o.filter(x=>x.st==="attente").length;
+ $("#k2").textContent=o.filter(x=>x.st==="validee").length;
+ $("#k3").textContent=o.filter(x=>x.st==="prete").length;
+ $("#orders").innerHTML=o.length?o.slice().reverse().map(x=>`<div class="ord ${x.st}"><div class="top"><span class="id">#${esc(x.id)} · ${esc(x.name)}</span><span class="st ${x.st}">${stLabel[x.st]}</span></div><ul>${x.items.map(i=>`<li>${i[1]} × ${esc(i[0])}</li>`).join("")}</ul><div class="meta">📅 ${esc(x.when)} · ${esc(x.slot)}<br>💶 ${eur(x.total)} à régler sur place${x.tel?`<br>📞 ${esc(x.tel)}`:""}${x.msg?`<br>✍️ « ${esc(x.msg)} »`:""}</div><div class="acts"><button class="v" data-a="validee" data-id="${esc(x.id)}" ${x.st!=="attente"?"disabled":""}>✅ Valider</button><button class="p" data-a="prete" data-id="${esc(x.id)}" ${x.st==="prete"?"disabled":""}>🎁 Prête</button><button class="d" data-a="del" data-id="${esc(x.id)}" aria-label="Retirer">🗑</button></div></div>`).join(""):`<div class="e-empty">Aucune commande pour le moment.<br>Passez une commande test dans la carte ci-dessus ☝️</div>`;
+}
+$("#orders").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;let o=load();const a=b.dataset.a,id=b.dataset.id;
+ if(a==="del")o=o.filter(x=>x.id!==id);else o.forEach(x=>{if(x.id===id)x.st=a});
+ save(o);renderOrders();if(a==="prete")toast("🎁 Client prévenu : commande prête !");if(a==="validee")toast("✅ Commande validée");
+ if(lastOrder&&lastOrder.id===id&&a!=="del")syncConfirm(a);
+};
+$("#reset").onclick=()=>{localStorage.removeItem(KEY);seed();renderOrders();toast("Démo réinitialisée")};
+
+/* Envoi */
+$("#send").onclick=()=>{
+ const err=$("#err");err.textContent="";
+ const ids=Object.keys(cart);
+ if(!ids.length){err.textContent="Ajoutez au moins un produit à votre panier.";return}
+ const name=$("#fName").value.trim(),tel=$("#fTel").value.trim(),slot=$("#fSlot").value;
+ if(!name){err.textContent="Indiquez votre prénom pour la commande.";$("#fName").focus();return}
+ if(slot.startsWith("Aucun")){err.textContent="Plus de créneau aujourd’hui : choisissez « Demain ».";return}
+ let when;
+ if(mode==="jour")when=$("#fDate").value==="today"?"Aujourd’hui":"Demain";
+ else{const v=$("#fDate2").value;if(!v||v<$("#fDate2").min){err.textContent="Choisissez une date valide (48 h minimum pour les gâteaux).";return}when=new Date(v+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+ const items=ids.map(id=>[P.find(p=>p.id==id).n,cart[id]]);
+ const total=ids.reduce((s,id)=>s+P.find(p=>p.id==id).p*cart[id],0);
+ const o=load();const num="A-"+(102+o.length+Math.floor(Math.random()*9));
+ const order={id:num,name,tel,items,total,when,slot,msg:mode==="date"?$("#fMsg").value.trim():"",st:"attente",ts:Date.now()};
+ o.push(order);save(o);lastOrder=order;renderOrders();
+ const t=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ const txt=`🔔 Nouvelle commande #${num}\n👤 ${name}${tel?" · "+tel:""}\n${items.map(i=>"• "+i[1]+" × "+i[0]).join("\n")}\n💶 Total : ${eur(total)} (paiement sur place)\n📅 Retrait : ${when} · ${slot}${order.msg?"\n✍️ Inscription : « "+order.msg+" »":""}`;
+ $("#bub").innerHTML=esc(txt)+`<span class="tm">${t} ✓✓</span>`;
+ $("#mailLink").href="mailto:gestion@boulangerie-annabelle.fr?subject="+encodeURIComponent("Nouvelle commande Click & Collect #"+num)+"&body="+encodeURIComponent(txt.replace("🔔 ",""));
+ const c=$("#conf");c.className="confirm";c.textContent="✅ Confirmer en 1 clic";c.disabled=false;
+ const g=$("#gerant");g.style.display="block";
+ cart={};renderCart();
+ setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"start"}),80);
+ toast("Commande envoyée à la boutique !");
+};
+function syncConfirm(st){const c=$("#conf");if(st==="validee"||st==="prete"){c.className="confirm done";c.disabled=true;c.textContent=st==="prete"?"🎁 Commande prête — client prévenu":"✔ Confirmée — le client reçoit son SMS de confirmation"}}
+$("#conf").onclick=()=>{if(!lastOrder)return;const o=load();o.forEach(x=>{if(x.id===lastOrder.id&&x.st==="attente")x.st="validee"});save(o);renderOrders();syncConfirm("validee");toast("✅ Commande confirmée")};
+
+seed();renderTabs();renderGrid();renderCart();renderOrders();
+window.addEventListener("storage",e=>{if(e.key===KEY)renderOrders()});
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boulangerie-annabelle-b8c2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
