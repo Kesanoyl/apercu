@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LT Traiteur Bio — Traiteur événementiel bio · Saint-Chamond / Saint-Étienne</title>
+<meta name="description" content="LT Traiteur Bio : buffets, cocktails et repas bio pour vos mariages, séminaires et fêtes autour de Saint-Étienne. Demandez votre devis en 1 minute.">
+<style>
+:root{--g:#2f4a35;--g2:#3e6247;--c:#f7f2e8;--o:#c9853a;--o2:#b06f27;--t:#23291f;--m:#6b6f63;--w:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--c);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:#1c2b20;color:#e9efe5;font-size:13.5px;padding:10px 44px 10px 14px;position:relative;text-align:center}
+#promo b{color:#f1c58d}
+#promo .pb{display:inline-block;margin:6px 6px 0;background:var(--o);color:#fff;border:0;border-radius:20px;padding:5px 13px;font-weight:600;text-decoration:none;font-size:13px}
+#promo .rep{color:#cfd8c9;font-size:12.5px;margin-left:6px}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px 8px}
+/* Header */
+header{background:var(--w);position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:19px;color:var(--g);display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--o2);letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:#fff;border:0;border-radius:40px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--o2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn.green{background:#25d366}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* Hero */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#2f4a35,#1c2b20);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .in{position:relative;padding:70px 18px 64px;max-width:1100px;margin:0 auto}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,6vw,52px);max-width:680px}
+.hero p{max-width:560px;margin:14px 0 24px;font-size:17px;color:#eef2ea}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;font-size:13.5px}
+.pills span{background:rgba(0,0,0,.28);padding:6px 12px;border-radius:20px}
+section{padding:56px 0}
+.st{text-align:center;margin-bottom:28px}
+.st h2{font-size:clamp(25px,4.5vw,36px);color:var(--g)}
+.st p{color:var(--m);margin-top:8px}
+/* Prestations */
+.grid3{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--w);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 22px rgba(47,74,53,.08)}
+.card .ph{height:170px;background:linear-gradient(135deg,#a9bf8e,#3e6247)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:18px}
+.card h3{color:var(--g);font-size:20px;margin-bottom:6px}
+.card p{color:var(--m);font-size:14.5px}
+/* Configurateur */
+#devis{background:var(--w)}
+.cfg{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.cfg{grid-template-columns:1.15fr .85fr}}
+form{background:var(--c);border-radius:var(--r);padding:20px}
+.step{margin-bottom:20px}
+.step>label,.lbl{display:block;font-weight:700;margin-bottom:8px;color:var(--g)}
+.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{background:#fff;border:2px solid #e3dccd;border-radius:40px;padding:9px 14px;font-size:14.5px;cursor:pointer;user-select:none;transition:.15s}
+.chips input:checked+label{border-color:var(--g);background:var(--g);color:#fff}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea,select{width:100%;padding:12px 13px;border:2px solid #e3dccd;border-radius:12px;font-size:16px;background:#fff;font-family:inherit}
+input:focus,textarea:focus{outline:0;border-color:var(--g2)}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:44px;height:44px;border-radius:50%;border:2px solid var(--g);background:#fff;color:var(--g);font-size:22px;cursor:pointer}
+.cnt input{text-align:center;font-weight:700;max-width:100px}
+input[type=range]{width:100%;accent-color:var(--g);margin-top:8px}
+.err{color:#b3261e;font-size:13.5px;margin-top:6px;display:none}
+.sum{background:var(--g);color:#fff;border-radius:var(--r);padding:20px;align-self:start;position:sticky;top:80px}
+.sum h3{font-size:21px;margin-bottom:10px}
+.sum ul{list-style:none;font-size:14.5px}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.sum li span:last-child{text-align:right;font-weight:600}
+.sum .note{font-size:12.5px;opacity:.8;margin-top:12px}
+/* Aperçu gérant */
+#gerant{display:none;margin-top:26px;border:2px dashed var(--o);border-radius:var(--r);padding:18px;background:#fffaf2}
+#gerant h3{color:var(--o2);font-size:20px}
+#gerant .sub{color:var(--m);font-size:14px;margin:4px 0 14px}
+.gcols{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.gcols{grid-template-columns:1fr 1fr}}
+.wa{background:#e5ddd5;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.wa .top{background:#075e54;color:#fff;padding:10px 14px;font-size:14px;display:flex;align-items:center;gap:10px}
+.wa .av{width:32px;height:32px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:700}
+.wa .msg{background:#dcf8c6;margin:12px;padding:10px 12px;border-radius:10px 0 10px 10px;font-size:13.5px;white-space:pre-line}
+.wa .tm{text-align:right;font-size:11px;color:#667;margin-top:4px}
+.mail{background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.1);padding:14px;font-size:13.5px}
+.mail .h{border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px;color:var(--m)}
+.mail .h b{color:var(--t)}
+.mail table{width:100%;border-collapse:collapse}
+.mail td{padding:5px 0;border-bottom:1px solid #f3f0ea;vertical-align:top}
+.mail td:first-child{color:var(--m);width:42%}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ok{display:none;background:#e7f5ea;border:1px solid #9fd3ab;color:#1f6b33;padding:12px 14px;border-radius:12px;margin-top:14px;font-size:14.5px}
+.client-ok{display:none;background:#e7f5ea;color:#1f6b33;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:600}
+/* ROI */
+.roi .card{padding:22px;text-align:center}
+.roi .ic{font-size:34px}
+.roi strong{display:block;font-size:26px;color:var(--o2);font-family:Georgia,serif;margin:6px 0}
+/* Contact */
+#contact{background:var(--g);color:#fff}
+#contact h2{color:#fff}
+.cts{display:grid;gap:12px;grid-template-columns:1fr;max-width:640px;margin:0 auto}
+@media(min-width:640px){.cts{grid-template-columns:1fr 1fr}}
+.ct{background:rgba(255,255,255,.08);border-radius:14px;padding:16px;text-decoration:none;display:block}
+.ct small{opacity:.75;display:block}
+.ct b{font-size:16.5px}
+footer{background:#1c2b20;color:#b9c3b3;text-align:center;font-size:13px;padding:22px 18px 90px}
+/* Assistant */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--g);color:#fff;border:0;border-radius:40px;padding:13px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:15px}
+#bot{position:fixed;right:16px;bottom:76px;z-index:60;width:min(350px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--g);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#bot .bb{padding:12px;max-height:46vh;overflow:auto;font-size:14px}
+.bm{background:#f1ede4;border-radius:12px 12px 12px 2px;padding:9px 11px;margin-bottom:8px}
+.um{background:var(--g2);color:#fff;border-radius:12px 12px 2px 12px;padding:9px 11px;margin:0 0 8px auto;max-width:85%;width:fit-content}
+#bot .qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+#bot .qs button{text-align:left;background:#fff;border:1.5px solid #d9d2c2;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13.5px}
+#bot .qs button:hover{border-color:var(--g)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ <b>Aperçu personnalisé conçu pour LT Traiteur Bio</b> — Demandes de devis qualifiées 24h/24 (convives, date, formule) • Zéro perte de temps au téléphone pour cadrer les événements • Fiche événement complète reçue instantanément
+  <br><a href="#devis" class="pb">Tester le configurateur ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20LT%20Traiteur%20Bio">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand" aria-label="LT Traiteur Bio">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#2f4a35"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#c9853a" stroke-width="1.5"/>
+        <path d="M44 14c-9 1-15 7-15 15 0 2 .5 4 1.4 5.6C38 33 44 26 44 14z" fill="#8fb36b"/>
+        <path d="M30.5 34.5c3-5 7-9 11-12" stroke="#2f4a35" stroke-width="1.4" fill="none"/>
+        <text x="31" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#f7f2e8">LT</text>
+      </svg>
+      <span><strong>LT Traiteur Bio</strong><small>Saint-Chamond · Loire</small></span>
+    </a>
+    <a href="#devis" class="btn sm">Demander un devis</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="in">
+    <span class="tag">🌿 Traiteur bio · Événements & réceptions</span>
+    <h1>Votre événement, cuisiné bio et sur mesure</h1>
+    <p>Mariages, séminaires, anniversaires, buffets et cocktails autour de Saint-Étienne et Saint-Chamond. Configurez votre demande en 1 minute : on revient vers vous avec un devis adapté.</p>
+    <div class="ctas">
+      <a href="#devis" class="btn">Configurer mon devis →</a>
+      <a href="https://wa.me/33630661554?text=Bonjour%20LT%20Traiteur%20Bio%2C%20je%20souhaite%20un%20devis%20pour%20un%20%C3%A9v%C3%A9nement." class="btn ghost" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="pills"><span>✓ Produits bio</span><span>✓ Sur mesure</span><span>✓ Réponse rapide</span><span>✓ Loire (42)</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="st"><h2>Nos prestations</h2><p>Une cuisine bio pensée pour chaque type de réception</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=70" alt="Réception de mariage" onerror="this.remove()"></div><div class="bd"><h3>Mariages & fêtes</h3><p>Vin d’honneur, repas assis ou buffet : un menu bio à votre image pour le grand jour.</p></div></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=800&q=70" alt="Cocktail d'entreprise" onerror="this.remove()"></div><div class="bd"><h3>Entreprises & séminaires</h3><p>Plateaux-repas, cocktails déjeunatoires, pauses gourmandes pour vos équipes et clients.</p></div></div>
+      <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Buffet traiteur" onerror="this.remove()"></div><div class="bd"><h3>Buffets & cocktails</h3><p>Pièces salées et sucrées, buffets froids ou chauds, livrés et dressés sur place.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <div class="st"><h2>Configurez votre devis en 1 minute</h2><p>4 étapes simples — sans appel, 24h/24, même le dimanche soir</p></div>
+    <div class="cfg">
+      <form id="f" novalidate>
+        <div class="step"><span class="lbl"><span class="n">1</span>Type d’événement</span>
+          <div class="chips" id="type">
+            <input type="radio" name="type" id="t1" value="Mariage"><label for="t1">💍 Mariage</label>
+            <input type="radio" name="type" id="t2" value="Séminaire / entreprise"><label for="t2">💼 Entreprise</label>
+            <input type="radio" name="type" id="t3" value="Anniversaire"><label for="t3">🎂 Anniversaire</label>
+            <input type="radio" name="type" id="t4" value="Baptême / communion"><label for="t4">🕊️ Baptême / communion</label>
+            <input type="radio" name="type" id="t5" value="Autre réception"><label for="t5">🎉 Autre</label>
+          </div><div class="err" id="e-type">Choisissez un type d’événement.</div>
+        </div>
+        <div class="step"><span class="lbl"><span class="n">2</span>Date & nombre de convives</span>
+          <div class="row">
+            <div><input type="date" id="date" aria-label="Date de l'événement"><div class="err" id="e-date">Indiquez une date à venir.</div></div>
+            <div class="cnt"><button type="button" data-d="-5" aria-label="moins">−</button><input type="number" id="nb" value="40" min="10" max="500" aria-label="Convives"><button type="button" data-d="5" aria-label="plus">+</button></div>
+          </div>
+          <input type="range" id="nbr" min="10" max="300" step="5" value="40" aria-label="Convives">
+          <input type="text" id="lieu" placeholder="Lieu / commune (ex : Saint-Étienne)" style="margin-top:10px">
+        </div>
+        <div class="step"><span class="lbl"><span class="n">3</span>Formule souhaitée</span>
+          <div class="chips">
+            <input type="radio" name="form" id="f1" value="Cocktail apéritif"><label for="f1">🥂 Cocktail apéritif</label>
+            <input type="radio" name="form" id="f2" value="Buffet froid"><label for="f2">🥗 Buffet froid</label>
+            <input type="radio" name="form" id="f3" value="Buffet chaud & froid"><label for="f3">🍲 Buffet chaud & froid</label>
+            <input type="radio" name="form" id="f4" value="Repas assis servi"><label for="f4">🍽️ Repas assis</label>
+            <input type="radio" name="form" id="f5" value="Plateaux-repas"><label for="f5">📦 Plateaux-repas</label>
+          </div><div class="err" id="e-form">Choisissez une formule.</div>
+          <span class="lbl" style="margin-top:14px">Options (facultatif)</span>
+          <div class="chips">
+            <input type="checkbox" name="opt" id="o1" value="Service / personnel"><label for="o1">🤵 Service</label>
+            <input type="checkbox" name="opt" id="o2" value="Vaisselle & nappage"><label for="o2">🍴 Vaisselle</label>
+            <input type="checkbox" name="opt" id="o3" value="Desserts / pièce montée"><label for="o3">🍰 Desserts</label>
+            <input type="checkbox" name="opt" id="o4" value="Boissons"><label for="o4">🍷 Boissons</label>
+            <input type="checkbox" name="opt" id="o5" value="Options végétariennes / vegan"><label for="o5">🌱 Végé / vegan</label>
+            <input type="checkbox" name="opt" id="o6" value="Sans gluten / allergies"><label for="o6">⚠️ Allergies</label>
+          </div>
+        </div>
+        <div class="step"><span class="lbl"><span class="n">4</span>Vos coordonnées</span>
+          <div class="row">
+            <div><input type="text" id="nom" placeholder="Nom *" autocomplete="name"><div class="err" id="e-nom">Votre nom.</div></div>
+            <div><input type="tel" id="tel" placeholder="Téléphone *" autocomplete="tel"><div class="err" id="e-tel">Numéro valide requis.</div></div>
+          </div>
+          <input type="email" id="mail" placeholder="Email (facultatif)" style="margin-top:10px" autocomplete="email">
+          <textarea id="msg" rows="2" placeholder="Précisions : budget, thème, horaires…" style="margin-top:10px"></textarea>
+        </div>
+        <button class="btn" style="width:100%" type="submit">Envoyer ma demande de devis →</button>
+        <div class="client-ok" id="cok">✅ Demande envoyée ! LT Traiteur Bio revient vers vous rapidement avec un devis personnalisé.</div>
+      </form>
+
+      <aside class="sum" aria-live="polite">
+        <h3>📋 Votre récapitulatif</h3>
+        <ul>
+          <li><span>Événement</span><span id="s-type">—</span></li>
+          <li><span>Date</span><span id="s-date">—</span></li>
+          <li><span>Convives</span><span id="s-nb">40</span></li>
+          <li><span>Lieu</span><span id="s-lieu">—</span></li>
+          <li><span>Formule</span><span id="s-form">—</span></li>
+          <li><span>Options</span><span id="s-opt">Aucune</span></li>
+        </ul>
+        <p class="note">Le devis définitif (tarifs, menu détaillé) est établi par LT Traiteur Bio selon vos besoins. Aucun engagement.</p>
+      </aside>
+    </div>
+
+    <div id="gerant" aria-live="polite">
+      <h3>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Démo : dès qu’un client valide le formulaire, LT Traiteur Bio reçoit cette fiche complète sur WhatsApp (+33 6 30 66 15 54) et par email — plus besoin de 3 appels pour cadrer l’événement.</p>
+      <div class="gcols">
+        <div class="wa">
+          <div class="top"><div class="av">LT</div><div><b>Nouvelle demande de devis</b><br><small>via votre site · maintenant</small></div></div>
+          <div class="msg" id="wa-msg"></div>
+        </div>
+        <div class="mail">
+          <div class="h">📧 <b id="m-subj">Nouveau devis</b><br>De : site LT Traiteur Bio · à l’instant</div>
+          <table id="m-tab"></table>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="conf" type="button">✅ Confirmer en 1 clic</button>
+        <a class="btn green" id="wa-reply" target="_blank" rel="noopener" href="#">💬 Répondre au client sur WhatsApp</a>
+      </div>
+      <div class="ok" id="okbox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <div class="st"><h2>Ce que ça change concrètement pour LT Traiteur Bio</h2></div>
+    <div class="grid3">
+      <div class="card"><div class="ic">⏱️</div><strong>~3 h / semaine</strong><p>gagnées : chaque demande arrive avec date, convives, formule et options. Fini les allers-retours téléphoniques pour cadrer.</p></div>
+      <div class="card"><div class="ic">🌙</div><strong>Soir & week-end</strong><p>Les futurs mariés et entreprises demandent leur devis quand ils sont disponibles — souvent le soir. Vous captez ces demandes 24h/24.</p></div>
+      <div class="card"><div class="ic">💶</div><strong>0 % commission</strong><p>Pas d’abonnement de plateforme, pas de commission sur vos événements : les demandes arrivent directement chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="st"><h2>Contact</h2><p style="color:#dbe4d6">Une question sur votre événement ? Écrivez-nous directement.</p></div>
+    <div class="cts">
+      <a class="ct" href="https://wa.me/33630661554?text=Bonjour%20LT%20Traiteur%20Bio%2C%20j%27ai%20une%20question%20pour%20un%20%C3%A9v%C3%A9nement." target="_blank" rel="noopener"><small>WhatsApp</small><b>💬 +33 6 30 66 15 54</b></a>
+      <a class="ct" href="tel:+33630661554"><small>Téléphone</small><b>📞 06 30 66 15 54</b></a>
+      <a class="ct" href="https://www.google.com/maps/search/?api=1&query=2+Place+Dorian+42400+Saint-Chamond" target="_blank" rel="noopener" style="grid-column:1/-1"><small>Adresse</small><b>📍 2 Place Dorian, 42400 Saint-Chamond</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> LT Traiteur Bio · 2 Place Dorian, 42400 Saint-Chamond · Traiteur bio autour de Saint-Étienne<br><small>Démo de refonte réalisée pour LT Traiteur Bio · <a href="mailto:yliesmess@gmail.com">Me répondre</a></small></footer>
+
+<button id="bot-btn" type="button">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><b>💬 Assistant LT Traiteur Bio</b><button type="button" aria-label="Fermer" id="bot-x">×</button></div>
+  <div class="bb" id="bb"><div class="bm">Bonjour 👋 Je réponds à vos questions sur nos prestations traiteur, 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+const WA='33630661554';
+// date min
+const d0=new Date();d0.setDate(d0.getDate()+1);$('#date').min=d0.toISOString().slice(0,10);
+const fmtD=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'}):'—';
+function val(){
+  const r=n=>($(`input[name=${n}]:checked`)||{}).value||'';
+  return{type:r('type'),form:r('form'),date:$('#date').value,nb:+$('#nb').value||0,lieu:$('#lieu').value.trim(),
+    opt:$$('input[name=opt]:checked').map(i=>i.value),nom:$('#nom').value.trim(),tel:$('#tel').value.trim(),mail:$('#mail').value.trim(),msg:$('#msg').value.trim()};
+}
+function upd(){
+  const v=val();
+  $('#s-type').textContent=v.type||'—';$('#s-form').textContent=v.form||'—';$('#s-date').textContent=fmtD(v.date);
+  $('#s-nb').textContent=v.nb+' pers.';$('#s-lieu').textContent=v.lieu||'—';$('#s-opt').textContent=v.opt.length?v.opt.join(', '):'Aucune';
+}
+function setNb(n){n=Math.max(10,Math.min(500,n||10));$('#nb').value=n;$('#nbr').value=Math.min(n,300);upd();}
+$$('.cnt button').forEach(b=>b.onclick=()=>setNb(+$('#nb').value+ +b.dataset.d));
+$('#nbr').oninput=e=>setNb(+e.target.value);
+$('#nb').onchange=e=>setNb(+e.target.value);
+$('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);
+function err(id,show){$('#e-'+id).style.display=show?'block':'none';return show;}
+$('#f').onsubmit=e=>{
+  e.preventDefault();const v=val();let bad=false;
+  bad=err('type',!v.type)||bad;
+  bad=err('date',!v.date||v.date<$('#date').min)||bad;
+  bad=err('form',!v.form)||bad;
+  bad=err('nom',v.nom.length<2)||bad;
+  bad=err('tel',v.tel.replace(/\D/g,'').length<9)||bad;
+  if(bad){const f=$$('.err').find(x=>x.style.display==='block');f&&f.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  showGerant(v);
+};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showGerant(v){
+  const now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const ref='LT-'+Math.floor(1000+Math.random()*9000);
+  const lines=[`🆕 *Demande de devis ${ref}*`,`🎉 ${v.type} — ${v.nb} convives`,`📅 ${fmtD(v.date)}`,`📍 ${v.lieu||'Lieu à préciser'}`,`🍽️ Formule : ${v.form}`,`➕ Options : ${v.opt.length?v.opt.join(', '):'aucune'}`,`👤 ${v.nom} · 📞 ${v.tel}${v.mail?' · '+v.mail:''}`];
+  if(v.msg)lines.push(`📝 « ${v.msg} »`);
+  $('#wa-msg').innerHTML=esc(lines.join('\n'))+`<div class="tm">${now} ✓✓</div>`;
+  $('#m-subj').textContent=`[${ref}] ${v.type} · ${v.nb} pers. · ${fmtD(v.date)}`;
+  const rows=[['Client',v.nom],['Téléphone',v.tel],['Email',v.mail||'—'],['Événement',v.type],['Date',fmtD(v.date)],['Convives',v.nb+' personnes'],['Lieu',v.lieu||'À préciser'],['Formule',v.form],['Options',v.opt.join(', ')||'Aucune'],['Précisions',v.msg||'—']];
+  $('#m-tab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('');
+  const cTel=v.tel.replace(/\D/g,'').replace(/^0/,'33');
+  const rep=`Bonjour ${v.nom}, merci pour votre demande (${v.type}, ${v.nb} convives, le ${fmtD(v.date)}). Nous préparons votre devis personnalisé et revenons vers vous très vite. — LT Traiteur Bio`;
+  $('#wa-reply').href=`https://wa.me/${cTel}?text=${encodeURIComponent(rep)}`;
+  $('#okbox').style.display='none';$('#conf').disabled=false;$('#conf').textContent='✅ Confirmer en 1 clic';
+  $('#cok').style.display='block';
+  const g=$('#gerant');g.style.display='block';setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),250);
+  $('#conf').onclick=()=>{
+    $('#conf').disabled=true;$('#conf').textContent='✔ Demande confirmée';
+    const ok=$('#okbox');ok.style.display='block';
+    ok.innerHTML=`<b>✔ Événement ${ref} confirmé et ajouté à votre agenda.</b><br>${esc(v.nom)} reçoit automatiquement : « Votre demande est bien prise en compte, LT Traiteur Bio vous envoie votre devis détaillé sous 24 h. » — Aucun appel nécessaire.`;
+  };
+}
+// Assistant
+const QA=[
+  ['Quel délai pour réserver un traiteur ?','Pour un mariage, idéalement 3 à 6 mois avant ; pour un cocktail d’entreprise ou un anniversaire, quelques semaines suffisent souvent. Indiquez votre date dans le configurateur : nous vous confirmons la disponibilité.'],
+  ['Vos produits sont-ils vraiment bio ?','LT Traiteur Bio privilégie des produits issus de l’agriculture biologique et de saison. Précisez vos attentes dans le formulaire, nous détaillons la provenance dans le devis.'],
+  ['Gérez-vous les régimes spécifiques ?','Oui : options végétariennes, vegan, sans gluten ou allergies peuvent être prévues. Cochez l’option correspondante dans le configurateur.'],
+  ['Livrez-vous et assurez-vous le service ?','Nous intervenons autour de Saint-Chamond et Saint-Étienne. Livraison, dressage du buffet, service et vaisselle sont disponibles en option — cochez-les dans votre demande.']
+];
+const qs=$('#qs'),bb=$('#bb');
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{
+  bb.insertAdjacentHTML('beforeend',`<div class="um">${q}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="bm">${a}<br><a href="#devis" onclick="document.getElementById('bot').style.display='none'" style="color:#b06f27;font-weight:600">→ Configurer mon devis</a></div>`);bb.scrollTop=bb.scrollHeight;},350);
+  bb.scrollTop=bb.scrollHeight;};qs.appendChild(b);});
+const wb=document.createElement('a');wb.href=`https://wa.me/${WA}`;wb.target='_blank';wb.rel='noopener';wb.textContent='💬 Parler à LT Traiteur Bio sur WhatsApp';wb.style.cssText='display:block;text-align:center;background:#25d366;color:#fff;border-radius:10px;padding:9px;text-decoration:none;font-weight:600;font-size:13.5px';qs.appendChild(wb);
+$('#bot-btn').onclick=()=>{const b=$('#bot');b.style.display=b.style.display==='block'?'none':'block';};
+$('#bot-x').onclick=()=>$('#bot').style.display='none';
+upd();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/lt-traiteur-bio-d1f1';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
