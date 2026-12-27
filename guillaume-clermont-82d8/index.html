@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guillaume Clermont – Ostéopathe D.O. à Tourcoing | Prendre RDV en ligne</title>
+<meta name="description" content="Ostéopathe D.O. à Tourcoing : adulte, nourrisson, femme enceinte, sportif. Prise de rendez-vous en ligne 24h/24.">
+<style>
+:root{--p:#628a8a;--pd:#4a6d6d;--pl:#e9f1f1;--a:#c93535;--ink:#1f2d2d;--mut:#5f7070;--bg:#f7faf9;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#bar{background:var(--ink);color:#fff;font-size:13.5px;padding:10px 44px 10px 14px;position:relative;text-align:center}
+#bar b{color:#bfe0dc}
+#bar .lk{display:inline-flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+#bar .go{background:var(--p);color:#fff;padding:5px 12px;border-radius:30px;font-weight:600;font-size:13px}
+#bar .rep{color:#cde;font-size:12.5px;align-self:center}
+#bar .x{position:absolute;right:8px;top:8px;background:none;color:#fff;font-size:22px;width:30px;height:30px}
+/* header */
+header{background:#fff;border-bottom:1px solid #e3ecea;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{display:block;font-size:16px;line-height:1.1}
+.brand small{color:var(--mut);font-size:12px}
+.hbtn{background:var(--a);color:#fff;padding:9px 14px;border-radius:30px;font-weight:600;font-size:14px;text-decoration:none}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--pd)}
+.hero .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:54px 18px 60px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;max-width:640px}
+.hero p{margin:14px 0 22px;max-width:560px;font-size:17px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:30px;font-size:13.5px}
+.cta{display:inline-block;background:#fff;color:var(--pd);padding:14px 22px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cta.wa{background:#25d366;color:#fff;margin-left:8px}
+section{padding:54px 0}
+h2{font-size:clamp(23px,4.5vw,32px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 18px rgba(30,60,60,.07)}
+.svc img{width:100%;height:150px;object-fit:cover;display:block;background:var(--pl)}
+.svc div{padding:14px 16px}
+.svc h3{font-size:17px}
+.svc p{color:var(--mut);font-size:14px}
+/* booking */
+#rdv{background:var(--pl)}
+.book{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 6px 24px rgba(30,60,60,.08)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:5px;background:#dde7e5}
+.steps i.on{background:var(--p)}
+.st{display:none}.st.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.st h3{font-size:18px;margin-bottom:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#f6f9f8;border:2px solid transparent;border-radius:12px;padding:13px 14px;margin-bottom:9px}
+.opt:hover,.opt.sel{border-color:var(--p);background:#fff}
+.opt b{display:block}.opt small{color:var(--mut)}
+.opt .pr{font-weight:700;color:var(--pd);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:520px){.days{grid-template-columns:repeat(7,1fr)}}
+.day{background:#f6f9f8;border:2px solid transparent;border-radius:12px;padding:8px 2px;text-align:center;font-size:13px}
+.day b{display:block;font-size:18px}
+.day.sel{border-color:var(--p);background:#fff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+@media(min-width:520px){.slots{grid-template-columns:repeat(5,1fr)}}
+.slot{background:#f6f9f8;border:2px solid transparent;border-radius:10px;padding:10px 0;font-weight:600}
+.slot.sel{background:var(--p);color:#fff}
+.slot:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d3dfdc;border-radius:10px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--p)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--p);color:#fff;padding:13px 20px;border-radius:40px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;color:var(--mut);padding:13px 6px}
+.recap{background:#f6f9f8;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:6px}
+.ok{text-align:center;padding:10px 0}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:#e4f4ea;color:#1c8a4a;font-size:32px;display:grid;place-items:center;margin:0 auto 10px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+/* gérant */
+.mgr h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.mgr .tag{font-size:11px;background:var(--a);color:#fff;padding:2px 8px;border-radius:20px}
+.ph{background:#e5ddd5;border-radius:14px;padding:14px;margin-top:12px;min-height:190px}
+.wahead{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-14px -14px 12px;padding:10px 12px;border-radius:14px 14px 0 0;font-size:14px}
+.bub{background:#fff;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.1);white-space:pre-line}
+.bub.r{background:#dcf8c6;border-radius:10px 10px 2px 10px;margin-left:24px}
+.bub time{display:block;text-align:right;font-size:11px;color:#888}
+.empty{color:#6b6b6b;font-size:14px;text-align:center;padding:40px 10px}
+.conf{width:100%;margin-top:4px;background:#25d366;color:#fff;padding:12px;border-radius:10px;font-weight:700}
+.conf.done{background:#1c8a4a}
+/* roi */
+.roi .c{background:#fff;border-radius:var(--r);padding:20px;border-top:4px solid var(--p);box-shadow:0 4px 18px rgba(30,60,60,.07)}
+.roi .c .n{font-size:28px;font-weight:800;color:var(--pd)}
+.roi .c p{color:var(--mut);font-size:14.5px}
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .grid>div{background:rgba(255,255,255,.06);border-radius:var(--r);padding:18px}
+.contact a.b{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:30px;background:var(--p);color:#fff;text-decoration:none;font-weight:600;margin-right:6px}
+.contact a.b.wa{background:#25d366}
+footer{background:#152020;color:#9bb;font-size:13px;text-align:center;padding:18px 14px 90px}
+/* widget */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--pd);color:#fff;padding:13px 18px;border-radius:40px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#chat{position:fixed;right:12px;bottom:76px;z-index:50;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.on{display:block;animation:f .25s}
+#chat .h{background:var(--pd);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .h button{background:none;color:#fff;font-size:22px}
+#msgs{max-height:300px;overflow:auto;padding:12px;background:#f4f7f6}
+.m{background:#fff;border-radius:12px;padding:9px 12px;font-size:14px;margin-bottom:8px;max-width:90%}
+.m.u{background:var(--p);color:#fff;margin-left:auto}
+#qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid #e6eeec}
+#qs button{background:var(--pl);color:var(--pd);border-radius:20px;padding:7px 11px;font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  Aperçu personnalisé conçu pour <b>Guillaume Clermont – Ostéopathe Tourcoing</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="lk"><a class="go" href="#rdv">Tester la prise de RDV ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20prise%20de%20RDV%20-%20Guillaume%20Clermont">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#628a8a"/><path d="M22 9c-2 4-2 7 0 9s2 5 0 8-2 6 0 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#fff"><ellipse cx="17" cy="14" rx="3" ry="1.6"/><ellipse cx="27" cy="18" rx="3" ry="1.6"/><ellipse cx="17" cy="24" rx="3" ry="1.6"/><ellipse cx="27" cy="30" rx="3" ry="1.6"/></g><circle cx="35" cy="9" r="4" fill="#c93535"/></svg>
+    <span><strong>Guillaume Clermont</strong><small>Ostéopathe D.O. · Tourcoing</small></span>
+  </a>
+  <a class="hbtn" href="#rdv">Prendre RDV</a>
+</div></header>
+
+<section class="hero">
+  <img class="bgi" src="https://oosteo.com/visus/header1e.jpg" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <h1>Votre ostéopathe à Tourcoing, réservable 24h/24</h1>
+    <p>Ostéopathe D.O. diplômé de l’ISO Paris, Guillaume Clermont accompagne l’adulte, le nourrisson, la femme enceinte et le sportif. Choisissez votre créneau en 30 secondes, même le soir ou le dimanche.</p>
+    <div class="chips"><span>📍 15 bis rue Ferdinand Buisson</span><span>🕘 Lun–Sam 9h–20h</span><span>♿ Accès PMR + ascenseur</span></div>
+    <a class="cta" href="#rdv">📅 Réserver ma séance</a><a class="cta wa" href="https://wa.me/33608609148" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <h2>Consultations</h2>
+  <p class="sub">Une prise en charge adaptée à chaque étape de la vie.</p>
+  <div class="grid">
+    <div class="svc"><img src="https://oosteo.com/images/osteo3.jpg" alt="Ostéopathie adulte" onerror="this.src=fb('Adulte')"><div><h3>Adulte</h3><p>Lombalgies, cervicalgies, tensions, troubles posturaux.</p></div></div>
+    <div class="svc"><img src="https://oosteo.com/images/bebe3.jpg" alt="Ostéopathie nourrisson" onerror="this.src=fb('Nourrisson')"><div><h3>Nourrisson & enfant</h3><p>Suivi en douceur dès les premières semaines.</p></div></div>
+    <div class="svc"><img src="https://oosteo.com/images/enceinte3.jpg" alt="Ostéopathie femme enceinte" onerror="this.src=fb('Grossesse')"><div><h3>Femme enceinte</h3><p>Accompagnement pendant et après la grossesse.</p></div></div>
+    <div class="svc"><img src="https://oosteo.com/images/sport3.jpg" alt="Ostéopathie du sportif" onerror="this.src=fb('Sportif')"><div><h3>Sportif</h3><p>Prévention, récupération, suivi de la performance.</p></div></div>
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous en ligne</h2>
+  <p class="sub">Testez le parcours patient de bout en bout — et voyez à droite ce que le cabinet reçoit instantanément.</p>
+  <div class="book">
+    <div class="card">
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="st on" id="s1"><h3>1. Type de consultation</h3><div id="svcList"></div>
+        <p class="note">Durées et tarifs indicatifs pour la démo — à ajuster avec vos vrais tarifs.</p></div>
+      <div class="st" id="s2"><h3>2. Date & créneau</h3><div class="days" id="days"></div><div class="slots" id="slots"></div>
+        <div class="nav"><button class="ghost" onclick="go(1)">← Retour</button><button class="btn" id="n2" disabled onclick="go(3)">Continuer</button></div></div>
+      <div class="st" id="s3"><h3>3. Vos coordonnées</h3><div class="recap" id="recap"></div>
+        <form id="f" onsubmit="send(event)">
+          <label for="nm">Nom & prénom</label><input id="nm" required placeholder="Ex : Julie Martin" autocomplete="name">
+          <label for="tl">Mobile (pour la confirmation)</label><input id="tl" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel">
+          <label for="mo">Motif (facultatif)</label><input id="mo" placeholder="Ex : douleur lombaire depuis 1 semaine">
+          <div class="nav"><button type="button" class="ghost" onclick="go(2)">← Retour</button><button class="btn">Confirmer le RDV</button></div>
+        </form></div>
+      <div class="st" id="s4"><div class="ok"><div class="ic">✓</div><h3>Rendez-vous enregistré !</h3><p id="okTxt"></p>
+        <p class="note">Vous recevrez une confirmation par WhatsApp/SMS, puis un rappel la veille.</p>
+        <div class="nav" style="justify-content:center"><button class="btn" onclick="reset()">Nouveau test</button></div></div></div>
+    </div>
+
+    <div class="card mgr" id="mgr">
+      <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément <span class="tag">LIVE</span></h3>
+      <div class="ph">
+        <div class="wahead"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Assistant RDV · Cabinet Clermont</div>
+        <div id="feed"><div class="empty">Faites un test de réservation à gauche :<br>la fiche patient complète apparaît ici en temps réel.</div></div>
+      </div>
+      <p class="note">Notification envoyée sur votre WhatsApp au +33 6 08 60 91 48 (et/ou par email). Rappel anti-lapin automatique J-1 au patient + demande d’avis Google après la séance.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Guillaume Clermont</h2>
+  <p class="sub">Moins de téléphone pendant les séances, plus de créneaux remplis.</p>
+  <div class="grid">
+    <div class="c"><div class="n">⏱ ~5 h/sem</div><h3>de temps gagné</h3><p>Plus besoin de décrocher en pleine séance : le patient choisit son créneau seul, vous recevez la fiche complète.</p></div>
+    <div class="c"><div class="n">🌙 20h–9h</div><h3>clients captés le soir & dimanche</h3><p>Les patients cherchent un ostéo le soir après le travail : ils réservent immédiatement au lieu d’aller chez un confrère.</p></div>
+    <div class="c"><div class="n">0 €</div><h3>d’abonnement ni commission</h3><p>Pas de plateforme à 100 €/mois : l’outil vous appartient. Rappels J-1 = moins de lapins, créneaux non perdus.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Cabinet & contact</h2>
+  <p class="sub" style="color:#b9cccc">Ostéopathe D.O. – formation agréée par le Ministère de la Santé (Titre National d’Ostéopathe).</p>
+  <div class="grid">
+    <div><h3>📍 Adresse</h3><p>15 bis rue Ferdinand Buisson<br>59200 Tourcoing</p><p style="font-size:14px;opacity:.8">Ascenseur · accessible PMR</p>
+      <a class="b" href="https://www.google.com/maps/search/?api=1&query=15+bis+rue+Ferdinand+Buisson+59200+Tourcoing" target="_blank" rel="noopener">Itinéraire</a></div>
+    <div><h3>🕘 Horaires</h3><p>Lundi → Samedi<br>9h00 – 20h00</p><p style="font-size:14px;opacity:.8">Réservation en ligne : 24h/24, 7j/7</p></div>
+    <div><h3>📞 Joindre le cabinet</h3><p>+33 6 08 60 91 48</p>
+      <a class="b wa" href="https://wa.me/33608609148?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">WhatsApp</a><a class="b" href="tel:+33608609148">Appeler</a></div>
+  </div>
+</div></section>
+
+<footer>© Guillaume Clermont – Ostéopathe Tourcoing · Démo de site & prise de RDV · <a href="mailto:yliesmess@gmail.com">Me répondre →</a></footer>
+
+<button id="fab" onclick="tog()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="h"><b>💬 Assistant du cabinet</b><button onclick="tog()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m">Bonjour 👋 Je réponds 24h/24 pour le cabinet de Guillaume Clermont. Que souhaitez-vous savoir ?</div></div>
+  <div id="qs">
+    <button onclick="ask(0)">💶 Tarifs & durées</button><button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button><button onclick="ask(3)">📞 Contacter l’ostéopathe</button>
+  </div>
+</div>
+
+<script>
+function fb(t){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150"><rect width="400" height="150" fill="#e9f1f1"/><text x="200" y="85" font-family="sans-serif" font-size="22" fill="#4a6d6d" text-anchor="middle">'+t+'</text></svg>')}
+const S=[
+ {n:'Consultation adulte',d:45,p:60,i:'🧍'},
+ {n:'Nourrisson / enfant',d:30,p:50,i:'👶'},
+ {n:'Femme enceinte',d:45,p:60,i:'🤰'},
+ {n:'Ostéopathie du sportif',d:45,p:60,i:'🏃'}];
+const B={svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const JR=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+$('svcList').innerHTML=S.map((s,i)=>`<button class="opt" onclick="pick(${i})"><span><b>${s.i} ${s.n}</b><small>${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join('');
+function pick(i){B.svc=i;document.querySelectorAll('.opt').forEach((o,k)=>o.classList.toggle('sel',k==i));setTimeout(()=>go(2),180)}
+function go(n){document.querySelectorAll('.st').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');
+ document.querySelectorAll('.steps i').forEach((e,k)=>e.classList.toggle('on',k<n));
+ if(n==3)$('recap').innerHTML=`<b>${S[B.svc].i} ${S[B.svc].n}</b> · ${S[B.svc].d} min · ${S[B.svc].p} €<br>📅 ${fmt(B.day)} à <b>${B.slot}</b>`;
+ if(innerWidth<900)$('rdv').scrollIntoView({behavior:'smooth'})}
+function fmt(d){return JR[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]}
+const days=[];for(let k=0;k<14;k++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k);days.push(d)}
+$('days').innerHTML=days.map((d,k)=>`<button class="day" ${d.getDay()==0?'disabled title="Cabinet fermé"':''} onclick="day(${k})">${JR[d.getDay()]}<b>${d.getDate()}</b>${MO[d.getMonth()]}</button>`).join('');
+function seed(k,h){return ((k*7+h*13)%5)==0}
+function day(k){B.day=days[k];B.slot=null;$('n2').disabled=true;
+ document.querySelectorAll('.day').forEach((e,j)=>e.classList.toggle('sel',j==k));
+ const now=new Date();let h='';
+ for(let t=9;t<20;t++)for(const m of ['00','30']){if(t==19&&m=='30')continue;
+  const lab=t+'h'+m;const past=k==0&&(t<now.getHours()+1);const busy=seed(k,t*2+(m=='30'));
+  h+=`<button class="slot" ${past||busy?'disabled':''} onclick="slot(this,'${lab}')">${lab}</button>`}
+ $('slots').innerHTML=h}
+function slot(el,l){B.slot=l;document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');$('n2').disabled=false}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hm(){const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function send(e){e.preventDefault();
+ const nm=esc($('nm').value.trim()),tl=esc($('tl').value.trim()),mo=esc($('mo').value.trim()||'—'),s=S[B.svc];
+ const veille=new Date(B.day);veille.setDate(veille.getDate()-1);
+ $('okTxt').innerHTML=`${s.n} le <b>${fmt(B.day)} à ${B.slot}</b><br>15 bis rue Ferdinand Buisson, Tourcoing`;go(4);
+ $('feed').innerHTML=`<div class="bub">🆕 <b>Nouveau RDV réservé en ligne</b>
+👤 ${nm}
+📞 ${tl}
+🩺 ${s.n} (${s.d} min · ${s.p} €)
+📅 ${fmt(B.day)} à ${B.slot}
+📝 Motif : ${mo}<time>${hm()}</time></div>
+<button class="conf" id="cf" onclick="conf()">✅ Confirmer en 1 clic</button>
+<div class="bub r" style="margin-top:10px">⏰ <b>Rappel auto programmé</b> — envoyé au patient le ${fmt(veille)} à 18h :
+« Bonjour ${nm.split(' ')[0]}, rappel de votre séance d’ostéopathie demain à ${B.slot}. Répondez 1 pour confirmer, 2 pour décaler. »<time>planifié ✓✓</time></div>`;
+ if(innerWidth<900)setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth'}),900)}
+function conf(){const b=$('cf');if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='✓ RDV confirmé — patient notifié';
+ b.insertAdjacentHTML('afterend',`<div class="bub r">✅ Confirmation envoyée au patient + ajout à votre agenda.<time>${hm()} ✓✓</time></div>`)}
+function reset(){B.svc=B.day=B.slot=null;$('f').reset();$('slots').innerHTML='';$('n2').disabled=true;
+ document.querySelectorAll('.opt,.day').forEach(e=>e.classList.remove('sel'));go(1)}
+/* chat */
+function tog(){$('chat').classList.toggle('on')}
+const Q=['Tarifs & durées','Horaires & adresse','Prendre RDV','Contacter l’ostéopathe'];
+const A=[
+ S.map(s=>`${s.i} ${s.n} : ${s.d} min · ${s.p} €`).join('<br>')+'<br><small>(tarifs indicatifs de démo)</small>',
+ '🕘 Du lundi au samedi, 9h–20h.<br>📍 15 bis rue Ferdinand Buisson, 59200 Tourcoing (ascenseur, accès PMR).',
+ 'Le plus simple : réservez directement ici en 30 s, 24h/24. <a href="#rdv" onclick="tog()"><b>→ Ouvrir la prise de RDV</b></a>',
+ 'Vous pouvez joindre Guillaume Clermont :<br><a href="https://wa.me/33608609148" target="_blank" rel="noopener"><b>💬 WhatsApp</b></a> · <a href="tel:+33608609148"><b>📞 06 08 60 91 48</b></a>'];
+function ask(i){const m=$('msgs');m.insertAdjacentHTML('beforeend',`<div class="m u">${Q[i]}</div>`);
+ setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m">${A[i]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/guillaume-clermont-82d8';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
