@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage du Boulevard — Mécanique & entretien auto à Toulouse | Devis express</title>
+<meta name="description" content="Garage du Boulevard (anciennement garage Koob), Boulevard Déodat de Séverac, 31300 Toulouse. Estimation instantanée de votre réparation auto.">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--card:#1c232d;--line:#2a3340;--txt:#e8edf3;--mut:#9aa7b5;--acc:#f5a524;--acc2:#ff7a1a;--ok:#25d366;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+#promo{background:linear-gradient(90deg,#2b1d05,#3a2306);border-bottom:1px solid #5a3a0a;font-size:13.5px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--acc)}
+#promo .bn{display:flex;flex-wrap:wrap;gap:4px 12px;color:#f3dfbd}
+#promo .go{background:var(--acc);color:#1a1200;border:0;border-radius:20px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#promo .rep{color:#f3dfbd;font-size:12.5px}
+#promo .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#f3dfbd;font-size:22px;cursor:pointer;line-height:1}
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .n{font-weight:800;font-size:17px;letter-spacing:.2px;line-height:1.1}
+.brand .n small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.hcall{background:var(--acc);color:#1a1200;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:10px;font-size:14px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;padding:46px 0 38px;background:radial-gradient(900px 400px at 85% 0%,rgba(245,165,36,.18),transparent 60%),linear-gradient(180deg,#111821,#0d1117)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16}
+.hero .wrap{position:relative;display:grid;gap:26px}
+.tag{display:inline-block;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.35);color:var(--acc);padding:4px 10px;border-radius:20px;font-size:12.5px;font-weight:600}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.1;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{color:var(--mut);font-size:16.5px;max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer}
+.b1{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1200}
+.b2{background:var(--ok);color:#06240f}
+.b3{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--mut);font-size:13.5px}
+.trust span::before{content:"✔ ";color:var(--acc)}
+.heroart{display:none}
+section{padding:44px 0}
+h2{font-size:clamp(22px,5vw,32px);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:22px}
+#devis{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid2{display:grid;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 8px}
+label.l:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chip{background:#121820;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font-size:13.5px;text-align:left;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chip.on{border-color:var(--acc);background:rgba(245,165,36,.1);box-shadow:0 0 0 1px var(--acc) inset}
+.chip i{font-style:normal;font-size:18px}
+select,input,textarea{width:100%;background:#121820;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#121820;color:var(--txt);font-size:20px;cursor:pointer}
+.qty button:disabled{opacity:.35}
+.qty b{min-width:28px;text-align:center;font-size:18px}
+.est{margin-top:16px;border-radius:14px;padding:16px;background:linear-gradient(135deg,rgba(245,165,36,.16),rgba(255,122,26,.08));border:1px solid rgba(245,165,36,.4)}
+.est .p{font-size:30px;font-weight:900;color:var(--acc)}
+.est small{color:var(--mut);display:block;font-size:12.5px}
+.est .d{font-size:13.5px;margin-top:6px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+.mgr{position:relative}
+.mgr .head{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:4px}
+.mgr .head .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(37,211,102,.2);animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+.phone{background:#0b141a;border-radius:22px;border:6px solid #222b35;padding:12px;margin-top:12px;max-width:380px}
+.wahead{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #1f2c34;font-size:13px}
+.wahead .av{width:32px;height:32px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-weight:900;color:#06240f}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;margin-top:12px;font-size:13.5px;white-space:pre-line;opacity:.55;transition:.3s}
+.bubble.live{opacity:1}
+.bubble .t{display:block;text-align:right;font-size:11px;color:#9fd8c9;margin-top:4px}
+.qual{display:inline-block;background:#f5a524;color:#1a1200;font-weight:800;font-size:11px;border-radius:6px;padding:2px 6px;margin-bottom:4px}
+.conf{width:100%;margin-top:10px}
+.confirmed{background:#123d24;border:1px solid var(--ok);color:#b8f5cf;border-radius:10px;padding:10px;font-size:13.5px;margin-top:10px;display:none}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.svc div b{display:block;margin-top:4px}
+.svc div i{font-style:normal;font-size:22px}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .k{font-size:28px;font-weight:900;color:var(--acc)}
+.card p{color:var(--mut);font-size:14.5px}
+.guar{display:grid;gap:10px;margin-top:18px}
+.guar div{background:#121820;border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px}
+#contact .box{display:grid;gap:14px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);height:240px;background:#121820}
+.map iframe{width:100%;height:100%;border:0}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(13,17,23,.96);border-top:1px solid var(--line)}
+.sticky a{padding:12px 6px;font-size:13.5px;border-radius:10px}
+@media(min-width:820px){
+ body{padding-bottom:0}.sticky{display:none}
+ .hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center}.heroart{display:block}
+ .grid2{grid-template-columns:1.1fr .9fr;align-items:start}
+ .mgr{position:sticky;top:84px}
+ .cards{grid-template-columns:repeat(3,1fr)}.guar{grid-template-columns:repeat(3,1fr)}
+ .svc{grid-template-columns:repeat(4,1fr)}
+ #contact .box{grid-template-columns:1fr 1fr}
+ .chips{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Garage du Boulevard</b> —</span>
+    <span class="bn"><span>✅ Devis déjà qualifiés avant de rappeler</span><span>⏱️ Gain de temps énorme au téléphone à l'atelier</span><span>📱 Clients locaux captés 24h/24 sur mobile</span></span>
+    <button class="go" onclick="document.getElementById('devis').scrollIntoView()">Tester le calculateur ↓</button>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Garage%20du%20Boulevard">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a524"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#161b22" stroke="url(#lg)" stroke-width="3"/>
+        <circle cx="32" cy="32" r="18" fill="none" stroke="url(#lg)" stroke-width="3" stroke-dasharray="6 3.4"/>
+        <text x="32" y="39" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="18" fill="#fff">GB</text>
+        <path d="M16 54h32" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="n">Garage du Boulevard<small>anciennement garage Koob · Toulouse</small></span>
+    </a>
+    <a class="hcall" href="tel:+33627877133">📞 Appeler</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <div>
+      <span class="tag">🔧 Mécanique & entretien · Toulouse 31300</span>
+      <h1>Votre réparation auto <em>estimée en 30 secondes</em>, sans attendre au téléphone.</h1>
+      <p class="lead">Garage du Boulevard, Boulevard Déodat de Séverac à Toulouse. Choisissez votre intervention, obtenez une fourchette de prix instantanée et envoyez votre demande au garage en 1 clic.</p>
+      <div class="ctas">
+        <a class="btn b1" href="#devis">⚡ Estimer ma réparation</a>
+        <a class="btn b2" href="https://wa.me/33627877133?text=Bonjour%20Garage%20du%20Boulevard%2C%20je%20souhaite%20un%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn b3" href="tel:+33627877133">📞 06 27 87 71 33</a>
+      </div>
+      <div class="trust"><span>Estimation gratuite</span><span>Prix confirmé avant travaux</span><span>Toutes marques</span></div>
+    </div>
+    <div class="heroart">
+      <svg viewBox="0 0 320 240" width="100%" aria-hidden="true">
+        <rect x="10" y="20" width="300" height="200" rx="24" fill="#161b22" stroke="#2a3340"/>
+        <path d="M60 150l22-40c6-10 14-14 26-14h104c12 0 20 4 26 14l22 40v30H60z" fill="#1f2731" stroke="#f5a524" stroke-width="3"/>
+        <path d="M96 110h128l14 30H82z" fill="#0d1117" stroke="#2a3340"/>
+        <circle cx="104" cy="182" r="20" fill="#0d1117" stroke="#f5a524" stroke-width="4"/><circle cx="216" cy="182" r="20" fill="#0d1117" stroke="#f5a524" stroke-width="4"/>
+        <circle cx="104" cy="182" r="6" fill="#f5a524"/><circle cx="216" cy="182" r="6" fill="#f5a524"/>
+        <rect x="196" y="36" width="104" height="44" rx="10" fill="#005c4b"/><text x="248" y="54" fill="#fff" font-size="11" text-anchor="middle" font-family="Arial">Nouvelle demande</text><text x="248" y="70" fill="#ffd28a" font-size="12" font-weight="700" text-anchor="middle" font-family="Arial">Freins · 105-195 €</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>⚡ Devis express — estimation instantanée</h2>
+    <p class="sub">Quelques choix, un prix indicatif tout de suite. Le garage vous confirme le tarif exact avant toute intervention.</p>
+    <div class="grid2">
+      <form class="box" id="f" novalidate>
+        <label class="l">1. Type d'intervention</label>
+        <div class="chips" id="svc"></div>
+
+        <label class="l">2. Votre véhicule</label>
+        <div class="row">
+          <select id="veh">
+            <option value="1">Citadine</option>
+            <option value="1.15" selected>Berline / compacte</option>
+            <option value="1.3">SUV / 4x4</option>
+            <option value="1.4">Utilitaire</option>
+          </select>
+          <input id="mod" placeholder="Marque, modèle (ex : Clio 4)">
+        </div>
+
+        <label class="l" id="qlab">3. Quantité</label>
+        <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><b id="qv">1</b><button type="button" id="qp" aria-label="Plus">+</button><span id="qunit" style="color:var(--mut);font-size:14px"></span></div>
+
+        <label class="l">4. Urgence</label>
+        <div class="chips" id="urg" style="grid-template-columns:repeat(3,1fr)">
+          <button type="button" class="chip on" data-u="0">🗓️ Cette semaine</button>
+          <button type="button" class="chip" data-u="1">⏩ Sous 48 h</button>
+          <button type="button" class="chip" data-u="2">🚨 Immobilisé</button>
+        </div>
+
+        <div class="est" id="est">
+          <small>Estimation indicative (pièces + main d'œuvre)</small>
+          <div class="p" id="price">—</div>
+          <div class="d" id="pdet"></div>
+        </div>
+
+        <label class="l">5. Recevoir la confirmation du garage</label>
+        <div class="row">
+          <input id="nom" placeholder="Votre prénom" autocomplete="given-name">
+          <input id="tel" type="tel" placeholder="Votre téléphone" autocomplete="tel">
+        </div>
+        <textarea id="msg" rows="2" placeholder="Symptôme / précision (bruit, voyant, kilométrage…)" style="margin-top:10px"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn b1" style="width:100%" type="submit">Envoyer ma demande au garage →</button>
+        <p class="note">Démo : l'envoi simule la réception côté garage. Vous pouvez aussi <a href="#" id="wasend" style="color:var(--ok)">envoyer ce récap directement sur WhatsApp</a>.</p>
+      </form>
+
+      <aside class="box mgr" id="mgr">
+        <div class="head"><span class="dot"></span>Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <p class="note" style="margin-top:0">Chaque demande arrive déjà qualifiée sur votre WhatsApp (+ email si souhaité) : intervention, véhicule, urgence, budget estimé, coordonnées.</p>
+        <div class="phone">
+          <div class="wahead"><span class="av">GB</span><div><b>Garage du Boulevard · Demandes</b><br><span style="color:#8696a0">en ligne</span></div></div>
+          <div class="bubble" id="bub"></div>
+          <button class="btn b2 conf" id="confBtn" type="button" disabled style="opacity:.5">✅ Confirmer en 1 clic</button>
+          <div class="confirmed" id="confOk"></div>
+        </div>
+        <p class="note">🔁 Relance automatique du client si le devis reste sans réponse 24 h.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Entretien et réparation toutes marques, au cœur de Toulouse.</p>
+    <div class="svc">
+      <div><i>🛢️</i><b>Vidange & révision</b></div>
+      <div><i>🛞</i><b>Pneus</b></div>
+      <div><i>🛑</i><b>Freinage</b></div>
+      <div><i>💻</i><b>Diagnostic électronique</b></div>
+      <div><i>⚙️</i><b>Embrayage</b></div>
+      <div><i>⛓️</i><b>Distribution</b></div>
+      <div><i>❄️</i><b>Climatisation</b></div>
+      <div><i>🔋</i><b>Batterie & démarrage</b></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage du Boulevard</h2>
+    <p class="sub">Un site qui travaille pendant que vous êtes sous le capot.</p>
+    <div class="cards">
+      <div class="card"><div class="k">⏱️ −5 min</div><b>par appel de devis</b><p>Le client a déjà choisi l'intervention, le véhicule et l'urgence. Vous rappelez avec la fiche sous les yeux, sans lâcher la clé pour prendre des notes.</p></div>
+      <div class="card"><div class="k">🌙 24h/24</div><b>clients captés le soir & le week-end</b><p>Panne un dimanche soir ? Le conducteur toulousain estime son prix sur mobile et vous envoie sa demande au lieu d'appeler un concurrent le lundi.</p></div>
+      <div class="card"><div class="k">0 €</div><b>d'abonnement ou de commission</b><p>Aucune plateforme intermédiaire qui prend un pourcentage : les demandes arrivent directement sur votre WhatsApp, vos clients restent les vôtres.</p></div>
+    </div>
+    <div class="guar">
+      <div>🛡️ <b>Prix confirmé avant travaux</b> — l'estimation en ligne est indicative, aucun travail sans l'accord du client.</div>
+      <div>📍 <b>Zone desservie</b> — Toulouse 31300 (Saint-Cyprien, Arènes, Fontaine-Lestang, Patte d'Oie) et alentours.</div>
+      <div>🚗 <b>Toutes marques</b> — citadines, berlines, SUV et utilitaires.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <p class="sub">Une panne, un voyant allumé ? Appelez ou écrivez directement au garage.</p>
+    <div class="box">
+      <div>
+        <p style="font-size:18px;font-weight:800">Garage du Boulevard</p>
+        <p style="color:var(--mut)">anciennement garage Koob</p>
+        <p style="margin-top:10px">📍 Boulevard Déodat de Séverac<br>31300 Toulouse</p>
+        <p style="margin-top:8px">📞 <a href="tel:+33627877133">06 27 87 71 33</a> (appel & WhatsApp)</p>
+        <div class="ctas">
+          <a class="btn b1" href="tel:+33627877133">🚨 Appel d'urgence</a>
+          <a class="btn b2" href="https://wa.me/33627877133?text=Bonjour%20Garage%20du%20Boulevard%2C%20j%27ai%20besoin%20d%27un%20renseignement." target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn b3" href="https://www.openstreetmap.org/node/12732540007" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Carte — Boulevard Déodat de Séverac, Toulouse" src="https://www.openstreetmap.org/export/embed.html?bbox=1.4040%2C43.5840%2C1.4280%2C43.6000&amp;layer=mapnik"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Garage du Boulevard (anciennement garage Koob) · Boulevard Déodat de Séverac, 31300 Toulouse · <a href="tel:+33627877133">06 27 87 71 33</a></footer>
+
+<div class="sticky">
+  <a class="btn b1" href="tel:+33627877133">📞 Appeler</a>
+  <a class="btn b2" href="https://wa.me/33627877133" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn b3" href="#devis">⚡ Devis</a>
+</div>
+
+<script>
+const S=[
+ {id:'vid',i:'🛢️',n:'Vidange + filtres',min:80,max:150,q:false},
+ {id:'frein',i:'🛑',n:'Plaquettes de frein',min:90,max:170,q:true,u:'essieu(x)',mx:2},
+ {id:'disq',i:'💿',n:'Disques + plaquettes',min:180,max:320,q:true,u:'essieu(x)',mx:2},
+ {id:'pneu',i:'🛞',n:'Pneus (montage inclus)',min:65,max:140,q:true,u:'pneu(s)',mx:4},
+ {id:'diag',i:'💻',n:'Diagnostic / voyant',min:45,max:80,q:false},
+ {id:'emb',i:'⚙️',n:'Kit embrayage',min:550,max:950,q:false},
+ {id:'dist',i:'⛓️',n:'Courroie distribution',min:420,max:780,q:false},
+ {id:'clim',i:'❄️',n:'Recharge clim',min:70,max:120,q:false}
+];
+const U=[{n:'Cette semaine',f:1,e:'🗓️'},{n:'Sous 48 h',f:1.05,e:'⏩'},{n:'Véhicule immobilisé',f:1.1,e:'🚨'}];
+let cur=S[0],q=1,urg=0,sent=false;
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+const sv=$('svc');
+S.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(k?'':' on');b.innerHTML='<i>'+s.i+'</i>'+s.n;
+ b.onclick=()=>{sv.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');cur=s;q=s.id==='pneu'?2:1;reset();upd()};sv.appendChild(b)});
+document.querySelectorAll('#urg .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#urg .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');urg=+b.dataset.u;reset();upd()});
+$('qm').onclick=()=>{if(q>1){q--;reset();upd()}};
+$('qp').onclick=()=>{if(cur.q&&q<cur.mx){q++;reset();upd()}};
+['veh','mod','nom','tel','msg'].forEach(id=>$(id).addEventListener('input',()=>{reset();upd()}));
+const r5=x=>Math.round(x/5)*5;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function calc(){const v=+$('veh').value,f=U[urg].f,n=cur.q?q:1;return[r5(cur.min*v*n*f),r5(cur.max*v*n*f)]}
+function vehTxt(){const s=$('veh');return s.options[s.selectedIndex].text+($('mod').value.trim()?' · '+$('mod').value.trim():'')}
+function fiche(){const[a,b]=calc(),nom=$('nom').value.trim()||'—',tel=$('tel').value.trim()||'—',m=$('msg').value.trim();
+ return{a,b,hot:urg===2?'🔥 PRIORITÉ HAUTE':(urg===1?'⚡ RAPIDE':'✅ QUALIFIÉE'),
+ txt:'🔧 Nouvelle demande de devis\n\n👤 '+nom+' · 📞 '+tel+'\n🚗 '+vehTxt()+'\n🛠️ '+cur.n+(cur.q?' × '+q+' '+cur.u:'')+'\n'+U[urg].e+' Urgence : '+U[urg].n+'\n💶 Estimation affichée : '+a+' – '+b+' €'+(m?'\n📝 « '+m+' »':'')+'\n📍 Client toulousain via votre site'}}
+function reset(){if(!sent)return;sent=false;const c=$('confBtn');c.disabled=true;c.style.opacity=.5;c.style.display='';$('confOk').style.display='none'}
+function render(){const F=fiche();$('bub').classList.toggle('live',sent);
+ $('bub').innerHTML='<span class="qual">'+(sent?F.hot:'APERÇU EN DIRECT')+'</span>\n'+esc(F.txt)+(sent?'':'\n\n<i style="color:#9fd8c9">(se met à jour pendant que le client remplit — pas encore envoyé)</i>')+'<span class="t">'+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(sent?' ✓✓':'')+'</span>'}
+function upd(){
+ const rq=cur.q;$('qlab').style.opacity=rq?1:.4;$('qm').disabled=!rq||q<=1;$('qp').disabled=!rq||q>=cur.mx;
+ $('qv').textContent=rq?q:1;$('qunit').textContent=rq?cur.u+' (max '+cur.mx+')':'forfait';
+ const[a,b]=calc();$('price').textContent=a+' – '+b+' €';
+ $('pdet').textContent=cur.n+(rq?' × '+q+' '+cur.u:'')+' · '+vehTxt()+' · '+U[urg].n;
+ render();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const nom=$('nom').value.trim(),tel=$('tel').value.replace(/\D/g,'');
+ if(!nom||tel.length<9){$('err').textContent='Indiquez votre prénom et un numéro valide pour être rappelé.';return}
+ $('err').textContent='';sent=true;render();
+ const c=$('confBtn');c.disabled=false;c.style.opacity=1;c.style.display='';$('confOk').style.display='none';
+ $('mgr').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('confBtn').onclick=()=>{if(!sent)return;const F=fiche(),nom=esc($('nom').value.trim());
+ $('confBtn').style.display='none';const o=$('confOk');o.style.display='block';
+ o.innerHTML='✅ <b>Rendez-vous confirmé</b> — '+nom+' reçoit automatiquement :<br><i>« Bonjour '+nom+', Garage du Boulevard a bien reçu votre demande ('+esc(cur.n)+', '+F.a+'–'+F.b+' € estimés). Nous vous rappelons très vite pour fixer le créneau. »</i><br><br><span style="color:#8fd9ad">Connectable à votre WhatsApp pro en 2 min · zéro saisie de votre côté.</span>';
+};
+$('wasend').onclick=e=>{e.preventDefault();const F=fiche();
+ window.open('https://wa.me/33627877133?text='+encodeURIComponent(F.txt.replace('🔧 Nouvelle demande de devis','Bonjour Garage du Boulevard, voici ma demande de devis :')),'_blank','noopener')};
+upd();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-du-boulevard-6090';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
