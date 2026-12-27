@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coiffeur Vintage — Coiffeur & Barbier à Liège | Prise de RDV en ligne</title>
+<meta name="description" content="Coiffeur Vintage, coiffeur & barbier à Liège. Réservez votre coupe ou taille de barbe en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1714;--ink2:#2a241f;--cream:#f5eee3;--paper:#fbf7f0;--gold:#c49a52;--gold2:#a57c36;--red:#8e2f2a;--mut:#7b6f63;--ok:#1f8a4c;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:#d6ad66}
+.btn-line{background:transparent;border:1.5px solid var(--gold);color:var(--cream)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* bandeau */
+#promo{background:var(--ink);color:var(--cream);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center;border-bottom:1px solid #3a322b}
+#promo b{color:var(--gold)}
+#promo .pl{display:inline-flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:center}
+#promo a.go{background:var(--gold);color:var(--ink);padding:4px 11px;border-radius:99px;text-decoration:none;font-weight:600}
+#promo a.rep{color:#cdbfae;font-size:12px}
+#promo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#cdbfae;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(27,23,20,.96);backdrop-filter:blur(8px);color:var(--cream)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .t{font-family:"Playfair Display",serif;font-weight:800;font-size:19px;letter-spacing:.5px}
+.brand .s{display:block;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-family:Inter}
+header .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(180deg,rgba(27,23,20,.55),rgba(27,23,20,.92)),var(--ink) center/cover;color:var(--cream);padding:64px 0 56px;position:relative;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:4px 12px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,58px);margin:16px 0 12px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:540px;color:#e2d8ca;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:99px;font-size:13px}
+section{padding:60px 0}
+.sh{text-align:center;margin-bottom:30px}
+.sh h2{font-size:clamp(26px,5vw,38px)}
+.sh p{color:var(--mut);margin-top:6px}
+.orn{display:block;margin:0 auto 10px;color:var(--gold)}
+/* booking */
+#rdv{background:var(--cream)}
+.book{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 10px 30px -12px rgba(27,23,20,.25);padding:22px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:#e8dfd2;font-style:normal}
+.steps i.on{background:var(--gold)}
+.st h3{font-size:21px;margin-bottom:4px}
+.st .hint{color:var(--mut);font-size:14px;margin-bottom:14px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:14px;border:1.5px solid #e8dfd2;border-radius:12px;background:#fff;cursor:pointer;font:inherit}
+.svc button:hover,.svc button.sel{border-color:var(--gold);background:#fdf8ef}
+.svc b{display:block;font-size:15px}.svc small{color:var(--mut)}
+.svc .p{font-weight:700;color:var(--gold2);white-space:nowrap;margin-left:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:0 0 64px;scroll-snap-align:start;border:1.5px solid #e8dfd2;background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font:inherit;text-align:center}
+.days button small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.days button b{font-size:19px}
+.days button.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}.days button.sel small{color:var(--gold)}
+.days button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:16px}
+.slots button{padding:10px 0;border:1.5px solid #e8dfd2;border-radius:10px;background:#fff;cursor:pointer;font:600 14px Inter}
+.slots button.sel{background:var(--gold);border-color:var(--gold)}
+.slots button.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.f{display:grid;gap:10px}
+.f input,.f textarea{width:100%;padding:13px;border:1.5px solid #e8dfd2;border-radius:10px;font:15px Inter;background:#fff}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.recap{background:#fdf8ef;border:1px dashed var(--gold);border-radius:10px;padding:12px;font-size:14px;margin-bottom:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;font:500 14px Inter}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:62px;height:62px;border-radius:50%;background:#e6f4ec;color:var(--ok);display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+/* gérant */
+.mgr{background:var(--ink);color:var(--cream);border-radius:var(--r);padding:20px;position:relative}
+.mgr h3{font-size:19px}
+.mgr .sub{font-size:13px;color:#bfb2a2;margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:18px;padding:14px;border:1px solid #2c2520}
+.wa{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:11px 12px;font-size:14px;margin-bottom:10px;animation:pop .35s ease}
+.wa .h{font-size:12px;color:#7ae3c3;font-weight:600;margin-bottom:4px}
+.wa .tm{font-size:11px;color:#9fb8b0;text-align:right;margin-top:4px}
+.rem{background:#1f2c34}
+.empty{color:#8a7f73;font-size:14px;text-align:center;padding:26px 8px}
+.mgr .btn{width:100%;margin-top:6px}
+.badge{display:inline-block;background:rgba(196,154,82,.15);color:var(--gold);font-size:11px;padding:3px 9px;border-radius:99px;margin-top:10px}
+.conf{background:var(--ok)!important;color:#fff!important}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal img,.gal .fb{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--ink2)}
+/* roi */
+.roi{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card{border-top:4px solid var(--gold)}
+.roi .n{font-family:"Playfair Display";font-size:34px;color:var(--gold2);font-weight:800}
+.roi h3{font-size:18px;margin:4px 0}
+.roi p{color:var(--mut);font-size:14px}
+/* contact */
+footer{background:var(--ink);color:var(--cream);padding:50px 0 90px}
+.ct{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.ct{grid-template-columns:1fr 1fr}}
+.ct a.l{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #3a322b;text-decoration:none}
+.ct iframe{width:100%;height:240px;border:0;border-radius:12px;filter:grayscale(.4)}
+.small{font-size:12px;color:#8a7f73;margin-top:26px;text-align:center}
+/* assistant */
+#ast-btn{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:12px 16px;font:700 14px Inter;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+#ast{position:fixed;right:14px;bottom:70px;z-index:60;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;display:none}
+#ast.open{display:block;animation:pop .25s}
+#ast .hd{background:var(--ink);color:var(--cream);padding:12px 14px;font-weight:600;display:flex;justify-content:space-between}
+#ast .hd button{background:none;border:0;color:#cdbfae;font-size:20px;cursor:pointer}
+#ast .bd{padding:12px;max-height:50vh;overflow:auto;font-size:14px}
+.msg{background:#f3ede4;border-radius:12px 12px 12px 2px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--ink);color:var(--cream);margin-left:30px;border-radius:12px 12px 2px 12px}
+.q{display:block;width:100%;text-align:left;border:1px solid #e8dfd2;background:#fff;padding:9px 11px;border-radius:10px;margin-top:6px;cursor:pointer;font:500 13px Inter}
+.q:hover{border-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <span class="pl"><span>✨ Aperçu personnalisé conçu pour <b>Coiffeur Vintage</b> —</span>
+  <span>Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant</span>
+  <a class="go" href="#rdv">Tester la prise de RDV ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Coiffeur%20Vintage">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#c49a52" stroke-width="2"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#c49a52" stroke-width=".8" stroke-dasharray="2 3"/>
+        <g stroke="#f5eee3" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <circle cx="23" cy="44" r="5"/><circle cx="41" cy="44" r="5"/>
+          <path d="M26 40 L42 16 M38 40 L22 16"/>
+        </g>
+        <text x="32" y="34" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="9" font-weight="800" fill="#c49a52">CV</text>
+      </svg>
+      <span><span class="t">Coiffeur Vintage</span><span class="s">Coiffeur · Barbier · Liège</span></span>
+    </a>
+    <a class="btn btn-gold" href="#rdv">Prendre RDV</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="bg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Coiffeur & Barbier — Liège</span>
+    <h1>Le style classique,<br><em>la coupe d’aujourd’hui.</em></h1>
+    <p>Coupe homme, dégradé, taille de barbe à l’ancienne… Réservez votre fauteuil chez Coiffeur Vintage en 30 secondes, même le soir ou le dimanche.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#rdv">📅 Réserver mon créneau</a>
+      <a class="btn btn-line" href="tel:+3243790679">📞 +32 4 379 06 79</a>
+    </div>
+    <div class="chips"><span>🕐 Réservation 24h/24</span><span>✅ Confirmation immédiate</span><span>🔔 Rappel la veille</span><span>📍 Av. Reine Elisabeth</span></div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <div class="sh">
+      <svg class="orn" width="80" height="12" viewBox="0 0 80 12"><path d="M0 6h30M50 6h30" stroke="currentColor"/><circle cx="40" cy="6" r="4" fill="none" stroke="currentColor"/></svg>
+      <h2>Réservez votre coupe en ligne</h2>
+      <p>Prestation → date → créneau → c’est réservé. Testez-le comme un vrai client.</p>
+    </div>
+    <div class="book">
+      <div class="card">
+        <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+        <div class="st" data-s="1">
+          <h3>1. Choisissez votre prestation</h3>
+          <p class="hint">Tarifs indicatifs pour la démo — ajustés à votre carte réelle.</p>
+          <div class="svc" id="svc"></div>
+        </div>
+
+        <div class="st" data-s="2" hidden>
+          <h3>2. Date & créneau</h3>
+          <p class="hint" id="h2"></p>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+        </div>
+
+        <div class="st" data-s="3" hidden>
+          <h3>3. Vos coordonnées</h3>
+          <div class="recap" id="recap"></div>
+          <form class="f" id="form">
+            <input id="nm" required placeholder="Prénom et nom" autocomplete="name">
+            <input id="tl" required type="tel" placeholder="Téléphone (pour le rappel)" autocomplete="tel">
+            <textarea id="nt" rows="2" placeholder="Remarque (ex : dégradé bas, barbe courte…)"></textarea>
+            <button class="btn btn-dark" type="submit">Confirmer mon rendez-vous</button>
+          </form>
+        </div>
+
+        <div class="st done" data-s="4" hidden>
+          <div class="ic">✓</div>
+          <h3>C’est réservé !</h3>
+          <p class="hint" id="okTxt" style="margin-top:6px"></p>
+          <p style="font-size:14px">Un rappel vous sera envoyé la veille. 👉 Regardez à droite (ou juste en dessous sur mobile) ce que le salon reçoit.</p>
+          <button class="btn btn-gold" style="margin-top:14px" onclick="reset()">Faire une autre réservation</button>
+        </div>
+
+        <div class="nav" id="nav"><button class="back" id="bk" onclick="go(step-1)" style="visibility:hidden">← Retour</button><button class="btn btn-gold" id="nx" onclick="go(step+1)" disabled>Continuer →</button></div>
+      </div>
+
+      <aside class="mgr" id="mgr">
+        <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="sub">Fiche RDV complète sur votre téléphone — sans décrocher, sans carnet.</p>
+        <div class="phone" id="feed"><div class="empty">📲 Réservez un créneau à gauche…<br>la notification apparaîtra ici en direct.</div></div>
+        <span class="badge">🔗 Connectable à votre WhatsApp pro en 2 min</span>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>L’esprit Vintage</h2><p>Gestes précis, rasoir, serviette chaude et bonne humeur.</p></div>
+    <div class="gal">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=70" alt="Taille de barbe" loading="lazy" onerror="this.outerHTML='<div class=fb></div>'">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=70" alt="Coupe homme" loading="lazy" onerror="this.outerHTML='<div class=fb></div>'">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=70" alt="Salon de coiffure" loading="lazy" onerror="this.outerHTML='<div class=fb></div>'">
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--cream)">
+  <div class="wrap">
+    <div class="sh"><h2>Ce que ça change concrètement pour Coiffeur Vintage</h2></div>
+    <div class="roi">
+      <div class="card"><div class="n">~5 h</div><h3>gagnées par semaine</h3><p>Plus besoin de lâcher la tondeuse pour répondre au téléphone : les clients réservent seuls, vous recevez la fiche complète.</p></div>
+      <div class="card"><div class="n">+30 %</div><h3>de clients captés le soir & le week-end</h3><p>Ceux qui cherchent « coiffeur Liège » sur Google à 22 h réservent tout de suite, au lieu d’aller chez le concurrent.</p></div>
+      <div class="card"><div class="n">0 €</div><h3>d’abonnement, 0 commission</h3><p>Votre site, votre outil : pas de plateforme qui prend un pourcentage. Rappel J-1 automatique = moins de lapins.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:22px;font-size:14px;color:var(--mut)">Estimations moyennes pour un salon indépendant.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <h2 style="font-size:28px;margin-bottom:10px">Nous trouver</h2>
+        <a class="l" href="https://www.google.com/maps/search/?api=1&query=26%20Avenue%20Reine%20Elisabeth%204684%20Li%C3%A8ge" target="_blank" rel="noopener">📍 26/B2 Avenue Reine Elisabeth, 4684 Liège</a>
+        <a class="l" href="tel:+3243790679">📞 +32 4 379 06 79</a>
+        <a class="l" href="#rdv">📅 Réserver en ligne 24h/24</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <a class="btn btn-gold" href="#rdv">Prendre RDV</a>
+          <a class="btn btn-line" href="tel:+3243790679">Appeler le salon</a>
+        </div>
+      </div>
+      <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=5.52%2C50.66%2C5.62%2C50.70&layer=mapnik"></iframe>
+    </div>
+    <p class="small">© Coiffeur Vintage — Liège · Maquette de démonstration · <a href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Coiffeur%20Vintage">Me répondre →</a></p>
+  </div>
+</footer>
+
+<button id="ast-btn" onclick="toggleAst()">💬 Assistant 24/7</button>
+<div id="ast">
+  <div class="hd"><span>💬 Assistant Coiffeur Vintage</span><button onclick="toggleAst()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="astb">
+    <div class="msg">Bonjour 👋 Je réponds à vos questions, même quand le salon est fermé.</div>
+    <div id="qs"></div>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:"Coupe homme",d:30,p:20,i:"✂️"},
+ {n:"Coupe + barbe",d:45,p:30,i:"💈"},
+ {n:"Taille de barbe à l’ancienne",d:20,p:15,i:"🪒"},
+ {n:"Dégradé / skin fade",d:40,p:25,i:"⚡"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:15,i:"👦"}
+];
+const J=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+let step=1,sel={};
+const $=id=>document.getElementById(id);
+$("svc").innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><span><b>${s.i} ${s.n}</b><small>⏱ ${s.d} min</small></span><span class="p">${s.p} €</span></button>`).join("");
+$("svc").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ [...$("svc").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel.s=S[b.dataset.i];upd();setTimeout(()=>go(2),220)};
+function buildDays(){
+ const t=new Date();let h="";
+ for(let k=0;k<14;k++){const d=new Date(t);d.setDate(t.getDate()+k);
+  const closed=d.getDay()===0||d.getDay()===1;
+  h+=`<button type="button" ${closed?"disabled title='Fermé'":""} data-t="${d.toISOString()}"><small>${k===0?"Auj.":J[d.getDay()]}</small><b>${d.getDate()}</b><small>${M[d.getMonth()]}</small></button>`}
+ $("days").innerHTML=h;
+}
+$("days").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ [...$("days").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel.d=new Date(b.dataset.t);sel.h=null;buildSlots();upd()};
+function buildSlots(){
+ const seed=sel.d.getDate();let h="";const sat=sel.d.getDay()===6;
+ const now=new Date(),today=sel.d.toDateString()===now.toDateString();
+ for(let m=9*60;m<=(sat?16:18)*60+30;m+=30){if(m>=12*60+30&&m<13*60+30)continue;
+  const hh=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  const full=((m/30+seed)%4===0)||(today&&m<=now.getHours()*60+now.getMinutes());
+  h+=`<button type="button" class="${full?"full":""}" ${full?"disabled":""}>${hh}</button>`}
+ $("slots").innerHTML=h||"<p class='hint'>Plus de créneau aujourd’hui.</p>";
+}
+$("slots").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ [...$("slots").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel.h=b.textContent;upd()};
+function fmt(d){return `${["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`}
+function upd(){
+ $("nx").disabled=!((step===1&&sel.s)||(step===2&&sel.d&&sel.h));
+ $("nx").style.display=step>=3?"none":"";
+ $("bk").style.visibility=step>1&&step<4?"visible":"hidden";
+ document.querySelectorAll(".steps i").forEach((x,i)=>x.classList.toggle("on",i<step));
+}
+function go(n){
+ if(n<1)return;if(n===2&&!sel.s)return;if(n===3&&!(sel.d&&sel.h))return;
+ step=n;document.querySelectorAll(".st").forEach(x=>x.hidden=+x.dataset.s!==n);
+ if(n===2){$("h2").textContent=`${sel.s.n} · ${sel.s.d} min · ${sel.s.p} € — fermé dim. & lun. (exemple)`;if(!$("days").children.length)buildDays()}
+ if(n===3)$("recap").innerHTML=`<b>${sel.s.i} ${sel.s.n}</b> — ${sel.s.p} €<br>📅 ${fmt(sel.d)} à <b>${sel.h}</b> · ⏱ ${sel.s.d} min`;
+ upd();
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("form").onsubmit=e=>{e.preventDefault();
+ const nm=esc($("nm").value.trim()),tl=esc($("tl").value.trim()),nt=esc($("nt").value.trim());
+ if(!nm||!tl)return;
+ $("okTxt").innerHTML=`${sel.s.n} — <b>${fmt(sel.d)} à ${sel.h}</b><br>Coiffeur Vintage, 26/B2 Av. Reine Elisabeth, Liège`;
+ go(4);
+ const now=new Date(),t=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ const veille=new Date(sel.d);veille.setDate(veille.getDate()-1);
+ $("feed").innerHTML=`
+ <div class="wa"><div class="h">🔔 Nouveau RDV — Coiffeur Vintage</div>
+  👤 <b>${nm}</b><br>📞 ${tl}<br>${sel.s.i} ${sel.s.n} (${sel.s.d} min) — <b>${sel.s.p} €</b><br>📅 ${fmt(sel.d)} à <b>${sel.h}</b>${nt?`<br>📝 « ${nt} »`:""}
+  <div class="tm">${t} ✓✓</div></div>
+ <div class="wa rem"><div class="h" style="color:#c49a52">⏰ Rappel auto J-1 programmé (anti-lapin)</div>
+  Envoi au client le ${fmt(veille)} à 18:00 :<br><i>« Bonjour ${nm.split(" ")[0]}, rappel de votre RDV demain à ${sel.h} chez Coiffeur Vintage. Répondez 1 pour confirmer, 2 pour décaler. »</i>
+  <div class="tm">programmé</div></div>
+ <button class="btn btn-gold" id="cf">✅ Confirmer en 1 clic</button>`;
+ $("cf").onclick=function(){this.classList.add("conf");this.textContent="✔ RDV confirmé — SMS de confirmation envoyé à "+$("tl").value.trim();this.disabled=true;this.style.opacity=1};
+ if(innerWidth<900)setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth",block:"start"}),900);
+};
+function reset(){sel={};$("form").reset();[...document.querySelectorAll(".sel")].forEach(x=>x.classList.remove("sel"));$("slots").innerHTML="";go(1)}
+/* assistant */
+const FAQ=[
+ ["💶 Tarifs et durées ?",()=>S.map(s=>`${s.i} ${s.n} : ${s.p} € · ${s.d} min`).join("<br>")+"<br><small>(tarifs indicatifs de démo)</small>"],
+ ["📍 Horaires et adresse ?",()=>"📍 26/B2 Avenue Reine Elisabeth, 4684 Liège.<br>🕐 Horaires d’exemple : mar–ven 9h–19h, sam 9h–17h. La réservation en ligne, elle, est ouverte 24h/24."],
+ ["📅 Prendre rendez-vous",()=>{setTimeout(()=>{toggleAst();location.hash="#rdv"},700);return "Je vous emmène au module de réservation 👇 Choisissez votre prestation, la date et l’heure : c’est confirmé tout de suite."}],
+ ["📞 Contacter le salon",()=>`Appelez directement : <a href="tel:+3243790679"><b>+32 4 379 06 79</b></a><br>Ou réservez en ligne, c’est plus rapide 😉`]
+];
+function drawQ(){$("qs").innerHTML=FAQ.map((f,i)=>`<button class="q" onclick="ask(${i})">${f[0]}</button>`).join("")}
+function ask(i){const b=$("astb"),q=$("qs");
+ q.insertAdjacentHTML("beforebegin",`<div class="msg me">${FAQ[i][0]}</div><div class="msg">${FAQ[i][1]()}</div>`);b.scrollTop=b.scrollHeight}
+function toggleAst(){$("ast").classList.toggle("open")}
+drawQ();upd();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffeur-vintage-a9d6';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
