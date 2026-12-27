@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coiffure Homme - Barbier · Toulouse Minimes · Prise de RDV en ligne</title>
+<meta name="description" content="Coiffure Homme - Barbier, Avenue des Minimes à Toulouse. Coupe, barbe, dégradé : réservez votre créneau en ligne 24h/24.">
+<style>
+:root{--bg:#0f0e0c;--card:#1a1815;--card2:#23201b;--gold:#c9a45c;--gold2:#e3c47e;--txt:#f3eee4;--mut:#a89f90;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:linear-gradient(90deg,#2a2216,#1a1610);border-bottom:1px solid #3a3020;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center;color:#e9dcc0}
+#topbar b{color:var(--gold2)}
+#topbar .acts{margin-top:5px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#topbar .acts a{background:var(--gold);color:#1a1408;text-decoration:none;padding:4px 12px;border-radius:20px;font-weight:700}
+#topbar .acts a.lnk{background:none;color:var(--gold2);text-decoration:underline;font-weight:500}
+#topbar button{position:absolute;right:8px;top:8px;background:none;border:0;color:#e9dcc0;font-size:20px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(15,14,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2a2620}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:17px;letter-spacing:.5px;display:block}
+.brand small{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1408;border:0;border-radius:40px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid #4a4030}
+.btn.wa{background:var(--ok);color:#06210f}
+.btn.sm{padding:8px 16px;font-size:13px}
+/* hero */
+.hero{position:relative;padding:60px 0 50px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-size:12px;padding:4px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,56px);line-height:1.08;margin:16px 0 12px}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d6cdbd;max-width:560px;font-size:17px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.3);padding:6px 12px;border-radius:20px;font-size:13px}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* booking */
+.book{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.panel{background:var(--card);border:1px solid #2e2a23;border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:#332e25}
+.steps i.on{background:var(--gold)}
+.stepT{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card2);border:1px solid #363027;color:var(--txt);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.svc small{display:block;color:var(--mut);font-size:12px}
+.svc b{color:var(--gold2)}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--gold);background:rgba(201,164,92,.15)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 62px;background:var(--card2);border:1px solid #363027;color:var(--txt);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.day small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase}
+.day b{font-size:20px}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{background:var(--card2);border:1px solid #363027;color:var(--txt);border-radius:10px;padding:10px 0;cursor:pointer;font-size:14px}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--card2);border:1px solid #3a3429;color:var(--txt);border-radius:10px;padding:12px;font-size:16px;font-family:inherit}
+input:focus{outline:2px solid var(--gold);border-color:transparent}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#14120f;border:1px dashed #4a4030;border-radius:12px;padding:12px;font-size:14px;margin-top:10px}
+.hide{display:none!important}
+.success{text-align:center;padding:10px 0}
+.success .ic{font-size:44px}
+/* gérant */
+.mgr h3{font-size:16px;margin-bottom:4px}
+.mgr .note{font-size:12px;color:var(--mut);margin-bottom:14px}
+.phone{background:#0b141a;border-radius:18px;padding:14px;border:1px solid #1f2c33}
+.wahead{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd8dc;border-bottom:1px solid #1f2c33;padding-bottom:8px;margin-bottom:10px}
+.wahead .av{width:28px;height:28px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#06210f;font-weight:800;font-size:12px}
+.bubble{background:#005c4b;color:#e9fdf5;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line;animation:pop .35s ease}
+.bubble.grey{background:#202c33;color:#d1d7db}
+.bubble time{display:block;text-align:right;font-size:10px;opacity:.6;margin-top:4px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.placeholder{color:#7d8a90;font-size:13px;text-align:center;padding:26px 10px}
+.confirmed{background:rgba(37,211,102,.15);border:1px solid var(--ok);color:#9ff0bf;border-radius:10px;padding:10px;font-size:13px;text-align:center;margin-top:8px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal div{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2a2419,#14110c)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid #2e2a23;border-radius:var(--r);padding:20px}
+.card .big{font-family:Georgia,serif;font-size:30px;color:var(--gold2)}
+.card p{color:var(--mut);font-size:14px}
+.contact{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact a.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #2e2a23;border-radius:12px;padding:14px;text-decoration:none;margin-bottom:10px}
+footer{border-top:1px solid #2a2620;padding:26px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* assistant */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--gold);color:#1a1408;border:0;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid #3a3429;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+#bot .bh{background:#221e17;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:var(--txt);font-size:18px;cursor:pointer}
+#bot .msgs{padding:12px;max-height:300px;overflow-y:auto;font-size:14px}
+#bot .m{background:var(--card2);border-radius:10px;padding:9px 11px;margin-bottom:8px}
+#bot .m.u{background:rgba(201,164,92,.2);margin-left:30px;text-align:right}
+#bot .qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#bot .qs button{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:16px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Coiffure Homme - Barbier</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="acts"><a href="#rdv">Tester la prise de RDV ↓</a><a class="lnk" href="mailto:yliesmess@gmail.com?subject=Site%20Coiffure%20Homme%20-%20Barbier">Me répondre →</a></div>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c9a45c" stroke-width="2"/>
+      <circle cx="32" cy="32" r="25" fill="#1a1815" stroke="#c9a45c" stroke-width=".8" stroke-dasharray="2 2"/>
+      <g stroke="#e3c47e" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <circle cx="23" cy="42" r="4.5"/><circle cx="41" cy="42" r="4.5"/>
+        <path d="M26 38.5 40 18M38 38.5 24 18"/>
+      </g>
+      <text x="32" y="15" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a45c" letter-spacing="1">CHB</text>
+    </svg>
+    <span><strong>Coiffure Homme - Barbier</strong><small>Toulouse · Minimes</small></span>
+  </a>
+  <a class="btn sm" href="#rdv">Réserver</a>
+</div></header>
+
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Barbier · Avenue des Minimes</span>
+    <h1>Coupe & barbe à Toulouse,<br><em>réservez en 30 secondes.</em></h1>
+    <p>Dégradé, taille de barbe, rasage traditionnel : choisissez votre prestation et votre créneau en ligne, de jour comme de nuit. Plus besoin d’appeler.</p>
+    <div class="ctas">
+      <a class="btn" href="#rdv">📅 Prendre rendez-vous</a>
+      <a class="btn wa" href="https://wa.me/33627663439?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="pills"><span>🕐 Réservation 24h/24</span><span>✅ Confirmation immédiate</span><span>🔔 Rappel la veille</span></div>
+  </div>
+</section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous</h2>
+  <p class="sub">Testez le parcours client complet — puis regardez à droite ce que le gérant reçoit en direct.</p>
+  <div class="book">
+    <div class="panel" id="flow">
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div data-step="1">
+        <div class="stepT">1 · Prestation</div>
+        <div id="svcList"></div>
+        <p style="font-size:11px;color:var(--mut)">Tarifs & durées indicatifs pour la démo — ajustés à votre carte réelle à la livraison.</p>
+      </div>
+
+      <div data-step="2" class="hide">
+        <div class="stepT">2 · Date & créneau</div>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div data-step="3" class="hide">
+        <div class="stepT">3 · Vos coordonnées</div>
+        <label for="nm">Prénom & nom *</label><input id="nm" autocomplete="name" placeholder="Ex : Karim B.">
+        <label for="ph">Téléphone mobile *</label><input id="ph" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <label for="cm">Précision (optionnel)</label><input id="cm" placeholder="Ex : dégradé bas, garder la longueur dessus">
+        <div class="recap" id="recap"></div>
+      </div>
+
+      <div data-step="4" class="hide success">
+        <div class="ic">✅</div>
+        <h3 style="font-family:Georgia,serif;font-size:22px;margin:6px 0">Rendez-vous demandé !</h3>
+        <p style="color:var(--mut)" id="okTxt"></p>
+        <p style="color:var(--mut);font-size:13px;margin-top:8px">Vous recevrez une confirmation puis un rappel la veille.</p>
+        <button class="btn ghost sm" style="margin-top:14px" onclick="resetFlow()">Faire un autre test</button>
+      </div>
+
+      <div class="nav" id="nav">
+        <button class="btn ghost sm" id="back" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+        <button class="btn sm" id="next" onclick="go(1)" disabled style="opacity:.4">Continuer →</button>
+      </div>
+    </div>
+
+    <div class="panel mgr">
+      <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="note">Notification WhatsApp sur votre mobile (+33 6 27 66 34 39) — fiche complète, sans décrocher.</p>
+      <div class="phone">
+        <div class="wahead"><span class="av">RDV</span><span>Assistant réservation · <span style="color:var(--ok)">en ligne</span></span></div>
+        <div id="mgrFeed"><div class="placeholder">Complétez une réservation à gauche :<br>la notification apparaîtra ici en direct.</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>L’ambiance</h2>
+  <p class="sub">Un salon de quartier, des coupes nettes. <a href="https://www.instagram.com/coiffure_toulouse_barb/" target="_blank" rel="noopener" style="color:var(--gold2)">Voir nos réalisations sur Instagram →</a></p>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=70" alt="Salon de barbier" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=70" alt="Taille de barbe" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=70" alt="Coupe homme dégradé" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Coiffure Homme - Barbier</h2>
+  <p class="sub">Un site trouvé sur Google « barbier Toulouse Minimes » qui transforme les recherches en rendez-vous.</p>
+  <div class="cards">
+    <div class="card"><div class="big">≈ 1 h / jour</div><h3>de temps gagné</h3><p>Moins d’appels à prendre en pleine coupe : le client choisit seul son créneau, vous recevez la fiche toute prête.</p></div>
+    <div class="card"><div class="big">22h – 8h</div><h3>clients captés le soir & le week-end</h3><p>Ceux qui cherchent un barbier quand le salon est fermé réservent quand même, au lieu d’aller chez le concurrent.</p></div>
+    <div class="card"><div class="big">0 %</div><h3>zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend sa part sur chaque client. Votre site, vos clients. Livré en 48h.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">Coiffure Homme - Barbier · Toulouse</p>
+  <div class="contact">
+    <div>
+      <a class="row" href="https://wa.me/33627663439?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">💬 <span><b>WhatsApp</b><br><small style="color:var(--mut)">+33 6 27 66 34 39</small></span></a>
+      <a class="row" href="tel:+33627663439">📞 <span><b>Appeler</b><br><small style="color:var(--mut)">+33 6 27 66 34 39</small></span></a>
+      <a class="row" href="https://www.google.com/maps/search/?api=1&query=Avenue+des+Minimes+31200+Toulouse" target="_blank" rel="noopener">📍 <span><b>Avenue des Minimes</b><br><small style="color:var(--mut)">31200 Toulouse — itinéraire</small></span></a>
+    </div>
+    <div>
+      <a class="row" href="https://www.instagram.com/coiffure_toulouse_barb/" target="_blank" rel="noopener">📸 <span><b>Instagram</b><br><small style="color:var(--mut)">@coiffure_toulouse_barb</small></span></a>
+      <a class="row" href="https://www.facebook.com/profile.php?id=100039836445131" target="_blank" rel="noopener">👍 <span><b>Facebook</b><br><small style="color:var(--mut)">Coiffure Homme - Barbier</small></span></a>
+      <a class="btn" style="width:100%" href="#rdv">📅 Réserver mon créneau</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Coiffure Homme - Barbier · Avenue des Minimes, 31200 Toulouse<br>Démo de site + prise de RDV — <a href="mailto:yliesmess@gmail.com?subject=Site%20Coiffure%20Homme%20-%20Barbier" style="color:var(--gold2)">Me répondre →</a></footer>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" class="hide">
+  <div class="bh">💬 Assistant 24/7 <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="msgs" id="msgs"><div class="m">Bonjour 👋 Je réponds à vos questions même quand le salon est fermé. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Coupe homme",d:30,p:15,i:"✂️"},
+ {n:"Coupe + dégradé",d:40,p:18,i:"💈"},
+ {n:"Taille de barbe",d:20,p:10,i:"🧔"},
+ {n:"Coupe + barbe",d:50,p:25,i:"⭐"},
+ {n:"Rasage traditionnel",d:30,p:15,i:"🪒"},
+ {n:"Coupe enfant (-12 ans)",d:25,p:12,i:"👦"}
+];
+const st={step:1,svc:null,day:null,slot:null};
+const $=s=>document.querySelector(s);
+const JOURS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const fmtDay=d=>JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()];
+
+$("#svcList").innerHTML=SVC.map((s,k)=>`<button class="svc" data-k="${k}"><span>${s.i} ${s.n}<small>${s.d} min</small></span><b>${s.p} €</b></button>`).join("");
+document.querySelectorAll(".svc").forEach(b=>b.onclick=()=>{document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.svc=SVC[b.dataset.k];upd();});
+
+function buildDays(){
+  const box=$("#days");box.innerHTML="";const t=new Date();
+  for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);
+    const b=document.createElement("button");b.className="day";b.innerHTML=`<small>${i==0?"Auj.":JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small>`;
+    if(d.getDay()==0)b.disabled=true;
+    b.onclick=()=>{document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.day=d;st.slot=null;buildSlots(i);upd();};
+    box.appendChild(b);}
+}
+function buildSlots(off){
+  const box=$("#slots");box.innerHTML="";const now=new Date();
+  const hrs=[];for(let h=9;h<19;h++){if(h==13)continue;hrs.push(h+":00",h+":30");}
+  hrs.forEach((h,k)=>{const b=document.createElement("button");b.className="slot";b.textContent=h.replace(":","h");
+    const [H,M]=h.split(":").map(Number);
+    const seed=(st.day.getDate()*7+k*13)%5==0;
+    if(seed||(off==0&&(H<now.getHours()+1||(H==now.getHours()+1&&M<now.getMinutes()))))b.disabled=true;
+    b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.slot=b.textContent;upd();};
+    box.appendChild(b);});
+}
+function valid(){
+  if(st.step==1)return !!st.svc;
+  if(st.step==2)return !!(st.day&&st.slot);
+  if(st.step==3)return $("#nm").value.trim().length>1&&$("#ph").value.replace(/\D/g,"").length>=10;
+  return false;
+}
+function upd(){
+  const n=$("#next"),ok=valid();n.disabled=!ok;n.style.opacity=ok?1:.4;
+  n.textContent=st.step==3?"Confirmer le RDV ✓":"Continuer →";
+  $("#back").style.visibility=st.step>1&&st.step<4?"visible":"hidden";
+  $("#nav").classList.toggle("hide",st.step==4);
+  document.querySelectorAll(".steps i").forEach((x,k)=>x.classList.toggle("on",k<st.step));
+  if(st.step==3)$("#recap").innerHTML=`<b>${st.svc.i} ${st.svc.n}</b> · ${st.svc.d} min · ${st.svc.p} €<br>📅 ${fmtDay(st.day)} à ${st.slot}<br>📍 Avenue des Minimes, Toulouse`;
+}
+["#nm","#ph"].forEach(s=>$(s).addEventListener("input",upd));
+function show(){document.querySelectorAll("[data-step]").forEach(e=>e.classList.toggle("hide",+e.dataset.step!==st.step));upd();}
+function go(dir){
+  if(dir>0&&!valid())return;
+  st.step+=dir;
+  if(st.step==2&&!$("#days").children.length)buildDays();
+  if(st.step==4)done();
+  show();
+  $("#flow").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetFlow(){Object.assign(st,{step:1,svc:null,day:null,slot:null});document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));$("#slots").innerHTML="";["#nm","#ph","#cm"].forEach(s=>$(s).value="");show();}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function done(){
+  const nm=esc($("#nm").value.trim()),ph=esc($("#ph").value.trim()),cm=esc($("#cm").value.trim());
+  const t=new Date(),hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+  $("#okTxt").innerHTML=`${st.svc.n} — <b>${fmtDay(st.day)} à ${st.slot}</b>`;
+  const veille=new Date(st.day);veille.setDate(veille.getDate()-1);
+  const feed=$("#mgrFeed");
+  feed.innerHTML=`<div class="bubble">🔔 <b>Nouveau RDV en ligne</b>
+👤 ${nm}
+📞 ${ph}
+${st.svc.i} ${st.svc.n} (${st.svc.d} min · ${st.svc.p} €)
+📅 ${fmtDay(st.day)} à ${st.slot}${cm?"\n📝 "+cm:""}
+<time>${hh}</time></div>
+<button class="btn wa sm" id="cBtn" style="width:100%;margin:4px 0 10px">✅ Confirmer en 1 clic</button>
+<div id="cZone"></div>`;
+  $("#cBtn").onclick=()=>{
+    $("#cBtn").remove();
+    $("#cZone").innerHTML=`<div class="confirmed">✔ RDV confirmé — le client a reçu son SMS/WhatsApp de confirmation</div>
+<div class="bubble grey" style="margin-top:10px">⏰ <b>Rappel auto programmé (J-1)</b>
+Envoyé au client le ${fmtDay(veille)} à 18h00 :
+« Bonjour ${nm.split(" ")[0]}, rappel de votre RDV demain à ${st.slot} chez Coiffure Homme - Barbier. Répondez 1 pour confirmer, 2 pour décaler. »
+<time>anti-lapin activé</time></div>
+<div class="bubble grey">⭐ Après la séance : demande d’avis Google envoyée automatiquement.<time>option</time></div>`;
+  };
+  if(innerWidth<900)setTimeout(()=>document.querySelector(".mgr").scrollIntoView({behavior:"smooth"}),1400);
+}
+show();
+
+/* Assistant */
+const QA=[
+ ["💈 Tarifs & durées",()=>SVC.map(s=>`${s.i} ${s.n} : ${s.p} € · ${s.d} min`).join("<br>")+"<br><small>(tarifs indicatifs de démo)</small>"],
+ ["📍 Horaires & adresse",()=>`Avenue des Minimes, 31200 Toulouse.<br><a href="https://www.google.com/maps/search/?api=1&query=Avenue+des+Minimes+31200+Toulouse" target="_blank" rel="noopener" style="color:var(--gold2)">Itinéraire Google Maps →</a><br>Les créneaux disponibles sont visibles en direct dans le module de réservation.`],
+ ["📅 Prendre RDV",()=>{setTimeout(()=>{toggleBot();location.hash="#rdv";},900);return "Je vous emmène au module de réservation : prestation → date → créneau, c’est fait en 30 secondes ✂️";}],
+ ["📞 Contacter le gérant",()=>`<a href="https://wa.me/33627663439?text=Bonjour%2C%20j%27ai%20une%20question" target="_blank" rel="noopener" style="color:var(--ok)">💬 WhatsApp : +33 6 27 66 34 39</a><br><a href="tel:+33627663439" style="color:var(--gold2)">📞 Appeler directement</a>`]
+];
+$("#qs").innerHTML=QA.map((q,k)=>`<button data-k="${k}">${q[0]}</button>`).join("");
+document.querySelectorAll("#qs button").forEach(b=>b.onclick=()=>{
+  const q=QA[b.dataset.k],m=$("#msgs");
+  m.insertAdjacentHTML("beforeend",`<div class="m u">${q[0]}</div>`);
+  setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m">${q[1]()}</div>`);m.scrollTop=m.scrollHeight;},350);
+  m.scrollTop=m.scrollHeight;
+});
+function toggleBot(){$("#bot").classList.toggle("hide");}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffure-homme-barbier-0609';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
