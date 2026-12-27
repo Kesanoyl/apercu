@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jennifer D'Andréa – Ostéopathe D.O à Marseille 6e | Prise de RDV en ligne</title>
+<meta name="description" content="Cabinet d'ostéopathie de Jennifer D'Andréa, 110 rue Sylvabelle, Marseille 6e. Réservez votre séance 24h/24.">
+<style>
+:root{--cream:#f1ebd9;--sand:#e1d8bf;--gold:#e0d0a3;--deep:#7a6435;--ink:#2f2a20;--muted:#6e6553;--green:#00a86b;--white:#fffdf8;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--white);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--ink);color:var(--cream);font-size:.82rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo .lk{display:inline-block;margin:4px 6px 0;color:var(--gold);font-weight:600;text-decoration:underline;background:none;border:0}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--cream);font-size:1.3rem;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.brand strong{font-family:Georgia,serif;font-size:1.02rem;display:block}
+.brand small{color:var(--muted);font-size:.74rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--deep);border:1.5px solid var(--deep)}
+.btn.wa{background:#25d366}
+.btn.sm{padding:9px 14px;font-size:.88rem}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--cream),var(--white) 70%);padding:42px 0 36px}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.tag{display:inline-block;background:var(--sand);color:var(--deep);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.03em}
+.hero h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:12px 0}
+.hero p{color:var(--muted);max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{font-size:.8rem;background:#fff;border:1px solid var(--sand);border-radius:999px;padding:5px 11px}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--sand);box-shadow:0 20px 40px -20px rgba(80,60,20,.35)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+section{padding:48px 0}
+.sec-t{text-align:center;margin-bottom:26px}
+.sec-t h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+.sec-t p{color:var(--muted);margin-top:6px}
+/* soins */
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:20px}
+.card .ic{font-size:1.6rem}
+.card h3{font-size:1.1rem;margin:8px 0 4px}
+.card p{color:var(--muted);font-size:.92rem}
+/* booking */
+#rdv{background:var(--cream)}
+.book{background:#fff;border-radius:22px;box-shadow:0 18px 40px -22px rgba(80,60,20,.4);overflow:hidden;max-width:760px;margin:0 auto}
+.steps{display:flex;background:var(--sand)}
+.steps div{flex:1;text-align:center;font-size:.74rem;padding:10px 4px;color:var(--muted);font-weight:600}
+.steps div.on{background:var(--deep);color:#fff}
+.steps div.done{color:var(--deep)}
+.pane{padding:20px;display:none}
+.pane.on{display:block;animation:fd .3s}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.pane h3{font-size:1.2rem;margin-bottom:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--white);border:1.5px solid var(--sand);border-radius:12px;padding:13px 14px;margin-bottom:9px}
+.opt:hover,.opt.sel{border-color:var(--deep);background:var(--cream)}
+.opt b{display:block}
+.opt small{color:var(--muted)}
+.opt .pr{font-weight:700;color:var(--deep);white-space:nowrap}
+.note{font-size:.75rem;color:var(--muted);margin-top:4px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;border:1.5px solid var(--sand);background:var(--white);border-radius:12px;padding:8px 4px;text-align:center}
+.day small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.day b{font-size:1.2rem}
+.day.sel{background:var(--deep);border-color:var(--deep);color:#fff}.day.sel small{color:var(--cream)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{border:1.5px solid var(--sand);background:var(--white);border-radius:10px;padding:10px 0;font-weight:600}
+.slot.sel{background:var(--deep);color:#fff;border-color:var(--deep)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--sand);border-radius:10px;font:inherit;background:var(--white)}
+input:focus,textarea:focus{outline:none;border-color:var(--deep)}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:6px}
+.err{color:#b3261e;font-size:.82rem;margin-top:6px;min-height:1em}
+.ok-box{text-align:center;padding:10px 0}
+.ok-box .big{font-size:2.6rem}
+/* manager preview */
+#mgr{display:none;max-width:760px;margin:22px auto 0;background:#1f1c16;color:#f3eee0;border-radius:22px;padding:18px;animation:fd .4s}
+#mgr.on{display:block}
+#mgr h4{font-family:Georgia,serif;font-size:1.1rem;color:var(--gold);margin-bottom:4px}
+#mgr .sub{font-size:.8rem;opacity:.75;margin-bottom:14px}
+.notif{background:#0b141a;border-radius:14px;padding:12px;margin-bottom:12px}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#8fa3ad;margin-bottom:8px}
+.notif .hd i{width:22px;height:22px;border-radius:6px;background:#25d366;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:.8rem}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:.88rem;white-space:pre-line}
+.bub.gray{background:#202c33}
+.mgr-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.conf{background:var(--green)}
+.btn.conf.done{background:#2e7d32;pointer-events:none}
+.kpi{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kpi span{font-size:.75rem;background:#2c281f;padding:5px 10px;border-radius:999px}
+/* roi */
+.roi .card{background:var(--cream);border:0}
+.roi .num{font-family:Georgia,serif;font-size:1.8rem;color:var(--deep);font-weight:700}
+/* contact */
+.contact{background:var(--ink);color:var(--cream)}
+.contact .grid3 .card{background:#3a3428;border-color:#4a4334;color:var(--cream)}
+.contact .card p{color:#d8ceb4}
+.contact a{color:var(--gold)}
+footer{background:#221e17;color:#a89f88;font-size:.78rem;text-align:center;padding:18px 14px 90px}
+/* chat */
+#chatBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:700;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+#chat{position:fixed;right:14px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.4);display:none;overflow:hidden}
+#chat.on{display:block;animation:fd .25s}
+#chat .ch{background:var(--deep);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .ch button{background:none;border:0;color:#fff;font-size:1.2rem}
+#chatLog{max-height:270px;overflow-y:auto;padding:12px;font-size:.88rem;background:var(--white)}
+.m{padding:9px 12px;border-radius:12px;margin-bottom:8px;max-width:88%}
+.m.bot{background:var(--cream)}
+.m.me{background:var(--deep);color:#fff;margin-left:auto}
+.qs{padding:10px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--sand)}
+.qs button{border:1px solid var(--deep);color:var(--deep);background:#fff;border-radius:999px;padding:6px 10px;font-size:.78rem}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ Aperçu personnalisé conçu pour <b>Jennifer D'Andréa Ostéopathe D.O</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <br><button class="lk" onclick="go('rdv')">Tester la prise de RDV ↓</button>
+  <a class="lk" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20site%20ost%C3%A9opathe">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <img src="https://osteomarseille.fr/wp-content/uploads/2025/08/cropped-CarteVisite_Jenny_Recto_logo_ok-e1755527458831.jpg" alt="Logo Jennifer D'Andréa" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+      <span><strong>Jennifer D'Andréa</strong><small>Ostéopathe D.O · Marseille 6e</small></span>
+    </a>
+    <button class="btn sm" onclick="go('rdv')">Prendre RDV</button>
+  </div>
+</header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Logo JD"><circle cx="24" cy="24" r="24" fill="#f1ebd9"/><path d="M24 9c-3 5-3 9 0 13s3 8 0 13" stroke="#7a6435" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="24" cy="9" r="2.4" fill="#7a6435"/><text x="24" y="44" text-anchor="middle" font-family="Georgia" font-size="8" fill="#7a6435">JD</text></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">OSTÉOPATHE D.O · MARSEILLE 6e</span>
+      <h1>Une ostéopathie douce, globale et à l’écoute</h1>
+      <p>Diplômée après six années à l’Institut Toulousain d’Ostéopathie, Jennifer D'Andréa vous accueille rue Sylvabelle dans un espace professionnel et apaisant, où le corps et l’esprit sont considérés comme une unité.</p>
+      <div class="ctas">
+        <button class="btn" onclick="go('rdv')">📅 Réserver ma séance</button>
+        <a class="btn wa" href="https://wa.me/33699071972?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20au%20cabinet." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="pills"><span>🕘 Réservation 24h/24</span><span>🤰 Femme enceinte</span><span>👶 Nourrissons</span><span>📍 110 rue Sylvabelle</span></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=75" alt="Séance d'ostéopathie au cabinet" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23e1d8bf%22 width=%22400%22 height=%22300%22/%3E%3Cpath d=%22M200 70c-25 40-25 70 0 100s25 60 0 90%22 stroke=%22%237a6435%22 stroke-width=%228%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E'">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-t"><h2>Des soins pour chaque étape de la vie</h2><p>Techniques douces, adaptées et choisies selon chaque profil.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ic">🧍</div><h3>Adultes</h3><p>Douleurs de dos, cervicales, tensions, stress : une approche physique et émotionnelle.</p></div>
+      <div class="card"><div class="ic">🤰</div><h3>Femme enceinte</h3><p>Maux de la grossesse et préparation à la naissance.</p></div>
+      <div class="card"><div class="ic">👶</div><h3>Nourrissons & enfants</h3><p>Accompagnement en douceur dès les premiers jours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <div class="sec-t"><h2>Réservez votre séance en 1 minute</h2><p>Disponible 24h/24, même le soir et le week-end — sans appeler le cabinet.</p></div>
+    <div class="book">
+      <div class="steps" id="steps"><div class="on">1. Séance</div><div>2. Date</div><div>3. Heure</div><div>4. Infos</div></div>
+
+      <div class="pane on" id="p1">
+        <h3>Quel type de consultation ?</h3>
+        <div id="svc"></div>
+        <p class="note">Durées et tarifs indicatifs pour la démo — ajustés à vos tarifs réels lors de la mise en ligne.</p>
+      </div>
+
+      <div class="pane" id="p2">
+        <h3>Choisissez un jour</h3>
+        <div class="days" id="days"></div>
+        <div class="row"><button class="btn ghost sm" onclick="show(1)">← Retour</button></div>
+      </div>
+
+      <div class="pane" id="p3">
+        <h3>Créneaux disponibles <span id="dayLbl" style="color:var(--deep)"></span></h3>
+        <div class="slots" id="slots"></div>
+        <div class="row"><button class="btn ghost sm" onclick="show(2)">← Retour</button></div>
+      </div>
+
+      <div class="pane" id="p4">
+        <h3>Vos coordonnées</h3>
+        <div class="recap" id="recap"></div>
+        <label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name" placeholder="Ex : Marie Martin">
+        <label for="ft">Téléphone mobile *</label><input id="ft" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <label for="fm">Motif (facultatif)</label><textarea id="fm" rows="2" placeholder="Ex : douleur lombaire depuis 2 semaines"></textarea>
+        <div class="err" id="err"></div>
+        <div class="row"><button class="btn ghost sm" onclick="show(3)">← Retour</button><button class="btn" onclick="submitRdv()">Confirmer le RDV ✓</button></div>
+      </div>
+
+      <div class="pane" id="p5">
+        <div class="ok-box">
+          <div class="big">✅</div>
+          <h3>Demande envoyée !</h3>
+          <p id="okTxt" style="color:var(--muted);margin:6px 0 14px"></p>
+          <p class="note">Vous recevrez un SMS/WhatsApp de confirmation, puis un rappel la veille.</p>
+          <button class="btn ghost sm" style="margin-top:14px" onclick="resetRdv()">Faire un autre test</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mgr">
+      <h4>👩‍⚕️ Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+      <p class="sub">Sur votre WhatsApp (+33 6 99 07 19 72) — sans aucun appel manqué ni prise de note.</p>
+      <div class="notif">
+        <div class="hd"><i>✓</i> WhatsApp · Nouveau RDV · à l’instant</div>
+        <div class="bub" id="mgrMsg"></div>
+      </div>
+      <div class="notif">
+        <div class="hd"><i>⏰</i> Rappel auto anti-lapin · programmé J-1 à 18h00</div>
+        <div class="bub gray" id="mgrRem"></div>
+      </div>
+      <div class="mgr-act">
+        <button class="btn conf" id="confBtn" onclick="confirmMgr()">Confirmer en 1 clic</button>
+        <a class="btn ghost sm" style="color:var(--gold);border-color:var(--gold)" id="mgrWa" target="_blank" rel="noopener">Répondre au patient</a>
+      </div>
+      <div class="kpi"><span>📋 Fiche patient complète</span><span>📆 Ajout agenda auto</span><span>⭐ Demande d’avis Google après séance</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Jennifer D'Andréa</h2></div>
+    <div class="grid3">
+      <div class="card"><div class="num">≈ 3 h</div><h3>gagnées chaque semaine</h3><p>Plus besoin de décrocher en pleine séance : les patients réservent seuls, vous recevez la fiche prête.</p></div>
+      <div class="card"><div class="num">24/7</div><h3>patients captés le soir & week-end</h3><p>Ceux qui cherchent un ostéo à 22h réservent chez vous au lieu d’aller ailleurs. Rappels J-1 = moins de lapins.</p></div>
+      <div class="card"><div class="num">0 €</div><h3>d’abonnement ni de commission</h3><p>Un outil à vous, sur votre propre site, sans frais mensuels de plateforme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="sec-t"><h2>Le cabinet</h2><p style="color:#d8ceb4">Jennifer D'Andréa — Ostéopathe D.O</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ic">📍</div><h3>Adresse</h3><p>110 Rue Sylvabelle<br>(Professeur Robert de Vernejoul)<br>13006 Marseille</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=110+Rue+Sylvabelle+13006+Marseille" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+      <div class="card"><div class="ic">📞</div><h3>Téléphone</h3><p><a href="tel:+33699071972">06 99 07 19 72</a></p><p style="margin-top:8px"><a href="https://wa.me/33699071972?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">Écrire sur WhatsApp →</a></p></div>
+      <div class="card"><div class="ic">📅</div><h3>Rendez-vous</h3><p>Réservation en ligne 24h/24, confirmation immédiate et rappel la veille.</p><p style="margin-top:10px"><button class="btn sm" onclick="go('rdv')">Réserver</button></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Jennifer D'Andréa — Ostéopathe D.O · Marseille 6e · Maquette de démonstration personnalisée</footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="ch"><b>Assistant du cabinet</b><button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="chatLog"><div class="m bot">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">Tarifs & durées</button>
+    <button onclick="ask(1)">Adresse & horaires</button>
+    <button onclick="ask(2)">Prendre RDV</button>
+    <button onclick="ask(3)">Contacter Jennifer</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Consultation adulte",d:"Bilan + traitement global",m:45,p:60,i:"🧍"},
+ {n:"Femme enceinte",d:"Maux de grossesse, préparation à la naissance",m:45,p:60,i:"🤰"},
+ {n:"Nourrisson / enfant",d:"Accompagnement tout en douceur",m:30,p:50,i:"👶"},
+ {n:"Sportif / suivi",d:"Récupération, prévention des blessures",m:45,p:60,i:"🏃"}
+];
+const S={svc:null,date:null,slot:null};
+const $=id=>document.getElementById(id);
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function show(n){
+  document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i===n-1));
+  document.querySelectorAll('#steps div').forEach((s,i)=>{s.className=i===n-1?'on':(i<n-1?'done':'')});
+}
+$('svc').innerHTML=SVC.map((s,i)=>`<button class="opt" onclick="pickSvc(${i})"><span><b>${s.i} ${s.n}</b><small>${s.d} · ${s.m} min</small></span><span class="pr">${s.p} €</span></button>`).join('');
+function pickSvc(i){S.svc=SVC[i];buildDays();show(2)}
+const JRS=['dim','lun','mar','mer','jeu','ven','sam'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function buildDays(){
+  const t=new Date();let h='';
+  for(let k=0;k<14;k++){const d=new Date(t);d.setDate(t.getDate()+k);
+    const off=d.getDay()===0;
+    h+=`<button class="day" ${off?'disabled':''} onclick="pickDay(${d.getTime()},this)"><small>${JRS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small></button>`}
+  $('days').innerHTML=h;
+}
+function fmtDate(d){return `${['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`}
+function pickDay(ts,el){
+  S.date=new Date(ts);document.querySelectorAll('.day').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');
+  const sat=S.date.getDay()===6;const base=sat?['09:00','09:45','10:30','11:15','12:00']:['09:00','09:45','10:30','11:15','14:00','14:45','15:30','16:15','17:00','17:45','18:30'];
+  const now=new Date(),today=S.date.toDateString()===now.toDateString();
+  $('slots').innerHTML=base.map((s,i)=>{const [hh,mm]=s.split(':');const past=today&&(+hh*60+ +mm)<=now.getHours()*60+now.getMinutes();const busy=past||((S.date.getDate()+i)%4===0);
+    return `<button class="slot" ${busy?'disabled':''} onclick="pickSlot('${s}')">${s}</button>`}).join('');
+  $('dayLbl').textContent='· '+fmtDate(S.date);
+  setTimeout(()=>show(3),180);
+}
+function pickSlot(s){S.slot=s;
+  $('recap').innerHTML=`<b>${S.svc.i} ${S.svc.n}</b> · ${S.svc.m} min · ${S.svc.p} €<br>📅 ${fmtDate(S.date)} à <b>${s}</b><br>📍 110 rue Sylvabelle, Marseille 6e`;
+  show(4);setTimeout(()=>$('fn').focus(),250)}
+function submitRdv(){
+  const n=$('fn').value.trim(),t=$('ft').value.trim(),m=$('fm').value.trim();
+  if(n.length<2){$('err').textContent='Merci d’indiquer votre nom.';return}
+  if(t.replace(/\D/g,'').length<10){$('err').textContent='Merci d’indiquer un numéro valide (10 chiffres).';return}
+  $('err').textContent='';
+  const d=fmtDate(S.date);
+  $('okTxt').innerHTML=`${n}, votre <b>${S.svc.n.toLowerCase()}</b> est réservée le <b>${d} à ${S.slot}</b>.`;
+  show(5);
+  $('mgrMsg').textContent=`🆕 Nouveau RDV réservé en ligne\n👤 ${n}\n📞 ${t}\n🩺 ${S.svc.n} (${S.svc.m} min · ${S.svc.p} €)\n📅 ${d} à ${S.slot}\n📝 Motif : ${m||'non précisé'}\n🕘 Réservé le ${new Date().toLocaleString('fr-FR',{weekday:'long',hour:'2-digit',minute:'2-digit'})}`;
+  $('mgrRem').textContent=`À ${n} : « Bonjour, petit rappel de votre séance d’ostéopathie demain à ${S.slot} chez Jennifer D'Andréa, 110 rue Sylvabelle. Répondez OUI pour confirmer ou ANNULER pour libérer le créneau. »`;
+  const tel=t.replace(/\D/g,'').replace(/^0/,'33');
+  $('mgrWa').href=`https://wa.me/${tel}?text=${encodeURIComponent(`Bonjour ${n}, votre RDV du ${d} à ${S.slot} est bien confirmé. À bientôt ! Jennifer D'Andréa, Ostéopathe D.O`)}`;
+  const b=$('confBtn');b.classList.remove('done');b.textContent='Confirmer en 1 clic';
+  $('mgr').classList.add('on');setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),400);
+}
+function confirmMgr(){const b=$('confBtn');b.classList.add('done');b.textContent='✅ RDV confirmé — SMS envoyé au patient + ajouté à l’agenda'}
+function resetRdv(){S.svc=S.date=S.slot=null;['fn','ft','fm'].forEach(i=>$(i).value='');$('mgr').classList.remove('on');show(1);go('rdv')}
+/* chat */
+function toggleChat(){$('chat').classList.toggle('on')}
+const QA=[
+ ["Tarifs & durées",SVC.map(s=>`${s.i} ${s.n} : ${s.m} min · ${s.p} €`).join('<br>')+'<br><small>Pensez à votre mutuelle : de nombreuses complémentaires remboursent l’ostéopathie.</small>'],
+ ["Adresse & horaires","📍 110 rue Sylvabelle, 13006 Marseille.<br>Consultations du lundi au samedi sur rendez-vous. Les créneaux libres sont visibles en direct dans le module de réservation."],
+ ["Prendre RDV","Avec plaisir ! Je vous emmène au module de réservation 👇 (1 minute, 24h/24)."],
+ ["Contacter Jennifer",'📞 <a href="tel:+33699071972">06 99 07 19 72</a><br>💬 <a href="https://wa.me/33699071972" target="_blank" rel="noopener">Écrire sur WhatsApp</a>']
+];
+function ask(i){const l=$('chatLog');l.innerHTML+=`<div class="m me">${QA[i][0]}</div><div class="m bot">${QA[i][1]}</div>`;l.scrollTop=l.scrollHeight;
+  if(i===2)setTimeout(()=>{toggleChat();go('rdv')},900)}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/jennifer-d-andrea-oste-ce9d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
