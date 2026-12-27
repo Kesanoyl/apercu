@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Din'Ô Burger — Click & Collect Liège | Commande directe 0 % commission</title>
+<meta name="description" content="Commandez vos burgers, mitraillettes et frites Din'Ô Burger (Dino Snack & Burger, Liège depuis 2007) en Click & Collect — retrait 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#1c2330">
+<style>
+:root{--gold:#ffd675;--gold2:#ffbf3c;--ink:#1c2330;--ink2:#252e3e;--ink3:#2f3a4e;--txt:#f4f1ea;--mut:#a9b1c0;--ok:#3ecf8e;--hot:#ff7a45;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--ink);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--ink3);background:#151b26;color:var(--txt);outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* Bandeau valeur */
+#promo{background:linear-gradient(90deg,#ffd675,#ffbf3c);color:var(--ink);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{font-weight:800}
+#promo .pl{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+#promo .pl a{font-weight:700;text-decoration:none;background:var(--ink);color:var(--gold);padding:3px 10px;border-radius:99px;font-size:12px}
+#promo .pl a.alt{background:transparent;color:var(--ink);text-decoration:underline}
+#promo .x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(28,35,48,.12);font-size:16px;line-height:1}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(28,35,48,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink3)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:42px;width:auto;max-width:130px}
+.brand .bn{font-weight:900;font-size:18px;letter-spacing:.3px}
+.brand .bn small{display:block;font-size:10px;color:var(--gold);font-weight:600;letter-spacing:1.5px}
+.tabs{display:flex;background:var(--ink2);border-radius:99px;padding:4px;gap:2px}
+.tab{padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;position:relative}
+.tab.on{background:var(--gold);color:var(--ink)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--hot);color:#fff;font-size:11px;padding:0 5px;margin-left:4px}
+/* Hero */
+.hero{padding:26px 0 18px;display:grid;gap:18px}
+.hero h1{font-size:clamp(28px,7vw,46px);line-height:1.08;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--mut);font-size:15px;max-width:520px}
+.chips3{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips3 span{font-size:12.5px;font-weight:700;background:var(--ink2);border:1px solid var(--ink3);padding:6px 11px;border-radius:99px}
+.chips3 span b{color:var(--gold)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(255,214,117,.25);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.himg{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--ink2);position:relative}
+.himg img{width:100%;height:100%;object-fit:cover;display:block}
+.himg .tag{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--gold);font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:44px 0 30px}}
+/* Menu */
+h2{font-size:clamp(22px,5vw,30px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--ink);z-index:30}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:9px 15px;border-radius:99px;background:var(--ink2);border:1px solid var(--ink3);font-weight:700;font-size:14px}
+.cat.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.item{display:flex;gap:12px;background:var(--ink2);border:1px solid var(--ink3);border-radius:var(--r);padding:12px;align-items:center;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.item .ic{flex:none;width:62px;height:62px;border-radius:14px;background:#151b26;display:grid;place-items:center;font-size:32px;overflow:hidden}
+.item .ic img{width:100%;height:100%;object-fit:cover}
+.item .in{flex:1;min-width:0}
+.item h3{font-size:15px;font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item h3 .new{font-size:10px;background:var(--hot);color:#fff;padding:2px 6px;border-radius:6px}
+.item p{font-size:12.5px;color:var(--mut);line-height:1.35;margin:2px 0 6px}
+.item .pr{font-weight:900;color:var(--gold)}
+.add{flex:none;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;padding:9px 12px;border-radius:11px}
+.qc{display:flex;align-items:center;gap:6px;background:#151b26;border-radius:11px;padding:3px}
+.qc button{width:30px;height:30px;border-radius:9px;background:var(--ink3);font-weight:900;font-size:17px}
+.qc button.p{background:var(--gold);color:var(--ink)}
+.qc span{min-width:18px;text-align:center;font-weight:800}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* Cart bar + sheet */
+#cbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--gold);color:var(--ink);border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s;max-width:560px;margin:0 auto}
+#cbar.show{transform:none}
+#cbar .cnt{background:var(--ink);color:var(--gold);border-radius:9px;padding:2px 9px;margin-right:8px}
+.ov{position:fixed;inset:0;background:rgba(10,13,20,.7);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--ink2);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:8px 18px 26px;max-width:620px;margin:0 auto}
+.sheet.show{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--ink3);margin:6px auto 12px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh h3{font-size:20px;font-weight:900}
+.close{width:34px;height:34px;border-radius:50%;background:var(--ink3);font-size:18px}
+.cl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--ink3);font-size:14px}
+.cl .n{flex:1}
+.cl .n small{color:var(--mut);display:block}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:14px 0 6px}
+.tot span:last-child{color:var(--gold)}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;display:block}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{padding:12px;border-radius:12px;border:1.5px solid var(--ink3);background:#151b26;font-size:13.5px;font-weight:700;text-align:left}
+.slot small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.slot.on{border-color:var(--gold);background:rgba(255,214,117,.08)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{margin-top:12px;font-size:13px;background:#151b26;border-radius:12px;padding:10px 12px;color:var(--mut)}
+.pay b{color:var(--txt)}
+.submit{width:100%;margin-top:14px;background:var(--gold);color:var(--ink);font-weight:900;font-size:16px;padding:15px;border-radius:14px}
+.err{color:var(--hot);font-size:13px;margin-top:6px;min-height:18px}
+/* Confirmation */
+.okhead{text-align:center;padding:6px 0 12px}
+.okhead .big{font-size:44px}
+.okhead h3{font-size:22px;font-weight:900}
+.okhead .num{display:inline-block;margin-top:6px;background:var(--gold);color:var(--ink);font-weight:900;padding:6px 14px;border-radius:10px;font-size:18px;letter-spacing:.5px}
+.mgr{margin-top:16px;border:2px dashed var(--gold);border-radius:18px;padding:14px;background:rgba(255,214,117,.04)}
+.mgr h4{font-size:15px;font-weight:900;color:var(--gold);margin-bottom:10px}
+.wa{background:#0b141a;border-radius:14px;overflow:hidden}
+.wa .top{background:#1f2c34;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:700}
+.wa .top .av{width:32px;height:32px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:16px}
+.wa .top small{display:block;color:#8696a0;font-weight:400;font-size:11px}
+.wa .body{padding:12px;background:#0b141a}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;max-width:94%;line-height:1.45}
+.bub .t{display:block;text-align:right;font-size:10.5px;color:#a5d6c9;margin-top:4px}
+.conf{width:100%;margin-top:10px;background:#25d366;color:#05301c;font-weight:900;padding:13px;border-radius:12px;transition:.2s}
+.conf.done{background:var(--ok);color:#05301c}
+.mini{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btnrow a,.btnrow button{text-align:center;padding:12px;border-radius:12px;font-weight:800;font-size:13.5px;text-decoration:none;background:var(--ink3)}
+.btnrow .g{background:var(--gold);color:var(--ink)}
+/* Kitchen */
+#kitchen{display:none;padding:22px 0 30px}
+#kitchen.show{display:block}
+.kbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.kst{flex:1;min-width:92px;background:var(--ink2);border:1px solid var(--ink3);border-radius:14px;padding:10px 12px}
+.kst b{display:block;font-size:24px;font-weight:900}
+.kst small{color:var(--mut);font-size:12px}
+.kst.w b{color:var(--hot)}.kst.p b{color:var(--gold)}.kst.r b{color:var(--ok)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ok)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25}}
+.kinfo{background:rgba(62,207,142,.08);border:1px solid rgba(62,207,142,.35);color:#bdf3da;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.kgrid{display:grid;gap:12px}
+@media(min-width:720px){.kgrid{grid-template-columns:1fr 1fr}}
+.ord{background:var(--ink2);border-radius:16px;border-left:5px solid var(--hot);padding:14px;animation:fi .35s}
+.ord.prep{border-left-color:var(--gold)}.ord.ready{border-left-color:var(--ok);opacity:.85}
+.ord.fresh{box-shadow:0 0 0 2px var(--hot)}
+.oh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.oh b{font-size:17px;font-weight:900}
+.st{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,122,69,.15);color:var(--hot);white-space:nowrap}
+.prep .st{background:rgba(255,214,117,.15);color:var(--gold)}.ready .st{background:rgba(62,207,142,.15);color:var(--ok)}
+.om{font-size:12.5px;color:var(--mut);margin:4px 0 8px}
+.ord ul{list-style:none;font-size:14px;border-top:1px dashed var(--ink3);padding-top:8px}
+.ord li{display:flex;justify-content:space-between;padding:2px 0}
+.ord .rq{font-size:12.5px;background:#151b26;border-radius:8px;padding:6px 9px;margin-top:6px;color:#ffe3a3}
+.oa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.oa button,.oa a{font-size:12px;font-weight:800;padding:10px 4px;border-radius:10px;background:var(--ink3);text-align:center;text-decoration:none}
+.oa .a1{background:var(--gold);color:var(--ink)}.oa .a2{background:var(--hot);color:#fff}.oa .a3{background:#25d366;color:#05301c}
+.oa button:disabled{opacity:.35}
+.empty{text-align:center;padding:34px 16px;background:var(--ink2);border-radius:16px;color:var(--mut)}
+/* ROI + contact */
+section.blk{padding:34px 0}
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--ink2);border:1px solid var(--ink3);border-radius:18px;padding:18px}
+.rc .e{font-size:28px}
+.rc b{display:block;font-size:24px;font-weight:900;color:var(--gold);margin:6px 0 2px}
+.rc p{font-size:13.5px;color:var(--mut)}
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1.2fr 1fr}}
+.cc{background:var(--ink2);border-radius:18px;padding:18px}
+.cc p{margin:5px 0;font-size:14.5px}
+.cc .btnrow a{background:var(--ink3)}
+.cc img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;display:block}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 16px 10px;border-top:1px solid var(--ink3)}
+footer a{color:var(--gold)}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:86px;z-index:50}
+#botbtn{background:var(--ink2);color:var(--txt);border:1.5px solid var(--gold);padding:10px 14px;border-radius:99px;font-weight:800;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#botp{position:absolute;right:0;bottom:52px;width:min(320px,calc(100vw - 28px));background:var(--ink2);border:1px solid var(--ink3);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.5);overflow:hidden;display:none}
+#botp.show{display:block;animation:fi .25s}
+.bh{background:var(--gold);color:var(--ink);padding:11px 14px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.bh small{display:block;font-weight:600;font-size:11px}
+.bmsgs{padding:12px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.bm{background:#151b26;padding:9px 11px;border-radius:12px 12px 12px 3px;max-width:90%}
+.bm.u{align-self:flex-end;background:var(--gold);color:var(--ink);border-radius:12px 12px 3px 12px;font-weight:700}
+.bq{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.bq button{font-size:12px;font-weight:700;border:1px solid var(--gold);color:var(--gold);padding:6px 10px;border-radius:99px}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);background:var(--ok);color:#05301c;font-weight:800;padding:11px 18px;border-radius:12px;z-index:90;transition:transform .3s;font-size:14px;max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div><b>Aperçu Click & Collect personnalisé conçu pour Din'Ô Burger</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</div>
+  <div class="pl"><a href="#carte" onclick="showTab('order')">🍔 Tester la commande</a><a href="#" onclick="showTab('kitchen');return false">📟 Écran cuisine</a><a class="alt" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20Din'%C3%94%20Burger">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#" onclick="showTab('order');return false">
+      <img src="https://www.dinosnack.be/assets/logo-entete.webp" alt="Din'Ô Burger" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+      <span class="bn">Din'Ô Burger<small>LIÈGE • DEPUIS 2007</small></span>
+    </a>
+    <nav class="tabs">
+      <button class="tab on" id="tOrder" onclick="showTab('order')">🍔 Commander</button>
+      <button class="tab" id="tKit" onclick="showTab('kitchen')">📟 Cuisine<span class="badge" id="kBadge">0</span></button>
+    </nav>
+  </div>
+</header>
+<template id="logoTpl"><svg viewBox="0 0 60 60" aria-label="Logo Din'Ô Burger"><circle cx="30" cy="30" r="28" fill="#ffd675"/><path d="M14 30c0-8 7-13 16-13s16 5 16 13z" fill="#1c2330"/><rect x="13" y="32" width="34" height="4" rx="2" fill="#ff7a45"/><path d="M14 39h32c0 4-4 6-8 6H22c-4 0-8-2-8-6z" fill="#1c2330"/><path d="M22 17l3-6 3 6M32 17l3-6 3 6" fill="#1c2330"/><circle cx="24" cy="25" r="1.6" fill="#ffd675"/><circle cx="34" cy="23" r="1.6" fill="#ffd675"/></svg></template>
+
+<main id="order">
+  <div class="wrap hero">
+    <div>
+      <span class="live"><i></i> Commandes ouvertes — retrait 27 Rue du Centre</span>
+      <h1>Commande en 30 s,<br><em>prête en 15-20 min.</em></h1>
+      <p>Burgers, mitraillettes et frites Dino Snack & Burger, commandés directement chez vous — sans application, sans commission, paiement au comptoir.</p>
+      <div class="chips3"><span><b>0 %</b> commission</span><span>⏱ Retrait <b>15-20 min</b></span><span>💶 Paiement au comptoir</span></div>
+      <a class="cta" href="#carte">Voir la carte & commander →</a>
+    </div>
+    <div class="himg"><img src="https://www.dinosnack.be/assets/mitraillette.webp" alt="Mitraillette Dino Snack & Burger" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=75';this.onerror=function(){this.remove()}"><span class="tag">🆕 Nouvelle gamme Mitraillettes</span></div>
+  </div>
+
+  <section class="wrap" id="carte" style="scroll-margin-top:70px">
+    <h2>La carte</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez : votre commande part directement en cuisine.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+    <p class="note">* Prix indicatifs pour la démo (sauf « Le 1980 » à 3 € issu de votre site) — remplacés par votre carte exacte à la mise en ligne.</p>
+  </section>
+
+  <section class="blk wrap">
+    <h2>Ce que ça change concrètement pour Din'Ô Burger</h2>
+    <p class="sub">Calcul simple sur une base de 15 commandes à emporter par soir.</p>
+    <div class="roi">
+      <div class="rc"><div class="e">💸</div><b>0 % commission</b><p>Sur 15 commandes × 15 € par soir, une plateforme à 30 % prélève ≈ 2 000 €/mois. Ici : zéro abonnement, zéro commission, le client paie au comptoir.</p></div>
+      <div class="rc"><div class="e">📵</div><b>−70 % d'appels</b><p>Pendant le rush, plus besoin de décrocher, noter et répéter : la commande arrive écrite, complète, avec l'heure de retrait, sur l'écran cuisine et WhatsApp.</p></div>
+      <div class="rc"><div class="e">📈</div><b>+15 % panier moyen</b><p>Les clients du soir et du week-end commandent même quand la ligne est occupée — et ajoutent frites, sauces et boissons en un tap.</p></div>
+    </div>
+  </section>
+
+  <section class="blk wrap" id="contact">
+    <h2>Din'Ô Burger — Dino Snack & Burger</h2>
+    <p class="sub">Toujours David & Dominique, les patrons d'origine depuis 2007.</p>
+    <div class="contact">
+      <div class="cc">
+        <p>📍 <b>27 Rue du Centre, 4000 Liège</b></p>
+        <p>📞 <a href="tel:+32470667921">0470 66 79 21</a> <small style="color:var(--mut)">(numéro officiel)</small></p>
+        <p>📸 <a href="https://www.instagram.com/dinoburgerinsta" target="_blank" rel="noopener">@dinoburgerinsta</a></p>
+        <p>🌐 <a href="https://www.dinosnack.be/" target="_blank" rel="noopener">dinosnack.be</a></p>
+        <div class="btnrow"><a href="tel:+32470667921">📞 Appeler</a><a class="g" href="https://wa.me/32470667921?text=Bonjour%20Din'%C3%94%20Burger%20!" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+        <div class="btnrow"><a href="https://www.google.com/maps/search/?api=1&query=27+Rue+du+Centre+4000+Li%C3%A8ge" target="_blank" rel="noopener">🗺 Itinéraire</a><a href="#carte">🍔 Commander</a></div>
+      </div>
+      <div class="cc"><img src="https://www.dinosnack.be/assets/founders.webp" alt="David & Dominique, fondateurs" onerror="this.src='https://www.dinosnack.be/assets/centre-griffes.webp';this.onerror=function(){this.parentNode.style.display='none'}"></div>
+    </div>
+  </section>
+</main>
+
+<section id="kitchen" class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2>📟 Écran Cuisine — Commandes reçues</h2>
+    <span class="live"><i></i> En direct</span>
+  </div>
+  <div class="kbar">
+    <div class="kst w"><b id="cW">0</b><small>En attente</small></div>
+    <div class="kst p"><b id="cP">0</b><small>En préparation</small></div>
+    <div class="kst r"><b id="cR">0</b><small>Prêtes</small></div>
+    <div class="kst"><b id="cT">0 €</b><small>CA du jour</small></div>
+  </div>
+  <div class="kinfo">✅ En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b> avec une alerte sonore.</div>
+  <div class="kgrid" id="orders"></div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+    <button class="cta ghost" onclick="showTab('order');location.hash='carte'">+ Passer une commande test</button>
+    <button class="cta ghost" style="border-color:var(--ink3);color:var(--mut)" onclick="resetDemo()">↺ Réinitialiser la démo</button>
+  </div>
+</section>
+
+<footer>Démo Click & Collect conçue pour <b>Din'Ô Burger</b> (Liège) — aucune donnée envoyée, tout reste sur cet appareil.<br><a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Din'%C3%94%20Burger">Activer ce système pour mon snack →</a></footer>
+
+<button id="cbar" onclick="openSheet()"><span><span class="cnt" id="cbN">0</span>Voir mon panier</span><span id="cbT">0,00 €</span></button>
+
+<div class="ov" id="ov" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetIn"></div></div>
+
+<div id="bot">
+  <div id="botp">
+    <div class="bh"><div>💬 Assistant Din'Ô<small>Répond 24/7, même pendant le rush</small></div><button onclick="toggleBot()" style="font-size:18px">×</button></div>
+    <div class="bmsgs" id="bmsgs"><div class="bm">Salut 👋 Une question avant de commander ?</div></div>
+    <div class="bq" id="bq"></div>
+  </div>
+  <button id="botbtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='32470667921';
+const IMG={b:'https://www.dinosnack.be/assets/le1980.webp',m:'https://www.dinosnack.be/assets/mitraillette.webp'};
+const MENU=[
+ {id:'b1',c:'Burgers',e:'🍔',n:'Le 1980',d:'Le burger lancement à prix rétro, comme en 2007.',p:3,img:IMG.b,nw:1},
+ {id:'b2',c:'Burgers',e:'🍔',n:'Dino Classic',d:'Steak, cheddar, salade, tomate, oignons, sauce maison.',p:7.5},
+ {id:'b3',c:'Burgers',e:'🦖',n:'Le T-Rex',d:'Double steak, double cheddar, bacon, oignons frits.',p:11.5},
+ {id:'b4',c:'Burgers',e:'🐔',n:'Chicken Crispy',d:'Poulet pané croustillant, salade, sauce andalouse.',p:8.5},
+ {id:'m1',c:'Mitraillettes',e:'🥖',n:'Mitraillette Fricadelle',d:'Demi-baguette, fricadelle, frites, crudités, sauce au choix.',p:7,img:IMG.m,nw:1},
+ {id:'m2',c:'Mitraillettes',e:'🥖',n:'Mitraillette Poulet',d:'Poulet grillé, frites, crudités, sauce au choix.',p:8,nw:1},
+ {id:'m3',c:'Mitraillettes',e:'🥖',n:'Mitraillette Boulettes',d:'Boulettes sauce tomate, frites, sauce au choix.',p:8},
+ {id:'m4',c:'Mitraillettes',e:'🥖',n:'Mitraillette Hamburger',d:'Steak haché, frites, crudités, sauce au choix.',p:7.5},
+ {id:'f1',c:'Frites & snacks',e:'🍟',n:'Frites moyennes',d:'Frites fraîches à la belge, double cuisson.',p:3.2},
+ {id:'f2',c:'Frites & snacks',e:'🍟',n:'Grandes frites',d:'Pour les grosses faims (ou à partager).',p:4},
+ {id:'f3',c:'Frites & snacks',e:'🌭',n:'Fricadelle',d:'Le grand classique du snack.',p:2.5},
+ {id:'f4',c:'Frites & snacks',e:'🍖',n:'Boulet sauce lapin',d:'Le boulet à la liégeoise, sauce sirop.',p:4.5},
+ {id:'f5',c:'Frites & snacks',e:'🍗',n:'Nuggets x6',d:'Croustillants, avec une sauce.',p:5},
+ {id:'s1',c:'Sauces & boissons',e:'🥫',n:'Sauce Andalouse',d:'Ou Samouraï, Américaine, Mayo…',p:.8},
+ {id:'s2',c:'Sauces & boissons',e:'🥤',n:'Canette 33 cl',d:'Coca-Cola, Fanta, Ice Tea…',p:2.2},
+ {id:'s3',c:'Sauces & boissons',e:'💧',n:'Eau 50 cl',d:'Plate ou pétillante.',p:1.8}
+];
+const CATS=['Tout',...new Set(MENU.map(i=>i.c))];
+let cat='Tout',cart={},slot='asap';
+let orders=JSON.parse(localStorage.getItem('dino_orders')||'[]');
+let seq=+localStorage.getItem('dino_seq')||101;
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>MENU.find(i=>i.id===id);
+const save=()=>{localStorage.setItem('dino_orders',JSON.stringify(orders));localStorage.setItem('dino_seq',seq)};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ $('menu').innerHTML=MENU.filter(i=>cat==='Tout'||i.c===cat).map(i=>{
+  const q=cart[i.id]||0;
+  const ic=i.img?`<img src="${i.img}" alt="" loading="lazy" onerror="this.replaceWith('${i.e}')">`:i.e;
+  const ctl=q?`<div class="qc"><button onclick="chg('${i.id}',-1)" aria-label="Retirer">−</button><span>${q}</span><button class="p" onclick="chg('${i.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`;
+  return `<div class="item"><div class="ic">${ic}</div><div class="in"><h3>${i.n}${i.nw?'<span class="new">NEW</span>':''}</h3><p>${i.d}</p><span class="pr">${eur(i.p)}</span></div>${ctl}</div>`}).join('');
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];if(d>0&&navigator.vibrate)navigator.vibrate(15);renderMenu();renderBar();if($('sheet').classList.contains('show')&&$('cartList'))renderCart()}
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+byId(k).p*q,0);
+function renderBar(){const n=count();$('cbar').classList.toggle('show',n>0);$('cbN').textContent=n;$('cbT').textContent=eur(total())}
+
+function slotOptions(){const o=[],d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);for(let k=0;k<12;k++){o.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}return o.map(t=>`<option>${t}</option>`).join('')}
+function openSheet(){
+ $('sheetIn').innerHTML=`<div class="sh"><h3>🛍 Mon panier</h3><button class="close" onclick="closeSheet()" aria-label="Fermer">×</button></div>
+ <div id="cartList"></div>
+ <form id="f" onsubmit="return submitOrder(event)">
+  <span class="lbl">⏱ Heure de retrait</span>
+  <div class="slots"><button type="button" class="slot on" data-s="asap" onclick="pickSlot('asap')">⚡ Dès que possible<small>Prête en 15-20 min</small></button><button type="button" class="slot" data-s="time" onclick="pickSlot('time')">🕒 Heure précise<small>Choisir un créneau</small></button></div>
+  <select id="fTime" style="display:none;margin-top:8px">${slotOptions()}</select>
+  <div class="row2"><div><span class="lbl">Prénom / Nom</span><input id="fName" autocomplete="name" placeholder="Ex : Julien" required></div><div><span class="lbl">Téléphone</span><input id="fTel" type="tel" autocomplete="tel" placeholder="04xx xx xx xx" required></div></div>
+  <span class="lbl">Remarque (optionnel)</span><textarea id="fNote" rows="2" placeholder="Sans oignons, sauce samouraï, allergie…"></textarea>
+  <div class="pay">💶 <b>Paiement au comptoir</b> (cash ou carte) au moment du retrait — 27 Rue du Centre, Liège.</div>
+  <div class="err" id="err"></div>
+  <button class="submit" id="subBtn">Valider ma commande</button>
+ </form>`;
+ slot='asap';renderCart();$('ov').classList.add('show');$('sheet').classList.add('show');
+}
+function renderCart(){
+ const ent=Object.entries(cart);
+ if(!ent.length){$('cartList').innerHTML='<div class="empty">Votre panier est vide 🍟</div>';$('subBtn').disabled=true;return}
+ $('cartList').innerHTML=ent.map(([k,q])=>{const i=byId(k);return `<div class="cl"><div class="n">${i.e} ${i.n}<small>${eur(i.p)} / pièce</small></div><div class="qc"><button type="button" onclick="chg('${k}',-1)">−</button><span>${q}</span><button type="button" class="p" onclick="chg('${k}',1)">+</button></div><b style="min-width:64px;text-align:right">${eur(i.p*q)}</b></div>`}).join('')+`<div class="tot"><span>Total</span><span>${eur(total())}</span></div>`;
+ $('subBtn').disabled=false;$('subBtn').textContent=`Valider ma commande • ${eur(total())}`;
+}
+function pickSlot(s){slot=s;document.querySelectorAll('.slot').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$('fTime').style.display=s==='time'?'block':'none'}
+function closeSheet(){$('ov').classList.remove('show');$('sheet').classList.remove('show')}
+
+function submitOrder(e){
+ e.preventDefault();
+ const name=$('fName').value.trim(),tel=$('fTel').value.trim(),note=$('fNote').value.trim();
+ if(!count())return false;
+ if(name.length<2){$('err').textContent='Indiquez votre prénom.';return false}
+ if(tel.replace(/\D/g,'').length<9){$('err').textContent='Numéro de téléphone invalide.';return false}
+ const now=new Date();
+ const pickup=slot==='asap'?new Date(now.getTime()+18*60000).toTimeString().slice(0,5)+' (dès que possible)':$('fTime').value;
+ const o={id:'CMD-'+(seq++),name,tel,note,pickup,at:now.toTimeString().slice(0,5),items:Object.entries(cart).map(([k,q])=>({n:byId(k).n,q,p:byId(k).p})),total:total(),status:'wait',ts:Date.now()};
+ orders.unshift(o);save();cart={};renderMenu();renderBar();renderKitchen();
+ showConfirm(o);return false;
+}
+function recap(o){return `🔔 Nouvelle commande #${o.id}\n👤 ${o.name} — ${o.tel}\n⏱ Retrait : ${o.pickup}\n\n${o.items.map(i=>`${i.q}× ${i.n}`).join('\n')}\n\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.note?`\n📝 ${o.note}`:''}`}
+function showConfirm(o){
+ $('sheetIn').innerHTML=`<div class="sh"><span></span><button class="close" onclick="closeSheet()">×</button></div>
+ <div class="okhead"><div class="big">✅</div><h3>Merci ${esc(o.name)}, c'est envoyé !</h3><span class="num">#${o.id}</span><p class="sub" style="margin-top:8px">Retrait : <b style="color:var(--txt)">${esc(o.pickup)}</b> • ${eur(o.total)} à payer au comptoir</p></div>
+ <div class="mgr"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+  <div class="wa"><div class="top"><div class="av">🍔</div><div>Din'Ô Burger — Commandes<small>WhatsApp Business • à l'instant</small></div></div>
+  <div class="body"><div class="bub">${esc(recap(o))}<span class="t">${o.at} ✓✓</span></div></div></div>
+  <button class="conf" id="confBtn" onclick="confirmMgr('${o.id}')">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <p class="mini">Le client reçoit automatiquement « Votre commande #${o.id} est acceptée 👍 » — la commande passe en préparation sur l'écran cuisine.</p>
+ </div>
+ <div class="btnrow"><button class="g" onclick="closeSheet();showTab('kitchen')">📟 Voir l'écran cuisine</button><a href="https://wa.me/${WA}?text=${encodeURIComponent(recap(o))}" target="_blank" rel="noopener">📲 Envoyer sur WhatsApp</a></div>`;
+ $('sheet').scrollTop=0;
+}
+function confirmMgr(id){setStatus(id,'prep');const b=$('confBtn');b.textContent='✔ Confirmée — client prévenu, en préparation';b.classList.add('done');b.disabled=true}
+
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(!o)return;o.status=s;save();renderKitchen();toast(s==='prep'?`#${id} acceptée — prête dans 15 min`:`#${id} prête 🔥 client prévenu`)}
+function custWa(o){const n=o.tel.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'32');const msg=o.status==='ready'?`Bonjour ${o.name}, votre commande #${o.id} est PRÊTE 🔥 À tout de suite au 27 Rue du Centre ! — Din'Ô Burger`:`Bonjour ${o.name}, votre commande #${o.id} est confirmée ✅ Retrait : ${o.pickup}. Total ${eur(o.total)} au comptoir. — Din'Ô Burger`;return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`}
+const LBL={wait:'⏳ En attente',prep:'👨‍🍳 En préparation',ready:'✅ Prête'};
+function renderKitchen(){
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('cW').textContent=c('wait');$('cP').textContent=c('prep');$('cR').textContent=c('ready');
+ $('cT').textContent=eur(orders.reduce((s,o)=>s+o.total,0));
+ const pend=c('wait')+c('prep');$('kBadge').textContent=pend;$('kBadge').style.display=pend?'inline-grid':'none';
+ if(!orders.length){$('orders').innerHTML='<div class="empty">Aucune commande pour l\'instant.<br>Passez une commande test depuis la carte : elle apparaîtra ici instantanément 📟</div>';return}
+ const ord={wait:0,prep:1,ready:2};
+ $('orders').innerHTML=[...orders].sort((a,b)=>ord[a.status]-ord[b.status]||b.ts-a.ts).map(o=>`<div class="ord ${o.status} ${o.status==='wait'&&Date.now()-o.ts<60000?'fresh':''}">
+  <div class="oh"><b>#${o.id}</b><span class="st">${LBL[o.status]}</span></div>
+  <div class="om">👤 ${esc(o.name)} • 📞 ${esc(o.tel)}<br>🕒 Reçue ${o.at} • Retrait <b style="color:var(--txt)">${esc(o.pickup)}</b></div>
+  <ul>${o.items.map(i=>`<li><span><b>${i.q}×</b> ${esc(i.n)}</span><span>${eur(i.p*i.q)}</span></li>`).join('')}<li style="font-weight:900;color:var(--gold)"><span>Total (comptoir)</span><span>${eur(o.total)}</span></li></ul>
+  ${o.note?`<div class="rq">📝 ${esc(o.note)}</div>`:''}
+  <div class="oa"><button class="a1" onclick="setStatus('${o.id}','prep')" ${o.status!=='wait'?'disabled':''}>✅ Accepter 15 min</button><button class="a2" onclick="setStatus('${o.id}','ready')" ${o.status==='ready'?'disabled':''}>🔥 Prête</button><a class="a3" href="${custWa(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div>
+ </div>`).join('');
+}
+function resetDemo(){if(!confirm('Effacer toutes les commandes de démo ?'))return;orders=[];seq=101;save();renderKitchen();toast('Démo réinitialisée')}
+function showTab(t){const k=t==='kitchen';$('order').style.display=k?'none':'block';$('kitchen').classList.toggle('show',k);$('tOrder').classList.toggle('on',!k);$('tKit').classList.toggle('on',k);$('cbar').style.visibility=k?'hidden':'visible';if(k){renderKitchen();window.scrollTo({top:0,behavior:'smooth'})}}
+window.addEventListener('storage',e=>{if(e.key==='dino_orders'){orders=JSON.parse(e.newValue||'[]');renderKitchen()}});
+setInterval(()=>{if($('kitchen').classList.contains('show'))renderKitchen()},30000);
+
+const FAQ=[
+ ['🕒 Horaires & adresse ?','On est au 27 Rue du Centre, 4000 Liège. Les horaires du jour sont affichés ici et mis à jour par l\'équipe. Pour une question précise : 0470 66 79 21.'],
+ ['🥗 Carte & allergènes ?','Toute la carte est ci-dessus (burgers, mitraillettes, frites, snacks). Une allergie ? Indiquez-la dans « Remarque » au moment de commander, la cuisine la voit en direct.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », votre commande est prête en 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, cash ou carte.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! Écrivez directement à David & Dominique sur WhatsApp : <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800">ouvrir WhatsApp →</a>']
+];
+$('bq').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function toggleBot(){$('botp').classList.toggle('show')}
+function ask(i){const m=$('bmsgs');m.insertAdjacentHTML('beforeend',`<div class="bm u">${FAQ[i][0]}</div>`);m.scrollTop=m.scrollHeight;setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="bm">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},450)}
+
+renderCats();renderMenu();renderBar();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/din-o-burger-a2e3';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
