@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie l'Opera — Réservez votre table · Marseille 1er</title>
+<meta name="description" content="Brasserie l'Opera, 4 Rue Corneille 13001 Marseille. Réservez votre table en direct, sans commission.">
+<style>
+:root{--bg:#faf6ef;--ink:#1d1a16;--muted:#6b6257;--gold:#b8893b;--wine:#6e1f2a;--card:#fff;--line:#e8dfd0;--ok:#1f8a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn-ok{background:var(--ok);color:#fff}
+/* bandeau */
+#promo{background:var(--ink);color:#f3e9d6;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:#e6c27a}#promo a{color:#e6c27a;font-weight:700;margin-left:8px;white-space:nowrap}
+#promo button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Georgia,serif;font-size:19px;letter-spacing:.3px}.logo small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+nav a{margin-left:18px;text-decoration:none;font-size:14px;color:var(--muted)}nav .btn{color:#fff;margin-left:14px;padding:9px 16px}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:flex-end;background:#2a1a14}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.25),rgba(20,12,8,.85))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;padding-top:90px}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e6c27a}
+.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.05;margin:10px 0 14px}
+.hero p{max-width:560px;font-size:17px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:34px}.sec-t h2{font-size:clamp(28px,5vw,38px)}.sec-t p{color:var(--muted);margin-top:6px}
+/* carte */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mcard img{width:100%;height:170px;object-fit:cover;background:#e9dfcf;display:block}
+.mcard div{padding:18px}.mcard h3{font-size:21px;margin-bottom:8px}
+.mcard li{list-style:none;display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:15px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;font-style:italic}
+/* réservation */
+#reserver{background:linear-gradient(180deg,var(--bg),#f2e9da)}
+.resa{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.resa{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(60,40,20,.06)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fffdf9}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;padding:11px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf9;font-size:15px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:18px}
+.sum{background:#fbf5ea;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px;color:var(--muted)}
+/* aperçu gérant */
+#gerant{display:none;margin-top:18px;border:2px dashed var(--gold);border-radius:20px;padding:18px;background:#fffaf0;animation:pop .4s}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+#gerant h3{font-size:18px;margin-bottom:4px}#gerant .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.wa{background:#e5ddd5;border-radius:16px;padding:12px}
+.wa-h{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:16px 16px 0 0;font-size:14px}
+.wa-h i{width:32px;height:32px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.bubble{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:14px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble time{display:block;text-align:right;font-size:11px;color:#999;margin-top:4px}
+.g-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.confirmed{background:#e7f6ed;color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:700;margin-top:10px;display:none}
+/* panneau salle */
+.panel h3{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stats div{flex:1;background:#fbf5ea;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:22px;color:var(--ink)}
+.rlist{max-height:430px;overflow:auto}
+.r{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font-size:14px}
+.r-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.t-wait{background:#fff2d6;color:#8a5b00}.t-ok{background:#e7f6ed;color:var(--ok)}
+.r .btn{padding:8px 14px;font-size:13px;margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:20px;font-size:14px}
+.linkbtn{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.roi .ic{font-size:30px}.roi h3{margin:8px 0 6px;font-size:20px}.roi p{color:var(--muted);font-size:15px}
+/* contact */
+#contact{background:var(--ink);color:#f3e9d6}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.ct{grid-template-columns:1fr}}
+.ct iframe{width:100%;height:280px;border:0;border-radius:16px;filter:grayscale(.3)}
+.ct p{margin:8px 0;opacity:.9}
+footer{background:#120f0c;color:#8f8679;text-align:center;font-size:12px;padding:18px}
+/* widget */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+#bot{position:fixed;right:16px;bottom:72px;z-index:60;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--wine);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:14px}
+.msg{background:#f4efe6;border-radius:12px;padding:9px 11px;margin-bottom:8px}.msg.me{background:var(--ink);color:#fff;margin-left:30px}
+#bot .q{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+#bot .q button{text-align:left;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf9;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="promo">Aperçu personnalisé conçu pour <b>Brasserie l'Opera</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+<a href="#reserver">Tester la réservation ↓</a><a href="mailto:yliesmess@gmail.com?subject=Démo%20Brasserie%20l'Opera">Me répondre →</a>
+<button aria-label="Fermer" onclick="this.parentNode.remove()">×</button></div>
+
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Brasserie l'Opera">
+<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d1a16"/><circle cx="32" cy="32" r="26" fill="none" stroke="#b8893b" stroke-width="1.5"/><path d="M14 30 Q32 12 50 30" fill="none" stroke="#b8893b" stroke-width="2"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#f3e9d6" font-style="italic">O</text><path d="M24 50h16" stroke="#b8893b" stroke-width="1.5"/><circle cx="32" cy="21" r="2" fill="#b8893b"/></svg>
+<span><b>Brasserie l'Opera</b><small>Marseille · 1er</small></span></a>
+<nav><a href="#carte">La carte</a><a href="#contact">Accès</a><a class="btn btn-gold" href="#reserver">Réserver</a></nav>
+</div></header>
+
+<section class="hero" id="top" style="padding:0">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=70" alt="Salle de brasserie" onerror="this.remove()">
+<div class="wrap">
+<div class="eyebrow">Brasserie · Quartier de l'Opéra</div>
+<h1>Brasserie l'Opera</h1>
+<p>Au cœur du 1er arrondissement, à deux pas de l'Opéra de Marseille. Réservez votre table en direct, en 30 secondes, sans passer par une plateforme.</p>
+<div class="chips"><span>📍 4 Rue Corneille, 13001</span><span>✅ Confirmation directe par le restaurant</span><span>🌞 Salle & terrasse</span></div>
+<div class="btns"><a class="btn btn-gold" href="#reserver">📅 Réserver une table</a><a class="btn btn-ghost" href="https://wa.me/33637964379?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20la%20Brasserie%20l'Opera." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+</div></section>
+
+<section id="carte"><div class="wrap">
+<div class="sec-t"><h2>La carte</h2><p>Cuisine de brasserie, du déjeuner au dîner</p></div>
+<div class="menu">
+<div class="mcard"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=70" alt="Plat de brasserie" onerror="this.style.display='none'"><div><h3>Entrées & plats</h3><ul><li><span>Entrée du jour</span><span>—</span></li><li><span>Plat du jour</span><span>—</span></li><li><span>Pièce du boucher, frites maison</span><span>—</span></li><li><span>Poisson selon arrivage</span><span>—</span></li></ul></div></div>
+<div class="mcard"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=70" alt="Dessert" onerror="this.style.display='none'"><div><h3>Desserts & café</h3><ul><li><span>Dessert du jour</span><span>—</span></li><li><span>Café gourmand</span><span>—</span></li><li><span>Café, thé, infusion</span><span>—</span></li></ul></div></div>
+<div class="mcard"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=70" alt="Verres en terrasse" onerror="this.style.display='none'"><div><h3>Formules & boissons</h3><ul><li><span>Formule midi</span><span>—</span></li><li><span>Vins au verre</span><span>—</span></li><li><span>Apéritifs & softs</span><span>—</span></li></ul></div></div>
+</div>
+<p class="note">Structure d'exemple : vos vrais plats et vos prix sont ajoutés en 5 minutes à partir de votre ardoise (+ QR code menu à poser sur les tables).</p>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+<div class="sec-t"><h2>Réserver une table</h2><p>Réponse directe du restaurant · 0 % commission · disponible 24h/24</p></div>
+<div class="resa">
+<div>
+<form class="box" id="f" novalidate>
+<label for="d">Date</label><input type="date" id="d" required>
+<label>Service</label><div class="seg" id="svc"><button type="button" data-v="Midi" class="on">☀️ Midi</button><button type="button" data-v="Soir">🌙 Soir</button></div>
+<label>Couverts</label><div class="seg" id="pax"></div>
+<label>Créneau</label><div class="seg" id="slots"></div>
+<label>Placement</label><div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🍽️ Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤷 Peu importe</button></div>
+<div class="row2"><div><label for="n">Nom</label><input id="n" autocomplete="name" placeholder="Martin"></div><div><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div></div>
+<label for="c">Message (optionnel)</label><textarea id="c" rows="2" placeholder="Anniversaire, allergie, chaise bébé…"></textarea>
+<div class="sum" id="sum"></div>
+<div class="err" id="err"></div>
+<button class="btn btn-gold" style="width:100%;margin-top:6px" type="submit">📅 Envoyer ma demande de réservation</button>
+</form>
+
+<div id="gerant">
+<h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+<div class="sub">Sur votre WhatsApp au +33 6 37 96 43 79 — même en plein service.</div>
+<div class="wa"><div class="wa-h"><i>🍽️</i><div><b>Réservations — Brasserie l'Opera</b><br><small>maintenant</small></div></div>
+<div class="bubble" id="gmsg"></div></div>
+<div class="g-act"><button class="btn btn-ok" id="gok">✅ Confirmer en 1 clic</button><a class="btn btn-ghost" id="gwa" target="_blank" rel="noopener" style="color:#075e54">💬 Ouvrir dans WhatsApp</a></div>
+<div class="confirmed" id="gdone">✅ Réservation confirmée — le client reçoit automatiquement : « C'est noté, à bientôt à la Brasserie l'Opera ! »</div>
+</div>
+</div>
+
+<div class="box panel">
+<h3>📟 Gestion réservations côté salle <button class="linkbtn" id="reset">vider</button></h3>
+<div class="stats"><div><b id="s1">0</b>En attente</div><div><b id="s2">0</b>Confirmées</div><div><b id="s3">0</b>Couverts</div></div>
+<div class="rlist" id="list"></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">Démo : les réservations sont enregistrées sur cet appareil (localStorage). Testez le formulaire puis confirmez ici.</p>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-t"><h2>Ce que ça change concrètement pour Brasserie l'Opera</h2></div>
+<div class="roi">
+<div><div class="ic">⏱️</div><h3>Moins d'appels en plein coup de feu</h3><p>Les clients réservent seuls (date, couverts, créneau, terrasse). Vous confirmez en 1 clic entre deux tables — fini le téléphone qui sonne pendant le service.</p></div>
+<div><div class="ic">🌙</div><h3>Des tables remplies le soir et le week-end</h3><p>Ceux qui cherchent « brasserie Opéra Marseille » sur Google à 23h ou le dimanche peuvent réserver tout de suite, au lieu d'aller chez le voisin.</p></div>
+<div><div class="ic">💶</div><h3>0 % commission, 0 abonnement</h3><p>Pas de plateforme qui prélève par couvert : chaque réservation vous arrive en direct, et le fichier clients reste à vous.</p></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap ct">
+<div>
+<h2 style="font-size:32px;margin-bottom:12px">Venir à la brasserie</h2>
+<p>📍 <a href="https://www.google.com/maps/search/?api=1&query=4+Rue+Corneille+13001+Marseille" target="_blank" rel="noopener">4 Rue Corneille, 13001 Marseille</a></p>
+<p>📞 <a href="tel:+33637964379">+33 6 37 96 43 79</a></p>
+<p>💬 <a href="https://wa.me/33637964379" target="_blank" rel="noopener">Écrire sur WhatsApp</a></p>
+<p>🎭 À deux pas de l'Opéra de Marseille et du Vieux-Port</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-gold" href="#reserver">📅 Réserver</a><a class="btn btn-ghost" href="tel:+33637964379">📞 Appeler</a></div>
+</div>
+<iframe title="Plan d'accès" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.3735%2C43.2930%2C5.3805%2C43.2970&layer=mapnik"></iframe>
+</div></section>
+<footer>© Brasserie l'Opera · 4 Rue Corneille, 13001 Marseille · Démo de site réalisée pour présentation — <a href="mailto:yliesmess@gmail.com">contact</a></footer>
+
+<button id="bot-btn">💬 Assistant 24/7</button>
+<div id="bot"><div class="bh">Brasserie l'Opera · Assistant<button aria-label="Fermer" id="bot-x">×</button></div>
+<div class="bb" id="bb"><div class="msg">Bonjour 👋 Comment puis-je vous aider ?</div></div>
+<div class="q" id="bq"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),KEY='opera_resas_v1',WA='33637964379';
+const SLOTS={Midi:['12:00','12:15','12:30','12:45','13:00','13:30','14:00'],Soir:['19:00','19:30','20:00','20:30','21:00','21:30','22:00']};
+const st={svc:'Midi',pax:2,slot:null,zone:'Salle'};
+const d=$('#d'),today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+d.min=today.toISOString().slice(0,10);d.value=d.min;
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);upd();});}
+$('#pax').innerHTML=[1,2,3,4,5,6,'8+'].map(v=>`<button type="button" data-v="${v}" class="${v===2?'on':''}">${v}</button>`).join('');
+function renderSlots(){const now=new Date(),isToday=d.value===d.min;
+ $('#slots').innerHTML=SLOTS[st.svc].map(s=>{const[h,m]=s.split(':');const past=isToday&&(+h*60+ +m)<=now.getHours()*60+now.getMinutes()+30;
+ return `<button type="button" data-v="${s}" ${past?'disabled':''} class="${st.slot===s&&!past?'on':''}">${s}</button>`}).join('');
+ if(!$('#slots .on'))st.slot=null;}
+seg($('#svc'),v=>{st.svc=v;st.slot=null;renderSlots();});
+seg($('#pax'),v=>st.pax=v);seg($('#slots'),v=>st.slot=v);seg($('#zone'),v=>st.zone=v);
+d.addEventListener('change',()=>{renderSlots();upd();});
+const fmt=v=>v?new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';
+function upd(){$('#sum').textContent=`🗓️ ${fmt(d.value)} · ${st.svc} ${st.slot||'(choisissez un créneau)'} · ${st.pax} couvert${st.pax==1?'':'s'} · ${st.zone}`;}
+renderSlots();upd();
+
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const a=load();
+ $('#s1').textContent=a.filter(r=>!r.ok).length;$('#s2').textContent=a.filter(r=>r.ok).length;
+ $('#s3').textContent=a.reduce((s,r)=>s+(parseInt(r.pax)||0),0);
+ $('#list').innerHTML=a.length?a.slice().reverse().map(r=>`<div class="r"><div class="r-top"><b>${esc(r.name)} · ${r.pax} pers.</b><span class="tag ${r.ok?'t-ok':'t-wait'}">${r.ok?'✅ Confirmée':'⏳ À confirmer'}</span></div>
+ <div>🗓️ ${fmt(r.date)} · ${r.svc} <b>${r.slot}</b> · ${r.zone}</div><div>📞 <a href="tel:${esc(r.tel.replace(/\s/g,''))}">${esc(r.tel)}</a>${r.msg?' · 💬 '+esc(r.msg):''}</div>
+ ${r.ok?'':`<button class="btn btn-ok" data-id="${r.id}">✅ Confirmer en 1 clic</button>`}</div>`).join(''):'<div class="empty">Aucune réservation pour l\'instant.<br>Remplissez le formulaire pour voir arriver la demande ici ⚡</div>';}
+function confirmR(id){const a=load();const r=a.find(x=>x.id==id);if(r){r.ok=true;save(a);render();}
+ if(cur&&cur.id==id){$('#gok').style.display='none';$('#gdone').style.display='block';}}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)confirmR(b.dataset.id);});
+$('#reset').onclick=()=>{if(confirm('Vider les réservations de démo ?')){save([]);render();}};
+render();
+
+let cur=null;
+$('#f').addEventListener('submit',e=>{e.preventDefault();const err=$('#err');err.textContent='';
+ const name=$('#n').value.trim(),tel=$('#t').value.trim(),msg=$('#c').value.trim();
+ if(!d.value||d.value<d.min)return err.textContent='Choisissez une date à partir d\'aujourd\'hui.';
+ if(!st.slot)return err.textContent='Choisissez un créneau horaire.';
+ if(name.length<2)return err.textContent='Indiquez votre nom.';
+ if(tel.replace(/\D/g,'').length<9)return err.textContent='Indiquez un numéro de téléphone valide.';
+ cur={id:Date.now(),date:d.value,svc:st.svc,slot:st.slot,pax:st.pax,zone:st.zone,name,tel,msg,ok:false};
+ const a=load();a.push(cur);save(a);render();
+ const txt=`🔔 NOUVELLE RÉSERVATION\n👤 ${name} — ${tel}\n🗓️ ${fmt(cur.date)}\n🕐 ${cur.svc} · ${cur.slot}\n👥 ${cur.pax} couvert${cur.pax==1?'':'s'} · ${cur.zone}${msg?'\n💬 '+msg:''}`;
+ $('#gmsg').innerHTML=esc(txt)+`<time>${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ✓✓</time>`;
+ $('#gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt.replace('🔔 NOUVELLE RÉSERVATION','Bonjour, je souhaite réserver une table :'));
+ $('#gok').style.display='';$('#gdone').style.display='none';
+ const g=$('#gerant');g.style.display='block';g.scrollIntoView({behavior:'smooth',block:'center'});
+ $('#f').reset();d.value=d.min;st.slot=null;renderSlots();upd();
+ setTimeout(()=>{['#svc','#pax','#zone'].forEach(s=>{const on=$(s+' .on');});},0);
+});
+$('#gok').onclick=()=>cur&&confirmR(cur.id);
+
+// Assistant 24/7
+const FAQ=[
+ ['🕐 Horaires & adresse ?','Nous sommes au 4 Rue Corneille, 13001 Marseille, à deux pas de l\'Opéra. Pour les horaires du jour, le plus simple est de réserver en ligne ou de nous écrire sur WhatsApp au +33 6 37 96 43 79.'],
+ ['🥗 La carte & les allergies ?','Cuisine de brasserie, midi et soir. Une allergie ou un régime particulier ? Indiquez-le dans le champ « Message » de la réservation : l\'équipe en cuisine est prévenue.'],
+ ['📅 Réserver une table','Avec plaisir ! Choisissez date, service, couverts et créneau dans le formulaire — c\'est direct, sans frais.',()=>location.hash='#reserver'],
+ ['👨‍🍳 Parler au gérant','Je vous ouvre WhatsApp pour échanger directement avec la brasserie.',()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent("Bonjour, j'ai une question pour la Brasserie l'Opera."),'_blank')]
+];
+$('#bq').innerHTML=FAQ.map((f,i)=>`<button data-i="${i}">${f[0]}</button>`).join('');
+$('#bq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.i],bb=$('#bb');
+ bb.insertAdjacentHTML('beforeend',`<div class="msg me">${f[0]}</div><div class="msg">${f[1]}</div>`);bb.scrollTop=bb.scrollHeight;
+ if(f[2])setTimeout(f[2],700);});
+$('#bot-btn').onclick=()=>{const b=$('#bot');b.style.display=b.style.display==='block'?'none':'block';};
+$('#bot-x').onclick=()=>$('#bot').style.display='none';
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-l-opera-1a32';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
