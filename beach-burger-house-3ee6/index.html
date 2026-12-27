@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beach Burger House — Click & Collect Frontignan</title>
+<meta name="description" content="Beach Burger House à Frontignan : commandez vos burgers en Click & Collect, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#0b3b4a">
+<style>
+:root{--ocean:#0b3b4a;--sea:#0f6b7a;--sand:#fff6e8;--sand2:#f6e5c8;--sun:#ff7a2f;--sun2:#ffb23f;--ink:#1d2327;--mut:#6b7378;--ok:#18a058;--r:16px;--sh:0 8px 30px rgba(11,59,74,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#082a35,#0f6b7a);color:#fff;font-size:13px;padding:10px 44px 10px 14px;position:relative}
+#promo b{color:var(--sun2)}
+#promo .pills{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 6px;opacity:.95}
+#promo .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#promo .act button{background:var(--sun);color:#fff;padding:5px 12px;border-radius:99px;font-weight:700;font-size:12px}
+#promo .act a{font-size:12px;opacity:.85}
+#promo .x{position:absolute;top:8px;right:10px;color:#fff;font-size:22px;line-height:1;width:30px;height:30px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,246,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--sand2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;color:var(--ocean);letter-spacing:-.3px;line-height:1.05}
+.brand small{display:block;font-size:11px;color:var(--sun);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--ocean);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.kbtn .n{background:var(--sun);border-radius:99px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(160deg,#0b3b4a 0%,#0f6b7a 55%,#ff7a2f 130%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:54px 18px 70px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;letter-spacing:-1px;max-width:640px}
+.hero h1 span{color:var(--sun2)}
+.hero p{margin:14px 0 22px;max-width:520px;opacity:.92}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.sun{background:var(--sun);color:#fff;box-shadow:0 6px 20px rgba(255,122,47,.45)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:12.5px}
+.badges span{background:rgba(0,0,0,.22);padding:6px 10px;border-radius:10px}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:40px}
+/* Sections */
+section{padding:44px 0}
+h2{font-size:clamp(24px,6vw,34px);color:var(--ocean);letter-spacing:-.5px;line-height:1.15}
+.sub{color:var(--mut);margin:6px 0 20px;font-size:15px}
+/* Menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:var(--sand);padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1px solid var(--sand2);font-weight:700;font-size:14px;color:var(--ocean)}
+.cats button.on{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:#fff;border-radius:var(--r);padding:14px;display:flex;gap:12px;box-shadow:var(--sh);align-items:center}
+.item .em{font-size:34px;width:58px;height:58px;flex:none;display:grid;place-items:center;background:var(--sand);border-radius:14px}
+.item h3{font-size:15.5px;color:var(--ink)}
+.item p{font-size:12.5px;color:var(--mut);line-height:1.35;margin:2px 0 6px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;color:var(--sea)}
+.add{background:var(--sun);color:#fff;font-weight:800;font-size:13px;padding:7px 12px;border-radius:99px;transition:transform .15s}
+.add.pop{transform:scale(1.15);background:var(--ok)}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* Cart */
+.cartbox{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px}
+.cartbox h3{color:var(--ocean);font-size:18px;display:flex;justify-content:space-between}
+.empty{color:var(--mut);font-size:14px;padding:14px 0;text-align:center}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--sand2);font-size:14px}
+.line .nm{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--ocean);font-weight:900;font-size:16px}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin:12px 0;color:var(--ocean)}
+form label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--sand2);border-radius:12px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px solid var(--sand2);border-radius:12px;padding:10px 6px;font-size:13px;color:var(--ink);cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--sun);background:#fff1e6}
+.pay{font-size:12.5px;background:var(--sand);padding:8px 10px;border-radius:10px;margin-top:10px}
+.submit{width:100%;margin-top:14px;background:var(--sun);color:#fff;font-weight:900;padding:14px;border-radius:14px;font-size:16px}
+.submit:disabled{opacity:.45}
+/* Mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:45;background:var(--ocean);color:#fff;border-radius:16px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#bar.show{display:flex}
+@media(min-width:900px){#bar{display:none!important}}
+/* Confirmation + manager */
+#done{display:none;margin-top:16px}
+.okcard{background:#e9f8ef;border:1.5px solid #9fdcb7;border-radius:16px;padding:14px;font-size:14px}
+.okcard b{font-size:18px;color:var(--ok)}
+.mgr{margin-top:14px;border-radius:18px;background:#0e1a1f;color:#fff;padding:16px}
+.mgr h4{font-size:13px;color:var(--sun2);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.wa{background:#e7ddd3;border-radius:14px;padding:10px;color:#111}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wa .hd i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
+.bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:13px;white-space:pre-line;font-family:ui-monospace,Menlo,monospace}
+.mgr .c1{width:100%;margin-top:10px;background:#25d366;color:#05310f;font-weight:900;padding:12px;border-radius:12px}
+.mgr .c1.done{background:#1c3a2a;color:#7ff0a8}
+.mgr small{display:block;opacity:.65;margin-top:8px;font-size:11.5px}
+/* Kitchen */
+#kitchen{background:#0e1a1f;color:#e9eef0}
+#kitchen h2{color:#fff}
+#kitchen .sub{color:#9fb0b7}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kstats span{background:#1a2b32;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.kstats .live{color:#7ff0a8}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.ord{background:#16262d;border-radius:16px;padding:14px;border-left:5px solid var(--sun2);animation:in .4s}
+.ord.prep{border-color:var(--sun)}.ord.ready{border-color:#25d366;opacity:.85}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.ord .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .id{font-weight:900;font-size:17px;color:#fff}
+.st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#3b3216;color:var(--sun2)}
+.prep .st{background:#3b2316;color:#ffa26b}.ready .st{background:#173826;color:#7ff0a8}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord .meta{font-size:12.5px;color:#9fb0b7}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{font-size:12.5px;font-weight:800;padding:8px 10px;border-radius:10px;background:#22363e;color:#fff;text-decoration:none}
+.ord .acts .a1{background:#1e5a3a}.ord .acts .a2{background:#7a3a14}
+.kempty{background:#16262d;border-radius:16px;padding:22px;text-align:center;color:#9fb0b7}
+.prod{margin-top:16px;font-size:13px;background:#1a2b32;border-radius:12px;padding:12px;color:#c9d6db}
+.reset{color:#9fb0b7;text-decoration:underline;font-size:12px;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.roi .ic{font-size:28px}
+.roi h3{color:var(--ocean);font-size:17px;margin:6px 0 4px}
+.roi p{font-size:14px;color:var(--mut)}
+/* Contact */
+.contact{background:var(--ocean);color:#fff;border-radius:22px;padding:24px;display:grid;gap:14px}
+.contact h2{color:#fff}
+.contact a.btn{justify-content:center}
+.wa-btn{background:#25d366;color:#05310f}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 18px}
+/* Assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--sun);color:#fff;border-radius:99px;height:58px;min-width:58px;padding:0 16px;font-weight:800;box-shadow:0 10px 28px rgba(255,122,47,.5);font-size:14px}
+#botBtn .t{display:none}
+@media(min-width:600px){#botBtn .t{display:inline}}
+#bot{position:fixed;right:12px;bottom:84px;z-index:60;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.22s}
+#bot.open{transform:none;opacity:1;pointer-events:auto}
+#bot .bh{background:var(--ocean);color:#fff;padding:13px 16px;font-weight:800;display:flex;justify-content:space-between}
+#bot .bb{padding:12px;max-height:340px;overflow:auto;font-size:14px}
+.msg{background:var(--sand);padding:9px 12px;border-radius:12px 12px 12px 3px;margin-bottom:8px}
+.msg.me{background:var(--ocean);color:#fff;margin-left:30px;border-radius:12px 12px 3px 12px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1.5px solid var(--sand2);border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:600;color:var(--ocean)}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:90;transition:.25s}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>✨ <b>Aperçu Click & Collect personnalisé conçu pour Beach Burger House</b></div>
+  <div class="pills"><span>✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span><span>📱 Vraie carte + panier mobile en 30 secondes</span><span>📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="act"><button onclick="go('menu')">Tester une commande ↓</button><a href="mailto:yliesmess@gmail.com?subject=Beach%20Burger%20House%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Beach Burger House">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb23f"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="31" fill="#0b3b4a"/>
+      <circle cx="32" cy="24" r="9" fill="url(#sg)"/>
+      <path d="M14 30c0-7 8-11 18-11s18 4 18 11z" fill="#f4b860"/>
+      <circle cx="24" cy="25" r="1.1" fill="#fff6e8"/><circle cx="31" cy="23" r="1.1" fill="#fff6e8"/><circle cx="38" cy="25" r="1.1" fill="#fff6e8"/>
+      <path d="M13 33h38l-3 3H16z" fill="#7cc56b"/>
+      <rect x="13" y="36" width="38" height="5" rx="2.5" fill="#6b3a1f"/>
+      <path d="M14 43h36c0 4-6 6-18 6s-18-2-18-6z" fill="#f4b860"/>
+      <path d="M8 52c6-3 10 3 16 0s10 3 16 0 10 3 16 0" stroke="#5fd0d8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div><strong>Beach Burger<br>House</strong><small>Frontignan</small></div>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 <span>Cuisine</span> <span class="n" id="kCount">0</span></button>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🏖️ Burgers près de la plage · Frontignan</span>
+    <h1>Commandez, on grille,<br><span>vous récupérez.</span></h1>
+    <p>Choisissez vos burgers en 30 secondes, retirez-les en 15-20 min à l’Impasse des Hippocampes. Paiement au comptoir, sans appli, sans commission.</p>
+    <div class="cta">
+      <button class="btn sun" onclick="go('menu')">🍔 Commander maintenant</button>
+      <button class="btn ghost" onclick="go('kitchen')">📟 Voir l’écran Cuisine</button>
+    </div>
+    <div class="badges"><span>⏱️ Retrait 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 34110 Frontignan</span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20c240 20 480 20 720 0s480-20 720 0v20H0z" fill="#fff6e8"/></svg>
+</div>
+
+<section id="menu"><div class="wrap">
+  <h2>La carte 🍔</h2>
+  <p class="sub">Ajoutez vos envies, ajustez les quantités : votre total se met à jour en direct.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Carte d’exemple pour la démo — vos vrais produits et prix sont intégrés en 10 min.</p>
+    </div>
+    <aside class="cartbox" id="cart">
+      <h3><span>🛒 Votre commande</span><span id="cCount" style="color:var(--sun)"></span></h3>
+      <div id="lines"></div>
+      <div class="total"><span>Total</span><span id="tot">0,00 €</span></div>
+      <form id="f" autocomplete="on">
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>(15-20 min)</label>
+          <label><input type="radio" name="slot" value="time"> 🕒 Heure précise</label>
+        </div>
+        <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+        <label for="nm">Prénom / Nom</label>
+        <input id="nm" required placeholder="Ex : Julie M." autocomplete="name">
+        <label for="tel">Téléphone</label>
+        <input id="tel" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{10,}">
+        <label for="rq">Remarque (optionnel)</label>
+        <textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part, allergie…"></textarea>
+        <div class="pay">💶 Paiement sur place au comptoir (CB / espèces) — rien à payer en ligne.</div>
+        <button class="submit" id="sub" disabled>Valider ma commande</button>
+      </form>
+      <div id="done"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <h2>📟 Espace Cuisine — Commandes reçues</h2>
+  <p class="sub">Ce que voit votre équipe derrière le comptoir. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+  <div class="kstats"><span class="live">● LIVE</span><span>⏳ En attente : <b id="sW">0</b></span><span>🔥 En préparation : <b id="sP">0</b></span><span>✅ Prêtes : <b id="sR">0</b></span></div>
+  <div class="kgrid" id="orders"></div>
+  <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b>, avec une sonnerie. Le client reçoit un SMS/WhatsApp quand c’est prêt.</div>
+  <button class="reset" onclick="resetK()">Vider l’écran de démo</button>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Beach Burger House</h2>
+  <p class="sub">Un outil simple, qui travaille pendant que vous êtes aux fourneaux.</p>
+  <div class="roi">
+    <div><div class="ic">💸</div><h3>0 % de commission</h3><p>Sur un burger à 12 €, les plateformes prennent 3 à 3,60 €. Ici, vous gardez 100 % — pas d’abonnement mensuel imposé.</p></div>
+    <div><div class="ic">📵</div><h3>Moins d’appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, claire, sans erreur, avec l’heure de retrait.</p></div>
+    <div><div class="ic">📈</div><h3>Panier moyen en hausse</h3><p>Frites, boissons et desserts proposés au bon moment : +15 à 25 % de panier constaté en commande en ligne. Clients captés le soir et le week-end.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <div class="contact">
+    <h2>Beach Burger House</h2>
+    <p>📍 Impasse des Hippocampes, 34110 Frontignan<br>📞 +33 6 14 74 33 04</p>
+    <a class="btn wa-btn" href="https://wa.me/33614743304?text=Bonjour%20Beach%20Burger%20House%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%8D%94" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+    <a class="btn ghost" href="tel:+33614743304">📞 Appeler le restaurant</a>
+    <a class="btn ghost" href="https://www.openstreetmap.org/node/6536207796" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  </div>
+</div></section>
+
+<footer>© Beach Burger House · Frontignan — Démo Click & Collect conçue sur mesure · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="go('cart')"><span>🛒 <span id="bN">0</span> article(s)</span><span id="bT">0,00 €</span><span>Commander →</span></div>
+
+<button id="botBtn" onclick="toggleBot()" aria-label="Assistant 24/7">💬 <span class="t">Assistant 24/7</span></button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant 24/7 · Beach Burger House</span><button onclick="toggleBot()" style="color:#fff;font-size:18px" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Salut 👋 Je réponds tout de suite à vos questions. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const PHONE='33614743304';
+const MENU=[
+ {c:'Burgers',e:'🍔',n:'Le Beach Classic',d:'Steak haché frais, cheddar, salade, tomate, oignons, sauce maison',p:9.5},
+ {c:'Burgers',e:'🍔',n:'Le Hippocampe',d:'Double steak, double cheddar, bacon grillé, oignons confits',p:12.9},
+ {c:'Burgers',e:'🌶️',n:'Le Sunset Spicy',d:'Steak, pepper jack, jalapeños, sauce chipotle',p:11.5},
+ {c:'Burgers',e:'🐔',n:'Le Crispy Chicken',d:'Filet de poulet croustillant, coleslaw, sauce miel-moutarde',p:10.5},
+ {c:'Burgers',e:'🥬',n:'Le Veggie Plage',d:'Galette végétale, avocat, tomate, sauce yaourt-herbes',p:10.9},
+ {c:'Menus',e:'🍟',n:'Menu Beach',d:'Burger au choix + frites + boisson 33 cl',p:13.9},
+ {c:'Menus',e:'🧒',n:'Menu Moussaillon',d:'Cheeseburger ou nuggets + frites + jus + surprise',p:7.9},
+ {c:'Accompagnements',e:'🍟',n:'Frites maison',d:'Pommes fraîches, sel de Camargue',p:3.5},
+ {c:'Accompagnements',e:'🍠',n:'Frites de patate douce',d:'Avec sauce au choix',p:4.5},
+ {c:'Accompagnements',e:'🍗',n:'Nuggets x6',d:'Poulet pané, sauce au choix',p:5.5},
+ {c:'Boissons',e:'🥤',n:'Soda 33 cl',d:'Cola, cola zéro, thé glacé, orange',p:2.5},
+ {c:'Boissons',e:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.8},
+ {c:'Desserts',e:'🍦',n:'Milkshake',d:'Vanille, chocolat ou fraise',p:4.9},
+ {c:'Desserts',e:'🍫',n:'Cookie fondant',d:'Pépites de chocolat, servi tiède',p:2.9}
+];
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+let cart={},cat='Burgers';
+const cats=[...new Set(MENU.map(m=>m.c))];
+
+function go(id){const el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+function renderCats(){$('#cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
+function renderMenu(){
+ $('#grid').innerHTML=MENU.map((m,i)=>m.c!==cat?'':`<div class="item"><div class="em">${m.e}</div><div style="flex:1"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${eur(m.p)}</span><button class="add" onclick="add(${i},this)">+ Ajouter</button></div></div></div>`).join('');
+}
+function add(i,b){cart[i]=(cart[i]||0)+1;renderCart();toast('✅ '+MENU[i].n+' ajouté');if(b){b.classList.add('pop');b.textContent='✓ Ajouté';setTimeout(()=>{b.classList.remove('pop');b.textContent='+ Ajouter'},700)}}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+function totals(){let n=0,t=0;for(const i in cart){n+=cart[i];t+=cart[i]*MENU[i].p}return{n,t}}
+function renderCart(){
+ const k=Object.keys(cart),{n,t}=totals();
+ $('#lines').innerHTML=k.length?k.map(i=>`<div class="line"><span class="nm">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p)}</small></span><div class="qty"><button type="button" onclick="chg(${i},-1)" aria-label="Retirer">−</button><b>${cart[i]}</b><button type="button" onclick="chg(${i},1)" aria-label="Ajouter">+</button></div><b style="min-width:62px;text-align:right">${eur(cart[i]*MENU[i].p)}</b></div>`).join(''):'<div class="empty">Votre panier est vide.<br>Ajoutez un burger pour commencer 🍔</div>';
+ $('#tot').textContent=eur(t);$('#cCount').textContent=n?n+' art.':'';
+ $('#sub').disabled=!n;$('#sub').textContent=n?'Valider ma commande · '+eur(t):'Valider ma commande';
+ $('#bN').textContent=n;$('#bT').textContent=eur(t);$('#bar').classList.toggle('show',n>0);
+}
+
+// Créneaux
+function fillTimes(){
+ const s=$('#time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ let o='';for(let k=0;k<12;k++){const h=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');o+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+ s.innerHTML=o;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$('#time').style.display=r.value==='time'&&r.checked?'block':'none'});
+
+// Commandes (localStorage)
+const KEY='bbh_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
+function nextId(){const max=orders.reduce((m,o)=>Math.max(m,o.num),100);return max+1}
+function pickup(){const asap=document.querySelector('input[name=slot]:checked').value==='asap';if(asap){const d=new Date(Date.now()+18*60000);return'Dès que possible (~'+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')+')'}return $('#time').value}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#f').onsubmit=e=>{
+ e.preventDefault();const {n,t}=totals();if(!n)return;
+ const nm=$('#nm').value.trim(),tel=$('#tel').value.trim();if(!nm||!tel)return;
+ const o={num:nextId(),items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i]})),total:t,name:nm,tel,rq:$('#rq').value.trim(),pk:pickup(),at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),st:'wait'};
+ orders.unshift(o);save();renderK();showDone(o);
+ cart={};renderCart();$('#f').reset();$('#time').style.display='none';$('#f').style.display='none';
+ toast('🎉 Commande #CMD-'+o.num+' envoyée en cuisine');
+};
+function recap(o){return`🍔 NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏱️ Retrait : ${o.pk}\n${o.items.map(i=>'• '+i.q+'× '+i.n).join('\n')}\n💶 Total : ${eur(o.total)} (à payer au comptoir)${o.rq?'\n📝 '+o.rq:''}`}
+function showDone(o){
+ const d=$('#done');d.style.display='block';
+ d.innerHTML=`<div class="okcard"><b>✅ Commande #CMD-${o.num} confirmée</b><br>Merci ${esc(o.name)} ! Retrait : <b style="font-size:14px;color:var(--ink)">${esc(o.pk)}</b><br>Impasse des Hippocampes, Frontignan · Total ${eur(o.total)} à régler sur place.</div>
+ <div class="mgr"><h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+ <div class="wa"><div class="hd"><i>✓</i>WhatsApp · Commandes Beach Burger House <span style="margin-left:auto;font-weight:400;opacity:.6">${o.at}</span></div><div class="bubble">${esc(recap(o))}</div></div>
+ <button class="c1" id="c1" onclick="confirm1(${o.num},this)">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+ <small>📧 Copie identique reçue par email + affichée sur la tablette cuisine. Le client est prévenu automatiquement.</small></div>
+ <button class="submit" style="background:var(--ocean)" onclick="newOrder()">+ Passer une autre commande</button>
+ <button class="submit" style="background:#22363e;margin-top:8px" onclick="go('kitchen')">📟 Voir l’écran Cuisine</button>`;
+ go('done');
+}
+function newOrder(){$('#done').style.display='none';$('#f').style.display='block';go('menu')}
+function confirm1(num,b){setSt(num,'prep');b.classList.add('done');b.textContent='✔ Confirmée — le client a reçu « Votre commande sera prête dans 15 min »';b.disabled=true}
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;save();renderK();toast(st==='prep'?'🔥 #CMD-'+num+' acceptée : prête dans 15 min':'✅ #CMD-'+num+' prête !')}
+const LBL={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderK(){
+ const c=s=>orders.filter(o=>o.st===s).length;
+ $('#sW').textContent=c('wait');$('#sP').textContent=c('prep');$('#sR').textContent=c('ready');
+ $('#kCount').textContent=c('wait')+c('prep');
+ $('#orders').innerHTML=orders.length?orders.map(o=>{
+  const msg=o.st==='ready'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est prête chez Beach Burger House 🍔 À tout de suite !`:`Bonjour ${o.name}, votre commande #CMD-${o.num} est bien reçue chez Beach Burger House ✅ Retrait : ${o.pk}. Total ${eur(o.total)} à régler au comptoir.`;
+  const to=o.tel.replace(/\D/g,'').replace(/^0/,'33');
+  return`<div class="ord ${o.st}"><div class="top"><span class="id">#CMD-${o.num}</span><span class="st">${LBL[o.st]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)}<br>⏱️ Retrait : <b style="color:#fff">${esc(o.pk)}</b> · reçue à ${o.at}</div>
+  <ul>${o.items.map(i=>`<li>• <b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+  ${o.rq?`<div class="meta">📝 ${esc(o.rq)}</div>`:''}
+  <div class="meta" style="margin-top:4px">💶 <b style="color:#fff">${eur(o.total)}</b> · paiement comptoir</div>
+  <div class="acts">${o.st==='wait'?`<button class="a1" onclick="setSt(${o.num},'prep')">✅ Accepter 15 min</button>`:''}${o.st!=='ready'?`<button class="a2" onclick="setSt(${o.num},'ready')">🔥 Prête</button>`:''}<a href="https://wa.me/${to}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`}).join('')
+ :'<div class="kempty">Aucune commande pour l’instant.<br>👉 Ajoutez un burger à la carte et validez : la commande s’affichera ici en direct.<br><br><button class="btn sun" onclick="go(\'menu\')">Tester une commande</button></div>';
+}
+function resetK(){if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}}
+addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderK()}});
+
+// Assistant
+const FAQ=[
+ ['📍 Adresse & horaires ?','Nous sommes Impasse des Hippocampes, 34110 Frontignan. Les horaires du jour sont confirmés directement par l’équipe : un message WhatsApp au +33 6 14 74 33 04 et on vous répond vite !'],
+ ['🍔 Carte & allergènes ?','Toute la carte est juste au-dessus avec les prix. Allergie ou intolérance (gluten, lactose, sésame…) ? Indiquez-le dans le champ « Remarque » de votre commande, la cuisine en tient compte.'],
+ ['⏱️ Délai de retrait ?','En mode « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, CB ou espèces.'],
+ ['👨‍🍳 Parler au gérant','Avec plaisir ! <a href="https://wa.me/'+PHONE+'?text=Bonjour%2C%20j%E2%80%99ai%20une%20question" target="_blank" rel="noopener" style="color:var(--sea);font-weight:800">💬 Écrire sur WhatsApp</a> ou <a href="tel:+33614743304" style="color:var(--sea);font-weight:800">📞 appeler</a>.']
+];
+$('#qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('#bb');b.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[i][0]}</div>`);setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function toggleBot(){$('#bot').classList.toggle('open')}
+
+renderCats();renderMenu();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/beach-burger-house-3ee6';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
