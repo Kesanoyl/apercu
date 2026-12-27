@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ostéopathe D.O — Paris 11e · Prise de rendez-vous en ligne</title>
+<meta name="description" content="Ostéopathe D.O, 6 Rue Pelée 75011 Paris. Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--g:#2f6f62;--g2:#3f8f7e;--gl:#e7f2ee;--sand:#f7f3ec;--ink:#1d2b28;--mut:#61716d;--line:#e3e8e5;--gold:#c9a25e;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#topbar{background:var(--ink);color:#e9f1ee;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#fff}#topbar .bt{display:inline-block;margin:6px 6px 0;background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:4px 12px;font-weight:700;font-size:12px;text-decoration:none}
+#topbar .rep{color:#cfe3dc;font-size:12px}
+#topbar .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;line-height:1}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:18px;letter-spacing:.3px}.brand small{display:block;font-size:11px;color:var(--mut);margin-top:-2px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;border:0;border-radius:40px;padding:12px 22px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--sand),#fff 70%);padding:46px 0 40px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.tag{display:inline-block;background:var(--gl);color:var(--g);font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.12;margin:14px 0;font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1 em{color:var(--g);font-style:italic}
+.hero p{color:var(--mut);font-size:17px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.perks{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink)}
+.perks span:before{content:"✓ ";color:var(--g);font-weight:700}
+.heroart{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(47,111,98,.18);background:var(--gl);aspect-ratio:4/3}
+.heroart img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,5vw,34px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid3{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+/* Booking */
+#rdv{background:var(--sand)}
+.book{background:#fff;border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.06);padding:20px;max-width:760px;margin:0 auto}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:5px;border-radius:4px;background:var(--line)}.steps div.on{background:var(--g)}
+.stepT{font-weight:700;margin-bottom:12px;font-size:17px}
+.svc{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;transition:.15s}
+.opt:hover,.opt.sel{border-color:var(--g);background:var(--gl)}
+.opt b{display:block}.opt small{color:var(--mut)}.opt .pr{font-weight:700;color:var(--g);white-space:nowrap}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;text-align:center}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}.day b{font-size:19px}
+.day.sel{background:var(--g);border-color:var(--g);color:#fff}.day.sel small{color:#d7ebe5}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:600}
+.slot.sel{background:var(--g);color:#fff;border-color:var(--g)}.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.f{display:grid;gap:12px}
+.f label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.f input,.f select,.f textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--g)}
+.recap{background:var(--gl);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.ok{text-align:center;padding:10px}
+.ok .big{font-size:48px}
+/* Manager */
+#mgr{display:none;max-width:760px;margin:26px auto 0;background:var(--ink);color:#fff;border-radius:22px;padding:20px;animation:up .5s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+#mgr h3{font-size:18px;margin-bottom:4px}#mgr .sub{color:#a9bdb7;margin-bottom:16px;font-size:14px}
+.wa{background:#e5ddd5;border-radius:16px;padding:14px;color:#111;margin-bottom:12px}
+.wa .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#075e54;margin-bottom:8px}
+.bub{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line}
+.bub.r{background:#dcf8c6;border-radius:12px 0 12px 12px;margin:8px 0 0 30px}
+.bub time{display:block;text-align:right;font-size:11px;color:#888;margin-top:4px}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btnc{background:#25d366;color:#08331b;border:0;border-radius:40px;padding:12px 20px;font-weight:700}
+.btnc.done{background:#fff;color:var(--g)}
+.rem{background:#26383a;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:10px;color:#d9e6e2}
+/* ROI / contact */
+.roi .card{border-top:4px solid var(--g)}.roi .num{font-size:28px;font-weight:800;color:var(--g)}
+.contact{background:var(--ink);color:#fff}
+.contact .sub{color:#a9bdb7}.contact .card{background:#26383a;border:0;color:#fff}.contact .card p{color:#c6d6d1}
+.contact a.btn{margin-top:10px}
+iframe{width:100%;height:260px;border:0;border-radius:var(--r)}
+footer{background:#142120;color:#8fa59f;font-size:13px;padding:22px 0 90px;text-align:center}
+/* Assistant */
+#chatB{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--g);color:#fff;border:0;border-radius:40px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#chat{position:fixed;right:14px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.22);display:none;overflow:hidden}
+#chat .h{background:var(--g);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .h button{background:none;border:0;color:#fff;font-size:20px}
+#msgs{padding:12px;max-height:300px;overflow-y:auto;font-size:14px;display:grid;gap:8px}
+.m{background:var(--gl);padding:9px 12px;border-radius:12px;max-width:90%}.m.u{background:var(--g);color:#fff;justify-self:end}
+#qs{display:grid;gap:6px;padding:0 12px 12px}
+#qs button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+#qs button:hover{border-color:var(--g)}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.1fr .9fr}.grid3{grid-template-columns:repeat(3,1fr)}.book,#mgr{padding:30px}.svc{grid-template-columns:1fr 1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <b>Aperçu personnalisé conçu pour Ostéopathe D.O</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <br><a href="#rdv" class="bt">Tester la prise de RDV ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Ostéopathe%20D.O">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="brand" aria-label="Ostéopathe D.O">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#2f6f62"/>
+      <circle cx="24" cy="24" r="19" fill="none" stroke="#c9a25e" stroke-width="1"/>
+      <g fill="#fff"><rect x="21" y="10" width="6" height="4.2" rx="2"/><rect x="20" y="16" width="8" height="4.2" rx="2"/><rect x="19.5" y="22" width="9" height="4.2" rx="2"/><rect x="20" y="28" width="8" height="4.2" rx="2"/><rect x="21" y="34" width="6" height="4.2" rx="2"/></g>
+      <path d="M12 26c3-7 6-10 9-11M36 26c-3-7-6-10-9-11" stroke="#c9a25e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span><strong>Ostéopathe <span style="color:var(--g)">D.O</span></strong><small>Paris 11e · Rue Pelée</small></span>
+  </a>
+  <a href="#rdv" class="btn sm">Prendre RDV</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">🌿 Ostéopathie · Paris 11e</span>
+    <h1>Soulager vos douleurs, <em>retrouver votre mobilité.</em></h1>
+    <p>Cabinet d’ostéopathie au 6 Rue Pelée, Paris 11e. Dos, nuque, stress, grossesse, nourrissons, sportifs : réservez votre séance en ligne en 30 secondes, même le soir et le week-end.</p>
+    <div class="cta">
+      <a href="#rdv" class="btn">📅 Réserver une séance</a>
+      <a href="https://wa.me/33782322054?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20s%C3%A9ance%20d%E2%80%99ost%C3%A9opathie." target="_blank" rel="noopener" class="btn ghost">💬 WhatsApp</a>
+    </div>
+    <div class="perks"><span>Réservation 24h/24</span><span>Confirmation immédiate</span><span>Rappel la veille</span></div>
+  </div>
+  <div class="heroart">
+    <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=75" alt="Séance d’ostéopathie" loading="lazy"
+      onerror="this.outerHTML='<svg viewBox=&quot;0 0 400 300&quot; width=&quot;100%&quot; height=&quot;100%&quot;><rect width=&quot;400&quot; height=&quot;300&quot; fill=&quot;#e7f2ee&quot;/><circle cx=&quot;300&quot; cy=&quot;80&quot; r=&quot;60&quot; fill=&quot;#c9a25e&quot; opacity=&quot;.25&quot;/><path d=&quot;M0 230 Q200 150 400 230 V300 H0Z&quot; fill=&quot;#2f6f62&quot; opacity=&quot;.85&quot;/><text x=&quot;200&quot; y=&quot;140&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia&quot; font-size=&quot;30&quot; fill=&quot;#2f6f62&quot;>Ostéopathe D.O</text></svg>'">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Pour qui ?</h2>
+  <p class="sub">Une approche manuelle, douce et globale, adaptée à chaque étape de la vie.</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🧍</div><h3>Adultes & actifs</h3><p>Lombalgies, cervicalgies, tensions liées au travail sur écran, maux de tête, stress.</p></div>
+    <div class="card"><div class="ic">🤰</div><h3>Femmes enceintes & bébés</h3><p>Accompagnement pendant et après la grossesse, suivi des nourrissons.</p></div>
+    <div class="card"><div class="ic">🏃</div><h3>Sportifs</h3><p>Prévention, récupération et accompagnement après blessure.</p></div>
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 style="text-align:center">Prendre rendez-vous en ligne</h2>
+  <p class="sub" style="text-align:center">3 étapes · 30 secondes · confirmation immédiate</p>
+  <div class="book">
+    <div class="steps"><div id="s1" class="on"></div><div id="s2"></div><div id="s3"></div><div id="s4"></div></div>
+    <div id="stage"></div>
+  </div>
+
+  <div id="mgr">
+    <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p class="sub">Sur votre WhatsApp (+33 7 82 32 20 54), sans rien faire. Aucun appel à prendre pendant vos séances.</p>
+    <div class="wa">
+      <div class="hd">🟢 WhatsApp · Nouvelle réservation</div>
+      <div class="bub" id="waMsg"></div>
+      <div class="bub r" id="waOk" style="display:none">✅ RDV confirmé — le patient a reçu sa confirmation par SMS/WhatsApp.<time>à l’instant</time></div>
+    </div>
+    <div class="rem" id="remTxt"></div>
+    <div class="rem">⭐ <b>Après la séance :</b> message automatique « Merci pour votre visite ! Un avis Google nous aiderait beaucoup » → plus d’avis, meilleur classement sur Google.</div>
+    <div class="mrow">
+      <button class="btnc" id="cBtn" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>
+      <a class="btn sm ghost" id="waLink" target="_blank" rel="noopener" href="#">Ouvrir dans WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Ostéopathe D.O</h2>
+  <p class="sub">Un site qui travaille pour vous pendant que vous soignez.</p>
+  <div class="grid3">
+    <div class="card"><div class="num">≈ 5 h/sem.</div><h3>de temps gagné</h3><p>Plus besoin de décrocher en pleine séance ni de rappeler les messages : les patients réservent seuls, vous recevez une fiche complète.</p></div>
+    <div class="card"><div class="num">20h – 8h</div><h3>clients captés le soir & le week-end</h3><p>Ceux qui cherchent « ostéopathe Paris 11 » sur Google à 22h réservent chez vous au lieu d’aller chez le voisin. Rappel J-1 = moins de lapins.</p></div>
+    <div class="card"><div class="num">0 €</div><h3>abonnement / commission</h3><p>Votre propre site, à votre nom, sans payer chaque mois une plateforme ni une commission par rendez-vous.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap two">
+  <div>
+    <h2>Le cabinet</h2>
+    <p class="sub">Paris 11e, à deux pas d’Oberkampf / Saint-Ambroise.</p>
+    <div class="card">
+      <p>📍 <b style="color:#fff">6 Rue Pelée, 75011 Paris</b></p>
+      <p>📱 <a href="tel:+33782322054">+33 7 82 32 20 54</a></p>
+      <p>🕑 Horaires : sur rendez-vous (à compléter)</p>
+      <a class="btn" href="https://wa.me/33782322054?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+      <a class="btn ghost" href="tel:+33782322054">📞 Appeler</a>
+    </div>
+  </div>
+  <iframe loading="lazy" title="Plan" src="https://www.openstreetmap.org/export/embed.html?bbox=2.3680%2C48.8600%2C2.3760%2C48.8645&amp;layer=mapnik&amp;marker=48.8623%2C2.3720"></iframe>
+</div></section>
+
+<footer>© <span id="yr"></span> Ostéopathe D.O · 6 Rue Pelée, 75011 Paris · Démo de site réalisée sur mesure — tarifs et horaires indicatifs, à personnaliser.</footer>
+
+<button id="chatB" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="h">Assistant Ostéopathe D.O <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div id="qs"></div>
+</div>
+
+<script>
+const SV=[
+ {n:"Consultation adulte",d:45,p:60,i:"🧍"},
+ {n:"Femme enceinte / post-partum",d:45,p:60,i:"🤰"},
+ {n:"Nourrisson & enfant",d:30,p:50,i:"👶"},
+ {n:"Ostéopathie du sportif",d:45,p:65,i:"🏃"}];
+const ST={s:null,d:null,t:null};
+const $=id=>document.getElementById(id);
+const JOURS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const fmt=d=>JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()];
+function bar(n){for(let i=1;i<=4;i++)$("s"+i).className=i<=n?"on":""}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function step1(){bar(1);
+ $("stage").innerHTML='<div class="stepT">1. Choisissez votre séance</div><div class="svc">'+SV.map((s,i)=>
+ `<button class="opt ${ST.s===i?'sel':''}" onclick="ST.s=${i};step2()"><span><b>${s.i} ${s.n}</b><small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join("")+
+ '</div><p class="note">Tarifs indicatifs pour la démo — modifiables en 1 minute. Remboursement possible selon votre mutuelle.</p>';}
+
+function step2(){bar(2);const days=[],t=new Date();t.setHours(0,0,0,0);
+ for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
+ if(ST.d===null||ST.d.getDay()===0){ST.d=days.find(d=>d.getDay()!==0)}
+ $("stage").innerHTML=`<div class="stepT">2. Date & créneau</div><div class="recap">${SV[ST.s].i} ${SV[ST.s].n} · ${SV[ST.s].d} min · ${SV[ST.s].p} €</div>
+ <div class="days">${days.map(d=>`<button class="day ${+d===+ST.d?'sel':''}" ${d.getDay()===0?'disabled':''} onclick="ST.d=new Date(${+d});ST.t=null;step2()"><small>${JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small></button>`).join("")}</div>
+ <div class="slots" id="slots"></div>
+ <div class="nav"><button class="btn ghost sm" onclick="step1()">← Retour</button><button class="btn sm" id="nx" onclick="step3()" ${ST.t?'':'disabled style="opacity:.5"'}>Continuer →</button></div>`;
+ const sat=ST.d.getDay()===6,base=sat?["09:00","09:45","10:30","11:15","12:00","13:30"]:["09:00","09:45","10:30","11:15","12:00","14:00","14:45","15:30","16:15","17:00","17:45","18:30","19:15"];
+ const now=new Date(),seed=ST.d.getDate();
+ $("slots").innerHTML=base.map((h,k)=>{const [H,M]=h.split(":");const dt=new Date(ST.d);dt.setHours(H,M);
+  const off=dt<now||((seed*7+k*3)%5===0);
+  return `<button class="slot ${ST.t===h?'sel':''}" ${off?'disabled':''} onclick="ST.t='${h}';step2()">${h}</button>`}).join("");
+ const ld=document.querySelector(".day.sel");if(ld)ld.scrollIntoView({block:"nearest",inline:"center"});}
+
+function step3(){if(!ST.t)return;bar(3);const s=SV[ST.s];
+ $("stage").innerHTML=`<div class="stepT">3. Vos coordonnées</div><div class="recap">📅 <b>${fmt(ST.d)} à ${ST.t}</b><br>${s.i} ${s.n} · ${s.d} min · ${s.p} €<br>📍 6 Rue Pelée, 75011 Paris</div>
+ <form class="f" onsubmit="event.preventDefault();done()">
+  <label>Prénom & nom<input id="fn" required placeholder="Ex : Camille Martin" autocomplete="name"></label>
+  <label>Téléphone mobile<input id="fp" required type="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9+ .]{10,}"></label>
+  <label>Motif (facultatif)<textarea id="fm" rows="2" placeholder="Ex : douleur lombaire depuis 1 semaine"></textarea></label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="fr" checked style="width:auto"> Première consultation au cabinet</label>
+  <div class="nav"><button type="button" class="btn ghost sm" onclick="step2()">← Retour</button><button class="btn">Confirmer mon RDV ✓</button></div>
+ </form>`;}
+
+function done(){bar(4);const s=SV[ST.s],n=$("fn").value.trim(),p=$("fp").value.trim(),m=$("fm").value.trim()||"Non précisé",first=$("fr").checked;
+ const veille=new Date(ST.d);veille.setDate(veille.getDate()-1);
+ $("stage").innerHTML=`<div class="ok"><div class="big">✅</div><div class="stepT">Merci ${esc(n.split(" ")[0])}, votre demande est enregistrée !</div>
+ <p style="color:var(--mut)">${fmt(ST.d)} à ${ST.t} · ${s.n}<br>Vous recevrez une confirmation par WhatsApp/SMS puis un rappel la veille.</p>
+ <div class="nav" style="justify-content:center"><button class="btn ghost sm" onclick="ST.t=null;step1()">Nouveau RDV</button></div></div>`;
+ const txt=`📅 NOUVEAU RDV — Ostéopathe D.O\n👤 ${n}${first?" (1ère consultation)":""}\n📱 ${p}\n🩺 ${s.n} · ${s.d} min · ${s.p} €\n🗓 ${fmt(ST.d)} à ${ST.t}\n💬 Motif : ${m}`;
+ $("waMsg").innerHTML=esc(txt)+'<time>à l’instant ✓✓</time>';
+ $("remTxt").innerHTML=`⏰ <b>Rappel auto anti-lapin programmé</b> — ${fmt(veille)} à 18:00, envoyé à ${esc(p)} :<br><i>« Bonjour ${esc(n.split(" ")[0])}, rappel de votre séance d’ostéopathie demain à ${ST.t}, 6 Rue Pelée. Répondez 1 pour confirmer, 2 pour décaler. »</i>`;
+ $("waLink").href="https://wa.me/33782322054?text="+encodeURIComponent(txt);
+ $("waOk").style.display="none";const b=$("cBtn");b.className="btnc";b.textContent="✅ Confirmer en 1 clic";b.disabled=false;
+ $("mgr").style.display="block";setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth",block:"start"}),350);}
+
+function confirmRdv(){const b=$("cBtn");b.className="btnc done";b.textContent="✔ Confirmé — patient prévenu";b.disabled=true;$("waOk").style.display="block";}
+
+/* Assistant */
+const FAQ=[
+ ["💶 Tarifs et durée des séances ?",()=>"Exemples de tarifs (à personnaliser) :<br>"+SV.map(s=>`• ${s.n} — ${s.d} min — ${s.p} €`).join("<br>")+"<br>Beaucoup de mutuelles remboursent une partie des séances."],
+ ["📍 Adresse et horaires ?",()=>"Le cabinet se trouve au <b>6 Rue Pelée, 75011 Paris</b>. Consultations sur rendez-vous — les créneaux libres sont visibles en direct dans le module de réservation."],
+ ["📅 Prendre rendez-vous",()=>{setTimeout(()=>{toggleChat();location.hash="";$("rdv").scrollIntoView({behavior:"smooth"})},900);return "Je vous emmène au module de réservation : choisissez votre séance, la date et l’heure. 30 secondes !"}],
+ ["💬 Contacter l’ostéopathe",()=>'Vous pouvez écrire directement sur WhatsApp : <a href="https://wa.me/33782322054" target="_blank" rel="noopener"><b>+33 7 82 32 20 54</b></a> ou <a href="tel:+33782322054"><b>appeler</b></a>.']];
+$("qs").innerHTML=FAQ.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join("");
+function ask(i){const box=$("msgs");box.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{box.insertAdjacentHTML("beforeend",`<div class="m">${FAQ[i][1]()}</div>`);box.scrollTop=box.scrollHeight},400);box.scrollTop=box.scrollHeight;}
+function toggleChat(){const c=$("chat");c.style.display=c.style.display==="block"?"none":"block"}
+$("yr").textContent=new Date().getFullYear();
+step1();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/osteopathe-d-o-7f25';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
