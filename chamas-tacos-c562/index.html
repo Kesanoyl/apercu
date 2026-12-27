@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chamas Tacos Aubagne — Commande Click & Collect</title>
+<meta name="description" content="Chamas Tacos Aubagne — On gratine depuis 2014. Commandez en ligne et retirez au comptoir en 15-20 min, 47 Avenue des Goums.">
+<meta name="theme-color" content="#111111">
+<style>
+:root{--y:#efbc47;--y2:#f7d27a;--dk:#111;--dk2:#1c1c1c;--dk3:#2a2a2a;--tx:#f5f1e8;--mu:#a9a39a;--ok:#2fbf71;--hot:#ff6b35;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--dk);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,#2a2208,#3a2d07);border-bottom:1px solid #5a4510;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--y)}
+#promo .pl{display:inline-flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+#promo .pl a{background:var(--y);color:#111;padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:700}
+#promo .pl a.g{background:transparent;color:var(--y2);border:1px solid #6b5418}
+#promo .x{position:absolute;right:8px;top:8px;background:none;color:var(--mu);font-size:20px;width:28px;height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(17,17,17,.94);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{height:40px;width:auto}
+.brand span{font-weight:900;letter-spacing:.5px;font-size:18px}
+.brand small{display:block;font-size:10px;color:var(--y);letter-spacing:2px;font-weight:600}
+.kbtn{background:var(--dk3);color:var(--tx);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;border:1px solid #3a3a3a}
+.badge{background:var(--hot);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{padding:34px 0 26px;background:radial-gradient(circle at 85% 10%,rgba(239,188,71,.22),transparent 55%)}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+.tag{display:inline-block;background:rgba(239,188,71,.14);color:var(--y);border:1px solid rgba(239,188,71,.35);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;font-weight:900;margin:12px 0}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{color:var(--mu);max-width:520px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--y);color:#111;padding:13px 20px;border-radius:14px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--tx);border:1px solid #444}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12px}
+.chips span{background:var(--dk2);border:1px solid #2c2c2c;padding:6px 10px;border-radius:10px}
+.heroart{display:none}
+/* Menu */
+section{padding:36px 0}
+h2{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.15}
+h2 em{font-style:normal;color:var(--y)}
+.sub{color:var(--mu);margin:6px 0 18px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:62px;background:var(--dk);z-index:30;padding-top:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--dk2);color:var(--tx);padding:9px 15px;border-radius:99px;font-weight:700;font-size:14px;border:1px solid #2c2c2c}
+.cats button.on{background:var(--y);color:#111;border-color:var(--y)}
+.grid{display:grid;gap:12px;margin-top:12px}
+.item{display:flex;gap:12px;background:var(--dk2);border:1px solid #262626;border-radius:var(--r);padding:12px;align-items:center;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item .em{flex:none;width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#3a2d10,#1f1a10);display:grid;place-items:center;font-size:32px}
+.item .in{flex:1;min-width:0}
+.item h3{font-size:16px;font-weight:800}
+.item p{font-size:13px;color:var(--mu);line-height:1.35}
+.item .pr{color:var(--y);font-weight:800;margin-top:4px}
+.add{flex:none;background:var(--y);color:#111;font-weight:800;padding:9px 12px;border-radius:12px;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px;background:var(--dk3);border-radius:12px;padding:4px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#3a3a3a;color:#fff;font-weight:900;font-size:16px}
+.qty b{min-width:16px;text-align:center}
+.pop{display:inline-block;font-size:10px;background:var(--hot);color:#fff;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+/* Cart bar */
+#cbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--y);color:#111;border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}
+#cbar.show{transform:none}
+#cbar .n{background:#111;color:var(--y);border-radius:99px;padding:2px 9px;margin-right:8px}
+/* Sheets / modals */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sheet{background:var(--dk2);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h3{font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.cls{background:var(--dk3);color:var(--tx);width:34px;height:34px;border-radius:10px;font-size:18px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2b2b2b}
+.line .nm{font-weight:700;font-size:14px}
+.line .nm small{display:block;color:var(--mu);font-weight:400}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:14px 0}
+.tot span:last-child{color:var(--y)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:#151515;border:1px solid #333;color:var(--tx);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--y);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{background:#151515;border:1px solid #333;color:var(--tx);padding:11px;border-radius:12px;font-weight:700;font-size:13px}
+.slots button.on{border-color:var(--y);background:rgba(239,188,71,.12);color:var(--y)}
+.pay{margin-top:12px;background:#151515;border:1px dashed #444;border-radius:12px;padding:10px;font-size:13px;color:var(--mu)}
+.full{width:100%;justify-content:center;margin-top:14px;font-size:16px}
+.empty{color:var(--mu);text-align:center;padding:24px 0}
+/* Confirmation + gérant */
+.okc{text-align:center;padding:8px 0 14px}
+.okc .big{font-size:46px}
+.okc .num{font-size:26px;font-weight:900;color:var(--y)}
+.mgr{margin-top:14px;border:2px solid var(--y);border-radius:18px;padding:14px;background:#161410}
+.mgr h4{font-size:14px;color:var(--y);margin-bottom:10px}
+.wa{background:#0b141a;border-radius:14px;padding:12px;font-size:13px}
+.wa .hd{display:flex;align-items:center;gap:8px;color:#e9edef;font-weight:700;margin-bottom:8px}
+.wa .hd i{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.wa .bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px;white-space:pre-line;line-height:1.45}
+.wa .tm{text-align:right;font-size:11px;color:#8fb3a9;margin-top:4px}
+.mgr .cf{background:var(--ok);color:#fff;width:100%;padding:13px;border-radius:12px;font-weight:800;margin-top:10px}
+.mgr .cf.done{background:#1d3a2a;color:#8ff0b8}
+.mgr small{display:block;color:var(--mu);margin-top:8px;font-size:12px}
+/* Kitchen */
+#kitchen{background:#0b0b0b;border-top:1px solid #222;border-bottom:1px solid #222}
+.khd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.kst{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.kst span{background:var(--dk2);padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid #2a2a2a}
+.kst b{color:var(--y)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8ff0b8;font-weight:700}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.kgrid{display:grid;gap:12px}
+.ord{background:var(--dk2);border-radius:var(--r);padding:14px;border-left:5px solid var(--hot);animation:fi .35s}
+.ord.prep{border-left-color:var(--y)}
+.ord.ready{border-left-color:var(--ok);opacity:.85}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .id{font-weight:900;font-size:18px}
+.st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,107,53,.18);color:var(--hot)}
+.prep .st{background:rgba(239,188,71,.18);color:var(--y)}
+.ready .st{background:rgba(47,191,113,.18);color:#8ff0b8}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord li{padding:2px 0}
+.ord li b{color:var(--y)}
+.ord .meta{font-size:12px;color:var(--mu)}
+.ord .note{background:#2a2410;color:var(--y2);font-size:12px;padding:6px 9px;border-radius:8px;margin-top:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acts button,.acts a{flex:1;min-width:96px;padding:10px 8px;border-radius:10px;font-weight:800;font-size:13px;text-align:center;text-decoration:none}
+.a1{background:var(--y);color:#111}.a2{background:var(--hot);color:#fff}.a3{background:#25d366;color:#08311a}
+.acts button:disabled{opacity:.35;cursor:default}
+.kinfo{margin-top:14px;font-size:13px;color:var(--mu);background:var(--dk2);border:1px dashed #3a3a3a;border-radius:12px;padding:10px 12px}
+.rst{background:none;color:var(--mu);text-decoration:underline;font-size:12px;margin-top:10px}
+/* ROI */
+.cards{display:grid;gap:12px}
+.card{background:var(--dk2);border:1px solid #262626;border-radius:var(--r);padding:18px}
+.card .ic{font-size:28px}
+.card h3{font-size:17px;margin:6px 0 4px}
+.card p{font-size:14px;color:var(--mu)}
+.card b{color:var(--y)}
+/* Contact */
+.contact{display:grid;gap:12px}
+.ci{display:flex;gap:12px;align-items:center;background:var(--dk2);border-radius:14px;padding:14px;text-decoration:none;border:1px solid #262626}
+.ci i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;background:#2a2410;display:grid;place-items:center;flex:none}
+.ci small{display:block;color:var(--mu);font-size:12px}
+footer{padding:24px 0 30px;text-align:center;color:var(--mu);font-size:12px;border-top:1px solid #222}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:84px;z-index:55}
+#botb{background:#fff;color:#111;font-weight:800;padding:11px 15px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px}
+#botp{position:absolute;right:0;bottom:56px;width:min(330px,calc(100vw - 28px));background:var(--dk2);border:1px solid #333;border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#botp.open{display:block;animation:up .25s}
+#botp .msgs{max-height:240px;overflow-y:auto;font-size:13px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.m{padding:9px 11px;border-radius:12px;max-width:90%}
+.m.b{background:var(--dk3)}.m.u{background:var(--y);color:#111;align-self:flex-end;font-weight:700}
+.qs{display:flex;flex-direction:column;gap:6px}
+.qs button{background:#151515;border:1px solid #333;color:var(--tx);text-align:left;padding:9px 11px;border-radius:10px;font-size:13px}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-120px);background:var(--ok);color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;z-index:90;transition:transform .3s;font-size:14px;text-align:center;max-width:92vw}
+#toast.show{transform:translate(-50%,0)}
+@media(min-width:760px){
+ body{padding-bottom:0}
+ .hero .wrap{grid-template-columns:1.2fr .8fr}
+ .heroart{display:block}
+ .grid{grid-template-columns:1fr 1fr}
+ .kgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:repeat(3,1fr)}
+ .ov{align-items:center}.sheet{border-radius:22px}
+ #cbar{left:auto;right:24px;width:360px;bottom:24px}
+ #bot{bottom:100px;right:24px}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  🎯 Aperçu Click & Collect personnalisé conçu pour <b>Chamas Tacos Aubagne</b> — Click & Collect direct (<b>0 % commission</b> UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp
+  <div class="pl"><a href="#carte">Tester une commande ↓</a><a class="g" href="mailto:yliesmess@gmail.com?subject=Chamas%20Tacos%20Aubagne%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="https://chamas-tacos.com/logo-chamas.png" alt="Chamas Tacos" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+      <div><span>CHAMAS TACOS</span><small>AUBAGNE</small></div>
+    </a>
+    <button class="kbtn" onclick="goKitchen()">📟 Cuisine <span class="badge" id="kcount">0</span></button>
+  </div>
+</header>
+<template id="logoTpl"><svg viewBox="0 0 48 48" aria-label="Chamas Tacos"><circle cx="24" cy="24" r="23" fill="#efbc47"/><path d="M9 30a15 15 0 0 1 30 0z" fill="#111"/><path d="M12 30a12 12 0 0 1 24 0" fill="none" stroke="#efbc47" stroke-width="2"/><circle cx="18" cy="25" r="2" fill="#ff6b35"/><circle cx="25" cy="23" r="2" fill="#2fbf71"/><circle cx="31" cy="26" r="2" fill="#ff6b35"/><text x="24" y="41" text-anchor="middle" font-size="8" font-weight="900" fill="#111" font-family="Arial">CT</text></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🔥 On gratine depuis 2014 · Aubagne</span>
+      <h1>Ton tacos gratiné,<br><em>prêt en 15 min.</em></h1>
+      <p>Commande en 30 secondes depuis ton téléphone, passe le récupérer au 47 Avenue des Goums. Pas d'attente, pas de frais, paiement au comptoir.</p>
+      <div class="ctas">
+        <a class="btn" href="#carte">🌮 Commander maintenant</a>
+        <a class="btn o" href="https://wa.me/33757910851?text=Bonjour%20Chamas%20Tacos%20Aubagne%20%21" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <div class="chips"><span>⏱ Retrait 15-20 min</span><span>💳 Paiement au comptoir</span><span>📍 Aubagne</span></div>
+    </div>
+    <div class="heroart" aria-hidden="true">
+      <svg viewBox="0 0 300 260" width="100%"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f7d27a"/><stop offset="1" stop-color="#d99a1e"/></linearGradient></defs><ellipse cx="150" cy="230" rx="120" ry="14" fill="#000" opacity=".4"/><rect x="40" y="70" width="220" height="150" rx="40" fill="url(#g)" transform="rotate(-8 150 145)"/><path d="M60 120q90-40 180 0" stroke="#7a4a0a" stroke-width="6" fill="none" opacity=".5" transform="rotate(-8 150 145)"/><path d="M55 150q95-30 190 0" stroke="#fff3c4" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(-8 150 145)"/><circle cx="110" cy="175" r="7" fill="#c0392b"/><circle cx="160" cy="165" r="6" fill="#2fbf71"/><circle cx="200" cy="150" r="7" fill="#c0392b"/><text x="150" y="40" text-anchor="middle" fill="#efbc47" font-weight="900" font-size="22" font-family="Arial">GRATINÉ ✦ FONDANT</text></svg>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La <em>carte</em> — commande express</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez. Votre commande part directement en cuisine.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <div class="khd">
+      <div><span class="live">EN DIRECT</span><h2>📟 Écran Cuisine — <em>Commandes reçues</em></h2></div>
+    </div>
+    <p class="sub">Ce que voit l'équipe en cuisine (tablette ou téléphone). Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="kst"><span>⏳ En attente : <b id="s1">0</b></span><span>🔥 En préparation : <b id="s2">0</b></span><span>✅ Prêtes : <b id="s3">0</b></span><span>💶 CA du jour : <b id="s4">0,00 €</b></span></div>
+    <div class="kgrid" id="orders"></div>
+    <div class="kinfo">📲 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b> avec sonnerie — sans aucune commission.</div>
+    <button class="rst" onclick="resetDemo()">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour <em>Chamas Tacos Aubagne</em></h2>
+    <p class="sub">Un outil qui travaille pendant le rush, le soir et le week-end.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">💸</div><h3>0 % commission</h3><p>Sur 40 commandes/semaine à 12 €, une plateforme prend ~<b>540 €/mois</b>. En direct : <b>vous gardez tout</b>. Zéro abonnement imposé.</p></div>
+      <div class="card"><div class="ic">📵</div><h3>Moins d'appels pendant le rush</h3><p>Les clients commandent seuls, la commande s'affiche claire en cuisine : <b>plus d'erreurs de prise de note</b>, plus de téléphone qui sonne à 20h.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Panier moyen en hausse</h3><p>Boissons, desserts et suppléments proposés au bon moment : <b>+15 à 20 %</b> de panier moyen constaté en commande en ligne, et des clients captés le soir & week-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Chamas Tacos <em>Aubagne</em></h2>
+    <p class="sub">Retrait au comptoir — paiement sur place.</p>
+    <div class="contact">
+      <a class="ci" href="https://wa.me/33757910851?text=Bonjour%20Chamas%20Tacos%20Aubagne%20%21" target="_blank" rel="noopener"><i>💬</i><div><b>WhatsApp</b><small>+33 7 57 91 08 51</small></div></a>
+      <a class="ci" href="tel:+33757910851"><i>📞</i><div><b>Appeler</b><small>+33 7 57 91 08 51</small></div></a>
+      <a class="ci" href="https://www.google.com/maps/search/?api=1&query=47+Avenue+des+Goums+13400+Aubagne" target="_blank" rel="noopener"><i>📍</i><div><b>47 Avenue des Goums</b><small>13400 Aubagne · Itinéraire</small></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Chamas Tacos® Aubagne — On gratine depuis 2014<br>
+  Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a>
+</footer>
+
+<button id="cbar" onclick="openCart()"><span><span class="n" id="cn">0</span>Voir mon panier</span><span id="ct">0,00 €</span></button>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+  <div class="sheet">
+    <h3>🛒 Ma commande <button class="cls" onclick="closeOv('cartOv')">×</button></h3>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="tt">0,00 €</span></div>
+    <form id="form" autocomplete="on">
+      <label>Retrait</label>
+      <div class="slots"><button type="button" class="on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button><button type="button" data-s="time">🕐 Choisir l'heure<br><small>créneau précis</small></button></div>
+      <select id="time" style="display:none;margin-top:8px"></select>
+      <label for="nm">Prénom *</label><input id="nm" required placeholder="Ex : Karim" autocomplete="given-name">
+      <label for="tel">Téléphone *</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{10,}">
+      <label for="rq">Remarque (sauce, sans oignon, allergie…)</label><textarea id="rq" rows="2" placeholder="Ex : sauce algérienne, sans oignons"></textarea>
+      <div class="pay">💳 Paiement au comptoir au moment du retrait (CB / espèces). Aucune carte demandée en ligne.</div>
+      <button class="btn full" type="submit">✅ Valider ma commande · <span id="tt2">0,00 €</span></button>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="okOv" onclick="if(event.target===this)closeOv('okOv')">
+  <div class="sheet" id="okBody"></div>
+</div>
+
+<div id="bot">
+  <div id="botp">
+    <b>💬 Assistant Chamas Tacos</b><div style="font-size:12px;color:var(--mu)">Réponse instantanée, 24h/24</div>
+    <div class="msgs" id="msgs"><div class="m b">Salut 👋 Une question avant de commander ?</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="botb" onclick="document.getElementById('botp').classList.toggle('open')">💬 Assistant 24/7</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const WA='33757910851';
+const MENU=[
+ {c:'Tacos',id:'t1',n:'Tacos M — 1 viande',d:'Viande au choix, frites, sauce fromagère maison gratinée',p:7.5,e:'🌮',pop:1},
+ {c:'Tacos',id:'t2',n:'Tacos L — 2 viandes',d:'2 viandes, frites, sauce fromagère, gratiné au four',p:9.5,e:'🌮'},
+ {c:'Tacos',id:'t3',n:'Tacos XL — 3 viandes',d:'Pour les grosses faims : 3 viandes, double gratin',p:12,e:'🔥'},
+ {c:'Tacos',id:'t4',n:'Tacos Chamas Signature',d:'Poulet mariné, cordon bleu, cheddar, sauce Chamas',p:10.5,e:'⭐',pop:1},
+ {c:'Menus',id:'m1',n:'Menu Tacos M',d:'Tacos M + frites + boisson 33cl',p:10,e:'🍟'},
+ {c:'Menus',id:'m2',n:'Menu Tacos L',d:'Tacos L + frites + boisson 33cl',p:12,e:'🍟',pop:1},
+ {c:'Menus',id:'m3',n:'Menu Kids',d:'Mini tacos nuggets + Capri-Sun + surprise',p:6.5,e:'🧒'},
+ {c:'Snacks',id:'s1',n:'Frites cheddar',d:'Frites croustillantes nappées de cheddar fondu',p:4,e:'🧀'},
+ {c:'Snacks',id:'s2',n:'Tenders x5',d:'Filets de poulet panés, sauce au choix',p:5.5,e:'🍗'},
+ {c:'Snacks',id:'s3',n:'Nuggets x8',d:'Nuggets de poulet dorés',p:4.5,e:'🍗'},
+ {c:'Boissons',id:'b1',n:'Canette 33cl',d:'Coca-Cola, Fanta, Oasis, Ice Tea…',p:2,e:'🥤'},
+ {c:'Boissons',id:'b2',n:'Eau 50cl',d:'Eau minérale',p:1.5,e:'💧'},
+ {c:'Desserts',id:'d1',n:'Tiramisu Spéculoos',d:'Fait maison',p:3.5,e:'🍰'},
+ {c:'Desserts',id:'d2',n:'Churros x6',d:'Sucre cannelle, sauce chocolat',p:4,e:'🍫'}
+];
+const CATS=[...new Set(MENU.map(i=>i.c))];
+let cat=CATS[0],cart={},slot='asap',orders=JSON.parse(localStorage.getItem('ct_orders')||'[]');
+const $=id=>document.getElementById(id);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
+function renderMenu(){
+ $('menu').innerHTML=MENU.filter(i=>i.c===cat).map(i=>{const q=cart[i.id]||0;return `<div class="item"><div class="em">${i.e}</div><div class="in"><h3>${i.n}${i.pop?'<span class="pop">TOP</span>':''}</h3><p>${i.d}</p><div class="pr">${eur(i.p)}</div></div>${q?`<div class="qty"><button onclick="chg('${i.id}',-1)">−</button><b>${q}</b><button onclick="chg('${i.id}',1)">+</button></div>`:`<button class="add" onclick="chg('${i.id}',1)">+ Ajouter</button>`}</div>`}).join('');
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];if(d>0)toast('✓ Ajouté au panier');renderMenu();renderCart()}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(i=>i.id===id).p*q,0)}
+function renderCart(){
+ const n=Object.values(cart).reduce((a,b)=>a+b,0),t=total();
+ $('cn').textContent=n;$('ct').textContent=$('tt').textContent=$('tt2').textContent=eur(t);
+ $('cbar').classList.toggle('show',n>0);
+ $('lines').innerHTML=n?Object.entries(cart).map(([id,q])=>{const i=MENU.find(x=>x.id===id);return `<div class="line"><div class="nm">${i.e} ${i.n}<small>${eur(i.p)} × ${q} = ${eur(i.p*q)}</small></div><div class="qty"><button onclick="chg('${id}',-1)">−</button><b>${q}</b><button onclick="chg('${id}',1)">+</button></div></div>`}).join('')+(!Object.keys(cart).some(k=>k[0]==='b')?`<div class="line"><div class="nm">🥤 Une boisson avec ça ?<small>Canette 33cl · 2,00 €</small></div><button class="add" onclick="chg('b1',1)">+ Ajouter</button></div>`:''):'<div class="empty">Votre panier est vide 🌮</div>';
+}
+function openCart(){renderCart();$('cartOv').classList.add('open')}
+function closeOv(id){$(id).classList.remove('open')}
+
+function fillTimes(){
+ const s=$('time');s.innerHTML='';const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+ for(let k=0;k<12;k++){const h=d.toTimeString().slice(0,5);s.innerHTML+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+}
+document.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;$('time').style.display=slot==='time'?'block':'none'});
+
+function save(){localStorage.setItem('ct_orders',JSON.stringify(orders));renderKitchen()}
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function itemsTxt(o){return o.items.map(i=>`${i.q}× ${i.n}`).join('\n')}
+
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length){toast('Ajoutez au moins un article');return}
+ const now=new Date(),asap=new Date(now.getTime()+18*60000);
+ const o={num:nextNum(),items:Object.entries(cart).map(([id,q])=>{const i=MENU.find(x=>x.id===id);return{n:i.n,q,p:i.p}}),total:total(),
+  slot:slot==='asap'?'Dès que possible (~'+asap.toTimeString().slice(0,5)+')':'À '+$('time').value,
+  name:$('nm').value.trim(),tel:$('tel').value.trim(),note:$('rq').value.trim(),status:'pending',at:now.toTimeString().slice(0,5)};
+ orders.unshift(o);save();cart={};renderMenu();renderCart();$('form').reset();closeOv('cartOv');showOk(o);
+};
+
+function showOk(o){
+ const msg=`🔔 NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏰ Retrait : ${o.slot}\n\n${itemsTxt(o)}\n${o.note?'\n📝 '+o.note+'\n':''}\n💶 Total : ${eur(o.total)} (paiement comptoir)`;
+ $('okBody').innerHTML=`<h3><span></span><button class="cls" onclick="closeOv('okOv')">×</button></h3>
+ <div class="okc"><div class="big">🎉</div><div class="num">#CMD-${o.num}</div><p>Merci ${esc(o.name)} ! Commande envoyée en cuisine.<br>Retrait : <b>${esc(o.slot)}</b> · 47 Av. des Goums</p></div>
+ <div class="mgr"><h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+ <div class="wa"><div class="hd"><i>💬</i>WhatsApp · Chamas Tacos Commandes</div><div class="bub">${esc(msg)}</div><div class="tm">${o.at} ✓✓</div></div>
+ <button class="cf" id="cf" onclick="mgrConfirm(${o.num})">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+ <small>Le client reçoit automatiquement « Commande confirmée, prête vers HH:MM ». Envoyé en parallèle sur WhatsApp, email et écran cuisine.</small></div>
+ <button class="btn o full" onclick="closeOv('okOv');goKitchen()">📟 Voir l'écran Cuisine / Commandes reçues</button>`;
+ $('okOv').classList.add('open');
+}
+function mgrConfirm(n){accept(n);const b=$('cf');b.classList.add('done');b.textContent='✓ Confirmée — client prévenu, prête à '+readyAt();b.disabled=true}
+function readyAt(){return new Date(Date.now()+15*60000).toTimeString().slice(0,5)}
+
+function accept(n){const o=orders.find(x=>x.num===n);if(o&&o.status==='pending'){o.status='prep';o.ready=readyAt();save();toast('🔥 #CMD-'+n+' en préparation')}}
+function ready(n){const o=orders.find(x=>x.num===n);if(o){o.status='ready';save();toast('✅ #CMD-'+n+' prête !')}}
+function waLink(o){
+ let t=o.tel.replace(/[^\d+]/g,'');if(t.startsWith('+'))t=t.slice(1);else if(t.startsWith('0'))t='33'+t.slice(1);
+ const txt=o.status==='ready'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est PRÊTE 🌮 Vous pouvez venir la récupérer chez Chamas Tacos, 47 Av. des Goums, Aubagne. Total : ${eur(o.total)}`:`Bonjour ${o.name}, Chamas Tacos Aubagne confirme votre commande #CMD-${o.num} :\n${itemsTxt(o)}\nTotal : ${eur(o.total)} (paiement au comptoir)\nRetrait : ${o.ready?'prête vers '+o.ready:o.slot}`;
+ return `https://wa.me/${t}?text=${encodeURIComponent(txt)}`;
+}
+const LBL={pending:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderKitchen(){
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('s1').textContent=c('pending');$('s2').textContent=c('prep');$('s3').textContent=c('ready');
+ $('s4').textContent=eur(orders.reduce((s,o)=>s+o.total,0));
+ $('kcount').textContent=c('pending')+c('prep');
+ $('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}"><div class="top"><span class="id">#CMD-${o.num}</span><span class="st">${LBL[o.status]}</span></div>
+ <div class="meta">Reçue à ${o.at} · ⏰ ${esc(o.slot)}${o.ready&&o.status==='prep'?' · prête vers <b>'+o.ready+'</b>':''}</div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+ ${o.note?`<div class="note">📝 ${esc(o.note)}</div>`:''}
+ <div class="meta" style="margin-top:6px">👤 ${esc(o.name)} · ${esc(o.tel)} · <b style="color:var(--y)">${eur(o.total)}</b> · paiement comptoir</div>
+ <div class="acts"><button class="a1" onclick="accept(${o.num})" ${o.status!=='pending'?'disabled':''}>✅ Accepter 15 min</button><button class="a2" onclick="ready(${o.num})" ${o.status==='ready'?'disabled':''}>🔥 Prête</button><a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join(''):'<div class="empty">Aucune commande pour l\'instant.<br>Passez une commande test depuis la carte ☝️</div>';
+}
+function goKitchen(){$('kitchen').scrollIntoView({behavior:'smooth'})}
+function resetDemo(){if(confirm('Effacer les commandes de démo ?')){orders=[];save()}}
+window.addEventListener('storage',e=>{if(e.key==='ct_orders'){orders=JSON.parse(e.newValue||'[]');renderKitchen()}});
+
+const FAQ=[
+ ['📍 Horaires & adresse ?','Chamas Tacos Aubagne — 47 Avenue des Goums, 13400 Aubagne. Ouvert midi et soir, 7j/7 (horaires exacts confirmés par le gérant). Itinéraire dans la section contact 👇'],
+ ['🌮 Carte & allergènes ?','Tacos M/L/XL, menus, snacks, desserts. Allergènes courants : gluten, lait (sauce fromagère), œuf. Précisez toute allergie dans « Remarque », la cuisine la voit en direct.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », votre commande est prête en 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+WA+'?text=Bonjour%20Chamas%20Tacos%20Aubagne" target="_blank" rel="noopener" style="color:var(--y)">💬 WhatsApp</a> ou <a href="tel:+33757910851" style="color:var(--y)">📞 07 57 91 08 51</a>']
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const m=$('msgs');m.innerHTML+=`<div class="m u">${FAQ[i][0]}</div>`;setTimeout(()=>{m.innerHTML+=`<div class="m b">${FAQ[i][1]}</div>`;m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+
+fillTimes();renderCats();renderMenu();renderCart();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/chamas-tacos-c562';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
