@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coiffeur de la gare — Coiffeur & Barbier à Marseille 1er · Prise de RDV en ligne</title>
+<meta name="description" content="Coiffeur de la gare, Boulevard Maurice Bourdet 13001 Marseille. Coupe, barbe, dégradé. Réservez votre rendez-vous en ligne 24h/24.">
+<style>
+:root{--ink:#14110f;--ink2:#221d19;--gold:#c9a25b;--gold2:#e4c789;--cream:#f6f1e8;--mut:#8b8178;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:var(--cream);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold2)}
+#topbar .b{display:inline-flex;gap:8px;margin-left:8px;flex-wrap:wrap;justify-content:center}
+#topbar button.go{background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:12px}
+#topbar a.rep{color:var(--gold2);font-size:12px;text-decoration:none}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer;opacity:.7}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,17,15,.95);backdrop-filter:blur(8px);color:var(--cream)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand span{font-family:Georgia,serif;font-size:19px;letter-spacing:.5px}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--gold2);font-family:system-ui}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:40px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.35)}
+.btn.wa{background:var(--ok);color:#fff}
+/* hero */
+.hero{position:relative;color:var(--cream);background:linear-gradient(135deg,#1c1713,#3a2c1f);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:70px 18px 80px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,56px);line-height:1.1;max-width:640px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{max-width:520px;margin:16px 0 24px;color:#e8dfd2}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;font-size:13px}
+section{padding:60px 0}
+h2{font-family:Georgia,serif;font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+/* booking */
+#rdv{background:#fff}
+.book{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid #eadfcd;border-radius:var(--r);padding:20px;box-shadow:0 6px 24px rgba(40,25,10,.06)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:4px;background:#eee4d4}
+.steps div.on{background:var(--gold)}
+.st h3{font-size:17px;margin-bottom:12px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--cream);border:2px solid transparent;border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15px}
+.svc button small{display:block;color:var(--mut);font-size:12px}
+.svc button b{color:var(--ink);white-space:nowrap}
+.svc button.sel,.slots button.sel,.days button.sel{border-color:var(--gold);background:#fbf3e3}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.days button{min-width:62px;background:var(--cream);border:2px solid transparent;border-radius:12px;padding:8px 4px;cursor:pointer;font-size:12px}
+.days button b{display:block;font-size:19px}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slots button{background:var(--cream);border:2px solid transparent;border-radius:10px;padding:10px 0;cursor:pointer;font-weight:600}
+.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd0bb;border-radius:10px;font-size:16px;font-family:inherit}
+.nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px}
+.recap{background:var(--cream);border-radius:12px;padding:12px;font-size:14px;margin-bottom:6px}
+.done{text-align:center;padding:20px 0}
+.done .ic{font-size:46px}
+.side h3{font-size:16px;margin-bottom:10px}
+.side ul{list-style:none;font-size:14px}
+.side li{padding:7px 0;border-bottom:1px dashed #eadfcd}
+.hint{font-size:12px;color:var(--mut);margin-top:8px}
+/* gérant */
+#gerant{display:none;margin-top:28px;background:var(--ink);color:var(--cream);border-radius:18px;padding:22px}
+#gerant.show{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+#gerant h3{font-family:Georgia,serif;font-size:21px;color:var(--gold2)}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.notif{background:#0b141a;border-radius:14px;padding:14px;font-size:14px}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#8fa;margin-bottom:8px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-line;line-height:1.45}
+.bubble.in{background:#202c33}
+.notif .t{font-size:11px;color:#9aa;text-align:right;margin-top:4px}
+#confirmBtn{margin-top:12px;width:100%}
+#confirmBtn.okd{background:var(--ok);color:#fff}
+/* why */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why .card .n{font-family:Georgia,serif;font-size:32px;color:var(--gold)}
+.why .card h3{font-size:17px;margin:4px 0 6px}
+.why .card p{font-size:14px;color:#5a514a}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.gal div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3a2c1f,#c9a25b)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+/* contact */
+#contact{background:var(--ink);color:var(--cream)}
+#contact .sub{color:#b8ad9f}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ct .card{background:var(--ink2);border-color:#3a3029;color:var(--cream)}
+.ct p{margin:6px 0}
+iframe{width:100%;height:240px;border:0;border-radius:12px;filter:grayscale(.4)}
+footer{background:#0d0b0a;color:#8b8178;text-align:center;font-size:12px;padding:20px}
+/* widget */
+#bot-t{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:var(--gold2);border:1px solid var(--gold);border-radius:30px;padding:11px 16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.3);display:none;overflow:hidden}
+#bot.show{display:block;animation:pop .3s}
+#bot .bh{background:var(--ink);color:var(--cream);padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#msgs{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:var(--cream)}
+.m.u{background:var(--gold);align-self:flex-end}
+#qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#qs button{background:#fff;border:1px solid var(--gold);border-radius:20px;padding:6px 10px;font-size:12px;cursor:pointer}
+@media(max-width:780px){
+.book,.gg,.grid3,.ct{grid-template-columns:1fr}
+.gal{grid-template-columns:1fr 1fr}.gal div:last-child{display:none}
+header .btn.ghost{display:none}
+.slots{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Coiffeur de la gare</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <span class="b"><button class="go" onclick="go('rdv')">Tester la prise de RDV ↓</button><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Coiffeur%20de%20la%20gare">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c9a25b" stroke-width="2"/>
+      <circle cx="32" cy="32" r="25" fill="#221d19"/>
+      <g stroke="#e4c789" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <circle cx="24" cy="42" r="5"/><circle cx="40" cy="42" r="5"/>
+        <path d="M27 38 L42 16 M37 38 L22 16"/>
+      </g>
+      <text x="32" y="12" font-size="0" fill="#c9a25b">CG</text>
+    </svg>
+    <span>Coiffeur de la gare<small>MARSEILLE · 1ER</small></span>
+  </a>
+  <div><a class="btn ghost sm" href="https://wa.me/33612762909" target="_blank" rel="noopener">WhatsApp</a> <button class="btn sm" onclick="go('rdv')">Prendre RDV</button></div>
+</div></header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <h1>Votre coiffeur à deux pas de <em>la gare Saint-Charles</em></h1>
+    <p>Coupe, dégradé, barbe — Boulevard Maurice Bourdet, Marseille 1er. Réservez votre créneau en 30 secondes, même à 23h ou le dimanche.</p>
+    <button class="btn" onclick="go('rdv')">📅 Réserver mon créneau</button>
+    <a class="btn ghost" href="tel:+33612762909" style="margin-left:6px">📞 06 12 76 29 09</a>
+    <div class="pills"><span>⏱ RDV en 30 s</span><span>🔔 Rappel la veille</span><span>📍 13001 Marseille</span></div>
+  </div>
+</section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous</h2>
+  <p class="sub">Choisissez votre prestation, votre jour et votre heure — c’est confirmé en 1 clic par le salon.</p>
+  <div class="book">
+    <div class="card">
+      <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+      <div class="st" id="s1"><h3>1. Votre prestation</h3><div class="svc" id="svc"></div></div>
+      <div class="st" id="s2" hidden><h3>2. Jour & heure</h3><div class="days" id="days"></div><div class="slots" id="slots"></div><p class="hint">Les créneaux barrés sont déjà réservés.</p></div>
+      <div class="st" id="s3" hidden><h3>3. Vos coordonnées</h3><div class="recap" id="recap"></div>
+        <label for="fn">Prénom & nom</label><input id="fn" placeholder="Ex : Karim B." autocomplete="name">
+        <label for="ft">Téléphone mobile</label><input id="ft" type="tel" placeholder="06 .. .. .. .." autocomplete="tel">
+        <label for="fm">Précision (facultatif)</label><input id="fm" placeholder="Ex : dégradé bas, garder la longueur dessus">
+      </div>
+      <div class="st done" id="s4" hidden><div class="ic">✅</div><h3>Demande envoyée !</h3><p id="okTxt" style="margin:8px 0 14px"></p><p class="hint">Vous recevrez un rappel la veille. Besoin de changer ? Répondez simplement au message.</p><button class="btn sm" style="margin-top:14px" onclick="reset()">Nouveau RDV</button></div>
+      <div class="nav" id="nav"><button class="back" id="bk" onclick="step(cur-1)" style="visibility:hidden">← Retour</button><button class="btn" id="nx" onclick="next()" disabled>Continuer →</button></div>
+    </div>
+    <div class="card side">
+      <h3>📍 Coiffeur de la gare</h3>
+      <ul>
+        <li>Boulevard Maurice Bourdet, 13001 Marseille</li>
+        <li>📞 <a href="tel:+33612762909">06 12 76 29 09</a></li>
+        <li>💬 <a href="https://wa.me/33612762909" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li>
+        <li>🚆 À quelques minutes à pied de la gare Saint-Charles</li>
+      </ul>
+      <p class="hint">Tarifs et durées affichés à titre indicatif pour la démo — ils seront remplacés par vos vrais tarifs.</p>
+    </div>
+  </div>
+
+  <div id="gerant">
+    <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p style="color:#b8ad9f;font-size:14px;margin-top:4px">Pendant que le client range son téléphone, la fiche arrive directement sur votre WhatsApp (06 12 76 29 09).</p>
+    <div class="gg">
+      <div class="notif">
+        <div class="hd">🟢 WhatsApp · Nouveau RDV · à l’instant</div>
+        <div class="bubble" id="nTxt"></div>
+        <div class="t" id="nTime"></div>
+        <button class="btn" id="confirmBtn" onclick="confirmRdv()">✔ Confirmer en 1 clic</button>
+      </div>
+      <div class="notif">
+        <div class="hd">⏰ Rappel automatique anti-lapin · J-1 à 18h</div>
+        <div class="bubble in" id="rTxt"></div>
+        <div class="t">envoyé automatiquement au client</div>
+        <div class="bubble" style="margin-top:8px;align-self:flex-end">OUI ✅</div>
+        <div class="t">Réponse client → RDV maintenu, rien à faire</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Coiffeur de la gare</h2>
+  <p class="sub">Un site simple, rapide sur mobile, qui travaille pendant que vous coupez.</p>
+  <div class="grid3">
+    <div class="card"><div class="n">⏱ 1 h+</div><h3>gagnée par semaine</h3><p>Plus besoin de lâcher la tondeuse pour décrocher : les clients réservent seuls, vous confirmez d’un clic entre deux coupes.</p></div>
+    <div class="card"><div class="n">🌙 24/7</div><h3>clients captés le soir & week-end</h3><p>Ceux qui cherchent « coiffeur Marseille 1er » sur Google à 22h réservent chez vous au lieu d’aller chez le voisin.</p></div>
+    <div class="card"><div class="n">0 €</div><h3>d’abonnement, zéro commission</h3><p>Pas de plateforme qui prend sa part : votre site, vos clients, vos rappels anti-lapin. Site livré en 48h.</p></div>
+  </div>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=70" alt="Coupe homme dégradé" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=70" alt="Taille de barbe" loading="lazy" onerror="this.remove()"></div>
+    <div><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=70" alt="Intérieur salon de coiffure" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub">Boulevard Maurice Bourdet, 13001 Marseille — près de la gare Saint-Charles.</p>
+  <div class="ct">
+    <div class="card">
+      <p>📍 Boulevard Maurice Bourdet, 13001 Marseille</p>
+      <p>📞 <a href="tel:+33612762909">06 12 76 29 09</a></p>
+      <p style="margin-top:14px"><a class="btn wa" href="https://wa.me/33612762909?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">💬 Réserver sur WhatsApp</a></p>
+      <p style="margin-top:10px"><button class="btn" onclick="go('rdv')">📅 Réserver en ligne</button></p>
+    </div>
+    <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=5.374%2C43.300%2C5.386%2C43.306&layer=mapnik"></iframe>
+  </div>
+</div></section>
+
+<footer>© 2026 Coiffeur de la gare · Marseille 1er — Démo réalisée sur mesure · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="bot-t" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">💬 Assistant Coiffeur de la gare <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds à vos questions 24h/24. Que voulez-vous savoir ?</div></div>
+  <div id="qs"></div>
+</div>
+
+<script>
+const SV=[
+ {n:"Coupe homme",d:30,p:20,i:"✂️"},
+ {n:"Coupe + dégradé",d:40,p:25,i:"💈"},
+ {n:"Taille de barbe",d:20,p:12,i:"🧔"},
+ {n:"Coupe + barbe",d:50,p:30,i:"⭐"},
+ {n:"Coupe enfant (-12 ans)",d:25,p:15,i:"👦"}
+];
+const HRS=["09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00","17:00","18:00"];
+const J=["dim","lun","mar","mer","jeu","ven","sam"],M=["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];
+let cur=1,sel={};
+const $=id=>document.getElementById(id);
+function go(id){$(id).scrollIntoView({behavior:"smooth"})}
+function pseudo(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h}
+$("svc").innerHTML=SV.map((s,i)=>`<button data-i="${i}"><span>${s.i} ${s.n}<small>${s.d} min</small></span><b>${s.p} €</b></button>`).join("");
+$("svc").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("svc").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel.s=SV[b.dataset.i];$("nx").disabled=false};
+function buildDays(){
+ const t=new Date();let h="";
+ for(let k=0;k<14;k++){const d=new Date(t);d.setDate(t.getDate()+k);const closed=d.getDay()===0;
+  h+=`<button data-k="${k}" ${closed?"disabled title='Fermé'":""}>${k===0?"Auj.":k===1?"Dem.":J[d.getDay()]}<b>${d.getDate()}</b>${M[d.getMonth()]}</button>`}
+ $("days").innerHTML=h;
+}
+$("days").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;[...$("days").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+ const d=new Date();d.setDate(d.getDate()+ +b.dataset.k);sel.d=d;sel.h=null;$("nx").disabled=true;
+ const now=new Date(),today=+b.dataset.k===0;
+ $("slots").innerHTML=HRS.map((h,i)=>{const [hh,mm]=h.split(":");const past=today&&(+hh*60+ +mm)<=now.getHours()*60+now.getMinutes();
+  const taken=pseudo(d.toDateString()+h)%3===0;return `<button ${past||taken?"disabled":""}>${h}</button>`}).join("");
+};
+$("slots").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;[...$("slots").children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel.h=b.textContent;$("nx").disabled=false};
+function fmt(d){return `${["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`}
+function step(n){
+ if(n<1)return;cur=n;
+ for(let i=1;i<=4;i++)$("s"+i).hidden=i!==n;
+ document.querySelectorAll(".steps div").forEach((x,i)=>x.classList.toggle("on",i<n));
+ $("bk").style.visibility=n>1&&n<4?"visible":"hidden";$("nav").style.display=n===4?"none":"flex";
+ $("nx").textContent=n===3?"Confirmer mon RDV ✔":"Continuer →";
+ if(n===1)$("nx").disabled=!sel.s;
+ if(n===2){$("nx").disabled=!sel.h;if(!$("days").children.length)buildDays()}
+ if(n===3){$("recap").innerHTML=`<b>${sel.s.i} ${sel.s.n}</b> · ${sel.s.d} min · ${sel.s.p} €<br>📅 ${fmt(sel.d)} à <b>${sel.h}</b>`;$("nx").disabled=false}
+}
+function next(){
+ if(cur===3){
+  const n=$("fn").value.trim(),t=$("ft").value.trim();
+  if(n.length<2){$("fn").focus();$("fn").style.borderColor="#c0392b";return}
+  if(t.replace(/\D/g,"").length<9){$("ft").focus();$("ft").style.borderColor="#c0392b";return}
+  sel.n=n;sel.t=t;sel.m=$("fm").value.trim();showGerant();step(4);return;
+ }
+ step(cur+1);
+}
+function showGerant(){
+ const pn=sel.n.split(" ")[0];
+ $("okTxt").innerHTML=`Merci ${pn} ! <b>${sel.s.n}</b> le <b>${fmt(sel.d)} à ${sel.h}</b>.<br>Le salon confirme votre créneau très vite.`;
+ $("nTxt").textContent=`📅 NOUVEAU RDV — Coiffeur de la gare\n\n👤 ${sel.n}\n📞 ${sel.t}\n✂️ ${sel.s.n} (${sel.s.d} min · ${sel.s.p} €)\n🗓 ${fmt(sel.d)} à ${sel.h}${sel.m?"\n📝 "+sel.m:""}\n\nRéservé en ligne via votre site.`;
+ const now=new Date();$("nTime").textContent=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+" ✓✓";
+ $("rTxt").textContent=`Bonjour ${pn} 👋 Petit rappel : RDV demain ${sel.h} chez Coiffeur de la gare (Bd Maurice Bourdet, Marseille 1er) pour « ${sel.s.n} ».\nRépondez OUI pour confirmer ou ANNULER pour libérer le créneau.`;
+ const b=$("confirmBtn");b.classList.remove("okd");b.disabled=false;b.textContent="✔ Confirmer en 1 clic";
+ $("gerant").classList.add("show");setTimeout(()=>go("gerant"),350);
+}
+function confirmRdv(){const b=$("confirmBtn");b.classList.add("okd");b.disabled=true;b.textContent="✅ RDV confirmé — le client a reçu son SMS/WhatsApp";}
+function reset(){sel={};["fn","ft","fm"].forEach(i=>{$(i).value="";$(i).style.borderColor=""});[...document.querySelectorAll(".sel")].forEach(x=>x.classList.remove("sel"));$("slots").innerHTML="";step(1);go("rdv")}
+["fn","ft"].forEach(i=>$(i).addEventListener("input",()=>$(i).style.borderColor=""));
+/* assistant */
+const FAQ=[
+ ["💈 Tarifs & durées",()=>"Exemples de prestations :<br>"+SV.map(s=>`• ${s.n} — ${s.d} min · ${s.p} €`).join("<br>")+"<br><small>(tarifs indicatifs de démo)</small>"],
+ ["📍 Adresse & horaires",()=>"📍 Boulevard Maurice Bourdet, 13001 Marseille, près de la gare Saint-Charles.<br>🕘 Les créneaux disponibles s’affichent en direct dans le module de réservation."],
+ ["📅 Prendre RDV",()=>{setTimeout(()=>{toggleBot();go("rdv")},900);return "Je vous emmène au module de réservation : 3 étapes, 30 secondes ⏱"}],
+ ["📞 Contacter le coiffeur",()=>`📞 <a href="tel:+33612762909">06 12 76 29 09</a><br>💬 <a href="https://wa.me/33612762909" target="_blank" rel="noopener">Écrire sur WhatsApp</a>`]
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button data-i="${i}">${f[0]}</button>`).join("");
+$("qs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=FAQ[b.dataset.i];add(f[0],"u");setTimeout(()=>add(f[1](),"b"),400)};
+function add(h,c){const d=document.createElement("div");d.className="m "+c;d.innerHTML=h;$("msgs").appendChild(d);$("msgs").scrollTop=1e5}
+function toggleBot(){$("bot").classList.toggle("show")}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffeur-de-la-gare-04d2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
