@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coiffeur Raypro — Coiffeur & Barbier à Nantes | Prise de RDV en ligne</title>
+<meta name="description" content="Coiffeur Raypro, Rue Maréchal Joffre à Nantes. Réservez votre coupe, dégradé ou taille de barbe en ligne 24h/24.">
+<style>
+:root{--bg:#0f0e0d;--card:#1a1816;--card2:#23201d;--gold:#c9a25e;--gold2:#e4c58a;--txt:#f3eee7;--mut:#a59d92;--ok:#25d366;--line:#2f2b27}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:40px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1208}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn-wa{background:var(--ok);color:#06280f}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* bandeau */
+#topbar{background:linear-gradient(90deg,#2a2116,#1d1812);border-bottom:1px solid #3a2f20;font-size:13px;position:relative}
+#topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 44px 9px 18px}
+#topbar b{color:var(--gold2)}
+#topbar .pills{color:var(--mut)}
+#topbar .go{background:var(--gold);color:#1a1208;padding:5px 12px;border-radius:20px;font-weight:700;text-decoration:none;white-space:nowrap}
+#topbar .rep{color:var(--gold2);font-size:12px;white-space:nowrap}
+#topbar .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer;padding:4px 8px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(15,14,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-size:20px;line-height:1}
+.logo .n small{display:block;font-family:system-ui;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:3px}
+header nav a{margin-left:18px;color:var(--mut);text-decoration:none;font-size:14px}
+header nav a:hover{color:var(--gold2)}
+@media(max-width:700px){header nav .hide{display:none}}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.3),var(--bg) 96%)}
+.hero .wrap{position:relative;z-index:2;padding:60px 18px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:5px 12px;border-radius:20px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.08;margin:16px 0 12px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{color:#d6cfc5;max-width:560px;font-size:17px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;max-width:720px}
+.benef div{background:rgba(26,24,22,.85);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}
+.benef b{display:block;color:var(--gold2);font-size:14px}
+@media(max-width:640px){.benef{grid-template-columns:1fr}}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:30px}
+.sec-t h2{font-size:clamp(26px,5vw,38px)}
+.sec-t p{color:var(--mut);margin-top:6px}
+/* booking */
+.book{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+@media(max-width:880px){.book{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--gold)}
+.step{display:none}.step.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:20px;margin-bottom:12px}
+.step h3 small{font-family:system-ui;color:var(--mut);font-size:12px;font-weight:400;display:block}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;background:var(--card2);transition:.15s}
+.svc:hover,.svc.sel{border-color:var(--gold)}
+.svc.sel{background:#2c2519}
+.svc .d{color:var(--mut);font-size:12px}
+.svc .p{color:var(--gold2);font-weight:800;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{min-width:64px;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card2);scroll-snap-align:start}
+.day b{display:block;font-size:20px}
+.day small{color:var(--mut);font-size:11px;text-transform:uppercase}
+.day.sel{border-color:var(--gold);background:#2c2519}
+.day.off{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card2);font-weight:600;font-size:14px}
+.slot.sel{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.slot.taken{text-decoration:line-through;opacity:.3;cursor:not-allowed}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--card2);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:6px;border:1px dashed #4a3f2e}
+.recap b{color:var(--gold2)}
+.err{color:#ff8a7a;font-size:13px;margin-top:6px;min-height:18px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:rgba(37,211,102,.15);color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+/* gérant */
+.mgr h3{font-size:18px}
+.mgr .sub{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;border:1px solid #233138}
+.phone .hd{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd8dc;padding-bottom:10px;border-bottom:1px solid #1f2c33;margin-bottom:10px}
+.phone .av{width:30px;height:30px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#06280f;font-weight:800;font-size:13px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:12px 12px 12px 3px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line}
+.bubble.alt{background:#1f2c33}
+.bubble small{display:block;text-align:right;color:#9fb3ad;font-size:11px;margin-top:4px}
+.wait{color:#7d8b91;font-size:13px;text-align:center;padding:30px 10px}
+.mgr .acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.badge{display:inline-block;background:rgba(201,162,94,.15);color:var(--gold2);font-size:11px;padding:3px 9px;border-radius:10px;margin-bottom:8px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--card2)}
+@media(max-width:640px){.gal{grid-template-columns:1fr 1fr}.gal img:last-child{display:none}}
+/* roi */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .big{font-family:Georgia,serif;font-size:32px;color:var(--gold2)}
+.card h3{font-size:17px;margin:4px 0 6px}
+.card p{color:var(--mut);font-size:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:780px){.contact{grid-template-columns:1fr}}
+.contact .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.contact iframe{width:100%;height:100%;min-height:260px;border:0;border-radius:18px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--card);border:1px solid var(--gold);color:var(--gold2);padding:11px 16px;border-radius:30px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px}
+#chat{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;overflow:hidden}
+#chat.on{display:block;animation:f .25s}
+#chat .ch{background:#2a2116;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .ch button{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+#chat .cb{padding:12px;max-height:300px;overflow-y:auto;font-size:14px}
+#chat .m{background:var(--card2);padding:9px 12px;border-radius:12px;margin-bottom:8px}
+#chat .m.u{background:#3a2f1e;margin-left:30px;text-align:right}
+#chat .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#chat .q button{background:transparent;border:1px solid #4a3f2e;color:var(--txt);padding:7px 10px;border-radius:16px;font-size:12.5px;cursor:pointer}
+#chat .q button:hover{border-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div id="topbar"><div class="wrap">
+  <span>✨ <b>Aperçu personnalisé conçu pour Coiffeur Raypro</b></span>
+  <span class="pills">Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant</span>
+  <a class="go" href="#rdv">Tester la prise de RDV ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Coiffeur%20Raypro">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#topbar').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c58a"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="url(#g)">RP</text>
+      <g stroke="url(#g)" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <circle cx="17" cy="10.5" r="2"/><circle cx="31" cy="10.5" r="2"/><path d="M18.5 12 L29 16 M29.5 12 L19 16"/>
+        <path d="M14 37 h20" />
+      </g>
+    </svg>
+    <span class="n">Raypro<small>Coiffeur · Nantes</small></span>
+  </a>
+  <nav><a class="hide" href="#rdv">Réserver</a><a class="hide" href="#gain">Avantages</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="Salon de coiffure Coiffeur Raypro" onerror="this.style.display='none'">
+  <div class="wrap">
+    <span class="tag">Coiffeur & Barbier · Nantes</span>
+    <h1>Coiffeur <em>Raypro</em>,<br>votre coupe réservée en 30 secondes.</h1>
+    <p>Coupe, dégradé, barbe : choisissez votre prestation et votre créneau en ligne, de jour comme de nuit. Rue Maréchal Joffre, 44000 Nantes.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#rdv">📅 Prendre rendez-vous</a>
+      <a class="btn btn-ghost" href="https://wa.me/33749343292?text=Bonjour%20Coiffeur%20Raypro%2C%20je%20souhaite%20un%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="benef">
+      <div><b>🌙 RDV 24h/24</b>Même salon fermé, les clients réservent.</div>
+      <div><b>📵 Moins d’appels manqués</b>Rappel auto J-1 anti-lapin.</div>
+      <div><b>⚡ Fiche en 1 clic</b>Nom, tél., prestation, heure : tout est reçu.</div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv"><div class="wrap">
+  <div class="sec-t"><h2>Réserver chez Coiffeur Raypro</h2><p>Testez comme un client : 4 étapes, moins de 30 secondes.</p></div>
+  <div class="book">
+    <div class="panel">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <div class="step on" data-s="1">
+        <h3>1. Votre prestation<small>Tarifs indicatifs pour la démo — à ajuster avec vos vrais prix.</small></h3>
+        <div id="svcList"></div>
+      </div>
+
+      <div class="step" data-s="2">
+        <h3>2. Votre date & créneau<small>Créneaux barrés = déjà réservés. Horaires d’exemple, configurables.</small></h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div class="step" data-s="3">
+        <h3>3. Vos coordonnées</h3>
+        <div class="recap" id="recap1"></div>
+        <label for="fn">Prénom & nom *</label><input id="fn" autocomplete="name" placeholder="Ex : Karim B.">
+        <label for="ft">Téléphone mobile * (pour le rappel)</label><input id="ft" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        <label for="fm">Précision (facultatif)</label><textarea id="fm" rows="2" placeholder="Ex : dégradé bas, garder la longueur dessus"></textarea>
+        <div class="err" id="err"></div>
+      </div>
+
+      <div class="step" data-s="4">
+        <div class="done">
+          <div class="ic">✓</div>
+          <h3>Demande de RDV envoyée !</h3>
+          <div class="recap" id="recap2" style="text-align:left;margin:12px 0"></div>
+          <p style="color:var(--mut);font-size:14px">Vous recevrez une confirmation, puis un rappel la veille. 👉 Regardez à droite (ou plus bas sur mobile) ce que reçoit le gérant.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-wa" id="waSend" target="_blank" rel="noopener">Envoyer aussi sur WhatsApp</a>
+            <button class="btn btn-ghost" onclick="reset()">Nouveau test</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav" id="navB">
+        <button class="btn btn-ghost" id="prev" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+        <button class="btn btn-gold" id="next" onclick="go(1)" disabled>Continuer →</button>
+      </div>
+    </div>
+
+    <div class="panel mgr" id="mgr">
+      <span class="badge">👁 Démo live</span>
+      <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Sur votre WhatsApp pro (+33 7 49 34 32 92), sans rien ressaisir.</p>
+      <div class="phone">
+        <div class="hd"><div class="av">RP</div><div><b>Réservations Raypro</b><br><small style="color:#7d8b91">en ligne</small></div></div>
+        <div id="feed"><div class="wait">⏳ En attente d’une réservation…<br>Faites un test à gauche.</div></div>
+      </div>
+      <div class="acts" id="acts" style="display:none">
+        <button class="btn btn-gold" id="confBtn" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>
+        <a class="btn btn-ghost" id="callBtn">📞 Appeler le client</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=70" alt="Dégradé réalisé au salon" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 5%22%3E%3Crect width=%224%22 height=%225%22 fill=%22%2323201d%22/%3E%3C/svg%3E'">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=70" alt="Taille de barbe" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 5%22%3E%3Crect width=%224%22 height=%225%22 fill=%22%2323201d%22/%3E%3C/svg%3E'">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=70" alt="Intérieur salon de coiffure" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 5%22%3E%3Crect width=%224%22 height=%225%22 fill=%22%2323201d%22/%3E%3C/svg%3E'">
+  </div>
+</div></section>
+
+<section id="gain" style="background:#141210"><div class="wrap">
+  <div class="sec-t"><h2>Ce que ça change concrètement pour Coiffeur Raypro</h2><p>Un site pro + réservation, livré en 48h.</p></div>
+  <div class="cards">
+    <div class="card"><div class="big">~1h/jour</div><h3>de temps gagné</h3><p>Moins d’appels à décrocher les mains dans les cheveux : le client choisit seul sa prestation et son créneau.</p></div>
+    <div class="card"><div class="big">20h → 9h</div><h3>clients captés le soir & week-end</h3><p>Ceux qui cherchent « coiffeur Nantes » sur Google réservent directement, même salon fermé. Rappel J-1 = moins de lapins.</p></div>
+    <div class="card"><div class="big">0 %</div><h3>zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prélève sur chaque RDV. Votre site, vos clients, vos données. Site vitrine + RDV : 190 €.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-t"><h2>Nous trouver</h2></div>
+  <div class="contact">
+    <div class="panel">
+      <h3 style="margin-bottom:6px">Coiffeur Raypro</h3>
+      <div class="row">📍 <span>Rue Maréchal Joffre, 44000 Nantes</span></div>
+      <div class="row">📞 <a href="tel:+33749343292">+33 7 49 34 32 92</a></div>
+      <div class="row">💬 <a href="https://wa.me/33749343292" target="_blank" rel="noopener">WhatsApp direct</a></div>
+      <div class="row">🕒 <span style="color:var(--mut)">Horaires : à compléter avec le salon</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-gold" href="#rdv">📅 Réserver</a>
+        <a class="btn btn-wa" href="https://wa.me/33749343292?text=Bonjour%20Coiffeur%20Raypro%20!" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+33749343292">Appeler</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Carte Coiffeur Raypro" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.5530%2C47.2170%2C-1.5430%2C47.2230&layer=mapnik&marker=47.2200%2C-1.5480"></iframe>
+  </div>
+</div></section>
+
+<footer>
+  © 2026 Coiffeur Raypro — Rue Maréchal Joffre, 44000 Nantes<br>
+  <span style="font-size:12px">Démo réalisée sur mesure · <a href="mailto:yliesmess@gmail.com?subject=Démo%20Coiffeur%20Raypro" style="color:var(--gold2)">Une question ? Me répondre →</a></span>
+</footer>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="ch">Assistant Raypro <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div class="cb" id="cb"><div class="m">Bonjour 👋 Je réponds à vos questions, même quand le salon est fermé.</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💈 Tarifs & durées ?</button>
+    <button onclick="ask(1)">📍 Horaires & adresse ?</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter le coiffeur</button>
+  </div>
+</div>
+
+<script>
+const PHONE='33749343292';
+const SVC=[
+ {n:'Coupe homme',d:30,p:20},
+ {n:'Coupe + dégradé',d:40,p:25},
+ {n:'Coupe + barbe',d:50,p:30},
+ {n:'Taille de barbe / contours',d:20,p:12},
+ {n:'Coupe enfant (-12 ans)',d:25,p:15}
+];
+const S={step:1,svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const DN=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],MN=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fmtDay=d=>DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];
+
+$('svcList').innerHTML=SVC.map((s,i)=>`<div class="svc" data-i="${i}"><div><b>${s.n}</b><div class="d">⏱ ${s.d} min</div></div><div class="p">${s.p} €</div></div>`).join('');
+document.querySelectorAll('.svc').forEach(el=>el.onclick=()=>{
+  document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+  S.svc=SVC[+el.dataset.i];upd();setTimeout(()=>go(1),220);
+});
+
+const days=[];const t=new Date();
+for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
+$('days').innerHTML=days.map((d,i)=>{const off=d.getDay()===0;return `<div class="day${off?' off':''}" data-i="${i}"><small>${i===0?'Auj.':i===1?'Dem.':DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></div>`}).join('');
+document.querySelectorAll('.day').forEach(el=>el.onclick=()=>{
+  if(el.classList.contains('off'))return;
+  document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+  S.day=days[+el.dataset.i];S.slot=null;renderSlots();upd();
+});
+function renderSlots(){
+  const hrs=[];for(let h=9;h<19;h++){hrs.push(h+':00');hrs.push(h+':30')}
+  const seed=S.day.getDate();const now=new Date();const today=S.day.toDateString()===now.toDateString();
+  $('slots').innerHTML=hrs.map((h,i)=>{
+    const [hh,mm]=h.split(':').map(Number);
+    const past=today&&(hh*60+mm)<=now.getHours()*60+now.getMinutes()+30;
+    const taken=past||((i*7+seed*3)%5===0);
+    return `<div class="slot${taken?' taken':''}" data-h="${h}">${h.replace(':','h')}</div>`}).join('');
+  document.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('taken'))return;
+    document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+    S.slot=el.dataset.h.replace(':','h');upd();
+  });
+}
+function recapHTML(){return `💈 <b>${S.svc.n}</b> — ${S.svc.d} min — ${S.svc.p} €<br>📅 <b>${fmtDay(S.day)}</b> à <b>${S.slot}</b><br>📍 Coiffeur Raypro, Rue Maréchal Joffre, Nantes`}
+function upd(){
+  const ok=(S.step===1&&S.svc)||(S.step===2&&S.day&&S.slot)||S.step===3;
+  $('next').disabled=!ok;
+  $('next').textContent=S.step===3?'Confirmer le RDV ✓':'Continuer →';
+}
+function show(){
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===S.step));
+  document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<S.step));
+  $('prev').style.visibility=S.step>1&&S.step<4?'visible':'hidden';
+  $('navB').style.display=S.step===4?'none':'flex';
+  if(S.step===3)$('recap1').innerHTML=recapHTML();
+  upd();
+}
+function go(dir){
+  if(dir>0&&S.step===3){if(!submit())return}
+  S.step=Math.max(1,Math.min(4,S.step+dir));show();
+  if(S.step===2&&!S.day){const first=document.querySelector('.day:not(.off)');first&&first.click()}
+}
+function submit(){
+  const n=$('fn').value.trim(),p=$('ft').value.replace(/\s/g,'');
+  if(n.length<2){$('err').textContent='Merci d’indiquer votre nom.';return false}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(p)){$('err').textContent='Numéro invalide (ex : 06 12 34 56 78).';return false}
+  $('err').textContent='';
+  const msg=$('fm').value.trim();
+  $('recap2').innerHTML=recapHTML()+`<br>👤 ${esc(n)} — ${esc($('ft').value)}`;
+  const txt=`Bonjour Coiffeur Raypro, je souhaite réserver :\n- ${S.svc.n} (${S.svc.d} min, ${S.svc.p} €)\n- ${fmtDay(S.day)} à ${S.slot}\n- Nom : ${n}\n- Tél : ${$('ft').value}${msg?'\n- Précision : '+msg:''}`;
+  $('waSend').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
+  managerView(n,$('ft').value,msg,p);
+  return true;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function hm(){const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function managerView(n,tel,msg,raw){
+  const prev=new Date(S.day);prev.setDate(prev.getDate()-1);
+  $('feed').innerHTML=`<div class="bubble">🔔 <b>NOUVEAU RDV</b>
+👤 ${esc(n)}
+📞 ${esc(tel)}
+💈 ${S.svc.n} · ${S.svc.d} min · ${S.svc.p} €
+📅 ${fmtDay(S.day)} à ${S.slot}${msg?'\n📝 '+esc(msg):''}
+<small>${hm()} ✓✓</small></div>
+<div class="bubble alt">⏰ <b>Rappel anti-lapin programmé</b>
+SMS/WhatsApp auto au client le ${fmtDay(prev)} à 18h00 :
+« Rappel : RDV demain ${S.slot} chez Coiffeur Raypro. Répondez 1 pour confirmer, 2 pour annuler. »
+<small>Automatique</small></div>`;
+  $('acts').style.display='flex';
+  $('confBtn').disabled=false;$('confBtn').textContent='✅ Confirmer en 1 clic';
+  $('callBtn').href='tel:'+raw;
+  if(innerWidth<880)setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),900);
+}
+function confirmRdv(){
+  $('feed').insertAdjacentHTML('beforeend',`<div class="bubble">✅ <b>RDV confirmé</b> — le client a reçu : « C’est validé ! À ${fmtDay(S.day)} à ${S.slot} chez Coiffeur Raypro 💈 »
+⭐ Demande d’avis Google programmée après la séance.
+<small>${hm()} ✓✓</small></div>`);
+  $('confBtn').disabled=true;$('confBtn').textContent='✓ Confirmé — ajouté à votre agenda';
+}
+function reset(){
+  Object.assign(S,{step:1,svc:null,day:null,slot:null});
+  document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+  $('slots').innerHTML='';['fn','ft','fm'].forEach(i=>$(i).value='');
+  show();$('rdv').scrollIntoView({behavior:'smooth'});
+}
+/* chat */
+function toggleChat(){$('chat').classList.toggle('on')}
+const QA=[
+ ['Tarifs & durées ?',SVC.map(s=>`• ${s.n} : ${s.p} € (${s.d} min)`).join('<br>')+'<br><small style="color:#a59d92">Tarifs indicatifs de démo.</small>'],
+ ['Horaires & adresse ?','📍 Rue Maréchal Joffre, 44000 Nantes.<br>🕒 La réservation en ligne est ouverte 24h/24 ; horaires du salon à compléter.'],
+ ['Prendre RDV','Parfait ! Je vous emmène au module de réservation 👇'],
+ ['Contacter le coiffeur','📞 <a href="tel:+33749343292" style="color:#e4c58a">+33 7 49 34 32 92</a><br>💬 <a href="https://wa.me/33749343292" target="_blank" rel="noopener" style="color:#25d366">Écrire sur WhatsApp</a>']
+];
+function ask(i){
+  const cb=$('cb');cb.insertAdjacentHTML('beforeend',`<div class="m u">${QA[i][0]}</div><div class="m">${QA[i][1]}</div>`);
+  cb.scrollTop=cb.scrollHeight;
+  if(i===2)setTimeout(()=>{toggleChat();$('rdv').scrollIntoView({behavior:'smooth'})},800);
+}
+show();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffeur-raypro-bd41';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
