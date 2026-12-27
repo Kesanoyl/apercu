@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Custo — Garage auto à Toulouse | Devis réparation express</title>
+<meta name="description" content="Garage Custo, Rue Edmond Rostand 31200 Toulouse. Entretien, réparation, freinage, diagnostic. Estimation de devis instantanée et contact WhatsApp.">
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#262d38;--txt:#e9edf2;--mut:#9aa5b4;--acc:#ff6a1a;--acc2:#ffb020;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau démo */
+#demoBar{background:linear-gradient(90deg,#1c2330,#22192a);border-bottom:1px solid var(--line);font-size:13px;color:#cfd6df;position:relative}
+#demoBar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#demoBar b{color:var(--acc2)}
+#demoBar .pill{background:#ffffff10;border-radius:20px;padding:2px 9px;white-space:nowrap}
+#demoBar .go{background:var(--acc);color:#fff;border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#demoBar .reply{color:var(--mut);font-size:12px}
+#demoBar .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:#0e1116ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.b-acc{background:var(--acc);color:#fff}
+.b-wa{background:var(--ok);color:#06210f}
+.b-ghost{background:#ffffff0d;border:1px solid var(--line);color:var(--txt)}
+.hdr-call{padding:9px 14px;font-size:14px}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#ff6a1a33,transparent 50%),linear-gradient(160deg,#141a22,#0e1116)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:56px 18px 48px}
+.tag{display:inline-block;background:#ff6a1a22;color:var(--acc2);border:1px solid #ff6a1a55;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.1;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#c8d0da;max-width:560px;font-size:17px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px}
+.trust span::before{content:"✔ ";color:var(--ok)}
+section{padding:54px 0}
+h2{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+/* Services */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:14px}
+/* Calculateur */
+#devis{background:linear-gradient(180deg,#11161d,#0e1116)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step{font-size:12px;color:var(--acc2);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.opts.s3{grid-template-columns:repeat(3,1fr)}}
+.opt{background:#0e1116;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;cursor:pointer;text-align:left;color:var(--txt);font-size:14px;transition:.15s}
+.opt b{display:block;font-size:14px}
+.opt small{color:var(--mut);font-size:12px}
+.opt.on{border-color:var(--acc);background:#ff6a1a14}
+input,select,textarea{width:100%;background:#0e1116;border:1.5px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.l{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.est{background:linear-gradient(135deg,#ff6a1a,#ff9a1a);color:#1a0d02;border-radius:16px;padding:18px;margin-top:18px}
+.est .lbl{font-size:13px;font-weight:700;opacity:.8}
+.est .val{font-size:34px;font-weight:900;line-height:1.1}
+.est .meta{font-size:13px;margin-top:4px}
+.err{color:#ff7b7b;font-size:13px;min-height:18px;margin-top:6px}
+/* Aperçu gérant */
+.mgr-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-bottom:4px}
+.live{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #25d36699;animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+.phone{background:#0b141a;border:1px solid #1f2c34;border-radius:22px;padding:12px;margin-top:12px}
+.wa-top{display:flex;align-items:center;gap:10px;padding:6px 6px 10px;border-bottom:1px solid #1f2c34}
+.wa-top .av{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px}
+.wa-top small{display:block;color:#8696a0;font-size:11px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:12px 12px 12px 3px;padding:12px;margin:12px 4px 4px;font-size:14px;max-width:96%}
+.bubble .t{font-weight:800;margin-bottom:6px}
+.bubble table{width:100%;border-collapse:collapse;font-size:13px}
+.bubble td{padding:3px 0;vertical-align:top}
+.bubble td:first-child{color:#a8d8cc;width:42%}
+.bubble .time{text-align:right;font-size:11px;color:#a8d8cc;margin-top:6px}
+.prio{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:800}
+.p-hi{background:#ff4d4d;color:#fff}.p-md{background:#ffb020;color:#2a1a00}.p-lo{background:#3a4654;color:#fff}
+.mgr-act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mgr-act .btn{flex:1;padding:11px;font-size:14px}
+.confirmed{display:none;background:#25d3661a;border:1px solid #25d36677;color:#8ff0b3;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:24px 10px}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+/* ROI */
+.roi .card{border-top:3px solid var(--acc)}
+.roi .big{font-size:30px;font-weight:900;color:var(--acc2)}
+.gar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.gar span{background:#ffffff0a;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px}
+/* Contact */
+.contact{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:800px){.contact{grid-template-columns:1fr 1fr}}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:260px;background:#161b22}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;filter:invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;text-align:center}
+/* Barre mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:#0e1116f2;border-top:1px solid var(--line)}
+.sticky .btn{padding:12px 6px;font-size:14px;border-radius:10px}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+@media(max-width:520px){.hdr-call span{display:none}}
+</style>
+</head>
+<body>
+
+<div id="demoBar">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Garage Custo</b> —</span>
+    <span class="pill">✅ Devis déjà qualifiés avant de rappeler</span>
+    <span class="pill">⏱ Gain de temps énorme au téléphone à l'atelier</span>
+    <span class="pill">📱 Clients locaux captés 24h/24 sur mobile</span>
+    <button class="go" onclick="document.getElementById('devis').scrollIntoView()">Tester le devis express ↓</button>
+    <a class="reply" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Garage%20Custo">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Garage Custo">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs>
+        <path d="M32 3l25 14v30L32 61 7 47V17z" fill="#161b22" stroke="url(#lg)" stroke-width="3"/>
+        <circle cx="32" cy="32" r="14" fill="none" stroke="url(#lg)" stroke-width="3" stroke-dasharray="6 3.2"/>
+        <text x="32" y="37.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="15" fill="#fff">GC</text>
+      </svg>
+      <div><strong>GARAGE CUSTO</strong><small>Mécanique · Toulouse</small></div>
+    </a>
+    <a class="btn b-wa hdr-call" href="https://wa.me/33781998540?text=Bonjour%20Garage%20Custo%2C%20j%27ai%20besoin%20d%27un%20renseignement." target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Rue Edmond Rostand · 31200 Toulouse</span>
+    <h1>Votre voiture entre de <span>bonnes mains</span>, à Toulouse.</h1>
+    <p>Entretien, freinage, diagnostic, embrayage, pneus… Obtenez une <b>estimation en 30 secondes</b> et réservez votre passage à l'atelier sans attendre au téléphone.</p>
+    <div class="ctas">
+      <a class="btn b-acc" href="#devis">🧮 Estimer ma réparation</a>
+      <a class="btn b-ghost" href="tel:+33781998540">📞 07 81 99 85 40</a>
+    </div>
+    <div class="trust"><span>Devis clair avant intervention</span><span>Toutes marques</span><span>Toulouse Nord & alentours</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Le quotidien de l'atelier, expliqué simplement.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🛢️</div><h3>Vidange & entretien</h3><p>Huile, filtres, révision constructeur, mise à niveau des fluides.</p></div>
+      <div class="card"><div class="ic">🛞</div><h3>Freinage & pneus</h3><p>Plaquettes, disques, montage-équilibrage, géométrie.</p></div>
+      <div class="card"><div class="ic">🔌</div><h3>Diagnostic électronique</h3><p>Voyant allumé ? Lecture valise et explication claire du défaut.</p></div>
+      <div class="card"><div class="ic">⚙️</div><h3>Mécanique lourde</h3><p>Embrayage, distribution, suspension, échappement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>🧮 Devis express en 30 secondes</h2>
+    <p class="sub">Choisissez votre intervention, obtenez une fourchette indicative, et envoyez votre demande directement au garage.</p>
+    <div class="calc">
+      <form class="panel" id="f" novalidate>
+        <div class="step">1 · Type d'intervention</div>
+        <div class="opts" id="o-type">
+          <button type="button" class="opt on" data-v="vidange"><b>🛢️ Vidange / révision</b><small>entretien courant</small></button>
+          <button type="button" class="opt" data-v="freins"><b>🛞 Freinage</b><small>plaquettes / disques</small></button>
+          <button type="button" class="opt" data-v="diag"><b>🔌 Diagnostic</b><small>voyant, panne</small></button>
+          <button type="button" class="opt" data-v="pneus"><b>🛞 Pneus</b><small>montage + équilibrage</small></button>
+          <button type="button" class="opt" data-v="embrayage"><b>⚙️ Embrayage</b><small>kit complet</small></button>
+          <button type="button" class="opt" data-v="distri"><b>🔧 Distribution</b><small>courroie + pompe</small></button>
+        </div>
+
+        <div class="step">2 · Votre véhicule</div>
+        <div class="opts s3" id="o-cat">
+          <button type="button" class="opt on" data-v="citadine"><b>Citadine</b><small>Clio, 208…</small></button>
+          <button type="button" class="opt" data-v="berline"><b>Berline / SUV</b><small>308, Qashqai…</small></button>
+          <button type="button" class="opt" data-v="utilitaire"><b>Utilitaire</b><small>Kangoo, Trafic…</small></button>
+        </div>
+        <div class="row">
+          <div><label class="l" for="model">Marque / modèle</label><input id="model" placeholder="ex : Peugeot 208"></div>
+          <div><label class="l" for="km">Kilométrage</label><input id="km" inputmode="numeric" placeholder="ex : 98000"></div>
+        </div>
+
+        <div class="step">3 · Urgence</div>
+        <div class="opts s3" id="o-urg">
+          <button type="button" class="opt" data-v="hi"><b>🚨 Urgent</b><small>véhicule immobilisé</small></button>
+          <button type="button" class="opt on" data-v="md"><b>Cette semaine</b><small>je roule encore</small></button>
+          <button type="button" class="opt" data-v="lo"><b>Pas pressé</b><small>je planifie</small></button>
+        </div>
+
+        <div class="est" id="est">
+          <div class="lbl">ESTIMATION INDICATIVE (pièces + main-d'œuvre)</div>
+          <div class="val" id="estVal">—</div>
+          <div class="meta" id="estMeta"></div>
+        </div>
+
+        <div class="step">4 · Vos coordonnées</div>
+        <div class="row">
+          <div><label class="l" for="name">Prénom</label><input id="name" placeholder="ex : Karim" autocomplete="given-name"></div>
+          <div><label class="l" for="tel">Téléphone</label><input id="tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel"></div>
+        </div>
+        <label class="l" for="msg">Précisions (facultatif)</label>
+        <textarea id="msg" rows="2" placeholder="ex : bruit métallique au freinage depuis 3 jours"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn b-acc" style="width:100%;margin-top:6px" type="submit">Envoyer ma demande au garage →</button>
+        <p class="note">Estimation non contractuelle : le prix définitif est confirmé par le garage après contrôle du véhicule.</p>
+      </form>
+
+      <aside class="panel" id="mgr">
+        <div class="mgr-h"><span class="live"></span>Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <p class="note" style="margin-top:0">Démo pour Garage Custo : chaque demande arrive déjà qualifiée sur votre WhatsApp (07 81 99 85 40), sans aucun appel à prendre en plein travail.</p>
+        <div class="phone">
+          <div class="wa-top"><div class="av">GC</div><div><b style="font-size:14px">Garage Custo · Demandes</b><small>en ligne</small></div></div>
+          <div id="feed"><div class="empty">👈 Remplissez le formulaire et envoyez :<br>la fiche client complète apparaît ici en direct.</div></div>
+        </div>
+        <div class="confirmed" id="ok"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage Custo</h2>
+    <p class="sub">Moins de téléphone qui sonne pendant que vous avez les mains dans le moteur, plus de rendez-vous prêts à signer.</p>
+    <div class="grid">
+      <div class="card"><div class="big">≈ 1 h/jour</div><h3>de temps gagné</h3><p>Le client a déjà indiqué véhicule, kilométrage, panne et urgence : vous rappelez seulement pour fixer le rendez-vous.</p></div>
+      <div class="card"><div class="big">24h/24</div><h3>clients captés le soir & le week-end</h3><p>Le voyant s'allume un dimanche soir ? Le client trouve Garage Custo sur Google et vous envoie sa demande depuis son mobile.</p></div>
+      <div class="card"><div class="big">0 €</div><h3>d'abonnement ni commission</h3><p>Pas de plateforme intermédiaire : les demandes arrivent directement chez vous, le site vous appartient.</p></div>
+    </div>
+    <div class="gar">
+      <span>📍 Zone : Toulouse 31200 · Minimes · Barrière de Paris · Toulouse Nord</span>
+      <span>🧾 Devis clair avant toute intervention</span>
+      <span>🚗 Toutes marques</span>
+      <span>💬 Réponse rapide par WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap contact">
+    <div class="card">
+      <h2>Contact & accès</h2>
+      <p class="sub" style="margin-bottom:16px">Une panne, un bruit suspect ? Écrivez-nous ou appelez directement l'atelier.</p>
+      <p style="margin-bottom:6px">📍 <b>Rue Edmond Rostand, 31200 Toulouse</b></p>
+      <p style="margin-bottom:18px">📞 <a href="tel:+33781998540"><b>07 81 99 85 40</b></a> (appel & WhatsApp)</p>
+      <div style="display:grid;gap:10px">
+        <a class="btn b-acc" href="tel:+33781998540">🚨 Appel d'urgence — 07 81 99 85 40</a>
+        <a class="btn b-wa" href="https://wa.me/33781998540?text=Bonjour%20Garage%20Custo%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+        <a class="btn b-ghost" href="#devis">🧮 Estimer ma réparation</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Plan d'accès Garage Custo" src="https://www.openstreetmap.org/export/embed.html?bbox=1.43%2C43.61%2C1.46%2C43.63&layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Garage Custo · Rue Edmond Rostand, 31200 Toulouse · <a href="tel:+33781998540">07 81 99 85 40</a><br>
+  <span style="font-size:12px">Démo personnalisée — <a href="mailto:yliesmess@gmail.com">contact concepteur</a></span></div>
+</footer>
+
+<nav class="sticky">
+  <a class="btn b-acc" href="tel:+33781998540">📞 Appeler</a>
+  <a class="btn b-wa" href="https://wa.me/33781998540?text=Bonjour%20Garage%20Custo%2C%20j%27ai%20besoin%20d%27un%20devis." target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn b-ghost" href="#devis">🧮 Devis</a>
+</nav>
+
+<script>
+const WA='33781998540';
+const S={type:'vidange',cat:'citadine',urg:'md'};
+const TYPES={vidange:['Vidange / révision',[90,180],'1 h'],freins:['Freinage (plaquettes/disques)',[120,320],'1 h 30'],diag:['Diagnostic électronique',[50,90],'30-45 min'],pneus:['Pneus (montage + équilibrage)',[60,140],'45 min'],embrayage:['Embrayage (kit complet)',[550,950],'1 jour'],distri:['Distribution (courroie + pompe)',[450,850],'1 jour']};
+const CAT={citadine:['Citadine',1],berline:['Berline / SUV',1.2],utilitaire:['Utilitaire',1.3]};
+const URG={hi:['Urgent — immobilisé','p-hi','À rappeler en priorité'],md:['Cette semaine','p-md','Rappel dans la journée'],lo:['Pas pressé','p-lo','À planifier']};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function bind(gid,key){$(gid).querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{$(gid).querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[key]=b.dataset.v;calc();}));}
+bind('o-type','type');bind('o-cat','cat');bind('o-urg','urg');
+function range(){const t=TYPES[S.type],k=CAT[S.cat][1];let km=parseInt(($('km').value||'').replace(/\D/g,''))||0;let f=km>150000?1.1:1;const r=v=>Math.round(v*k*f/5)*5;return [r(t[1][0]),r(t[1][1])];}
+function calc(){const [a,b]=range(),t=TYPES[S.type];$('estVal').textContent=a+' € – '+b+' €';$('estMeta').textContent=t[0]+' · '+CAT[S.cat][0]+' · immobilisation ≈ '+t[2]+(S.urg==='hi'?' · prise en charge prioritaire':'');}
+$('km').addEventListener('input',calc);calc();
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),tel=$('tel').value.trim(),digits=tel.replace(/\D/g,'');
+  if(!name){$('err').textContent='Indiquez votre prénom.';$('name').focus();return;}
+  if(digits.length<10){$('err').textContent='Indiquez un numéro de téléphone valide (10 chiffres).';$('tel').focus();return;}
+  $('err').textContent='';
+  const [a,b]=range(),t=TYPES[S.type],u=URG[S.urg];
+  const model=$('model').value.trim()||'Non précisé',km=$('km').value.trim()?($('km').value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' km'):'Non précisé',msg=$('msg').value.trim();
+  const now=new Date(),hh=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const ref='GC-'+String(now.getTime()).slice(-5);
+  const waTxt=`Bonjour Garage Custo, demande de devis ${ref}\n• Intervention : ${t[0]}\n• Véhicule : ${model} (${CAT[S.cat][0]}) — ${km}\n• Urgence : ${u[0]}\n• Estimation en ligne : ${a}–${b} €\n• Nom : ${name} — ${tel}${msg?'\n• Précisions : '+msg:''}`;
+  $('feed').innerHTML=`<div class="bubble">
+    <div class="t">🔔 Nouvelle demande de devis · ${ref}</div>
+    <table>
+      <tr><td>Client</td><td><b>${esc(name)}</b></td></tr>
+      <tr><td>Téléphone</td><td><a href="tel:${esc(digits)}" style="color:#fff"><b>${esc(tel)}</b></a></td></tr>
+      <tr><td>Intervention</td><td>${t[0]}</td></tr>
+      <tr><td>Véhicule</td><td>${esc(model)} · ${CAT[S.cat][0]}</td></tr>
+      <tr><td>Kilométrage</td><td>${esc(km)}</td></tr>
+      <tr><td>Urgence</td><td><span class="prio ${u[1]}">${u[0]}</span></td></tr>
+      <tr><td>Estimation affichée</td><td><b>${a} – ${b} €</b></td></tr>
+      ${msg?`<tr><td>Précisions</td><td>« ${esc(msg)} »</td></tr>`:''}
+      <tr><td>Action conseillée</td><td>${u[2]}</td></tr>
+    </table>
+    <div class="time">${hh} ✓✓</div>
+  </div>
+  <div class="mgr-act">
+    <button class="btn b-wa" id="conf" type="button">✅ Confirmer en 1 clic</button>
+    <a class="btn b-ghost" href="tel:${esc(digits)}">📞 Rappeler</a>
+  </div>`;
+  $('ok').style.display='none';
+  $('conf').addEventListener('click',function(){
+    this.textContent='✓ Confirmé';this.disabled=true;this.style.opacity=.7;
+    $('ok').style.display='block';
+    $('ok').innerHTML=`✅ <b>Rendez-vous confirmé.</b> ${esc(name)} reçoit automatiquement : « Bonjour ${esc(name)}, Garage Custo a bien reçu votre demande (${t[0]}). Nous vous rappelons pour fixer le créneau. Adresse : Rue Edmond Rostand, 31200 Toulouse. »<br><span style="opacity:.8;font-size:12px">+ relance automatique si le client ne répond pas sous 24 h.</span>`;
+  });
+  $('ok').insertAdjacentHTML('afterend','');
+  const send=document.createElement('a');
+  send.className='btn b-wa';send.style.cssText='width:100%;margin-top:10px';send.target='_blank';send.rel='noopener';
+  send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(waTxt);
+  send.textContent='💬 Envoyer réellement cette fiche sur WhatsApp';
+  const old=$('realSend');if(old)old.remove();send.id='realSend';$('mgr').appendChild(send);
+  if(window.innerWidth<900)$('mgr').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('y').textContent=new Date().getFullYear();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-custo-08fd';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
