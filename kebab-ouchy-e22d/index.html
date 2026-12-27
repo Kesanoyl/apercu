@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kebab Ouchy · Click & Collect Lausanne</title>
+<meta name="description" content="Kebab Ouchy à Lausanne : commandez en ligne, retirez en 15-20 min, payez au comptoir.">
+<meta name="theme-color" content="#bb101b">
+<style>
+:root{--r:#bb101b;--r2:#a10e17;--ink:#1c1414;--mut:#6f6262;--bg:#fbf7f3;--card:#fff;--line:#eee3dc;--ok:#1f9d55;--wa:#25d366;--gold:#f2b544;--rad:16px;--sh:0 6px 24px rgba(60,20,20,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--r)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau */
+#promo{background:#1c1414;color:#f6eee9;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:#ffd28a}
+#promo .pb{display:inline-flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:4px 0}
+#promo .pb span:before{content:"✓ ";color:#7ee2a0}
+#promo .pa{display:inline-flex;gap:10px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+#promo .pa a{font-weight:600;text-decoration:none;padding:4px 10px;border-radius:99px;background:var(--r)}
+#promo .pa a.ghost{background:transparent;border:1px solid #6b5656}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;color:#ccc;font-size:18px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,243,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:12px;object-fit:contain}
+.brand b{font-size:18px;letter-spacing:-.3px;display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--mut)}
+.kbtn{display:flex;align-items:center;gap:6px;background:#1c1414;color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.kbtn .cnt{background:var(--gold);color:#1c1414;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;padding:0 5px}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--r) 0%,var(--r2) 55%,#5a0a10 100%)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:luminosity}
+.hero .in{position:relative;padding:46px 16px 50px;max-width:1100px;margin:0 auto}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;letter-spacing:-1px;max-width:640px}
+.hero p{margin:14px 0 22px;max-width:520px;opacity:.93;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.w{background:#fff;color:var(--r)}
+.btn.o{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn.r{background:var(--r);color:#fff;box-shadow:0 6px 18px rgba(187,16,27,.3)}
+.btn.g{background:var(--wa);color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:13px}
+.pills span{background:rgba(0,0,0,.22);padding:6px 11px;border-radius:99px}
+/* Carte */
+section{padding:44px 0}
+h2{font-size:clamp(24px,5.5vw,34px);letter-spacing:-.6px;line-height:1.15}
+.sub{color:var(--mut);margin:6px 0 20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:30}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px;transition:.2s}
+.cats button.on{background:var(--r);border-color:var(--r);color:#fff}
+.lay{display:grid;gap:22px}
+@media(min-width:900px){.lay{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:80px}}
+.grid{display:grid;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.it{background:var(--card);border-radius:var(--rad);padding:14px;display:flex;gap:12px;box-shadow:var(--sh);border:1px solid var(--line);animation:fade .35s ease}
+.it .ic{width:62px;height:62px;flex:none;border-radius:14px;background:#fdecea;display:grid;place-items:center;font-size:32px}
+.it h3{font-size:15.5px;line-height:1.25}
+.it p{font-size:12.5px;color:var(--mut);margin:3px 0 8px}
+.it .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--r)}
+.add{background:var(--r);color:#fff;padding:7px 13px;border-radius:10px;font-weight:700;font-size:13px;transition:.15s}
+.add.done{background:var(--ok)}
+.badge{font-size:10.5px;font-weight:700;background:#fff4dc;color:#94610a;padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:middle}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Panier */
+.cartbox{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px}
+.cartbox h3{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.empty{color:var(--mut);font-size:14px;padding:16px 0;text-align:center}
+.li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.li .n{flex:1}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:8px;background:#f5ece7;font-weight:800}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:12px 0 4px}
+.save{font-size:12px;color:var(--ok);background:#e9f8ef;padding:7px 10px;border-radius:10px;margin-bottom:12px}
+.fld{margin-bottom:10px}
+.fld label{font-size:12.5px;font-weight:600;display:block;margin-bottom:4px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.slots label{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:600;text-align:center;cursor:pointer}
+.slots input{display:none}
+.slots label:has(input:checked){border-color:var(--r);background:#fdf0ef;color:var(--r)}
+.pay{font-size:12.5px;color:var(--mut);margin:8px 0 12px;text-align:center}
+.full{width:100%}
+.btn:disabled{opacity:.45;pointer-events:none}
+/* Barre mobile panier */
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:45;background:var(--r);color:#fff;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;font-weight:700;box-shadow:0 10px 30px rgba(187,16,27,.4)}
+@media(min-width:900px){#mbar{display:none!important}}
+/* Aperçu gérant */
+#mgr{display:none;margin-top:16px;border:2px dashed var(--r);border-radius:18px;padding:14px;background:#fffaf8;animation:fade .4s}
+#mgr h4{font-size:14px;color:var(--r);margin-bottom:10px}
+.wa{background:#e7ddd3;border-radius:14px;padding:12px}
+.wa .top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wa .top i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal;color:#fff}
+.bub{background:#dcf8c6;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13px;white-space:pre-line;font-family:inherit}
+.bub small{display:block;text-align:right;color:#6c7a64;font-size:10.5px}
+.okc{display:none;margin-top:10px;background:#e9f8ef;color:var(--ok);font-weight:700;padding:10px;border-radius:12px;font-size:13px;text-align:center}
+/* Cuisine */
+#kitchen{background:#141011;color:#f2eaea;border-radius:24px;padding:22px 16px;margin:0 12px}
+#kitchen h2{color:#fff}
+#kitchen .sub{color:#b9a9a9}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.kstats div{background:#221b1c;border-radius:12px;padding:8px 12px;font-size:13px}
+.kstats b{font-size:18px;display:block}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.od{background:#221b1c;border-radius:16px;padding:14px;border-left:5px solid var(--gold);animation:fade .4s}
+.od.prep{border-color:#3b82f6}.od.ready{border-color:var(--ok);opacity:.85}
+.od .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.od .st{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#4a3a14;color:var(--gold)}
+.od.prep .st{background:#1b2c4d;color:#8fb6ff}.od.ready .st{background:#123d26;color:#7ee2a0}
+.od ul{list-style:none;font-size:14px;margin:8px 0}
+.od .meta{font-size:12.5px;color:#b9a9a9}
+.od .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.od .acts button,.od .acts a{flex:1;min-width:90px;padding:9px 8px;border-radius:10px;font-size:12.5px;font-weight:700;text-align:center;text-decoration:none;background:#352a2b;color:#fff}
+.od .acts .a1{background:#1f6f43}.od .acts .a2{background:#c2410c}.od .acts .a3{background:var(--wa);color:#08321a}
+.knote{margin-top:16px;font-size:13px;background:#221b1c;padding:12px;border-radius:12px;color:#d8c9c9}
+.kempty{text-align:center;color:#8f7f7f;padding:26px 8px;border:1.5px dashed #3a2f30;border-radius:16px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border-radius:var(--rad);padding:18px;border:1px solid var(--line);box-shadow:var(--sh)}
+.rc .e{font-size:28px}.rc h3{font-size:17px;margin:6px 0 4px}.rc p{font-size:14px;color:var(--mut)}
+.rc strong{color:var(--r)}
+/* Contact */
+.contact{background:#fff;border-radius:20px;padding:20px;border:1px solid var(--line);display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr;align-items:center}}
+.contact p{margin:3px 0;font-size:15px}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:26px 16px}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:14px;z-index:50}
+#botBtn{background:#1c1414;color:#fff;border-radius:99px;padding:12px 14px;font-weight:700;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#botP{display:none;position:absolute;right:0;bottom:56px;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;animation:fade .25s}
+#botP .bh{background:var(--r);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#botMsgs{max-height:280px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.m{padding:9px 12px;border-radius:14px;max-width:88%}
+.m.b{background:#f5ece7;align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--r);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{border:1.5px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:#1c1414;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:99;transition:transform .3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div>Aperçu Click &amp; Collect personnalisé conçu pour <b>Kebab Ouchy</b></div>
+  <div class="pb"><span>Click &amp; Collect direct (0 % commission UberEats/Deliveroo)</span><span>Vraie carte + panier mobile en 30 secondes</span><span>Commandes reçues en direct sur écran cuisine / WhatsApp</span></div>
+  <div class="pa"><a href="#carte">Tester la commande ↓</a><a class="ghost" href="mailto:yliesmess@gmail.com?subject=Kebab%20Ouchy%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap hd">
+  <a class="brand" href="#top">
+    <img src="https://kebabouchy.ch/assets/kebab-ouchy-logo.png" alt="Kebab Ouchy" onerror="this.replaceWith(document.getElementById('logoSvg').content.cloneNode(true))">
+    <span><b>Kebab Ouchy</b><small>Lausanne · Click &amp; Collect</small></span>
+  </a>
+  <button class="kbtn" onclick="goK()">📟 Écran Cuisine <span class="cnt" id="kCount">0</span></button>
+</div></header>
+<template id="logoSvg"><svg viewBox="0 0 48 48" aria-label="Kebab Ouchy"><rect width="48" height="48" rx="12" fill="#bb101b"/><path d="M24 7v34" stroke="#f2b544" stroke-width="2.2" stroke-linecap="round"/><path d="M16 14h16l-2 6H18zM15 21h18l-2 6H17zM16 28h16l-2 6H18z" fill="#fff" opacity=".95"/><circle cx="24" cy="9" r="2.4" fill="#f2b544"/><text x="24" y="45.5" font-size="6" text-anchor="middle" fill="#fff" font-family="system-ui" font-weight="800">OUCHY</text></svg></template>
+
+<div class="hero" id="top">
+  <img class="bg" src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="in">
+    <span class="tag">📍 Ouchy · Avenue de Rhodanie, Lausanne</span>
+    <h1>Votre kebab prêt en 15 min.<br>Commandé en 30 secondes.</h1>
+    <p>Choisissez sur la carte, passez récupérer au bord du lac, payez au comptoir. Pas d’appel, pas d’attente, pas de commission.</p>
+    <div class="cta">
+      <a class="btn w" href="#carte">🥙 Commander maintenant</a>
+      <a class="btn o" href="https://wa.me/41789109132?text=Bonjour%20Kebab%20Ouchy%2C%20je%20souhaite%20commander" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills"><span>⏱ Retrait 15-20 min</span><span>💳 Paiement au comptoir</span><span>🥩 Viande grillée à la broche</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Ajoutez, ajustez, validez — votre commande part directement en cuisine.</p>
+  <div class="cats" id="cats"></div>
+  <div class="lay">
+    <div class="grid" id="menu"></div>
+    <aside class="cartbox" id="cartbox">
+      <h3>🛍 Votre commande <span id="cartN" style="font-size:13px;color:var(--mut)"></span></h3>
+      <div id="lines"><p class="empty">Votre panier est vide.<br>Ajoutez un kebab pour commencer 🥙</p></div>
+      <div class="tot"><span>Total</span><span id="total">0.00 CHF</span></div>
+      <div class="save" id="save" style="display:none"></div>
+      <form id="form" autocomplete="on">
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked>⚡ Dès que possible<br><small>15-20 min</small></label>
+          <label><input type="radio" name="slot" value="time">🕒 Heure précise<br><small>choisir</small></label>
+        </div>
+        <div class="fld" id="timeF" style="display:none"><label for="time">Heure de retrait</label><select id="time"></select></div>
+        <div class="fld"><label for="nm">Prénom / Nom</label><input id="nm" required placeholder="ex : Karim" autocomplete="name"></div>
+        <div class="fld"><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="+41 7x xxx xx xx" autocomplete="tel"></div>
+        <div class="fld"><label for="rem">Remarque (sauce, sans oignon…)</label><textarea id="rem" rows="2" placeholder="ex : sauce blanche + piquante, sans oignon"></textarea></div>
+        <button class="btn r full" id="sub" disabled>Valider ma commande</button>
+        <p class="pay">💳 Paiement sur place (cash, carte, TWINT) · aucun prépaiement</p>
+      </form>
+      <div id="mgr">
+        <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+        <div class="wa">
+          <div class="top"><i>✓</i> WhatsApp · Kebab Ouchy Commandes</div>
+          <div class="bub" id="bub"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn r" style="flex:1;padding:11px" id="cBtn" onclick="mgrConfirm()">✅ Confirmer en 1 clic</button>
+          <button class="btn" style="flex:1;padding:11px;background:#1c1414;color:#fff" onclick="goK()">📟 Voir l’écran Cuisine</button>
+        </div>
+        <div class="okc" id="okc">✅ Confirmé ! Le client reçoit : « Votre commande est acceptée, prête dans 15 min 🥙 »</div>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<div id="kitchen">
+  <div class="wrap" style="padding:0">
+    <h2>📟 Espace Cuisine · Commandes reçues</h2>
+    <p class="sub">Ce que votre équipe voit en direct sur la tablette du comptoir. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="kstats"><div><b id="sW">0</b>En attente</div><div><b id="sP">0</b>En préparation</div><div><b id="sR">0</b>Prêtes</div><div><b id="sT">0</b>CHF encaissables</div></div>
+    <div class="orders" id="orders"></div>
+    <p class="knote">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec un bip sonore. Statuts : En attente → En préparation → Prête.
+      <button onclick="resetK()" style="text-decoration:underline;color:#b9a9a9;font-size:12px;margin-left:6px">Vider la démo</button></p>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Kebab Ouchy</h2>
+  <p class="sub">Sans abonnement, sans commission, sur votre propre site.</p>
+  <div class="roi">
+    <div class="rc"><div class="e">💸</div><h3>0 % de commission</h3><p>Sur une commande de 25 CHF, les plateformes prennent <strong>6 à 7.50 CHF</strong>. Ici, <strong>100 % vous reste</strong> — sur chaque commande, chaque soir.</p></div>
+    <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Plus besoin de décrocher en garnissant. Les commandes arrivent <strong>écrites, claires, sans erreur</strong> de sauce ou d’oubli.</p></div>
+    <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Suggestions frites + boisson + baklava au moment de valider : en moyenne <strong>+15 à 20 %</strong> par commande, et des clients captés le soir & le week-end au bord du lac.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2 style="font-size:24px">Kebab Ouchy</h2>
+      <p>📍 Avenue de Rhodanie, 1006 Lausanne</p>
+      <p>📞 <a href="tel:+41789109132">+41 78 910 91 32</a></p>
+      <p>🌐 <a href="https://kebabouchy.ch/" target="_blank" rel="noopener">kebabouchy.ch</a></p>
+    </div>
+    <div class="cta">
+      <a class="btn g" href="https://wa.me/41789109132?text=Bonjour%20Kebab%20Ouchy%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn r" href="tel:+41789109132">📞 Appeler</a>
+      <a class="btn" style="border:1.5px solid var(--line)" href="https://maps.google.com/?q=Avenue+de+Rhodanie+1006+Lausanne" target="_blank" rel="noopener">🗺 Itinéraire</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Kebab Ouchy · Lausanne — Démo Click &amp; Collect personnalisée · <a href="mailto:yliesmess@gmail.com">Une question ? yliesmess@gmail.com</a></footer>
+
+<button id="mbar" onclick="document.getElementById('cartbox').scrollIntoView({behavior:'smooth'})"><span id="mbN">Voir le panier</span><span id="mbT">0.00 CHF</span></button>
+
+<div id="bot">
+  <div id="botP">
+    <div class="bh"><span>💬 Assistant Kebab Ouchy</span><button onclick="tBot()" style="color:#fff">×</button></div>
+    <div id="botMsgs"><div class="m b">Salut 👋 Je réponds 24/7. Que voulez-vous savoir ?</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="botBtn" onclick="tBot()">💬 Assistant 24/7</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU=[
+ {id:1,c:"Kebabs",e:"🥙",n:"Kebab pain",d:"Pain maison, viande grillée, crudités, sauce au choix",p:13,b:"Best-seller"},
+ {id:2,c:"Kebabs",e:"🌯",n:"Dürüm (galette)",d:"Galette roulée, viande, salade, tomate, oignon, sauce",p:14},
+ {id:3,c:"Kebabs",e:"🍽",n:"Assiette kebab",d:"Viande, frites, salade, sauce blanche & pain",p:20},
+ {id:4,c:"Kebabs",e:"🌮",n:"Tacos maison",d:"Viande au choix, frites, sauce fromagère",p:15},
+ {id:5,c:"Végé",e:"🧆",n:"Dürüm falafel",d:"Falafels maison, houmous, crudités",p:13,b:"Végé"},
+ {id:6,c:"Végé",e:"🥗",n:"Assiette falafel",d:"Falafels, houmous, taboulé, salade",p:18},
+ {id:7,c:"Menus",e:"🍟",n:"Menu kebab",d:"Kebab pain + frites + boisson 33cl",p:18,b:"−2 CHF"},
+ {id:8,c:"Menus",e:"🍔",n:"Menu burger",d:"Burger bœuf, frites + boisson 33cl",p:17},
+ {id:9,c:"Accompagnements",e:"🍟",n:"Frites",d:"Portion croustillante",p:5},
+ {id:10,c:"Accompagnements",e:"🧀",n:"Frites fromage",d:"Frites + sauce fromagère",p:6.5},
+ {id:11,c:"Boissons",e:"🥤",n:"Soda 33cl",d:"Coca, Fanta, Sprite, Ice Tea",p:3.5},
+ {id:12,c:"Boissons",e:"🥛",n:"Ayran",d:"Boisson au yaourt traditionnelle",p:3},
+ {id:13,c:"Desserts",e:"🍯",n:"Baklava (2 pcs)",d:"Pistache & miel",p:4.5}
+];
+const CATS=["Tout",...new Set(MENU.map(m=>m.c))];
+const $=id=>document.getElementById(id);
+const f=n=>n.toFixed(2)+" CHF";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat="Tout",lastId=null;
+let orders=JSON.parse(localStorage.getItem("ko_orders")||"[]");
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+
+function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button class="${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ $("menu").innerHTML=MENU.filter(m=>cat==="Tout"||m.c===cat).map(m=>`<div class="it"><div class="ic">${m.e}</div><div style="flex:1">
+ <h3>${m.n}${m.b?`<span class="badge">${m.b}</span>`:""}</h3><p>${m.d}</p>
+ <div class="row"><span class="price">${f(m.p)}</span><button class="add" id="a${m.id}" onclick="add(${m.id})">+ Ajouter</button></div></div></div>`).join("")}
+function add(id){
+ cart[id]=(cart[id]||0)+1;renderCart();
+ const b=$("a"+id);if(b){b.textContent="✓ Ajouté";b.classList.add("done");setTimeout(()=>{b.textContent="+ Ajouter";b.classList.remove("done")},900)}
+ toast("🥙 "+MENU.find(m=>m.id===id).n+" ajouté")}
+function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];renderCart()}
+function totals(){let n=0,t=0;for(const id in cart){const m=MENU.find(x=>x.id==id);n+=cart[id];t+=m.p*cart[id]}return{n,t}}
+function renderCart(){
+ const {n,t}=totals(),ids=Object.keys(cart);
+ $("lines").innerHTML=ids.length?ids.map(id=>{const m=MENU.find(x=>x.id==id);return`<div class="li"><span class="n">${m.e} ${m.n}</span>
+ <div class="q"><button type="button" onclick="qty(${id},-1)">−</button><b>${cart[id]}</b><button type="button" onclick="qty(${id},1)">+</button></div>
+ <b style="min-width:72px;text-align:right">${f(m.p*cart[id])}</b></div>`}).join(""):`<p class="empty">Votre panier est vide.<br>Ajoutez un kebab pour commencer 🥙</p>`;
+ $("total").textContent=f(t);$("cartN").textContent=n?n+" article"+(n>1?"s":""):"";
+ const s=$("save");if(t>0){s.style.display="block";s.textContent=`💚 Sur une plateforme, ~${f(t*.28)} partiraient en commission. Ici : 0 CHF.`}else s.style.display="none";
+ $("sub").disabled=!n;$("sub").textContent=n?`Valider ma commande · ${f(t)}`:"Valider ma commande";
+ $("mbar").style.display=n?"flex":"none";$("mbN").textContent=`🛍 Voir le panier (${n})`;$("mbT").textContent=f(t)}
+
+function fillTimes(){
+ const s=$("time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h="";
+ for(let i=0;i<16;i++){const x=new Date(d.getTime()+i*15*60000);const v=x.toTimeString().slice(0,5);h+=`<option>${v}</option>`}s.innerHTML=h}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$("timeF").style.display=r.value==="time"&&r.checked?"block":"none"});
+
+$("form").onsubmit=e=>{
+ e.preventDefault();const {n,t}=totals();if(!n)return;
+ const nm=$("nm").value.trim(),tel=$("tel").value.trim();
+ if(nm.length<2||tel.replace(/\D/g,"").length<9){toast("⚠️ Vérifiez nom et téléphone");return}
+ const asap=document.querySelector('input[name=slot]:checked').value==="asap";
+ const pick=asap?new Date(Date.now()+18*60000).toTimeString().slice(0,5):$("time").value;
+ const num=101+orders.reduce((m,o)=>Math.max(m,o.num-100),0);
+ const o={id:Date.now(),num,name:nm,tel,rem:$("rem").value.trim(),asap,pick,total:t,st:"wait",at:new Date().toTimeString().slice(0,5),
+  items:Object.keys(cart).map(id=>{const m=MENU.find(x=>x.id==id);return{n:m.n,q:cart[id]}})};
+ orders.unshift(o);save();lastId=o.id;
+ $("bub").textContent=`🔔 NOUVELLE COMMANDE #CMD-${num}\n👤 ${nm} · ${tel}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n${o.rem?"📝 "+o.rem+"\n":""}⏱ Retrait : ${asap?"Dès que possible (~"+pick+")":pick}\n💰 Total : ${f(t)} · paiement au comptoir`;
+ $("bub").insertAdjacentHTML("beforeend",`<small>${o.at} ✓✓</small>`);
+ $("mgr").style.display="block";$("okc").style.display="none";$("cBtn").disabled=false;$("cBtn").textContent="✅ Confirmer en 1 clic";
+ cart={};renderCart();$("rem").value="";
+ toast(`✅ Commande #CMD-${num} envoyée !`);
+ setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth",block:"center"}),250)};
+
+function mgrConfirm(){setSt(lastId,"prep");$("okc").style.display="block";$("cBtn").disabled=true;$("cBtn").textContent="✓ Confirmée"}
+function save(){localStorage.setItem("ko_orders",JSON.stringify(orders.slice(0,30)));renderK()}
+function setSt(id,st){const o=orders.find(x=>x.id===id);if(o){o.st=st;save();toast(st==="prep"?`🔥 #CMD-${o.num} en préparation`:`✅ #CMD-${o.num} prête !`)}}
+function waLink(o){
+ const intl=o.tel.replace(/\D/g,"").replace(/^0/,"41");
+ const msg=`Bonjour ${o.name}, ici Kebab Ouchy 🥙\nCommande #CMD-${o.num} : ${o.items.map(i=>i.q+"× "+i.n).join(", ")}\nTotal ${f(o.total)} · ${o.st==="ready"?"✅ Elle est PRÊTE, à tout de suite !":"Prête vers "+o.pick+"."}\nAvenue de Rhodanie, Lausanne`;
+ return`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`}
+const LBL={wait:"⏳ En attente",prep:"🔥 En préparation",ready:"✅ Prête"};
+function renderK(){
+ const c={wait:0,prep:0,ready:0};let tt=0;orders.forEach(o=>{c[o.st]++;if(o.st!=="ready")tt+=o.total});
+ $("sW").textContent=c.wait;$("sP").textContent=c.prep;$("sR").textContent=c.ready;$("sT").textContent=tt.toFixed(0);
+ $("kCount").textContent=c.wait+c.prep;
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="od ${o.st}"><div class="h"><b>#CMD-${o.num}</b><span class="st">${LBL[o.st]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)}<br>🕒 Reçue ${o.at} · Retrait <b style="color:#fff">${o.asap?"ASAP ~":""}${o.pick}</b></div>
+ <ul>${o.items.map(i=>`<li>• <b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+ ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:""}<div class="meta" style="margin-top:4px">💰 ${f(o.total)} · à payer au comptoir</div>
+ <div class="acts">${o.st==="wait"?`<button class="a1" onclick="setSt(${o.id},'prep')">✅ Accepter 15 min</button>`:""}
+ ${o.st!=="ready"?`<button class="a2" onclick="setSt(${o.id},'ready')">🔥 Prête</button>`:""}
+ <a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join("")
+ :`<div class="kempty">Aucune commande pour l’instant.<br>👉 Ajoutez un article à la carte et validez : vous la verrez arriver ici en direct.</div>`}
+function resetK(){if(confirm("Vider les commandes de démo ?")){orders=[];save()}}
+function goK(){$("kitchen").scrollIntoView({behavior:"smooth"})}
+window.addEventListener("storage",e=>{if(e.key==="ko_orders"){orders=JSON.parse(e.newValue||"[]");renderK()}});
+
+const FAQ=[
+ ["📍 Horaires & adresse ?","Nous sommes Avenue de Rhodanie, 1006 Lausanne, à deux pas du lac à Ouchy. Pour les horaires du jour, un message WhatsApp au +41 78 910 91 32 et on vous répond vite !"],
+ ["🥩 Carte & allergènes ?","Viande grillée à la broche, falafels maison (végé), frites, baklava. Allergènes possibles : gluten (pain, galette), lait (sauce blanche, fromage), sésame (houmous). Précisez-le dans la remarque, on adapte."],
+ ["⏱ Délai de retrait ?","En mode « Dès que possible », votre commande est prête en 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, sans prépaiement."],
+ ["💬 Parler au gérant","Bien sûr ! <a href='https://wa.me/41789109132?text=Bonjour%2C%20je%20souhaite%20parler%20au%20g%C3%A9rant' target='_blank' style='color:var(--r);font-weight:700'>Écrire sur WhatsApp →</a> ou <a href='tel:+41789109132' style='color:var(--r);font-weight:700'>appeler</a>."]];
+$("qs").innerHTML=FAQ.map((q,i)=>`<button onclick="ask(${i})">${q[0]}</button>`).join("");
+function ask(i){const b=$("botMsgs");b.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="m b">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function tBot(){const p=$("botP");p.style.display=p.style.display==="block"?"none":"block"}
+
+renderCats();renderMenu();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/kebab-ouchy-e22d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
