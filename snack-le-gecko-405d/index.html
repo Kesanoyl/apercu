@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snack le Gecko — Click & Collect Montpellier</title>
+<meta name="description" content="Snack le Gecko, 450 Avenue des Philosophes des Lumières, Montpellier. Commandez en ligne et retirez sur place en 15-20 min.">
+<meta name="theme-color" content="#0f2a1d">
+<style>
+:root{--g:#1f8a4c;--g2:#16a34a;--lime:#a3e635;--dk:#0f2a1d;--dk2:#16382a;--or:#f97316;--cr:#fffaf2;--tx:#1b1b1b;--mu:#6b7280;--r:16px;--sh:0 8px 28px rgba(15,42,29,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cr);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* Bandeau prospect */
+#promo{background:linear-gradient(90deg,#111827,#1f2937);color:#e5e7eb;font-size:.8rem;padding:9px 40px 9px 14px;position:relative}
+#promo b{color:var(--lime)}
+#promo .pr-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:1100px;margin:0 auto}
+#promo .pr-b{opacity:.9}
+#promo .pr-cta{background:var(--lime);color:#111;padding:4px 10px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+#promo .pr-mail{color:#cbd5e1;white-space:nowrap}
+#promo .x{position:absolute;right:8px;top:6px;color:#fff;font-size:1.3rem;line-height:1;padding:4px 8px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(15,42,29,.96);backdrop-filter:blur(8px);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:1.1rem;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{font-size:.7rem;color:var(--lime);letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{background:var(--or);color:#fff;padding:8px 12px;border-radius:12px;font-weight:700;font-size:.82rem;display:flex;gap:6px;align-items:center;position:relative}
+.kbtn .cnt{background:#fff;color:var(--or);border-radius:99px;min-width:20px;height:20px;font-size:.75rem;display:grid;place-items:center;padding:0 5px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--dk)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,29,.35),rgba(15,42,29,.95))}
+.hero .in{position:relative;z-index:2;padding:46px 0 40px}
+.tag{display:inline-block;background:rgba(163,230,53,.15);border:1px solid rgba(163,230,53,.5);color:var(--lime);font-size:.75rem;font-weight:700;padding:5px 11px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(1.9rem,7vw,3.2rem);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+.hero h1 span{color:var(--lime)}
+.hero p{margin:12px 0 20px;max-width:560px;color:#d1fae5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.78rem;padding:6px 10px;border-radius:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:800;text-decoration:none;font-size:.95rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--lime);color:#0f2a1d}
+.btn-o{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-wa{background:#25d366;color:#fff}
+/* Sections */
+section{padding:42px 0}
+h2{font-size:clamp(1.4rem,5vw,2rem);font-weight:900;color:var(--dk);letter-spacing:-.3px}
+.sub{color:var(--mu);margin:4px 0 18px;font-size:.92rem}
+/* Menu */
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}.cartbox{position:sticky;top:78px}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--cr);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:9px 14px;border-radius:99px;background:#fff;border:1px solid #e5e7eb;font-weight:700;font-size:.85rem;color:var(--dk)}
+.cat.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:#fff;border-radius:var(--r);padding:12px;display:flex;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);align-items:center;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.emo{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:2rem;flex-shrink:0;background:linear-gradient(135deg,#ecfccb,#fef3c7)}
+.item h3{font-size:.98rem;color:var(--dk)}
+.item p{font-size:.78rem;color:var(--mu);line-height:1.35}
+.item .bt{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.price{font-weight:900;color:var(--g)}
+.add{background:var(--dk);color:#fff;padding:7px 11px;border-radius:10px;font-weight:700;font-size:.8rem}
+.add.ok{background:var(--g2)}
+.note{font-size:.75rem;color:var(--mu);margin-top:10px}
+/* Cart */
+.cartbox{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px}
+.cartbox h3{display:flex;justify-content:space-between;color:var(--dk)}
+.empty{color:var(--mu);font-size:.88rem;padding:16px 0;text-align:center}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #e5e7eb;font-size:.88rem}
+.line .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:#f3f4f6;font-weight:900;color:var(--dk)}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:1.15rem;margin:12px 0;color:var(--dk)}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--dk);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #e5e7eb;border-radius:12px;font:inherit;font-size:16px;background:#fafafa}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2);background:#fff}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{padding:10px;border-radius:12px;border:1.5px solid #e5e7eb;font-size:.8rem;font-weight:700;text-align:center;background:#fafafa}
+.slot.on{border-color:var(--g2);background:#f0fdf4;color:var(--g)}
+.pay{background:#fff7ed;color:#9a3412;font-size:.8rem;padding:9px 11px;border-radius:10px;margin-top:12px}
+.submit{width:100%;margin-top:14px;background:var(--or);color:#fff;padding:14px;border-radius:14px;font-weight:900;font-size:1rem}
+.submit:disabled{opacity:.45}
+/* Confirmation + gérant */
+#conf{display:none;margin-top:18px}
+.okbox{background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;padding:16px;text-align:center}
+.okbox .num{font-size:1.6rem;font-weight:900;color:var(--g)}
+.mgr{margin-top:14px;background:#0b141a;border-radius:18px;padding:14px;color:#e9edef}
+.mgr .t{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:10px}
+.bubble{background:#005c4b;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:.84rem;white-space:pre-line;margin-left:16px}
+.bubble small{display:block;text-align:right;color:#a7c4bc;font-size:.7rem;margin-top:4px}
+.wa-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.85rem}
+.wa-h i{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal}
+.c1{width:100%;margin-top:10px;background:#25d366;color:#05301b;padding:11px;border-radius:12px;font-weight:900}
+.c1.done{background:#334155;color:#a3e635}
+/* Kitchen */
+#kitchen{background:var(--dk);color:#fff}
+#kitchen h2{color:#fff}
+#kitchen .sub{color:#a7f3d0}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ks{background:var(--dk2);border-radius:12px;padding:8px 12px;font-size:.8rem}
+.ks b{font-size:1.1rem;color:var(--lime);margin-right:4px}
+.kgrid{display:grid;gap:12px}
+@media(min-width:700px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+.ord{background:#fff;color:var(--tx);border-radius:16px;padding:14px;border-top:6px solid #facc15;animation:fi .35s}
+.ord.prep{border-top-color:var(--or)}
+.ord.ready{border-top-color:var(--g2);opacity:.92}
+.ord.new{animation:pulse 1.2s ease 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(163,230,53,.6)}}
+.oh{display:flex;justify-content:space-between;align-items:center}
+.oh b{font-size:1.05rem}
+.st{font-size:.7rem;font-weight:800;padding:4px 8px;border-radius:99px;background:#fef9c3;color:#854d0e}
+.prep .st{background:#ffedd5;color:#9a3412}
+.ready .st{background:#dcfce7;color:#166534}
+.ord ul{list-style:none;margin:8px 0;font-size:.86rem}
+.ord li{padding:2px 0}
+.meta{font-size:.78rem;color:var(--mu)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button,.acts a{flex:1 1 auto;padding:8px;border-radius:10px;font-size:.76rem;font-weight:800;text-align:center;text-decoration:none;background:#f3f4f6;color:var(--dk)}
+.acts .a1{background:#fef08a}.acts .a2{background:#fed7aa}.acts .a3{background:#bbf7d0}
+.kempty{background:var(--dk2);border:1.5px dashed #2f6b4f;border-radius:16px;padding:26px;text-align:center;color:#a7f3d0;font-size:.9rem}
+.prod{margin-top:16px;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.35);border-radius:12px;padding:10px 12px;font-size:.82rem;color:#d9f99d}
+.kclear{color:#a7f3d0;font-size:.78rem;text-decoration:underline;margin-top:10px}
+/* ROI */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.rc .ic{font-size:1.7rem}
+.rc h3{color:var(--dk);margin:6px 0 4px;font-size:1.05rem}
+.rc p{font-size:.86rem;color:var(--mu)}
+.rc strong{color:var(--g)}
+/* Contact */
+.contact{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--sh);display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1.2fr 1fr;align-items:center}}
+.contact p{font-size:.92rem;margin:4px 0}
+footer{background:#0a1d14;color:#9ca3af;font-size:.8rem;padding:24px 0;text-align:center}
+footer a{color:var(--lime)}
+/* Mobile cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:50;background:var(--dk);color:#fff;border-radius:16px;padding:12px 14px;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:800}
+#bar span{background:var(--lime);color:var(--dk);padding:6px 10px;border-radius:10px}
+@media(min-width:900px){#bar{display:none!important}}
+/* Assistant */
+#botBtn{position:fixed;right:12px;bottom:12px;z-index:60;background:var(--g2);color:#fff;border-radius:99px;height:58px;min-width:58px;padding:0 14px;font-weight:800;box-shadow:0 10px 28px rgba(22,163,74,.45);font-size:.85rem}
+#bot{position:fixed;right:12px;bottom:80px;z-index:61;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot.on{display:block;animation:fi .25s}
+.bh{background:var(--dk);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.bb{padding:12px;max-height:300px;overflow-y:auto;font-size:.86rem;display:flex;flex-direction:column;gap:8px}
+.bm{background:#f3f4f6;padding:9px 11px;border-radius:12px 12px 12px 2px;max-width:90%}
+.bu{background:#dcfce7;align-self:flex-end;border-radius:12px 12px 2px 12px;padding:9px 11px;max-width:90%}
+.bq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.bq button{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--g);padding:7px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-120px);background:var(--dk);color:#fff;padding:10px 16px;border-radius:12px;z-index:99;font-weight:700;font-size:.88rem;transition:transform .3s;box-shadow:var(--sh)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="pr-row">
+    <span>✨ <b>Aperçu personnalisé conçu pour Snack le Gecko</b></span>
+    <span class="pr-b">✅ Click & Collect direct (0 % commission UberEats/Deliveroo)</span>
+    <span class="pr-b">📱 Vraie carte + panier mobile en 30 secondes</span>
+    <span class="pr-b">📟 Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+    <a href="#carte" class="pr-cta">Tester la commande ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Snack%20le%20Gecko%20-%20Click%20%26%20Collect" class="pr-mail">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="brand" aria-label="Snack le Gecko">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="url(#lg)"/>
+        <circle cx="32" cy="32" r="25" fill="#0f2a1d"/>
+        <path d="M22 44c4-2 6-6 8-11s5-11 11-12c4-1 7 2 6 5-1 2-3 2-5 1" fill="none" stroke="#a3e635" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M29 34l-6-3M33 27l5-5M27 40l-5 3M36 31l6 1" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="43.5" cy="23" r="1.6" fill="#f97316"/>
+        <path d="M22 44c-3 1-5 0-6-2" fill="none" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span><strong>Snack le Gecko</strong><small>Montpellier · Click & Collect</small></span>
+    </a>
+    <a href="#kitchen" class="kbtn">📟 Cuisine <span class="cnt" id="kCountTop">0</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap in">
+    <span class="tag">🦎 Commande en ligne · Retrait sur place</span>
+    <h1>Commandez au <span>Gecko</span>,<br>récupérez en 15 min.</h1>
+    <p>Burgers, tacos, sandwichs & frites préparés minute. Choisissez sur votre téléphone, payez au comptoir, zéro attente.</p>
+    <div class="chips">
+      <span class="chip">📍 450 Av. des Philosophes des Lumières</span>
+      <span class="chip">⏱️ Retrait 15-20 min</span>
+      <span class="chip">💳 Paiement au comptoir</span>
+    </div>
+    <div class="btns">
+      <a href="#carte" class="btn btn-p">🍔 Voir la carte & commander</a>
+      <a href="#kitchen" class="btn btn-o">📟 Voir l'écran Cuisine</a>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte du Gecko</h2>
+    <p class="sub">Touchez « + Ajouter », ajustez les quantités, validez : votre commande part directement en cuisine.</p>
+    <div class="layout">
+      <div>
+        <div class="cats" id="cats"></div>
+        <div class="grid" id="menu"></div>
+        <p class="note">ℹ️ Carte d'exemple pour la démo : vos vrais produits et prix sont intégrés en 10 min à la mise en ligne.</p>
+      </div>
+      <aside class="cartbox" id="cartbox">
+        <h3>🛒 Mon panier <span id="cartN" style="color:var(--mu);font-size:.85rem">0 article</span></h3>
+        <div id="lines"><div class="empty">Votre panier est vide.<br>Ajoutez un plat pour commencer 🍟</div></div>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="form" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" class="slot" data-s="time">🕒 Heure précise<br><small>choisir</small></button>
+          </div>
+          <select id="time" style="display:none;margin-top:8px"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+          <label for="tl">Téléphone</label>
+          <input id="tl" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+          <label for="rm">Remarque (optionnel)</label>
+          <textarea id="rm" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+          <div class="pay">💳 Paiement au comptoir lors du retrait (CB / espèces)</div>
+          <button class="submit" id="sub" disabled>Valider ma commande</button>
+        </form>
+        <div id="conf"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen">
+  <div class="wrap">
+    <h2>📟 Espace Cuisine — Commandes reçues</h2>
+    <p class="sub">Ce que voit l'équipe du Gecko sur la tablette au comptoir. Passez une commande ci-dessus : elle apparaît ici en direct.</p>
+    <div class="kstats">
+      <div class="ks"><b id="sW">0</b>En attente</div>
+      <div class="ks"><b id="sP">0</b>En préparation</div>
+      <div class="ks"><b id="sR">0</b>Prêtes</div>
+      <div class="ks"><b id="sCA">0 €</b>CA du jour</div>
+    </div>
+    <div class="kgrid" id="orders"></div>
+    <div class="prod">🔔 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine — avec sonnerie, même pendant le rush.</div>
+    <button class="kclear" onclick="clearOrders()">Réinitialiser la démo</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Snack le Gecko</h2>
+    <p class="sub">Pas de plateforme intermédiaire : le client commande chez vous, vous gardez 100 % de la vente.</p>
+    <div class="roi">
+      <div class="rc"><div class="ic">💸</div><h3>0 % commission, 0 abonnement</h3><p>Sur 20 commandes de 15 € par jour, une plateforme à 30 % prélève ~<strong>90 € / jour</strong>. Ici, vous gardez tout.</p></div>
+      <div class="rc"><div class="ic">📵</div><h3>Moins d'appels pendant le rush</h3><p>Plus de commandes notées à la volée au téléphone : tout arrive écrit, clair, sans erreur. <strong>Du temps gagné</strong> à chaque service.</p></div>
+      <div class="rc"><div class="ic">📈</div><h3>Panier moyen en hausse</h3><p>Suggestions boisson/dessert, commandes le soir et le week-end captées même quand personne ne décroche : <strong>+ de clients pressés</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Snack le Gecko</h2>
+        <p>📍 450 Avenue des Philosophes des Lumières, 34000 Montpellier</p>
+        <p>📞 <a href="tel:+33619392623">06 19 39 26 23</a></p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-wa" href="https://wa.me/33619392623?text=Bonjour%20Snack%20le%20Gecko%20!" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-p" href="tel:+33619392623">📞 Appeler</a>
+        <a class="btn" style="background:#f3f4f6;color:var(--dk)" href="https://www.google.com/maps/search/?api=1&query=450+Avenue+des+Philosophes+des+Lumi%C3%A8res+34000+Montpellier" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Snack le Gecko · Montpellier — Démo Click & Collect personnalisée · <a href="mailto:yliesmess@gmail.com">Me répondre</a></div>
+</footer>
+
+<a id="bar" href="#cartbox"><div>🛒 <b id="barN">0</b> · Voir le panier</div><span id="barT">0,00 €</span></a>
+
+<button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>🦎 Assistant du Gecko</span><button style="color:#fff;font-size:1.3rem" onclick="toggleBot()">×</button></div>
+  <div class="bb" id="bb"><div class="bm">Bonjour 👋 Je réponds à vos questions 24h/24. Que voulez-vous savoir ?</div></div>
+  <div class="bq" id="bq"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU=[
+ {c:"Burgers",n:"Gecko Burger",d:"Steak haché, cheddar, salade, tomate, sauce maison",p:7.5,e:"🍔"},
+ {c:"Burgers",n:"Double Cheese",d:"2 steaks, double cheddar, oignons, cornichons",p:9,e:"🍔"},
+ {c:"Burgers",n:"Chicken Crispy",d:"Filet de poulet pané, salade, sauce burger",p:8,e:"🍗"},
+ {c:"Tacos",n:"Tacos 1 viande",d:"Viande au choix, frites, sauce fromagère",p:7,e:"🌯"},
+ {c:"Tacos",n:"Tacos 2 viandes",d:"2 viandes au choix, frites, sauce fromagère",p:9,e:"🌯"},
+ {c:"Sandwichs",n:"Kebab galette",d:"Viande, crudités, sauce blanche ou harissa",p:7,e:"🥙"},
+ {c:"Sandwichs",n:"Américain",d:"Baguette, steak, frites, sauce au choix",p:7.5,e:"🥖"},
+ {c:"Menus",n:"Menu Gecko",d:"Gecko Burger + frites + boisson 33cl",p:10.5,e:"🍱"},
+ {c:"Menus",n:"Menu Étudiant",d:"Sandwich au choix + frites + boisson",p:9,e:"🎓"},
+ {c:"Accomp.",n:"Frites maison",d:"Portion généreuse, sel & sauce au choix",p:3,e:"🍟"},
+ {c:"Accomp.",n:"Nuggets x6",d:"Poulet croustillant + sauce",p:4.5,e:"🍗"},
+ {c:"Boissons",n:"Canette 33cl",d:"Coca, Oasis, Ice Tea, Orangina",p:1.8,e:"🥤"},
+ {c:"Boissons",n:"Eau 50cl",d:"Plate ou gazeuse",p:1.5,e:"💧"},
+ {c:"Desserts",n:"Tiramisu maison",d:"Spéculoos ou classique",p:3.5,e:"🍰"}
+];
+const CATS=["Tous",...new Set(MENU.map(m=>m.c))];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={},cat="Tous",slot="asap";
+const KEY="gecko_orders_v1";
+let orders=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function renderCats(){
+ $("cats").innerHTML=CATS.map(c=>`<button class="cat ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cat=b.dataset.c;renderCats();renderMenu()};
+function renderMenu(){
+ $("menu").innerHTML=MENU.map((m,i)=>({m,i})).filter(x=>cat==="Tous"||x.m.c===cat).map(({m,i})=>`
+  <div class="item"><div class="emo">${m.e}</div><div style="flex:1">
+   <h3>${m.n}</h3><p>${m.d}</p>
+   <div class="bt"><span class="price">${eur(m.p)}</span><button class="add ${cart[i]?"ok":""}" data-i="${i}">${cart[i]?"✓ "+cart[i]+" · + Ajouter":"+ Ajouter"}</button></div>
+  </div></div>`).join("");
+}
+$("menu").onclick=e=>{const b=e.target.closest(".add");if(!b)return;add(+b.dataset.i,1);toast("✅ "+MENU[b.dataset.i].n+" ajouté")};
+function add(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart();renderMenu()}
+function totals(){let n=0,t=0;for(const i in cart){n+=cart[i];t+=cart[i]*MENU[i].p}return{n,t}}
+function renderCart(){
+ const {n,t}=totals(),ks=Object.keys(cart);
+ $("lines").innerHTML=ks.length?ks.map(i=>`<div class="line"><span class="n">${MENU[i].n}<br><small style="color:var(--mu)">${eur(MENU[i].p)}</small></span>
+  <div class="qty"><button data-i="${i}" data-d="-1">−</button><b>${cart[i]}</b><button data-i="${i}" data-d="1">+</button></div>
+  <b style="min-width:62px;text-align:right">${eur(MENU[i].p*cart[i])}</b></div>`).join(""):`<div class="empty">Votre panier est vide.<br>Ajoutez un plat pour commencer 🍟</div>`;
+ $("total").textContent=eur(t);$("cartN").textContent=n+" article"+(n>1?"s":"");
+ $("sub").disabled=!n;$("sub").textContent=n?`Valider ma commande · ${eur(t)}`:"Valider ma commande";
+ $("barN").textContent=n;$("barT").textContent=eur(t);$("bar").style.display=n?"flex":"none";
+}
+$("lines").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)add(+b.dataset.i,+b.dataset.d)};
+
+function fillTimes(){
+ const s=$("time"),now=new Date();now.setMinutes(Math.ceil((now.getMinutes()+20)/15)*15,0,0);
+ let o="";for(let k=0;k<12;k++){const d=new Date(now.getTime()+k*15*60000);const h=d.toTimeString().slice(0,5);o+=`<option>${h}</option>`}
+ s.innerHTML=o;
+}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("time").style.display=slot==="time"?"block":"none"});
+
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ const {t}=totals();if(!t)return;
+ const nm=$("nm").value.trim(),tl=$("tl").value.trim();
+ if(!nm||tl.replace(/\D/g,"").length<9){toast("⚠️ Nom et téléphone valides requis");return}
+ const num=orders.reduce((m,o)=>Math.max(m,o.num),100)+1;
+ const now=new Date();
+ const pickup=slot==="asap"?"Dès que possible (15-20 min)":"à "+$("time").value;
+ const o={num,nm,tl,rm:$("rm").value.trim(),pickup,items:Object.keys(cart).map(i=>({n:MENU[i].n,q:cart[i],p:MENU[i].p})),t,st:"wait",at:now.toTimeString().slice(0,5),fresh:true};
+ orders.unshift(o);save();renderOrders();showConf(o);
+ cart={};renderCart();renderMenu();$("form").reset();
+ toast("🎉 Commande #CMD-"+num+" envoyée en cuisine !");
+};
+function recap(o){return `🦎 Snack le Gecko — #CMD-${o.num}\n👤 ${o.nm} · ${o.tl}\n🕒 Retrait : ${o.pickup}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}${o.rm?"\n📝 "+o.rm:""}\n💶 Total : ${eur(o.t)} (paiement au comptoir)`}
+function showConf(o){
+ const c=$("conf");c.style.display="block";
+ c.innerHTML=`<div class="okbox"><div>✅ Commande envoyée !</div><div class="num">#CMD-${o.num}</div><div style="font-size:.85rem;color:var(--mu)">Retrait ${esc(o.pickup)} · ${eur(o.t)} à régler au comptoir</div></div>
+ <div class="mgr"><div class="t">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+  <div class="wa-h"><i>💬</i><div><b>WhatsApp · Commandes Gecko</b><br><small style="color:#8696a0">Nouvelle commande en ligne</small></div></div>
+  <div class="bubble">${esc(recap(o))}<small>${o.at} ✓✓</small></div>
+  <button class="c1" id="c1">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <div style="font-size:.72rem;color:#8696a0;margin-top:8px;text-align:center">+ affichage immédiat sur l'écran Cuisine ci-dessous · copie par email possible</div></div>`;
+ $("c1").onclick=function(){setStatus(o.num,"prep");this.classList.add("done");this.textContent="✔️ Confirmée — le client reçoit « Prête dans 15 min »";this.disabled=true};
+ c.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(orders.map(o=>({...o,fresh:false}))))}
+function setStatus(num,st){const o=orders.find(x=>x.num===num);if(!o)return;o.st=st;o.fresh=false;save();renderOrders();
+ toast(st==="prep"?"👨‍🍳 #CMD-"+num+" acceptée — prête dans 15 min":"🔥 #CMD-"+num+" prête ! Client prévenu")}
+const LBL={wait:"⏳ En attente",prep:"👨‍🍳 En préparation",ready:"✅ Prête"};
+function renderOrders(){
+ const w=orders.filter(o=>o.st==="wait").length,p=orders.filter(o=>o.st==="prep").length,r=orders.filter(o=>o.st==="ready").length;
+ $("sW").textContent=w;$("sP").textContent=p;$("sR").textContent=r;
+ $("sCA").textContent=Math.round(orders.reduce((s,o)=>s+o.t,0))+" €";
+ $("kCountTop").textContent=w+p;
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st==="prep"?"prep":o.st==="ready"?"ready":""} ${o.fresh?"new":""}">
+  <div class="oh"><b>#CMD-${o.num}</b><span class="st">${LBL[o.st]}</span></div>
+  <div class="meta">Reçue à ${o.at} · 🕒 ${esc(o.pickup)}</div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  ${o.rm?`<div class="meta">📝 ${esc(o.rm)}</div>`:""}
+  <div class="meta">👤 ${esc(o.nm)} · ${esc(o.tl)} · <b style="color:var(--dk)">${eur(o.t)}</b></div>
+  <div class="acts">
+   ${o.st==="wait"?`<button class="a1" onclick="setStatus(${o.num},'prep')">✅ Accepter 15 min</button>`:""}
+   ${o.st!=="ready"?`<button class="a2" onclick="setStatus(${o.num},'ready')">🔥 Prête</button>`:""}
+   <a class="a3" target="_blank" rel="noopener" href="https://wa.me/33619392623?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a>
+  </div></div>`).join(""):`<div class="kempty">Aucune commande pour l'instant.<br>👉 <a href="#carte" style="color:var(--lime)">Passez une commande test</a> : elle s'affichera ici en direct.</div>`;
+}
+function clearOrders(){if(confirm("Effacer les commandes de démo ?")){orders=[];save();renderOrders();$("conf").style.display="none"}}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||"[]");renderOrders()}});
+
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+
+const FAQ=[
+ {q:"📍 Horaires & adresse",a:"Nous sommes au 450 Avenue des Philosophes des Lumières, 34000 Montpellier. Pour les horaires du jour, un petit message WhatsApp au 06 19 39 26 23 et on vous répond vite !"},
+ {q:"🥗 Carte & allergènes",a:"Toute la carte est juste au-dessus 👆. Allergie ou régime particulier ? Indiquez-le dans « Remarque » lors de la commande, l'équipe adapte votre plat."},
+ {q:"⏱️ Délai de retrait",a:"En « Dès que possible », comptez 15-20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir (CB / espèces)."},
+ {q:"👤 Parler au gérant",a:'Bien sûr ! <a href="https://wa.me/33619392623" target="_blank" rel="noopener" style="color:var(--g);font-weight:800">💬 Écrire sur WhatsApp</a> ou <a href="tel:+33619392623" style="color:var(--g);font-weight:800">📞 appeler</a>.'}
+];
+$("bq").innerHTML=FAQ.map((f,i)=>`<button data-i="${i}">${f.q}</button>`).join("");
+$("bq").onclick=e=>{const b=e.target.closest("button");if(!b)return;const f=FAQ[b.dataset.i],bb=$("bb");
+ bb.insertAdjacentHTML("beforeend",`<div class="bu">${f.q}</div>`);
+ setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="bm">${f.a}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight};
+function toggleBot(){$("bot").classList.toggle("on")}
+
+renderCats();renderMenu();renderCart();fillTimes();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-le-gecko-405d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
