@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie du Vercors — Réservez votre table à Grenoble</title>
+<meta name="description" content="Brasserie du Vercors à Grenoble : réservez votre table en ligne, 24h/24, sans commission.">
+<style>
+:root{--bg:#f7f2ea;--ink:#1f2a24;--green:#23402f;--green2:#2f5a40;--amber:#c8892b;--amber2:#e2a646;--card:#fff;--mute:#6b6f68;--line:#e6dccb;--ok:#1f9d55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--green);color:#f3e9d6;font-size:.86rem;padding:9px 44px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--amber2)}
+#promo .pl{display:inline-block;margin:4px 6px 0;padding:3px 10px;border-radius:20px;background:var(--amber);color:#1b1408;font-weight:700;text-decoration:none}
+#promo .rep{color:#f3e9d6;opacity:.8;font-size:.8rem}
+#promo button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f3e9d6;font-size:1.4rem;cursor:pointer;padding:4px 8px}
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(247,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:1.12rem;color:var(--green);display:block;line-height:1}
+.brand small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+nav a{text-decoration:none;margin-left:18px;font-size:.92rem;color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.96rem;text-decoration:none;transition:.2s}
+.btn-a{background:var(--amber);color:#1b1408}.btn-a:hover{background:var(--amber2)}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green2)}
+.btn-o{background:transparent;border:2px solid #fff;color:#fff}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* Hero */
+.hero{position:relative;min-height:76vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(135deg,#23402f,#14241b)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,18,.25),rgba(15,25,18,.85))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:52px;padding-top:80px}
+.tag{display:inline-block;background:rgba(200,137,43,.9);color:#1b1408;font-weight:700;font-size:.78rem;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:720px}
+.hero p{max-width:560px;margin:14px 0 24px;font-size:1.06rem;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:.84rem}
+section{padding:64px 0}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--green);margin:6px 0 10px}
+.lead{color:var(--mute);max-width:640px}
+/* Univers */
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(35,64,47,.06)}
+.ph{border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--green),var(--amber));aspect-ratio:4/3;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:12px;font-size:.84rem}
+/* Résa */
+#reserver{background:#efe6d6}
+.resa{display:grid;gap:22px;grid-template-columns:1.1fr .9fr;margin-top:26px;align-items:start}
+@media(max-width:860px){.resa{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot,.pax{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;font-weight:600;color:var(--green)}
+.seg button.on,.slot.on,.pax.on{background:var(--green);color:#fff;border-color:var(--green)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.slot.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.paxs{display:flex;gap:6px;flex-wrap:wrap}.pax{min-width:44px;padding:10px}
+.err{color:#b42318;font-size:.86rem;margin-top:10px;display:none}
+.recap{background:var(--green);color:#f3e9d6;border-radius:14px;padding:14px;font-size:.9rem;margin-top:16px}
+/* Notif gérant */
+#notif{display:none;margin-top:18px}
+.mgr{background:#0b141a;border-radius:20px;padding:16px;color:#e9edef}
+.mgr h3{font-family:system-ui,sans-serif;font-size:.95rem;color:var(--amber2);margin-bottom:10px}
+.wa{background:#202c33;border-radius:14px;padding:12px}
+.wa .top{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#8696a0;margin-bottom:6px}
+.wa .dot{width:28px;height:28px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-weight:800}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:.9rem;white-space:pre-line}
+.mgr .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.okst{background:var(--ok)!important;color:#fff!important}
+.success{background:#e8f6ee;border:1px solid #b6e2c7;color:#155d36;border-radius:14px;padding:14px;margin-top:14px;display:none}
+/* Panneau salle */
+.panel{background:#fff;border-radius:18px;border:1px solid var(--line);padding:18px;position:sticky;top:80px}
+.panel h3{font-size:1.15rem;color:var(--green)}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stats div{flex:1;background:#f7f2ea;border-radius:12px;padding:8px;text-align:center;font-size:.76rem;color:var(--mute)}
+.stats b{display:block;font-size:1.3rem;color:var(--green)}
+.list{max-height:420px;overflow:auto}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.87rem}
+.item .h{display:flex;justify-content:space-between;gap:6px;font-weight:700}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:10px;background:#fff3dc;color:#8a5a12;white-space:nowrap}
+.badge.c{background:#e8f6ee;color:#155d36}
+.item button{margin-top:8px;padding:7px 12px;font-size:.82rem}
+.empty{color:var(--mute);font-size:.88rem;text-align:center;padding:18px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:.8rem;margin-top:6px}
+/* ROI */
+.roi .card .ic{font-size:1.8rem}.roi h3{color:var(--green);margin:8px 0 6px;font-size:1.18rem}.roi p{color:var(--mute);font-size:.93rem}
+.roi .big{font-family:Georgia,serif;font-size:1.6rem;color:var(--amber);font-weight:700}
+/* Contact */
+#contact{background:var(--green);color:#f3e9d6}
+#contact h2{color:#fff}
+.cgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.cbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px}
+.cbox a{color:var(--amber2);font-weight:700;text-decoration:none}
+footer{background:#14241b;color:#9aa89e;font-size:.82rem;text-align:center;padding:22px 18px 90px}
+/* Assistant */
+#fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;font-size:.95rem}
+#chat{position:fixed;right:16px;bottom:76px;z-index:50;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;overflow:hidden}
+#chat .hd{background:var(--green);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .hd button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+#msgs{padding:12px;max-height:300px;overflow:auto;font-size:.9rem}
+.m{padding:9px 12px;border-radius:12px;margin-bottom:8px;max-width:88%}
+.m.b{background:#f1ebe0}.m.u{background:var(--amber);color:#1b1408;margin-left:auto}
+.qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.qs button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:7px 11px;font-size:.82rem;cursor:pointer;color:var(--green);font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  ✨ Aperçu personnalisé conçu pour <b>Brasserie du Vercors</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <a class="pl" href="#reserver">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Brasserie%20du%20Vercors">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Brasserie du Vercors">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#23402f"/>
+        <circle cx="32" cy="32" r="26.5" fill="none" stroke="#c8892b" stroke-width="1.5"/>
+        <path d="M10 42 L22 26 L28 33 L36 20 L54 42 Z" fill="#2f5a40"/>
+        <path d="M36 20 L40 26 L37 25 L34 28 L32 24 Z" fill="#f3e9d6"/>
+        <rect x="26" y="34" width="12" height="15" rx="2" fill="#e2a646"/>
+        <rect x="26" y="31" width="12" height="4" rx="2" fill="#f3e9d6"/>
+        <path d="M38 37 h3 a3 3 0 0 1 0 8 h-3" fill="none" stroke="#e2a646" stroke-width="2"/>
+        <text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#f3e9d6" letter-spacing="1">BdV</text>
+      </svg>
+      <span><strong>Brasserie du Vercors</strong><small>Grenoble</small></span>
+    </a>
+    <nav>
+      <a href="#univers">La brasserie</a>
+      <a href="#contact">Accès</a>
+      <a href="#reserver" class="btn btn-a" style="padding:9px 16px">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=75" alt="Salle chaleureuse de brasserie" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Grenoble · Brasserie</span>
+    <h1>Une table au pied du Vercors, réservée en 30 secondes.</h1>
+    <p>Choisissez votre date, votre service et votre créneau : la salle reçoit votre demande instantanément, même en plein coup de feu.</p>
+    <div class="cta">
+      <a href="#reserver" class="btn btn-a">🍽️ Réserver une table</a>
+      <a href="https://wa.me/33632565724?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20table" target="_blank" rel="noopener" class="btn btn-o">💬 WhatsApp</a>
+    </div>
+    <div class="chips"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>⚡ Confirmation rapide</span></div>
+  </div>
+</section>
+
+<section id="univers">
+  <div class="wrap">
+    <div class="kicker">L'esprit de la maison</div>
+    <h2>Brasserie conviviale, accueil montagnard</h2>
+    <p class="lead">Un lieu pour se retrouver à Grenoble, entre amis, en famille ou entre collègues — pour un déjeuner rapide comme pour une soirée qui s'étire.</p>
+    <div class="grid3">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=70" alt="Salle de restaurant" loading="lazy" onerror="this.remove()"><span>La salle</span></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=70" alt="Bières pression" loading="lazy" onerror="this.remove()"><span>Au comptoir</span></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Assiette de brasserie" loading="lazy" onerror="this.remove()"><span>À table</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <div class="kicker">Réservation directe · sans plateforme</div>
+    <h2>Réservez votre table</h2>
+    <p class="lead">Testez le parcours client à gauche, puis regardez à droite ce que l'équipe en salle reçoit et confirme en 1 clic.</p>
+    <div class="resa">
+      <div class="card">
+        <form id="f" novalidate>
+          <div class="row">
+            <div><label for="date">Date</label><input type="date" id="date" required></div>
+            <div><label>Service</label>
+              <div class="seg" id="svc"><button type="button" data-v="midi" class="on">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+            </div>
+          </div>
+          <label>Nombre de couverts</label>
+          <div class="paxs" id="paxs"></div>
+          <label>Créneau horaire</label>
+          <div class="slots" id="slots"></div>
+          <label>Préférence</label>
+          <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Indifférent">🤝 Indifférent</button></div>
+          <div class="row">
+            <div><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Ex : Martin" required></div>
+            <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          </div>
+          <label for="note">Précision (optionnel)</label>
+          <textarea id="note" rows="2" placeholder="Anniversaire, chaise bébé, allergie…"></textarea>
+          <div class="recap" id="recap"></div>
+          <p class="err" id="err"></p>
+          <button class="btn btn-a" style="width:100%;justify-content:center;margin-top:14px" type="submit">✅ Envoyer ma demande de réservation</button>
+        </form>
+        <div class="success" id="success"></div>
+
+        <div id="notif">
+          <div class="mgr">
+            <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+            <div class="wa">
+              <div class="top"><span class="dot">B</span>WhatsApp · Brasserie du Vercors · <span id="nt">maintenant</span></div>
+              <div class="bub" id="nbody"></div>
+            </div>
+            <div class="acts">
+              <button class="btn btn-a" id="nconf" type="button">✅ Confirmer en 1 clic</button>
+              <a class="btn btn-o" id="nwa" target="_blank" rel="noopener" style="padding:10px 16px;font-size:.88rem">Répondre au client</a>
+            </div>
+            <p style="font-size:.78rem;color:#8696a0;margin-top:8px">Le client reçoit automatiquement un SMS/WhatsApp de confirmation. Copie possible par email.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h3>📟 Gestion réservations côté salle</h3>
+        <div class="stats">
+          <div><b id="sT">0</b>reçues</div><div><b id="sA">0</b>à confirmer</div><div><b id="sC">0</b>couverts</div>
+        </div>
+        <div class="list" id="list"></div>
+        <button class="link" id="reset" type="button">Vider la démo</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <div class="kicker">Retour concret</div>
+    <h2>Ce que ça change concrètement pour Brasserie du Vercors</h2>
+    <div class="grid3">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins d'appels pendant le coup de feu</h3><p>Les réservations arrivent toutes seules, déjà complètes (date, couverts, créneau). Votre équipe reste au service.</p><div class="big">≈ 1 h / jour</div></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir et le week-end</h3><p>Un client qui veut réserver à 23 h ou le dimanche matin trouve une table au lieu d'un répondeur — et ne part pas chez le voisin.</p><div class="big">24h/24 · 7j/7</div></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro commission, zéro abonnement</h3><p>Pas de frais par couvert ni d'abonnement mensuel de plateforme : chaque réservation est à vous, avec le contact du client.</p><div class="big">0 % commission</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Nous trouver</div>
+    <h2>Brasserie du Vercors</h2>
+    <div class="cgrid">
+      <div class="cbox">📍 <b>Adresse</b><br>Avenue Jean-Séraphin Achard-Picard<br>38250 Grenoble<br><a href="https://www.google.com/maps/search/?api=1&query=Avenue+Jean-S%C3%A9raphin+Achard-Picard+38250" target="_blank" rel="noopener">Itinéraire →</a></div>
+      <div class="cbox">📞 <b>Téléphone</b><br><a href="tel:+33632565724">+33 6 32 56 57 24</a><br><br>💬 <a href="https://wa.me/33632565724?text=Bonjour%20Brasserie%20du%20Vercors" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+      <div class="cbox">🍽️ <b>Réserver</b><br>En ligne 24h/24, confirmation par l'équipe.<br><br><a href="#reserver">Réserver une table →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Brasserie du Vercors · Grenoble — Démo de refonte mobile + réservation directe · <a href="mailto:yliesmess@gmail.com" style="color:#c8892b">Me répondre</a></footer>
+
+<button id="fab" type="button">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="hd"><b>💬 Assistant Brasserie du Vercors</b><button type="button" id="cx" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs" id="qs">
+    <button data-q="h">🕒 Horaires & adresse</button>
+    <button data-q="c">📋 Carte & allergies</button>
+    <button data-q="r">🍽️ Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},KEY='bdv_resas_v1';
+var WA='33632565724';
+var S={svc:'midi',pax:2,slot:null,zone:'Salle'};
+var SLOTS={midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:30','13:45'],soir:['19:00','19:15','19:30','19:45','20:00','20:30','21:00','21:30']};
+var d=$('#date'),t=new Date(),iso=function(x){return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+d.min=iso(t);d.value=iso(t);
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function fdate(v){var p=v.split('-');var x=new Date(p[0],p[1]-1,p[2]);return x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+// couverts
+var px=$('#paxs');for(var i=1;i<=10;i++){var b=document.createElement('button');b.type='button';b.className='pax'+(i===2?' on':'');b.textContent=i===10?'10+':i;b.dataset.v=i;px.appendChild(b)}
+px.onclick=function(e){var b=e.target.closest('.pax');if(!b)return;[].forEach.call(px.children,function(x){x.classList.remove('on')});b.classList.add('on');S.pax=+b.dataset.v;recap()};
+function seg(id,k){var el=$(id);el.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');S[k]=b.dataset.v;if(k==='svc'){S.slot=null;slots()}recap()}}
+seg('#svc','svc');seg('#zone','zone');
+function slots(){var el=$('#slots');el.innerHTML='';var now=new Date(),today=d.value===iso(now);
+ SLOTS[S.svc].forEach(function(h,ix){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=h;
+  var hh=h.split(':'),past=today&&(+hh[0]*60+ +hh[1])<=now.getHours()*60+now.getMinutes();
+  var full=past||((d.value.charCodeAt(9)+ix)%5===0);
+  if(full){b.classList.add('full');b.disabled=true;b.title=past?'Créneau passé':'Complet'}
+  if(S.slot===h&&!full)b.classList.add('on');
+  b.onclick=function(){S.slot=h;[].forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');recap()};
+  el.appendChild(b)});
+ if(S.slot&&!el.querySelector('.slot.on'))S.slot=null}
+d.onchange=function(){slots();recap()};
+function recap(){$('#recap').innerHTML='🗓️ <b>'+(d.value?fdate(d.value):'—')+'</b> · '+(S.svc==='midi'?'Midi':'Soir')+' · <b>'+(S.slot||'créneau à choisir')+'</b><br>👥 '+(S.pax===10?'10+':S.pax)+' couvert'+(S.pax>1?'s':'')+' · '+S.zone}
+slots();recap();
+// liste salle
+function render(){var a=load(),l=$('#list');
+ $('#sT').textContent=a.length;$('#sA').textContent=a.filter(function(r){return!r.ok}).length;$('#sC').textContent=a.reduce(function(s,r){return s+r.pax},0);
+ if(!a.length){l.innerHTML='<div class="empty">Aucune réservation pour l\'instant.<br>Testez le formulaire 👈</div>';return}
+ l.innerHTML=a.slice().reverse().map(function(r){return '<div class="item"><div class="h"><span>'+esc(r.nom)+' · '+r.pax+(r.pax>=10?'+':'')+' pers.</span><span class="badge'+(r.ok?' c':'')+'">'+(r.ok?'✅ Confirmée':'⏳ À confirmer')+'</span></div>'+
+ '<div>🗓️ '+esc(fdate(r.date))+' · '+r.slot+' ('+r.svc+') · '+esc(r.zone)+'</div><div>📞 '+esc(r.tel)+(r.note?' · 📝 '+esc(r.note):'')+'</div>'+
+ (r.ok?'':'<button class="btn btn-g" data-id="'+r.id+'" type="button">✅ Confirmer en 1 clic</button>')+'</div>'}).join('')}
+function confirm(id){var a=load();a.forEach(function(r){if(r.id===id)r.ok=true});save(a);render();if(cur===id)nstate()}
+$('#list').onclick=function(e){var b=e.target.closest('button[data-id]');if(b)confirm(+b.dataset.id)};
+$('#reset').onclick=function(){save([]);render();$('#notif').style.display='none';$('#success').style.display='none'};
+var cur=null;
+function nstate(){var r=load().filter(function(x){return x.id===cur})[0],b=$('#nconf');if(r&&r.ok){b.textContent='✅ Confirmée — client prévenu';b.classList.add('okst');b.disabled=true;
+ $('#success').innerHTML='🎉 <b>Réservation confirmée par la brasserie !</b><br>'+esc(r.nom)+', votre table est prête le '+esc(fdate(r.date))+' à '+r.slot+'. À bientôt !'}}
+$('#nconf').onclick=function(){if(cur)confirm(cur)};
+$('#f').onsubmit=function(e){e.preventDefault();var er=$('#err'),nom=$('#nom').value.trim(),tel=$('#tel').value.trim(),note=$('#note').value.trim();
+ var m=!d.value?'Choisissez une date.':!S.slot?'Choisissez un créneau horaire.':nom.length<2?'Indiquez votre nom.':tel.replace(/\D/g,'').length<9?'Indiquez un téléphone valide.':'';
+ if(m){er.textContent='⚠️ '+m;er.style.display='block';return}er.style.display='none';
+ var r={id:Date.now(),date:d.value,svc:S.svc,slot:S.slot,pax:S.pax,zone:S.zone,nom:nom,tel:tel,note:note,ok:false};
+ var a=load();a.push(r);save(a);render();cur=r.id;
+ $('#success').innerHTML='✅ <b>Demande envoyée, '+esc(nom)+' !</b><br>La brasserie vient de la recevoir. Vous serez confirmé par SMS/WhatsApp.';$('#success').style.display='block';
+ $('#nbody').textContent='🍽️ NOUVELLE RÉSERVATION\n👤 '+nom+' · 📞 '+tel+'\n🗓️ '+fdate(r.date)+' — '+(r.svc==='midi'?'Midi':'Soir')+' '+r.slot+'\n👥 '+(r.pax===10?'10+':r.pax)+' couverts · '+r.zone+(note?'\n📝 '+note:'')+'\n💶 Réservation directe — 0 % commission';
+ $('#nt').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ var b=$('#nconf');b.textContent='✅ Confirmer en 1 clic';b.classList.remove('okst');b.disabled=false;
+ var num=tel.replace(/\D/g,'');if(num.charAt(0)==='0')num='33'+num.slice(1);
+ $('#nwa').href='https://wa.me/'+num+'?text='+encodeURIComponent('Bonjour '+nom+', votre table pour '+r.pax+' le '+fdate(r.date)+' à '+r.slot+' est confirmée. À bientôt à la Brasserie du Vercors !');
+ $('#notif').style.display='block';$('#notif').scrollIntoView({behavior:'smooth',block:'center'});
+ $('#nom').value='';$('#tel').value='';$('#note').value='';S.slot=null;slots();recap()};
+render();
+// assistant
+var chat=$('#chat'),msgs=$('#msgs');
+$('#fab').onclick=function(){chat.style.display=chat.style.display==='block'?'none':'block'};
+$('#cx').onclick=function(){chat.style.display='none'};
+var A={
+ h:['Horaires & adresse','📍 Avenue Jean-Séraphin Achard-Picard, 38250 Grenoble.<br>🕒 Services du midi et du soir — les horaires détaillés sont à confirmer auprès de l\'équipe au <a href="tel:+33632565724">06 32 56 57 24</a>.'],
+ c:['Carte & allergies','📋 Cuisine de brasserie et boissons au comptoir. Une allergie ou un régime particulier ? Indiquez-le dans le champ « Précision » de la réservation : l\'équipe le voit immédiatement.'],
+ r:['Réserver une table','🍽️ Parfait ! Je vous emmène au formulaire : date, service, couverts, créneau — 30 secondes.'],
+ g:['Parler au gérant','👤 Écrivez directement au gérant sur <a href="https://wa.me/'+WA+'?text=Bonjour%2C%20j%27ai%20une%20question" target="_blank" rel="noopener">WhatsApp</a> ou appelez le <a href="tel:+33632565724">06 32 56 57 24</a>.']};
+$('#qs').onclick=function(e){var b=e.target.closest('button');if(!b)return;var q=A[b.dataset.q];
+ msgs.insertAdjacentHTML('beforeend','<div class="m u">'+q[0]+'</div><div class="m b">'+q[1]+'</div>');msgs.scrollTop=msgs.scrollHeight;
+ if(b.dataset.q==='r')setTimeout(function(){chat.style.display='none';location.hash='';document.getElementById('reserver').scrollIntoView({behavior:'smooth'})},900)};
+})();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-du-vercors-7fb8';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
