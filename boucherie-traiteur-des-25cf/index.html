@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boucherie Traiteur des Marinas — Traiteur & buffets au Grau-du-Roi</title>
+<meta name="description" content="Boucherie Traiteur des Marinas, Le Grau-du-Roi : buffets, méchouis, plateaux et repas d'événements. Demandez votre devis en 1 minute.">
+<style>
+:root{--bg:#faf6f0;--ink:#2a1a14;--red:#8b1e2d;--red2:#a8293b;--gold:#c69a4b;--muted:#6f5d55;--card:#fff;--line:#eadfd2;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:#f4e9dc;font-size:.82rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold)}
+#topbar .bn{display:inline-block;margin:4px 4px 0;background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:700}
+#topbar .rep{color:#f4e9dc;opacity:.8;margin-left:6px}
+#topbar button{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{display:block;font-family:Georgia,serif;font-size:1.02rem;color:var(--red);line-height:1.1}
+.brand small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem}
+.btn:hover{background:var(--red2)}
+.btn.sm{padding:9px 13px;font-size:.85rem}
+.btn.wa{background:var(--wa);color:#0b2e17}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+/* hero */
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:flex-end;background:#3a1d18}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .in{position:relative;padding:60px 18px 40px;max-width:1080px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.1;margin-bottom:12px}
+.hero p{max-width:560px;font-size:1.05rem;opacity:.95;margin-bottom:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pills span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:20px;font-size:.82rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:54px 0}
+.kicker{color:var(--red);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:6px 0 10px}
+.lead{color:var(--muted);max-width:640px}
+/* prestations */
+.grid3{display:grid;gap:16px;grid-template-columns:1fr;margin-top:24px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#e9dccb}
+.card .b{padding:16px}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.card p{color:var(--muted);font-size:.92rem}
+/* config */
+#devis{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cfg{display:grid;gap:22px;margin-top:24px}
+@media(min-width:900px){.cfg{grid-template-columns:1.15fr .85fr;align-items:start}}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step{margin-bottom:18px}
+.step>label,.lbl{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+.step>label em,.lbl em{color:var(--red);font-style:normal;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{border:1.5px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.9rem;user-select:none}
+.chips input:checked+label{border-color:var(--red);background:#fbeef0;color:var(--red);font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=text],input[type=tel],input[type=date],input[type=email],textarea,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:var(--red)}
+.range output{min-width:84px;text-align:center;background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:6px}
+.err{color:#b00020;font-size:.85rem;margin-top:8px;display:none}
+.recap{background:var(--ink);color:#f4e9dc;border-radius:16px;padding:18px;position:sticky;top:80px}
+.recap h3{color:var(--gold);margin-bottom:10px}
+.recap ul{list-style:none;font-size:.92rem}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.15)}
+.recap li span:last-child{text-align:right;font-weight:600}
+.recap .note{font-size:.8rem;opacity:.75;margin-top:10px}
+/* gérant */
+#gerant{display:none;margin-top:26px;border:2px solid var(--gold);border-radius:18px;padding:18px;background:linear-gradient(180deg,#fffaf2,#fff)}
+#gerant h3{font-size:1.2rem;margin-bottom:4px}
+#gerant .sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.notifs{display:grid;gap:14px}
+@media(min-width:760px){.notifs{grid-template-columns:1fr 1fr}}
+.phone{background:#e5ddd5;border-radius:16px;padding:12px;font-size:.88rem}
+.phone .top{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:16px 16px 0 0;font-weight:700}
+.bubble{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble .t{display:block;text-align:right;font-size:.7rem;color:#888;margin-top:4px}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.88rem}
+.mail .h{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px;color:var(--muted);font-size:.8rem}
+.mail .h b{color:var(--ink)}
+.mail table{width:100%;border-collapse:collapse}
+.mail td{padding:4px 0;border-bottom:1px solid #f3ece3;vertical-align:top}
+.mail td:first-child{color:var(--muted);width:42%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ok{display:none;background:#e7f7ec;border:1px solid #9fd8b0;color:#14532d;border-radius:10px;padding:12px;margin-top:12px;font-weight:600}
+/* roi */
+.roi .card{padding:20px}
+.roi .ic{font-size:1.8rem}
+.roi b{color:var(--red)}
+/* contact */
+footer{background:var(--ink);color:#f4e9dc;padding:44px 0 90px}
+footer h2{color:#fff}
+footer .grid3 div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+footer a{color:var(--gold)}
+footer small{display:block;opacity:.6;margin-top:28px;font-size:.78rem}
+/* bot */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--red);color:#fff;border:0;border-radius:30px;padding:13px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:.95rem}
+#bot{position:fixed;right:16px;bottom:76px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.28);display:none;overflow:hidden}
+#bot .bh{background:var(--red);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:.88rem}
+.msg{background:#f4ede4;border-radius:10px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:#fbeef0;margin-left:30px;text-align:right}
+#bot .qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#bot .qs button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:.85rem}
+#bot .qs button:hover{border-color:var(--red)}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <b>Aperçu personnalisé conçu pour Boucherie Traiteur des Marinas</b> — Demandes de devis qualifiées 24h/24 (convives, date, formule) • Zéro perte de temps au téléphone pour cadrer les événements • Fiche événement complète reçue instantanément
+  <a class="bn" href="#devis">Tester le configurateur ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Boucherie%20Traiteur%20des%20Marinas">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="hd">
+    <a class="brand" href="#">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#8b1e2d"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#c69a4b" stroke-width="1.5"/>
+        <path d="M14 42 q6-4 12 0 t12 0 t12 0" fill="none" stroke="#c69a4b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 22 h18 l6 6 -6 6 h-18 z" fill="#fff" opacity=".95"/>
+        <circle cx="25" cy="28" r="2" fill="#8b1e2d"/>
+        <text x="32" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#fff" letter-spacing="1">BTM</text>
+      </svg>
+      <span><strong>Boucherie Traiteur<br>des Marinas</strong><small>Le Grau-du-Roi</small></span>
+    </a>
+    <a class="btn sm" href="#devis">Devis événement</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=70" alt="Buffet traiteur dressé pour un événement" onerror="this.remove()">
+  <div class="in">
+    <h1>Votre buffet d'événement,<br>cadré en 1 minute.</h1>
+    <p>Mariages, anniversaires, repas d'entreprise, fêtes de famille : la Boucherie Traiteur des Marinas prépare vos buffets et plats au Grau-du-Roi. Indiquez votre date, vos convives et votre formule, on vous rappelle avec un devis précis.</p>
+    <div class="pills"><span>✔ Réponse rapide</span><span>✔ Viandes de boucherie</span><span>✔ Avenue Petite Caroline</span></div>
+    <div class="cta">
+      <a class="btn" href="#devis">Configurer mon devis</a>
+      <a class="btn ghost" href="tel:+33680109021">📞 06 80 10 90 21</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Nos prestations traiteur</span>
+    <h2>Du comptoir de la boucherie à votre table</h2>
+    <p class="lead">Des formules pensées pour recevoir simplement, de 10 à plus de 200 convives.</p>
+    <div class="grid3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=70" alt="Viandes grillées" onerror="this.style.display='none'"><div class="b"><h3>Grillades & méchouis</h3><p>Viandes sélectionnées par votre boucher, préparées pour vos repas en plein air.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Buffet froid" onerror="this.style.display='none'"><div class="b"><h3>Buffets froids & apéritifs</h3><p>Plateaux, charcuteries, salades composées : idéal pour vos réceptions.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=70" alt="Plat chaud traiteur" onerror="this.style.display='none'"><div class="b"><h3>Plats cuisinés & repas complets</h3><p>Plats chauds prêts à servir pour mariages, baptêmes et repas d'entreprise.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <span class="kicker">Configurateur de devis événement</span>
+    <h2>Votre devis traiteur en 5 étapes</h2>
+    <p class="lead">Aucun engagement. Votre demande arrive directement à la boucherie, complète, sans aller-retour au téléphone.</p>
+
+    <div class="cfg">
+      <form id="f" novalidate>
+        <div class="step"><span class="lbl"><em>1.</em>Type d'événement</span>
+          <div class="chips" id="type">
+            <input type="radio" name="type" id="t1" value="Mariage"><label for="t1">💍 Mariage</label>
+            <input type="radio" name="type" id="t2" value="Anniversaire"><label for="t2">🎂 Anniversaire</label>
+            <input type="radio" name="type" id="t3" value="Repas d'entreprise"><label for="t3">💼 Entreprise</label>
+            <input type="radio" name="type" id="t4" value="Baptême / communion"><label for="t4">🕊️ Baptême</label>
+            <input type="radio" name="type" id="t5" value="Fête de famille / entre amis"><label for="t5">🎉 Famille / amis</label>
+          </div>
+        </div>
+        <div class="step"><label for="nb"><em>2.</em>Nombre de convives</label>
+          <div class="range"><input type="range" id="nb" min="10" max="250" step="5" value="40"><output id="nbo">40 pers.</output></div>
+        </div>
+        <div class="step"><span class="lbl"><em>3.</em>Date & lieu</span>
+          <div class="row2"><input type="date" id="date" aria-label="Date de l'événement"><input type="text" id="lieu" placeholder="Ville / salle" aria-label="Lieu"></div>
+        </div>
+        <div class="step"><span class="lbl"><em>4.</em>Formule souhaitée</span>
+          <div class="chips">
+            <input type="radio" name="form" id="f1" value="Buffet froid"><label for="f1">🥗 Buffet froid</label>
+            <input type="radio" name="form" id="f2" value="Grillades / méchoui"><label for="f2">🔥 Grillades / méchoui</label>
+            <input type="radio" name="form" id="f3" value="Repas chaud complet"><label for="f3">🍲 Repas chaud complet</label>
+            <input type="radio" name="form" id="f4" value="Apéritif dînatoire"><label for="f4">🥂 Apéritif dînatoire</label>
+          </div>
+        </div>
+        <div class="step"><span class="lbl"><em>5.</em>Options (facultatif)</span>
+          <div class="chips">
+            <input type="checkbox" name="opt" id="o1" value="Livraison"><label for="o1">🚚 Livraison</label>
+            <input type="checkbox" name="opt" id="o2" value="Service sur place"><label for="o2">🧑‍🍳 Service</label>
+            <input type="checkbox" name="opt" id="o3" value="Vaisselle"><label for="o3">🍽️ Vaisselle</label>
+            <input type="checkbox" name="opt" id="o4" value="Desserts"><label for="o4">🍰 Desserts</label>
+            <input type="checkbox" name="opt" id="o5" value="Options végétariennes"><label for="o5">🌿 Végétarien</label>
+          </div>
+        </div>
+        <div class="step"><span class="lbl">Vos coordonnées</span>
+          <div class="row2"><input type="text" id="nom" placeholder="Prénom & nom" autocomplete="name"><input type="tel" id="tel" placeholder="Téléphone" autocomplete="tel"></div>
+          <textarea id="msg" rows="2" placeholder="Précisions (budget, allergies, horaires…)" style="margin-top:10px"></textarea>
+        </div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Envoyer ma demande de devis →</button>
+        <p class="err" id="err"></p>
+      </form>
+
+      <aside class="recap">
+        <h3 class="serif">Votre fiche événement</h3>
+        <ul id="rc"></ul>
+        <p class="note">Le tarif exact est établi par la boucherie selon vos choix et la saison. Réponse personnalisée par téléphone ou WhatsApp.</p>
+      </aside>
+    </div>
+
+    <div id="gerant" aria-live="polite">
+      <h3 class="serif">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Dès que votre client clique sur « Envoyer », cette fiche arrive sur votre WhatsApp et par email — toutes les infos pour chiffrer, sans un seul appel.</p>
+      <div class="notifs">
+        <div class="phone">
+          <div class="top">🟢 WhatsApp · Nouvelle demande</div>
+          <div class="bubble" id="waTxt"></div>
+        </div>
+        <div class="mail">
+          <div class="h"><b>Nouvelle demande de devis événement</b><br>À : Boucherie Traiteur des Marinas · <span id="mt"></span></div>
+          <table id="mtab"></table>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="conf">✅ Confirmer en 1 clic</button>
+        <a class="btn wa" id="waLink" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>
+      </div>
+      <div class="ok" id="okBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <span class="kicker">Concrètement</span>
+    <h2>Ce que ça change concrètement pour Boucherie Traiteur des Marinas</h2>
+    <div class="grid3">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins de temps au téléphone</h3><p>Plus besoin de 3 appels pour connaître la date, le nombre de convives et la formule : <b>la fiche arrive complète</b>, vous chiffrez directement.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Les familles préparent leurs fêtes le soir, boutique fermée. Le configurateur <b>prend les demandes 24h/24</b>, même pendant le rush du comptoir.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Les demandes arrivent <b>directement sur votre WhatsApp</b>, sans plateforme intermédiaire. Votre site vous appartient.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <div class="grid3">
+      <div><b>📍 Adresse</b><br>Avenue Petite Caroline<br>30240 Le Grau-du-Roi</div>
+      <div><b>📞 Téléphone / WhatsApp</b><br><a href="tel:+33680109021">+33 6 80 10 90 21</a><br><a href="https://wa.me/33680109021?text=Bonjour%2C%20je%20souhaite%20un%20devis%20traiteur%20pour%20un%20%C3%A9v%C3%A9nement." target="_blank" rel="noopener">Écrire sur WhatsApp →</a></div>
+      <div><b>🧾 Devis événement</b><br>Mariages, anniversaires, entreprises.<br><a href="#devis">Configurer mon devis →</a></div>
+    </div>
+    <small>© Boucherie Traiteur des Marinas · Le Grau-du-Roi — Maquette de démonstration personnalisée.</small>
+  </div>
+</footer>
+
+<button id="botBtn" aria-expanded="false">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">Assistant Traiteur des Marinas <button aria-label="Fermer" id="botX">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Une question sur nos buffets et prestations traiteur ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), WA="33680109021";
+const fmtDate=d=>d?new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"—";
+const today=new Date();today.setDate(today.getDate()+2);$("#date").min=today.toISOString().slice(0,10);
+function data(){
+  const r=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+  return{type:r("type"),nb:$("#nb").value,date:$("#date").value,lieu:$("#lieu").value.trim(),form:r("form"),
+    opts:[...document.querySelectorAll("input[name=opt]:checked")].map(i=>i.value),
+    nom:$("#nom").value.trim(),tel:$("#tel").value.trim(),msg:$("#msg").value.trim()};
+}
+function rows(d){return[["Événement",d.type||"—"],["Convives",d.nb+" pers."],["Date",fmtDate(d.date)],["Lieu",d.lieu||"—"],["Formule",d.form||"—"],["Options",d.opts.join(", ")||"Aucune"],["Client",d.nom||"—"],["Téléphone",d.tel||"—"]].concat(d.msg?[["Précisions",d.msg]]:[])}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function upd(){
+  $("#nbo").textContent=$("#nb").value+" pers.";
+  $("#rc").innerHTML=rows(data()).map(([k,v])=>`<li><span>${k}</span><span>${esc(v)}</span></li>`).join("");
+}
+$("#f").addEventListener("input",upd);upd();
+$("#f").addEventListener("submit",e=>{
+  e.preventDefault();const d=data(),miss=[];
+  if(!d.type)miss.push("type d'événement");if(!d.date)miss.push("date");if(!d.form)miss.push("formule");
+  if(!d.nom)miss.push("nom");if(d.tel.replace(/\D/g,"").length<9)miss.push("téléphone valide");
+  const er=$("#err");if(miss.length){er.textContent="Merci de compléter : "+miss.join(", ")+".";er.style.display="block";return}
+  er.style.display="none";
+  const now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  const txt=`🎉 *Nouvelle demande de devis*\n• ${d.type} — ${d.nb} convives\n• 📅 ${fmtDate(d.date)}${d.lieu?"\n• 📍 "+d.lieu:""}\n• 🍽️ ${d.form}\n• ➕ ${d.opts.join(", ")||"Aucune option"}\n• 👤 ${d.nom} — ${d.tel}${d.msg?"\n• 📝 "+d.msg:""}`;
+  $("#waTxt").innerHTML=esc(txt).replace(/\*(.+?)\*/g,"<b>$1</b>")+`<span class="t">${now} ✓✓</span>`;
+  $("#mt").textContent="aujourd'hui "+now;
+  $("#mtab").innerHTML=rows(d).map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("");
+  $("#waLink").href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt.replace(/\*/g,""));
+  const conf=$("#conf");conf.disabled=false;conf.textContent="✅ Confirmer en 1 clic";$("#okBox").style.display="none";
+  conf.dataset.n=d.nom.split(" ")[0];conf.dataset.t=d.tel;conf.dataset.d=fmtDate(d.date);
+  const g=$("#gerant");g.style.display="block";g.scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("#conf").addEventListener("click",function(){
+  this.disabled=true;this.textContent="✔ Demande confirmée";
+  const o=$("#okBox");o.style.display="block";
+  o.innerHTML=`✔ Confirmé ! ${esc(this.dataset.n)} reçoit automatiquement : « Bonjour ${esc(this.dataset.n)}, la Boucherie Traiteur des Marinas a bien reçu votre demande pour le ${esc(this.dataset.d)}. Nous vous rappelons très vite au ${esc(this.dataset.t)} avec votre devis. » — L'événement est ajouté à votre agenda.`;
+});
+/* bot */
+const FAQ=[
+ ["Combien de temps à l'avance réserver ?","Pour un mariage ou un grand buffet, idéalement 3 à 4 semaines avant. Pour un petit repas, quelques jours peuvent suffire selon nos disponibilités : faites votre demande via le configurateur."],
+ ["Livrez-vous autour du Grau-du-Roi ?","La livraison est possible selon le lieu et le nombre de convives. Cochez l'option « Livraison » dans le configurateur et indiquez la ville : nous vous confirmons rapidement."],
+ ["Faites-vous des méchouis et grillades ?","Oui, c'est le savoir-faire d'une boucherie : grillades et méchouis préparés avec nos viandes. Choisissez la formule « Grillades / méchoui »."],
+ ["Gérez-vous les allergies / végétariens ?","Oui, signalez-le dans le champ « Précisions » ou cochez « Végétarien » : nous adaptons le buffet pour vos invités."],
+ ["Parler directement au boucher","Bien sûr ! Appelez le <a href='tel:+33680109021'>06 80 10 90 21</a> ou écrivez sur <a href='https://wa.me/"+WA+"' target='_blank' rel='noopener'>WhatsApp</a>."]
+];
+const bot=$("#bot"),bb=$("#bb");
+$("#qs").innerHTML=FAQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("#qs").addEventListener("click",e=>{const i=e.target.dataset.i;if(i==null)return;
+  bb.insertAdjacentHTML("beforeend",`<div class="msg me">${FAQ[i][0]}</div><div class="msg">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight});
+const tog=o=>{bot.style.display=o?"block":"none";$("#botBtn").setAttribute("aria-expanded",o)};
+$("#botBtn").onclick=()=>tog(bot.style.display!=="block");$("#botX").onclick=()=>tog(false);
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boucherie-traiteur-des-25cf';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
