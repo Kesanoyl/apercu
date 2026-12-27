@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzeria des 3 piliers — Click & Collect à Nîmes</title>
+<meta name="description" content="Pizzeria des 3 piliers, 143 Route de Sauve à Nîmes : commandez vos pizzas à emporter en ligne, retrait express, paiement au comptoir.">
+<meta name="theme-color" content="#1f1a17">
+<style>
+:root{--bg:#fbf6ef;--ink:#1f1a17;--mut:#6f645b;--red:#c8361f;--red2:#a82a16;--basil:#2f6b3a;--gold:#e0a43a;--card:#fff;--line:#eadfd2;--r:16px;--sh:0 8px 28px rgba(31,26,23,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+/* Bandeau prospect */
+#promo{background:var(--ink);color:#f5ece1;font-size:13px;position:relative;padding:10px 44px 10px 14px}
+#promo b{color:var(--gold)}
+#promo .pb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:1120px;margin:0 auto}
+#promo .pb span{opacity:.9}
+#promo .go{background:var(--gold);color:var(--ink);padding:5px 11px;border-radius:99px;font-weight:700;text-decoration:none;font-size:12px}
+#promo .rep{color:#f5ece1;opacity:.8;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;color:#fff;font-size:18px;background:rgba(255,255,255,.08)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:18px;line-height:1.05;display:block}
+.brand small{font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.badge{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:inline-grid;place-items:center;padding:0 6px}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 20%,#7a2414,transparent 55%),linear-gradient(135deg,#2a1b14,#5b1e12)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .in{position:relative;padding:54px 0 46px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-size:12.5px}
+.hero h1{font-size:clamp(32px,7vw,56px);margin:14px 0 10px;max-width:680px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:560px;opacity:.92;font-size:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.lt{background:#fff;color:var(--ink)}
+.btn.gh{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.wa{background:#25d366;color:#fff}
+.bens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;max-width:720px}
+.bens div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;font-size:12.5px}
+.bens b{display:block;font-size:15px;color:var(--gold)}
+/* Sections */
+section{padding:44px 0}
+.sh{margin-bottom:18px}
+.sh h2{font-size:clamp(26px,5vw,36px)}
+.sh p{color:var(--mut)}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:64px;background:var(--bg);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:9px 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:flex-start;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.ico{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#fbefe4}
+.item h3{font-family:inherit;font-size:15.5px;font-weight:700}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.tag{font-size:10.5px;font-weight:700;color:var(--basil);background:#e8f2ea;padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:15px}
+.add{background:var(--red);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:13px}
+.qty{display:inline-flex;align-items:center;gap:8px;background:#f4ebe0;border-radius:10px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:8px;background:#fff;font-weight:800;font-size:16px}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+/* Panier */
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px;position:sticky;top:80px}
+.cart h3{font-size:22px;margin-bottom:10px}
+.cl{list-style:none;max-height:240px;overflow:auto;margin-bottom:10px}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .n{flex:1}
+.empty{color:var(--mut);font-size:14px;padding:12px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:8px 0 14px}
+label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fffdfa}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:10px;padding:9px;font-size:13px;font-weight:600;text-align:center;background:#fffdfa}
+.slot.on{border-color:var(--red);background:#fdeee9;color:var(--red2)}
+.pay{font-size:12.5px;color:var(--basil);background:#e8f2ea;padding:8px 10px;border-radius:10px;margin:12px 0}
+.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* Barre mobile */
+#mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--red);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;box-shadow:0 10px 30px rgba(200,54,31,.4);justify-content:space-between;align-items:center}
+/* Cuisine */
+#cuisine{background:#17130f;color:#f2e9de}
+#cuisine .sh p{color:#b5a898}
+.ktop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.st{background:#241e18;border:1px solid #3a3027;border-radius:10px;padding:6px 12px;font-size:13px}
+.st b{color:var(--gold);font-size:16px;margin-right:4px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7ee29a}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc6c;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25}}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ord{background:#241e18;border:1px solid #3a3027;border-left:5px solid var(--gold);border-radius:14px;padding:14px;animation:inn .35s ease}
+.ord.prep{border-left-color:#ff8a3d}.ord.ready{border-left-color:#3ddc6c;opacity:.85}
+@keyframes inn{from{transform:translateY(10px);opacity:0}}
+.ord h4{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.sb{font-size:11px;padding:3px 8px;border-radius:99px;background:#4a3a1c;color:var(--gold)}
+.prep .sb{background:#4a2a14;color:#ffb27d}.ready .sb{background:#163a22;color:#7ee29a}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord li{padding:2px 0}
+.om{font-size:12.5px;color:#b5a898}
+.oa{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.oa button,.oa a{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:9px;background:#3a3027;color:#fff;text-decoration:none}
+.oa .ok{background:#2f6b3a}.oa .fi{background:#b8461f}.oa .wa{background:#1f8f4c}
+.kempty{border:1.5px dashed #3a3027;border-radius:14px;padding:26px;text-align:center;color:#b5a898}
+.prod{margin-top:14px;font-size:13px;color:#b5a898;background:#241e18;border-radius:10px;padding:10px 12px}
+/* ROI */
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.rc .e{font-size:28px}.rc h3{font-size:19px;margin:6px 0}.rc p{font-size:14px;color:var(--mut)}
+.rc b{color:var(--red)}
+/* Contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cbox p{margin:6px 0}
+.cbox .ctas{margin-top:14px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:240px;background:#efe5d8}
+.map iframe{width:100%;height:100%;min-height:240px;border:0;display:block}
+footer{background:var(--ink);color:#cfc3b6;font-size:13px;padding:22px 0;text-align:center}
+footer a{color:var(--gold)}
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(20,15,12,.6);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.mod{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.mod h3{font-size:24px}
+.okc{background:#e8f2ea;color:var(--basil);border-radius:14px;padding:14px;margin:12px 0;font-weight:600}
+.okc big{display:block;font-size:26px;font-family:Georgia,serif;color:var(--ink)}
+.gerant{border:2px dashed var(--gold);border-radius:16px;padding:14px;background:#fffaf1;margin-top:12px}
+.gerant h4{font-size:14px;margin-bottom:8px}
+.wab{background:#e5ddd5;border-radius:12px;padding:10px}
+.wah{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.wah i{width:30px;height:30px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-style:normal}
+.bub{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:13px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#6b7c63;font-size:11px}
+.conf{margin-top:10px}
+.conf.done{background:var(--basil)!important}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:14px;z-index:50}
+#botb{background:var(--ink);color:#fff;padding:11px 15px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:var(--sh)}
+#botp{display:none;position:absolute;right:0;bottom:54px;width:min(330px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.18);overflow:hidden}
+#botp.on{display:block;animation:up .25s}
+.bh{background:var(--red);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+.bm{padding:12px;max-height:300px;overflow:auto;font-size:13.5px}
+.msg{background:#f4ebe0;border-radius:12px 12px 12px 3px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--ink);color:#fff;margin-left:30px;border-radius:12px 12px 3px 12px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.qs button:hover{border-color:var(--red)}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .cart{position:static}
+ #mbar.show{display:flex}
+ #bot{bottom:84px}
+ .roi,.contact{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .bens{grid-template-columns:1fr 1fr 1fr;gap:6px}.bens div{font-size:11px;padding:8px}.bens b{font-size:13px}
+ .brand strong{font-size:16px}.kbtn .t{display:none}
+ section{padding:34px 0}
+}
+@media(min-width:600px){.ov{align-items:center}.mod{border-radius:22px}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+ <div class="pb">
+  <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Pizzeria des 3 piliers</b></span>
+  <span>✓ 0 % commission UberEats/Deliveroo</span><span>✓ Vraie carte + panier mobile en 30 s</span><span>✓ Commandes en direct écran cuisine / WhatsApp</span>
+  <a class="go" href="#carte">Tester la commande ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Pizzeria%20des%203%20piliers">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap hd">
+  <a class="brand" href="#top" aria-label="Pizzeria des 3 piliers">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#c8361f"/>
+    <circle cx="32" cy="32" r="25" fill="none" stroke="#e0a43a" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <path d="M18 22h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="21" y="25" width="4.5" height="17" rx="1" fill="#fff"/><rect x="29.75" y="25" width="4.5" height="17" rx="1" fill="#fff"/><rect x="38.5" y="25" width="4.5" height="17" rx="1" fill="#fff"/>
+    <path d="M17 45h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 16q5-6 10 0" fill="none" stroke="#2f6b3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="12.5" r="2" fill="#e0a43a"/>
+   </svg>
+   <span><strong>Pizzeria des 3 piliers</strong><small>Nîmes · Route de Sauve</small></span>
+  </a>
+  <a class="kbtn" href="#cuisine">📟 <span class="t">Écran Cuisine</span> <span class="badge" id="kcount">0</span></a>
+ </div>
+</header>
+
+<div class="hero" id="top">
+ <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+ <div class="wrap in">
+  <span class="pill">🍕 Pizzas à emporter · 143 Route de Sauve, Nîmes</span>
+  <h1>Votre pizza prête <em>en 15-20 min</em>, commandée en 30 secondes.</h1>
+  <p>Choisissez sur la carte, validez, passez la récupérer. Paiement au comptoir, sans appli, sans commission.</p>
+  <div class="ctas">
+   <a class="btn red" href="#carte">🛒 Commander à emporter</a>
+   <a class="btn gh" href="tel:+33658502354">📞 06 58 50 23 54</a>
+  </div>
+  <div class="bens">
+   <div><b>0 %</b>commission plateforme</div>
+   <div><b>30 s</b>pour commander sur mobile</div>
+   <div><b>Live</b>écran cuisine + WhatsApp</div>
+  </div>
+ </div>
+</div>
+
+<section id="carte">
+ <div class="wrap">
+  <div class="sh"><h2>La carte · Click &amp; Collect</h2><p>Ajoutez vos pizzas, choisissez l’heure de retrait, c’est envoyé en cuisine.</p></div>
+  <div class="layout">
+   <div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="menu"></div>
+    <p class="note">Carte de démonstration (spécialités & prix indicatifs) — remplacée par votre vraie carte et vos prix à la mise en ligne.</p>
+   </div>
+   <aside class="cart" id="panier">
+    <h3>🧺 Votre commande</h3>
+    <ul class="cl" id="clist"></ul>
+    <div class="tot"><span>Total</span><span id="ctot">0,00 €</span></div>
+    <form id="form" autocomplete="on">
+     <label>Retrait</label>
+     <div class="slots">
+      <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+      <button type="button" class="slot" data-s="time">🕒 Horaire précis<br><small>au choix</small></button>
+     </div>
+     <select id="hour" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+     <label for="nm">Nom</label><input id="nm" required placeholder="Ex : Karim" autocomplete="name">
+     <label for="tl">Téléphone</label><input id="tl" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" pattern="[0-9+ .]{10,17}" autocomplete="tel">
+     <label for="rq">Remarque (facultatif)</label><textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite, sonnette…"></textarea>
+     <div class="pay">💶 Paiement au comptoir au retrait (CB / espèces) — aucun prépaiement.</div>
+     <button class="btn red full" id="sub" type="submit" disabled>Valider ma commande</button>
+    </form>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="cuisine">
+ <div class="wrap">
+  <div class="sh"><h2>📟 Écran Cuisine · Commandes reçues</h2><p>Ce que voit votre équipe en cuisine (tablette ou téléphone). Passez une commande ci-dessus : elle s’affiche ici instantanément.</p></div>
+  <div class="ktop">
+   <div class="stats">
+    <div class="st"><b id="s1">0</b>En attente</div><div class="st"><b id="s2">0</b>En préparation</div><div class="st"><b id="s3">0</b>Prêtes</div>
+   </div>
+   <span class="live">En direct</span>
+  </div>
+  <div class="kgrid" id="kgrid"></div>
+  <p class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec une sonnerie. <button id="clr" style="color:var(--gold);text-decoration:underline;font-size:13px">Vider la démo</button></p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh"><h2>Ce que ça change concrètement pour Pizzeria des 3 piliers</h2></div>
+  <div class="roi">
+   <div class="rc"><div class="e">💸</div><h3>0 % commission</h3><p>Sur une pizza à 12 €, les plateformes prennent souvent <b>25-30 %</b>. Ici, chaque euro reste dans votre caisse. Pas d’abonnement mensuel.</p></div>
+   <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Le soir et le week-end, les commandes arrivent <b>écrites, sans erreur</b>, avec l’heure de retrait. Le téléphone ne bloque plus le four.</p></div>
+   <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Boissons et desserts proposés au bon moment : en ligne, les clients <b>ajoutent plus</b> qu’au téléphone. Et ils vous trouvent sur Google.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+ <div class="wrap contact">
+  <div class="cbox">
+   <h2 style="font-size:28px">Pizzeria des 3 piliers</h2>
+   <p>📍 143 Route de Sauve, 30900 Nîmes</p>
+   <p>📞 <a href="tel:+33658502354">06 58 50 23 54</a></p>
+   <p style="color:var(--mut);font-size:13px">Horaires : à compléter avec vos horaires réels.</p>
+   <div class="ctas">
+    <a class="btn wa" href="https://wa.me/33658502354?text=Bonjour%2C%20je%20souhaite%20passer%20une%20commande%20%C3%A0%20emporter." target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn red" href="tel:+33658502354">📞 Appeler</a>
+    <a class="btn lt" style="border:1px solid var(--line)" href="https://www.google.com/maps/search/?api=1&query=143+Route+de+Sauve+30900+N%C3%AEmes" target="_blank" rel="noopener">🧭 Itinéraire</a>
+   </div>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=4.335%2C43.840%2C4.355%2C43.852&layer=mapnik"></iframe></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">© Pizzeria des 3 piliers · Nîmes — Démo Click &amp; Collect · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></div>
+</footer>
+
+<button id="mbar" onclick="document.getElementById('panier').scrollIntoView({behavior:'smooth'})"><span>🧺 Voir ma commande (<span id="mq">0</span>)</span><span id="mt">0,00 €</span></button>
+
+<div class="ov" id="ov">
+ <div class="mod" id="mod"></div>
+</div>
+
+<div id="bot">
+ <div id="botp">
+  <div class="bh"><span>💬 Assistant 24/7</span><button onclick="tb()" aria-label="Fermer" style="color:#fff">×</button></div>
+  <div class="bm" id="bm"><div class="msg">Bonjour 👋 Je réponds tout de suite à vos questions sur la Pizzeria des 3 piliers.</div></div>
+  <div class="qs" id="qs"></div>
+ </div>
+ <button id="botb" onclick="tb()">💬 Assistant 24/7</button>
+</div>
+
+<script>
+const PHONE='33658502354';
+const CATS=['Pizzas tomate','Pizzas crème','Spécialités','Boissons & desserts'];
+const MENU=[
+{id:1,c:0,n:'Margherita',d:'Sauce tomate, mozzarella, basilic, olives',p:9,i:'🍕',t:'Végé'},
+{id:2,c:0,n:'Reine',d:'Tomate, mozzarella, jambon, champignons',p:11,i:'🍕'},
+{id:3,c:0,n:'4 Fromages',d:'Tomate, mozzarella, chèvre, bleu, emmental',p:12,i:'🧀',t:'Végé'},
+{id:4,c:0,n:'Orientale',d:'Tomate, mozzarella, merguez, poivrons, œuf',p:12.5,i:'🌶️'},
+{id:5,c:0,n:'Calabraise',d:'Tomate, mozzarella, chorizo piquant, oignons',p:12.5,i:'🔥'},
+{id:6,c:1,n:'Savoyarde',d:'Crème, mozzarella, pommes de terre, lardons, reblochon',p:13,i:'🥔'},
+{id:7,c:1,n:'Chèvre-Miel',d:'Crème, mozzarella, chèvre, miel, noix',p:12.5,i:'🍯',t:'Végé'},
+{id:8,c:1,n:'Saumon',d:'Crème, mozzarella, saumon fumé, aneth, citron',p:14,i:'🐟'},
+{id:9,c:2,n:'Les 3 Piliers',d:'La signature : tomate, mozzarella, bœuf haché, chèvre, oignons, crème',p:14,i:'🏛️',t:'Maison'},
+{id:10,c:2,n:'Calzone',d:'Chausson : tomate, mozzarella, jambon, œuf',p:12,i:'🥟'},
+{id:11,c:2,n:'Nîmoise',d:'Tomate, mozzarella, brandade, olives, ail, persil',p:13.5,i:'🫒',t:'Locale'},
+{id:12,c:3,n:'Canette 33 cl',d:'Coca-Cola, Orangina, Ice Tea…',p:2,i:'🥤'},
+{id:13,c:3,n:'Bouteille 1,5 L',d:'Coca-Cola ou eau minérale',p:4,i:'🧃'},
+{id:14,c:3,n:'Tiramisu maison',d:'Mascarpone, café, cacao',p:4.5,i:'🍰'},
+{id:15,c:3,n:'Pizza Nutella',d:'Pâte à pizza, Nutella, sucre glace',p:7,i:'🍫'}
+];
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cat=-1,cart={},slot='asap';
+let orders=JSON.parse(localStorage.getItem('p3p_orders')||'[]');
+const save=()=>localStorage.setItem('p3p_orders',JSON.stringify(orders));
+
+function renderCats(){
+ $('#cats').innerHTML=['Tout',...CATS].map((c,k)=>`<button class="cat ${k-1===cat?'on':''}" data-k="${k-1}">${c}</button>`).join('');
+}
+$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=+b.dataset.k;renderCats();renderMenu()};
+function renderMenu(){
+ $('#menu').innerHTML=MENU.filter(m=>cat<0||m.c===cat).map(m=>{
+  const q=cart[m.id]||0;
+  return `<div class="item"><div class="ico">${m.i}</div><div style="flex:1"><h3>${m.n}${m.t?`<span class="tag">${m.t}</span>`:''}</h3><p>${m.d}</p>
+  <div class="row"><span class="price">${eur(m.p)}</span>${q?`<span class="qty"><button data-a="-" data-id="${m.id}" aria-label="Retirer">−</button><span>${q}</span><button data-a="+" data-id="${m.id}" aria-label="Ajouter">+</button></span>`:`<button class="add" data-a="+" data-id="${m.id}">+ Ajouter</button>`}</div></div></div>`}).join('');
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderMenu();renderCart()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&b.dataset.id)chg(+b.dataset.id,b.dataset.a==='+'?1:-1)});
+const lines=()=>Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);return{n:m.n,q,p:m.p*q,id:m.id}});
+const total=()=>lines().reduce((s,l)=>s+l.p,0);
+function renderCart(){
+ const L=lines(),n=L.reduce((s,l)=>s+l.q,0);
+ $('#clist').innerHTML=L.length?L.map(l=>`<li><span class="n"><b>${l.q}×</b> ${l.n}</span><span class="qty"><button data-a="-" data-id="${l.id}">−</button><button data-a="+" data-id="${l.id}">+</button></span><b>${eur(l.p)}</b></li>`).join(''):'<li class="empty">Votre panier est vide — ajoutez une pizza 🍕</li>';
+ $('#ctot').textContent=eur(total());$('#sub').disabled=!L.length;
+ $('#mq').textContent=n;$('#mt').textContent=eur(total());$('#mbar').classList.toggle('show',n>0);
+}
+// Créneaux
+function fillHours(){
+ const now=new Date(),t=new Date(now.getTime()+30*60000);t.setMinutes(Math.ceil(t.getMinutes()/15)*15,0,0);
+ let h='';for(let k=0;k<12;k++){const d=new Date(t.getTime()+k*15*60000);const s=d.toTimeString().slice(0,5).replace(':','h');h+=`<option>${s}</option>`}
+ $('#hour').innerHTML=h;
+}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;$('#hour').style.display=slot==='time'?'block':'none';if(slot==='time')fillHours()});
+const fmt=d=>d.toTimeString().slice(0,5).replace(':','h');
+
+$('#form').onsubmit=e=>{
+ e.preventDefault();if(!lines().length)return;
+ const seq=+(localStorage.getItem('p3p_seq')||100)+1;localStorage.setItem('p3p_seq',seq);
+ const now=new Date();
+ const o={num:'CMD-'+seq,items:lines().map(l=>({n:l.n,q:l.q})),total:total(),
+  slot:slot==='asap'?'Dès que possible (~'+fmt(new Date(now.getTime()+20*60000))+')':$('#hour').value,
+  name:$('#nm').value.trim(),tel:$('#tl').value.trim(),note:$('#rq').value.trim(),st:'wait',at:fmt(now)};
+ orders.unshift(o);save();renderK();showConf(o);
+ cart={};renderMenu();renderCart();$('#form').reset();
+};
+function recap(o){return `🍕 Nouvelle commande #${o.num}\n👤 ${o.name} · ${o.tel}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${eur(o.total)} (paiement au comptoir)\n🕒 Retrait : ${o.slot}${o.note?`\n📝 ${o.note}`:''}`}
+function showConf(o){
+ $('#mod').innerHTML=`<h3>Commande envoyée ✅</h3>
+ <div class="okc">Merci ${esc(o.name)} ! Votre commande <big>#${o.num}</big>est transmise en cuisine. Retrait : ${esc(o.slot)} · 143 Route de Sauve. Total ${eur(o.total)} à régler au comptoir.</div>
+ <div class="gerant"><h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+  <div class="wab"><div class="wah"><i>✆</i>WhatsApp · Commandes Pizzeria des 3 piliers</div>
+  <div class="bub">${esc(recap(o))}<small>${o.at} ✓✓</small></div></div>
+  <button class="btn red full conf" id="cf">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <p style="font-size:12px;color:var(--mut);margin-top:8px">Le client reçoit alors automatiquement : « Votre commande #${o.num} est confirmée, prête vers ${fmt(new Date(Date.now()+15*60000))} ». Aussi disponible par email et sur la tablette cuisine.</p>
+ </div>
+ <div class="ctas"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(recap(o))}">💬 Envoyer aussi par WhatsApp</a><a class="btn lt" style="border:1px solid var(--line)" href="#cuisine" onclick="closeM()">📟 Voir l’écran Cuisine</a></div>
+ <button class="btn full" style="margin-top:8px" onclick="closeM()">Fermer</button>`;
+ $('#ov').classList.add('on');
+ $('#cf').onclick=function(){setSt(o.num,'prep');this.classList.add('done');this.textContent='✔ Confirmée — client prévenu, en préparation';this.disabled=true};
+}
+function closeM(){$('#ov').classList.remove('on')}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeM()};
+function setSt(num,st){const o=orders.find(x=>x.num===num);if(o){o.st=st;if(st==='prep')o.eta=fmt(new Date(Date.now()+15*60000));save();renderK()}}
+function waNum(t){let d=t.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);return d}
+function renderK(){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.st]++);
+ $('#s1').textContent=c.wait;$('#s2').textContent=c.prep;$('#s3').textContent=c.ready;
+ $('#kcount').textContent=c.wait+c.prep;
+ const lab={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+ $('#kgrid').innerHTML=orders.length?orders.map(o=>{
+  const msg=o.st==='ready'?`Bonjour ${o.name}, votre commande #${o.num} est prête ! À tout de suite au 143 Route de Sauve 🍕 Total : ${eur(o.total)}.`:`Bonjour ${o.name}, votre commande #${o.num} est confirmée ✅ Prête vers ${o.eta||'15 min'}. Total : ${eur(o.total)}, paiement au comptoir.`;
+  return `<div class="ord ${o.st}"><h4>#${o.num}<span class="sb">${lab[o.st]}</span></h4>
+  <div class="om">Reçue à ${o.at} · 👤 ${esc(o.name)} · ${esc(o.tel)}</div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+  ${o.note?`<div class="om">📝 ${esc(o.note)}</div>`:''}
+  <div class="om">🕒 Retrait : <b style="color:#fff">${esc(o.st==='prep'&&o.eta?'vers '+o.eta:o.slot)}</b> · 💶 ${eur(o.total)}</div>
+  <div class="oa">${o.st==='wait'?`<button class="ok" onclick="setSt('${o.num}','prep')">✅ Accepter 15 min</button>`:''}${o.st!=='ready'?`<button class="fi" onclick="setSt('${o.num}','ready')">🔥 Prête</button>`:''}
+  <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.tel)}?text=${encodeURIComponent(msg)}">📲 Récap WhatsApp</a></div></div>`}).join('')
+ :'<div class="kempty">Aucune commande pour l’instant.<br>👉 Ajoutez une pizza à la carte et validez : elle apparaît ici en direct.</div>';
+}
+$('#clr').onclick=()=>{if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}};
+window.addEventListener('storage',e=>{if(e.key==='p3p_orders'){orders=JSON.parse(e.newValue||'[]');renderK()}});
+// Assistant
+const FAQ=[
+['📍 Horaires & adresse ?','Nous sommes au <b>143 Route de Sauve, 30900 Nîmes</b>. Les horaires d’ouverture seront affichés ici (à compléter par la pizzeria). <a href="https://www.google.com/maps/search/?api=1&query=143+Route+de+Sauve+30900+N%C3%AEmes" target="_blank" rel="noopener">Itinéraire →</a>'],
+['🧀 Carte & allergènes ?','Toute la carte est <a href="#carte" onclick="tb()">ici</a>, avec les pizzas végétariennes repérées. Pour une allergie (gluten, lactose, fruits à coque…), indiquez-la dans la remarque : la cuisine la voit en direct.'],
+['⏱️ Délai de retrait ?','En « Dès que possible », comptez <b>15-20 min</b> (un peu plus en rush du soir). Vous pouvez aussi choisir un horaire précis. Paiement au comptoir.'],
+['👨‍🍳 Parler au gérant','Bien sûr ! <a href="tel:+33658502354">📞 06 58 50 23 54</a> ou <a href="https://wa.me/33658502354" target="_blank" rel="noopener">💬 WhatsApp</a>.']];
+$('#qs').innerHTML=FAQ.map((f,k)=>`<button data-q="${k}">${f[0]}</button>`).join('');
+$('#qs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const f=FAQ[b.dataset.q];$('#bm').insertAdjacentHTML('beforeend',`<div class="msg me">${f[0]}</div><div class="msg">${f[1]}</div>`);$('#bm').scrollTop=1e5};
+function tb(){$('#botp').classList.toggle('on')}
+renderCats();renderMenu();renderCart();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-des-3-piliers-292e';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
