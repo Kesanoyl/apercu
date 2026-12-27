@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie — Dijon · Click &amp; Collect pains, viennoiseries &amp; gâteaux</title>
+<meta name="description" content="Boulangerie, 16 Grande Rue à Dijon : commandez vos pains, viennoiseries et pâtisseries en Click & Collect et vos gâteaux à l'avance.">
+<meta name="theme-color" content="#3b2416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#3b2416;--crust:#b8742f;--gold:#d9a441;--cream:#fbf5ea;--flour:#fffdf8;--ink:#2a1d14;--muted:#7a6656;--line:#ecdfca;--green:#2f8a57;--wa:#25d366;--r:16px;--sh:0 10px 30px -12px rgba(59,36,22,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--brown)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--crust)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--brown);color:#fff;box-shadow:var(--sh)}
+.btn-main:hover{background:#52331f}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--brown)}
+.btn-wa{background:var(--wa);color:#fff}
+/* Bandeau */
+.topbar{background:var(--ink);color:#f3e6d2;font-size:13px;position:relative}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 44px 9px 18px}
+.topbar b{color:var(--gold)}
+.topbar .ben{opacity:.85}
+.topbar a{color:var(--gold);font-weight:600;text-decoration:none;white-space:nowrap}
+.topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;color:#f3e6d2;font-size:20px}
+.topbar .x:hover{background:rgba(255,255,255,.1)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,245,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo strong{font-family:Fraunces,serif;font-size:21px;color:var(--brown);display:block;line-height:1}
+.logo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--crust);font-weight:600}
+nav a{font-size:14px;font-weight:500;text-decoration:none;margin-left:18px;color:var(--muted)}
+nav a:hover{color:var(--brown)}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* Hero */
+.hero{padding:34px 0 26px}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr}.hero{padding:60px 0 44px}}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--crust)}
+.hero h1{font-size:clamp(32px,7vw,54px);margin:14px 0 12px}
+.hero h1 em{font-style:italic;color:var(--crust)}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:520px}
+.benefits{list-style:none;display:grid;gap:9px;margin:20px 0 24px}
+.benefits li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.benefits li span{flex:none;width:26px;height:26px;border-radius:8px;background:#f3e3c6;display:grid;place-items:center;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;background:linear-gradient(135deg,#e8c48c,#b8742f 60%,#6b4122);box-shadow:var(--sh)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .badge{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,253,248,.95);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.hero-img .badge b{display:block;color:var(--brown)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,138,87,.6);animation:p 1.8s infinite;flex:none}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(47,138,87,0)}100%{box-shadow:0 0 0 0 rgba(47,138,87,0)}}
+section{padding:44px 0}
+.sec-h{margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,5vw,36px)}
+.sec-h p{color:var(--muted);margin-top:6px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--crust);font-weight:700}
+/* Module */
+.module{display:grid;gap:20px}
+@media(min-width:960px){.module{grid-template-columns:1fr 380px;align-items:start}.cart{position:sticky;top:80px}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--muted)}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.prod{background:var(--flour);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:box-shadow .2s,transform .2s}
+.prod:hover{box-shadow:var(--sh)}
+.prod .em{flex:none;width:54px;height:54px;border-radius:14px;background:#f6e7cc;display:grid;place-items:center;font-size:28px}
+.prod .info{flex:1;min-width:0}
+.prod h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.prod p{font-size:12.5px;color:var(--muted)}
+.prod .pr{font-weight:700;color:var(--crust);font-size:14px;margin-top:2px}
+.prod .day{display:inline-block;font-size:10.5px;font-weight:700;background:#fde9c8;color:#8a5413;padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:2px}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:34px;height:34px;border-radius:50%;background:#f3e3c6;font-size:18px;font-weight:700;color:var(--brown)}
+.qty button.add{background:var(--brown);color:#fff}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.note-price{font-size:12px;color:var(--muted);margin-top:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.cart h3{font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.cart-items{margin:12px 0;max-height:230px;overflow:auto}
+.ci{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ci b{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:6px 0 14px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);padding:4px;border-radius:12px;margin-bottom:12px}
+.mode button{padding:9px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted)}
+.mode button.on{background:#fff;color:var(--brown);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.f{display:grid;gap:9px}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.f label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px}
+.hint{font-size:12px;color:#8a5413;background:#fdf1dc;border-radius:10px;padding:8px 10px}
+.err{color:#b3261e;font-size:13px;min-height:1px}
+/* Aperçu gérant */
+.preview{margin-top:18px;display:none;animation:in .4s ease}
+.preview.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.preview-h{font-weight:700;color:var(--brown);margin-bottom:8px;font-size:15px}
+.phone{background:#e9e1d6;border-radius:22px;padding:12px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:12px 12px}
+.wa-top{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 14px;border-radius:22px 22px 0 0;font-size:14px}
+.wa-top .av{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700;color:var(--brown)}
+.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:11px 13px;font-size:13.5px;max-width:95%;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line}
+.bubble small{display:block;text-align:right;color:#999;font-size:11px;margin-top:4px}
+.confirm-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.confirmed{background:#e3f4ea;color:var(--green);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin-top:10px;display:none}
+/* Écran boutique */
+.kds{background:#1e1712;color:#f3e6d2;border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.kds-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.kds h2{color:#fff;font-size:clamp(22px,4.5vw,30px)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#2c221b;border-radius:10px;padding:6px 10px;font-size:12.5px}
+.stat b{color:var(--gold);font-size:15px}
+.orders{display:grid;gap:12px}
+@media(min-width:720px){.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:#2c221b;border-radius:16px;padding:14px;border-left:5px solid #e0a43a;animation:in .35s ease}
+.ord.validee{border-color:#5b9bd5}.ord.prete{border-color:#3fbf7f;opacity:.92}
+.ord-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ord-top b{font-size:16px;color:#fff}
+.st{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#5a4220;color:#ffd58a;white-space:nowrap}
+.validee .st{background:#1f3a55;color:#a9d1f7}.prete .st{background:#1d4430;color:#9ee6bf}
+.ord ul{list-style:none;margin:8px 0;font-size:13.5px;color:#e6d6bf}
+.ord .meta{font-size:12.5px;color:#bba68b}
+.ord .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ord .acts button{flex:1;padding:10px;border-radius:10px;font-weight:600;font-size:13.5px;background:#3a2e25;color:#f3e6d2}
+.ord .acts button.v{background:#2c5f8a;color:#fff}.ord .acts button.r{background:#2f8a57;color:#fff}
+.ord .acts button:disabled{opacity:.35;cursor:default}
+.kds-empty{text-align:center;padding:26px 10px;color:#bba68b;border:1.5px dashed #4a3b2f;border-radius:16px;font-size:14px}
+.link-sm{font-size:12.5px;color:#bba68b;text-decoration:underline}
+/* ROI */
+.roi{display:grid;gap:14px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card{box-shadow:none}
+.roi .ic{font-size:28px}
+.roi h3{font-size:20px;margin:8px 0 6px}
+.roi p{color:var(--muted);font-size:14.5px}
+.roi .big{font-family:Fraunces,serif;font-size:30px;color:var(--crust);font-weight:700}
+/* Contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.cline{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.cline span{width:40px;height:40px;border-radius:12px;background:#f3e3c6;display:grid;place-items:center;font-size:18px;flex:none}
+.photo2{border-radius:20px;overflow:hidden;min-height:220px;background:linear-gradient(135deg,#f0d3a0,#c07f3c);position:relative}
+.photo2 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+footer{background:var(--ink);color:#cbb89f;padding:26px 0;font-size:13px;text-align:center}
+footer a{color:var(--gold)}
+/* Barre panier mobile */
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--brown);color:#fff;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(120%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar b{color:var(--gold)}
+@media(min-width:960px){.mbar{display:none}body{padding-bottom:0}}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;transition:transform .3s;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <span>✨ <b>Aperçu Click &amp; Collect personnalisé conçu pour Boulangerie</b></span>
+    <span class="ben">🥐 Click &amp; Collect sans attente • 🎂 Gâteaux &amp; plateaux préparés à l’avance • 📟 Commandes reçues instantanément en boutique</span>
+    <a href="#commander">Tester la carte ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Site%20Click%20%26%20Collect%20-%20Boulangerie%20Dijon" style="opacity:.8">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer le bandeau" onclick="document.getElementById('topbar').remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Boulangerie — accueil">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#3b2416"/>
+        <circle cx="32" cy="32" r="26.5" fill="none" stroke="#d9a441" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <path d="M14 37c0-9 8-15 18-15s18 6 18 15c0 3-2 5-5 5H19c-3 0-5-2-5-5z" fill="#d9a441"/>
+        <path d="M23 26l4 13M31 23.5l2 15.5M39 25l-2 14" stroke="#8a5413" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M24 17c1-3 3-4 5-4M35 13c2 0 4 1 5 4" stroke="#fbf5ea" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/>
+        <text x="32" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#fbf5ea" letter-spacing="1.5">DIJON</text>
+      </svg>
+      <div><strong>Boulangerie</strong><small>Grande Rue · Dijon</small></div>
+    </a>
+    <nav>
+      <a href="#commander">La carte</a>
+      <a href="#boutique">Écran boutique</a>
+      <a href="#contact">Contact</a>
+      <a href="#commander" class="btn btn-main" style="padding:9px 16px;font-size:14px">Commander</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🥖 Boulangerie · Pâtisserie · 16 Grande Rue, Dijon</span>
+      <h1>Votre pain chaud, <em>déjà prêt</em> quand vous passez.</h1>
+      <p class="lead">Réservez vos baguettes, viennoiseries et pâtisseries en 30 secondes, et commandez vos gâteaux pour la date de votre choix. Retrait en boutique, sans file d’attente.</p>
+      <ul class="benefits">
+        <li><span>🥐</span>Click &amp; Collect pains, viennoiseries &amp; pâtisseries sans attente</li>
+        <li><span>🎂</span>Gâteaux d’anniversaire &amp; plateaux préparés à l’avance, à la date voulue</li>
+        <li><span>📟</span>Chaque commande arrive instantanément sur l’écran de la boutique</li>
+      </ul>
+      <div class="cta">
+        <a href="#commander" class="btn btn-main">🛒 Commander maintenant</a>
+        <a href="#boutique" class="btn btn-ghost">📟 Voir l’écran boutique</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=75" alt="Pains artisanaux tout juste sortis du four" onerror="this.remove()">
+      <div class="badge"><i class="pulse"></i><div><b>Retrait express en boutique</b>Commande prête à l’heure choisie</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="commander" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">Click &amp; Collect</div>
+      <h2>La carte du jour</h2>
+      <p>Ajoutez vos produits, choisissez votre créneau de retrait… c’est prêt quand vous arrivez.</p>
+    </div>
+    <div class="module">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="grid"></div>
+        <p class="note-price">* Produits et prix indicatifs pour la démo — remplacés par votre vraie carte à la mise en ligne.</p>
+      </div>
+
+      <aside class="cart card" id="cart">
+        <h3>Mon panier <span id="cartCount" style="font-family:Inter;font-size:13px;color:var(--muted)">0 article</span></h3>
+        <div class="cart-items" id="cartItems"><div class="empty">Votre panier est vide 🥖</div></div>
+        <div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+        <div class="mode" role="tablist">
+          <button class="on" data-mode="today" type="button">⚡ Retrait aujourd’hui</button>
+          <button data-mode="date" type="button">📅 À une date précise</button>
+        </div>
+        <form class="f" id="orderForm" novalidate>
+          <div class="row">
+            <div><label for="fDate">Jour de retrait</label><input type="date" id="fDate" required></div>
+            <div><label for="fSlot">Créneau</label><select id="fSlot"></select></div>
+          </div>
+          <div class="hint" id="cakeHint" style="display:none">🎂 Gâteaux &amp; plateaux sur commande : retrait possible à partir de J+2 pour une préparation soignée.</div>
+          <div class="row">
+            <div><label for="fName">Prénom</label><input id="fName" placeholder="Camille" autocomplete="given-name" required></div>
+            <div><label for="fTel">Téléphone</label><input id="fTel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel" required></div>
+          </div>
+          <div><label for="fNote">Précision (inscription gâteau, cuisson…)</label><textarea id="fNote" rows="2" placeholder="Ex : « Joyeux anniversaire Léa », baguette bien cuite…"></textarea></div>
+          <div class="err" id="err"></div>
+          <button class="btn btn-main" type="submit" style="width:100%">✅ Valider ma commande</button>
+          <p style="font-size:11.5px;color:var(--muted);text-align:center">Paiement au retrait en boutique · Démo : la commande reste sur cet appareil</p>
+        </form>
+
+        <div class="preview" id="preview">
+          <div class="preview-h">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+          <div class="phone">
+            <div class="wa-top"><div class="av">B</div><div><b>Nouvelle commande</b><br><span style="font-size:11.5px;opacity:.85">via votre site · WhatsApp</span></div></div>
+            <div class="bubble" id="bubble"></div>
+          </div>
+          <div class="confirm-row">
+            <button class="btn btn-main" id="confirmBtn" type="button" style="flex:1">👍 Confirmer en 1 clic</button>
+            <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" style="flex:1">💬 Tester sur WhatsApp</a>
+          </div>
+          <div class="confirmed" id="confirmed">✅ Commande confirmée — le client reçoit : « C’est noté, votre commande sera prête à l’heure ! »</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="boutique">
+  <div class="wrap">
+    <div class="kds">
+      <div class="kds-h">
+        <div>
+          <div class="kicker" style="color:var(--gold)">Côté fournil / comptoir</div>
+          <h2>📟 Écran Boutique / Commandes reçues</h2>
+        </div>
+        <div class="stats">
+          <div class="stat">En attente <b id="sPend">0</b></div>
+          <div class="stat">Validées <b id="sVal">0</b></div>
+          <div class="stat">Prêtes <b id="sReady">0</b></div>
+          <div class="stat">CA réservé <b id="sCa">0 €</b></div>
+        </div>
+      </div>
+      <div class="orders" id="orders"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <span style="font-size:12.5px;color:#bba68b">Statuts : 🟠 En attente → 🔵 Validée → 🟢 Prête · sauvegardés sur cet appareil</span>
+        <button class="link-sm" id="demoBtn" type="button">+ Ajouter une commande exemple</button>
+        <button class="link-sm" id="clearBtn" type="button">Vider l’écran</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker">Le concret</div>
+      <h2>Ce que ça change concrètement pour Boulangerie</h2>
+    </div>
+    <div class="roi">
+      <div class="card"><div class="ic">⏱️</div><div class="big">−1 h / jour</div><h3>Moins de téléphone au comptoir</h3><p>Les commandes arrivent écrites, complètes et horodatées : plus d’erreurs de prénom ni de gâteau oublié, et le comptoir reste fluide aux heures de pointe.</p></div>
+      <div class="card"><div class="ic">🌙</div><div class="big">24 h / 24</div><h3>Des clients captés le soir &amp; le week-end</h3><p>Le client réserve ses croissants du dimanche ou son gâteau d’anniversaire depuis son canapé, même boutique fermée. Les ventes sont sécurisées à l’avance.</p></div>
+      <div class="card"><div class="ic">💶</div><div class="big">0 % commission</div><h3>Zéro abonnement, zéro plateforme</h3><p>Votre site, vos clients, votre marge. Commandes reçues directement sur votre WhatsApp — sans application tierce qui prélève sur chaque vente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap contact">
+    <div class="card" style="box-shadow:none">
+      <div class="kicker">Nous trouver</div>
+      <h2 style="font-size:28px;margin:4px 0 8px">Boulangerie — Dijon</h2>
+      <a class="cline" href="https://www.google.com/maps/search/?api=1&query=16+Grande+Rue+21110+Dijon" target="_blank" rel="noopener"><span>📍</span><div><b>16 Grande Rue</b><br>21110 Dijon</div></a>
+      <a class="cline" href="tel:+33617887368"><span>📞</span><div><b>+33 6 17 88 73 68</b><br>Appeler la boutique</div></a>
+      <a class="cline" href="https://wa.me/33617887368?text=Bonjour%2C%20je%20souhaite%20passer%20une%20commande%20%F0%9F%A5%96" target="_blank" rel="noopener" style="border:0"><span>💬</span><div><b>WhatsApp</b><br>Commander ou poser une question</div></a>
+      <div class="cta" style="margin-top:12px">
+        <a href="https://wa.me/33617887368?text=Bonjour%2C%20je%20souhaite%20passer%20une%20commande%20%F0%9F%A5%96" class="btn btn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="tel:+33617887368" class="btn btn-ghost">📞 Appeler</a>
+      </div>
+    </div>
+    <div class="photo2">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=75" alt="Croissants dorés au beurre" onerror="this.remove()" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Boulangerie · 16 Grande Rue, 21110 Dijon · <a href="tel:+33617887368">+33 6 17 88 73 68</a><br>
+  <span style="opacity:.7">Aperçu de démonstration réalisé sur mesure · <a href="mailto:yliesmess@gmail.com">Me répondre →</a></span></div>
+</footer>
+
+<div class="mbar" id="mbar"><span>🛒 <b id="mCount">0</b> article(s) · <b id="mTotal">0,00 €</b></span><a href="#cart" class="btn" style="background:var(--gold);color:var(--brown);padding:9px 14px">Voir le panier</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+ {id:'trad',c:'pains',e:'🥖',n:'Baguette tradition',d:'Farine Label Rouge, levain',p:1.30,day:1},
+ {id:'bag',c:'pains',e:'🥖',n:'Baguette classique',d:'Croustillante et dorée',p:1.10},
+ {id:'camp',c:'pains',e:'🍞',n:'Pain de campagne',d:'Au levain, 500 g',p:3.20},
+ {id:'cereal',c:'pains',e:'🌾',n:'Pain aux céréales',d:'Graines de lin, tournesol, sésame',p:3.50},
+ {id:'epice',c:'pains',e:'🍯',n:'Pain d’épices de Dijon',d:'Miel et épices, la spécialité locale',p:6.90,day:1},
+ {id:'croi',c:'vienn',e:'🥐',n:'Croissant pur beurre',d:'Feuilletage maison',p:1.20},
+ {id:'choc',c:'vienn',e:'🍫',n:'Pain au chocolat',d:'Deux barres de chocolat',p:1.30},
+ {id:'rais',c:'vienn',e:'🌀',n:'Pain aux raisins',d:'Crème pâtissière',p:1.60},
+ {id:'brio',c:'vienn',e:'🧈',n:'Brioche tressée',d:'Moelleuse, à partager',p:5.50},
+ {id:'ecl',c:'patis',e:'☕',n:'Éclair café',d:'Pâte à choux, crème café',p:3.20},
+ {id:'flan',c:'patis',e:'🍮',n:'Flan pâtissier',d:'Vanille, part généreuse',p:2.80,day:1},
+ {id:'tarte',c:'patis',e:'🍓',n:'Tartelette aux fraises',d:'Sablé breton, crème légère',p:3.90},
+ {id:'cassis',c:'patis',e:'🫐',n:'Entremets cassis',d:'Le cassis de Bourgogne à l’honneur',p:4.20},
+ {id:'fraisier',c:'gateaux',e:'🎂',n:'Fraisier 6 parts',d:'Sur commande, J+2',p:28,cake:1},
+ {id:'foret',c:'gateaux',e:'🍰',n:'Forêt-noire 8 parts',d:'Sur commande, J+2',p:32,cake:1},
+ {id:'choux',c:'gateaux',e:'🎉',n:'Pièce de choux 20 choux',d:'Baptême, anniversaire…',p:45,cake:1},
+ {id:'plat',c:'gateaux',e:'🧺',n:'Plateau 30 mini-viennoiseries',d:'Réunions, petits-déjeuners',p:27,cake:1}
+];
+const CATS=[['pains','🥖 Pains'],['vienn','🥐 Viennoiseries'],['patis','🍰 Pâtisseries'],['gateaux','🎂 Gâteaux sur commande']];
+const SLOTS=['7h00 – 8h00','8h00 – 9h00','9h00 – 10h00','11h30 – 12h30','12h30 – 13h30','16h00 – 17h00','17h00 – 18h00','18h00 – 19h00'];
+const KEY='bdj_orders_v1',WA='33617887368';
+let cat='pains',cart={},mode='today',lastId=null;
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const fmtDate=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+function renderTabs(){$('#tabs').innerHTML=CATS.map(([k,l])=>`<button class="tab ${k===cat?'on':''}" data-c="${k}" type="button">${l}</button>`).join('')}
+function renderGrid(){
+ $('#grid').innerHTML=PRODUCTS.filter(p=>p.c===cat).map(p=>{const q=cart[p.id]||0;return `<div class="prod"><div class="em">${p.e}</div><div class="info"><h3>${p.n}${p.day?'<span class="day">DU JOUR</span>':''}</h3><p>${p.d}</p><div class="pr">${eur(p.p)}</div></div><div class="qty">${q?`<button data-m="${p.id}" aria-label="Retirer">−</button><span>${q}</span>`:''}<button class="add" data-a="${p.id}" aria-label="Ajouter">+</button></div></div>`}).join('');
+}
+const hasCake=()=>Object.keys(cart).some(id=>PRODUCTS.find(p=>p.id===id).cake);
+function minDate(){return hasCake()?2:(mode==='today'?0:1)}
+function syncDate(){
+ const m=minDate(),d=$('#fDate');d.min=iso(addDays(m));d.max=iso(addDays(60));
+ if(mode==='today'&&!hasCake()){d.value=iso(new Date())}
+ else if(!d.value||d.value<d.min){d.value=d.min}
+ $('#cakeHint').style.display=hasCake()?'block':'none';
+ const today=d.value===iso(new Date()),h=new Date().getHours();
+ const slots=SLOTS.filter(s=>!today||parseInt(s)>h);
+ $('#fSlot').innerHTML=(slots.length?slots:['Demain – créneau à choisir']).map(s=>`<option>${s}</option>`).join('');
+ if(today&&!slots.length){d.value=iso(addDays(1));syncDate()}
+}
+function renderCart(){
+ const ids=Object.keys(cart);let n=0,t=0;
+ $('#cartItems').innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),q=cart[id];n+=q;t+=q*p.p;return `<div class="ci"><span>${q} × ${p.n}</span><b>${eur(q*p.p)}</b></div>`}).join(''):'<div class="empty">Votre panier est vide 🥖</div>';
+ $('#cartCount').textContent=n+' article'+(n>1?'s':'');$('#cartTotal').textContent=eur(t);
+ $('#mCount').textContent=n;$('#mTotal').textContent=eur(t);$('#mbar').classList.toggle('show',n>0);
+ syncDate();
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderTabs();renderGrid()};
+$('#grid').onclick=e=>{
+ const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');
+ if(a){const id=a.dataset.a;cart[id]=(cart[id]||0)+1;const p=PRODUCTS.find(x=>x.id===id);if(p.cake&&mode==='today'){setMode('date')}toast(`${p.e} ${p.n} ajouté`)}
+ if(m){const id=m.dataset.m;if(--cart[id]<=0)delete cart[id]}
+ renderGrid();renderCart();
+};
+function setMode(md){mode=md;document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===md));syncDate()}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('#fDate').onchange=()=>{if($('#fDate').value===iso(new Date())&&!hasCake())setMode('today');else if(mode==='today'&&$('#fDate').value!==iso(new Date()))setMode('date');else syncDate()};
+
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function orderText(o){
+ return `🥖 *Nouvelle commande ${o.num}*\n👤 ${o.name} · ${o.tel}\n📅 Retrait : ${fmtDate(o.date)}, ${o.slot}\n\n${o.items.map(i=>`• ${i.q} × ${i.n}`).join('\n')}\n\n💶 Total : ${eur(o.total)} (à régler au retrait)${o.note?`\n📝 ${o.note}`:''}`;
+}
+$('#orderForm').onsubmit=e=>{
+ e.preventDefault();const err=$('#err');err.textContent='';
+ const ids=Object.keys(cart),name=$('#fName').value.trim(),tel=$('#fTel').value.trim(),date=$('#fDate').value;
+ if(!ids.length){err.textContent='Ajoutez au moins un produit à votre panier.';$('#commander').scrollIntoView();return}
+ if(!date||date<$('#fDate').min){err.textContent='Choisissez une date de retrait valide.';return}
+ if(name.length<2){err.textContent='Indiquez votre prénom.';$('#fName').focus();return}
+ if(tel.replace(/\D/g,'').length<9){err.textContent='Indiquez un numéro de téléphone valide.';$('#fTel').focus();return}
+ const items=ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return{n:p.n,q:cart[id],p:p.p}});
+ const orders=load();
+ const o={id:Date.now(),num:'#'+String(100+orders.length+1),name,tel,date,slot:$('#fSlot').value,note:$('#fNote').value.trim(),items,total:items.reduce((s,i)=>s+i.q*i.p,0),status:'attente',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ orders.unshift(o);save(orders);lastId=o.id;
+ const txt=orderText(o);
+ $('#bubble').innerHTML=esc(txt).replace(/\*(.+?)\*/g,'<b>$1</b>')+`<small>${o.at} ✓✓</small>`;
+ $('#waLink').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+ $('#confirmed').style.display='none';const cb=$('#confirmBtn');cb.disabled=false;cb.textContent='👍 Confirmer en 1 clic';cb.style.opacity=1;
+ $('#preview').classList.add('show');
+ cart={};$('#fNote').value='';renderGrid();renderCart();renderOrders();
+ toast('✅ Commande '+o.num+' envoyée à la boutique');
+ setTimeout(()=>$('#preview').scrollIntoView({behavior:'smooth',block:'center'}),150);
+};
+$('#confirmBtn').onclick=()=>{
+ setStatus(lastId,'validee');$('#confirmed').style.display='block';
+ const cb=$('#confirmBtn');cb.disabled=true;cb.textContent='✅ Confirmée';cb.style.opacity=.6;
+};
+function setStatus(id,st){const o=load();const x=o.find(i=>i.id===id);if(x){x.status=st;save(o);renderOrders()}}
+function renderOrders(){
+ const o=load(),L={attente:'🟠 En attente',validee:'🔵 Validée',prete:'🟢 Prête'};
+ $('#sPend').textContent=o.filter(x=>x.status==='attente').length;
+ $('#sVal').textContent=o.filter(x=>x.status==='validee').length;
+ $('#sReady').textContent=o.filter(x=>x.status==='prete').length;
+ $('#sCa').textContent=Math.round(o.reduce((s,x)=>s+x.total,0))+' €';
+ $('#orders').innerHTML=o.length?o.map(x=>`<div class="ord ${x.status}"><div class="ord-top"><div><b>${esc(x.num)} · ${esc(x.name)}</b><div class="meta">📅 ${esc(fmtDate(x.date))} · ${esc(x.slot)}</div></div><span class="st">${L[x.status]}</span></div><ul>${x.items.map(i=>`<li>• ${i.q} × ${esc(i.n)}</li>`).join('')}</ul>${x.note?`<div class="meta">📝 ${esc(x.note)}</div>`:''}<div class="meta">📞 ${esc(x.tel)} · reçue à ${esc(x.at)} · <b style="color:#f3e6d2">${eur(x.total)}</b></div><div class="acts"><button class="v" data-v="${x.id}" ${x.status!=='attente'?'disabled':''}>✅ Valider</button><button class="r" data-r="${x.id}" ${x.status==='prete'?'disabled':''}>🎁 Prête</button><button data-d="${x.id}" aria-label="Retirer" style="flex:0 0 44px">🗑</button></div></div>`).join(''):'<div class="kds-empty">Aucune commande pour l’instant.<br>Passez une commande test dans la carte ci-dessus : elle apparaîtra ici instantanément 👆</div>';
+}
+$('#orders').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){setStatus(+b.dataset.v,'validee');toast('Commande validée — le client est prévenu')}
+ if(b.dataset.r){setStatus(+b.dataset.r,'prete');toast('🎁 Commande prête — SMS/WhatsApp « Votre commande vous attend »')}
+ if(b.dataset.d){save(load().filter(x=>x.id!==+b.dataset.d));renderOrders()}
+};
+$('#clearBtn').onclick=()=>{if(confirm('Vider toutes les commandes de démonstration ?')){save([]);renderOrders()}};
+$('#demoBtn').onclick=()=>{
+ const o=load();o.unshift({id:Date.now(),num:'#'+(100+o.length+1),name:'Camille (exemple)',tel:'06 •• •• •• ••',date:iso(addDays(2)),slot:'11h30 – 12h30',note:'Inscription « Joyeux anniversaire Léa »',items:[{n:'Fraisier 6 parts',q:1,p:28},{n:'Croissant pur beurre',q:6,p:1.2}],total:35.2,status:'attente',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})});
+ save(o);renderOrders();toast('📟 Nouvelle commande reçue !');
+};
+window.addEventListener('storage',e=>{if(e.key===KEY)renderOrders()});
+$('#yr').textContent=new Date().getFullYear();
+renderTabs();renderGrid();renderCart();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/boulangerie-b6fc';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
