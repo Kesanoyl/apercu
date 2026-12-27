@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bougnat Burger — Click & Collect direct · Clermont-Ferrand</title>
+<meta name="description" content="Commandez vos burgers d'Auvergne en Click & Collect chez Bougnat Burger, 10 Bd Léon Malfreyt, Clermont-Ferrand. Retrait 15-20 min, paiement au comptoir.">
+<style>
+:root{--or:#d8613c;--or2:#b94e2c;--tan:#c2a990;--sand:#cfcabe;--sage:#b1c5a4;--ink:#2a211b;--ink2:#5a4a3e;--bg:#f7f3ec;--card:#fff;--ok:#3f8a4f;--r:16px;--sh:0 8px 24px rgba(42,33,27,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:var(--ink);color:#f3ece2;font-size:13px;position:relative;padding:10px 40px 10px 14px}
+#promo b{color:#ffb593}
+#promo .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center}
+#promo .pill{background:rgba(255,255,255,.08);border-radius:99px;padding:2px 10px}
+#promo .go{background:var(--or);color:#fff;border-radius:99px;padding:4px 12px;font-weight:600;text-decoration:none}
+#promo .rep{text-decoration:underline;opacity:.85}
+#promo .x{position:absolute;right:8px;top:8px;font-size:20px;width:28px;height:28px;border-radius:50%;color:#fff}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6dfd3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto;max-width:120px;object-fit:contain}
+.brand .nm{font-weight:900;letter-spacing:.5px;font-size:18px;line-height:1}
+.brand .nm small{display:block;font-weight:500;font-size:11px;color:var(--ink2);letter-spacing:0}
+.tabs{display:flex;gap:6px}
+.tab{padding:8px 12px;border-radius:99px;font-weight:700;font-size:13px;background:#ece5d9;white-space:nowrap}
+.tab.on{background:var(--ink);color:#fff}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--or);color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#3a2a20,#6b3a24)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:46px 16px 40px}
+.hero h1{font-size:clamp(28px,7vw,48px);line-height:1.08;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:#ffb593}
+.hero p{margin:12px 0 18px;max-width:560px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:99px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:12px;font-weight:800;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.or{background:var(--or);color:#fff}.btn.or:hover{background:var(--or2)}
+.btn.lt{background:#fff;color:var(--ink)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.wa{background:#25d366;color:#fff}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+section{padding:38px 0}
+h2{font-size:clamp(22px,5vw,30px);font-weight:900;margin-bottom:6px}
+.sub{color:var(--ink2);margin-bottom:18px}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:5;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{padding:8px 14px;border-radius:99px;background:#fff;border:1px solid #e3dbcd;font-weight:700;font-size:14px;white-space:nowrap}
+.cat.on{background:var(--or);color:#fff;border-color:var(--or)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.item{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:border-color .2s}
+.item.in{border-color:var(--or)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h3{font-size:16px;font-weight:900;letter-spacing:.3px}
+.item .pr{font-weight:900;color:var(--or2);white-space:nowrap}
+.item p{font-size:13px;color:var(--ink2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:11px;background:#f1ece3;padding:2px 8px;border-radius:99px;color:var(--ink2)}
+.tags .aop{background:#e7efe1;color:#3c5a2f}
+.tags .raw{background:#fbe8df;color:#9a3d1e}
+.add{margin-top:auto;display:flex;justify-content:flex-end}
+.qty{display:flex;align-items:center;gap:4px;background:#f3ede4;border-radius:12px;padding:3px}
+.qty button{width:34px;height:34px;border-radius:10px;background:#fff;font-weight:900;font-size:18px}
+.qty b{min-width:26px;text-align:center}
+.note{font-size:12px;color:var(--ink2);margin-top:12px;font-style:italic}
+/* cart bar */
+#bar{position:fixed;left:12px;right:84px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .3s}
+#bar.show{transform:none}
+#bar b{color:#ffb593}
+/* drawer & modal */
+.ov{position:fixed;inset:0;background:rgba(20,14,10,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 28px;animation:up .28s ease}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h3{font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.close{font-size:24px;width:36px;height:36px;border-radius:50%;background:#f1ece3}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed #e6dfd3;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:12px 0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1.5px solid #ddd3c4;font:inherit;font-size:16px;background:#fdfbf8}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid #ddd3c4;border-radius:11px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+.slot.on{border-color:var(--or);background:#fdf0ea;color:var(--or2)}
+.pay{background:#f1f6ee;border-radius:11px;padding:10px 12px;font-size:13px;margin-top:12px}
+.empty{text-align:center;color:var(--ink2);padding:20px 0}
+/* gérant */
+.mgr{background:#efeae0;border-radius:16px;padding:14px;margin-top:16px}
+.mgr h4{font-size:14px;margin-bottom:10px}
+.wa-card{background:#e5ddd5;border-radius:14px;padding:10px;font-size:13px}
+.wa-head{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-10px -10px 10px;padding:8px 10px;border-radius:14px 14px 0 0;font-weight:700}
+.wa-bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:9px 11px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-bub small{display:block;text-align:right;color:#667;font-size:11px}
+.confirmed{background:#e3f3e6;color:var(--ok);border-radius:11px;padding:10px;font-weight:800;text-align:center;margin-top:10px;display:none}
+.mail{background:#fff;border-radius:12px;padding:10px;margin-top:8px;font-size:12px;color:var(--ink2)}
+/* cuisine */
+#cuisine{background:#1e1813;color:#f3ece2}
+#cuisine .sub{color:#c9bcae}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi{background:#2c241d;border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:24px}
+.kpi.w b{color:#ffb593}.kpi.p b{color:#ffd36b}.kpi.r b{color:#8fd19e}
+.prod{background:#2c241d;border:1px dashed #5a4a3e;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px;color:#e3d6c8}
+.orders{display:grid;gap:12px}
+@media(min-width:760px){.orders{grid-template-columns:1fr 1fr}}
+.ord{background:#fff;color:var(--ink);border-radius:14px;padding:14px;border-left:6px solid var(--or);animation:pop .35s}
+.ord.prep{border-color:#e7b53b}.ord.ready{border-color:var(--ok)}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.ord .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ord .n{font-weight:900;font-size:17px}
+.st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#fbe8df;color:var(--or2)}
+.prep .st{background:#fdf2d4;color:#8a6410}.ready .st{background:#e3f3e6;color:var(--ok)}
+.ord ul{list-style:none;font-size:14px;margin:6px 0}
+.ord .meta{font-size:12px;color:var(--ink2)}
+.ord .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kempty{text-align:center;padding:30px 10px;color:#a8998a;border:1px dashed #5a4a3e;border-radius:14px}
+/* roi & contact */
+.roi{display:grid;gap:12px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border-top:5px solid var(--sage)}
+.rc .ic{font-size:28px}.rc h3{font-size:17px;margin:6px 0}.rc p{font-size:14px;color:var(--ink2)}
+.rc b.big{display:block;font-size:24px;color:var(--or2)}
+.contact{display:grid;gap:12px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.cbox{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.cbox a.l{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e9de;text-decoration:none;font-weight:600}
+footer{background:var(--ink);color:#cbbfb2;font-size:13px;padding:22px 0 100px;text-align:center}
+footer a{color:#ffb593}
+/* assistant */
+#bot-btn{position:fixed;right:12px;bottom:12px;z-index:60;background:#fff;color:var(--ink);border:2px solid var(--or);border-radius:99px;height:58px;min-width:58px;padding:0 14px;font-weight:800;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#bot-btn .t{display:none}
+@media(min-width:700px){#bot-btn .t{display:inline}#bar{right:200px;left:auto;width:360px}}
+#bot{position:fixed;right:12px;bottom:80px;z-index:70;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot.show{display:block;animation:up .25s}
+#bot .bh{background:var(--or);color:#fff;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+#bot .bb{padding:12px;max-height:300px;overflow:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#f3ede4;border-radius:12px 12px 12px 2px;padding:8px 11px;max-width:90%}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:12px 12px 2px 12px}
+#bot .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#bot .qs button{border:1.5px solid var(--tan);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:90;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="row">
+    <span>✨ Aperçu Click & Collect personnalisé conçu pour <b>Bougnat Burger</b></span>
+    <span class="pill">0 % commission UberEats/Deliveroo</span>
+    <span class="pill">Carte + panier mobile en 30 s</span>
+    <span class="pill">Commandes en direct cuisine / WhatsApp</span>
+    <a href="#carte" class="go">Tester la commande ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Bougnat%20Burger" class="rep">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Bougnat Burger">
+      <img src="https://www.bougnatburger.fr/wp-content/uploads/2026/03/Rectangle-40.webp" alt="Bougnat Burger" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+      <span class="nm">BOUGNAT<br>BURGER<small>Clermont-Fd · depuis 2012</small></span>
+    </a>
+    <nav class="tabs">
+      <a href="#carte" class="tab on" id="tabC">🍔 Commander</a>
+      <a href="#cuisine" class="tab" id="tabK">📟 Cuisine<span class="badge" id="kBadge">0</span></a>
+    </nav>
+  </div>
+</header>
+<template id="logoTpl"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2a211b"/><path d="M14 30c0-9 8-15 18-15s18 6 18 15z" fill="#d8613c"/><circle cx="25" cy="22" r="1.3" fill="#f7e3c8"/><circle cx="33" cy="20" r="1.3" fill="#f7e3c8"/><circle cx="40" cy="24" r="1.3" fill="#f7e3c8"/><path d="M13 34h38l-4 4H17z" fill="#b1c5a4"/><rect x="14" y="38" width="36" height="5" rx="2" fill="#6b3a24"/><path d="M15 45h34c0 4-4 6-8 6H23c-4 0-8-2-8-6z" fill="#c2a990"/><path d="M42 12l4-6 4 6" fill="none" stroke="#cfcabe" stroke-width="2"/></svg></template>
+
+<div class="hero">
+  <img src="https://www.bougnatburger.fr/wp-content/uploads/2026/03/Rectangle-3.webp" alt="" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=70';this.onerror=function(){this.remove()}">
+  <div class="wrap">
+    <h1>Le burger d'Auvergne,<br><em>prêt en 15 min</em>, sans attendre.</h1>
+    <p>Saint-Nectaire fermier AOP, Cantal, Bleu d'Auvergne, pain artisanal. Commandez en 30 secondes, récupérez au 10 Bd Léon Malfreyt, payez au comptoir.</p>
+    <div class="chips"><span>⚡ Retrait 15-20 min</span><span>💳 Paiement au comptoir</span><span>🧀 Fromages AOP</span><span>0 % commission</span></div>
+    <a href="#carte" class="btn or">Voir la carte & commander →</a>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2>La carte — Click & Collect</h2>
+    <p class="sub">Choisissez, ajoutez, validez. Burgers servis avec frites maison & salade fraîche.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Burgers & prix repris de la carte officielle Bougnat Burger. Boissons/desserts : prix indicatifs pour la démo, ajustables en 1 minute.</p>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap">
+    <h2>📟 Écran Cuisine — Commandes reçues</h2>
+    <p class="sub">Ce que votre équipe voit en live sur la tablette du comptoir. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+    <div class="kpis">
+      <div class="kpi w"><b id="kW">0</b>En attente</div>
+      <div class="kpi p"><b id="kP">0</b>En préparation</div>
+      <div class="kpi r"><b id="kR">0</b>Prêtes</div>
+    </div>
+    <div class="prod">🔔 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b> (+ alerte sonore), même en plein rush.</div>
+    <div class="orders" id="orders"></div>
+    <div style="text-align:right;margin-top:12px"><button class="btn sm lt" onclick="resetOrders()">↺ Vider la démo</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Bougnat Burger</h2>
+    <p class="sub">Un outil à vous, sur votre site, sans intermédiaire.</p>
+    <div class="roi">
+      <div class="rc"><div class="ic">💸</div><b class="big">0 % commission</b><h3>Vs 25–30 % sur les plateformes</h3><p>Sur un Ti Gourmand à 19,90 €, c'est ~5,50 € qui restent dans votre caisse au lieu de partir chez UberEats. Zéro abonnement imposé.</p></div>
+      <div class="rc"><div class="ic">📵</div><b class="big">−70 % d'appels</b><h3>Moins de téléphone pendant le rush</h3><p>Les commandes arrivent écrites, sans erreur, avec l'heure de retrait. L'équipe reste en cuisine, pas au téléphone.</p></div>
+      <div class="rc"><div class="ic">🌙</div><b class="big">+ panier moyen</b><h3>Clients captés le soir & week-end</h3><p>Commande possible 24h/24 en anticipé, suggestions boisson/dessert : le panier en ligne est en moyenne plus élevé qu'au comptoir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap contact">
+    <div class="cbox">
+      <h2 style="font-size:22px">Bougnat Burger</h2>
+      <a class="l" href="https://maps.google.com/?q=10+Boulevard+L%C3%A9on+Malfreyt+63000+Clermont-Ferrand" target="_blank" rel="noopener">📍 10 Boulevard Léon Malfreyt, 63000 Clermont-Ferrand</a>
+      <a class="l" href="https://wa.me/33760120063?text=Bonjour%20Bougnat%20Burger%20!" target="_blank" rel="noopener">💬 WhatsApp : +33 7 60 12 00 63</a>
+      <a class="l" href="tel:+33760120063">📞 Appeler le restaurant</a>
+      <a class="l" href="mailto:contact@bougnatburger.fr">✉️ contact@bougnatburger.fr</a>
+      <a class="l" href="https://www.facebook.com/BougnatBurger" target="_blank" rel="noopener" style="border:0">👍 Facebook /BougnatBurger</a>
+    </div>
+    <div class="cbox" style="background:var(--ink);color:#fff">
+      <h2 style="font-size:22px">On l'active chez vous ?</h2>
+      <p style="opacity:.85;margin-bottom:14px">Mise en place sur bougnatburger.fr avec votre carte complète, vos horaires et la réception des commandes sur votre WhatsApp. Vous gardez 100 % de vos marges.</p>
+      <a class="btn or" href="mailto:yliesmess@gmail.com?subject=Activer%20le%20Click%20%26%20Collect%20Bougnat%20Burger">Me répondre →</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Bougnat Burger — Clermont-Ferrand · Démo Click & Collect conçue pour vous · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="openCart()" role="button"><span>🛒 <span id="bN">0</span> article(s) · <b id="bT">0,00 €</b></span><span style="font-weight:800">Commander →</span></div>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+  <div class="sheet">
+    <h3>Votre commande <button class="close" onclick="closeOv('cartOv')">×</button></h3>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="cT">0,00 €</span></div>
+    <form id="form" onsubmit="submitOrder(event)">
+      <label>Retrait</label>
+      <div class="slots">
+        <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+        <button type="button" class="slot" data-s="time">🕒 Heure précise<br><small>choisir</small></button>
+      </div>
+      <select id="time" style="display:none;margin-top:8px"></select>
+      <label for="nm">Nom</label><input id="nm" required placeholder="Ex : Julien" autocomplete="name">
+      <label for="tl">Téléphone</label><input id="tl" required type="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{9,}">
+      <label for="rm">Remarque (optionnel)</label><textarea id="rm" rows="2" placeholder="Sans noix, sauce à part…"></textarea>
+      <div class="pay">💳 <b>Paiement au comptoir</b> au retrait (CB / espèces). Aucune commission prélevée.</div>
+      <button class="btn or" style="width:100%;margin-top:14px" id="sendBtn">Valider ma commande</button>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="doneOv" onclick="if(event.target===this)closeOv('doneOv')">
+  <div class="sheet" id="doneBox"></div>
+</div>
+
+<button id="bot-btn" onclick="toggleBot()">💬 <span class="t">Assistant 24/7</span></button>
+<div id="bot">
+  <div class="bh"><span>💬 Assistant 24/7 · Bougnat Burger</span><button onclick="toggleBot()" style="color:#fff;font-size:18px">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions, même à 23h. Que puis-je faire pour vous ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BURG='Pain burger, steak, galette de pomme de terre, salade fraîche';
+const MENU=[
+ {c:'Burgers',id:'mefia',n:'Ti Méfia Té',p:18.90,d:BURG+', jambon cru, Bleu d\'Auvergne AOP, Cantal vieux AOP, tomates, St-Nectaire fermier AOP, noix, sauce St-Nectaire.',t:['aop','raw']},
+ {c:'Burgers',id:'bougnat',n:'Ti Bougnat',p:16.90,d:BURG+', jambon cru, St-Nectaire fermier AOP, sauce St-Nectaire.',t:['aop','raw','⭐ Signature']},
+ {c:'Burgers',id:'gourmand',n:'Ti Gourmand',p:19.90,d:BURG+', jambon cru, Bleu d\'Auvergne AOP, St-Nectaire fermier AOP, noix, sauce St-Nectaire.',t:['aop','raw']},
+ {c:'Burgers',id:'vulcano',n:'Ti Vulcano',p:16.90,d:BURG+', Cantal vieux AOP, chorizo, poivrons rôtis, sauce pimentée.',t:['aop','🌶️ Épicé']},
+ {c:'Burgers',id:'blue',n:'Ti Blue',p:16.90,d:BURG+', Bleu d\'Auvergne AOP, Cantal vieux AOP, noix, sauce Bleu d\'Auvergne.',t:['aop']},
+ {c:'Burgers',id:'rillac',n:'Ti Rillac',p:17.90,d:BURG+', Carré d\'Aurillac AOP, noix, sauce Bleu d\'Auvergne.',t:['aop']},
+ {c:'Burgers',id:'salers',n:'Ti Salers',p:18.90,d:BURG+', jambon cru, Cantal Salers AOP.',t:['aop']},
+ {c:'Boissons',id:'soda',n:'Soda 33 cl',p:2.50,d:'Coca-Cola, Coca Zéro, Orangina, Ice Tea.',t:['indicatif']},
+ {c:'Boissons',id:'eau',n:'Eau minérale d\'Auvergne 50 cl',p:2.00,d:'Plate ou gazeuse.',t:['indicatif']},
+ {c:'Boissons',id:'biere',n:'Bière artisanale auvergnate',p:4.50,d:'Bouteille 33 cl, brasserie locale.',t:['indicatif']},
+ {c:'Desserts',id:'brownie',n:'Brownie maison',p:4.50,d:'Chocolat noir, noix.',t:['indicatif']},
+ {c:'Desserts',id:'cheese',n:'Cheesecake maison',p:5.00,d:'Coulis fruits rouges.',t:['indicatif']}
+];
+const CATS=['Tout',...new Set(MENU.map(m=>m.c))];
+let cat='Tout',cart=JSON.parse(localStorage.getItem('bb_cart')||'{}'),slot='asap';
+let orders=JSON.parse(localStorage.getItem('bb_orders')||'[]');
+const €=v=>v.toFixed(2).replace('.',',')+' €';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600)}
+
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
+function tagHtml(t){return t.map(x=>x==='aop'?'<span class="aop">🧀 AOP</span>':x==='raw'?'<span class="raw">Lait cru</span>':x==='indicatif'?'<span>prix indicatif</span>':`<span>${x}</span>`).join('')}
+function renderMenu(){
+ $('grid').innerHTML=MENU.filter(m=>cat==='Tout'||m.c===cat).map(m=>{const q=cart[m.id]||0;return `<div class="item ${q?'in':''}">
+  <div class="top"><h3>${m.n}</h3><span class="pr">${€(m.p)}</span></div><p>${m.d}${m.c==='Burgers'?' <b>+ frites maison & salade</b>':''}</p>
+  <div class="tags">${tagHtml(m.t)}</div>
+  <div class="add">${q?`<div class="qty"><button onclick="chg('${m.id}',-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg('${m.id}',1)" aria-label="Ajouter">+</button></div>`:`<button class="btn sm or" onclick="chg('${m.id}',1)">+ Ajouter</button>`}</div></div>`}).join('');
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];if(d>0)toast('✓ '+MENU.find(m=>m.id===id).n+' ajouté');save();renderMenu();renderCart()}
+function save(){localStorage.setItem('bb_cart',JSON.stringify(cart))}
+function totals(){let n=0,t=0;for(const id in cart){const m=MENU.find(x=>x.id===id);if(!m)continue;n+=cart[id];t+=cart[id]*m.p}return{n,t}}
+function renderCart(){
+ const {n,t}=totals();$('bN').textContent=n;$('bT').textContent=€(t);$('cT').textContent=€(t);$('bar').classList.toggle('show',n>0);
+ $('lines').innerHTML=n?Object.keys(cart).map(id=>{const m=MENU.find(x=>x.id===id);return m?`<div class="line"><span><b>${m.n}</b><br><small>${€(m.p)}</small></span><div class="qty"><button type="button" onclick="chg('${id}',-1)">−</button><b>${cart[id]}</b><button type="button" onclick="chg('${id}',1)">+</button></div><b>${€(m.p*cart[id])}</b></div>`:''}).join(''):'<div class="empty">Votre panier est vide 🍔<br><a href="#carte" onclick="closeOv(\'cartOv\')">Voir la carte</a></div>';
+ $('sendBtn').disabled=!n;$('sendBtn').style.opacity=n?1:.5;
+}
+function openCart(){renderCart();$('cartOv').classList.add('show')}
+function closeOv(id){$(id).classList.remove('show')}
+
+function fillTimes(){const s=$('time');s.innerHTML='';const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);for(let i=0;i<12;i++){const h=d.toTimeString().slice(0,5);s.innerHTML+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.s;$('time').style.display=slot==='time'?'block':'none'});
+
+function submitOrder(e){
+ e.preventDefault();const {n,t}=totals();if(!n)return;
+ const now=new Date(),num=101+orders.length+(+localStorage.getItem('bb_off')||0);
+ const asapT=new Date(now.getTime()+18*60000).toTimeString().slice(0,5);
+ const o={id:'CMD-'+num,items:Object.keys(cart).map(id=>{const m=MENU.find(x=>x.id===id);return{n:m.n,q:cart[id],p:m.p}}),total:t,
+  pickup:slot==='asap'?'Dès que possible (~'+asapT+')':$('time').value,name:$('nm').value.trim(),tel:$('tl').value.trim(),rem:$('rm').value.trim(),
+  at:now.toTimeString().slice(0,5),status:'wait'};
+ orders.unshift(o);saveOrders();cart={};save();renderMenu();renderCart();closeOv('cartOv');$('form').reset();showDone(o);renderOrders();
+}
+function recap(o){return `🍔 NOUVELLE COMMANDE #${o.id}\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pickup}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n💶 Total : ${€(o.total)} (paiement au comptoir)${o.rem?'\n📝 '+o.rem:''}`}
+function showDone(o){
+ $('doneBox').innerHTML=`<h3>✅ Commande envoyée ! <button class="close" onclick="closeOv('doneOv')">×</button></h3>
+ <div style="background:#fdf0ea;border-radius:14px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--ink2)">Votre numéro</div><div style="font-size:30px;font-weight:900;color:var(--or2)">#${o.id}</div><div>Retrait : <b>${esc(o.pickup)}</b> · ${€(o.total)}</div><div style="font-size:13px;color:var(--ink2);margin-top:4px">10 Bd Léon Malfreyt · paiement au comptoir</div></div>
+ <div class="mgr"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+  <div class="wa-card"><div class="wa-head">🟢 WhatsApp · Bougnat Burger Pro</div><div class="wa-bub">${esc(recap(o))}<small>${o.at} ✓✓</small></div></div>
+  <div class="mail">✉️ <b>Email</b> → contact@bougnatburger.fr · « Nouvelle commande #${o.id} — ${esc(o.name)} — ${€(o.total)} »</div>
+  <button class="btn ok" style="width:100%;margin-top:10px" id="cf1" onclick="confirmOne('${o.id}')">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <div class="confirmed" id="cfOk">✔ Confirmée ! ${esc(o.name)} reçoit automatiquement un SMS : « Votre commande #${o.id} sera prête à ${o.pickup.includes('~')?o.pickup.split('~')[1].replace(')',''):esc(o.pickup)} 🍔 »</div>
+  <a class="btn wa sm" style="width:100%;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/33760120063?text=${encodeURIComponent(recap(o))}">📲 Recevoir ce récap sur le WhatsApp du resto</a>
+ </div>
+ <a href="#cuisine" class="btn dk" style="width:100%;margin-top:12px" onclick="closeOv('doneOv')">📟 Voir l'écran Cuisine</a>`;
+ $('doneOv').classList.add('show');
+}
+function confirmOne(id){setStatus(id,'prep');$('cf1').style.display='none';$('cfOk').style.display='block'}
+function saveOrders(){localStorage.setItem('bb_orders',JSON.stringify(orders))}
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(o){o.status=s;saveOrders();renderOrders();toast(s==='prep'?'🔥 #'+id+' en préparation':'✅ #'+id+' prête')}}
+function custWa(o){let p=o.tel.replace(/[^0-9+]/g,'');if(p.startsWith('+'))p=p.slice(1);else if(p.startsWith('0'))p='33'+p.slice(1);
+ const t=o.status==='ready'?`Bonjour ${o.name}, votre commande #${o.id} est prête ! 🍔 Total ${€(o.total)} à régler au comptoir. À tout de suite — Bougnat Burger, 10 Bd Léon Malfreyt.`:`Bonjour ${o.name}, Bougnat Burger a bien reçu votre commande #${o.id} (${o.items.map(i=>i.q+'× '+i.n).join(', ')}). Retrait : ${o.pickup}. Total ${€(o.total)}.`;
+ return 'https://wa.me/'+p+'?text='+encodeURIComponent(t)}
+const LBL={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderOrders(){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.status]++);
+ $('kW').textContent=c.wait;$('kP').textContent=c.prep;$('kR').textContent=c.ready;$('kBadge').textContent=c.wait+c.prep;
+ $('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}">
+  <div class="h"><span class="n">#${o.id}</span><span class="st">${LBL[o.status]}</span></div>
+  <div class="meta">Reçue à ${o.at} · <b>Retrait : ${esc(o.pickup)}</b></div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${i.n}</li>`).join('')}</ul>
+  ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:''}
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · <b>${€(o.total)}</b> au comptoir</div>
+  <div class="acts">${o.status==='wait'?`<button class="btn sm or" onclick="setStatus('${o.id}','prep')">✅ Accepter 15 min</button>`:''}
+  ${o.status!=='ready'?`<button class="btn sm dk" onclick="setStatus('${o.id}','ready')">🔥 Prête</button>`:''}
+  <a class="btn sm wa" target="_blank" rel="noopener" href="${custWa(o)}">📲 Récap WhatsApp</a></div></div>`).join(''):'<div class="kempty">Aucune commande pour l\'instant.<br>👉 <a href="#carte" style="color:#ffb593">Passez une commande test</a> : elle s\'affichera ici en live.</div>';
+}
+function resetOrders(){if(!confirm('Vider les commandes de démo ?'))return;localStorage.setItem('bb_off',(+localStorage.getItem('bb_off')||0)+orders.length);orders=[];saveOrders();renderOrders()}
+window.addEventListener('storage',e=>{if(e.key==='bb_orders'){orders=JSON.parse(e.newValue||'[]');renderOrders()}});
+// onglets actifs selon scroll
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.id==='cuisine';$('tabK').classList.toggle('on',k);$('tabC').classList.toggle('on',!k)}}),{threshold:.3});
+io.observe($('carte'));io.observe($('cuisine'));
+
+// assistant
+const FAQ=[
+ ['📍 Horaires & adresse','Nous sommes au <b>10 Boulevard Léon Malfreyt, 63000 Clermont-Ferrand</b>. Sur place, en terrasse ou à emporter. Les horaires exacts du jour s\'affichent ici dès l\'activation.'],
+ ['🧀 Carte & allergènes','Nos burgers sont au terroir : Saint-Nectaire fermier, Cantal, Bleu d\'Auvergne, Carré d\'Aurillac (AOP). ⚠️ Le St-Nectaire fermier est au <b>lait cru</b> ; plusieurs recettes contiennent des <b>noix</b>. Précisez vos allergies dans « Remarque ».'],
+ ['⏱️ Délai de retrait','En « Dès que possible », votre commande est prête en <b>15-20 min</b>. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, 0 frais.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! Écrivez-nous directement : <a href="https://wa.me/33760120063?text=Bonjour%20Bougnat%20Burger%20!" target="_blank" rel="noopener" style="color:var(--or2);font-weight:700">WhatsApp +33 7 60 12 00 63</a> ou <a href="tel:+33760120063" style="color:var(--or2);font-weight:700">appel</a>.']
+];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('bb');b.innerHTML+=`<div class="msg me">${FAQ[i][0]}</div>`;b.scrollTop=b.scrollHeight;setTimeout(()=>{b.innerHTML+=`<div class="msg">${FAQ[i][1]}</div>`;b.scrollTop=b.scrollHeight},450)}
+function toggleBot(){$('bot').classList.toggle('show')}
+
+fillTimes();renderCats();renderMenu();renderCart();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/bougnat-burger-aed4';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
