@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage DM — Mécanique & entretien auto à Reims | Devis express</title>
+<meta name="description" content="Garage DM, 54 Rue Thiérot à Reims : entretien, freinage, distribution, diagnostic. Estimez votre réparation en 30 secondes et envoyez votre demande sur WhatsApp.">
+<style>
+:root{--bg:#0e1116;--card:#161b23;--card2:#1d2430;--line:#2a3342;--txt:#e9edf3;--mut:#9aa6b8;--acc:#f2b705;--acc2:#e0570f;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2b2205,#3a1c08);border-bottom:1px solid #5a4210;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--acc)}
+#promo .bn{display:flex;flex-wrap:wrap;gap:6px 12px;color:#f3e2b5}
+#promo .go{background:var(--acc);color:#111;border:0;border-radius:20px;padding:5px 12px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none}
+#promo .rep{color:#f3e2b5;font-size:12px}
+#promo .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#f3e2b5;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.5px}
+.brand small{display:block;color:var(--mut);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b-acc{background:var(--acc);color:#111}
+.b-wa{background:var(--ok);color:#06210f}
+.b-call{background:var(--acc2);color:#fff}
+.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.hdcall{padding:9px 13px;font-size:14px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1f29,#0e1116 60%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:46px 18px 40px}
+.tag{display:inline-block;background:rgba(242,183,5,.12);color:var(--acc);border:1px solid rgba(242,183,5,.35);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.1;margin:14px 0 12px}
+h1 span{color:var(--acc)}
+.hero p{color:#c8d0dc;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:13px;color:var(--mut)}
+.pills span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 11px}
+section{padding:42px 0}
+h2{font-size:clamp(22px,5vw,30px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+/* calc */
+.grid2{display:grid;gap:18px}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr .95fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+label.l{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 7px}
+label.l:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.chips{grid-template-columns:repeat(3,1fr)}}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 8px;color:var(--txt);font-size:13px;cursor:pointer;text-align:center;font-weight:600}
+.chip i{display:block;font-style:normal;font-size:20px}
+.chip.on{border-color:var(--acc);background:rgba(242,183,5,.12);color:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .chip{flex:1;min-width:90px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:20px;cursor:pointer}
+.qty b{min-width:30px;text-align:center;font-size:18px}
+.est{margin-top:18px;background:linear-gradient(135deg,#2a2106,#1d2430);border:1px solid #5a4210;border-radius:12px;padding:16px;text-align:center}
+.est small{color:var(--mut);font-size:12px}
+.est .p{font-size:32px;font-weight:800;color:var(--acc);margin:4px 0}
+.est .d{font-size:13px;color:#c8d0dc}
+.err{color:#ff8a65;font-size:13px;margin-top:8px;min-height:18px}
+/* manager preview */
+.mgr{background:#0b0f14;border:1px dashed #3b4a60;border-radius:var(--r);padding:18px;position:relative}
+.mgr h3{font-size:16px;margin-bottom:4px}
+.mgr .hint{color:var(--mut);font-size:13px;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:18px;border:1px solid #223;overflow:hidden;max-width:420px;margin:0 auto}
+.ph-top{background:#1f2c34;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px}
+.ph-top .av{width:34px;height:34px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#06210f;font-weight:800}
+.ph-top small{display:block;color:#8aa;font-size:11px}
+.ph-body{padding:14px;background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23182229'/%3E%3C/svg%3E")}
+.bub{background:#005c4b;border-radius:10px 10px 2px 10px;padding:11px 12px;font-size:13.5px;color:#e9fdf6;white-space:pre-line;margin-left:auto;max-width:96%;box-shadow:0 1px 1px #0006}
+.bub .t{display:block;text-align:right;font-size:10.5px;color:#9fd7c9;margin-top:6px}
+.empty{color:#8aa;font-size:13px;text-align:center;padding:30px 10px}
+.mgr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mgr .acts .btn{flex:1;min-width:140px;font-size:14px;padding:11px}
+.confirmed{display:none;margin-top:12px;background:rgba(37,211,102,.12);border:1px solid var(--ok);color:#b9f5cf;border-radius:10px;padding:12px;font-size:13.5px}
+.score{display:inline-block;background:var(--acc);color:#111;font-weight:800;font-size:11px;border-radius:6px;padding:2px 7px;margin-left:6px}
+.pulse{animation:pl 1.2s ease 2}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+/* cards */
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards .card .ic{font-size:26px}
+.cards .card h3{font-size:17px;margin:8px 0 6px}
+.cards .card p{color:var(--mut);font-size:14px}
+.cards .card b{color:var(--acc)}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.services{grid-template-columns:repeat(4,1fr)}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.svc .im{height:96px;background:linear-gradient(135deg,#2a3342,#161b23);display:grid;place-items:center;font-size:30px;position:relative}
+.svc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc div.t{padding:10px 12px;font-size:14px;font-weight:600}
+.guar{display:grid;gap:10px;margin-top:18px}
+@media(min-width:760px){.guar{grid-template-columns:repeat(3,1fr)}}
+.guar div{background:var(--card2);border-radius:12px;padding:14px;font-size:14px;border-left:3px solid var(--acc)}
+.zone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zone span{font-size:12.5px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:4px 10px;color:#c8d0dc}
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:240px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:240px;border:0;filter:invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,17,22,.96);border-top:1px solid var(--line)}
+.sticky .btn{flex:1;padding:12px 8px;font-size:14px}
+@media(min-width:900px){.sticky{left:auto;right:18px;bottom:18px;border:1px solid var(--line);border-radius:16px;width:420px}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Garage DM</b> —</span>
+    <span class="bn"><span>✓ Devis déjà qualifiés avant de rappeler</span><span>✓ Gain de temps énorme au téléphone à l'atelier</span><span>✓ Clients locaux captés 24h/24 sur mobile</span></span>
+    <a href="#devis" class="go">Tester le calculateur ↓</a>
+    <a href="mailto:yliesmess@gmail.com?subject=Site%20Garage%20DM" class="rep">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Garage DM">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b705"/><stop offset="1" stop-color="#e0570f"/></linearGradient></defs>
+        <path d="M32 3l25 14v30L32 61 7 47V17z" fill="#161b23" stroke="url(#lg)" stroke-width="3"/>
+        <g transform="translate(32 32)" fill="none" stroke="url(#lg)" stroke-width="2.4">
+          <circle r="15" stroke-dasharray="4 3" opacity=".55"/>
+        </g>
+        <text x="32" y="38.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" fill="#fff" letter-spacing="-.5">DM</text>
+        <path d="M18 46h28" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span><strong>GARAGE DM</strong><small>Mécanique · Reims</small></span>
+    </a>
+    <a href="tel:+33656660728" class="btn b-call hdcall">📞 Appeler</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 54 Rue Thiérot · 51100 Reims</span>
+    <h1>Votre voiture réparée <span>sans perdre de temps.</span></h1>
+    <p>Entretien, freinage, distribution, embrayage, diagnostic… Estimez le prix de votre réparation en 30 secondes, envoyez votre demande sur WhatsApp et Garage DM vous rappelle avec une réponse précise.</p>
+    <div class="cta">
+      <a href="#devis" class="btn b-acc">🔧 Estimer ma réparation</a>
+      <a href="https://wa.me/33656660728?text=Bonjour%20Garage%20DM%2C%20j'aimerais%20un%20devis%20pour%20mon%20v%C3%A9hicule." class="btn b-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills"><span>⚡ Réponse rapide</span><span>🚗 Toutes marques</span><span>📋 Devis avant intervention</span></div>
+  </div>
+</div>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis réparation express</h2>
+    <p class="sub">3 choix, une fourchette instantanée. Votre demande arrive directement chez le garagiste, déjà complète.</p>
+    <div class="grid2">
+      <form class="card" id="f" novalidate>
+        <label class="l">1. Type d'intervention</label>
+        <div class="chips" id="svc">
+          <button type="button" class="chip on" data-v="vidange"><i>🛢️</i>Vidange + filtres</button>
+          <button type="button" class="chip" data-v="freins"><i>🛑</i>Freinage</button>
+          <button type="button" class="chip" data-v="distri"><i>⚙️</i>Distribution</button>
+          <button type="button" class="chip" data-v="embray"><i>🔩</i>Embrayage</button>
+          <button type="button" class="chip" data-v="diag"><i>🔍</i>Diagnostic voyant</button>
+          <button type="button" class="chip" data-v="pneus"><i>🛞</i>Pneus</button>
+          <button type="button" class="chip" data-v="clim"><i>❄️</i>Recharge clim</button>
+          <button type="button" class="chip" data-v="ct"><i>✅</i>Pré-contrôle technique</button>
+          <button type="button" class="chip" data-v="autre"><i>🧰</i>Autre panne</button>
+        </div>
+
+        <label class="l">2. Type de véhicule</label>
+        <div class="seg" id="veh">
+          <button type="button" class="chip on" data-v="citadine">Citadine</button>
+          <button type="button" class="chip" data-v="berline">Berline</button>
+          <button type="button" class="chip" data-v="suv">SUV / 4x4</button>
+          <button type="button" class="chip" data-v="util">Utilitaire</button>
+        </div>
+
+        <div id="qtyBox" style="display:none">
+          <label class="l">Nombre de pneus / d'essieux</label>
+          <div class="qty"><button type="button" id="qm">−</button><b id="qv">2</b><button type="button" id="qp">+</button><span style="color:var(--mut);font-size:13px" id="qlab">pneus</span></div>
+        </div>
+
+        <label class="l">3. Urgence</label>
+        <div class="seg" id="urg">
+          <button type="button" class="chip" data-v="urgent">🚨 Immobilisé</button>
+          <button type="button" class="chip on" data-v="semaine">Cette semaine</button>
+          <button type="button" class="chip" data-v="flex">Pas pressé</button>
+        </div>
+
+        <div class="est" id="est">
+          <small>Estimation indicative pièces + main-d'œuvre</small>
+          <div class="p" id="price">—</div>
+          <div class="d" id="pdet"></div>
+        </div>
+
+        <label class="l">Vos coordonnées (pour être rappelé)</label>
+        <div class="row">
+          <input id="nom" placeholder="Prénom" autocomplete="given-name">
+          <input id="tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <input id="modele" placeholder="Modèle (ex : Clio 4)">
+          <input id="km" inputmode="numeric" placeholder="Kilométrage">
+        </div>
+        <textarea id="msg" rows="2" style="margin-top:10px" placeholder="Symptôme / précision (bruit, voyant…)"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn b-acc" style="width:100%" type="submit">Recevoir mon devis précis →</button>
+        <p style="font-size:12px;color:var(--mut);margin-top:8px;text-align:center">Gratuit et sans engagement · prix définitif confirmé par le garage</p>
+      </form>
+
+      <div class="mgr" id="mgr">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Remplissez le formulaire à gauche : voici la fiche qui arrive sur le WhatsApp de Garage DM, déjà qualifiée.</p>
+        <div class="phone">
+          <div class="ph-top"><div class="av">DM</div><div>Nouvelle demande · Site Garage DM<small>via WhatsApp · +33 6 56 66 07 28</small></div></div>
+          <div class="ph-body" id="pb"><div class="empty">En attente d'une demande…<br>Testez le calculateur 👈</div></div>
+        </div>
+        <div class="acts">
+          <button class="btn b-wa" id="conf" disabled style="opacity:.5">✅ Confirmer en 1 clic</button>
+          <a class="btn b-ghost" id="callc" href="tel:+33656660728">📞 Rappeler le client</a>
+        </div>
+        <div class="confirmed" id="cok"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Nos interventions</h2>
+    <p class="sub">Entretien courant et réparations mécaniques, toutes marques.</p>
+    <div class="services">
+      <div class="svc"><div class="im">🛢️<img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=600&q=60" alt="Entretien moteur" onerror="this.remove()"></div><div class="t">Vidange & révision</div></div>
+      <div class="svc"><div class="im">🛑<img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=60" alt="Freinage" onerror="this.remove()"></div><div class="t">Freins & plaquettes</div></div>
+      <div class="svc"><div class="im">⚙️<img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=60" alt="Mécanique" onerror="this.remove()"></div><div class="t">Distribution & embrayage</div></div>
+      <div class="svc"><div class="im">🔍</div><div class="t">Diagnostic électronique</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage DM</h2>
+    <p class="sub">Un site qui travaille pendant que vous êtes sous le capot.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins d'appels pour rien</h3><p>Chaque demande arrive avec <b>intervention, véhicule, km et urgence</b>. Vous rappelez seulement pour confirmer : fini les 10 minutes au téléphone les mains pleines de cambouis.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Un automobiliste de Reims qui cherche « garage près de moi » à 22h vous envoie sa demande <b>au lieu d'appeler le concurrent</b> le lendemain matin.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend un pourcentage sur vos réparations. <b>Les demandes vont directement sur votre WhatsApp</b>, et le site vous appartient.</p></div>
+    </div>
+    <div class="guar">
+      <div>📋 <b>Devis avant toute intervention</b><br><span style="color:var(--mut)">Aucune surprise sur la facture.</span></div>
+      <div>🚗 <b>Toutes marques</b><br><span style="color:var(--mut)">Citadines, berlines, SUV, utilitaires.</span></div>
+      <div>📍 <b>Zone d'intervention</b>
+        <div class="zone"><span>Reims</span><span>Tinqueux</span><span>Saint-Brice-Courcelles</span><span>Bétheny</span><span>Cormontreuil</span><span>Saint-Léonard</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap contact">
+    <div class="card">
+      <h2>Contact & accès</h2>
+      <p style="margin:10px 0 4px">📍 <b>54 Rue Thiérot, 51100 Reims</b></p>
+      <p style="margin-bottom:16px">📞 <a href="tel:+33656660728"><b>06 56 66 07 28</b></a></p>
+      <div style="display:grid;gap:10px">
+        <a href="tel:+33656660728" class="btn b-call">🚨 Véhicule immobilisé ? Appelez maintenant</a>
+        <a href="https://wa.me/33656660728?text=Bonjour%20Garage%20DM%2C%20j'aimerais%20un%20rendez-vous." class="btn b-wa" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=54+Rue+Thi%C3%A9rot+51100+Reims" class="btn b-ghost" target="_blank" rel="noopener">🧭 Itinéraire</a>
+      </div>
+    </div>
+    <div class="map"><iframe loading="lazy" title="Plan Garage DM" src="https://www.openstreetmap.org/export/embed.html?bbox=3.995%2C49.240%2C4.025%2C49.258&layer=mapnik"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Garage DM — 54 Rue Thiérot, 51100 Reims · 06 56 66 07 28<br><span style="font-size:12px">Démo personnalisée · <a href="mailto:yliesmess@gmail.com?subject=Site%20Garage%20DM">Me répondre →</a></span></div>
+</footer>
+
+<div class="sticky">
+  <a href="tel:+33656660728" class="btn b-call">📞 Appel urgence</a>
+  <a href="https://wa.me/33656660728" class="btn b-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="#devis" class="btn b-acc">🔧 Devis</a>
+</div>
+
+<script>
+const P={vidange:[89,149,"Vidange + filtres"],freins:[120,220,"Freinage (par essieu)"],distri:[450,850,"Kit distribution + pompe à eau"],embray:[600,1100,"Embrayage complet"],diag:[49,79,"Diagnostic électronique"],pneus:[60,120,"Pneus (par pneu, posé)"],clim:[69,119,"Recharge climatisation"],ct:[39,59,"Pré-contrôle technique"],autre:[0,0,"Autre panne / à diagnostiquer"]};
+const VF={citadine:1,berline:1.15,suv:1.3,util:1.25};
+const VL={citadine:"Citadine",berline:"Berline",suv:"SUV / 4x4",util:"Utilitaire"};
+const UL={urgent:"🚨 IMMOBILISÉ — urgent",semaine:"Cette semaine",flex:"Pas pressé"};
+let st={svc:"vidange",veh:"citadine",urg:"semaine",q:2};
+const $=id=>document.getElementById(id);
+function grp(id,key){$(id).querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$(id).querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");st[key]=b.dataset.v;if(key==="svc"){st.q=st.svc==="pneus"?2:1;}calc();});}
+grp("svc","svc");grp("veh","veh");grp("urg","urg");
+$("qm").onclick=()=>{if(st.q>1){st.q--;calc();}};
+$("qp").onclick=()=>{const mx=st.svc==="pneus"?4:2;if(st.q<mx){st.q++;calc();}};
+const r10=n=>Math.round(n/5)*5;
+function range(){const p=P[st.svc];if(!p[0])return null;let m=VF[st.veh]*(["pneus","freins"].includes(st.svc)?st.q:1);return[r10(p[0]*m),r10(p[1]*m)];}
+function calc(){
+  const multi=st.svc==="pneus"||st.svc==="freins";
+  $("qtyBox").style.display=multi?"block":"none";
+  $("qv").textContent=st.q;$("qlab").textContent=st.svc==="pneus"?"pneu(s)":"essieu(x)";
+  const r=range();
+  $("price").textContent=r?r[0]+" € – "+r[1]+" €":"Sur diagnostic";
+  $("pdet").textContent=P[st.svc][2]+" · "+VL[st.veh]+(st.urg==="urgent"?" · prise en charge prioritaire":"");
+  $("est").classList.remove("pulse");void $("est").offsetWidth;$("est").classList.add("pulse");
+}
+calc();
+let last=null;
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  const nom=$("nom").value.trim(),tel=$("tel").value.trim();
+  if(!nom||tel.replace(/\D/g,"").length<10){$("err").textContent="Indiquez votre prénom et un numéro valide pour être rappelé.";return;}
+  $("err").textContent="";
+  const r=range(),now=new Date(),h=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  const qtxt=st.svc==="pneus"?" ×"+st.q+" pneus":st.svc==="freins"?" ×"+st.q+" essieu(x)":"";
+  const prio=st.urg==="urgent"?"HAUTE":st.urg==="semaine"?"MOYENNE":"NORMALE";
+  const txt="🔧 NOUVELLE DEMANDE DE DEVIS\n\n👤 "+nom+" — "+tel+"\n🚗 "+($("modele").value.trim()||"Modèle non précisé")+" ("+VL[st.veh]+")"+($("km").value.trim()?" · "+$("km").value.trim()+" km":"")+"\n🛠️ "+P[st.svc][2]+qtxt+"\n⏰ "+UL[st.urg]+"\n💶 Estimation affichée : "+(r?r[0]+" – "+r[1]+" €":"sur diagnostic")+($("msg").value.trim()?"\n📝 « "+$("msg").value.trim()+" »":"")+"\n\n➡️ Priorité "+prio;
+  last={nom,tel,txt};
+  const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  $("pb").innerHTML='<div class="bub">'+esc(txt).replace("NOUVELLE DEMANDE DE DEVIS","<b>NOUVELLE DEMANDE DE DEVIS</b><span class=\"score\">QUALIFIÉE ✓</span>")+'<span class="t">'+h+' ✓✓</span></div>';
+  $("conf").disabled=false;$("conf").style.opacity=1;$("conf").textContent="✅ Confirmer en 1 clic";
+  $("callc").href="tel:"+tel.replace(/[^\d+]/g,"");
+  $("cok").style.display="none";
+  $("mgr").classList.remove("pulse");void $("mgr").offsetWidth;$("mgr").classList.add("pulse");
+  if(innerWidth<900)$("mgr").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("conf").onclick=()=>{
+  if(!last)return;
+  $("conf").textContent="✔ Confirmé";$("conf").disabled=true;$("conf").style.opacity=.7;
+  $("cok").style.display="block";
+  $("cok").innerHTML="✅ <b>Rendez-vous confirmé.</b> "+last.nom+" reçoit automatiquement : « Bonjour "+last.nom+", Garage DM a bien reçu votre demande. Nous vous rappelons très vite pour fixer le créneau. 54 Rue Thiérot, Reims. »<br><span style='color:#8fd9a8;font-size:12px'>Relance automatique programmée si pas de réponse sous 24h.</span>";
+};
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-dm-3f3b';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
