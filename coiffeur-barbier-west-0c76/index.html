@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West Coast 17 — Coiffeur Barbier Paris 17 · Réservation 24h/24</title>
+<meta name="description" content="Aperçu personnalisé : prise de RDV 24h/24, rappels anti-lapin WhatsApp et fiche client en 1 clic pour West Coast 17, Rue Legendre, Paris 17.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b35;--gold:#d4a24c;--gold2:#f0c878;--txt:#f2f0eb;--mut:#9aa0ab;--ok:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:linear-gradient(90deg,#2a2112,#1b1a17);border-bottom:1px solid #3b3020;font-size:13px;position:relative}
+#topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#topbar b{color:var(--gold2)}
+#topbar .bn{display:flex;flex-wrap:wrap;gap:4px 12px;color:#d9d2c2}
+#topbar .cta{background:var(--gold);color:#1a1405;padding:5px 12px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+#topbar .rep{color:var(--mut);text-decoration:underline;white-space:nowrap}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:var(--mut);font-size:20px;width:30px;height:30px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.5px}
+.brand small{display:block;color:var(--mut);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1405;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:9px 14px;font-size:14px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 46px}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:grayscale(.3)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.4),var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;border:1px solid #4a3b20;color:var(--gold2);padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.08;margin:14px 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#c9ccd3;max-width:560px;font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px}
+section{padding:48px 0}
+h2{font-size:clamp(24px,5vw,34px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px}
+/* booking */
+.grid{display:grid;gap:20px}
+@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.steps div.on{background:var(--gold)}
+.stitle{font-size:13px;color:var(--gold2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;font-weight:700}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#1d2129;border:1px solid var(--line);color:var(--txt);padding:14px;border-radius:12px;margin-bottom:8px;transition:.15s}
+.svc:hover,.svc.sel{border-color:var(--gold);background:#231f17}
+.svc b{display:block}
+.svc small{color:var(--mut)}
+.svc .pr{color:var(--gold2);font-weight:800;white-space:nowrap}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{min-width:62px;background:#1d2129;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 4px;text-align:center;flex-shrink:0}
+.day small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase}
+.day b{font-size:20px}
+.day.sel{border-color:var(--gold);background:#231f17}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{background:#1d2129;border:1px solid var(--line);color:var(--txt);padding:10px 0;border-radius:10px;font-weight:600}
+.slot.sel{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.night{display:inline-block;font-size:11px;background:#1f2b45;color:#9fc0ff;padding:3px 8px;border-radius:99px;margin-left:6px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#1d2129;border:1px solid var(--line);color:var(--txt);padding:13px;border-radius:10px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#1d2129;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:6px;border-left:3px solid var(--gold)}
+.hide{display:none!important}
+.done{text-align:center;padding:10px 0}
+.done .ic{font-size:44px}
+.err{color:#ff7b7b;font-size:13px;margin-top:6px}
+/* gérant */
+.mgr h3{font-size:17px;margin-bottom:4px}
+.mgr .ph{background:#0b141a;border-radius:22px;padding:14px;border:6px solid #222;margin-top:14px;max-width:360px;margin-inline:auto}
+.wa-h{display:flex;align-items:center;gap:8px;color:#e9edef;font-size:13px;border-bottom:1px solid #1f2c33;padding-bottom:8px;margin-bottom:10px}
+.wa-h i{width:28px;height:28px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-style:normal;font-size:14px}
+.bub{background:#005c4b;color:#e9edef;padding:10px 12px;border-radius:10px 10px 2px 10px;font-size:13.5px;margin:8px 0 8px 18px;white-space:pre-line;animation:pop .35s ease}
+.bub.in{background:#202c33;border-radius:10px 10px 10px 2px;margin:8px 18px 8px 0}
+.bub time{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.confirm{width:100%;margin-top:10px;background:var(--ok);color:#06210f;font-weight:800;padding:12px;border-radius:10px}
+.confirm.okd{background:#1d3b2a;color:#7ff0a8}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px;margin-top:14px}
+.flow{display:grid;gap:8px;margin-top:14px;font-size:13px}
+.flow div{display:flex;gap:10px;align-items:center;background:#1d2129;padding:9px 12px;border-radius:10px;color:#c9ccd3}
+.flow div.lit{color:var(--txt);border:1px solid #3d5a46}
+/* roi */
+.roi{display:grid;gap:14px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card b.big{font-size:30px;color:var(--gold);display:block}
+.roi p{color:var(--mut);font-size:14px}
+/* contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact iframe{width:100%;height:260px;border:0;border-radius:var(--r);filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* widget */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--gold);color:#1a1405;font-weight:800;padding:12px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden}
+#bot .bh{background:#231f17;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh small{display:block;font-weight:400;color:var(--ok);font-size:11px}
+#bot .bb{padding:12px;max-height:300px;overflow-y:auto;font-size:14px}
+#bot .msg{background:#1d2129;padding:9px 12px;border-radius:12px;margin-bottom:8px}
+#bot .msg.me{background:#3a2f18;margin-left:30px}
+#bot .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#bot .qs button{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:6px 10px;border-radius:99px;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="wrap">
+    <span>Aperçu personnalisé conçu pour <b>Coiffeur barbier West Coast 17</b> —</span>
+    <span class="bn"><span>✓ Prise de RDV 24h/24 même hors ouverture</span><span>✓ Moins d’appels manqués et de lapins</span><span>✓ Fiche complète reçue en 1 clic côté gérant</span></span>
+    <a href="#rdv" class="cta">Tester la prise de RDV ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=West%20Coast%2017%20-%20d%C3%A9mo%20prise%20de%20RDV">Me répondre →</a>
+    <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#171a21" stroke="#d4a24c" stroke-width="2.5"/>
+        <rect x="27" y="12" width="10" height="40" rx="5" fill="#f2f0eb"/>
+        <path d="M27 18l10 6M27 26l10 6M27 34l10 6M27 42l10 6" stroke="#d4a24c" stroke-width="3"/>
+        <text x="32" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#d4a24c" font-family="Arial">17</text>
+      </svg>
+      <span><strong>WEST COAST 17</strong><small>Coiffeur · Barbier</small></span>
+    </a>
+    <a href="#rdv" class="btn sm">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bgimg" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Rue Legendre · Paris 17ᵉ</span>
+    <h1>Votre coupe ou votre barbe,<br><em>réservée en 30 secondes</em>, même à minuit.</h1>
+    <p>Choisissez votre prestation, votre créneau, c’est réglé. Confirmation immédiate et rappel WhatsApp la veille pour ne jamais oublier votre passage chez West Coast 17.</p>
+    <div class="acts">
+      <a href="#rdv" class="btn">✂️ Prendre RDV maintenant</a>
+      <a href="https://wa.me/33753163473" class="btn ghost" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills"><span>🌙 Ouvert à la réservation 24h/24</span><span>🔔 Rappel auto J-1</span><span>⭐ Relance avis Google</span></div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2>Réservez votre créneau</h2>
+    <p class="sub">Testez le parcours client de bout en bout — puis regardez à droite ce que le gérant reçoit.</p>
+    <div class="grid">
+      <div class="card" id="booker">
+        <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+
+        <div data-step="1">
+          <div class="stitle">1 · Prestation</div>
+          <div id="svcs"></div>
+          <p class="note">Tarifs et durées d’exemple — remplacés par votre vraie grille en 5 min.</p>
+        </div>
+
+        <div data-step="2" class="hide">
+          <div class="stitle">2 · Date & heure</div>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <p class="err hide" id="e2">Choisissez un créneau.</p>
+        </div>
+
+        <div data-step="3" class="hide">
+          <div class="stitle">3 · Vos coordonnées</div>
+          <div class="recap" id="recap"></div>
+          <label for="fn">Prénom & nom</label><input id="fn" autocomplete="name" placeholder="Ex : Karim B.">
+          <label for="fp">Mobile (pour le rappel WhatsApp)</label><input id="fp" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+          <label for="fm">Une précision ? (facultatif)</label><input id="fm" placeholder="Ex : dégradé bas, contours barbe nets">
+          <p class="err hide" id="e3">Merci d’indiquer votre nom et un numéro valide.</p>
+        </div>
+
+        <div data-step="4" class="hide done">
+          <div class="ic">✅</div>
+          <h3 style="margin:6px 0">C’est réservé !</h3>
+          <p class="sub" id="doneTxt" style="margin-bottom:12px"></p>
+          <p style="font-size:14px;color:#c9ccd3">📍 Rue Legendre, 75017 Paris<br>🔔 Vous recevrez un rappel WhatsApp la veille.</p>
+          <button class="btn ghost sm" style="margin-top:16px" onclick="resetB()">Faire une autre réservation</button>
+        </div>
+
+        <div class="nav" id="nav">
+          <button class="btn ghost sm" id="back" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+          <button class="btn sm" id="next" onclick="go(1)" disabled style="opacity:.5">Continuer →</button>
+        </div>
+      </div>
+
+      <div class="card mgr" id="mgr">
+        <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="note">Sur votre WhatsApp pro, au moment où le client valide — sans décrocher le téléphone.</p>
+        <div class="empty" id="mgrEmpty">Finalisez une réservation à gauche :<br>la fiche client apparaîtra ici en direct ⚡</div>
+        <div class="ph hide" id="phone">
+          <div class="wa-h"><i>✂</i><div><b>Assistant RDV · West Coast 17</b><br><small style="color:#8696a0">en ligne</small></div></div>
+          <div id="feed"></div>
+          <button class="confirm" id="cbtn" onclick="confirmRdv()">✓ Confirmer en 1 clic</button>
+        </div>
+        <div class="flow" id="flow">
+          <div id="f1">📥 Fiche RDV complète reçue</div>
+          <div id="f2">✅ Confirmation envoyée au client</div>
+          <div id="f3">🔔 Rappel anti-lapin programmé J-1 à 18h</div>
+          <div id="f4">⭐ Demande d’avis Google 2h après la séance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour West Coast 17</h2>
+    <p class="sub">Un outil à vous, branché sur votre WhatsApp, qui travaille pendant que vous coupez.</p>
+    <div class="roi">
+      <div class="card"><b class="big">⏱ ~1 h / jour</b><b>de temps gagné</b><p>Plus besoin de lâcher la tondeuse pour décrocher : les clients réservent seuls, vous validez d’un pouce entre deux coupes.</p></div>
+      <div class="card"><b class="big">🌙 Soir & dimanche</b><b>clients captés hors ouverture</b><p>Les envies de coupe arrivent souvent le soir. Le créneau est pris tout de suite au lieu de partir chez le voisin — et le rappel J-1 limite les lapins.</p></div>
+      <div class="card"><b class="big">0 € / mois</b><b>zéro abonnement, zéro commission</b><p>Votre propre module de réservation : paiement unique, pas de frais par RDV, vos clients et leurs numéros restent chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="card">
+      <h2>Venez nous voir</h2>
+      <p class="sub" style="margin-bottom:14px">Coiffeur barbier West Coast 17</p>
+      <p>📍 Rue Legendre, 75017 Paris</p>
+      <p style="margin:6px 0 18px">📞 <a href="tel:+33753163473">+33 7 53 16 34 73</a></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn" href="https://wa.me/33753163473?text=Bonjour%20West%20Coast%2017%2C%20je%20souhaite%20un%20rendez-vous" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn ghost" href="tel:+33753163473">📞 Appeler</a>
+        <a class="btn ghost" href="#rdv">✂️ Réserver</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Carte Rue Legendre Paris 17" src="https://www.openstreetmap.org/export/embed.html?bbox=2.3115%2C48.8835%2C2.3245%2C48.8905&amp;layer=mapnik"></iframe>
+  </div>
+</section>
+
+<footer>
+  © 2026 Coiffeur barbier West Coast 17 · Rue Legendre, 75017 Paris<br>
+  Démo personnalisée — <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a>
+</footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" class="hide">
+  <div class="bh"><div>Assistant West Coast 17<small>● répond 24h/24</small></div><button onclick="toggleBot()" style="background:none;color:var(--mut);font-size:20px">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Salut 👋 Je suis l’assistant du salon. Que puis-je faire pour vous ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">💈 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">✂️ Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter le gérant</button>
+  </div>
+</div>
+
+<script>
+const SVCS=[
+  {n:"Coupe homme",d:30,p:25,i:"✂️"},
+  {n:"Coupe + dégradé",d:40,p:30,i:"💈"},
+  {n:"Taille de barbe & contours",d:20,p:15,i:"🧔"},
+  {n:"Coupe + barbe",d:50,p:38,i:"⭐"},
+  {n:"Coupe enfant (-12 ans)",d:25,p:18,i:"👦"}
+];
+const DAYS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MON=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+let step=1,S={svc:null,date:null,slot:null};
+
+const $=id=>document.getElementById(id);
+$("svcs").innerHTML=SVCS.map((s,i)=>`<button class="svc" onclick="pickSvc(${i},this)"><span><b>${s.i} ${s.n}</b><small>${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join("");
+
+function pickSvc(i,el){S.svc=SVCS[i];document.querySelectorAll(".svc").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");setNext(true);setTimeout(()=>go(1),220)}
+
+function buildDays(){
+  const box=$("days");box.innerHTML="";const t=new Date();
+  for(let k=0;k<14;k++){const d=new Date(t);d.setDate(t.getDate()+k);
+    const b=document.createElement("button");b.className="day";b.disabled=d.getDay()===0;
+    b.innerHTML=`<small>${k===0?"Auj.":DAYS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small>`;
+    b.onclick=()=>{document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.date=d;S.slot=null;buildSlots();setNext(false)};
+    box.appendChild(b);
+    if(!S.date&&!b.disabled&&k>0){b.click()}
+  }
+}
+function buildSlots(){
+  const box=$("slots");box.innerHTML="";
+  const seed=S.date.getDate()*7+S.date.getMonth();
+  const now=new Date(),isToday=S.date.toDateString()===now.toDateString();
+  for(let h=10;h<20;h++)for(const m of [0,30]){
+    const lab=`${h}:${m?"30":"00"}`;const b=document.createElement("button");b.className="slot";b.textContent=lab;
+    const busy=((h*3+m+seed)%5===0)||((h+seed)%7===0&&m===0);
+    b.disabled=busy||(isToday&&(h<now.getHours()+1));
+    b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.slot=lab;setNext(true);$("e2").classList.add("hide")};
+    box.appendChild(b);
+  }
+}
+function fmtDate(d){return `${["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`}
+function setNext(on){const n=$("next");n.disabled=!on;n.style.opacity=on?1:.5}
+
+function show(){
+  document.querySelectorAll("[data-step]").forEach(el=>el.classList.toggle("hide",+el.dataset.step!==step));
+  document.querySelectorAll(".steps div").forEach((el,i)=>el.classList.toggle("on",i<step));
+  $("back").style.visibility=step>1&&step<4?"visible":"hidden";
+  $("nav").classList.toggle("hide",step===4);
+  $("next").textContent=step===3?"✓ Confirmer mon RDV":"Continuer →";
+  if(step===1)setNext(!!S.svc);
+  if(step===2){if(!$("days").children.length)buildDays();setNext(!!S.slot)}
+  if(step===3){$("recap").innerHTML=`<b>${S.svc.i} ${S.svc.n}</b> · ${S.svc.d} min · ${S.svc.p} €<br>📅 ${fmtDate(S.date)} à ${S.slot}`;setNext(true)}
+}
+function go(dir){
+  if(dir>0&&step===2&&!S.slot){$("e2").classList.remove("hide");return}
+  if(dir>0&&step===3){
+    const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,"");
+    if(n.length<2||p.length<9){$("e3").classList.remove("hide");return}
+    $("e3").classList.add("hide");finish(n,$("fp").value.trim(),$("fm").value.trim());
+  }
+  step=Math.max(1,Math.min(4,step+dir));show();
+  if(window.innerWidth<900)$("booker").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetB(){S={svc:null,date:null,slot:null};step=1;document.querySelectorAll(".svc").forEach(b=>b.classList.remove("sel"));$("days").innerHTML="";["fn","fp","fm"].forEach(i=>$(i).value="");show()}
+
+function tm(){const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function finish(name,phone,msg){
+  const h=new Date().getHours(),night=h>=20||h<10;
+  $("doneTxt").textContent=`${S.svc.n} — ${fmtDate(S.date)} à ${S.slot}.`;
+  $("mgrEmpty").classList.add("hide");$("phone").classList.remove("hide");
+  const cb=$("cbtn");cb.className="confirm";cb.textContent="✓ Confirmer en 1 clic";cb.disabled=false;
+  const j1=new Date(S.date);j1.setDate(j1.getDate()-1);
+  $("feed").innerHTML=`<div class="bub in">🆕 <b>NOUVEAU RDV</b>${night?' <span class="night">🌙 pris hors ouverture</span>':''}
+👤 ${esc(name)}
+📞 ${esc(phone)}
+✂️ ${S.svc.n} (${S.svc.d} min · ${S.svc.p} €)
+📅 ${fmtDate(S.date)} à ${S.slot}${msg?"\n📝 « "+esc(msg)+" »":""}
+<time>${tm()}</time></div>`;
+  ["f1","f2","f3","f4"].forEach(f=>$(f).classList.remove("lit"));$("f1").classList.add("lit");
+  if(window.innerWidth<900)setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth",block:"start"}),1400);
+}
+function confirmRdv(){
+  const cb=$("cbtn");cb.className="confirm okd";cb.textContent="✓ RDV confirmé — client prévenu";cb.disabled=true;
+  const j1=new Date(S.date);j1.setDate(j1.getDate()-1);
+  const f=$("feed");
+  f.insertAdjacentHTML("beforeend",`<div class="bub">✅ Envoyé au client :
+« Votre RDV chez West Coast 17 est confirmé : ${S.svc.n}, ${fmtDate(S.date)} à ${S.slot}. Rue Legendre, Paris 17. À bientôt ! »<time>${tm()} ✓✓</time></div>`);
+  setTimeout(()=>{f.insertAdjacentHTML("beforeend",`<div class="bub">🔔 Rappel auto programmé — ${fmtDate(j1)} à 18:00 :
+« Petit rappel : demain ${S.slot} chez West Coast 17. Répondez 1 pour confirmer, 2 pour décaler. »<time>planifié</time></div>`);$("f3").classList.add("lit")},700);
+  setTimeout(()=>{f.insertAdjacentHTML("beforeend",`<div class="bub">⭐ Après la séance (+2h) :
+« Merci pour votre visite ! Un avis Google nous aiderait beaucoup 🙏 »<time>planifié</time></div>`);$("f4").classList.add("lit")},1400);
+  $("f2").classList.add("lit");
+}
+
+const A=[
+  "💈 Exemples de prestations :\n• Coupe homme — 30 min · 25 €\n• Coupe + dégradé — 40 min · 30 €\n• Barbe & contours — 20 min · 15 €\n• Coupe + barbe — 50 min · 38 €\n(grille indicative, à remplacer par vos vrais tarifs)",
+  "📍 Rue Legendre, 75017 Paris.\n🕙 Horaires affichés ici dès votre validation — et la réservation en ligne, elle, reste ouverte 24h/24 !",
+  "✂️ Super ! Je vous emmène au module de réservation : prestation → date → créneau, c’est fait en 30 secondes.",
+  "📞 Le gérant est joignable au +33 7 53 16 34 73.<br><a href='https://wa.me/33753163473' target='_blank' rel='noopener' style='color:#25d366'>💬 Écrire sur WhatsApp</a> · <a href='tel:+33753163473' style='color:#f0c878'>Appeler</a>"
+];
+const Q=["Tarifs & durées ?","Horaires & adresse ?","Je veux prendre RDV","Contacter le gérant"];
+function toggleBot(){$("bot").classList.toggle("hide")}
+function ask(i){
+  const bb=$("bb");bb.insertAdjacentHTML("beforeend",`<div class="msg me">${Q[i]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="msg">${A[i].replace(/\n/g,"<br>")}</div>`);bb.scrollTop=bb.scrollHeight;
+    if(i===2)setTimeout(()=>{toggleBot();location.hash="";$("rdv").scrollIntoView({behavior:"smooth"})},900)},400);
+  bb.scrollTop=bb.scrollHeight;
+}
+show();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/coiffeur-barbier-west-0c76';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
