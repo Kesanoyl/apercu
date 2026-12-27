@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nathalie Coggio — Ostéopathe à Saint-Genis-Laval | Prise de RDV en ligne</title>
+<meta name="description" content="Nathalie Coggio, ostéopathe à Saint-Genis-Laval (69230). Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--sage:#5f8b7a;--sage-d:#3f6b5b;--sand:#f6f1ea;--cream:#fbf9f5;--ink:#22302b;--mute:#6b7a74;--gold:#c9a46a;--line:#e6e0d6;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--ink);color:#f3efe8;font-size:13px;padding:10px 44px 10px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo .pa{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#promo button.go{background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:12.5px}
+#promo a.rep{color:#cfd8d4;font-size:12.5px;align-self:center}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,249,245,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:17px;display:block;line-height:1.1}
+.brand small{color:var(--mute);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sage);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--sage-d)}
+.btn.o{background:transparent;color:var(--sage-d);border:1.5px solid var(--sage)}
+.btn.sm{padding:9px 15px;font-size:14px}
+/* Hero */
+.hero{padding:42px 0 30px;background:radial-gradient(circle at 85% 10%,#e3ece7 0,transparent 55%),var(--sand)}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--sage-d);font-weight:600}
+h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,48px);line-height:1.12;margin:14px 0 12px;font-weight:500}
+h1 em{color:var(--sage-d)}
+.hero p.lead{color:var(--mute);font-size:16.5px;max-width:520px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}
+.badges{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.badges span::before{content:"✓ ";color:var(--sage);font-weight:700}
+.hero-art{border-radius:24px;overflow:hidden;background:#dfe9e3;aspect-ratio:4/3;box-shadow:0 20px 50px -25px rgba(34,48,43,.45)}
+.hero-art svg{width:100%;height:100%;display:block}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:70px 0 56px}}
+section{padding:54px 0}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,5vw,34px);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:26px}
+/* Booking */
+#rdv{background:#fff}
+.bk{display:grid;gap:22px}
+@media(min-width:900px){.bk{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:5px;background:var(--line);font-style:normal}
+.steps i.on{background:var(--sage)}
+.st{display:none}.st.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.st h3{font-size:17px;margin-bottom:12px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.svc button:hover,.svc button.sel{border-color:var(--sage);background:#f1f6f3}
+.svc b{display:block;font-size:15px}.svc small{color:var(--mute)}
+.svc .pr{font-weight:700;color:var(--sage-d);white-space:nowrap}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:0 0 66px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 4px;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.days button small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase}
+.days button b{font-size:19px;display:block}
+.days button.sel{background:var(--sage);border-color:var(--sage);color:#fff}.days button.sel small{color:#e6f0eb}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slots button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;font:inherit;font-weight:600;color:inherit}
+.slots button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.eve{font-size:12px;color:var(--gold);font-weight:700;margin-top:8px}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--sage)}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.recap{background:#fff;border:1px dashed var(--sage);border-radius:12px;padding:12px;font-size:14px;margin-bottom:6px}
+.ok{text-align:center;padding:10px 0}
+.ok .ic{width:62px;height:62px;border-radius:50%;background:#e3efe9;display:grid;place-items:center;margin:0 auto 10px;font-size:30px}
+/* Gérant */
+.mgr{background:var(--ink);color:#eef2ef;border-radius:var(--r);padding:18px;position:relative}
+.mgr h4{font-size:15px;margin-bottom:4px;color:var(--gold)}
+.mgr .s{font-size:12.5px;color:#aab8b2;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:18px;padding:12px;border:1px solid #2b3a35}
+.wa-h{display:flex;align-items:center;gap:8px;font-size:13px;padding-bottom:10px;border-bottom:1px solid #1f2c33;margin-bottom:10px}
+.wa-h .av{width:30px;height:30px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:15px}
+.bub{background:#005c4b;color:#e9fdf5;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;max-width:95%;white-space:pre-line}
+.bub.in{background:#202c33;color:#dfe7ea}
+.bub time{display:block;text-align:right;font-size:10.5px;opacity:.65;margin-top:4px}
+.wait{color:#7d8f89;font-size:13px;text-align:center;padding:30px 8px}
+.cf{width:100%;margin-top:6px;background:#25d366;color:#08281a;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer;font-size:14.5px}
+.cf.done{background:#1f3b30;color:#7ee2a8;cursor:default}
+.pill{display:inline-block;font-size:11px;background:#1f3b30;color:#7ee2a8;padding:3px 8px;border-radius:20px;margin:8px 6px 0 0}
+.mgr.flash{animation:fl 1.2s}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(201,164,106,.8)}100%{box-shadow:0 0 0 18px rgba(201,164,106,0)}}
+/* Cartes */
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.c3{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.c3 .n{font-family:Georgia,serif;font-size:30px;color:var(--sage-d)}
+.c3 h3{font-size:16.5px;margin:4px 0 6px}.c3 p{color:var(--mute);font-size:14.5px}
+.soins .c3 .e{font-size:26px}
+#roi{background:var(--sand)}
+/* Contact */
+#contact .grid3 .c3 a{color:var(--sage-d);font-weight:600}
+footer{background:var(--ink);color:#aab8b2;font-size:13px;padding:26px 0 90px;text-align:center}
+footer a{color:var(--gold)}
+/* Chat */
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);cursor:pointer}
+#chat{position:fixed;right:16px;bottom:76px;z-index:50;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -15px rgba(0,0,0,.4);display:none;overflow:hidden;border:1px solid var(--line)}
+#chat.on{display:block;animation:f .25s}
+#chat .hd{background:var(--sage-d);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+#chat .hd button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#chat .bd{padding:14px;max-height:320px;overflow-y:auto;font-size:14px}
+#chat .m{background:var(--sand);border-radius:12px 12px 12px 2px;padding:10px 12px;margin-bottom:8px}
+#chat .m.u{background:var(--sage);color:#fff;margin-left:auto;border-radius:12px 12px 2px 12px;max-width:80%;width:fit-content}
+#chat .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+#chat .q button{background:#fff;border:1.5px solid var(--sage);color:var(--sage-d);border-radius:999px;padding:7px 11px;font-size:13px;cursor:pointer;font-weight:600}
+#chat .m a{color:var(--sage-d);font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Nathalie Coggio Ostéopathe</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="pa"><button class="go" onclick="toRdv()">Tester la prise de RDV ↓</button><a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20site%20ost%C3%A9opathe">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Nathalie Coggio Ostéopathe">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#5f8b7a"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a46a" stroke-width="1.4"/>
+      <path d="M32 13c-3 4-3 7 0 10s3 6 0 9-3 6 0 9 3 6 0 10" fill="none" stroke="#fbf9f5" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#fbf9f5"><ellipse cx="32" cy="18" rx="5" ry="2.2"/><ellipse cx="32" cy="27.5" rx="5.6" ry="2.2"/><ellipse cx="32" cy="36.5" rx="5.6" ry="2.2"/><ellipse cx="32" cy="45.5" rx="5" ry="2.2"/></g>
+      <text x="13" y="37" font-family="Georgia,serif" font-size="11" fill="#fbf9f5" font-style="italic">N</text><text x="45" y="37" font-family="Georgia,serif" font-size="11" fill="#fbf9f5" font-style="italic">C</text>
+    </svg>
+    <span><strong>Nathalie Coggio</strong><small>Ostéopathe · Saint-Genis-Laval</small></span>
+  </a>
+  <button class="btn sm" onclick="toRdv()">Prendre RDV</button>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">🌿 Ostéopathie · Saint-Genis-Laval (69230)</span>
+    <h1>Retrouvez <em>mobilité</em> et bien-être, en douceur.</h1>
+    <p class="lead">Nathalie Coggio vous accueille rue de la Victoire à Saint-Genis-Laval, aux portes de Lyon. Réservez votre séance en ligne en 30 secondes, à toute heure — même le soir et le week-end.</p>
+    <div class="cta"><button class="btn" onclick="toRdv()">📅 Réserver ma séance</button><a class="btn o" href="https://wa.me/33660423539">💬 WhatsApp</a></div>
+    <div class="badges"><span>RDV 24h/24</span><span>Confirmation immédiate</span><span>Rappel la veille</span></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Illustration ostéopathie">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0ec"/><stop offset="1" stop-color="#cfe0d7"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#g)"/>
+      <circle cx="320" cy="70" r="90" fill="#f6f1ea" opacity=".7"/>
+      <path d="M0 240 Q100 200 200 235 T400 225 V300 H0Z" fill="#b9d1c4"/>
+      <path d="M0 262 Q120 235 230 262 T400 255 V300 H0Z" fill="#9dbdac"/>
+      <g transform="translate(200 150)">
+        <path d="M0-95c-14 18-14 32 0 46s14 30 0 44-14 30 0 44 14 30 0 46" fill="none" stroke="#3f6b5b" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <g fill="#fbf9f5" stroke="#3f6b5b" stroke-width="2"><ellipse cx="0" cy="-80" rx="20" ry="8"/><ellipse cx="0" cy="-50" rx="23" ry="8.5"/><ellipse cx="0" cy="-20" rx="25" ry="9"/><ellipse cx="0" cy="10" rx="25" ry="9"/><ellipse cx="0" cy="40" rx="23" ry="8.5"/><ellipse cx="0" cy="70" rx="20" ry="8"/></g>
+      </g>
+      <g fill="#5f8b7a" opacity=".55"><path d="M70 120c20-30 50-30 60-10-25 2-40 10-60 10z"/><path d="M300 190c18-24 44-22 52-6-22 1-34 6-52 6z"/></g>
+      <g fill="#c9a46a"><circle cx="90" cy="70" r="4"/><circle cx="330" cy="140" r="3"/><circle cx="110" cy="200" r="3"/></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="soins"><div class="wrap">
+  <h2>Pour qui ?</h2>
+  <p class="sub">Une approche manuelle et globale, à chaque étape de la vie.</p>
+  <div class="grid3">
+    <div class="c3"><div class="e">🧍</div><h3>Adultes & actifs</h3><p>Douleurs de dos, nuque, tensions liées au travail ou au stress.</p></div>
+    <div class="c3"><div class="e">👶</div><h3>Bébés, enfants & femmes enceintes</h3><p>Accompagnement doux et adapté, avant et après la naissance.</p></div>
+    <div class="c3"><div class="e">🏃</div><h3>Sportifs</h3><p>Récupération, prévention et suivi après effort ou blessure.</p></div>
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous en ligne</h2>
+  <p class="sub">Testez le parcours patient complet — et voyez à droite ce que Nathalie reçoit instantanément.</p>
+  <div class="bk">
+    <div class="card">
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div class="st on" id="s1"><h3>1. Choisissez votre consultation</h3>
+        <div class="svc" id="svc"></div>
+        <p class="note">Tarifs et durées indicatifs pour la démo — ajustés selon vos vrais tarifs à la mise en ligne.</p>
+      </div>
+
+      <div class="st" id="s2"><h3>2. Date & créneau</h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <p class="eve">🌙 Les patients peuvent réserver même à 23h, cabinet fermé.</p>
+        <div class="row"><button class="btn o sm" onclick="go(1)">← Retour</button><button class="btn sm" id="n2" onclick="go(3)" disabled>Continuer →</button></div>
+      </div>
+
+      <div class="st" id="s3"><h3>3. Vos coordonnées</h3>
+        <div class="recap" id="recap"></div>
+        <form id="f" onsubmit="send(event)">
+          <label for="nm">Nom & prénom *</label><input id="nm" required placeholder="Ex : Julie Martin" autocomplete="name">
+          <label for="tl">Téléphone mobile *</label><input id="tl" required type="tel" placeholder="06 12 34 56 78" autocomplete="tel" pattern="[0-9 +.]{9,}">
+          <label for="pt">Patient</label><select id="pt"><option>Adulte</option><option>Enfant</option><option>Nourrisson</option><option>Femme enceinte</option></select>
+          <label for="mo">Motif (facultatif)</label><textarea id="mo" rows="2" placeholder="Ex : douleur lombaire depuis 1 semaine"></textarea>
+          <div class="row"><button type="button" class="btn o sm" onclick="go(2)">← Retour</button><button class="btn sm" type="submit">✅ Confirmer le RDV</button></div>
+        </form>
+      </div>
+
+      <div class="st" id="s4"><div class="ok"><div class="ic">✓</div><h3>Rendez-vous enregistré !</h3>
+        <p id="okt" style="color:var(--mute);margin:6px 0 14px"></p>
+        <p style="font-size:13.5px;color:var(--mute)">📲 Confirmation envoyée par SMS/WhatsApp · rappel automatique la veille.</p>
+        <button class="btn o sm" style="margin-top:16px" onclick="reset()">Tester un autre RDV</button></div>
+      </div>
+    </div>
+
+    <aside class="mgr" id="mgr">
+      <h4>👩‍⚕️ Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+      <p class="s">Sur votre WhatsApp, sans rien faire — même pendant une séance.</p>
+      <div class="phone">
+        <div class="wa-h"><span class="av">📅</span><div><b>Assistant RDV — Cabinet N. Coggio</b><br><small style="color:#8aa">en ligne</small></div></div>
+        <div id="feed"><div class="wait">⏳ En attente d’une réservation…<br>Remplissez le formulaire à gauche pour voir la notification arriver ici.</div></div>
+      </div>
+      <div id="pills"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Nathalie Coggio Ostéopathe</h2>
+  <p class="sub">Votre site actuel (osteo69230.sitew.fr) renvoie une erreur 404 : chaque visiteur repart sans pouvoir réserver.</p>
+  <div class="grid3">
+    <div class="c3"><div class="n">⏱ ~3 h</div><h3>gagnées chaque semaine</h3><p>Plus besoin de décrocher en pleine séance ni de rappeler les messages : l’agenda se remplit seul.</p></div>
+    <div class="c3"><div class="n">🌙 Soir & week-end</div><h3>patients captés hors horaires</h3><p>Beaucoup de prises de RDV se font après 20h. Elles arrivent chez vous, pas chez un confrère.</p></div>
+    <div class="c3"><div class="n">0 €</div><h3>d’abonnement ni commission</h3><p>Pas de plateforme payante au mois : un site à vous, avec rappels anti-lapin intégrés.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact & accès</h2>
+  <p class="sub">Cabinet d’ostéopathie à Saint-Genis-Laval, au sud-ouest de Lyon.</p>
+  <div class="grid3">
+    <div class="c3"><div class="n">📍</div><h3>Adresse</h3><p>Rue de la Victoire<br>69230 Saint-Genis-Laval</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Victoire+69230+Saint-Genis-Laval" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+    <div class="c3"><div class="n">📞</div><h3>Téléphone</h3><p><a href="tel:+33660423539">06 60 42 35 39</a></p><p style="margin-top:8px"><a href="https://wa.me/33660423539?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">Écrire sur WhatsApp →</a></p></div>
+    <div class="c3"><div class="n">📅</div><h3>Rendez-vous</h3><p>En ligne 24h/24, 7j/7.</p><p style="margin-top:8px"><a href="#rdv" onclick="toRdv();return false">Réserver maintenant →</a></p></div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Nathalie Coggio Ostéopathe · Rue de la Victoire, 69230 Saint-Genis-Laval<br>Maquette de démonstration personnalisée · <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a></footer>
+
+<button id="chatBtn" onclick="tChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant">
+  <div class="hd"><b>💬 Assistant 24/7 · Cabinet N. Coggio</b><button onclick="tChat()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="cb"><div class="m">Bonjour 👋 Je réponds à vos questions à toute heure. Que souhaitez-vous savoir ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">Tarifs & durées</button><button onclick="ask(1)">Adresse & horaires</button><button onclick="ask(2)">Prendre RDV</button><button onclick="ask(3)">Contacter Nathalie</button>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:"Consultation adulte",d:45,p:60,i:"🧍"},
+ {n:"Nourrisson / enfant",d:30,p:50,i:"👶"},
+ {n:"Femme enceinte",d:45,p:60,i:"🤰"},
+ {n:"Sportif · suivi",d:45,p:60,i:"🏃"}
+];
+const H=["09:00","09:45","10:30","11:15","14:00","14:45","15:30","16:15","17:00","17:45","18:30"];
+let B={s:null,d:null,h:null};
+const $=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+$("yr").textContent=new Date().getFullYear();
+function toRdv(){$("rdv").scrollIntoView({behavior:"smooth"})}
+function go(n){document.querySelectorAll(".st").forEach((e,i)=>e.classList.toggle("on",i==n-1));document.querySelectorAll(".steps i").forEach((e,i)=>e.classList.toggle("on",i<n));if(n==3)recap();if(innerWidth<900)$("rdv").scrollIntoView({behavior:"smooth"})}
+$("svc").innerHTML=S.map((s,i)=>`<button type="button" onclick="pick(${i},this)"><span><b>${s.i} ${s.n}</b><small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join("");
+function pick(i,el){B.s=S[i];document.querySelectorAll(".svc button").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");setTimeout(()=>go(2),220)}
+// jours
+const today=new Date();today.setHours(0,0,0,0);
+let dh="";for(let k=0;k<14;k++){const d=new Date(today);d.setDate(today.getDate()+k);const off=d.getDay()==0;
+ dh+=`<button type="button" ${off?"disabled":""} data-t="${d.getTime()}" onclick="day(this)"><small>${d.toLocaleDateString("fr-FR",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("fr-FR",{month:"short"})}</small></button>`}
+$("days").innerHTML=dh;
+function seed(t){let x=Math.sin(t/8.64e7)*1e4;return x-Math.floor(x)}
+function day(el){B.d=new Date(+el.dataset.t);B.h=null;$("n2").disabled=true;
+ document.querySelectorAll(".days button").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");
+ const sat=B.d.getDay()==6,now=new Date(),isT=B.d.getTime()==today.getTime();
+ $("slots").innerHTML=H.filter((h,i)=>!sat||i<4).map((h,i)=>{const[hh,mm]=h.split(":");const past=isT&&(+hh*60+ +mm)<=now.getHours()*60+now.getMinutes();
+  const busy=past||seed(B.d.getTime()+i*977)<.3;return `<button type="button" ${busy?"disabled":""} onclick="slot('${h}',this)">${h}</button>`}).join("")||"<p class='note'>Plus de créneau aujourd’hui.</p>"}
+function slot(h,el){B.h=h;document.querySelectorAll(".slots button").forEach(b=>b.classList.remove("sel"));el.classList.add("sel");$("n2").disabled=false}
+function recap(){$("recap").innerHTML=`<b>${B.s.i} ${B.s.n}</b> · ${B.s.d} min · ${B.s.p} €<br>📅 ${fmt(B.d)} à <b>${B.h}</b><br>📍 Rue de la Victoire, Saint-Genis-Laval`}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function send(e){e.preventDefault();
+ const nm=esc($("nm").value.trim()),tl=esc($("tl").value.trim()),pt=esc($("pt").value),mo=esc($("mo").value.trim()||"—");
+ const t=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ const j1=new Date(B.d);j1.setDate(j1.getDate()-1);
+ $("okt").innerHTML=`${B.s.n} — ${fmt(B.d)} à ${B.h}`;go(4);
+ $("feed").innerHTML=`<div class="bub">🔔 <b>Nouveau RDV réservé en ligne</b>
+👤 ${nm} (${pt})
+📞 ${tl}
+🩺 ${B.s.n} · ${B.s.d} min · ${B.s.p} €
+📅 ${fmt(B.d)} à ${B.h}
+📝 Motif : ${mo}<time>${t} ✓✓</time></div>
+<button class="cf" id="cf" onclick="conf('${nm.replace(/'/g,"")}')">✅ Confirmer en 1 clic</button>
+<div class="bub in" style="margin-top:10px">⏰ <b>Rappel auto programmé (J-1)</b>
+Envoi au patient le ${j1.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} à 18:00 :
+« Bonjour ${nm}, rappel de votre séance d’ostéopathie demain à ${B.h}, rue de la Victoire. Répondez 1 pour confirmer, 2 pour décaler. »<time>planifié</time></div>`;
+ $("pills").innerHTML=`<span class="pill">✓ Ajouté à l’agenda</span><span class="pill">✓ Rappel J-1 programmé</span><span class="pill">✓ Demande d’avis Google après séance</span>`;
+ const m=$("mgr");m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash");
+ if(innerWidth<900)setTimeout(()=>m.scrollIntoView({behavior:"smooth",block:"start"}),900)}
+function conf(nm){const b=$("cf");if(b.classList.contains("done"))return;b.classList.add("done");b.textContent="✔ RDV confirmé — SMS envoyé au patient";
+ $("feed").insertAdjacentHTML("beforeend",`<div class="bub">📤 Message envoyé à ${nm} : « Votre RDV est confirmé. À bientôt au cabinet ! — Nathalie Coggio »<time>à l’instant ✓✓</time></div>`)}
+function reset(){B={s:null,d:null,h:null};$("f").reset();$("slots").innerHTML="";$("n2").disabled=true;document.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel"));go(1)}
+// Chat
+function tChat(){$("chat").classList.toggle("on")}
+const Q=["Tarifs & durées","Adresse & horaires","Prendre RDV","Contacter Nathalie"];
+const A=[
+ ()=>S.map(s=>`${s.i} ${s.n} : ${s.d} min · ${s.p} €`).join("<br>")+"<br><small>(tarifs indicatifs de démonstration)</small>",
+ ()=>`📍 Rue de la Victoire, 69230 Saint-Genis-Laval.<br>🕘 Consultations sur rendez-vous du lundi au samedi — les créneaux libres s’affichent en temps réel dans le module de réservation.`,
+ ()=>`Bien sûr ! <a href="#rdv" onclick="tChat();toRdv();return false">👉 Ouvrir la prise de RDV</a> — 30 secondes, confirmation immédiate.`,
+ ()=>`📞 <a href="tel:+33660423539">06 60 42 35 39</a><br>💬 <a href="https://wa.me/33660423539?text=Bonjour%2C%20j%27ai%20une%20question." target="_blank" rel="noopener">Écrire sur WhatsApp</a>`
+];
+function ask(i){const cb=$("cb");cb.insertAdjacentHTML("beforeend",`<div class="m u">${Q[i]}</div>`);
+ setTimeout(()=>{cb.insertAdjacentHTML("beforeend",`<div class="m">${A[i]()}</div>`);cb.scrollTop=cb.scrollHeight},350);cb.scrollTop=cb.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/nathalie-coggio-osteop-e48f';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
