@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasserie Les Alpes — Réservez votre table en direct | Nice</title>
+<meta name="description" content="Brasserie Les Alpes, 3 Place Félix Faure. Réservation de table directe 24h/24, sans intermédiaire.">
+<style>
+:root{--bg:#faf6ef;--ink:#1f2a2e;--muted:#5d6a6e;--pine:#1e4d3f;--pine2:#2c6b58;--gold:#c8963e;--card:#fff;--line:#e7dfd2;--ok:#1f9d55;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-pine{background:var(--pine);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+#promo{background:var(--ink);color:#f3ead9;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo a.go{background:var(--gold);color:#fff;padding:3px 10px;border-radius:99px;text-decoration:none;margin:0 6px;white-space:nowrap;font-weight:700}
+#promo a.rep{color:#d8cdb8;white-space:nowrap}
+#promo button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+header{position:sticky;top:0;z-index:30;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:19px;color:var(--pine);display:block;line-height:1}
+.brand small{font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+.nav nav a{margin-left:18px;text-decoration:none;font-size:14px;color:var(--muted)}
+.nav nav a.btn{color:#fff;margin-left:18px;padding:9px 16px}
+@media(max-width:720px){.nav nav a:not(.btn){display:none}}
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:center;background:#1e4d3f url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=70") center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,30,.55),rgba(15,35,30,.85))}
+.hero .wrap{position:relative;padding-top:50px;padding-bottom:50px}
+.tag{display:inline-block;background:rgba(200,150,62,.25);border:1px solid var(--gold);color:#f6dfb4;padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,60px);margin:14px 0 10px}
+.hero p.lead{font-size:clamp(16px,2.4vw,19px);max-width:620px;opacity:.93}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-size:13px}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:34px}
+.sec-t h2{font-size:clamp(26px,4.4vw,38px);color:var(--pine)}
+.sec-t p{color:var(--muted);margin-top:6px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mcard img{width:100%;height:170px;object-fit:cover;display:block;background:#d9cbb2}
+.mcard .in{padding:18px}
+.mcard h3{color:var(--pine);margin-bottom:8px}
+.mcard li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.mcard li em{color:var(--muted);font-style:normal;font-size:13px}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
+#reserver{background:linear-gradient(180deg,#f3ecdf,var(--bg))}
+.resa{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:880px){.resa{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(30,77,63,.07)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pine2);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.slot{flex:1;min-width:70px;padding:11px 8px;border:1px solid var(--line);background:#fffdf9;border-radius:12px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.seg button.on,.slot.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot.full{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cv{display:flex;align-items:center;gap:12px}
+.cv button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.cv b{font-size:22px;min-width:34px;text-align:center}
+.err{color:#b42318;font-size:13px;margin-top:10px;min-height:18px}
+.submit{width:100%;justify-content:center;margin-top:12px;font-size:16px;padding:15px}
+.mgr h3{font-size:18px;color:var(--pine)}
+.mgr .sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:22px;padding:14px;color:#e9edef}
+.phone .top{display:flex;align-items:center;gap:10px;border-bottom:1px solid #22303a;padding-bottom:10px;margin-bottom:12px;font-size:14px}
+.phone .av{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:800;color:#fff}
+.bubble{background:#005c4b;border-radius:12px 12px 12px 3px;padding:12px;font-size:14px;white-space:pre-line;animation:pop .35s}
+.bubble small{display:block;text-align:right;opacity:.6;font-size:11px;margin-top:6px}
+.empty{color:#8696a0;font-size:14px;text-align:center;padding:26px 8px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.confirmed{background:#e7f6ee;color:#0f6b3a;border:1px solid #b6e3c8;border-radius:12px;padding:12px;font-size:14px;margin-top:10px;font-weight:600}
+.mail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.st{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.st.w{background:#fff4dc;color:#9a6700}.st.c{background:#e7f6ee;color:#0f6b3a}
+td .btn{padding:7px 12px;font-size:13px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kpis div{background:#f3ecdf;border-radius:12px;padding:8px 14px;font-size:13px}
+.kpis b{font-size:18px;color:var(--pine);display:block}
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.roi .box h3{color:var(--pine);margin:8px 0 6px}
+.roi .ico{font-size:30px}
+.roi .big{font-size:28px;font-weight:800;color:var(--gold)}
+footer{background:var(--pine);color:#e8efe9;padding:50px 0 90px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+footer h3{color:#fff;margin-bottom:10px}
+footer a{color:#f6dfb4}
+footer iframe{width:100%;height:200px;border:0;border-radius:14px;background:#2c6b58}
+.copy{text-align:center;font-size:12px;opacity:.7;margin-top:30px}
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--pine);color:#fff;border:0;border-radius:99px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font-size:14px}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);overflow:hidden;display:none}
+#bot.open{display:block;animation:pop .25s}
+#bot .bh{background:var(--pine);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#bot .msgs{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.m-b{background:#f3ecdf;padding:9px 12px;border-radius:12px 12px 12px 3px;align-self:flex-start;max-width:88%}
+.m-u{background:var(--pine);color:#fff;padding:9px 12px;border-radius:12px 12px 3px 12px;align-self:flex-end;max-width:88%}
+#bot .qs{padding:10px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+#bot .qs button{border:1px solid var(--pine);background:#fff;color:var(--pine);border-radius:99px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Brasserie Les Alpes</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <a class="go" href="#reserver">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Site%20Brasserie%20Les%20Alpes">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Brasserie Les Alpes">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1e4d3f"/>
+        <circle cx="32" cy="32" r="26.5" fill="none" stroke="#c8963e" stroke-width="1.5"/>
+        <path d="M10 42 L23 24 L29 32 L36 20 L54 42 Z" fill="#f3ead9"/>
+        <path d="M33 25 L36 20 L39.5 25 L37 24 L35 26 Z" fill="#fff"/>
+        <path d="M20 28 L23 24 L26 28 Z" fill="#fff"/>
+        <rect x="12" y="42" width="40" height="2" fill="#c8963e"/>
+        <text x="32" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#c8963e" letter-spacing="1">B · A</text>
+      </svg>
+      <span><strong>Les Alpes</strong><small>Brasserie · Nice</small></span>
+    </a>
+    <nav>
+      <a href="#carte">La carte</a>
+      <a href="#gestion">Côté salle</a>
+      <a href="#contact">Contact</a>
+      <a href="#reserver" class="btn btn-gold">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Place Félix Faure · Nice</span>
+    <h1>Brasserie Les Alpes</h1>
+    <p class="lead">Cuisine de brasserie généreuse, en salle ou en terrasse. Réservez votre table en 30 secondes, directement auprès de nous — sans application, sans intermédiaire.</p>
+    <div class="cta">
+      <a href="#reserver" class="btn btn-gold">📅 Réserver une table</a>
+      <a href="#carte" class="btn btn-ghost">Voir la carte</a>
+      <a href="https://wa.me/33661771106?text=Bonjour%20Brasserie%20Les%20Alpes%2C%20je%20souhaite%20r%C3%A9server%20une%20table" class="btn btn-ghost" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="chips"><span>✅ 0 % commission</span><span>🕐 Réservation 24h/24</span><span>⚡ Confirmation rapide</span><span>☀️ Terrasse</span></div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-t"><h2>La carte</h2><p>Consultable sur mobile, partout — et via QR code sur vos tables.</p></div>
+    <div class="menu">
+      <div class="mcard">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=60" alt="Entrées fraîches" loading="lazy" onerror="this.style.display='none'">
+        <div class="in"><h3>Entrées</h3><ul>
+          <li><span>Salade niçoise<br><em>Thon, œuf, olives, anchois</em></span><span>— €</span></li>
+          <li><span>Soupe du jour</span><span>— €</span></li>
+          <li><span>Assiette de charcuterie</span><span>— €</span></li>
+        </ul></div>
+      </div>
+      <div class="mcard">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=60" alt="Plats de brasserie" loading="lazy" onerror="this.style.display='none'">
+        <div class="in"><h3>Plats</h3><ul>
+          <li><span>Entrecôte, frites maison</span><span>— €</span></li>
+          <li><span>Plat du jour<br><em>Selon le marché</em></span><span>— €</span></li>
+          <li><span>Burger de la brasserie</span><span>— €</span></li>
+        </ul></div>
+      </div>
+      <div class="mcard">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=60" alt="Desserts" loading="lazy" onerror="this.style.display='none'">
+        <div class="in"><h3>Desserts & boissons</h3><ul>
+          <li><span>Café gourmand</span><span>— €</span></li>
+          <li><span>Tarte du moment</span><span>— €</span></li>
+          <li><span>Vins & bières pression</span><span>— €</span></li>
+        </ul></div>
+      </div>
+    </div>
+    <p class="note">ℹ️ Carte d'exemple pour la démo — vos vrais plats et prix seront intégrés (modifiables par vous en quelques secondes).</p>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <div class="sec-t"><h2>Réserver une table</h2><p>Testez comme un client : remplissez, envoyez, et voyez ce que la brasserie reçoit.</p></div>
+    <div class="resa">
+      <form class="box" id="f" novalidate>
+        <div class="row">
+          <div><label for="d">Date</label><input type="date" id="d" required></div>
+          <div><label>Couverts</label>
+            <div class="cv"><button type="button" onclick="cv(-1)" aria-label="Moins">−</button><b id="cvn">2</b><button type="button" onclick="cv(1)" aria-label="Plus">+</button></div>
+          </div>
+        </div>
+        <label>Service</label>
+        <div class="seg" id="svc"><button type="button" class="on" data-v="midi">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+        <label>Créneau horaire</label>
+        <div class="slots" id="slots"></div>
+        <label>Préférence</label>
+        <div class="seg" id="zone"><button type="button" class="on" data-v="Salle">🍽️ Salle</button><button type="button" data-v="Terrasse">☀️ Terrasse</button><button type="button" data-v="Indifférent">Indifférent</button></div>
+        <div class="row">
+          <div><label for="n">Nom</label><input id="n" autocomplete="name" placeholder="Votre nom" required></div>
+          <div><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+        </div>
+        <label for="c">Remarque (allergie, anniversaire, chaise bébé…)</label>
+        <textarea id="c" rows="2" placeholder="Facultatif"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn btn-gold submit" type="submit">✅ Envoyer ma demande de réservation</button>
+        <p class="note" style="text-align:left">Aucune commission, aucune plateforme : votre demande arrive directement à la brasserie.</p>
+      </form>
+
+      <div class="box mgr" id="apercu">
+        <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="sub">Chaque réservation arrive sur votre WhatsApp pro + par email, même en plein service.</p>
+        <div class="phone">
+          <div class="top"><div class="av">BA</div><div><b>Réservations — Les Alpes</b><br><small style="color:#8696a0">en ligne</small></div></div>
+          <div id="notif"><div class="empty">Envoyez une réservation test 👆<br>La notification s'affichera ici en direct.</div></div>
+        </div>
+        <div id="mgrAct"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gestion" style="padding-top:20px">
+  <div class="wrap">
+    <div class="box">
+      <h3 style="color:var(--pine);font-size:22px">📟 Gestion réservations côté salle</h3>
+      <p style="color:var(--muted);font-size:14px;margin:4px 0 12px">Votre tableau de bord : toutes les demandes, confirmées en 1 clic (sauvegardé sur cet appareil).</p>
+      <div class="kpis"><div><b id="k1">0</b>réservations</div><div><b id="k2">0</b>couverts</div><div><b id="k3">0</b>à confirmer</div><div><b>0 €</b>commission</div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Date</th><th>Service</th><th>Heure</th><th>Couv.</th><th>Zone</th><th>Client</th><th>Statut</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-pine" onclick="demo()" style="padding:8px 14px;font-size:13px">+ Ajouter des exemples</button>
+        <button class="btn" onclick="if(confirm('Vider le tableau ?')){R=[];save();draw()}" style="padding:8px 14px;font-size:13px;background:#eee">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Brasserie Les Alpes</h2></div>
+    <div class="roi">
+      <div class="box"><div class="ico">⏱️</div><h3>Temps gagné</h3><div class="big">~5 h / semaine</div><p>Moins d'appels pendant le coup de feu : les clients réservent seuls, vous confirmez d'un clic.</p></div>
+      <div class="box"><div class="ico">🌙</div><h3>Clients captés le soir & le week-end</h3><div class="big">24h/24</div><p>Ceux qui cherchent « brasserie Nice » sur Google à 23 h réservent chez vous, pas ailleurs.</p></div>
+      <div class="box"><div class="ico">💶</div><h3>Zéro commission</h3><div class="big">0 € / couvert</div><p>Pas de plateforme qui prélève sur chaque client : la relation et la marge restent à vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <h3>Brasserie Les Alpes</h3>
+        <p>📍 3 Place Félix Faure<br>06450 Nice</p>
+        <p style="margin-top:10px">📞 <a href="tel:+33661771106">+33 6 61 77 11 06</a></p>
+        <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-wa" href="https://wa.me/33661771106?text=Bonjour%20Brasserie%20Les%20Alpes" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-gold" href="tel:+33661771106">📞 Appeler</a>
+        </p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <p>Service du midi & du soir<br><small style="opacity:.75">(horaires exacts à intégrer)</small></p>
+        <p style="margin-top:10px">Réservation en ligne : <b>24h/24, 7j/7</b></p>
+      </div>
+      <div>
+        <h3>Nous trouver</h3>
+        <iframe loading="lazy" title="Plan d'accès" src="https://maps.google.com/maps?q=3%20Place%20F%C3%A9lix%20Faure%2C%2006450%20Nice&z=16&output=embed"></iframe>
+        <p style="margin-top:8px"><a href="https://www.openstreetmap.org/node/6579204792" target="_blank" rel="noopener">Ouvrir l'itinéraire →</a></p>
+      </div>
+    </div>
+    <p class="copy">© 2026 Brasserie Les Alpes · Démo personnalisée · <a href="mailto:yliesmess@gmail.com">Me répondre</a></p>
+  </div>
+</footer>
+
+<button id="bot-btn" onclick="tb()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant Les Alpes</span><button onclick="tb()" aria-label="Fermer">×</button></div>
+  <div class="msgs" id="msgs"><div class="m-b">Bonjour 👋 Je réponds à vos questions, même quand la brasserie est fermée. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">📍 Horaires & adresse</button>
+    <button onclick="ask(1)">🍽️ Carte & allergies</button>
+    <button onclick="ask(2)">📅 Réserver une table</button>
+    <button onclick="ask(3)">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SL={midi:["12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45"],soir:["19:00","19:15","19:30","19:45","20:00","20:30","21:00","21:30"]};
+let st={svc:"midi",zone:"Salle",slot:"",cv:2};
+let R;try{R=JSON.parse(localStorage.getItem("ba_resa")||"[]")}catch(e){R=[]}
+const save=()=>{try{localStorage.setItem("ba_resa",JSON.stringify(R))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+const iso=today.toISOString().slice(0,10);$("#d").min=iso;$("#d").value=iso;
+function fr(d){return new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}
+function seg(id,key,cb){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll(id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");st[key]=b.dataset.v;cb&&cb()})}
+function slots(){
+  st.slot="";const box=$("#slots");box.innerHTML="";
+  const d=$("#d").value||iso,seed=(d.split("-").join("")*1+(st.svc=="soir"?7:3));
+  SL[st.svc].forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=h;
+    if(((seed+i*5)%9)==0){b.classList.add("full");b.disabled=true;b.title="Complet"}
+    else b.onclick=()=>{box.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");st.slot=h};
+    box.appendChild(b)});
+}
+seg("#svc","svc",slots);seg("#zone","zone");$("#d").onchange=slots;slots();
+function cv(n){st.cv=Math.min(20,Math.max(1,st.cv+n));$("#cvn").textContent=st.cv}
+
+$("#f").onsubmit=e=>{
+  e.preventDefault();const err=$("#err");err.textContent="";
+  const n=$("#n").value.trim(),t=$("#t").value.trim(),d=$("#d").value,c=$("#c").value.trim();
+  if(!d)return err.textContent="Choisissez une date.";
+  if(!st.slot)return err.textContent="Choisissez un créneau horaire.";
+  if(n.length<2)return err.textContent="Indiquez votre nom.";
+  if(t.replace(/\D/g,"").length<9)return err.textContent="Indiquez un téléphone valide.";
+  const r={id:Date.now(),d,svc:st.svc,h:st.slot,cv:st.cv,z:st.zone,n,t,c,ok:false};
+  R.unshift(r);save();draw();notify(r);
+  $("#f").reset();$("#d").value=d;st.cv=2;$("#cvn").textContent=2;slots();
+  if(innerWidth<880)$("#apercu").scrollIntoView({behavior:"smooth",block:"start"});
+};
+let lastId=0;
+function notify(r){
+  lastId=r.id;
+  const now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  $("#notif").innerHTML=`<div class="bubble">🔔 <b>Nouvelle réservation</b>
+📅 ${esc(fr(r.d))} · ${r.svc=="midi"?"Midi":"Soir"} · <b>${r.h}</b>
+👥 ${r.cv} couvert${r.cv>1?"s":""} · ${esc(r.z)}
+👤 ${esc(r.n)} · 📞 ${esc(r.t)}${r.c?"\n📝 "+esc(r.c):""}<small>${now} ✓✓</small></div>`;
+  $("#mgrAct").innerHTML=`<div class="mail">✉️ Copie email : « Réservation ${esc(r.n)} – ${r.cv} pers. – ${r.h} »</div>
+  <button class="btn btn-ok submit" onclick="conf(${r.id})">✅ Confirmer en 1 clic</button>`;
+}
+function conf(id){
+  const r=R.find(x=>x.id==id);if(!r)return;r.ok=true;save();draw();
+  if(id==lastId)
+    $("#mgrAct").innerHTML=`<div class="confirmed">✅ Réservation confirmée — ${esc(r.n)} reçoit automatiquement un SMS/WhatsApp :<br><i>« Votre table pour ${r.cv} est confirmée le ${esc(fr(r.d))} à ${r.h}. À bientôt à la Brasserie Les Alpes ! »</i></div>`;
+}
+function draw(){
+  $("#tb").innerHTML=R.length?R.map(r=>`<tr><td>${esc(fr(r.d))}</td><td>${r.svc=="midi"?"☀️ Midi":"🌙 Soir"}</td><td><b>${esc(r.h)}</b></td><td>${+r.cv}</td><td>${esc(r.z)}</td><td>${esc(r.n)}<br><small style="color:var(--muted)">${esc(r.t)}</small>${r.c?`<br><small>📝 ${esc(r.c)}</small>`:""}</td><td><span class="st ${r.ok?"c":"w"}">${r.ok?"Confirmée":"En attente"}</span></td><td>${r.ok?"":`<button class="btn btn-ok" onclick="conf(${+r.id})">✅ Confirmer en 1 clic</button>`}</td></tr>`).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Aucune réservation pour l'instant — testez le formulaire ci-dessus.</td></tr>`;
+  $("#k1").textContent=R.length;$("#k2").textContent=R.reduce((a,r)=>a+(+r.cv||0),0);$("#k3").textContent=R.filter(r=>!r.ok).length;
+}
+function demo(){
+  const d=$("#d").value||iso,b=Date.now();
+  R.unshift({id:b+1,d,svc:"soir",h:"20:00",cv:4,z:"Terrasse",n:"Client exemple A",t:"06 00 00 00 01",c:"Anniversaire",ok:false},{id:b+2,d,svc:"midi",h:"12:30",cv:2,z:"Salle",n:"Client exemple B",t:"06 00 00 00 02",c:"",ok:true});
+  save();draw();
+}
+draw();
+
+const A=[
+ ["Horaires & adresse ?","📍 3 Place Félix Faure, 06450 Nice.<br>Service midi et soir. La réservation en ligne est ouverte 24h/24 ici même."],
+ ["La carte & les allergies ?","🍽️ La carte est consultable <a href='#carte' onclick='tb()'>juste ici</a>. Pour une allergie, indiquez-la dans le champ « Remarque » de la réservation : la cuisine est prévenue."],
+ ["Je veux réserver une table","📅 Parfait ! Choisissez date, service, créneau et nombre de couverts : <a href='#reserver' onclick='tb()'><b>Réserver maintenant →</b></a>"],
+ ["Parler au gérant","👤 Bien sûr : <a href='https://wa.me/33661771106?text=Bonjour%2C%20je%20souhaite%20parler%20au%20g%C3%A9rant' target='_blank' rel='noopener'><b>WhatsApp</b></a> ou <a href='tel:+33661771106'><b>appeler le +33 6 61 77 11 06</b></a>."]
+];
+function tb(){$("#bot").classList.toggle("open")}
+function ask(i){const m=$("#msgs");m.insertAdjacentHTML("beforeend",`<div class="m-u">${A[i][0]}</div>`);m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m-b">${A[i][1]}</div>`);m.scrollTop=m.scrollHeight},400)}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/brasserie-les-alpes-ee1b';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
