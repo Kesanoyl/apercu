@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Institut de beauté Séverine — Nîmes · Réservez en ligne 24h/24</title>
+<meta name="description" content="Institut de beauté Séverine, 76 Avenue Jean Jaurès, Nîmes. Prenez rendez-vous en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#c98b8b;--rose-d:#a86767;--nude:#f7ede8;--cream:#fffaf7;--ink:#2e2326;--mut:#7a6a6d;--gold:#b8956a;--line:#ecdcd5;--ok:#25a35a;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-p{background:var(--rose-d);color:#fff}.btn-p:hover{background:#8f5454}
+.btn-o{background:#fff;color:var(--rose-d);border:1.5px solid var(--rose)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* bandeau */
+#topbar{background:var(--ink);color:#f5e9e4;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#f2c9c0}
+#topbar .row{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center}
+#topbar a.go{background:var(--rose);color:#fff;padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:600}
+#topbar a.rep{color:#f2c9c0;opacity:.85}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:30px;height:30px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,247,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .t1{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:700;letter-spacing:.5px;line-height:1}
+.logo .t2{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+header .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:48px 0 40px;overflow:hidden;background:linear-gradient(135deg,#f7e4de 0%,#fffaf7 60%)}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero h1{font-size:40px;font-weight:600}
+.hero h1 em{color:var(--rose-d);font-style:italic}
+.hero p{color:var(--mut);margin:14px 0 22px;max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#e9c3b9,#c98b8b);box-shadow:0 20px 50px -20px rgba(120,60,60,.45);position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.hero-img .badge b{color:var(--ok)}
+section{padding:54px 0}
+.sec-t{text-align:center;margin-bottom:26px}
+.sec-t h2{font-size:34px}
+.sec-t p{color:var(--mut);margin-top:6px}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+/* booking */
+#rdv{background:#fff}
+.booking{display:grid;gap:22px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--rose-d)}
+.step h3{font-size:24px;margin-bottom:4px}
+.step .hint{color:var(--mut);font-size:14px;margin-bottom:14px}
+.step{display:none}.step.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cat{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:14px 0 8px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.svc small{color:var(--mut);display:block;font-size:13px}
+.svc .pr{font-weight:700;color:var(--rose-d);white-space:nowrap}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--rose-d);background:#fbefec;box-shadow:0 0 0 2px rgba(168,103,103,.15)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.day b{display:block;font-size:20px}
+.day small{font-size:11px;color:var(--mut);text-transform:uppercase}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;font:600 14px Inter;color:inherit}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.recap{background:#fff;border:1px dashed var(--rose);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e6f6ec;color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+/* gérant */
+.mgr{background:linear-gradient(160deg,#2e2326,#4a3236);color:#fff;border-radius:20px;padding:20px}
+.mgr h3{font-size:24px;color:#f6d6cf}
+.mgr .sub{font-size:13px;opacity:.75;margin-bottom:14px}
+.ph{background:#0b141a;border-radius:18px;padding:12px;max-width:380px;margin:0 auto}
+.ph .hd{display:flex;align-items:center;gap:8px;color:#e9edef;font-size:13px;padding-bottom:10px;border-bottom:1px solid #222d34}
+.ph .av{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-size:15px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-top:10px;line-height:1.5;white-space:pre-line}
+.bub.r{background:#202c33}
+.bub .tm{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:4px}
+.mgr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.mgr .empty{opacity:.6;font-size:14px;text-align:center;padding:26px 8px;border:1px dashed rgba(255,255,255,.25);border-radius:14px}
+.pill{display:inline-block;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 10px;font-size:12px;margin:3px 2px}
+.confirmed{background:var(--ok)!important}
+/* roi */
+.grid3{display:grid;gap:14px}
+.roi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.roi .n{font-family:"Cormorant Garamond",serif;font-size:38px;color:var(--rose-d);font-weight:700}
+.roi h3{font-size:21px;margin:2px 0 6px}
+.roi p{color:var(--mut);font-size:14px}
+/* contact */
+#contact{background:var(--nude)}
+.ct{display:grid;gap:14px}
+.ct .card{background:#fff}
+.ct a.line{display:flex;gap:12px;align-items:center;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.ct a.line:last-child{border:0}
+.map{border:0;width:100%;height:240px;border-radius:16px}
+footer{background:var(--ink);color:#cbb9b5;font-size:13px;text-align:center;padding:24px 18px 90px}
+/* widget */
+#bot-btn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--rose-d);color:#fff;border:0;border-radius:99px;padding:13px 18px;font:600 14px Inter;box-shadow:0 10px 26px rgba(120,60,60,.4);cursor:pointer}
+#bot{position:fixed;right:14px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.22);overflow:hidden;display:none}
+#bot.on{display:block;animation:f .25s}
+#bot .bh{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#bot .bb{padding:12px;max-height:340px;overflow-y:auto;font-size:14px}
+#bot .m{background:var(--nude);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+#bot .m.u{background:var(--rose-d);color:#fff;margin-left:30px}
+#bot .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#bot .qs button{background:#fff;border:1px solid var(--rose);color:var(--rose-d);border-radius:99px;padding:6px 10px;font:500 13px Inter;cursor:pointer}
+@media(min-width:820px){
+ .hero .wrap{grid-template-columns:1.1fr 1fr}.hero h1{font-size:56px}
+ .booking{grid-template-columns:1.15fr 1fr;align-items:start}.mgr{position:sticky;top:84px}
+ .grid3{grid-template-columns:repeat(3,1fr)}.ct{grid-template-columns:1fr 1.2fr}
+ .slots{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+ <div class="row">
+  <span>✨ Aperçu personnalisé conçu pour <b>Institut de beauté Séverine</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant</span>
+  <a class="go" href="#rdv">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Institut%20de%20beauté%20Séverine">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="Institut de beauté Séverine">
+   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a49b"/><stop offset="1" stop-color="#a86767"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="none" stroke="url(#lg)" stroke-width="2"/>
+    <circle cx="32" cy="32" r="25" fill="#fbefec"/>
+    <path d="M32 12c4 6 4 11 0 16-4-5-4-10 0-16z" fill="#b8956a" opacity=".85"/>
+    <text x="32" y="47" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="700" fill="url(#lg)" font-style="italic">S</text>
+   </svg>
+   <span><span class="t1">Séverine</span><br><span class="t2">Institut de beauté</span></span>
+  </a>
+  <a class="btn btn-p" href="#rdv">Réserver</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kick">Institut de beauté · Nîmes</span>
+   <h1>Votre moment beauté, <em>réservé en 30 secondes</em>.</h1>
+   <p>Soins du visage, épilations, beauté des mains et des pieds… Choisissez votre prestation et votre créneau, même le soir ou le dimanche. Confirmation immédiate et rappel la veille.</p>
+   <div class="ctas">
+    <a class="btn btn-p" href="#rdv">📅 Prendre rendez-vous</a>
+    <a class="btn btn-wa" href="https://wa.me/33620688857?text=Bonjour%20S%C3%A9verine%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+   </div>
+   <div class="chips"><span class="chip">📍 76 Av. Jean Jaurès, Nîmes</span><span class="chip">🕐 Réservation 24h/24</span><span class="chip">🔔 Rappel J-1 automatique</span></div>
+  </div>
+  <div class="hero-img">
+   <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=75" alt="Soin du visage en institut" loading="eager" onerror="this.remove()">
+   <div class="badge">🟢 <b>Prochain créneau dispo</b><br><span id="nextSlot">demain 10:00</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="rdv">
+ <div class="wrap">
+  <div class="sec-t"><span class="kick">Réservation en ligne</span><h2>Prenez rendez-vous en 4 étapes</h2><p>Testez comme une cliente : la notification apparaît à droite (ou en dessous sur mobile), côté gérant.</p></div>
+  <div class="booking">
+   <div class="card">
+    <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+    <div class="step on" data-s="1">
+     <h3>1. Choisissez votre prestation</h3>
+     <p class="hint">Tarifs et durées indicatifs pour la démo — ajustés ensuite à votre vraie carte.</p>
+     <div id="svcList"></div>
+     <div class="nav"><span></span><button class="btn btn-p" id="n1" disabled onclick="go(2)">Choisir la date →</button></div>
+    </div>
+
+    <div class="step" data-s="2">
+     <h3>2. Quel jour ?</h3>
+     <p class="hint">Dimanche fermé. Faites glisser pour voir les jours suivants.</p>
+     <div class="days" id="days"></div>
+     <div class="cat">Créneaux disponibles</div>
+     <div class="slots" id="slots"><p class="hint" style="grid-column:1/-1">Sélectionnez d’abord un jour.</p></div>
+     <div class="nav"><button class="btn btn-o" onclick="go(1)">← Retour</button><button class="btn btn-p" id="n2" disabled onclick="go(3)">Mes coordonnées →</button></div>
+    </div>
+
+    <div class="step" data-s="3">
+     <h3>3. Vos coordonnées</h3>
+     <p class="hint">Pour vous envoyer la confirmation et le rappel la veille.</p>
+     <form id="f" onsubmit="submitRdv(event)">
+      <label for="nm">Prénom et nom *</label><input id="nm" required placeholder="Ex : Camille Martin" autocomplete="name">
+      <label for="tl">Téléphone mobile *</label><input id="tl" required type="tel" pattern="[0-9 +.]{10,}" placeholder="06 12 34 56 78" autocomplete="tel">
+      <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Peau sensible, première visite…"></textarea>
+      <div class="recap" id="recap"></div>
+      <div class="nav"><button type="button" class="btn btn-o" onclick="go(2)">← Retour</button><button class="btn btn-p" type="submit">✅ Confirmer le RDV</button></div>
+     </form>
+    </div>
+
+    <div class="step" data-s="4">
+     <div class="done">
+      <div class="ic">✓</div>
+      <h3>Rendez-vous demandé !</h3>
+      <p class="hint" id="doneTxt"></p>
+      <p class="hint">📲 Vous recevrez un rappel automatique la veille. Un empêchement ? Un simple clic pour décaler.</p>
+      <div class="nav" style="justify-content:center"><button class="btn btn-o" onclick="resetRdv()">Faire une autre réservation</button></div>
+     </div>
+    </div>
+   </div>
+
+   <aside class="mgr" id="mgr">
+    <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p class="sub">Sur votre WhatsApp (+33 6 20 68 88 57), dès qu’une cliente réserve — même à 23h.</p>
+    <div id="mgrBody"><div class="empty">Faites une réservation test à gauche :<br>la fiche complète s’affichera ici en direct ⚡</div></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sec-t"><span class="kick">Le concret</span><h2>Ce que ça change concrètement pour Institut de beauté Séverine</h2></div>
+  <div class="grid3">
+   <div class="roi"><div class="n">≈ 5 h</div><h3>gagnées chaque semaine</h3><p>Fini de décrocher en plein soin ou de rappeler les messages vocaux : les clientes réservent seules, vous recevez la fiche prête.</p></div>
+   <div class="roi"><div class="n">24h/24</div><h3>clientes captées le soir & le week-end</h3><p>Beaucoup réservent après 20h, depuis leur canapé. Votre agenda se remplit même institut fermé, au lieu d’un appel manqué.</p></div>
+   <div class="roi"><div class="n">0 €</div><h3>d’abonnement ni de commission</h3><p>Pas de plateforme qui prélève sur chaque RDV. Votre site, vos clientes, et des rappels J-1 qui réduisent fortement les lapins.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="sec-t"><span class="kick">Contact</span><h2>Venir à l’institut</h2></div>
+  <div class="ct">
+   <div class="card">
+    <h3 style="font-size:24px;margin-bottom:6px">Institut de beauté Séverine</h3>
+    <a class="line" href="https://maps.google.com/?q=76+Avenue+Jean+Jaur%C3%A8s+30000+N%C3%AEmes" target="_blank" rel="noopener">📍 <span>76 Avenue Jean Jaurès<br>30000 Nîmes</span></a>
+    <a class="line" href="tel:+33620688857">📞 <span>06 20 68 88 57</span></a>
+    <a class="line" href="https://wa.me/33620688857?text=Bonjour%20S%C3%A9verine%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 <span>Écrire sur WhatsApp</span></a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-p" href="#rdv">📅 Réserver en ligne</a><a class="btn btn-o" href="tel:+33620688857">Appeler</a></div>
+   </div>
+   <iframe class="map" loading="lazy" title="Plan d'accès" src="https://maps.google.com/maps?q=76%20Avenue%20Jean%20Jaur%C3%A8s%2030000%20N%C3%AEmes&z=15&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer>© <span id="yr"></span> Institut de beauté Séverine · 76 Avenue Jean Jaurès, 30000 Nîmes · 06 20 68 88 57<br><span style="opacity:.6">Maquette de démonstration — tarifs, durées et horaires indicatifs à valider.</span></footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+ <div class="bh"><span>💬 Assistant Séverine · en ligne</span><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+ <div class="bb" id="bb"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que souhaitez-vous savoir ?</div></div>
+ <div class="qs">
+  <button onclick="ask('tarifs')">💅 Tarifs & durées</button>
+  <button onclick="ask('infos')">📍 Horaires & adresse</button>
+  <button onclick="ask('rdv')">📅 Prendre RDV</button>
+  <button onclick="ask('contact')">📞 Contacter Séverine</button>
+ </div>
+</div>
+
+<script>
+const SVCS=[
+ {c:"Soins du visage",n:"Soin visage éclat",d:60,p:55},
+ {c:"Soins du visage",n:"Nettoyage de peau en profondeur",d:75,p:65},
+ {c:"Épilations",n:"Épilation sourcils",d:15,p:12},
+ {c:"Épilations",n:"Demi-jambes",d:30,p:22},
+ {c:"Épilations",n:"Maillot + aisselles",d:30,p:28},
+ {c:"Mains & pieds",n:"Manucure + vernis semi-permanent",d:60,p:35},
+ {c:"Mains & pieds",n:"Beauté des pieds",d:45,p:32},
+ {c:"Regard",n:"Rehaussement de cils",d:60,p:50}
+];
+const st={svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+$('yr').textContent=new Date().getFullYear();
+
+let cat='',h='';
+SVCS.forEach((s,i)=>{if(s.c!==cat){cat=s.c;h+=`<div class="cat">${cat}</div>`}
+ h+=`<button type="button" class="svc" data-i="${i}"><span><b>${s.n}</b><small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`});
+$('svcList').innerHTML=h;
+$('svcList').addEventListener('click',e=>{const b=e.target.closest('.svc');if(!b)return;
+ document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ st.svc=SVCS[+b.dataset.i];$('n1').disabled=false;});
+
+function seed(str){let x=0;for(const c of str)x=(x*31+c.charCodeAt(0))%9973;return x}
+const today=new Date();today.setHours(0,0,0,0);
+let dh='';
+for(let i=0;i<14;i++){const d=new Date(today);d.setDate(d.getDate()+i);const closed=d.getDay()===0;
+ dh+=`<button type="button" class="day" data-t="${d.getTime()}" ${closed?'disabled title="Fermé"':''}><small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
+$('days').innerHTML=dh;
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;
+ document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ st.day=new Date(+b.dataset.t);st.slot=null;$('n2').disabled=true;renderSlots();});
+
+const HOURS=["09:00","09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00"];
+function renderSlots(){const now=new Date();let sh='';
+ HOURS.forEach(t=>{const[hh,mm]=t.split(':');const dt=new Date(st.day);dt.setHours(hh,mm);
+  const taken=seed(st.day.toDateString()+t)%4===0||dt<now;
+  sh+=`<button type="button" class="slot" ${taken?'disabled':''}>${t}</button>`});
+ $('slots').innerHTML=sh;}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;
+ document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ st.slot=b.textContent;$('n2').disabled=false;});
+
+// prochain créneau (badge hero)
+(function(){const t=new Date(today);t.setDate(t.getDate()+1);if(t.getDay()===0)t.setDate(t.getDate()+1);
+ const s=HOURS.find(x=>seed(t.toDateString()+x)%4!==0)||"10:00";
+ $('nextSlot').textContent=t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+' à '+s;})();
+
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+ document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<n));
+ if(n===3)$('recap').innerHTML=`<b>${st.svc.n}</b> · ${st.svc.d} min · ${st.svc.p} €<br>📅 ${fmt(st.day)} à ${st.slot}`;
+ if(window.innerWidth<820)document.querySelector('#rdv .card').scrollIntoView({behavior:'smooth',block:'start'});}
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function submitRdv(e){e.preventDefault();
+ const nm=esc($('nm').value.trim()),tl=esc($('tl').value.trim()),nt=esc($('nt').value.trim());
+ const dstr=fmt(st.day),now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ const end=(()=>{const[a,b]=st.slot.split(':').map(Number);const m=a*60+b+st.svc.d;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})();
+ const veille=new Date(st.day);veille.setDate(veille.getDate()-1);
+ $('doneTxt').innerHTML=`Merci ${nm.split(' ')[0]} ✨<br><b>${st.svc.n}</b> le <b>${dstr}</b> à <b>${st.slot}</b><br>76 Avenue Jean Jaurès, Nîmes`;
+ go(4);
+ const waTxt=encodeURIComponent(`Bonjour ${$('nm').value.trim()}, c'est Séverine 🌸 Votre RDV "${st.svc.n}" le ${dstr} à ${st.slot} est bien confirmé. À bientôt à l'institut, 76 av. Jean Jaurès !`);
+ const telDigits=$('tl').value.replace(/[^0-9]/g,'').replace(/^0/,'33');
+ $('mgrBody').innerHTML=`
+ <div class="ph">
+  <div class="hd"><div class="av">📅</div><div><b>Réservations Séverine</b><br><span style="opacity:.6">en ligne</span></div></div>
+  <div class="bub">🆕 <b>NOUVEAU RDV EN LIGNE</b>
+👤 ${nm}
+📞 ${tl}
+💅 ${st.svc.n} (${st.svc.d} min)
+📅 ${dstr}
+🕐 ${st.slot} → ${end}
+💶 ${st.svc.p} €${nt?'\n📝 '+nt:''}
+<span class="tm">${now} ✓✓</span></div>
+  <div class="bub r">⏰ <b>Rappel anti-lapin programmé</b>
+Envoi auto à ${nm.split(' ')[0]} le ${veille.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})} à 18:00 :
+« Rappel : votre RDV demain à ${st.slot} chez Séverine. Répondez 1 pour confirmer, 2 pour décaler. »
+<span class="tm">programmé</span></div>
+  <div class="bub r" style="display:none" id="okMsg">✅ <b>RDV confirmé</b> — agenda mis à jour, cliente notifiée.
+⭐ Demande d’avis Google prévue 2 h après la séance.
+<span class="tm">à l’instant</span></div>
+ </div>
+ <div class="acts">
+  <button class="btn btn-wa" id="cfm" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>
+  <a class="btn btn-o" href="tel:${esc($('tl').value.replace(/[^0-9+]/g,''))}">📞 Rappeler</a>
+ </div>
+ <p style="text-align:center;margin-top:10px">${['Fiche complète','Rappel J-1 auto','Avis Google après séance'].map(x=>`<span class="pill">✓ ${x}</span>`).join('')}</p>
+ <p style="text-align:center;font-size:12px;opacity:.7;margin-top:6px">Le vrai message partira de votre WhatsApp : <a style="color:#f6d6cf" target="_blank" rel="noopener" href="https://wa.me/${telDigits}?text=${waTxt}">voir le message cliente →</a></p>`;
+ if(window.innerWidth<820)setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),900);
+}
+function confirmRdv(){const b=$('cfm');b.textContent='✓ Confirmé — cliente prévenue';b.classList.add('confirmed');b.disabled=true;$('okMsg').style.display='block';}
+function resetRdv(){st.svc=st.day=st.slot=null;$('f').reset();document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+ $('n1').disabled=$('n2').disabled=true;$('slots').innerHTML='<p class="hint" style="grid-column:1/-1">Sélectionnez d’abord un jour.</p>';go(1);}
+
+function toggleBot(){$('bot').classList.toggle('on')}
+const ANS={
+ tarifs:["Tarifs & durées",()=>'Quelques exemples :<br>'+SVCS.slice(0,6).map(s=>`• ${s.n} — ${s.d} min · <b>${s.p} €</b>`).join('<br>')+'<br><small>(tarifs indicatifs de démo)</small>'],
+ infos:["Horaires & adresse",()=>'📍 76 Avenue Jean Jaurès, 30000 Nîmes.<br>🕐 Sur rendez-vous, du lundi au samedi (horaires exacts à confirmer). La réservation en ligne, elle, est ouverte 24h/24 !'],
+ rdv:["Prendre RDV",()=>{setTimeout(()=>{toggleBot();location.hash='';document.getElementById('rdv').scrollIntoView({behavior:'smooth'})},900);return'Je vous emmène au module de réservation 📅 : prestation → date → créneau, c’est fait en 30 secondes.'}],
+ contact:["Contacter Séverine",()=>'Bien sûr :<br>📞 <a href="tel:+33620688857">06 20 68 88 57</a><br>💬 <a href="https://wa.me/33620688857" target="_blank" rel="noopener">WhatsApp direct</a>']
+};
+function ask(k){const bb=$('bb');bb.insertAdjacentHTML('beforeend',`<div class="m u">${ANS[k][0]}</div>`);
+ setTimeout(()=>{bb.insertAdjacentHTML('beforeend',`<div class="m">${ANS[k][1]()}</div>`);bb.scrollTop=bb.scrollHeight},400);bb.scrollTop=bb.scrollHeight;}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/institut-de-beaute-sev-38d4';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
