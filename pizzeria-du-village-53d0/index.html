@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizzeria du Village — Click & Collect Grenoble</title>
+<meta name="description" content="Pizzeria du Village, Avenue Edmond Esmonin à Grenoble : commandez vos pizzas à emporter en ligne, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#7a1f12">
+<style>
+:root{--red:#b8321f;--dred:#7a1f12;--cream:#fbf5ea;--ink:#231a14;--mut:#7a6b5e;--gold:#e2a93b;--basil:#2f6b3a;--card:#fff;--line:#eadfce;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--ink);color:#f3e6d3;font-size:.82rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:var(--gold)}
+#promo .lk{display:inline-flex;gap:10px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+#promo a,#promo button.go{background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:600;font-size:.78rem}
+#promo a.rep{background:transparent;color:#f3e6d3;text-decoration:underline}
+#promo .x{position:absolute;right:8px;top:8px;background:none;color:#f3e6d3;font-size:1.3rem;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,245,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand strong{font-family:Georgia,serif;font-size:1.08rem;color:var(--dred);display:block;line-height:1.1}
+.brand small{font-size:.7rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.kbtn{background:var(--ink);color:#fff;padding:8px 12px;border-radius:30px;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.kbtn .cnt{background:var(--gold);color:var(--ink);border-radius:20px;min-width:20px;padding:0 6px;font-size:.75rem;text-align:center}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--dred),var(--red));color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:54px 18px 46px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:.78rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);max-width:640px}
+.hero p{margin:12px 0 22px;max-width:520px;opacity:.95}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);padding:13px 22px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.cta.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px;max-width:620px}
+.perks div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px;font-size:.78rem}
+.perks b{display:block;font-size:1rem;color:var(--gold)}
+/* menu */
+section{padding:46px 0}
+.sh{margin-bottom:18px}
+.sh h2{font-size:1.8rem;color:var(--dred)}
+.sh p{color:var(--mut);font-size:.92rem}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:5;padding-top:8px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:30px;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink)}
+.cats button.on{background:var(--red);border-color:var(--red);color:#fff}
+.layout{display:grid;grid-template-columns:1fr;gap:22px}
+.items{display:grid;gap:12px}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:center;transition:transform .15s}
+.item:active{transform:scale(.99)}
+.item .ic{width:58px;height:58px;flex:none;border-radius:14px;background:#fdecd8;display:grid;place-items:center;font-size:1.8rem}
+.item .tx{flex:1;min-width:0}
+.item h3{font-size:1rem;font-family:inherit;font-weight:700}
+.item p{font-size:.8rem;color:var(--mut)}
+.item .pr{font-weight:700;color:var(--dred);margin-top:2px}
+.add{background:var(--red);color:#fff;border-radius:30px;padding:8px 13px;font-weight:700;font-size:.84rem;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;background:#f3e6d3;color:var(--ink);font-weight:700;font-size:1.05rem}
+.qty span{min-width:16px;text-align:center;font-weight:700}
+/* cart */
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(60,30,10,.07)}
+.cart h3{font-size:1.25rem;margin-bottom:10px;display:flex;justify-content:space-between}
+.cl{list-style:none;max-height:240px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.cl .n{flex:1}
+.empty{color:var(--mut);font-size:.88rem;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin:12px 0}
+.save{background:#eaf4ec;color:var(--basil);font-size:.78rem;padding:7px 10px;border-radius:10px;margin-bottom:12px}
+form label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdf9}
+textarea{resize:vertical;min-height:58px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:7px;align-items:center;font-weight:600;font-size:.82rem;background:#fffdf9}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--red);background:#fdf0ec}
+.pay{font-size:.78rem;color:var(--mut);margin-top:8px}
+.submit{width:100%;margin-top:14px;background:var(--red);color:#fff;padding:14px;border-radius:40px;font-weight:800;font-size:1rem}
+.submit:disabled{opacity:.45}
+/* mobile cart bar */
+#bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--ink);color:#fff;border-radius:40px;padding:12px 18px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bar.show{display:flex}
+/* manager preview */
+#mgr{display:none;margin-top:16px;border:2px solid var(--basil);border-radius:20px;padding:16px;background:#f4faf5;animation:pop .35s}
+#mgr h4{font-size:.95rem;color:var(--basil);margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:12px}
+.bub{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:.84rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#667;font-size:.7rem}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mrow button,.mrow a{flex:1;text-align:center;padding:10px;border-radius:30px;font-weight:700;font-size:.84rem;text-decoration:none}
+.ok{background:var(--basil);color:#fff}
+.waL{background:#25d366;color:#fff}
+.done{background:#d9eedd!important;color:var(--basil)!important}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* kitchen */
+#kitchen{background:#17120f;color:#f3e6d3}
+#kitchen .sh h2{color:var(--gold)}
+#kitchen .sh p{color:#b9a998}
+.kstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kstats span{background:#2a211b;padding:6px 12px;border-radius:20px;font-size:.8rem}
+.kstats b{color:var(--gold)}
+.kgrid{display:grid;gap:12px}
+.ord{background:#241c17;border:1px solid #3a2e25;border-left:5px solid var(--gold);border-radius:14px;padding:14px;animation:pop .35s}
+.ord.prep{border-left-color:#e6732f}.ord.ready{border-left-color:#3fb85a;opacity:.85}
+.ord .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ord .id{font-weight:800;font-size:1.05rem;color:#fff}
+.st{font-size:.72rem;padding:3px 9px;border-radius:20px;background:#4a3a1e;color:var(--gold);font-weight:700}
+.prep .st{background:#4d2a16;color:#ffa66b}.ready .st{background:#1d3e25;color:#7ee29a}
+.ord ul{list-style:none;font-size:.88rem;margin:6px 0}
+.ord .meta{font-size:.78rem;color:#b9a998}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:92px;padding:9px 6px;border-radius:10px;font-size:.78rem;font-weight:700;text-align:center;text-decoration:none;background:#3a2e25;color:#fff}
+.ord .acts .a1{background:#2f6b3a}.ord .acts .a2{background:#b8521f}.ord .acts .a3{background:#1f8f4b}
+.kempty{border:1px dashed #4a3b30;border-radius:14px;padding:26px;text-align:center;color:#b9a998}
+.prod{margin-top:14px;font-size:.8rem;background:#2a211b;padding:10px 12px;border-radius:12px;color:#d9c9b5}
+.reset{background:none;color:#b9a998;text-decoration:underline;font-size:.78rem;margin-top:10px}
+/* roi */
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .e{font-size:1.6rem}
+.roi h3{font-size:1.1rem;margin:6px 0 4px;color:var(--dred)}
+.roi p{font-size:.86rem;color:var(--mut)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.gal img{width:100%;height:150px;object-fit:cover;border-radius:14px;background:linear-gradient(135deg,#e9c48a,#b8321f)}
+/* contact */
+footer{background:var(--dred);color:#f8e9dc;padding:36px 0 30px}
+footer h2{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cbtn{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cbtn a{padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;background:#fff;color:var(--dred)}
+.cbtn a.w{background:#25d366;color:#fff}
+footer small{opacity:.7;font-size:.75rem}
+/* assistant */
+#asst{position:fixed;right:14px;bottom:78px;z-index:50}
+#asstBtn{background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:30px;font-weight:700;font-size:.84rem;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+#asstBox{display:none;position:absolute;right:0;bottom:50px;width:min(320px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;animation:pop .25s}
+#asstBox.open{display:block}
+.ah{background:var(--dred);color:#fff;padding:12px 14px;font-weight:700;font-size:.9rem;display:flex;justify-content:space-between}
+.ah button{background:none;color:#fff;font-size:1.2rem}
+.ab{padding:12px;max-height:300px;overflow:auto;font-size:.84rem}
+.msg{background:#f5ede2;padding:9px 11px;border-radius:12px;margin-bottom:8px}
+.msg.u{background:var(--red);color:#fff;margin-left:30px}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{background:#fdf0ec;color:var(--dred);text-align:left;padding:8px 11px;border-radius:10px;font-size:.8rem;font-weight:600}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--basil);color:#fff;padding:11px 18px;border-radius:30px;font-weight:700;font-size:.88rem;z-index:60;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:860px){
+  .layout{grid-template-columns:1fr 380px}.cart{position:sticky;top:80px;align-self:start}
+  #bar{display:none!important}body{padding-bottom:0}#asst{bottom:20px}
+  .kgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .roi{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:repeat(3,1fr)}.gal img{height:190px}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu Click &amp; Collect personnalisé conçu pour <b>Pizzeria du Village</b> — Click &amp; Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp
+  <div class="lk"><button class="go" onclick="go('carte')">Tester la commande ↓</button><a class="rep" href="mailto:yliesmess@gmail.com?subject=Pizzeria%20du%20Village%20-%20Click%20%26%20Collect">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Pizzeria du Village">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#7a1f12"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e2a93b" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <path d="M32 13 L48 42 Q32 49 16 42 Z" fill="#e2a93b"/><path d="M32 17 L45 41 Q32 46 19 41 Z" fill="#d9472b"/>
+      <circle cx="30" cy="28" r="2.6" fill="#fbf5ea"/><circle cx="36" cy="36" r="2.6" fill="#fbf5ea"/><circle cx="26" cy="38" r="2.4" fill="#fbf5ea"/>
+      <path d="M34 25 q3-3 5 0 q-3 2-5 0z" fill="#2f6b3a"/>
+      <text x="32" y="58" text-anchor="middle" font-family="Georgia" font-size="7" fill="#fbf5ea" letter-spacing="1">PdV</text>
+    </svg>
+    <span><strong>Pizzeria du Village</strong><small>Grenoble · à emporter</small></span>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 Cuisine <span class="cnt" id="kc">0</span></button>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Avenue Edmond Esmonin · 38100 Grenoble</span>
+    <h1>Vos pizzas commandées en 30 secondes, prêtes en 15-20 min.</h1>
+    <p>Choisissez sur la carte, validez, passez récupérer. Paiement au comptoir, sans appli et sans commission.</p>
+    <div class="row"><a class="cta" href="#carte">🍕 Commander à emporter</a><a class="cta ghost" href="#kitchen">📟 Voir l’écran Cuisine</a></div>
+    <div class="perks"><div><b>0 %</b>commission UberEats/Deliveroo</div><div><b>30 s</b>pour commander sur mobile</div><div><b>Live</b>écran cuisine + WhatsApp</div></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <div class="sh"><h2>La carte</h2><p>Exemple de carte : vos vraies pizzas et vos prix seront intégrés en 48 h.</p></div>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div class="items" id="items"></div>
+    <aside class="cart" id="cart">
+      <h3>🧺 Votre commande <span id="cn" style="font-size:.85rem;color:var(--mut);font-family:system-ui"></span></h3>
+      <ul class="cl" id="cl"></ul>
+      <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+      <div class="save" id="save">💡 Commandé en direct : la pizzeria garde 100 % du montant (vs ~30 % prélevés par les plateformes).</div>
+      <form id="f" autocomplete="on">
+        <label>Retrait</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>15-20 min</label>
+          <label><input type="radio" name="slot" value="time"> 🕒 Horaire précis</label>
+        </div>
+        <select id="time" style="display:none;margin-top:8px" aria-label="Horaire de retrait"></select>
+        <label for="nm">Nom</label><input id="nm" required placeholder="Ex : Julie M.">
+        <label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,}">
+        <label for="rq">Remarque (facultatif)</label><textarea id="rq" placeholder="Sans oignons, bien cuite, allergie…"></textarea>
+        <p class="pay">💳 Paiement au comptoir au retrait (CB / espèces).</p>
+        <button class="submit" id="sub" disabled>Valider ma commande</button>
+      </form>
+      <div id="mgr"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="sh"><h2>📟 Espace Cuisine / Commandes reçues</h2><p>Ce que voit l’équipe sur la tablette en cuisine. Passez une commande ci-dessus : elle arrive ici en direct.</p></div>
+  <div class="kstats"><span>🟡 En attente <b id="s0">0</b></span><span>🟠 En préparation <b id="s1">0</b></span><span>🟢 Prêtes <b id="s2">0</b></span><span>💶 CA du jour <b id="ca">0 €</b></span></div>
+  <div class="kgrid" id="kg"></div>
+  <div class="prod">ℹ️ En production, chaque commande arrive aussi directement sur votre WhatsApp, votre email ou votre tablette cuisine, avec une sonnerie.</div>
+  <button class="reset" onclick="resetK()">Vider l’écran de démo</button>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><h2>Ce que ça change concrètement pour Pizzeria du Village</h2></div>
+  <div class="roi">
+    <div><span class="e">💶</span><h3>0 % de commission, zéro abonnement</h3><p>Sur une pizza à 12 €, les plateformes prennent jusqu’à 3,60 €. Ici, tout reste dans votre caisse.</p></div>
+    <div><span class="e">📵</span><h3>Moins d’appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, sans erreur, avec l’heure de retrait.</p></div>
+    <div><span class="e">📈</span><h3>Plus de clients le soir et le week-end</h3><p>Les gens qui cherchent « pizza Grenoble » sur Google commandent même quand vous êtes fermés, et le panier moyen monte grâce aux suggestions.</p></div>
+  </div>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=70" alt="Pizza margherita" loading="lazy" onerror="this.removeAttribute('src')">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=70" alt="Pizzeria" loading="lazy" onerror="this.removeAttribute('src')">
+    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=700&q=70" alt="Pizza au four" loading="lazy" onerror="this.removeAttribute('src')">
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>Pizzeria du Village</h2>
+  <p>📍 Avenue Edmond Esmonin, 38100 Grenoble<br>📞 +33 6 63 06 64 32</p>
+  <div class="cbtn">
+    <a class="w" href="https://wa.me/33663066432?text=Bonjour%20Pizzeria%20du%20Village%2C%20je%20souhaite%20commander%20%C3%A0%20emporter." target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a href="tel:+33663066432">📞 Appeler</a>
+    <a href="https://www.openstreetmap.org/node/5115968497" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+  </div>
+  <small>Démo personnalisée réalisée pour Pizzeria du Village · Contact concepteur : <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></small>
+</div></footer>
+
+<button id="bar" onclick="go('cart')"><span>🧺 <span id="bq">0</span> article(s)</span><span id="bt">0,00 € · Voir →</span></button>
+
+<div id="asst">
+  <div id="asstBox" role="dialog" aria-label="Assistant">
+    <div class="ah">💬 Assistant Pizzeria du Village <button onclick="tA()" aria-label="Fermer">×</button></div>
+    <div class="ab" id="ab"><div class="msg">Bonjour 👋 Je réponds 24h/24. Que voulez-vous savoir ?</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="asstBtn" onclick="tA()">💬 Assistant 24/7</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const MENU={
+ "🍕 Pizzas base tomate":[
+  ["Margherita","Tomate, mozzarella, basilic, origan",9.5,"🍕"],
+  ["Reine","Tomate, mozzarella, jambon, champignons",11.5,"🍄"],
+  ["Royale","Tomate, mozzarella, jambon, champignons, œuf",12.5,"🍳"],
+  ["Orientale","Tomate, mozzarella, merguez, poivrons, oignons",12.5,"🌶️"],
+  ["4 Fromages","Tomate, mozzarella, chèvre, gorgonzola, emmental",12.5,"🧀"],
+  ["Végétarienne","Tomate, mozzarella, légumes grillés, olives",11.5,"🫑"]],
+ "🧀 Pizzas base crème":[
+  ["Savoyarde","Crème, mozzarella, pommes de terre, lardons, reblochon",13.5,"🏔️"],
+  ["Chèvre-miel","Crème, mozzarella, chèvre, miel, noix",12.5,"🍯"],
+  ["Poulet curry","Crème, mozzarella, poulet, curry doux, oignons",12.5,"🍗"]],
+ "🥗 Entrées & desserts":[
+  ["Salade César","Salade, poulet, parmesan, croûtons",8.5,"🥗"],
+  ["Tiramisu maison","Mascarpone, café, cacao",4.5,"🍰"],
+  ["Fondant chocolat","Cœur coulant",4,"🍫"]],
+ "🥤 Boissons":[
+  ["Canette 33 cl","Coca-Cola, Orangina, Ice Tea…",2,"🥤"],
+  ["Eau 50 cl","Plate ou gazeuse",1.5,"💧"],
+  ["Bière italienne 33 cl","À consommer avec modération",3.5,"🍺"]]
+};
+const $=id=>document.getElementById(id),eur=n=>n.toFixed(2).replace('.',',')+' €';
+const ALL={};Object.entries(MENU).forEach(([c,l])=>l.forEach((p,i)=>ALL[c+'|'+i]={n:p[0],d:p[1],p:p[2],e:p[3]}));
+let cart={},cat=Object.keys(MENU)[0];
+let orders=JSON.parse(localStorage.getItem('pdv_orders')||'[]'),seq=+localStorage.getItem('pdv_seq')||100;
+function go(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function renderCats(){$('cats').innerHTML=Object.keys(MENU).map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderItems()">${c}</button>`).join('')}
+function renderItems(){
+ $('items').innerHTML=MENU[cat].map((p,i)=>{const k=cat+'|'+i,q=cart[k]||0;
+  return `<div class="item"><div class="ic">${p[3]}</div><div class="tx"><h3>${p[0]}</h3><p>${p[1]}</p><div class="pr">${eur(p[2])}</div></div>
+  ${q?`<div class="qty"><button onclick="chg('${k}',-1)" aria-label="Retirer">−</button><span>${q}</span><button onclick="chg('${k}',1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg('${k}',1)">+ Ajouter</button>`}</div>`}).join('')}
+function chg(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];else if(d>0)toast('✓ '+ALL[k].n+' ajouté');renderItems();renderCart()}
+function total(){return Object.entries(cart).reduce((s,[k,q])=>s+ALL[k].p*q,0)}
+function renderCart(){
+ const e=Object.entries(cart),q=e.reduce((s,[,n])=>s+n,0),t=total();
+ $('cl').innerHTML=e.length?e.map(([k,n])=>`<li><span class="n">${ALL[k].e} ${ALL[k].n}</span><div class="qty"><button type="button" onclick="chg('${k}',-1)">−</button><span>${n}</span><button type="button" onclick="chg('${k}',1)">+</button></div><b>${eur(ALL[k].p*n)}</b></li>`).join(''):'<li class="empty">Votre panier est vide : ajoutez une pizza 🍕</li>';
+ $('tot').textContent=eur(t);$('cn').textContent=q?q+' art.':'';
+ $('sub').disabled=!q;$('sub').textContent=q?`Valider ma commande · ${eur(t)}`:'Valider ma commande';
+ $('bq').textContent=q;$('bt').textContent=eur(t)+' · Voir →';$('bar').classList.toggle('show',q>0);
+}
+function fillTimes(){const s=$('time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h='';
+ for(let i=0;i<12;i++){const t=new Date(d.getTime()+i*900000);const v=t.toTimeString().slice(0,5).replace(':','h');h+=`<option>${v}</option>`}s.innerHTML=h}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$('time').style.display=r.value==='time'&&r.checked?'block':'none'});
+function pickup(){const v=document.querySelector('input[name=slot]:checked').value;
+ if(v==='time')return $('time').value;const t=new Date(Date.now()+18*60000);return 'Dès que possible (~'+t.toTimeString().slice(0,5).replace(':','h')+')'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function waText(o){return `🍕 *Commande ${o.id}* — Pizzeria du Village\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.slot}\n`+o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')+`\n💶 Total : ${eur(o.total)} (paiement au comptoir)`+(o.rq?`\n📝 ${o.rq}`:'')}
+$('f').onsubmit=e=>{e.preventDefault();if(!Object.keys(cart).length)return;
+ const o={id:'#CMD-'+(++seq),name:$('nm').value.trim(),tel:$('tel').value.trim(),rq:$('rq').value.trim(),slot:pickup(),
+  items:Object.entries(cart).map(([k,q])=>({n:ALL[k].n,q,p:ALL[k].p})),total:total(),at:new Date().toTimeString().slice(0,5).replace(':','h'),st:0};
+ orders.unshift(o);save();showMgr(o);cart={};$('rq').value='';renderItems();renderCart();renderK();toast('✅ Commande '+o.id+' envoyée !');
+ setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'center'}),200)};
+function showMgr(o){const m=$('mgr');m.style.display='block';
+ m.innerHTML=`<div style="font-weight:800;color:var(--basil);margin-bottom:8px">✅ Merci ${esc(o.name)} ! Commande <b>${o.id}</b> enregistrée. Retrait : ${esc(o.slot)}.</div>
+ <h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+ <div class="wa"><div style="font-size:.72rem;color:#555;margin-bottom:6px">WhatsApp · Pizzeria du Village · maintenant</div><div class="bub">${esc(waText(o)).replace(/\*/g,'')}<small>${o.at} ✓✓</small></div></div>
+ <div class="mrow"><button class="ok" id="c1" onclick="mgrOk('${o.id}',this)">✅ Confirmer en 1 clic</button><button class="waL" onclick="go('kitchen')">📟 Voir en cuisine</button></div>
+ <p style="font-size:.74rem;color:var(--mut);margin-top:8px">Le client reçoit alors un SMS/WhatsApp : « Votre commande est acceptée, prête dans 15 min ».</p>`}
+function mgrOk(id,b){setSt(id,1);b.textContent='✓ Confirmée, client prévenu (prête dans 15 min)';b.classList.add('done');b.disabled=true}
+function save(){localStorage.setItem('pdv_orders',JSON.stringify(orders.slice(0,40)));localStorage.setItem('pdv_seq',seq)}
+function setSt(id,s){const o=orders.find(x=>x.id===id);if(o){o.st=Math.max(o.st,s);save();renderK();toast(s===1?'👨‍🍳 '+id+' en préparation':'🔥 '+id+' prête !')}}
+const ST=['🟡 En attente','🟠 En préparation','🟢 Prête'],CLS=['','prep','ready'];
+function renderK(){
+ const c=[0,0,0];orders.forEach(o=>c[o.st]++);[0,1,2].forEach(i=>$('s'+i).textContent=c[i]);
+ $('ca').textContent=eur(orders.reduce((s,o)=>s+o.total,0)).replace(',00','');$('kc').textContent=c[0]+c[1];
+ $('kg').innerHTML=orders.length?orders.map(o=>`<div class="ord ${CLS[o.st]}"><div class="top"><span class="id">${o.id}</span><span class="st">${ST[o.st]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · 📞 ${esc(o.tel)} · reçue à ${o.at}</div><div class="meta">🕒 Retrait : <b style="color:#fff">${esc(o.slot)}</b></div>
+  <ul>${o.items.map(i=>`<li>• <b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>${o.rq?`<div class="meta">📝 ${esc(o.rq)}</div>`:''}
+  <div class="meta" style="color:var(--gold);font-weight:700">${eur(o.total)} · à régler au comptoir</div>
+  <div class="acts">${o.st<1?`<button class="a1" onclick="setSt('${o.id}',1)">✅ Accepter 15 min</button>`:''}${o.st<2?`<button class="a2" onclick="setSt('${o.id}',2)">🔥 Prête</button>`:''}
+  <a class="a3" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.tel)}?text=${encodeURIComponent(recap(o))}">📲 Récap WhatsApp</a></div></div>`).join('')
+  :'<div class="kempty">Aucune commande pour l’instant.<br>Ajoutez une pizza au panier et validez : elle s’affichera ici en direct 👆</div>'}
+function waNum(t){let d=t.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);return d}
+function recap(o){return `Bonjour ${o.name}, ici Pizzeria du Village 🍕 Votre commande ${o.id} (${o.items.map(i=>i.q+'× '+i.n).join(', ')}, ${eur(o.total)}) est ${o.st===2?'PRÊTE, vous pouvez venir la récupérer':'bien reçue, retrait : '+o.slot}. À tout de suite, Avenue Edmond Esmonin !`}
+function resetK(){if(confirm('Vider les commandes de démo ?')){orders=[];seq=100;save();renderK()}}
+window.addEventListener('storage',e=>{if(e.key==='pdv_orders'){orders=JSON.parse(e.newValue||'[]');renderK()}});
+/* assistant */
+const FAQ=[
+ ["📍 Horaires & adresse ?","Nous sommes Avenue Edmond Esmonin, 38100 Grenoble. Pour les horaires du jour, appelez le <a href='tel:+33663066432'>06 63 06 64 32</a>. Vous pouvez commander ici à tout moment."],
+ ["🧀 Carte & allergènes ?","Toute la carte est ci-dessus, avec la liste des ingrédients. Allergie (gluten, lactose, fruits à coque) ? Indiquez-la dans « Remarque » et l’équipe adapte ou vous rappelle."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », votre commande est prête en 15-20 min. Vous pouvez aussi choisir un horaire précis. Paiement au comptoir (CB / espèces)."],
+ ["👨‍🍳 Parler au gérant","Bien sûr : <a href='https://wa.me/33663066432' target='_blank' rel='noopener'>💬 WhatsApp</a> ou <a href='tel:+33663066432'>📞 06 63 06 64 32</a>."]];
+$('qs').innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join('');
+function ask(i){const b=$('ab');b.insertAdjacentHTML('beforeend',`<div class="msg u">${FAQ[i][0]}</div>`);
+ setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[i][1]}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function tA(){$('asstBox').classList.toggle('open')}
+renderCats();renderItems();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-du-village-53d0';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
