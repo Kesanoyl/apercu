@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzeria Méditerranée — Click &amp; Collect Bruxelles</title>
+<meta name="description" content="Pizzeria Méditerranée, Rue de la Caserne à Bruxelles : commandez vos pizzas à emporter en ligne, retrait en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#0f3b4c">
+<style>
+:root{--sea:#0f3b4c;--sea2:#155a70;--tomato:#d9452b;--tomato2:#b8351f;--basil:#2f7d4f;--cream:#fbf6ee;--sand:#f1e6d3;--ink:#1d2327;--mut:#6b737a;--line:#e7dccb;--r:16px;--sh:0 10px 30px rgba(15,59,76,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+/* Bandeau prospect */
+.promo{background:linear-gradient(90deg,#0b2d3a,#155a70);color:#eaf6f9;font-size:13px;position:relative}
+.promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 44px 9px 18px}
+.promo b{color:#ffd9a8}
+.promo .pills{display:flex;flex-wrap:wrap;gap:6px}
+.promo .pills span{background:rgba(255,255,255,.12);border-radius:99px;padding:2px 9px}
+.promo .act{display:flex;gap:10px;align-items:center}
+.promo .go{background:var(--tomato);color:#fff;border-radius:99px;padding:4px 12px;font-weight:600;font-size:12.5px}
+.promo a.rep{opacity:.85;font-size:12.5px}
+.promo .x{position:absolute;right:8px;top:6px;width:30px;height:30px;border-radius:50%;font-size:20px;color:#cfe6ec}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{display:block;font-family:Georgia,serif;font-size:18px;color:var(--sea);letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--sea);color:#fff;border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.badge{background:var(--tomato);color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;font-size:12px;display:inline-grid;place-items:center}
+.badge.pulse{animation:pulse 1s ease 2}
+@keyframes pulse{50%{transform:scale(1.35)}}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0f3b4c,#1c6b80 60%,#d9452b)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,40,.55),rgba(8,30,40,.82))}
+.hero .wrap{position:relative;z-index:1;padding:54px 18px 46px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:12.5px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,7vw,54px);margin-bottom:12px}
+.hero h1 em{color:#ffc98f;font-style:italic}
+.hero p{max-width:560px;font-size:16.5px;opacity:.93;margin-bottom:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--tomato);color:#fff}.btn.red:hover{background:var(--tomato2)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.sea{background:var(--sea);color:#fff}
+.btn.wa{background:#25d366;color:#08331a}
+.btn.line{border:1.5px solid var(--sea);color:var(--sea)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13.5px;opacity:.95}
+/* Sections */
+section{padding:44px 0}
+.sh{margin-bottom:18px}
+.sh h2{font-size:clamp(25px,5vw,34px);color:var(--sea)}
+.sh p{color:var(--mut);margin-top:4px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-weight:600;font-size:14px;color:var(--sea)}
+.cat.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.layout{display:grid;gap:22px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.item{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px;align-items:center;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.ico{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--sand)}
+.item .tx{flex:1;min-width:0}
+.item h3{font-family:inherit;font-size:15.5px;font-weight:700}
+.item p{font-size:13px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:800;color:var(--tomato);margin-top:3px}
+.add{flex:none;background:var(--tomato);color:#fff;border-radius:11px;padding:9px 12px;font-weight:700;font-size:13.5px}
+.step{flex:none;display:flex;align-items:center;gap:2px;background:var(--sand);border-radius:11px;padding:3px}
+.step button{width:32px;height:32px;border-radius:9px;background:#fff;font-size:18px;font-weight:700;color:var(--sea)}
+.step span{min-width:24px;text-align:center;font-weight:800}
+.al{font-size:11px;color:var(--basil);font-weight:600}
+/* Panier */
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);align-self:start}
+.cart h3{color:var(--sea);font-size:21px;margin-bottom:10px}
+.cl{list-style:none;max-height:240px;overflow:auto}
+.cl li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl li .n{flex:1}
+.cl .step button{width:28px;height:28px}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:12px 0;color:var(--sea)}
+form label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:#fffdf9;font-size:16px}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--sea2)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{margin:0;border:1.5px solid var(--line);border-radius:11px;padding:10px;font-weight:600;font-size:13.5px;display:flex;gap:7px;align-items:center;cursor:pointer}
+.slots input{width:auto}
+.slots label:has(input:checked){border-color:var(--tomato);background:#fff3ef}
+.pay{background:var(--sand);border-radius:11px;padding:9px 12px;font-size:13px;margin-top:12px}
+form .btn{width:100%;margin-top:12px;font-size:16px}
+.err{color:var(--tomato2);font-size:13px;margin-top:6px;min-height:1px}
+/* Confirmation + aperçu gérant */
+.done{display:none;margin-top:18px}
+.done.show{display:block;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ok{background:#ecf7ef;border:1px solid #bfe3ca;border-radius:16px;padding:16px;margin-bottom:14px}
+.ok h4{font-size:18px;color:var(--basil)}
+.mgr{border-radius:18px;overflow:hidden;border:1px solid #cfe0e6;background:#e8f0f2}
+.mgr .hd{background:var(--sea);color:#fff;padding:11px 14px;font-weight:700;font-size:14.5px}
+.mgr .hd small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.phone{padding:14px;background:#ece5dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='4' cy='4' r='1.5' fill='%23d8cfc4'/%3E%3C/svg%3E")}
+.wah{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#075e54;margin-bottom:8px}
+.wah i{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);max-width:95%}
+.bub .tm{display:block;text-align:right;font-size:11px;color:#8a8a8a}
+.mgr .ft{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}
+.mgr .ft .btn{padding:10px 14px;font-size:14px}
+.conf{color:var(--basil);font-weight:800;font-size:14px}
+/* Cuisine */
+#cuisine{background:#10242c;color:#e7f1f4}
+#cuisine .sh h2{color:#fff}
+#cuisine .sh p{color:#9fb7bf}
+.kst{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.kst span{background:#1a3540;border-radius:10px;padding:8px 12px;font-size:13.5px}
+.kst b{font-size:17px;color:#ffc98f;margin-right:4px}
+.note{background:#173a45;border-left:4px solid #25d366;border-radius:10px;padding:10px 13px;font-size:13.5px;margin-bottom:16px}
+.kg{display:grid;gap:12px}
+.tk{background:#fff;color:var(--ink);border-radius:16px;padding:14px;border-top:6px solid #f0a020;animation:up .35s ease}
+.tk.prep{border-top-color:var(--tomato)}.tk.ready{border-top-color:var(--basil);opacity:.92}
+.tk .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tk .num{font-weight:900;font-size:18px;color:var(--sea)}
+.st{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:#fff1d6;color:#9a5d00}
+.prep .st{background:#ffe5df;color:var(--tomato2)}.ready .st{background:#dff2e5;color:var(--basil)}
+.tk ul{list-style:none;margin:9px 0;font-size:14.5px}
+.tk ul li{padding:3px 0;border-bottom:1px dotted var(--line)}
+.tk .meta{font-size:13px;color:var(--mut)}
+.tk .rq{background:#fff7e0;border-radius:8px;padding:6px 9px;font-size:13px;margin-top:6px}
+.tk .bt{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.tk .bt button,.tk .bt a{flex:1 1 auto;border-radius:10px;padding:9px 10px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;background:#eef3f5;color:var(--sea)}
+.tk .bt .a1{background:var(--sea);color:#fff}.tk .bt .a2{background:var(--tomato);color:#fff}.tk .bt .a3{background:#25d366;color:#08331a}
+.kempty{background:#1a3540;border-radius:16px;padding:26px;text-align:center;color:#9fb7bf}
+.reset{margin-top:14px;font-size:13px;color:#9fb7bf;text-decoration:underline}
+/* ROI */
+.roi{display:grid;gap:12px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rc .e{font-size:28px}
+.rc h3{font-size:19px;color:var(--sea);margin:6px 0 4px}
+.rc p{font-size:14px;color:var(--mut)}
+/* Contact */
+.contact{background:var(--sand)}
+.cg{display:grid;gap:14px}
+.cbox{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.cbox p{margin:6px 0;font-size:15px}
+.cbox .ctas{margin-top:12px}
+footer{background:var(--sea);color:#cfe3e9;text-align:center;font-size:13px;padding:22px 18px}
+footer a{color:#ffc98f}
+/* Barre panier mobile */
+.mbar{position:fixed;left:12px;right:88px;bottom:12px;z-index:45;background:var(--tomato);color:#fff;border-radius:14px;padding:13px 16px;display:none;justify-content:space-between;font-weight:800;box-shadow:0 10px 26px rgba(217,69,43,.4)}
+.mbar.show{display:flex;animation:up .3s}
+/* Assistant */
+.bot{position:fixed;right:12px;bottom:12px;z-index:50}
+.bot>button{background:var(--sea);color:#fff;border-radius:99px;padding:13px 15px;font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(15,59,76,.35)}
+.bot .lbl{display:none}
+.panel{position:absolute;right:0;bottom:58px;width:min(330px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.22);overflow:hidden;display:none}
+.panel.open{display:block;animation:up .25s}
+.panel .ph{background:var(--sea);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+.msgs{max-height:260px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%}
+.m.b{background:var(--sand)}.m.u{background:var(--sea);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;color:var(--sea)}
+.toast{position:fixed;left:50%;top:74px;transform:translateX(-50%) translateY(-20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.roi,.cg{grid-template-columns:repeat(3,1fr)}.kg{grid-template-columns:repeat(2,1fr)}.bot .lbl{display:inline}}
+@media(min-width:980px){.layout{grid-template-columns:1fr 360px}.cart{position:sticky;top:80px}.mbar{display:none!important}.kg{grid-template-columns:repeat(3,1fr)}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <div class="wrap">
+    <span>✨ Aperçu Click &amp; Collect personnalisé conçu pour <b>Pizzeria Méditerranée</b></span>
+    <span class="pills"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct cuisine / WhatsApp</span></span>
+    <span class="act"><button class="go" data-go="carte">Tester la commande ↓</button><a class="rep" href="mailto:yliesmess@gmail.com?subject=Demo%20Click%20%26%20Collect%20Pizzeria%20M%C3%A9diterran%C3%A9e">Me répondre →</a></span>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pizzeria Méditerranée">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#0f3b4c"/>
+        <path d="M6 40c6-4 10-4 16 0s10 4 16 0 10-4 16 0 6 3 6 3v4c0 0-3-3-6-3s-10 4-16 0-10-4-16 0-10 4-16 0-6 0-6 0z" fill="#1c6b80"/>
+        <path d="M32 11 L50 41 Q32 48 14 41 Z" fill="#f4c56b"/>
+        <path d="M32 11 L50 41 Q32 48 14 41 Z" fill="none" stroke="#c98a2b" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="31" cy="26" r="3.4" fill="#d9452b"/><circle cx="25" cy="36" r="3.4" fill="#d9452b"/><circle cx="38" cy="35" r="3.4" fill="#d9452b"/>
+        <path d="M35 21c2-1 4 0 4 2-2 1-4 0-4-2z" fill="#2f7d4f"/>
+        <text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#ffc98f" letter-spacing="1">PM</text>
+      </svg>
+      <span><strong>Pizzeria Méditerranée</strong><small>Bruxelles · À emporter</small></span>
+    </a>
+    <button class="kbtn" data-go="cuisine">📟 <span class="hide-s">Cuisine</span> <span class="badge" id="kBadge">0</span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=70" alt="Pizza au feu de bois" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🍕 Click &amp; Collect · Rue de la Caserne, Bruxelles</span>
+    <h1>Votre pizza, <em>prête quand vous arrivez.</em></h1>
+    <p>Commandez en 30 secondes depuis votre téléphone, choisissez votre heure de retrait et payez au comptoir. Sans appli, sans commission, sans attente.</p>
+    <div class="ctas">
+      <button class="btn red" data-go="carte">🛒 Commander à emporter</button>
+      <button class="btn ghost" data-go="cuisine">📟 Voir l’écran Cuisine</button>
+    </div>
+    <div class="facts"><span>⏱ Retrait express 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 1000 Bruxelles</span></div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sh"><h2>La carte à emporter</h2><p>Ajoutez vos plats, ajustez les quantités, validez : la commande part directement en cuisine. <small>(Carte de démonstration — vos vrais plats &amp; prix seront intégrés.)</small></p></div>
+    <div class="cats" id="cats"></div>
+    <div class="layout">
+      <div class="grid" id="menu"></div>
+      <aside class="cart" id="panier">
+        <h3>🛒 Votre commande</h3>
+        <ul class="cl" id="cartList"></ul>
+        <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+        <form id="orderForm" novalidate>
+          <label>Retrait</label>
+          <div class="slots">
+            <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>(15-20 min)</label>
+            <label><input type="radio" name="slot" value="time"> 🕒 Heure précise</label>
+          </div>
+          <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+          <label for="nm">Prénom / Nom</label>
+          <input id="nm" autocomplete="name" placeholder="Ex : Sofia" required>
+          <label for="tl">Téléphone</label>
+          <input id="tl" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex : 0470 12 34 56" required>
+          <label for="rq">Remarque (optionnel)</label>
+          <textarea id="rq" rows="2" placeholder="Sans oignons, bien cuite, allergie…"></textarea>
+          <div class="pay">💶 Paiement au comptoir au retrait (cash ou carte).</div>
+          <div class="err" id="err"></div>
+          <button class="btn red" type="submit">Valider ma commande</button>
+        </form>
+        <div class="done" id="done"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap">
+    <div class="sh"><h2>📟 Écran Cuisine — Commandes reçues</h2><p>Ce que votre équipe voit en direct sur la tablette du comptoir. Passez une commande plus haut : elle apparaît ici instantanément.</p></div>
+    <div class="kst"><span><b id="cW">0</b>En attente</span><span><b id="cP">0</b>En préparation</span><span><b id="cR">0</b>Prêtes</span><span><b id="cCA">0 €</b>CA du jour</span></div>
+    <div class="note">📲 En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine — avec sonnerie, même en plein rush.</div>
+    <div class="kg" id="kg"></div>
+    <button class="reset" id="reset">↺ Vider les commandes de démonstration</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Ce que ça change concrètement pour Pizzeria Méditerranée</h2></div>
+    <div class="roi">
+      <div class="rc"><div class="e">💶</div><h3>0 % de commission</h3><p>Sur une pizza à 13 €, les plateformes prennent jusqu’à 30 %. Ici, chaque commande vous revient à 100 % — sans abonnement caché.</p></div>
+      <div class="rc"><div class="e">📵</div><h3>Moins d’appels pendant le rush</h3><p>Les clients commandent seuls, sans erreur de prise de note. Votre équipe reste au four, pas au téléphone.</p></div>
+      <div class="rc"><div class="e">📈</div><h3>Panier moyen en hausse</h3><p>Boissons et desserts proposés en un clic, commandes captées le soir et le week-end, même quand personne ne décroche.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sh"><h2>Nous trouver</h2></div>
+    <div class="cg">
+      <div class="cbox"><strong>📍 Adresse</strong><p>Rue de la Caserne - Kazernestraat<br>1000 Bruxelles - Brussel</p><div class="ctas"><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+M%C3%A9diterran%C3%A9e+Rue+de+la+Caserne+1000+Bruxelles">Itinéraire</a></div></div>
+      <div class="cbox"><strong>📞 Téléphone / WhatsApp</strong><p>+32 466 31 22 75</p><div class="ctas"><a class="btn sea" href="tel:+32466312275">Appeler</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/32466312275?text=Bonjour%20Pizzeria%20M%C3%A9diterran%C3%A9e%20!">WhatsApp</a></div></div>
+      <div class="cbox"><strong>🕒 Horaires</strong><p>Horaires d’ouverture à confirmer avec vous — ils s’afficheront ici et bloqueront automatiquement les créneaux de retrait hors service.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Pizzeria Méditerranée · Bruxelles — Démo Click &amp; Collect réalisée sur mesure · <a href="mailto:yliesmess@gmail.com">Une question ? Écrivez-moi</a></footer>
+
+<button class="mbar" id="mbar" data-go="panier"><span>🛒 <span id="mCount">0</span> article(s) · Voir le panier</span><span id="mTot">0,00 €</span></button>
+
+<div class="bot">
+  <div class="panel" id="panel">
+    <div class="ph"><span>💬 Assistant Pizzeria Méditerranée</span><button onclick="togBot()" aria-label="Fermer">×</button></div>
+    <div class="msgs" id="msgs"><div class="m b">Bonjour 👋 Je réponds 24h/24. Que souhaitez-vous savoir ?</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button onclick="togBot()">💬 <span class="lbl">Assistant 24/7</span></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='32466312275';
+const MENU=[
+ {id:'p1',c:'Pizzas',n:'Margherita',d:'Tomate, mozzarella fior di latte, basilic frais',p:10.5,i:'🍕',a:'Végé'},
+ {id:'p2',c:'Pizzas',n:'Reine',d:'Tomate, mozzarella, jambon, champignons',p:12.5,i:'🍕'},
+ {id:'p3',c:'Pizzas',n:'Quatre Fromages',d:'Mozzarella, gorgonzola, chèvre, parmesan',p:13.5,i:'🧀',a:'Végé'},
+ {id:'p4',c:'Pizzas',n:'Méditerranée',d:'Tomate, mozzarella, thon, olives, câpres, oignons rouges',p:13.5,i:'🐟'},
+ {id:'p5',c:'Pizzas',n:'Diavola',d:'Tomate, mozzarella, salami piquant, piment',p:13,i:'🌶️'},
+ {id:'p6',c:'Pizzas',n:'Végétarienne',d:'Poivrons, aubergines grillées, courgettes, olives',p:12.5,i:'🫑',a:'Végé'},
+ {id:'s1',c:'Spécialités',n:'Calzone',d:'Chausson : jambon, mozzarella, œuf, tomate',p:13.5,i:'🥟'},
+ {id:'s2',c:'Spécialités',n:'Pizza Kebab',d:'Viande kebab, oignons, sauce blanche maison',p:14,i:'🥙'},
+ {id:'t1',c:'Pâtes',n:'Spaghetti Bolognaise',d:'Sauce tomate mijotée, bœuf, parmesan',p:11.5,i:'🍝'},
+ {id:'t2',c:'Pâtes',n:'Penne Arrabbiata',d:'Tomate, ail, piment, persil',p:10.5,i:'🍝',a:'Végé'},
+ {id:'b1',c:'Boissons',n:'Coca-Cola 33 cl',d:'Bien frais',p:2.5,i:'🥤'},
+ {id:'b2',c:'Boissons',n:'Eau pétillante 50 cl',d:'San Pellegrino',p:2.5,i:'💧'},
+ {id:'d1',c:'Desserts',n:'Tiramisu maison',d:'Mascarpone, café, cacao',p:5,i:'🍰'},
+ {id:'d2',c:'Desserts',n:'Panna cotta',d:'Coulis de fruits rouges',p:4.5,i:'🍮'}
+];
+const CATS=['Tout',...new Set(MENU.map(m=>m.c))];
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart={}, cat='Tout';
+let orders=JSON.parse(localStorage.getItem('pm_orders')||'[]');
+let seq=+localStorage.getItem('pm_seq')||100;
+const save=()=>{localStorage.setItem('pm_orders',JSON.stringify(orders));localStorage.setItem('pm_seq',seq)};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1900)}
+function go(id){const el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='top'?0:70),behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+
+function renderCats(){$('#cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;renderCats();renderMenu()});
+
+function ctrl(id){const q=cart[id]||0;return q?`<div class="step"><button data-m="${id}" aria-label="Retirer">−</button><span>${q}</span><button data-p="${id}" aria-label="Ajouter">+</button></div>`:`<button class="add" data-p="${id}">+ Ajouter</button>`}
+function renderMenu(){
+  $('#menu').innerHTML=MENU.filter(m=>cat==='Tout'||m.c===cat).map(m=>`<div class="item"><div class="ico">${m.i}</div><div class="tx"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)} ${m.a?`<span class="al">· 🌿 ${m.a}</span>`:''}</div></div><div id="c-${m.id}">${ctrl(m.id)}</div></div>`).join('');
+}
+function renderCart(){
+  const ids=Object.keys(cart);let n=0,t=0;
+  $('#cartList').innerHTML=ids.length?ids.map(id=>{const m=MENU.find(x=>x.id===id);n+=cart[id];t+=cart[id]*m.p;return `<li><span class="n">${m.n}</span>${ctrl(id)}<b>${eur(cart[id]*m.p)}</b></li>`}).join(''):'<li class="empty">Votre panier est vide — ajoutez une pizza 🍕</li>';
+  $('#total').textContent=eur(t);$('#mTot').textContent=eur(t);$('#mCount').textContent=n;
+  $('#mbar').classList.toggle('show',n>0);
+  MENU.forEach(m=>{const c=document.getElementById('c-'+m.id);if(c)c.innerHTML=ctrl(m.id)});
+  return {n,t};
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');
+  if(p){const id=p.dataset.p;cart[id]=(cart[id]||0)+1;renderCart();if(cart[id]===1)toast('✅ '+MENU.find(x=>x.id===id).n+' ajouté(e)')}
+  if(m){const id=m.dataset.m;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}
+});
+
+function fillTimes(){
+  const s=$('#time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);
+  let h='';for(let i=0;i<16;i++){const t=new Date(d.getTime()+i*15*60000);const v=t.toTimeString().slice(0,5);h+=`<option value="${v}">${v}</option>`}
+  s.innerHTML=h;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.addEventListener('change',()=>{$('#time').style.display=r.value==='time'&&r.checked?'block':'none'}));
+
+const hm=d=>d.toTimeString().slice(0,5);
+function waNum(tel){let d=tel.replace(/[^\d+]/g,'');if(d.startsWith('+'))return d.slice(1);if(d.startsWith('00'))return d.slice(2);if(d.startsWith('0'))return '32'+d.slice(1);return d}
+function lines(o){return o.items.map(i=>`${i.q}× ${i.n}`).join('\n')}
+
+$('#orderForm').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const {n,t}=renderCart();const nm=$('#nm').value.trim(),tl=$('#tl').value.trim(),rq=$('#rq').value.trim();
+  if(!n){err.textContent='Ajoutez au moins un article à votre panier.';return}
+  if(nm.length<2){err.textContent='Indiquez votre prénom.';$('#nm').focus();return}
+  if(tl.replace(/\D/g,'').length<9){err.textContent='Indiquez un numéro de téléphone valide.';$('#tl').focus();return}
+  const asap=document.querySelector('input[name=slot]:checked').value==='asap';
+  const now=new Date();const pick=asap?'Dès que possible (~'+hm(new Date(now.getTime()+18*60000))+')':$('#time').value;
+  seq++;const o={id:'#CMD-'+seq,at:hm(now),pick,nm,tl,rq,total:t,status:'wait',
+    items:Object.keys(cart).map(id=>{const m=MENU.find(x=>x.id===id);return{n:m.n,q:cart[id],p:m.p}})};
+  orders.unshift(o);save();renderKitchen(true);
+  showDone(o);cart={};renderCart();e.target.reset();$('#time').style.display='none';
+});
+
+function showDone(o){
+  const msg=`🍕 NOUVELLE COMMANDE ${o.id}\n${lines(o)}\n💶 Total : ${eur(o.total)} (à payer au comptoir)\n🕒 Retrait : ${o.pick}\n👤 ${o.nm} · ${o.tl}${o.rq?'\n📝 '+o.rq:''}`;
+  const waClient=`https://wa.me/${WA}?text=${encodeURIComponent('Bonjour, je confirme ma commande Click & Collect :\n'+msg)}`;
+  const d=$('#done');
+  d.innerHTML=`<div class="ok"><h4>✅ Commande ${o.id} envoyée !</h4><p style="font-size:14px">Merci ${esc(o.nm)} — retrait : <b>${esc(o.pick)}</b>. Paiement au comptoir.</p><a class="btn wa" style="margin-top:10px;padding:10px 14px;font-size:14px" target="_blank" rel="noopener" href="${waClient}">📲 Envoyer aussi sur WhatsApp</a></div>
+  <div class="mgr"><div class="hd">👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément<small>Notification WhatsApp / Email + écran cuisine</small></div>
+  <div class="phone"><div class="wah"><i>✓</i> Click &amp; Collect · Pizzeria Méditerranée</div><div class="bub">${esc(msg)}<span class="tm">${o.at} ✓✓</span></div></div>
+  <div class="ft" id="mgrFt"><button class="btn sea" id="cf1">✅ Confirmer en 1 clic</button><span style="font-size:12.5px;color:var(--mut)">Le client reçoit un SMS/WhatsApp « Prête dans 15 min »</span></div></div>`;
+  d.classList.add('show');
+  $('#cf1').onclick=()=>{setStatus(o.id,'prep');$('#mgrFt').innerHTML=`<span class="conf">✅ Confirmée · en préparation — client prévenu « Prête vers ${hm(new Date(Date.now()+15*60000))} »</span><button class="btn line" data-go="cuisine" style="padding:8px 12px">📟 Voir en cuisine</button>`};
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),120);
+  toast('🔔 '+o.id+' reçue en cuisine');
+}
+
+function setStatus(id,s){const o=orders.find(x=>x.id===id);if(!o)return;o.status=s;if(s==='prep')o.eta=hm(new Date(Date.now()+15*60000));save();renderKitchen()}
+const LBL={wait:'⏳ En attente',prep:'🔥 En préparation',ready:'✅ Prête'};
+function renderKitchen(flash){
+  const c={wait:0,prep:0,ready:0};let ca=0;orders.forEach(o=>{c[o.status]++;ca+=o.total});
+  $('#cW').textContent=c.wait;$('#cP').textContent=c.prep;$('#cR').textContent=c.ready;$('#cCA').textContent=eur(ca).replace(',00','');
+  const b=$('#kBadge');b.textContent=c.wait+c.prep;if(flash){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+  $('#kg').innerHTML=orders.length?orders.map(o=>{
+    const recap=`Bonjour ${o.nm}, ici Pizzeria Méditerranée 🍕 Votre commande ${o.id} (${eur(o.total)}) ${o.status==='ready'?'est PRÊTE, vous pouvez venir la chercher Rue de la Caserne !':'est bien reçue'+(o.eta?', prête vers '+o.eta:'')+'.'} Paiement au comptoir. À tout de suite !`;
+    return `<div class="tk ${o.status}"><div class="top"><span class="num">${o.id}</span><span class="st">${LBL[o.status]}</span></div>
+    <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+    <div class="meta">🕒 Retrait : <b>${esc(o.pick)}</b>${o.eta?' · prête vers '+o.eta:''}<br>👤 ${esc(o.nm)} · ${esc(o.tl)} · reçue à ${o.at}<br>💶 <b>${eur(o.total)}</b> — paiement comptoir</div>
+    ${o.rq?`<div class="rq">📝 ${esc(o.rq)}</div>`:''}
+    <div class="bt">${o.status==='wait'?`<button class="a1" data-s="prep" data-id="${o.id}">✅ Accepter 15 min</button>`:''}${o.status!=='ready'?`<button class="a2" data-s="ready" data-id="${o.id}">🔥 Prête</button>`:`<button data-del="${o.id}">🗂 Archiver</button>`}<a class="a3" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.tl)}?text=${encodeURIComponent(recap)}">📲 Récap WhatsApp</a></div></div>`}).join('')
+    :'<div class="kempty">Aucune commande pour l’instant.<br>👉 Passez une commande test dans la carte ci-dessus : elle s’affichera ici en direct.</div>';
+}
+$('#kg').addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]'),d=e.target.closest('[data-del]');
+  if(s){setStatus(s.dataset.id,s.dataset.s);toast(s.dataset.s==='prep'?'👨‍🍳 Acceptée — prête dans 15 min':'✅ Commande prête — prévenez le client')}
+  if(d){orders=orders.filter(o=>o.id!==d.dataset.del);save();renderKitchen()}
+});
+$('#reset').onclick=()=>{if(confirm('Vider toutes les commandes de démonstration ?')){orders=[];seq=100;save();renderKitchen()}};
+window.addEventListener('storage',e=>{if(e.key==='pm_orders'){orders=JSON.parse(e.newValue||'[]');renderKitchen(true)}});
+
+const FAQ=[
+ ['📍 Horaires & adresse ?','Nous sommes Rue de la Caserne - Kazernestraat, 1000 Bruxelles. Les horaires d’ouverture seront affichés ici ; en attendant, un message WhatsApp au +32 466 31 22 75 suffit.'],
+ ['🌿 Carte & allergènes ?','Les pizzas végétariennes sont marquées 🌿. Pour toute allergie (gluten, lactose, fruits à coque…), indiquez-la dans « Remarque » : la cuisine la voit en priorité sur son écran.'],
+ ['⏱ Délai de retrait ?','En « Dès que possible », comptez 15 à 20 min. Vous pouvez aussi choisir une heure précise. Paiement au comptoir, cash ou carte.'],
+ ['👨‍🍳 Parler au gérant','Bien sûr ! <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener" style="color:#128c4a;font-weight:700">Écrire sur WhatsApp</a> ou <a href="tel:+32466312275" style="font-weight:700">appeler le +32 466 31 22 75</a>.']
+];
+$('#qs').innerHTML=FAQ.map((f,i)=>`<button data-q="${i}">${f[0]}</button>`).join('');
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const f=FAQ[b.dataset.q],m=$('#msgs');
+  m.insertAdjacentHTML('beforeend',`<div class="m u">${f[0]}</div>`);m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m b">${f[1]}</div>`);m.scrollTop=m.scrollHeight},450)});
+function togBot(){$('#panel').classList.toggle('open')}
+
+$('#yr').textContent=new Date().getFullYear();
+renderCats();renderMenu();renderCart();fillTimes();renderKitchen();
+setInterval(fillTimes,5*60000);
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/pizzeria-mediterranee-cdc8';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
