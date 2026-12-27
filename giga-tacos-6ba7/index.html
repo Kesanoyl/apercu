@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giga Tacos Pontaise — Click & Collect Lausanne</title>
+<meta name="description" content="Commande ton French Tacos Giga Tacos Lausanne Pontaise en Click & Collect : prêt en 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#161616">
+<style>
+:root{--y:#ffd64f;--p:#fc5778;--b:#00b0f4;--g:#11b76b;--bg:#141414;--c:#1f1f1f;--c2:#2a2a2a;--t:#f5f5f5;--m:#a8a8a8;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,var(--p),#ff8a5b);color:#fff;font-size:.82rem;padding:8px 40px 8px 14px;position:relative}
+#promo b{font-weight:800}
+#promo .acts{display:flex;gap:10px;margin-top:5px;flex-wrap:wrap}
+#promo .acts a,#promo .acts button{background:#fff;color:#c2244a;border-radius:20px;padding:3px 11px;font-size:.78rem;font-weight:700;text-decoration:none}
+#promo .acts a.ghost{background:transparent;color:#fff;border:1px solid #fff8}
+#promo .x{position:absolute;right:8px;top:6px;background:transparent;color:#fff;font-size:1.3rem;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:40;background:#141414ee;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand .nm{font-weight:900;font-size:1.15rem;letter-spacing:-.5px}
+.brand .nm span{color:var(--y)}
+.brand small{display:block;font-size:.7rem;color:var(--m);font-weight:500}
+.kbtn{background:var(--c2);color:var(--t);border-radius:30px;padding:8px 12px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:6px;border:1px solid #ffffff1a}
+.badge{background:var(--p);color:#fff;border-radius:20px;min-width:20px;height:20px;padding:0 6px;font-size:.72rem;display:inline-grid;place-items:center}
+.badge.pulse{animation:pl 1s ease 3}
+@keyframes pl{50%{transform:scale(1.35)}}
+/* hero */
+.hero{padding:34px 0 22px;background:radial-gradient(circle at 85% 10%,#ffd64f33,transparent 45%),radial-gradient(circle at 0% 90%,#00b0f422,transparent 40%)}
+.hero h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.05;font-weight:900;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{color:var(--m);margin:12px 0 18px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:var(--c);border:1px solid #ffffff14;border-radius:30px;padding:7px 12px;font-size:.82rem;font-weight:600}
+.chip i{font-style:normal;margin-right:4px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#141414;font-weight:800;border-radius:14px;padding:14px 20px;text-decoration:none;box-shadow:0 8px 24px #ffd64f40;transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta.sec{background:var(--c2);color:var(--t);box-shadow:none;margin-left:6px}
+/* tabs */
+.tabs{display:flex;gap:8px;margin:8px 0 18px;background:var(--c);padding:5px;border-radius:14px;position:sticky;top:66px;z-index:30}
+.tabs button{flex:1;background:transparent;color:var(--m);padding:11px 6px;border-radius:10px;font-weight:700;font-size:.9rem}
+.tabs button.on{background:var(--y);color:#141414}
+.view{display:none}.view.on{display:block;animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+/* menu */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.cats button{flex:none;background:var(--c);color:var(--t);border:1px solid #ffffff1a;border-radius:30px;padding:8px 15px;font-weight:600;font-size:.86rem}
+.cats button.on{background:var(--p);border-color:var(--p);color:#fff}
+.layout{display:grid;gap:18px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:140px}body{padding-bottom:20px}#bar{display:none!important}}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--c);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid #ffffff0d}
+.item .top{display:flex;gap:12px;align-items:center}
+.ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;flex:none}
+.item h3{font-size:1rem}
+.item .d{font-size:.8rem;color:var(--m)}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font-weight:800;color:var(--y)}
+.add{background:var(--g);color:#fff;border-radius:10px;padding:8px 13px;font-weight:700;font-size:.85rem;transition:transform .12s}
+.add:active{transform:scale(.94)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+select,input,textarea{width:100%;background:var(--c2);color:var(--t);border:1px solid #ffffff1f;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+.opts select{font-size:14px;padding:7px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--b);border-color:transparent}
+.tag{font-size:.68rem;background:#fc577822;color:var(--p);padding:2px 7px;border-radius:10px;font-weight:700;margin-left:4px}
+.note{font-size:.75rem;color:var(--m);margin-top:10px}
+/* cart */
+#cart{background:var(--c);border-radius:var(--r);padding:16px;border:1px solid #ffd64f30}
+#cart h2{font-size:1.1rem;margin-bottom:10px}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #ffffff1a;font-size:.88rem}
+.line .n{flex:1}.line .n small{display:block;color:var(--m);font-size:.74rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--c2);color:var(--t);font-weight:800}
+.empty{color:var(--m);font-size:.88rem;padding:12px 0}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:1.15rem;margin:12px 0}
+form label{display:block;font-size:.8rem;color:var(--m);margin:10px 0 4px;font-weight:600}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--c2);border:2px solid transparent;border-radius:12px;padding:10px;font-size:.82rem;text-align:center;font-weight:700;color:var(--t)}
+.slot.on{border-color:var(--y);background:#ffd64f18}
+.pay{background:#11b76b18;border:1px solid #11b76b55;color:#7ee2b0;border-radius:10px;padding:9px;font-size:.8rem;margin-top:10px}
+.submit{width:100%;background:var(--p);color:#fff;font-weight:800;padding:15px;border-radius:14px;margin-top:14px;font-size:1rem}
+.submit:disabled{opacity:.45}
+/* bottom bar */
+#bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--y);color:#141414;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px #0008}
+#bar.show{display:flex}
+/* confirmation + gérant */
+#done{display:none;margin-top:18px}
+.okbox{background:#11b76b1c;border:1px solid var(--g);border-radius:var(--r);padding:16px}
+.okbox h3{color:#7ee2b0;font-size:1.15rem}
+.mgr{margin-top:14px;background:#0b141a;border-radius:var(--r);overflow:hidden;border:1px solid #25d36655}
+.mgr .hd{background:#202c33;padding:10px 14px;font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mgr .hd span{color:#25d366}
+.bubble{background:#005c4b;margin:14px;padding:12px;border-radius:12px 12px 12px 3px;font-size:.84rem;white-space:pre-line;max-width:92%}
+.bubble .tm{display:block;text-align:right;font-size:.68rem;color:#ffffffa0;margin-top:4px}
+.mgr .ac{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.mgr .ac button,.mgr .ac a{flex:1;min-width:140px;text-align:center;border-radius:10px;padding:11px;font-weight:700;font-size:.85rem;text-decoration:none}
+.bconf{background:#25d366;color:#0b141a}
+.bwa{background:#202c33;color:#fff;border:1px solid #ffffff22}
+.bconf.ok{background:#1e3a2f;color:#7ee2b0}
+/* kitchen */
+.kh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kh h2{font-size:1.25rem}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--c);border-radius:12px;padding:7px 11px;font-size:.78rem;font-weight:700}
+.stat b{font-size:1rem;margin-right:3px}
+.prod{background:#00b0f41a;border:1px solid #00b0f455;color:#9fe2ff;border-radius:12px;padding:10px 12px;font-size:.8rem;margin-bottom:14px}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.orders{grid-template-columns:1fr 1fr 1fr}}
+.ord{background:var(--c);border-radius:var(--r);padding:14px;border-left:5px solid var(--p)}
+.ord.prep{border-color:var(--y)}.ord.ready{border-color:var(--g);opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;align-items:center}
+.ord .num{font-weight:900;font-size:1.05rem}
+.st{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:20px;background:#fc577830;color:var(--p)}
+.prep .st{background:#ffd64f30;color:var(--y)}.ready .st{background:#11b76b30;color:#7ee2b0}
+.ord ul{list-style:none;margin:9px 0;font-size:.86rem}
+.ord li{padding:3px 0}.ord li small{color:var(--m)}
+.ord .meta{font-size:.78rem;color:var(--m)}
+.ord .meta b{color:var(--t)}
+.ord .rm{background:#ffffff0d;border-radius:8px;padding:6px 8px;font-size:.78rem;margin-top:6px}
+.ord .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ord .btns button,.ord .btns a{flex:1;min-width:96px;padding:9px 6px;border-radius:9px;font-weight:700;font-size:.78rem;text-align:center;text-decoration:none}
+.b1{background:var(--y);color:#141414}.b2{background:var(--g);color:#fff}.b3{background:#25d366;color:#0b141a}
+.b1:disabled,.b2:disabled{opacity:.35}
+.kempty{background:var(--c);border-radius:var(--r);padding:28px;text-align:center;color:var(--m)}
+.reset{background:transparent;color:var(--m);font-size:.78rem;text-decoration:underline;margin-top:12px}
+/* roi + contact */
+section.blk{padding:44px 0 10px}
+section.blk h2{font-size:1.5rem;margin-bottom:14px;letter-spacing:-.5px}
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--c);border-radius:var(--r);padding:18px;border-top:4px solid var(--y)}
+.rc:nth-child(2){border-color:var(--b)}.rc:nth-child(3){border-color:var(--g)}
+.rc .big{font-size:1.8rem;font-weight:900}
+.rc p{color:var(--m);font-size:.87rem;margin-top:4px}
+.contact{display:grid;gap:10px}
+@media(min-width:700px){.contact{grid-template-columns:repeat(2,1fr)}}
+.ct{background:var(--c);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;text-decoration:none}
+.ct .e{font-size:1.4rem}.ct small{display:block;color:var(--m);font-size:.75rem}
+footer{text-align:center;color:var(--m);font-size:.76rem;padding:30px 16px 20px}
+footer a{color:var(--y)}
+/* assistant */
+#bot{position:fixed;right:14px;bottom:86px;z-index:50}
+@media(min-width:900px){#bot{bottom:20px}}
+#botBtn{background:#fff;color:#141414;border-radius:30px;padding:10px 14px;font-weight:800;font-size:.82rem;box-shadow:0 8px 24px #0007}
+#botPanel{display:none;position:absolute;right:0;bottom:52px;width:min(320px,calc(100vw - 28px));background:#1c1c1c;border:1px solid #ffffff22;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #000a}
+#botPanel.on{display:block;animation:fd .2s}
+#botPanel .bh{background:var(--p);color:#fff;padding:11px 14px;font-weight:800;font-size:.9rem;display:flex;justify-content:space-between}
+#botPanel .bh button{background:none;color:#fff;font-size:1.2rem}
+#msgs{max-height:260px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.84rem}
+.mb{background:var(--c2);padding:9px 11px;border-radius:12px 12px 12px 3px;max-width:90%}
+.mu{background:var(--b);color:#fff;align-self:flex-end;border-radius:12px 12px 3px 12px;padding:8px 11px;max-width:85%}
+.mb a{color:var(--y)}
+.qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.qs button{background:#ffffff0d;color:var(--t);border:1px solid #ffffff1f;border-radius:10px;padding:8px;text-align:left;font-size:.8rem}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.86rem;z-index:60;box-shadow:0 10px 30px #0008;animation:fd .2s}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <b>Aperçu Click & Collect personnalisé conçu pour Giga Tacos Pontaise</b> — ✅ Click & Collect direct (0 % commission UberEats/Deliveroo) • 📱 Vraie carte + panier mobile en 30 secondes • 📟 Commandes reçues en direct sur écran cuisine / WhatsApp
+  <div class="acts"><button onclick="go('menu')">Tester la commande ↓</button><a class="ghost" href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Giga%20Tacos">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">
+    <img src="https://gigatacos.ch/wp-content/uploads/2023/10/Giga-Tacos.png" alt="Giga Tacos" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+    <div><div class="nm">GIGA <span>TACOS</span></div><small>Lausanne · Pontaise</small></div>
+  </a>
+  <button class="kbtn" onclick="tab('kitchen');go('app')">📟 Cuisine <span class="badge" id="kCount">0</span></button>
+</div></header>
+<template id="logoTpl"><svg width="40" height="40" viewBox="0 0 64 64" aria-label="Giga Tacos"><rect width="64" height="64" rx="16" fill="#ffd64f"/><path d="M12 40c0-11 9-20 20-20s20 9 20 20z" fill="#fc5778"/><path d="M16 40c2-8 9-14 16-14s14 6 16 14" fill="none" stroke="#11b76b" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="33" r="2.5" fill="#ffd64f"/><circle cx="36" cy="31" r="2.5" fill="#00b0f4"/><text x="32" y="56" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#141414">GIGA</text></svg></template>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Ton French Tacos,<br><em>prêt en 15-20 min.</em></h1>
+  <p>Original French Tacos depuis 2013. Compose ton tacos (taille, viande, sauce), commande en 30 secondes et récupère-le au 42 Rue de la Pontaise — paiement au comptoir, sans attente.</p>
+  <div class="chips">
+    <span class="chip"><i>💸</i>0 % commission plateforme</span>
+    <span class="chip"><i>⚡</i>Panier mobile en 30 s</span>
+    <span class="chip"><i>📟</i>Reçu direct en cuisine / WhatsApp</span>
+  </div>
+  <a class="cta" href="#app" onclick="tab('order')">🌮 Commander maintenant</a><a class="cta sec" href="#app" onclick="tab('kitchen')">📟 Voir l’écran Cuisine</a>
+</div></section>
+
+<div class="wrap" id="app">
+  <div class="tabs">
+    <button id="tOrder" class="on" onclick="tab('order')">🌮 Commander</button>
+    <button id="tKitchen" onclick="tab('kitchen')">📟 Cuisine / Commandes reçues <span class="badge" id="kCount2">0</span></button>
+  </div>
+
+  <div class="view on" id="vOrder">
+    <div class="layout">
+      <div id="menu">
+        <div class="cats" id="cats"></div>
+        <div class="grid" id="grid"></div>
+        <p class="note">Prix en CHF indicatifs pour la démo — remplacés par vos vrais tarifs à l’installation.</p>
+      </div>
+      <aside id="cart">
+        <h2>🛒 Ton panier</h2>
+        <div id="lines"></div>
+        <div class="tot"><span>Total</span><span id="total">0.00 CHF</span></div>
+        <form id="form" autocomplete="on">
+          <label>Retrait</label>
+          <div class="slots">
+            <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+            <button type="button" class="slot" data-s="time">🕒 Horaire précis<br><small>choisir</small></button>
+          </div>
+          <select id="time" style="display:none;margin-top:8px"></select>
+          <label for="name">Prénom / Nom</label>
+          <input id="name" required placeholder="Ex : Yanis" maxlength="40">
+          <label for="tel">Téléphone</label>
+          <input id="tel" required type="tel" placeholder="078 123 45 67" maxlength="20">
+          <label for="rem">Remarque (optionnel)</label>
+          <textarea id="rem" rows="2" placeholder="Sans oignons, sauce à part…" maxlength="160"></textarea>
+          <div class="pay">💳 Paiement au comptoir (cash / carte / TWINT) au moment du retrait.</div>
+          <button class="submit" id="submit" disabled>Valider ma commande</button>
+        </form>
+      </aside>
+    </div>
+    <div id="done"></div>
+  </div>
+
+  <div class="view" id="vKitchen">
+    <div class="kh">
+      <h2>📟 Espace Cuisine — Commandes reçues</h2>
+      <div class="stats"><span class="stat" style="color:var(--p)"><b id="sW">0</b>en attente</span><span class="stat" style="color:var(--y)"><b id="sP">0</b>en préparation</span><span class="stat" style="color:#7ee2b0"><b id="sR">0</b>prêtes</span></div>
+    </div>
+    <div class="prod">ℹ️ En production, chaque commande arrive aussi directement sur votre WhatsApp / Email / tablette cuisine, avec sonnerie — même en plein rush.</div>
+    <div class="orders" id="orders"></div>
+    <button class="reset" onclick="if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}">Réinitialiser la démo</button>
+  </div>
+</div>
+
+<section class="blk"><div class="wrap">
+  <h2>Ce que ça change concrètement pour Giga Tacos</h2>
+  <div class="roi">
+    <div class="rc"><div class="big">0 %</div><b>de commission</b><p>Sur 20 tacos à ~15 CHF/jour passés en direct plutôt que via UberEats/Deliveroo, c’est ~75-90 CHF gardés chaque jour au lieu des 25-30 % reversés.</p></div>
+    <div class="rc"><div class="big">−70 %</div><b>d’appels pendant le rush</b><p>Commandes écrites, claires (taille, viande, sauce), sans erreur de prise au téléphone. L’équipe reste au plancha.</p></div>
+    <div class="rc"><div class="big">+15 %</div><b>de panier moyen</b><p>Boissons et snacks proposés au bon moment, 24/7 — y compris le soir et le week-end quand le téléphone ne répond pas.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="contact"><div class="wrap">
+  <h2>Giga Tacos Lausanne Pontaise</h2>
+  <div class="contact">
+    <a class="ct" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Pontaise+42+1018+Lausanne" target="_blank" rel="noopener"><span class="e">📍</span><span>42 Rue de la Pontaise<small>1018 Lausanne — itinéraire</small></span></a>
+    <a class="ct" href="https://wa.me/41789668844?text=Bonjour%20Giga%20Tacos%20Pontaise%20!" target="_blank" rel="noopener"><span class="e">💬</span><span>WhatsApp<small>+41 78 966 88 44</small></span></a>
+    <a class="ct" href="tel:+41789668844"><span class="e">📞</span><span>Appeler<small>+41 78 966 88 44</small></span></a>
+    <a class="ct" href="https://www.instagram.com/gigatacos.ch" target="_blank" rel="noopener"><span class="e">📸</span><span>Instagram<small>@gigatacos.ch</small></span></a>
+    <a class="ct" href="https://www.facebook.com/gigatacosofficiel" target="_blank" rel="noopener"><span class="e">👍</span><span>Facebook<small>gigatacosofficiel</small></span></a>
+    <a class="ct" href="https://gigatacos.ch/" target="_blank" rel="noopener"><span class="e">🌐</span><span>Site officiel<small>gigatacos.ch</small></span></a>
+  </div>
+</div></section>
+</main>
+
+<footer>© Giga Tacos — Original French Tacos depuis 2013 · Démo Click & Collect · <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre →</a></footer>
+
+<div id="bar" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="barQ">0 article</span><span>Voir le panier · <span id="barT">0.00</span> CHF →</span></div>
+
+<div id="bot">
+  <div id="botPanel">
+    <div class="bh">💬 Assistant Giga Tacos 24/7 <button onclick="bot()" aria-label="Fermer">×</button></div>
+    <div id="msgs"><div class="mb">Salut 👋 Je réponds à tes questions même quand l’équipe est en plein rush. Choisis une question :</div></div>
+    <div class="qs" id="qs"></div>
+  </div>
+  <button id="botBtn" onclick="bot()">💬 Assistant 24/7</button>
+</div>
+
+<script>
+const MEATS=["Viande hâchée (boeuf)","Escalope de poulet","Cordon bleu (poulet)","Merguez (boeuf)","Nuggets (poulet)","Kebab","Soudjouk (saucisson boeuf)","Végétarien (falafel)"];
+const SAUCES=["Fromagère","Ketchup","Mayonnaise","Cocktail","Blanche","Barbecue","Américaine","Biggy Burger","Tartare","Curry","Cheezy","Andalouse","Algérienne","Marocaine","Harissa","Samouraï","Poivre"];
+const MENU=[
+ {id:"tl",cat:"Tacos",n:"Tacos L",d:"1 viande · frites · sauce fromagère maison",p:12.9,e:"🌮",bg:"#ffd64f",cfg:1},
+ {id:"tlm",cat:"Tacos",n:"Tacos L Mixte",d:"2 viandes au choix · frites · fromagère",p:14.4,e:"🌮",bg:"#fc5778",cfg:2},
+ {id:"txl",cat:"Tacos",n:"Tacos XL",d:"2 viandes · frites · cheddar ou gruyère",p:16.9,e:"🌯",bg:"#00b0f4",cfg:2,tag:"Top"},
+ {id:"txxl",cat:"Tacos",n:"Tacos XXL",d:"3 viandes · grosse faim",p:20.9,e:"🌯",bg:"#11b76b",cfg:3},
+ {id:"tgiga",cat:"Tacos",n:"Tacos GIGA",d:"4 viandes · le défi de la maison",p:25.9,e:"🔥",bg:"#fc5778",cfg:4,tag:"Défi"},
+ {id:"fr",cat:"Snacks",n:"Frites",d:"Servies avec une sauce additionnelle",p:4.9,e:"🍟",bg:"#ffd64f"},
+ {id:"fa",cat:"Snacks",n:"Falafels",d:"6 pièces, croustillants",p:5.9,e:"🧆",bg:"#11b76b"},
+ {id:"nu",cat:"Snacks",n:"Nuggets (poulet)",d:"6 pièces + sauce",p:6.5,e:"🍗",bg:"#00b0f4"},
+ {id:"cc",cat:"Boissons",n:"Coca-Cola",d:"Canette 33 cl",p:3,e:"🥤",bg:"#fc5778"},
+ {id:"cz",cat:"Boissons",n:"Coca-Cola zéro",d:"Canette 33 cl",p:3,e:"🥤",bg:"#2a2a2a"},
+ {id:"tc",cat:"Boissons",n:"Thé froid citron",d:"50 cl",p:3.5,e:"🍋",bg:"#ffd64f"},
+ {id:"tp",cat:"Boissons",n:"Thé froid pêche",d:"50 cl",p:3.5,e:"🍑",bg:"#fc5778"},
+ {id:"ep",cat:"Boissons",n:"Eau plate",d:"50 cl",p:2.5,e:"💧",bg:"#00b0f4"},
+ {id:"eg",cat:"Boissons",n:"Eau gazeuse",d:"50 cl",p:2.5,e:"🫧",bg:"#00b0f4"},
+ {id:"rb",cat:"Boissons",n:"Red Bull",d:"25 cl",p:4,e:"⚡",bg:"#11b76b"}
+];
+const WA="41789668844";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chf=n=>n.toFixed(2);
+let cat="Tacos",cart=[],slot="asap";
+let orders=JSON.parse(localStorage.getItem("gt_orders")||"[]");
+let seq=+localStorage.getItem("gt_seq")||100;
+function save(){localStorage.setItem("gt_orders",JSON.stringify(orders));localStorage.setItem("gt_seq",seq)}
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function tab(t){
+  $("#tOrder").classList.toggle("on",t==="order");$("#tKitchen").classList.toggle("on",t==="kitchen");
+  $("#vOrder").classList.toggle("on",t==="order");$("#vKitchen").classList.toggle("on",t==="kitchen");
+  if(t==="kitchen")renderK();
+}
+/* menu */
+function renderCats(){
+  $("#cats").innerHTML=["Tacos","Snacks","Boissons"].map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderCats();renderMenu()">${{Tacos:"🌮",Snacks:"🍟",Boissons:"🥤"}[c]} ${c}</button>`).join("");
+}
+function opt(a){return a.map(x=>`<option>${x}</option>`).join("")}
+function renderMenu(){
+  $("#grid").innerHTML=MENU.filter(m=>m.cat===cat).map(m=>`
+  <div class="item"><div class="top"><div class="ico" style="background:${m.bg}22;border:1px solid ${m.bg}66">${m.e}</div>
+  <div><h3>${m.n}${m.tag?`<span class="tag">${m.tag}</span>`:""}</h3><div class="d">${m.d}</div></div></div>
+  ${m.cfg?`<div class="opts"><select id="m_${m.id}" aria-label="Viande">${opt(MEATS)}</select><select id="s_${m.id}" aria-label="Sauce">${opt(SAUCES)}</select></div>`:""}
+  <div class="row"><span class="price">${chf(m.p)} CHF</span><button class="add" onclick="add('${m.id}',this)">+ Ajouter</button></div></div>`).join("");
+}
+function add(id,btn){
+  const m=MENU.find(x=>x.id===id);let opts="";
+  if(m.cfg){opts=$("#m_"+id).value+(m.cfg>1?" + au choix":"")+" · sauce "+$("#s_"+id).value}
+  const key=id+"|"+opts;const l=cart.find(x=>x.key===key);
+  l?l.q++:cart.push({key,id,n:m.n,o:opts,p:m.p,q:1});
+  btn.textContent="✓ Ajouté";setTimeout(()=>btn.textContent="+ Ajouter",900);
+  renderCart();
+}
+function qty(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);renderCart()}
+function renderCart(){
+  const tot=cart.reduce((s,l)=>s+l.p*l.q,0),n=cart.reduce((s,l)=>s+l.q,0);
+  $("#lines").innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><div class="n">${esc(l.n)}${l.o?`<small>${esc(l.o)}</small>`:""}</div>
+   <div class="qty"><button type="button" onclick="qty(${i},-1)" aria-label="Moins">−</button><b>${l.q}</b><button type="button" onclick="qty(${i},1)" aria-label="Plus">+</button></div>
+   <b style="min-width:58px;text-align:right">${chf(l.p*l.q)}</b></div>`).join(""):`<div class="empty">Ton panier est vide — ajoute un tacos 🌮</div>`;
+  $("#total").textContent=chf(tot)+" CHF";
+  $("#submit").disabled=!cart.length;
+  $("#submit").textContent=cart.length?`Valider ma commande · ${chf(tot)} CHF`:"Valider ma commande";
+  $("#bar").classList.toggle("show",n>0);$("#barQ").textContent=n+" article"+(n>1?"s":"");$("#barT").textContent=chf(tot);
+}
+/* créneaux */
+function fillTimes(){
+  const s=$("#time"),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);
+  let h="";for(let i=0;i<16;i++){const t=new Date(d.getTime()+i*15*60000);const v=t.toTimeString().slice(0,5);h+=`<option>${v}</option>`}
+  s.innerHTML=h;
+}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{
+  slot=b.dataset.s;document.querySelectorAll(".slot").forEach(x=>x.classList.toggle("on",x===b));
+  $("#time").style.display=slot==="time"?"block":"none";
+});
+/* commande */
+$("#form").onsubmit=e=>{
+  e.preventDefault();if(!cart.length)return;
+  const name=$("#name").value.trim(),tel=$("#tel").value.trim();
+  if(!name||tel.replace(/\D/g,"").length<9){toast("⚠️ Vérifie ton nom et ton téléphone");return}
+  const now=new Date();
+  const pick=slot==="asap"?"Dès que possible ("+new Date(now.getTime()+18*60000).toTimeString().slice(0,5)+" env.)":$("#time").value;
+  const o={id:"CMD-"+(++seq),name,tel,rem:$("#rem").value.trim(),pick,items:cart.map(l=>({n:l.n,o:l.o,q:l.q,p:l.p})),
+    total:cart.reduce((s,l)=>s+l.p*l.q,0),at:now.toTimeString().slice(0,5),st:"wait"};
+  orders.unshift(o);save();renderK();
+  ["kCount","kCount2"].forEach(id=>{const b=document.getElementById(id);b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse")});
+  showDone(o);cart=[];renderCart();$("#form").reset();
+};
+function recap(o){
+  return `🌮 NOUVELLE COMMANDE #${o.id}\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pick}\n\n`+o.items.map(i=>`${i.q}× ${i.n}${i.o?" ("+i.o+")":""}`).join("\n")+
+  (o.rem?`\n📝 ${o.rem}`:"")+`\n\n💰 Total : ${chf(o.total)} CHF — paiement au comptoir`;
+}
+function showDone(o){
+  const msg=recap(o);
+  $("#done").innerHTML=`<div class="okbox"><h3>✅ Commande #${o.id} envoyée !</h3>
+   <p style="margin-top:6px;font-size:.9rem">Merci ${esc(o.name)} — retrait : <b>${esc(o.pick)}</b> au 42 Rue de la Pontaise. Paiement au comptoir. Tu recevras un SMS/WhatsApp quand c’est prêt.</p></div>
+   <div class="mgr"><div class="hd">📲 Aperçu côté gérant : ce que VOUS recevez instantanément <span>● WhatsApp pro</span></div>
+   <div class="bubble">${esc(msg)}<span class="tm">${o.at} ✓✓</span></div>
+   <div class="ac"><button class="bconf" id="bconf">✅ Confirmer en 1 clic</button>
+   <a class="bwa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Tester sur WhatsApp ↗</a>
+   <button class="bwa" onclick="tab('kitchen');go('app')">📟 Voir en cuisine</button></div></div>`;
+  $("#done").style.display="block";
+  $("#bconf").onclick=function(){setStatus(o.id,"prep");this.textContent="✔ Confirmée — client prévenu (prête dans 15 min)";this.classList.add("ok");this.disabled=true};
+  setTimeout(()=>go("done"),100);
+}
+/* cuisine */
+function setStatus(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.st=st;save();renderK();toast(st==="prep"?"✅ #"+id+" acceptée — prête dans 15 min":"🔥 #"+id+" prête !")}
+function cliWA(o){
+  let d=o.tel.replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="41"+d.slice(1);
+  const t=o.st==="ready"?`Bonjour ${o.name}, ta commande #${o.id} est PRÊTE 🔥 Tu peux venir la récupérer au 42 Rue de la Pontaise. Total ${chf(o.total)} CHF à régler au comptoir. — Giga Tacos`
+   :`Bonjour ${o.name}, ta commande #${o.id} est confirmée ✅ Retrait : ${o.pick}. Total ${chf(o.total)} CHF. — Giga Tacos Pontaise`;
+  return `https://wa.me/${d}?text=${encodeURIComponent(t)}`;
+}
+function renderK(){
+  const c=s=>orders.filter(o=>o.st===s).length,active=c("wait")+c("prep");
+  $("#kCount").textContent=$("#kCount2").textContent=active;
+  $("#sW").textContent=c("wait");$("#sP").textContent=c("prep");$("#sR").textContent=c("ready");
+  const L={wait:"En attente",prep:"En préparation",ready:"Prête"};
+  $("#orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.st==="prep"?"prep":o.st==="ready"?"ready":""}">
+   <div class="oh"><span class="num">#${o.id}</span><span class="st">${L[o.st]}</span></div>
+   <div class="meta">Reçue à ${o.at} · Retrait <b>${esc(o.pick)}</b></div>
+   <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}${i.o?`<br><small>${esc(i.o)}</small>`:""}</li>`).join("")}</ul>
+   ${o.rem?`<div class="rm">📝 ${esc(o.rem)}</div>`:""}
+   <div class="meta" style="margin-top:6px">👤 <b>${esc(o.name)}</b> · ${esc(o.tel)} · <b>${chf(o.total)} CHF</b> (comptoir)</div>
+   <div class="btns"><button class="b1" ${o.st!=="wait"?"disabled":""} onclick="setStatus('${o.id}','prep')">✅ Accepter 15 min</button>
+   <button class="b2" ${o.st==="ready"?"disabled":""} onclick="setStatus('${o.id}','ready')">🔥 Prête</button>
+   <a class="b3" href="${cliWA(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join("")
+   :`<div class="kempty">Aucune commande pour l’instant.<br><br>👉 Passe une commande test dans l’onglet <b>🌮 Commander</b> : elle apparaîtra ici en direct.</div>`;
+}
+window.addEventListener("storage",e=>{if(e.key==="gt_orders"){orders=JSON.parse(e.newValue||"[]");renderK()}});
+/* assistant */
+const FAQ=[
+ ["📍 Où êtes-vous et quels horaires ?",`On est au <b>42 Rue de la Pontaise, 1018 Lausanne</b>. <a href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Pontaise+42+1018+Lausanne" target="_blank" rel="noopener">Itinéraire ↗</a><br>Horaires à jour sur <a href="https://gigatacos.ch/" target="_blank" rel="noopener">gigatacos.ch</a> — tu peux aussi commander ici à l’avance.`],
+ ["🌮 Carte & allergènes ?","Tailles L, L Mixte, XL, XXL et GIGA, 8 viandes (dont <b>végétarien falafel</b>) et 17 sauces. Nos tacos contiennent gluten et lactose (tortilla, fromagère, cheddar/gruyère). Une allergie ? Note-la dans « Remarque », l’équipe la verra en cuisine."],
+ ["⏱️ Délai de retrait ?","En moyenne <b>15-20 min</b> en « Dès que possible », ou choisis un horaire précis par tranche de 15 min. Tu paies au comptoir (cash, carte, TWINT) en récupérant ta commande."],
+ ["💬 Parler au gérant",`Bien sûr : <a href="https://wa.me/${WA}?text=Bonjour%20Giga%20Tacos%20Pontaise" target="_blank" rel="noopener">WhatsApp ↗</a> ou <a href="tel:+41789668844">appel au +41 78 966 88 44</a>.`]
+];
+$("#qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const m=$("#msgs");m.insertAdjacentHTML("beforeend",`<div class="mu">${FAQ[i][0]}</div>`);setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="mb">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+function bot(){$("#botPanel").classList.toggle("on")}
+/* init */
+renderCats();renderMenu();renderCart();fillTimes();renderK();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/giga-tacos-6ba7';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
