@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Popeye Snack — Click & Collect · La Grande-Motte</title>
+<meta name="description" content="Popeye Snack, 126 Allée de l'Épi à La Grande-Motte : commandez en ligne et retirez au comptoir, sans commission.">
+<meta name="theme-color" content="#0b2a4a">
+<style>
+:root{--navy:#0b2a4a;--navy2:#133e6b;--red:#e63b2e;--yellow:#ffc531;--green:#1fa463;--cream:#fff8ec;--ink:#1b2430;--mut:#6b7686;--line:#e9e2d4;--r:16px;--sh:0 10px 30px rgba(11,42,74,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:linear-gradient(90deg,#071d35,#0b2a4a);color:#e8f0fa;font-size:13px;position:relative}
+#promo .wrap{padding:10px 44px 10px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo b{color:var(--yellow)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:2px 9px;border-radius:99px;font-size:12px}
+#promo .go{background:var(--yellow);color:var(--navy);font-weight:700;padding:4px 12px;border-radius:99px;font-size:12px;text-decoration:none}
+#promo .mail{opacity:.85;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px;line-height:28px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:-.3px;color:var(--navy);line-height:1}
+.brand small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.kbtn{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.kbtn .cnt{background:var(--red);border-radius:99px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 6px}
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,74,.3),rgba(11,42,74,.92))}
+.hero .wrap{position:relative;z-index:1;padding:46px 18px 40px}
+.tag{display:inline-flex;gap:6px;align-items:center;background:rgba(255,197,49,.16);color:var(--yellow);border:1px solid rgba(255,197,49,.4);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:14px 0 10px;letter-spacing:-1px}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:560px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(230,59,46,.35)}
+.b-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.b-green{background:#25d366;color:#fff}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;max-width:620px}
+.benef div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:12px;line-height:1.3}
+.benef b{display:block;font-size:17px;color:var(--yellow)}
+/* Menu */
+section{padding:42px 0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.6px;color:var(--navy);line-height:1.15}
+.sub{color:var(--mut);margin:6px 0 18px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:62px;background:var(--cream);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:8px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.cat.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.layout{display:grid;gap:22px}
+.items{display:grid;gap:12px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;transition:box-shadow .2s}
+.item:hover{box-shadow:var(--sh)}
+.emo{width:62px;height:62px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#fff3d6,#ffe2b8)}
+.item .inf{flex:1;min-width:0}
+.item h3{font-size:15.5px;color:var(--navy)}
+.item p{font-size:13px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:800;color:var(--red);margin-top:3px}
+.add{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:9px 12px;border-radius:12px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:16px}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+/* Panier */
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);height:max-content}
+.cart h3{display:flex;justify-content:space-between;align-items:center;color:var(--navy)}
+.cl{list-style:none;margin:10px 0;max-height:240px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl .n{flex:1}
+.empty{color:var(--mut);font-size:14px;padding:12px 0}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--navy);margin:8px 0 12px}
+.save{background:#eafaf1;color:#137a47;font-size:12.5px;border-radius:10px;padding:7px 10px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #d9d2c3;font:inherit;font-size:16px;background:#fffdf8}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:600;text-align:left;background:#fffdf8}
+.slot.on{border-color:var(--red);background:#fff1ef}
+.pay{font-size:12.5px;color:var(--mut);margin:10px 0}
+.submit{width:100%;background:var(--red);color:#fff;font-weight:800;padding:15px;border-radius:14px;font-size:16px;margin-top:8px}
+.submit:disabled{opacity:.45}
+/* Barre mobile */
+#bar{position:fixed;left:12px;right:84px;bottom:14px;z-index:45;background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bar.show{display:flex}
+#bar span:last-child{background:var(--red);padding:6px 12px;border-radius:10px}
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(7,20,36,.6);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.close{width:34px;height:34px;border-radius:50%;background:#f1ede4;font-size:20px}
+.ok{background:#eafaf1;border-radius:14px;padding:14px;text-align:center}
+.ok big{display:block;font-size:26px;font-weight:900;color:var(--green)}
+.mgr{margin-top:16px;border:2px dashed #b8c6d8;border-radius:18px;padding:14px;background:#f5f8fc}
+.mgr h4{font-size:14px;color:var(--navy);margin-bottom:10px}
+.wa{background:#e5ddd5;border-radius:14px;padding:12px}
+.wa .top{display:flex;gap:8px;align-items:center;font-size:12px;color:#4a4a4a;margin-bottom:8px}
+.wa .ic{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-size:14px}
+.bub{background:#dcf8c6;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub small{display:block;text-align:right;color:#777;font-size:11px}
+.conf{width:100%;margin-top:10px;background:var(--green);color:#fff;font-weight:800;padding:13px;border-radius:12px}
+.conf.done{background:#0f6b3f}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+/* Cuisine */
+.kit{background:#0e1621;color:#e6edf6;border-radius:22px;padding:18px}
+.kit h2{color:#fff}
+.khead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.st{background:#1a2635;border-radius:10px;padding:6px 11px;font-size:12.5px}
+.st b{font-size:15px;margin-right:4px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7ee2a8}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.orders{display:grid;gap:12px}
+.ord{background:#1a2635;border-radius:16px;padding:14px;border-left:5px solid var(--yellow);animation:up .3s}
+.ord.prep{border-color:#ff8a3d}.ord.ready{border-color:#2ecc71;opacity:.85}
+.ord .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .id{font-weight:900;font-size:17px;color:#fff}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#3a3216;color:var(--yellow)}
+.prep .badge{background:#3d2614;color:#ffb07a}.ready .badge{background:#15372a;color:#7ee2a8}
+.ord ul{list-style:none;margin:8px 0;font-size:14px}
+.ord li b{color:var(--yellow)}
+.meta{font-size:12.5px;color:#9fb0c4}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button,.acts a{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;background:#263547;color:#fff;text-decoration:none}
+.acts .a1{background:#1fa463}.acts .a2{background:#e8692a}.acts .a3{background:#25d366;color:#08311a}
+.kempty{text-align:center;color:#8394a8;padding:26px;border:1px dashed #2d3d52;border-radius:16px;font-size:14px}
+.prod{font-size:12.5px;background:#16243a;border:1px solid #284468;color:#bcd3ee;padding:10px;border-radius:12px;margin-top:12px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.rc .i{font-size:28px}
+.rc h3{color:var(--navy);margin:6px 0 4px;font-size:17px}
+.rc p{font-size:14px;color:var(--mut)}
+.rc b{color:var(--red)}
+/* Contact */
+.contact{background:var(--navy);color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
+.contact a.l{display:flex;gap:10px;align-items:center;text-decoration:none;background:rgba(255,255,255,.08);padding:12px 14px;border-radius:14px}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 18px 10px}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:14px;z-index:50}
+#botBtn{background:var(--yellow);color:var(--navy);font-weight:800;border-radius:99px;padding:0 16px;height:56px;box-shadow:0 10px 25px rgba(0,0,0,.25);font-size:14px}
+#botBox{position:absolute;right:0;bottom:66px;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden;display:none}
+#botBox.show{display:block;animation:up .25s}
+.bh{background:var(--navy);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+.bb{padding:12px;max-height:300px;overflow:auto;font-size:13.5px}
+.msg{background:#f1ede4;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.msg.me{background:var(--navy);color:#fff;margin-left:30px}
+.qs{display:grid;gap:6px;padding:0 12px 12px}
+.qs button{text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fffdf8}
+@media(max-width:520px){#botBtn .t{display:none}#botBtn{width:56px;padding:0}}
+@media(min-width:900px){
+ .layout{grid-template-columns:1fr 380px}
+ .cart{position:sticky;top:80px}
+ #bar{display:none!important}
+ body{padding-bottom:0}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr}
+ .orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .ov{align-items:center}.sheet{border-radius:22px}
+}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+ <span>✨ Aperçu Click & Collect personnalisé conçu pour <b>Popeye Snack</b></span>
+ <span class="chips"><span class="chip">0 % commission UberEats/Deliveroo</span><span class="chip">Carte + panier mobile en 30 s</span><span class="chip">Commandes en direct cuisine / WhatsApp</span></span>
+ <a class="go" href="#carte">Tester la commande ↓</a>
+ <a class="mail" href="mailto:yliesmess@gmail.com?subject=Popeye%20Snack%20-%20Click%20%26%20Collect">Me répondre →</a>
+ <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+ <a href="#" class="brand" aria-label="Popeye Snack">
+  <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+   <circle cx="32" cy="32" r="31" fill="#0b2a4a"/><circle cx="32" cy="32" r="26" fill="none" stroke="#ffc531" stroke-width="2" stroke-dasharray="3 4"/>
+   <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="17" r="4"/><path d="M32 21v26M24 28h16M18 38c2 8 8 11 14 11s12-3 14-11"/><path d="M15 41l3-3 4 3M49 41l-3-3-4 3"/>
+   </g><circle cx="32" cy="17" r="1.6" fill="#e63b2e"/>
+  </svg>
+  <span><strong>Popeye <span style="color:#e63b2e">Snack</span></strong><small>La Grande-Motte · Click & Collect</small></span>
+ </a>
+ <button class="kbtn" onclick="goKitchen()">📟 <span class="hide-s">Cuisine</span><span class="cnt" id="kc">0</span></button>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+ <div class="wrap">
+  <span class="tag">⚓ 126 Allée de l'Épi · La Grande-Motte</span>
+  <h1>Commandez, on prépare,<br><span>vous récupérez.</span></h1>
+  <p>Burgers, tacos, paninis et frites minute à deux pas de la plage. Commandez en 30 secondes depuis votre téléphone, retirez sans attendre et payez au comptoir.</p>
+  <div class="cta">
+   <a class="btn b-red" href="#carte">🍔 Commander maintenant</a>
+   <button class="btn b-ghost" onclick="goKitchen()">📟 Voir l’écran Cuisine / Commandes reçues</button>
+  </div>
+  <div class="benef">
+   <div><b>0 %</b>commission plateforme</div>
+   <div><b>30 s</b>pour commander sur mobile</div>
+   <div><b>Live</b>écran cuisine + WhatsApp</div>
+  </div>
+ </div>
+</section>
+
+<section id="carte"><div class="wrap">
+ <h2>La carte — Click & Collect</h2>
+ <p class="sub">Ajoutez vos envies, choisissez l’heure de retrait. Paiement sur place (CB ou espèces). <em style="font-size:12px">Carte de démonstration : vos vrais produits et prix sont intégrés à la mise en ligne.</em></p>
+ <div class="cats" id="cats"></div>
+ <div class="layout">
+  <div class="items" id="items"></div>
+  <aside class="cart" id="panier">
+   <h3>🛍️ Votre commande <span id="cn" style="font-size:13px;color:var(--mut)"></span></h3>
+   <ul class="cl" id="cl"></ul>
+   <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+   <div class="save" id="save" style="display:none"></div>
+   <form id="f" autocomplete="on">
+    <label>Retrait</label>
+    <div class="slots">
+     <button type="button" class="slot on" data-s="asap">⚡ Dès que possible<br><small>15-20 min</small></button>
+     <button type="button" class="slot" data-s="time">🕒 Horaire précis<br><small>choisir un créneau</small></button>
+    </div>
+    <select id="hr" style="display:none;margin-top:8px" aria-label="Créneau"></select>
+    <label for="nm">Prénom / Nom</label><input id="nm" required placeholder="Ex : Julien" autocomplete="name">
+    <label for="tl">Téléphone</label><input id="tl" required type="tel" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+    <label for="rq">Remarque (optionnel)</label><textarea id="rq" rows="2" placeholder="Sans oignons, sauce à part…"></textarea>
+    <p class="pay">💳 Paiement au comptoir au moment du retrait — aucune carte bancaire demandée en ligne.</p>
+    <button class="submit" id="sb" disabled>Ajoutez un article</button>
+   </form>
+  </aside>
+ </div>
+</div></section>
+
+<section id="cuisine"><div class="wrap"><div class="kit">
+ <div class="khead">
+  <div><h2>📟 Espace Cuisine — Commandes reçues</h2><span class="live">Mise à jour en direct</span></div>
+  <div class="stats"><span class="st"><b id="s1">0</b>En attente</span><span class="st"><b id="s2">0</b>En préparation</span><span class="st"><b id="s3">0</b>Prêtes</span></div>
+ </div>
+ <div class="orders" id="orders"></div>
+ <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre <b>WhatsApp / Email / tablette cuisine</b> avec une sonnerie. Vous acceptez en 1 clic, le client est prévenu automatiquement.
+  <button onclick="clearOrders()" style="display:block;margin-top:8px;text-decoration:underline;font-size:12px;color:#8fb0d6">Réinitialiser la démo</button></div>
+</div></div></section>
+
+<section><div class="wrap">
+ <h2>Ce que ça change concrètement pour Popeye Snack</h2>
+ <p class="sub">Un outil simple, pensé pour le rush de midi et les soirées d’été à La Grande-Motte.</p>
+ <div class="roi">
+  <div class="rc"><div class="i">💶</div><h3>0 % de commission</h3><p>Sur une commande de 25 €, une plateforme garde <b>6 à 7,50 €</b>. Ici, vous gardez <b>100 %</b> du ticket. Pas d’abonnement ni de pourcentage.</p></div>
+  <div class="rc"><div class="i">📵</div><h3>Moins d’appels pendant le rush</h3><p>Les commandes arrivent écrites, sans erreur, directement en cuisine. Vous restez <b>derrière la plaque</b>, pas au téléphone.</p></div>
+  <div class="rc"><div class="i">📈</div><h3>Panier moyen en hausse</h3><p>Suggestions boisson + dessert, commandes le soir et le week-end, même quand le comptoir est plein : <b>plus de clients captés</b>.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="contact">
+  <div><h2 style="color:#fff">Popeye Snack</h2><p style="opacity:.85;margin-top:6px">126 Allée de l'Épi<br>34280 La Grande-Motte</p></div>
+  <div style="display:grid;gap:8px">
+   <a class="l" href="https://wa.me/33771278725?text=Bonjour%20Popeye%20Snack%20!" target="_blank" rel="noopener">💬 WhatsApp · 07 71 27 87 25</a>
+   <a class="l" href="tel:+33771278725">📞 Appeler · 07 71 27 87 25</a>
+   <a class="l" href="https://www.facebook.com/popeye.LGM" target="_blank" rel="noopener">👍 Facebook · popeye.LGM</a>
+   <a class="l" href="https://www.google.com/maps/search/?api=1&query=126+All%C3%A9e+de+l%27%C3%89pi+34280+La+Grande-Motte" target="_blank" rel="noopener">📍 Itinéraire</a>
+  </div>
+ </div>
+</div></section>
+
+<footer>© Popeye Snack · La Grande-Motte — Démo Click & Collect réalisée sur mesure · <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<div id="bar" onclick="document.getElementById('panier').scrollIntoView({behavior:'smooth'})"><span id="bq">0 article</span><span id="bt">Voir le panier · 0,00 €</span></div>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<div id="bot">
+ <div id="botBox">
+  <div class="bh"><span>💬 Assistant Popeye Snack</span><button onclick="toggleBot()" style="color:#fff">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds 24h/24. Que voulez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+ </div>
+ <button id="botBtn" onclick="toggleBot()">💬 <span class="t">Assistant 24/7</span></button>
+</div>
+
+<script>
+const MENU=[
+ {c:"Burgers",e:"🍔",n:"Burger Classic",d:"Steak haché, cheddar, salade, tomate, oignons, sauce maison",p:7.5},
+ {c:"Burgers",e:"🍔",n:"Double Cheese",d:"Double steak, double cheddar, cornichons, sauce burger",p:9.5},
+ {c:"Burgers",e:"🐔",n:"Chicken Crispy",d:"Filet de poulet pané, salade, sauce samouraï",p:8.5},
+ {c:"Tacos",e:"🌯",n:"Tacos 1 viande",d:"Poulet, kebab ou steak · sauce fromagère · frites",p:7.5},
+ {c:"Tacos",e:"🌯",n:"Tacos 2 viandes",d:"Deux viandes au choix · sauce fromagère · frites",p:9.5},
+ {c:"Tacos",e:"🥙",n:"Kebab galette",d:"Viande kebab, crudités, sauce blanche ou algérienne",p:8},
+ {c:"Paninis",e:"🥪",n:"Panini 3 fromages",d:"Mozzarella, chèvre, emmental",p:5.5},
+ {c:"Paninis",e:"🥪",n:"Panini Poulet curry",d:"Poulet mariné, curry doux, mozzarella",p:6},
+ {c:"Menus",e:"🍟",n:"Menu Burger",d:"Burger Classic + frites + boisson 33 cl",p:11},
+ {c:"Menus",e:"🍟",n:"Menu Tacos",d:"Tacos 1 viande + frites + boisson 33 cl",p:11},
+ {c:"Menus",e:"🧒",n:"Menu Enfant",d:"Cheeseburger ou nuggets + frites + jus + surprise",p:7},
+ {c:"Snacks",e:"🍟",n:"Frites maison",d:"Grande portion, sel de Camargue",p:3.5},
+ {c:"Snacks",e:"🍗",n:"Nuggets x6",d:"Avec sauce au choix",p:5},
+ {c:"Boissons & desserts",e:"🥤",n:"Canette 33 cl",d:"Coca, Coca zéro, Ice Tea, Orangina",p:2},
+ {c:"Boissons & desserts",e:"💧",n:"Eau 50 cl",d:"Plate ou gazeuse",p:1.5},
+ {c:"Boissons & desserts",e:"🍦",n:"Glace / Sundae",d:"Caramel, chocolat ou fraise",p:3.5},
+ {c:"Boissons & desserts",e:"🍫",n:"Tiramisu maison",d:"Spéculoos ou Nutella",p:3.5}
+];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const cats=[...new Set(MENU.map(m=>m.c))];
+let cur=cats[0],cart={},slot="asap";
+const KEY="popeye_orders_v1";
+let orders=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function renderCats(){$("cats").innerHTML=cats.map(c=>`<button class="cat ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")}
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;cur=b.dataset.c;renderCats();renderItems()};
+function renderItems(){
+ $("items").innerHTML=MENU.map((m,i)=>m.c!==cur?"":`<div class="item"><div class="emo">${m.e}</div><div class="inf"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>${cart[i]?`<div class="qty"><button data-m="${i}" aria-label="Moins">−</button><span>${cart[i]}</span><button data-p="${i}" aria-label="Plus">+</button></div>`:`<button class="add" data-p="${i}">+ Ajouter</button>`}</div>`).join("");
+}
+document.addEventListener("click",e=>{
+ const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
+ if(p){const i=+p.dataset.p;cart[i]=(cart[i]||0)+1;update()}
+ if(m){const i=+m.dataset.m;cart[i]--;if(cart[i]<=0)delete cart[i];update()}
+});
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+MENU[i].p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function update(){
+ renderItems();
+ const t=total(),n=count(),keys=Object.keys(cart);
+ $("cl").innerHTML=keys.length?keys.map(i=>`<li><span class="n">${MENU[i].n}<br><small style="color:var(--mut)">${eur(MENU[i].p)}</small></span><span class="qty"><button data-m="${i}">−</button><span>${cart[i]}</span><button data-p="${i}">+</button></span><b style="min-width:62px;text-align:right">${eur(MENU[i].p*cart[i])}</b></li>`).join(""):`<li class="empty">Votre panier est vide — ajoutez un burger, un tacos… 🍔</li>`;
+ $("tot").textContent=eur(t);$("cn").textContent=n?n+" article"+(n>1?"s":""):"";
+ const hasDrink=keys.some(i=>MENU[i].c==="Boissons & desserts"||MENU[i].c==="Menus");
+ $("save").style.display=n?"block":"none";
+ $("save").innerHTML=hasDrink?`✅ Commande directe : vous économisez ~${eur(t*.28)} de commission plateforme pour le snack.`:`🥤 Ajoutez une boisson fraîche pour 2 € ? <button type="button" data-p="13" style="text-decoration:underline;font-weight:700;color:#137a47">+ Canette</button>`;
+ $("sb").disabled=!n;$("sb").textContent=n?`Valider ma commande · ${eur(t)}`:"Ajoutez un article";
+ $("bar").classList.toggle("show",n>0);$("bq").textContent=n+" article"+(n>1?"s":"");$("bt").textContent="Voir le panier · "+eur(t);
+}
+function fillSlots(){
+ const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);let o="";
+ for(let k=0;k<10;k++){const h=d.toTimeString().slice(0,5).replace(":","h");o+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+ $("hr").innerHTML=o;
+}
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.dataset.s;$("hr").style.display=slot==="time"?"block":"none"});
+
+function save(){localStorage.setItem(KEY,JSON.stringify(orders));renderKitchen()}
+function nextId(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function pickup(){if(slot==="asap"){const d=new Date(Date.now()+18*60000);return "Dès que possible (~"+d.toTimeString().slice(0,5).replace(":","h")+")"}return "À "+$("hr").value}
+function waText(o){return `🍔 *Nouvelle commande ${o.id}* — Popeye Snack\n👤 ${o.name} · ${o.tel}\n🕒 Retrait : ${o.pickup}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.note?"\n📝 "+o.note:""}`}
+
+$("f").onsubmit=e=>{
+ e.preventDefault();if(!count())return;
+ const name=$("nm").value.trim(),tel=$("tl").value.trim();
+ if(!name||tel.replace(/\D/g,"").length<9){alert("Merci d’indiquer votre nom et un numéro de téléphone valide.");return}
+ const num=nextId();
+ const o={num,id:"#CMD-"+num,name,tel,note:$("rq").value.trim(),pickup:pickup(),items:Object.entries(cart).map(([i,q])=>({n:MENU[i].n,q})),total:total(),status:"wait",at:Date.now()};
+ orders.unshift(o);save();showConfirm(o);
+ cart={};update();$("rq").value="";
+};
+
+function showConfirm(o){
+ const txt=waText(o);
+ $("sheet").innerHTML=`<div class="hd"><b style="color:var(--navy)">Commande envoyée ✅</b><button class="close" onclick="closeOv()">×</button></div>
+ <div class="ok"><big>${o.id}</big>Merci ${esc(o.name)} ! Retrait : <b>${esc(o.pickup)}</b><br>Total ${eur(o.total)} — à régler au comptoir.<br><small>126 Allée de l'Épi, La Grande-Motte</small></div>
+ <div class="mgr"><h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+  <div class="wa"><div class="top"><span class="ic">✆</span><b>WhatsApp · Popeye Snack Commandes</b><span style="margin-left:auto">maintenant</span></div>
+  <div class="bub">${esc(txt).replace(/\*(.+?)\*/g,"<b>$1</b>")}<small>${new Date().toTimeString().slice(0,5)} ✓✓</small></div></div>
+  <button class="conf" id="cf">✅ Confirmer en 1 clic (prête dans 15 min)</button>
+  <p class="note">Le client reçoit automatiquement : « Votre commande ${o.id} est acceptée, prête dans 15 min ». La commande apparaît aussi sur l’écran cuisine ci-dessous.</p>
+  <a class="btn b-green" style="width:100%;margin-top:10px;font-size:14px" target="_blank" rel="noopener" href="https://wa.me/33771278725?text=${encodeURIComponent(txt)}">📲 Envoyer réellement ce récap au 07 71 27 87 25</a>
+ </div>
+ <button class="btn" style="width:100%;margin-top:10px;background:var(--navy);color:#fff" onclick="closeOv();goKitchen()">📟 Voir l’écran Cuisine</button>`;
+ $("ov").classList.add("show");
+ $("cf").onclick=function(){setStatus(o.num,"prep");this.classList.add("done");this.textContent="✔ Confirmée — client prévenu · prête vers "+new Date(Date.now()+15*60000).toTimeString().slice(0,5).replace(":","h");this.disabled=true};
+}
+function closeOv(){$("ov").classList.remove("show")}
+$("ov").onclick=e=>{if(e.target.id==="ov")closeOv()};
+
+const LBL={wait:"🟡 En attente",prep:"🔥 En préparation",ready:"✅ Prête"};
+function setStatus(n,s){const o=orders.find(x=>x.num===n);if(o){o.status=s;if(s==="prep")o.eta=Date.now()+15*60000;save()}}
+function clientWa(o){let d=o.tel.replace(/\D/g,"");if(d.startsWith("0"))d="33"+d.slice(1);const msg=o.status==="ready"?`Bonjour ${o.name}, votre commande ${o.id} est PRÊTE 🎉 Vous pouvez venir la récupérer chez Popeye Snack (126 Allée de l'Épi). Total : ${eur(o.total)}.`:`Bonjour ${o.name}, Popeye Snack a bien reçu votre commande ${o.id} ✅\n${o.items.map(i=>i.q+"× "+i.n).join(", ")}\nRetrait : ${o.pickup} · Total ${eur(o.total)}`;return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`}
+function renderKitchen(){
+ const c={wait:0,prep:0,ready:0};orders.forEach(o=>c[o.status]++);
+ $("s1").textContent=c.wait;$("s2").textContent=c.prep;$("s3").textContent=c.ready;$("kc").textContent=c.wait+c.prep;
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status==="prep"?"prep":o.status==="ready"?"ready":""}">
+  <div class="r1"><span class="id">${o.id}</span><span class="badge">${LBL[o.status]}</span></div>
+  <div class="meta">👤 ${esc(o.name)} · ${esc(o.tel)} · reçue à ${new Date(o.at).toTimeString().slice(0,5)}</div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+  ${o.note?`<div class="meta" style="color:#ffd27a">📝 ${esc(o.note)}</div>`:""}
+  <div class="meta">🕒 ${esc(o.pickup)}${o.eta&&o.status==="prep"?" · prête vers "+new Date(o.eta).toTimeString().slice(0,5):""} · 💶 <b style="color:#fff">${eur(o.total)}</b> au comptoir</div>
+  <div class="acts">${o.status==="wait"?`<button class="a1" onclick="setStatus(${o.num},'prep')">✅ Accepter 15 min</button>`:""}${o.status!=="ready"?`<button class="a2" onclick="setStatus(${o.num},'ready')">🔥 Prête</button>`:`<button onclick="removeOrder(${o.num})">🗑 Retirée</button>`}<a class="a3" target="_blank" rel="noopener" href="${clientWa(o)}">📲 Récap WhatsApp</a></div>
+ </div>`).join(""):`<div class="kempty">Aucune commande pour l’instant.<br>👉 Passez une commande test depuis la carte : elle apparaîtra ici instantanément.</div>`;
+}
+function removeOrder(n){orders=orders.filter(o=>o.num!==n);save()}
+function clearOrders(){if(confirm("Effacer toutes les commandes de démo ?")){orders=[];save()}}
+function goKitchen(){$("cuisine").scrollIntoView({behavior:"smooth"})}
+window.addEventListener("storage",e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||"[]");renderKitchen()}});
+
+/* Assistant */
+const FAQ=[
+ ["📍 Adresse & horaires ?","Nous sommes au <b>126 Allée de l'Épi, 34280 La Grande-Motte</b>. Les horaires à jour sont sur notre <a href='https://www.facebook.com/popeye.LGM' target='_blank' rel='noopener'>page Facebook</a> — ou demandez-les sur <a href='https://wa.me/33771278725' target='_blank' rel='noopener'>WhatsApp</a>."],
+ ["🍔 Carte & allergènes ?","Toute la carte est ci-dessus avec les prix. Pour les allergènes (gluten, lait, œuf, sésame…), indiquez-le dans la <b>remarque</b> de la commande ou demandez au comptoir : on vous renseigne."],
+ ["⏱️ Délai de retrait ?","En « Dès que possible », comptez <b>15 à 20 min</b>. Vous pouvez aussi choisir un horaire précis. Paiement au comptoir, CB ou espèces."],
+ ["👨‍🍳 Parler au gérant","Bien sûr ! 💬 <a href='https://wa.me/33771278725?text=Bonjour%20Popeye%20Snack' target='_blank' rel='noopener'><b>WhatsApp 07 71 27 87 25</b></a> ou 📞 <a href='tel:+33771278725'><b>appeler</b></a>."]
+];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const bb=$("bb");bb.insertAdjacentHTML("beforeend",`<div class="msg me">${FAQ[i][0]}</div>`);setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="msg">${FAQ[i][1]}</div>`);bb.scrollTop=bb.scrollHeight},350);bb.scrollTop=bb.scrollHeight}
+function toggleBot(){$("botBox").classList.toggle("show")}
+
+renderCats();fillSlots();update();renderKitchen();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/popeye-snack-2ce7';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
