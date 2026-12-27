@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charlie Fleuriste — Fleuriste à Nantes | Bouquets, mariages, événements</title>
+<meta name="description" content="Charlie Fleuriste, 10 Grand' Rue à Nantes : bouquets, compositions, mariages, deuil et événements. Estimation instantanée et commande sur WhatsApp.">
+<style>
+:root{--vert:#2f4a3a;--vert2:#3f6350;--rose:#d98a8f;--rose2:#f6e3e1;--creme:#fbf7f2;--txt:#2a2a28;--mut:#6d6a64;--or:#c9a36a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--txt);line-height:1.55;padding-bottom:76px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--vert);color:#fff;font-size:.84rem;padding:10px 44px 10px 14px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:0}
+#promo b{color:#f3d3cf}
+#promo .ben{opacity:.92}
+#promo button.go{background:var(--rose);color:#fff;border:0;border-radius:20px;padding:5px 12px;font-weight:600;cursor:pointer;font-size:.8rem}
+#promo a.rep{color:#f3d3cf;font-size:.78rem}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ece4da}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .n{font-family:Georgia,serif;font-size:1.2rem;color:var(--vert);font-weight:700;line-height:1}
+.logo .s{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.hcall{background:var(--vert);color:#fff;text-decoration:none;padding:9px 14px;border-radius:30px;font-weight:600;font-size:.88rem}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#e9d6cf,#cfdccf)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,40,30,.35),rgba(25,40,30,.75))}
+.hero .wrap{position:relative;z-index:2;color:#fff;padding:70px 18px 60px}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;font-size:.8rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);max-width:640px}
+.hero p{max-width:560px;margin:14px 0 22px;font-size:1.05rem;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:30px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:.98rem}
+.b-rose{background:var(--rose);color:#fff}
+.b-wa{background:#25d366;color:#fff}
+.b-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;opacity:.95}
+section{padding:56px 0}
+.kick{color:var(--rose);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--vert);margin:6px 0 10px}
+.lead{color:var(--mut);max-width:620px}
+/* calculateur */
+.calc{display:grid;gap:22px;margin-top:26px}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr;align-items:start}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 8px 30px rgba(47,74,58,.08);padding:22px;border:1px solid #efe7dc}
+.step{font-weight:700;color:var(--vert);margin:16px 0 8px;font-size:.95rem}
+.step:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.chips.c3{grid-template-columns:repeat(3,1fr)}}
+.chip{border:1.5px solid #e6ddd1;background:var(--creme);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;font-size:.88rem;transition:.15s;user-select:none}
+.chip .e{font-size:1.35rem;display:block}
+.chip.on{border-color:var(--vert);background:#eaf1ec;color:var(--vert);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--vert)}
+.rangeval{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut)}
+.rangeval b{color:var(--vert);font-size:1rem}
+.f2{display:grid;gap:10px}
+@media(min-width:560px){.f2{grid-template-columns:1fr 1fr}}
+label.l{font-size:.8rem;color:var(--mut);display:block;margin-bottom:3px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1.5px solid #e6ddd1;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);border-color:transparent}
+.est{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff;border-radius:14px;padding:18px;margin-top:18px;text-align:center}
+.est small{opacity:.85;display:block}
+.est .p{font-family:Georgia,serif;font-size:2.1rem;font-weight:700;margin:4px 0}
+.err{color:#b4453f;font-size:.85rem;margin-top:8px;display:none}
+.submit{width:100%;justify-content:center;margin-top:14px;font-size:1.02rem}
+/* gérant */
+.gerant{position:sticky;top:80px}
+.gh{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--vert);margin-bottom:4px}
+.live{width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.phone{background:#e5ddd5;border-radius:18px;padding:14px;margin-top:12px;background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:12px 12px}
+.wahead{background:#075e54;color:#fff;border-radius:12px 12px 0 0;margin:-14px -14px 12px;padding:10px 14px;font-size:.88rem;display:flex;justify-content:space-between}
+.bubble{background:#fff;border-radius:0 12px 12px 12px;padding:12px 14px;font-size:.86rem;box-shadow:0 1px 1px rgba(0,0,0,.1);position:relative}
+.bubble .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #eee;padding:4px 0}
+.bubble .row span:first-child{color:var(--mut)}
+.bubble .row span:last-child{font-weight:600;text-align:right}
+.badge{display:inline-block;background:#fdecc8;color:#8a5a00;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:6px}
+.badge.hot{background:#fde0de;color:#a13a33}
+.time{font-size:.7rem;color:#999;text-align:right;margin-top:6px}
+.confirm{width:100%;justify-content:center;margin-top:12px;background:var(--vert);color:#fff}
+.confirm.done{background:#25d366}
+.ok-msg{display:none;margin-top:10px;background:#dcf8c6;border-radius:12px 0 12px 12px;padding:10px 12px;font-size:.84rem;margin-left:30px}
+.hint{font-size:.78rem;color:var(--mut);margin-top:10px;text-align:center}
+.placeholder{color:var(--mut);font-size:.88rem;text-align:center;padding:18px 6px}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal figure{border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative;background:linear-gradient(135deg,var(--rose2),#dfe8df)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 10px;color:#fff;font-weight:600;font-size:.88rem;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+/* ROI */
+.roi{display:grid;gap:14px;margin-top:24px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card .ic{font-size:1.8rem}
+.roi h3{color:var(--vert);margin:8px 0 6px;font-size:1.2rem}
+.roi p{color:var(--mut);font-size:.92rem}
+.roi .big{font-family:Georgia,serif;font-size:1.6rem;color:var(--rose);font-weight:700}
+.guar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.guar span{background:#fff;border:1px solid #eadfd2;border-radius:20px;padding:7px 13px;font-size:.85rem}
+/* contact */
+.contact{background:var(--vert);color:#fff}
+.contact h2{color:#fff}
+.contact .grid{display:grid;gap:18px;margin-top:20px}
+@media(min-width:760px){.contact .grid{grid-template-columns:1fr 1fr}}
+.contact .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff;box-shadow:none}
+.contact .card p{margin:6px 0}
+iframe{width:100%;height:240px;border:0;border-radius:14px}
+footer{background:#22362b;color:#cfd8d1;font-size:.8rem;text-align:center;padding:20px 18px}
+/* sticky bar */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px;background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+.sbar a{flex:1;justify-content:center;padding:12px 8px;font-size:.92rem}
+@media(min-width:900px){.sbar{left:auto;right:18px;bottom:18px;border-radius:40px;width:auto}.sbar a{flex:none;padding:12px 18px}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  <div class="wrap">
+    <span>✨ Aperçu personnalisé conçu pour <b>Charlie Fleuriste</b> —</span>
+    <span class="ben">✔ Demandes déjà qualifiées avant de rappeler</span>
+    <span class="ben">✔ Moins d'appels pendant que vous composez à l'atelier</span>
+    <span class="ben">✔ Clients nantais captés 24h/24 sur mobile</span>
+    <button class="go" onclick="document.getElementById('estimer').scrollIntoView()">Tester l'estimateur ↓</button>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Charlie%20Fleuriste">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Charlie Fleuriste">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="#2f4a3a"/>
+        <g transform="translate(22 17)">
+          <ellipse rx="3.6" ry="6.5" fill="#d98a8f" transform="rotate(0) translate(0 -5)"/>
+          <ellipse rx="3.6" ry="6.5" fill="#e7a8ab" transform="rotate(72) translate(0 -5)"/>
+          <ellipse rx="3.6" ry="6.5" fill="#d98a8f" transform="rotate(144) translate(0 -5)"/>
+          <ellipse rx="3.6" ry="6.5" fill="#e7a8ab" transform="rotate(216) translate(0 -5)"/>
+          <ellipse rx="3.6" ry="6.5" fill="#d98a8f" transform="rotate(288) translate(0 -5)"/>
+          <circle r="3" fill="#c9a36a"/>
+        </g>
+        <path d="M22 26 C22 31 21 34 20 38" stroke="#a9c3b0" stroke-width="1.6" fill="none"/>
+        <path d="M21.4 32 C18 31 16 29 15.5 27 C18 27 20.5 29 21.4 32Z" fill="#a9c3b0"/>
+      </svg>
+      <span><span class="n">Charlie</span><br><span class="s">Fleuriste · Nantes</span></span>
+    </a>
+    <a class="hcall" href="tel:+33633290091">📞 06 33 29 00 91</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1600&q=70" alt="Bouquet de fleurs fraîches" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🌷 Artisan fleuriste · 10 Grand' Rue, Nantes</span>
+    <h1>Des fleurs qui racontent votre histoire, composées à Nantes.</h1>
+    <p>Bouquets du jour, mariages, deuil, événements et décoration végétale. Estimez votre budget en 30 secondes et Charlie vous répond directement sur WhatsApp.</p>
+    <div class="btns">
+      <a class="btn b-rose" href="#estimer">💐 Estimer mon bouquet / événement</a>
+      <a class="btn b-wa" href="https://wa.me/33633290091?text=Bonjour%20Charlie%2C%20je%20souhaite%20commander%20des%20fleurs." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="trust"><span>✔ Fleurs fraîches choisies chaque semaine</span><span>✔ Compositions sur mesure</span><span>✔ Livraison Nantes & alentours</span></div>
+  </div>
+</section>
+
+<section id="estimer">
+  <div class="wrap">
+    <span class="kick">Estimation instantanée</span>
+    <h2>Votre demande fleurs en 4 clics</h2>
+    <p class="lead">Choisissez l'occasion, le budget s'affiche tout de suite. Envoyez : Charlie reçoit une fiche complète et vous confirme rapidement.</p>
+
+    <div class="calc">
+      <div class="card">
+        <div class="step">1. Pour quelle occasion ?</div>
+        <div class="chips c3" id="occ">
+          <div class="chip on" data-v="bouquet" data-min="35" data-max="55" data-u="bouquet(s)"><span class="e">💐</span>Bouquet</div>
+          <div class="chip" data-v="mariage" data-min="450" data-max="750" data-u="invités"><span class="e">💍</span>Mariage</div>
+          <div class="chip" data-v="deuil" data-min="70" data-max="140" data-u="composition(s)"><span class="e">🕊️</span>Deuil</div>
+          <div class="chip" data-v="evenement" data-min="180" data-max="320" data-u="tables / espaces"><span class="e">🥂</span>Événement</div>
+          <div class="chip" data-v="entreprise" data-min="90" data-max="150" data-u="livraison(s) / mois"><span class="e">🏢</span>Abonnement pro</div>
+          <div class="chip" data-v="plantes" data-min="40" data-max="80" data-u="plante(s)"><span class="e">🪴</span>Plantes / jardinière</div>
+        </div>
+
+        <div class="step">2. Quantité</div>
+        <input type="range" id="qty" min="1" max="10" value="1">
+        <div class="rangeval"><span>Quantité</span><b id="qtyv">1 bouquet(s)</b></div>
+
+        <div class="step">3. Style & délai</div>
+        <div class="chips c3" id="style">
+          <div class="chip on" data-k="1"><span class="e">🌿</span>Champêtre</div>
+          <div class="chip" data-k="1.15"><span class="e">🌹</span>Romantique</div>
+          <div class="chip" data-k="1.3"><span class="e">✨</span>Prestige</div>
+        </div>
+        <div class="chips" id="delai" style="margin-top:8px">
+          <div class="chip on" data-k="1" data-l="Date planifiée"><span class="e">📅</span>Date planifiée</div>
+          <div class="chip" data-k="1.15" data-l="URGENT — aujourd'hui / demain"><span class="e">⚡</span>Urgent (24h)</div>
+        </div>
+
+        <div class="est">
+          <small>Fourchette estimative</small>
+          <div class="p" id="price">35 – 55 €</div>
+          <small>Indicatif, ajusté selon les fleurs de saison. Prix final confirmé par Charlie.</small>
+        </div>
+
+        <div class="step">4. Vos coordonnées</div>
+        <div class="f2">
+          <div><label class="l" for="nom">Prénom & nom</label><input type="text" id="nom" placeholder="Ex : Léa Martin"></div>
+          <div><label class="l" for="tel">Téléphone</label><input type="tel" id="tel" placeholder="06 12 34 56 78"></div>
+          <div><label class="l" for="date">Date souhaitée</label><input type="date" id="date"></div>
+          <div><label class="l" for="mode">Retrait ou livraison</label>
+            <select id="mode"><option>Retrait en boutique (Grand' Rue)</option><option>Livraison Nantes</option><option>Livraison agglomération</option><option>Livraison lieu de réception</option></select></div>
+        </div>
+        <div style="margin-top:10px"><label class="l" for="msg">Couleurs, message carte, lieu… (facultatif)</label><textarea id="msg" rows="2" placeholder="Ex : tons pastel, pivoines si possible, carte « Joyeux anniversaire Maman »"></textarea></div>
+        <div class="err" id="err">Merci d'indiquer votre nom et un téléphone valide.</div>
+        <button class="btn b-rose submit" id="send">Envoyer ma demande à Charlie →</button>
+        <p class="hint">🔒 Vos infos ne servent qu'à vous recontacter. Réponse directe par Charlie.</p>
+      </div>
+
+      <div class="card gerant" id="gerant">
+        <div class="gh"><span class="live"></span>Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <p style="font-size:.84rem;color:var(--mut)">Chaque demande arrive sur votre WhatsApp, déjà triée et chiffrée. Plus besoin de poser 10 questions au téléphone.</p>
+        <div class="phone">
+          <div class="wahead"><span>🌸 Nouvelle demande — Site Charlie</span><span id="clock">maintenant</span></div>
+          <div class="bubble" id="fiche">
+            <div class="placeholder">👈 Remplissez l'estimateur : la fiche client se construit ici en direct.</div>
+          </div>
+          <div class="ok-msg" id="okmsg"></div>
+        </div>
+        <button class="btn confirm" id="confirm" disabled style="opacity:.55">✅ Confirmer en 1 clic</button>
+        <p class="hint">Fiche aussi envoyée par email • Relance automatique si non traitée sous 2h</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <span class="kick">Créations</span>
+    <h2>L'atelier en images</h2>
+    <p class="lead">Un aperçu de l'univers floral — retrouvez les créations du moment sur <a href="https://instagram.com/charlie.fleuriste" target="_blank" rel="noopener" style="color:var(--rose);font-weight:700">@charlie.fleuriste</a>.</p>
+    <div class="gal">
+      <figure><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=70" alt="Bouquet coloré" loading="lazy" onerror="this.remove()"><figcaption>Bouquets du jour</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=70" alt="Fleurs de mariage" loading="lazy" onerror="this.remove()"><figcaption>Mariages</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=70" alt="Roses" loading="lazy" onerror="this.remove()"><figcaption>Compositions</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=70" alt="Plantes vertes" loading="lazy" onerror="this.remove()"><figcaption>Plantes & déco</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kick">Le concret</span>
+    <h2>Ce que ça change concrètement pour Charlie Fleuriste</h2>
+    <div class="roi">
+      <div class="card"><div class="ic">⏱️</div><div class="big">≈ 5 h / semaine</div><h3>Temps gagné à l'atelier</h3><p>Occasion, budget, date, livraison : tout est déjà dans la fiche. Vous rappelez seulement pour confirmer, les mains libres pour composer.</p></div>
+      <div class="card"><div class="ic">🌙</div><div class="big">24h/24</div><h3>Clients captés le soir & le week-end</h3><p>Les commandes de mariage et d'anniversaire se préparent souvent le soir sur mobile. Le site les capte pendant que la boutique est fermée.</p></div>
+      <div class="card"><div class="ic">💶</div><div class="big">0 % commission</div><h3>Zéro abonnement plateforme</h3><p>Pas d'intermédiaire qui prend 20 à 30 % sur chaque bouquet : le client vous contacte en direct, sur votre propre site.</p></div>
+    </div>
+    <div class="guar">
+      <span>📍 Nantes centre — Grand' Rue</span><span>🚚 Livraison Nantes & agglomération</span><span>🌿 Fleurs de saison</span><span>💬 Réponse directe par la fleuriste</span><span>✍️ Carte message offerte</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="kick" style="color:#f3d3cf">Contact</span>
+    <h2>Une commande urgente ? Appelez Charlie.</h2>
+    <div class="grid">
+      <div class="card">
+        <p>📍 <b>10 Grand' Rue, 44118 Nantes</b></p>
+        <p>📞 <a href="tel:+33633290091"><b>+33 6 33 29 00 91</b></a></p>
+        <p>📸 <a href="https://instagram.com/charlie.fleuriste" target="_blank" rel="noopener">instagram.com/charlie.fleuriste</a></p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn b-rose" href="tel:+33633290091">📞 Appel urgent</a>
+          <a class="btn b-wa" href="https://wa.me/33633290091?text=Bonjour%20Charlie%2C%20j%27ai%20une%20demande%20de%20fleurs." target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+      </div>
+      <iframe loading="lazy" title="Carte Charlie Fleuriste" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.5640%2C47.2100%2C-1.5480%2C47.2200&layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Charlie Fleuriste — 10 Grand' Rue, 44118 Nantes · Démo personnalisée, prix indicatifs.</footer>
+
+<div class="sbar">
+  <a class="btn b-rose" href="tel:+33633290091">📞 Appeler</a>
+  <a class="btn b-wa" href="https://wa.me/33633290091?text=Bonjour%20Charlie%2C%20je%20souhaite%20commander%20des%20fleurs." target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+document.getElementById('y').textContent=new Date().getFullYear();
+const st={occ:null,style:null,delai:null};
+function group(id,key){
+  const g=document.getElementById(id);
+  st[key]=g.querySelector('.on');
+  g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+    g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');st[key]=c;
+    if(key==='occ')setRange();update();});
+}
+const ranges={bouquet:[1,10,1],mariage:[20,200,10],deuil:[1,6,1],evenement:[1,30,1],entreprise:[1,8,1],plantes:[1,20,1]};
+function setRange(){const r=ranges[st.occ.dataset.v],q=$('#qty');q.min=r[0];q.max=r[1];q.step=r[2];q.value=r[0];}
+group('occ','occ');group('style','style');group('delai','delai');
+$('#qty').addEventListener('input',update);
+['#nom','#tel','#date','#mode','#msg'].forEach(s=>$(s).addEventListener('input',update));
+const fmt=n=>Math.round(n/5)*5;
+function calc(){
+  const o=st.occ.dataset,q=+$('#qty').value,k=+st.style.dataset.k*+st.delai.dataset.k;
+  let min=+o.min,max=+o.max;
+  if(o.v==='mariage'){const f=q/50;min*=Math.max(f,.6);max*=Math.max(f,.6);}
+  else{min*=q;max*=q;}
+  if(o.v==='entreprise'){min=min;max=max;}
+  if($('#mode').value.startsWith('Livraison')){min+=8;max+=15;}
+  return[fmt(min*k),fmt(max*k),q];
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let sent=false;
+function update(){
+  const[min,max,q]=calc();
+  $('#price').textContent=min.toLocaleString('fr-FR')+' – '+max.toLocaleString('fr-FR')+' €'+(st.occ.dataset.v==='entreprise'?' / mois':'');
+  $('#qtyv').textContent=q+' '+st.occ.dataset.u;
+  renderFiche(min,max,q);
+}
+function renderFiche(min,max,q){
+  const urg=st.delai.dataset.k!=='1';
+  const nom=$('#nom').value.trim()||'—',tel=$('#tel').value.trim()||'—';
+  const d=$('#date').value?new Date($('#date').value).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'}):'À préciser';
+  const occ=st.occ.textContent.trim();
+  const score=(nom!=='—'?1:0)+(tel!=='—'?1:0)+($('#date').value?1:0);
+  $('#fiche').innerHTML=
+    `<span class="badge ${urg?'hot':''}">${urg?'⚡ URGENT':'📅 Planifié'} · ${score===3?'Fiche complète':'Saisie en cours…'}</span>
+    <div class="row"><span>Client</span><span>${esc(nom)}</span></div>
+    <div class="row"><span>Téléphone</span><span>${esc(tel)}</span></div>
+    <div class="row"><span>Occasion</span><span>${esc(occ)}</span></div>
+    <div class="row"><span>Quantité</span><span>${q} ${st.occ.dataset.u}</span></div>
+    <div class="row"><span>Style</span><span>${esc(st.style.textContent.trim())}</span></div>
+    <div class="row"><span>Date</span><span>${esc(d)}</span></div>
+    <div class="row"><span>Mode</span><span>${esc($('#mode').value)}</span></div>
+    <div class="row"><span>Budget estimé</span><span style="color:#2f4a3a">${min} – ${max} €</span></div>
+    ${$('#msg').value.trim()?`<div style="margin-top:6px;font-style:italic;color:#555">« ${esc($('#msg').value.trim())} »</div>`:''}
+    <div class="time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ✓✓</div>`;
+}
+$('#send').addEventListener('click',()=>{
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.replace(/\D/g,'');
+  if(nom.length<2||tel.length<9){$('#err').style.display='block';return;}
+  $('#err').style.display='none';sent=true;update();
+  const b=$('#confirm');b.disabled=false;b.style.opacity=1;b.classList.remove('done');b.textContent='✅ Confirmer en 1 clic';
+  $('#okmsg').style.display='none';
+  $('#send').textContent='✔ Demande envoyée — voir l\'aperçu gérant';
+  $('#gerant').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#gerant').animate([{boxShadow:'0 0 0 0 rgba(217,138,143,.8)'},{boxShadow:'0 0 0 14px rgba(217,138,143,0)'}],{duration:900,iterations:2});
+});
+$('#confirm').addEventListener('click',()=>{
+  if(!sent)return;
+  const[min,max]=calc(),nom=$('#nom').value.trim().split(' ')[0];
+  const b=$('#confirm');b.classList.add('done');b.textContent='✔ Confirmé — client prévenu';
+  const m=$('#okmsg');m.style.display='block';
+  m.innerHTML=`Bonjour ${esc(nom)} 🌸 C'est Charlie ! Votre demande est bien confirmée (${min}–${max} €). Je prépare ça avec des fleurs de saison et je vous rappelle pour les derniers détails. À très vite !<div class="time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ✓✓</div>`;
+});
+update();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/charlie-fleuriste-05c2';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
