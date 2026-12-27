@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Plombier Royal — Plombier à Paris 9e | Devis express</title>
+<meta name="description" content="Le Plombier Royal, plombier au 57 Rue de Maubeuge, Paris 9e. Fuite, débouchage, chauffe-eau, sanitaires : estimation instantanée et contact WhatsApp.">
+<style>
+:root{--navy:#0f1f3a;--navy2:#172c52;--gold:#c9a24a;--gold2:#e4c477;--blue:#2f7de1;--bg:#f6f4ef;--card:#fff;--txt:#1c2433;--mut:#64708a;--ok:#1fa45b;--red:#d93d3d;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau démo */
+#demo{background:linear-gradient(90deg,#0b1730,#1b3566);color:#e9eefb;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#demo b{color:var(--gold2)}
+#demo .pills{display:inline-flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:4px 0}
+#demo .pills span:before{content:"✓ ";color:var(--gold2)}
+#demo a.go{background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:20px;text-decoration:none;font-weight:700;margin:0 6px;white-space:nowrap}
+#demo a.rep{color:#bcd0ff;font-size:12px;white-space:nowrap}
+#demo button{position:absolute;right:8px;top:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+/* header */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0004}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand small{color:var(--gold2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.hbtn{background:var(--red);color:#fff;text-decoration:none;padding:9px 14px;border-radius:30px;font-weight:700;font-size:14px;white-space:nowrap;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d93d3d88}50%{box-shadow:0 0 0 8px #d93d3d00}}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 20%,#24427a,var(--navy) 60%);color:#fff;padding:40px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.tag{display:inline-block;background:#ffffff14;border:1px solid #ffffff2a;padding:5px 12px;border-radius:30px;font-size:13px;color:var(--gold2)}
+.hero h1{font-size:clamp(28px,7vw,48px);line-height:1.1;margin:14px 0 12px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:#cdd7ea;font-size:16px;max-width:540px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.b-gold{background:var(--gold);color:var(--navy)}
+.b-wa{background:#25d366;color:#fff}
+.b-out{background:transparent;border:2px solid #ffffff55;color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:#b9c6df}
+.facts span:before{content:"● ";color:var(--gold)}
+.hero svg.ill{width:100%;max-width:420px;justify-self:center}
+/* sections */
+section{padding:52px 0}
+h2{font-size:clamp(23px,5vw,32px);line-height:1.2;margin-bottom:8px;color:var(--navy)}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;gap:16px}
+.svc{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px #0f1f3a0d;border:1px solid #ece7dc}
+.svc .ic{font-size:26px;width:48px;height:48px;border-radius:12px;background:#f3ead4;display:grid;place-items:center;margin-bottom:10px}
+.svc h3{font-size:17px;color:var(--navy)}
+.svc p{font-size:14px;color:var(--mut)}
+/* calculateur */
+#devis{background:linear-gradient(180deg,#ece6d7,var(--bg))}
+.calc{display:grid;gap:20px}
+.panel{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 10px 30px #0f1f3a17}
+.step{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{border:2px solid #e3ded2;border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;font-size:13.5px;font-weight:600;background:#fff;transition:.15s;user-select:none}
+.opt i{font-style:normal;display:block;font-size:22px}
+.opt.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.urg .opt.on[data-v="urgent"]{background:var(--red);border-color:var(--red)}
+.row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--navy)}
+.qty{font-weight:800;color:var(--navy);min-width:70px;text-align:right}
+.field{width:100%;padding:12px;border:2px solid #e3ded2;border-radius:10px;font-size:15px;margin-top:8px;font-family:inherit}
+.field:focus{outline:0;border-color:var(--navy)}
+.est{background:var(--navy);color:#fff;border-radius:16px;padding:18px;margin-top:18px;text-align:center}
+.est small{color:#b9c6df;display:block}
+.est .price{font-size:34px;font-weight:900;color:var(--gold2);margin:4px 0}
+.est .det{font-size:12.5px;color:#cdd7ea}
+.submit{width:100%;margin-top:14px;font-size:16px;padding:16px}
+.note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+/* gérant */
+.mgr{border:2px dashed var(--gold);background:#fffdf7}
+.mgr h3{color:var(--navy);font-size:17px;display:flex;gap:8px;align-items:center}
+.mgr .hint{font-size:13px;color:var(--mut);margin:4px 0 14px}
+.phone{background:#0b141a;border-radius:22px;padding:12px;max-width:380px;margin:0 auto}
+.wahead{display:flex;align-items:center;gap:10px;color:#e9edef;padding:4px 6px 10px;border-bottom:1px solid #222d34;font-size:14px}
+.wahead .av{width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-weight:900}
+.wahead small{display:block;color:#8696a0;font-size:11px}
+.chat{background:#0b141a;padding:12px 4px;min-height:220px}
+.bubble{background:#005c4b;color:#e9edef;border-radius:10px 0 10px 10px;padding:10px 12px;font-size:13.5px;margin-left:12%;white-space:pre-line;opacity:.35;transition:.3s}
+.bubble.live{opacity:1;animation:pop .35s}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+.bubble .t{display:block;text-align:right;font-size:10.5px;color:#9fc5bc;margin-top:4px}
+.conf{width:100%;margin-top:12px;background:var(--ok);color:#fff}
+.conf:disabled{opacity:.45;cursor:not-allowed}
+.done{display:none;background:#e7f7ee;color:#136b3b;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;font-weight:600}
+.done.show{display:block;animation:pop .35s}
+.waout{display:none;margin-top:10px;width:100%}
+.waout.show{display:flex}
+/* ROI */
+.roi .card{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px}
+.roi .card b{font-size:30px;color:var(--gold2);display:block}
+.roi .card p{color:#cdd7ea;font-size:14px}
+.guar{display:grid;gap:12px;margin-top:22px}
+.g{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;border:1px solid #ece7dc;font-size:14px}
+.g span{font-size:22px}
+.zone{background:#fff;border-radius:var(--r);padding:20px;margin-top:16px;border:1px solid #ece7dc}
+.zone .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zone .chips span{background:#f3ead4;color:var(--navy);padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600}
+/* contact */
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact .sub{color:#b9c6df}
+.contact .ctas{justify-content:center}
+footer{background:#08142a;color:#8a97b2;font-size:13px;text-align:center;padding:22px 16px}
+/* barre mobile */
+.sticky{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:#fff;box-shadow:0 -4px 18px #0002;z-index:30}
+.sticky a{text-align:center;padding:12px 4px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;color:#fff}
+@media(min-width:760px){
+ .hero .wrap{grid-template-columns:1.15fr .85fr}
+ .grid.s4{grid-template-columns:repeat(4,1fr)}
+ .grid.s3,.guar{grid-template-columns:repeat(3,1fr)}
+ .calc{grid-template-columns:1.1fr .9fr;align-items:start}
+ .mgr{position:sticky;top:80px}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .sticky{display:none}
+ body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div id="demo">
+  <b>Aperçu personnalisé conçu pour Le Plombier Royal</b> —
+  <span class="pills"><span>Devis déjà qualifiés avant de rappeler</span><span>Gain de temps énorme au téléphone sur chantier</span><span>Clients locaux captés 24h/24 sur mobile</span></span>
+  <a class="go" href="#devis">Tester le devis express ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Le%20Plombier%20Royal">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Le Plombier Royal">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c477"/><stop offset="1" stop-color="#b38a33"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="#172c52" stroke="url(#lg)" stroke-width="2.5"/>
+        <path d="M17 22l5 6 5-9 5 9 5-9 5 9 5-6-3 12H20z" fill="url(#lg)"/>
+        <path d="M32 37c-4 6-6 9-6 12a6 6 0 0012 0c0-3-2-6-6-12z" fill="#2f7de1"/>
+        <path d="M30 47a2.5 2.5 0 002.5 2.3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span><strong>Le Plombier Royal</strong><small>Plomberie · Paris 9e</small></span>
+    </a>
+    <a class="hbtn" href="tel:+33759685845">📞 Urgence</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">📍 57 Rue de Maubeuge · 75009 Paris</span>
+      <h1>Votre plombier à Paris 9e, <em>estimation en 30 secondes.</em></h1>
+      <p>Fuite d'eau, WC bouché, chauffe-eau en panne, robinetterie ou sanitaires : décrivez votre problème, obtenez une fourchette de prix indicative et envoyez votre demande directement au plombier.</p>
+      <div class="ctas">
+        <a class="btn b-gold" href="#devis">⚡ Estimer mon intervention</a>
+        <a class="btn b-wa" href="https://wa.me/33759685845?text=Bonjour%20Le%20Plombier%20Royal%2C%20j%27ai%20besoin%20d%27un%20plombier." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn b-out" href="tel:+33759685845">07 59 68 58 45</a>
+      </div>
+      <div class="facts"><span>Fourchette de prix avant déplacement</span><span>Demande reçue en direct sur WhatsApp</span><span>Paris & proche banlieue</span></div>
+    </div>
+    <svg class="ill" viewBox="0 0 400 320" aria-hidden="true">
+      <rect x="20" y="30" width="360" height="260" rx="28" fill="#ffffff0d" stroke="#ffffff22"/>
+      <path d="M70 250V150h70v-40h120v60h70" fill="none" stroke="#c9a24a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 250V150h70v-40h120v60h70" fill="none" stroke="#e4c477" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+      <rect x="125" y="92" width="30" height="36" rx="6" fill="#172c52" stroke="#e4c477" stroke-width="3"/>
+      <rect x="245" y="92" width="30" height="36" rx="6" fill="#172c52" stroke="#e4c477" stroke-width="3"/>
+      <circle cx="200" cy="110" r="18" fill="#2f7de1"/><path d="M190 110h20M200 100v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M330 170v26" stroke="#c9a24a" stroke-width="18" stroke-linecap="round"/>
+      <path d="M330 214c-7 10-10 15-10 20a10 10 0 0020 0c0-5-3-10-10-20z" fill="#2f7de1"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></path>
+      <g transform="translate(250 205) rotate(-30)"><rect width="90" height="16" rx="8" fill="#cdd7ea"/><circle cx="88" cy="8" r="16" fill="none" stroke="#cdd7ea" stroke-width="9" stroke-dasharray="70 30"/></g>
+      <text x="40" y="66" fill="#e4c477" font-size="15" font-weight="700" font-family="system-ui">Diagnostic · Réparation · Installation</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nos interventions de plomberie</h2>
+    <p class="sub">Du dépannage urgent à la rénovation de salle de bain, dans tout Paris.</p>
+    <div class="grid s4">
+      <div class="svc"><div class="ic">💧</div><h3>Recherche & réparation de fuite</h3><p>Canalisations, raccords, joints, dégâts des eaux.</p></div>
+      <div class="svc"><div class="ic">🚽</div><h3>Débouchage</h3><p>WC, évier, douche, baignoire, colonne d'évacuation.</p></div>
+      <div class="svc"><div class="ic">🔥</div><h3>Chauffe-eau & ballon</h3><p>Dépannage, remplacement, installation de cumulus.</p></div>
+      <div class="svc"><div class="ic">🛁</div><h3>Sanitaires & robinetterie</h3><p>Mitigeurs, WC, lavabos, douches, rénovation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>⚡ Devis express : votre estimation en direct</h2>
+    <p class="sub">3 choix, une fourchette indicative immédiate, et votre demande part directement chez Le Plombier Royal.</p>
+    <div class="calc">
+      <form class="panel" id="f" onsubmit="send(event)">
+        <div class="step">1 · Type d'intervention</div>
+        <div class="opts" data-g="type">
+          <div class="opt on" data-v="fuite"><i>💧</i>Fuite d'eau</div>
+          <div class="opt" data-v="debouchage"><i>🚽</i>Débouchage</div>
+          <div class="opt" data-v="chauffe"><i>🔥</i>Chauffe-eau</div>
+          <div class="opt" data-v="robinet"><i>🚰</i>Robinet / mitigeur</div>
+          <div class="opt" data-v="wc"><i>🪠</i>WC / sanitaire</div>
+          <div class="opt" data-v="sdb"><i>🛁</i>Rénovation SDB</div>
+        </div>
+        <div class="step">2 · Délai souhaité</div>
+        <div class="opts urg" data-g="urg">
+          <div class="opt on" data-v="urgent"><i>🚨</i>Urgent (aujourd'hui)</div>
+          <div class="opt" data-v="48h"><i>📅</i>Sous 48 h</div>
+          <div class="opt" data-v="planifie"><i>🗓️</i>À planifier</div>
+        </div>
+        <div class="step" id="qlab">3 · Nombre de points concernés</div>
+        <div class="row"><input type="range" id="q" min="1" max="5" value="1"><span class="qty" id="qv">1 point</span></div>
+        <div class="step">4 · Vos coordonnées</div>
+        <input class="field" id="nom" placeholder="Votre prénom" required autocomplete="given-name">
+        <input class="field" id="tel" type="tel" placeholder="Votre téléphone" required autocomplete="tel">
+        <input class="field" id="cp" placeholder="Code postal (ex : 75009)" inputmode="numeric" maxlength="5">
+        <textarea class="field" id="msg" rows="2" placeholder="Précisions (étage, digicode, photo dispo…)"></textarea>
+        <div class="est" aria-live="polite">
+          <small>Estimation indicative</small>
+          <div class="price" id="price">—</div>
+          <div class="det" id="det"></div>
+        </div>
+        <button class="btn b-gold submit" type="submit">📩 Envoyer ma demande au plombier</button>
+        <p class="note">Fourchette indicative, confirmée après diagnostic. Aucun engagement.</p>
+      </form>
+
+      <aside class="panel mgr" id="mgr">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Dès qu'un client valide, cette fiche qualifiée arrive sur votre WhatsApp au 07 59 68 58 45 — plus besoin de 10 minutes au téléphone pour comprendre la demande.</p>
+        <div class="phone">
+          <div class="wahead"><div class="av">PR</div><div>Nouvelle demande — Site web<small>via leplombierroyal · maintenant</small></div></div>
+          <div class="chat"><div class="bubble" id="bub">Remplissez le formulaire à gauche : la fiche se construit ici en direct…</div></div>
+        </div>
+        <button class="btn conf" id="conf" disabled onclick="confirmer()">✅ Confirmer en 1 clic</button>
+        <div class="done" id="done"></div>
+        <a class="btn b-wa waout" id="waout" target="_blank" rel="noopener">Ouvrir cette demande dans WhatsApp →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Le Plombier Royal</h2>
+    <p class="sub">Un site qui travaille pendant que vous êtes sous un évier.</p>
+    <div class="grid s3">
+      <div class="card"><b>⏱ −10 min</b><p>par appel : le client a déjà indiqué l'intervention, l'urgence, l'adresse et son budget. Vous rappelez seulement les demandes sérieuses.</p></div>
+      <div class="card"><b>🌙 24h/24</b><p>Les fuites n'attendent pas : les demandes du soir et du week-end sont captées sur mobile depuis Google, au lieu de partir chez un concurrent.</p></div>
+      <div class="card"><b>0 € / mois</b><p>Zéro abonnement, zéro commission de plateforme : les clients vous contactent en direct, chaque chantier vous appartient.</p></div>
+    </div>
+    <div class="guar">
+      <div class="g"><span>💶</span><div><b>Prix annoncé avant intervention</b><br>Fourchette en ligne, devis confirmé sur place.</div></div>
+      <div class="g"><span>📲</span><div><b>Réponse directe du plombier</b><br>Pas de centre d'appels : vous parlez à l'artisan.</div></div>
+      <div class="g"><span>🧾</span><div><b>Facture détaillée</b><br>Pièces et main-d'œuvre clairement indiquées.</div></div>
+    </div>
+    <div class="zone">
+      <b>📍 Zone d'intervention</b> — basé 57 Rue de Maubeuge, 75009 Paris
+      <div class="chips"><span>Paris 9e</span><span>Paris 10e</span><span>Paris 8e</span><span>Paris 18e</span><span>Paris 2e</span><span>Tout Paris</span><span>Proche banlieue</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Une fuite ? Un WC bouché ? Appelez maintenant.</h2>
+    <p class="sub">Le Plombier Royal · 57 Rue de Maubeuge, 75009 Paris</p>
+    <div class="ctas">
+      <a class="btn" style="background:var(--red);color:#fff" href="tel:+33759685845">📞 Appel d'urgence : 07 59 68 58 45</a>
+      <a class="btn b-wa" href="https://wa.me/33759685845?text=Bonjour%20Le%20Plombier%20Royal%2C%20j%27ai%20besoin%20d%27un%20plombier." target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
+      <a class="btn b-out" href="https://www.openstreetmap.org/node/9569469717" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Le Plombier Royal — Plombier à Paris 9e · 57 Rue de Maubeuge, 75009 Paris · <a href="tel:+33759685845">07 59 68 58 45</a><br><small>Maquette de démonstration — tarifs indicatifs à valider avec l'artisan.</small></footer>
+
+<nav class="sticky">
+  <a href="tel:+33759685845" style="background:var(--red)">📞 Appeler</a>
+  <a href="https://wa.me/33759685845" target="_blank" rel="noopener" style="background:#25d366">💬 WhatsApp</a>
+  <a href="#devis" style="background:var(--navy)">⚡ Devis</a>
+</nav>
+
+<script>
+const T={
+ fuite:{n:"Recherche / réparation de fuite",min:90,max:180,u:"point de fuite",add:[60,110]},
+ debouchage:{n:"Débouchage canalisation",min:80,max:160,u:"évacuation",add:[50,90]},
+ chauffe:{n:"Chauffe-eau / cumulus",min:150,max:320,u:"appareil",add:[300,700],lab:"Nombre d'appareils"},
+ robinet:{n:"Robinet / mitigeur",min:70,max:140,u:"robinet",add:[50,100]},
+ wc:{n:"WC / sanitaire",min:90,max:220,u:"équipement",add:[80,180]},
+ sdb:{n:"Rénovation salle de bain",min:2500,max:4500,u:"m²",add:[450,800],lab:"Surface de la salle de bain",q:[3,12]}
+};
+const U={urgent:{n:"🚨 URGENT — aujourd'hui",k:1.4},"48h":{n:"Sous 48 h",k:1.1},planifie:{n:"À planifier",k:1}};
+const S={type:"fuite",urg:"urgent"};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n/10)*10;
+document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
+ const o=e.target.closest(".opt");if(!o)return;
+ g.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));o.classList.add("on");
+ S[g.dataset.g]=o.dataset.v;
+ if(g.dataset.g==="type")setRange();
+ calc();
+}));
+function setRange(){
+ const t=T[S.type],q=$("q");
+ if(t.q){q.min=t.q[0];q.max=t.q[1];q.value=Math.max(t.q[0],Math.min(+q.value,t.q[1]))||5;if(+q.value<4)q.value=5}
+ else{q.min=1;q.max=5;if(+q.value>5)q.value=1}
+ $("qlab").textContent="3 · "+(t.lab||"Nombre de points concernés");
+}
+function qText(){const t=T[S.type],v=+$("q").value;return t.u==="m²"?v+" m²":v+" "+t.u+(v>1?"s":"")}
+let cur={};
+function calc(){
+ const t=T[S.type],u=U[S.urg],v=+$("q").value;
+ let lo,hi;
+ if(t.q){const ex=v-t.q[0];lo=t.min+ex*t.add[0];hi=t.max+ex*t.add[1]}
+ else{lo=t.min+(v-1)*t.add[0];hi=t.max+(v-1)*t.add[1]}
+ lo=fmt(lo*u.k);hi=fmt(hi*u.k);
+ cur={lo,hi,t,u,v};
+ $("qv").textContent=qText();
+ $("price").textContent=lo.toLocaleString("fr-FR")+" € – "+hi.toLocaleString("fr-FR")+" €";
+ $("det").textContent=t.n+" · "+qText()+" · "+u.n.replace("🚨 ","")+(S.urg==="urgent"?" (majoration urgence incluse)":"")+" · déplacement inclus";
+ preview(false);
+}
+function card(){
+ const n=$("nom").value.trim()||"(prénom)",tel=$("tel").value.trim()||"(téléphone)",cp=$("cp").value.trim()||"(code postal)",m=$("msg").value.trim();
+ const h=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ return {h,txt:`🔧 NOUVELLE DEMANDE — Le Plombier Royal
+━━━━━━━━━━━━━━
+👤 Client : ${n}
+📞 Tél : ${tel}
+📍 Secteur : ${cp}
+🛠 Intervention : ${cur.t.n}
+📏 Volume : ${qText()}
+⏰ Délai : ${cur.u.n}
+💶 Fourchette annoncée : ${cur.lo.toLocaleString("fr-FR")} – ${cur.hi.toLocaleString("fr-FR")} €${m?"\n📝 Note : "+m:""}
+━━━━━━━━━━━━━━
+✅ Client informé du prix indicatif`};
+}
+function preview(live){
+ const c=card(),b=$("bub");
+ b.innerHTML="";b.append(c.txt);
+ const s=document.createElement("span");s.className="t";s.textContent=c.h+(live?" ✓✓":"");b.append(s);
+ b.classList.toggle("live",live||$("nom").value.trim()!=="");
+}
+["nom","tel","cp","msg"].forEach(id=>$(id).addEventListener("input",()=>preview(false)));
+$("q").addEventListener("input",calc);
+function send(e){
+ e.preventDefault();
+ preview(true);
+ const b=$("bub");b.classList.remove("live");void b.offsetWidth;b.classList.add("live");
+ $("conf").disabled=false;$("conf").textContent="✅ Confirmer en 1 clic";
+ $("done").classList.remove("show");
+ const w=$("waout");w.href="https://wa.me/33759685845?text="+encodeURIComponent(card().txt);w.classList.add("show");
+ if(innerWidth<760)$("mgr").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function confirmer(){
+ const n=$("nom").value.trim()||"le client";
+ const c=$("conf");c.disabled=true;c.textContent="✔ Intervention confirmée";
+ const d=$("done");
+ d.innerHTML="";
+ d.append("✔ Confirmation envoyée à "+n+" : « Bonjour "+n+", Le Plombier Royal a bien reçu votre demande ("+cur.t.n.toLowerCase()+"). "+(S.urg==="urgent"?"Nous vous rappelons dans quelques minutes.":"Nous vous rappelons pour fixer le créneau.")+" »");
+ const sm=document.createElement("div");sm.style.cssText="font-weight:400;font-size:12.5px;margin-top:6px";
+ sm.textContent="Option : relance automatique si le client ne répond pas sous 24 h.";d.append(sm);
+ d.classList.add("show");
+}
+$("y").textContent=new Date().getFullYear();
+setRange();calc();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/le-plombier-royal-6ce3';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
