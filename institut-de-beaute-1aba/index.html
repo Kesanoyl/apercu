@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Institut de Beauté — Grenoble | Prise de rendez-vous en ligne 24h/24</title>
+<meta name="description" content="Institut de Beauté, Rue des Écoles à Grenoble. Soins visage, épilations, beauté des mains et des regards. Réservez votre soin en ligne 24h/24.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#c9897b;--rose-d:#a86a5d;--nude:#f7eee9;--cream:#fdf9f6;--ink:#2c2321;--mute:#7a6b66;--gold:#b8955a;--line:#ecdcd4;--ok:#25a35a;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#topbar{background:var(--ink);color:#f5e9e3;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#f0c9bd}
+#topbar .tb-actions{display:inline-flex;gap:10px;margin-left:8px;flex-wrap:wrap;justify-content:center}
+#topbar a.tb-btn{background:var(--rose);color:#fff;text-decoration:none;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap}
+#topbar a.tb-reply{color:#f0c9bd;white-space:nowrap}
+#topbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;opacity:.7}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(253,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-txt{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;letter-spacing:.5px;line-height:1}
+.logo-txt small{display:block;font-family:Inter;font-size:9.5px;letter-spacing:3px;color:var(--rose-d);font-weight:600;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rose);color:#fff;border:0;padding:12px 20px;border-radius:40px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--rose-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--wa)}
+.btn.sm{padding:9px 15px;font-size:14px}
+/* Hero */
+.hero{position:relative;padding:46px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rose-d);font-weight:600}
+.hero h1{font-size:clamp(36px,8vw,58px);margin:10px 0 14px}
+.hero h1 em{color:var(--rose-d);font-style:italic}
+.hero p.lead{color:var(--mute);font-size:17px;max-width:520px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:13px}
+.hero-img{border-radius:28px 28px 120px 28px;overflow:hidden;aspect-ratio:4/4.3;background:linear-gradient(135deg,#f3d9cf,#e8c3b5 60%,#d9a898);position:relative;box-shadow:0 30px 60px -30px rgba(120,60,50,.45)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:16px;padding:10px 14px;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.hero-img .badge b{color:var(--ok)}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:70px 0 60px}}
+/* Sections */
+section{padding:54px 0}
+.s-title{text-align:center;margin-bottom:28px}
+.s-title h2{font-size:clamp(30px,6vw,42px)}
+.s-title p{color:var(--mute);margin-top:6px}
+/* Booking */
+#rdv{background:var(--nude)}
+.booking{display:grid;gap:22px}
+@media(min-width:960px){.booking{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:#fff;border-radius:22px;border:1px solid var(--line);padding:20px;box-shadow:0 20px 40px -30px rgba(100,50,40,.35)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:5px;border-radius:5px;background:var(--line);transition:.3s}
+.steps span.on{background:var(--rose)}
+.step h3{font-size:24px;margin-bottom:4px}
+.step .hint{font-size:13px;color:var(--mute);margin-bottom:14px}
+.step{display:none}.step.active{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-d);font-weight:700;margin:14px 0 8px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--cream);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:15px;transition:.15s}
+.svc small{display:block;color:var(--mute);font-size:12.5px}
+.svc .pr{font-weight:700;color:var(--rose-d);white-space:nowrap}
+.svc.sel,.svc:hover{border-color:var(--rose);background:#fff5f1}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.date{flex:0 0 64px;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:9px 0;text-align:center;font-size:12px;color:var(--mute)}
+.date b{display:block;font-size:20px;color:var(--ink);font-family:"Cormorant Garamond",serif}
+.date.sel{background:var(--rose);border-color:var(--rose);color:#fff}.date.sel b{color:#fff}
+.date:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 0;font-weight:600;font-size:14px}
+.slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--cream)}
+input:focus,textarea:focus{outline:0;border-color:var(--rose)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav .btn:disabled{opacity:.4;cursor:not-allowed}
+.recap{background:var(--cream);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.recap div{display:flex;justify-content:space-between;padding:3px 0}
+.done{text-align:center;padding:14px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e5f6ec;color:var(--ok);font-size:32px;display:grid;place-items:center;margin:0 auto 12px}
+/* Gérant */
+.mgr{position:relative}
+.mgr .tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:20px;margin-bottom:10px}
+.mgr h3{font-size:24px;margin-bottom:4px}
+.phone{background:#e5ddd5;border-radius:22px;padding:14px;margin-top:12px;min-height:200px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:12px 12px}
+.wa-head{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-14px -14px 12px;padding:10px 14px;border-radius:22px 22px 0 0;font-size:14px;font-weight:600}
+.wa-head i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.bubble{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;max-width:95%;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-bottom:10px;animation:fade .4s}
+.bubble.g{background:#dcf8c6;border-radius:12px 0 12px 12px;margin-left:auto}
+.bubble .t{font-size:10.5px;color:#888;text-align:right;margin-top:3px}
+.placeholder{color:#6f6560;font-size:13.5px;text-align:center;padding:40px 10px}
+.mgr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.confirmed{background:#e5f6ec!important;color:var(--ok)!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+/* Prestations */
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.pcard{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.pcard .im{aspect-ratio:16/10;background:linear-gradient(135deg,#f4ddd3,#dcae9f)}
+.pcard .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .bd{padding:16px 18px 20px}
+.pcard h3{font-size:24px}
+.pcard p{font-size:14px;color:var(--mute)}
+/* ROI */
+.roi .rc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.roi .rc .n{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--rose-d);font-weight:700;line-height:1}
+.roi .rc h3{font-size:22px;margin:6px 0}
+.roi .rc p{font-size:14px;color:var(--mute)}
+/* Contact */
+#contact{background:var(--ink);color:#f5e9e3}
+#contact h2{color:#fff}
+.ct{display:grid;gap:16px}
+@media(min-width:760px){.ct{grid-template-columns:1fr 1fr}}
+.ct .box{background:rgba(255,255,255,.06);border-radius:20px;padding:20px}
+.ct a.line{display:flex;gap:10px;align-items:center;padding:10px 0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+footer{background:#1f1817;color:#9d8e88;font-size:12.5px;text-align:center;padding:18px}
+/* Widget */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;border:0;border-radius:40px;padding:12px 16px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#bot{position:fixed;right:16px;bottom:74px;z-index:60;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 25px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;max-height:70vh}
+#bot.open{display:flex}
+#bot .bh{background:var(--rose);color:#fff;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:18px}
+#bot .msgs{padding:12px;overflow-y:auto;flex:1;background:var(--cream)}
+#bot .m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13.5px;margin-bottom:8px}
+#bot .m.u{background:var(--ink);color:#fff;border:0;margin-left:30px}
+#bot .qs{padding:10px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line)}
+#bot .qs button{background:var(--nude);border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  ✨ Aperçu personnalisé conçu pour <b>Institut de Beauté</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <span class="tb-actions"><a class="tb-btn" href="#rdv">Tester la prise de RDV ↓</a><a class="tb-reply" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20Institut%20de%20Beauté">Me répondre →</a></span>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a href="#" class="logo" aria-label="Institut de Beauté">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a092"/><stop offset="1" stop-color="#a86a5d"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="30" fill="none" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M32 12c4 6 4 12 0 17-4-5-4-11 0-17z" fill="url(#lg)"/>
+      <path d="M32 29c6-4 12-4 16 0-5 4-11 4-16 0zM32 29c-6-4-12-4-16 0 5 4 11 4 16 0z" fill="url(#lg)" opacity=".7"/>
+      <text x="32" y="50" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="15" font-weight="700" fill="#2c2321">IB</text>
+    </svg>
+    <span class="logo-txt">Institut de Beauté<small>GRENOBLE</small></span>
+  </a>
+  <a href="#rdv" class="btn sm">Réserver</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Institut de beauté · Grenoble</div>
+    <h1>Prenez soin de vous,<br><em>on s’occupe du reste.</em></h1>
+    <p class="lead">Soins du visage, épilations, beauté des mains et du regard, Rue des Écoles à Grenoble. Choisissez votre soin et votre créneau en ligne, à toute heure.</p>
+    <div class="ctas">
+      <a href="#rdv" class="btn">📅 Réserver mon soin</a>
+      <a href="https://wa.me/33689589984?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20%C3%A0%20l%E2%80%99institut." target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
+    </div>
+    <div class="pills"><span class="pill">🕐 Réservation 24h/24</span><span class="pill">📍 Rue des Écoles, Grenoble</span><span class="pill">🔔 Rappel la veille</span></div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80" alt="Soin du visage en institut" onerror="this.remove()">
+    <div class="badge">🟢 Prochain créneau : <b id="nextSlot">demain 10:00</b></div>
+  </div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <div class="s-title"><div class="eyebrow">Réservation en ligne</div><h2>Réservez votre soin en 4 étapes</h2><p>Testez comme une cliente — la fiche arrive à droite, côté gérant, en temps réel.</p></div>
+  <div class="booking">
+    <div class="card">
+      <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+      <div class="step active" data-s="1">
+        <h3>1. Choisissez votre prestation</h3>
+        <p class="hint">Durée et tarif affichés — tarifs indicatifs, à remplacer par votre carte réelle.</p>
+        <div id="svcList"></div>
+      </div>
+
+      <div class="step" data-s="2">
+        <h3>2. Choisissez le jour</h3>
+        <p class="hint">Les jours fermés sont grisés automatiquement.</p>
+        <div class="dates" id="dates"></div>
+        <div class="cat" style="margin-top:18px">Créneaux disponibles</div>
+        <div class="slots" id="slots"><p class="hint">Sélectionnez d’abord un jour.</p></div>
+      </div>
+
+      <div class="step" data-s="3">
+        <h3>3. Vos coordonnées</h3>
+        <p class="hint">Pour vous envoyer la confirmation et le rappel la veille.</p>
+        <label for="fn">Prénom & nom *</label><input id="fn" placeholder="Ex : Camille Martin" autocomplete="name">
+        <label for="ph">Téléphone mobile *</label><input id="ph" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+        <label for="nt">Précision (facultatif)</label><textarea id="nt" rows="2" placeholder="Ex : peau sensible, première visite…"></textarea>
+        <div class="recap" id="recap"></div>
+      </div>
+
+      <div class="step" data-s="4">
+        <div class="done">
+          <div class="ic">✓</div>
+          <h3>Demande envoyée !</h3>
+          <p class="hint" id="doneTxt"></p>
+          <p class="hint">Vous recevrez un rappel automatique la veille. 👉 Regardez l’encart <b>côté gérant</b>.</p>
+          <button class="btn ghost sm" onclick="resetB()">Faire un autre test</button>
+        </div>
+      </div>
+
+      <div class="nav" id="nav">
+        <button class="btn ghost sm" id="prev" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+        <button class="btn sm" id="next" onclick="go(1)" disabled>Continuer →</button>
+      </div>
+    </div>
+
+    <div class="card mgr" id="mgr">
+      <span class="tag">Aperçu côté gérant</span>
+      <h3>Ce que VOUS recevez instantanément</h3>
+      <p class="hint" style="font-size:13px;color:var(--mute)">Sur votre WhatsApp pro (+33 6 89 58 99 84), sans rien ressaisir.</p>
+      <div class="phone" id="phone">
+        <div class="wa-head"><i>💬</i> Réservations — Institut de Beauté</div>
+        <div class="placeholder" id="ph0">⏳ En attente d’une réservation…<br>Faites le test à gauche 👈</div>
+      </div>
+      <p class="note">✔ Fiche complète · ✔ Rappel anti-lapin J-1 automatique · ✔ Demande d’avis Google après la séance</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="s-title"><div class="eyebrow">L’institut</div><h2>Nos univers de soins</h2></div>
+  <div class="grid3">
+    <div class="pcard"><div class="im"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=75" alt="Soin du visage" onerror="this.remove()" loading="lazy"></div><div class="bd"><h3>Soins du visage</h3><p>Nettoyage, hydratation, éclat : un moment de détente pour une peau nette et lumineuse.</p></div></div>
+    <div class="pcard"><div class="im"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=75" alt="Manucure" onerror="this.remove()" loading="lazy"></div><div class="bd"><h3>Mains & ongles</h3><p>Manucure, pose de vernis semi-permanent, soin des mains et des pieds.</p></div></div>
+    <div class="pcard"><div class="im"><img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=700&q=75" alt="Beauté du regard" onerror="this.remove()" loading="lazy"></div><div class="bd"><h3>Épilations & regard</h3><p>Épilations à la cire, sourcils redessinés, rehaussement de cils.</p></div></div>
+  </div>
+</div></section>
+
+<section class="roi" style="background:var(--nude)"><div class="wrap">
+  <div class="s-title"><div class="eyebrow">Votre retour sur investissement</div><h2>Ce que ça change concrètement pour Institut de Beauté</h2></div>
+  <div class="grid3">
+    <div class="rc"><div class="n">≈ 5 h</div><h3>gagnées chaque semaine</h3><p>Moins d’appels pendant les soins : les clientes réservent seules, vous recevez la fiche prête et confirmez en 1 clic.</p></div>
+    <div class="rc"><div class="n">24h/24</div><h3>clientes captées le soir & le week-end</h3><p>Celles qui cherchent « institut de beauté Grenoble » à 22h réservent tout de suite au lieu d’aller chez un concurrent.</p></div>
+    <div class="rc"><div class="n">0 €</div><h3>d’abonnement ni de commission</h3><p>Votre propre site, à votre nom. Le rappel automatique J-1 réduit les rendez-vous non honorés.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="s-title"><h2>Nous trouver & nous contacter</h2></div>
+  <div class="ct">
+    <div class="box">
+      <a class="line" href="https://wa.me/33689589984?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp : +33 6 89 58 99 84</a>
+      <a class="line" href="tel:+33689589984">📞 Appeler : 06 89 58 99 84</a>
+      <a class="line" href="https://www.google.com/maps/search/?api=1&query=Rue+des+%C3%89coles+38740+Grenoble" target="_blank" rel="noopener">📍 Rue des Écoles, 38740 Grenoble</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a href="#rdv" class="btn sm">Réserver en ligne</a><a href="https://wa.me/33689589984" target="_blank" rel="noopener" class="btn wa sm">WhatsApp</a></div>
+    </div>
+    <div class="box">
+      <h3 style="font-size:24px;margin-bottom:8px">Pourquoi réserver en ligne ?</h3>
+      <p style="font-size:14px;opacity:.85">Vous choisissez votre soin et votre créneau en 1 minute, à toute heure. Vous recevez une confirmation, puis un rappel la veille de votre rendez-vous.</p>
+      <p style="font-size:12px;opacity:.6;margin-top:12px">Horaires d’ouverture : à compléter par l’institut.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Institut de Beauté · Grenoble — Démo personnalisée · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh">Assistant — Institut de Beauté <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="msgs" id="msgs"><div class="m">Bonjour 👋 Je réponds à vos questions, même quand l’institut est fermé. Que puis-je faire pour vous ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">💅 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">📅 Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter l’institut</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {c:"Visage",n:"Soin visage éclat",d:60,p:55},{c:"Visage",n:"Nettoyage de peau profond",d:75,p:65},
+ {c:"Épilations",n:"Épilation sourcils",d:15,p:12},{c:"Épilations",n:"Épilation jambes complètes",d:45,p:32},
+ {c:"Mains & regard",n:"Manucure + semi-permanent",d:60,p:38},{c:"Mains & regard",n:"Rehaussement de cils",d:60,p:59}
+];
+const S={svc:null,date:null,slot:null,step:1};
+const $=id=>document.getElementById(id);
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+// services
+let h="",lc="";SVC.forEach((s,i)=>{if(s.c!==lc){h+=`<div class="cat">${s.c}</div>`;lc=s.c}h+=`<button class="svc" data-i="${i}"><span>${s.n}<small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`});
+$('svcList').innerHTML=h;
+document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.svc=SVC[b.dataset.i];upd();setTimeout(()=>go(1),250)});
+// dates (fermé dimanche & lundi — exemple)
+const days=[];for(let i=0;i<14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);days.push(d)}
+$('dates').innerHTML=days.map((d,i)=>{const off=d.getDay()===0||d.getDay()===1;return `<button class="date" data-i="${i}" ${off?'disabled':''}>${d.toLocaleDateString('fr-FR',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('fr-FR',{month:'short'})}</button>`}).join('');
+document.querySelectorAll('.date').forEach(b=>b.onclick=()=>{document.querySelectorAll('.date').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.date=days[b.dataset.i];S.slot=null;slots();upd()});
+function slots(){const base=["09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00","16:30","17:30","18:00"];
+ const seed=S.date.getDate();const now=new Date();const today=S.date.toDateString()===now.toDateString();
+ $('slots').innerHTML=base.map((t,i)=>{const [hh,mm]=t.split(':');const past=today&&(+hh*60+ +mm)<=now.getHours()*60+now.getMinutes()+60;const busy=past||(i*7+seed)%4===0;return `<button class="slot" ${busy?'disabled':''}>${t}</button>`}).join('');
+ document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.slot=b.textContent;upd()})}
+['fn','ph'].forEach(i=>$(i).addEventListener('input',upd));
+function valid(){if(S.step===1)return!!S.svc;if(S.step===2)return!!(S.date&&S.slot);if(S.step===3)return $('fn').value.trim().length>1&&$('ph').value.replace(/\D/g,'').length>=10;return true}
+function upd(){$('next').disabled=!valid();$('next').textContent=S.step===3?'Confirmer ma réservation ✓':'Continuer →';
+ if(S.step===3&&S.svc)$('recap').innerHTML=`<div><span>${S.svc.n}</span><b>${S.svc.p} €</b></div><div><span>📅 ${fmtD(S.date)}</span><b>${S.slot}</b></div><div><span>⏱ Durée</span><span>${S.svc.d} min</span></div><div><span>📍 Rue des Écoles, Grenoble</span></div>`}
+function go(dir){if(dir>0&&!valid())return;S.step+=dir;
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.s===S.step));
+ document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<S.step));
+ $('prev').style.visibility=S.step>1&&S.step<4?'visible':'hidden';$('nav').style.display=S.step===4?'none':'flex';
+ if(S.step===4)submit();upd();
+ if(window.innerWidth<960&&S.step!==1)document.querySelector('#rdv .card').scrollIntoView({behavior:'smooth',block:'start'})}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hm(){return new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function submit(){const n=esc($('fn').value.trim()),p=esc($('ph').value.trim()),nt=esc($('nt').value.trim());
+ $('doneTxt').innerHTML=`${S.svc.n} — <b>${fmtD(S.date)} à ${S.slot}</b>`;
+ const j1=new Date(S.date);j1.setDate(j1.getDate()-1);
+ $('phone').innerHTML=`<div class="wa-head"><i>💬</i> Réservations — Institut de Beauté</div>
+ <div class="bubble">🔔 <b>Nouvelle réservation</b><br>👤 ${n}<br>📞 ${p}<br>💆 ${S.svc.n} (${S.svc.d} min) — <b>${S.svc.p} €</b><br>📅 ${fmtD(S.date)} à <b>${S.slot}</b>${nt?`<br>📝 ${nt}`:''}<br>🌐 Source : site web (Google)<div class="t">${hm()}</div></div>
+ <div class="mgr-actions"><button class="btn sm" id="cf" onclick="confirmR()">✅ Confirmer en 1 clic</button><a class="btn ghost sm" href="tel:${p.replace(/[^\d+]/g,'')}">📞 Rappeler</a></div>
+ <div class="bubble" style="margin-top:10px;opacity:.85">⏰ <b>Rappel auto J-1 programmé</b><br>Envoi à ${n.split(' ')[0]} le ${j1.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à 18:00 :<br><i>« Bonjour ${n.split(' ')[0]}, petit rappel de votre ${S.svc.n} demain à ${S.slot}. Répondez OUI pour confirmer ou 2 pour décaler. »</i><div class="t">automatique</div></div>`;
+ if(window.innerWidth<960)setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),900)}
+function confirmR(){const b=$('cf');b.textContent='✓ RDV confirmé — cliente prévenue';b.classList.add('confirmed');b.disabled=true;
+ const d=document.createElement('div');d.className='bubble g';d.innerHTML=`✅ Votre rendez-vous du ${fmtD(S.date)} à ${S.slot} est confirmé. À très vite à l’Institut de Beauté, Rue des Écoles ! 🌸<div class="t">${hm()} ✓✓ envoyé à la cliente</div>`;b.parentNode.after(d)}
+function resetB(){S.svc=S.date=S.slot=null;S.step=2;['fn','ph','nt'].forEach(i=>$(i).value='');document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('slots').innerHTML='<p class="hint">Sélectionnez d’abord un jour.</p>';go(-1)}
+// next slot badge
+(function(){const d=days.find((x,i)=>i>0&&x.getDay()>1);$('nextSlot').textContent=(d===days[1]?'demain':d.toLocaleDateString('fr-FR',{weekday:'long'}))+' 10:00'})();
+$('yr').textContent=new Date().getFullYear();
+// bot
+const A=[
+ `💅 Exemples de tarifs : soin visage éclat 55 € (60 min), épilation sourcils 12 € (15 min), manucure + semi-permanent 38 € (60 min), rehaussement de cils 59 € (60 min). <a href="#rdv" onclick="toggleBot()">Voir toute la carte →</a>`,
+ `📍 Rue des Écoles, 38740 Grenoble. <a href="https://www.google.com/maps/search/?api=1&query=Rue+des+%C3%89coles+38740+Grenoble" target="_blank" rel="noopener">Itinéraire →</a><br>🕐 La réservation en ligne est ouverte 24h/24 ; les créneaux affichés correspondent aux horaires de l’institut.`,
+ `📅 Rien de plus simple : choisissez votre soin, le jour et l’heure, puis laissez votre nom et téléphone. Confirmation immédiate + rappel la veille. <a href="#rdv" onclick="toggleBot()">Réserver maintenant →</a>`,
+ `📞 Joignez l’institut directement : <a href="https://wa.me/33689589984" target="_blank" rel="noopener">WhatsApp</a> ou <a href="tel:+33689589984">06 89 58 99 84</a>.`];
+const Q=["Quels sont vos tarifs et durées ?","Vos horaires et adresse ?","Comment prendre RDV ?","Comment vous contacter ?"];
+function toggleBot(){$('bot').classList.toggle('open')}
+function ask(i){const m=$('msgs');m.insertAdjacentHTML('beforeend',`<div class="m u">${Q[i]}</div>`);setTimeout(()=>{m.insertAdjacentHTML('beforeend',`<div class="m">${A[i]}</div>`);m.scrollTop=m.scrollHeight},350);m.scrollTop=m.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/institut-de-beaute-1aba';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
