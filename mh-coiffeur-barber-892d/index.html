@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH Barber Rennes — Réservation 24h/24 (aperçu personnalisé)</title>
+<meta name="description" content="MH Coiffeur Barber, barber shop à Rennes : réservez votre coupe ou votre barbe 24h/24 en 30 secondes.">
+<style>
+:root{--p:#625df5;--p2:#282ecd;--d:#272643;--g:#c7cfd7;--bg:#f5f6fb;--ok:#1fae5b;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--d);line-height:1.5}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#topbar{background:var(--d);color:#fff;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#bdbaff}
+#topbar .ben{display:inline-block;margin:2px 6px;opacity:.92}
+#topbar .go{background:var(--p);color:#fff;border-radius:20px;padding:4px 12px;margin:4px 6px;font-size:12px;font-weight:600;text-decoration:none;display:inline-block}
+#topbar .rep{font-size:12px;opacity:.75;text-decoration:underline}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:#fff;font-size:20px;line-height:1;opacity:.7}
+/* Header */
+header{background:#fff;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand strong{font-size:18px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;color:#6b6f88;margin-top:-3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--p);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--p2)}
+.btn.sm{padding:9px 14px;font-size:14px}
+.btn.wa{background:var(--wa)}
+.btn.ghost{background:#fff;color:var(--d);border:1.5px solid var(--g)}
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--d);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero .wrap{position:relative;padding:56px 18px 60px}
+.hero .tag{display:inline-block;background:rgba(98,93,245,.9);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.12;max-width:640px}
+.hero p{margin:14px 0 22px;max-width:560px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:20px;font-size:13px}
+section{padding:46px 0}
+h2{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
+.sub{color:#5d6180;margin-bottom:22px}
+/* Booking */
+.book{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(39,38,67,.07)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:5px;background:#e3e5ef}
+.steps div.on{background:var(--p)}
+.st h3{font-size:17px;margin-bottom:12px}
+.cat{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8a8ea8;margin:14px 0 6px;font-weight:700}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#f7f8fc;border:1.5px solid transparent;border-radius:12px;padding:11px 13px;margin-bottom:7px}
+.svc:hover{border-color:var(--g)}
+.svc.sel{border-color:var(--p);background:#efeeff}
+.svc em{font-style:normal;font-size:12px;color:#6b6f88;display:block}
+.svc b{color:var(--p2);white-space:nowrap;margin-left:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{min-width:62px;background:#f7f8fc;border:1.5px solid transparent;border-radius:12px;padding:8px 4px;text-align:center;font-size:12px}
+.day b{display:block;font-size:19px}
+.day.sel{background:var(--p);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;margin-top:14px}
+.slot{background:#f7f8fc;border:1.5px solid var(--g);border-radius:10px;padding:9px 0;font-weight:600;font-size:14px}
+.slot.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.hint{font-size:13px;color:#6b6f88;margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input{width:100%;padding:12px;border:1.5px solid var(--g);border-radius:10px;font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--p)}
+.recap{background:#f3f2ff;border-radius:12px;padding:12px;font-size:14px;margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.back{background:none;color:#6b6f88;text-decoration:underline}
+.done{text-align:center;padding:10px 0}
+.done .ic{font-size:44px}
+/* Gérant */
+.gerant h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.live{background:#ff4d4f;color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;letter-spacing:1px}
+.phone{background:#0b141a;border-radius:24px;padding:14px;margin-top:14px;color:#e9edef}
+.phone .top{display:flex;align-items:center;gap:8px;font-size:13px;padding-bottom:10px;border-bottom:1px solid #22303a;margin-bottom:10px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.bub{background:#1f2c34;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:13.5px;margin-bottom:9px;white-space:pre-line}
+.bub.me{background:#005c4b;border-radius:12px 0 12px 12px;margin-left:24px}
+.bub small{display:block;text-align:right;opacity:.55;font-size:11px;margin-top:4px}
+.empty{color:#8696a0;font-size:13px;text-align:center;padding:26px 8px}
+.confirm{width:100%;background:var(--wa);color:#05301b;font-weight:800;border-radius:12px;padding:12px;margin-top:4px}
+.confirm.okd{background:#1f2c34;color:#7ee2a8}
+.note{font-size:12px;color:#6b6f88;margin-top:10px}
+/* ROI */
+.grid3{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.roi .card .n{font-size:30px;font-weight:800;color:var(--p)}
+.roi .card h4{font-size:16px;margin:2px 0 6px}
+.roi .card p{font-size:14px;color:#5d6180}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--g)}
+/* Contact */
+.contact{background:var(--d);color:#fff}
+.contact .sub{color:#c7cfd7}
+.hours{font-size:14px;margin-top:10px}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:5px 0}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{background:#1c1b33;color:#9aa0b8;font-size:12px;text-align:center;padding:18px 18px 90px}
+/* Assistant */
+#fab{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--d);color:#fff;border-radius:30px;padding:11px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#chat{position:fixed;right:14px;bottom:68px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#chat.open{display:block}
+#chat .h{background:var(--p);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat .h button{background:none;color:#fff;font-size:18px}
+#msgs{max-height:300px;overflow-y:auto;padding:12px;font-size:14px}
+#msgs .m{background:#f1f2f8;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+#msgs .u{background:#efeeff;margin-left:30px;text-align:right}
+#qs{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#qs button{background:#fff;border:1.5px solid var(--p);color:var(--p);border-radius:20px;padding:6px 10px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>MH Coiffeur Barber</b> —
+  <span class="ben">🌙 Prise de RDV 24h/24 même hors ouverture</span>•
+  <span class="ben">📵 Moins d’appels manqués et de lapins</span>•
+  <span class="ben">⚡ Fiche complète reçue en 1 clic côté gérant</span>
+  <a class="go" href="#rdv">Tester la prise de RDV ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=MH%20Barber%20-%20d%C3%A9mo%20prise%20de%20RDV">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://mms.cdn.global.prodsharedsvc.planityapp.com/planity/image/upload/businesses/-O2BQIxN_V6qvRpfMGFP/-O5Mtp_Tm4DsEgRuE6ctlogo/IMG_1573_s1tved" alt="Logo MH Barber" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+    <span><strong>MH BARBER</strong><small>Coiffeur · Barbier · Rennes</small></span>
+  </a>
+  <a class="btn sm" href="#rdv">Réserver</a>
+</div></header>
+<template id="logoTpl"><svg viewBox="0 0 64 64" aria-label="MH Barber"><circle cx="32" cy="32" r="31" fill="#272643"/><circle cx="32" cy="32" r="27" fill="none" stroke="#625df5" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#fff">MH</text><path d="M20 46l24 0" stroke="#c7cfd7" stroke-width="2"/><path d="M24 18l8 6 8-6" stroke="#625df5" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></template>
+
+<div class="hero">
+  <img src="https://mms.cdn.global.prodsharedsvc.planityapp.com/planity/image/upload/w_1200,q_auto,f_auto/ipezf4uqy3oc0mgceg28" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">✂️ Barber shop · 16 rue du Dr Francis Joly, Rennes</span>
+    <h1>Votre coupe ou votre barbe, réservée en 30 secondes. Même à minuit.</h1>
+    <p>Choisissez votre prestation, votre jour et votre créneau : MH Barber reçoit votre fiche instantanément sur WhatsApp et vous envoie un rappel la veille.</p>
+    <a class="btn" href="#rdv">Prendre rendez-vous</a>
+    <div class="chips"><span>🕙 Ouvert 7j/7</span><span>💈 Coupe homme 18 €</span><span>🧔 Coupe + Barbe 25 €</span><span>👦 Coupe enfant 12 €</span></div>
+  </div>
+</div>
+
+<section id="rdv"><div class="wrap">
+  <h2>Réserver chez MH Barber</h2>
+  <p class="sub">Testez comme un client… puis regardez à droite ce que <b>vous</b> recevez.</p>
+  <div class="book">
+    <div class="card">
+      <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+      <div class="st" id="s1">
+        <h3>1. Choisissez votre prestation</h3>
+        <div id="svcList"></div>
+        <div class="nav"><span></span><button class="btn" id="n1" disabled style="opacity:.5">Continuer →</button></div>
+      </div>
+      <div class="st" id="s2" hidden>
+        <h3>2. Choisissez le jour et l’heure</h3>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <p class="hint" id="slotHint"></p>
+        <div class="nav"><button class="back" data-go="1">← Retour</button><button class="btn" id="n2" disabled style="opacity:.5">Continuer →</button></div>
+      </div>
+      <div class="st" id="s3" hidden>
+        <h3>3. Vos coordonnées</h3>
+        <div class="recap" id="recap"></div>
+        <form id="form">
+          <label for="fn">Prénom</label><input id="fn" required placeholder="Ex : Karim" autocomplete="given-name">
+          <label for="ph">Téléphone mobile (pour le rappel)</label><input id="ph" required type="tel" placeholder="06 12 34 56 78" pattern="[0-9 +.]{10,}" autocomplete="tel">
+          <div class="nav"><button type="button" class="back" data-go="2">← Retour</button><button class="btn" type="submit">Confirmer mon RDV ✓</button></div>
+        </form>
+      </div>
+      <div class="st" id="s4" hidden>
+        <div class="done"><div class="ic">✅</div><h3>C’est réservé !</h3><p id="doneTxt"></p>
+        <p class="hint">📲 Un rappel vous sera envoyé la veille. Besoin d’annuler ? 1 clic dans le message.</p>
+        <button class="btn ghost" style="margin-top:14px" onclick="reset()">Faire un autre test</button></div>
+      </div>
+    </div>
+
+    <div class="card gerant" id="gerant">
+      <h3><span class="live">LIVE</span> Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <div class="phone">
+        <div class="top"><i>💈</i><div><b>MH Barber · Réservations</b><br><span style="opacity:.6">WhatsApp pro · 06 59 81 54 88</span></div></div>
+        <div id="feed"><div class="empty">📭 Aucune réservation pour l’instant.<br>Remplissez le module à gauche pour voir la notification arriver ici.</div></div>
+      </div>
+      <p class="note">Tout est automatique : fiche client, ajout à l’agenda, rappel J-1 anti-lapin, puis demande d’avis Google après la séance.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="roi"><div class="wrap">
+  <h2>Ce que ça change concrètement pour MH Coiffeur Barber</h2>
+  <p class="sub">Pas de logiciel compliqué : les clients réservent, vous coupez.</p>
+  <div class="grid3">
+    <div class="card"><div class="n">≈ 1 h/jour</div><h4>Plus besoin de lâcher la tondeuse</h4><p>Fini de décrocher en pleine coupe : les clients réservent seuls, la fiche arrive toute prête sur WhatsApp.</p></div>
+    <div class="card"><div class="n">+ 20 à 30 %</div><h4>Clients captés le soir & le week-end</h4><p>Beaucoup réservent après 20 h ou le dimanche matin, salon fermé. Le module encaisse ces RDV pendant que vous dormez.</p></div>
+    <div class="card"><div class="n">0 €/mois</div><h4>Zéro abonnement, zéro commission</h4><p>Paiement unique, l’outil vous appartient. Les rappels J-1 réduisent les lapins et les avis Google montent tout seuls.</p></div>
+  </div>
+  <div class="gal">
+    <img src="https://mms.cdn.global.prodsharedsvc.planityapp.com/planity/image/upload/c_crop,w_4032,h_2399,x_0,y_312/t_m_main,f_auto/fohzgvn1issyxdg9j4tm" alt="Salon MH Barber" loading="lazy" onerror="this.style.visibility='hidden'">
+    <img src="https://mms.cdn.global.prodsharedsvc.planityapp.com/planity/image/upload/c_crop,w_4032,h_2399,x_0,y_312/t_m_main,f_auto/mtdkotdqmh6gblfykf5l" alt="Coupe MH Barber" loading="lazy" onerror="this.style.visibility='hidden'">
+    <img src="https://mms.cdn.global.prodsharedsvc.planityapp.com/planity/image/upload/c_crop,w_4032,h_2399,x_0,y_312/t_m_main,f_auto/c1ij5tl2cfa5nscifvzi" alt="Barbier MH Barber" loading="lazy" onerror="this.style.visibility='hidden'">
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="grid3" style="align-items:start">
+    <div><h2>MH Barber</h2><p class="sub">Votre barber shop à Rennes : coupe homme, barbe, soins et coupes enfants.</p>
+      <p>📍 16 rue du Dr Francis Joly, 35000 Rennes</p>
+      <div class="cbtns">
+        <a class="btn wa" href="https://wa.me/33659815488?text=Bonjour%20MH%20Barber%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn ghost" href="tel:+33659815488">📞 06 59 81 54 88</a>
+        <a class="btn ghost" href="https://instagram.com/mhbarber35" target="_blank" rel="noopener">📸 @mhbarber35</a>
+      </div>
+    </div>
+    <div class="hours"><b>Horaires</b>
+      <div><span>Lundi</span><span>10:00–13:00 · 14:30–20:00</span></div>
+      <div><span>Mardi → Samedi</span><span>10:00–20:00</span></div>
+      <div><span>Dimanche</span><span>14:00–20:00</span></div>
+    </div>
+    <div><b>Réservation en ligne</b><p class="sub" style="margin-top:6px">Disponible 24h/24, 7j/7 — même quand le salon est fermé.</p><a class="btn" href="#rdv">Réserver maintenant</a></div>
+  </div>
+</div></section>
+
+<footer>© MH Barber — Rennes · Aperçu de démonstration personnalisé, non contractuel · <a href="mailto:yliesmess@gmail.com">Me répondre</a></footer>
+
+<button id="fab" onclick="toggleChat()">💬 Assistant 24/7</button>
+<div id="chat" role="dialog" aria-label="Assistant MH Barber">
+  <div class="h">💈 Assistant MH Barber <button onclick="toggleChat()" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m">Bonjour 👋 Je réponds à vos questions 24h/24. Que voulez-vous savoir ?</div></div>
+  <div id="qs"></div>
+</div>
+
+<script>
+const SVC=[
+ {c:"Coupe Homme",n:"Coupe",d:25,p:"18 €"},
+ {c:"Coupe Homme",n:"Coupe + Barbe",d:30,p:"25 €"},
+ {c:"Coupe Homme",n:"Forfait MH VIP #1 – Coupe, barbe, shampoing, soin barbe",d:40,p:"35 €"},
+ {c:"Coupe Homme",n:"Shampoing",d:3,p:"3 €"},
+ {c:"Barbier",n:"Barbe (entretien)",d:10,p:"10 €"},
+ {c:"Barbier",n:"Soins barbe – Baume, huile",d:10,p:"5 €"},
+ {c:"Soin Homme",n:"Épilation à la cire",d:10,p:"7 €"},
+ {c:"Soin Homme",n:"Massage crânien + masque au choix",d:25,p:"15 €"},
+ {c:"Soin Homme",n:"Soin du visage",d:15,p:"10 €"},
+ {c:"Soin Homme",n:"Masque au charbon noir",d:30,p:"10 €"},
+ {c:"Junior",n:"Coupe jeune",d:15,p:"15 à 18 €"},
+ {c:"Junior",n:"Coupe Enfant",d:15,p:"12 €"}];
+// Horaires réels [début,fin] en minutes ; 0=dimanche
+const H={0:[[840,1200]],1:[[600,780],[870,1200]],2:[[600,1200]],3:[[600,1200]],4:[[600,1200]],5:[[600,1200]],6:[[600,1200]]};
+const JN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],JL=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+let st={s:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function go(n){[1,2,3,4].forEach(i=>$("s"+i).hidden=i!==n);document.querySelectorAll(".steps div").forEach((d,i)=>d.classList.toggle("on",i<n));}
+function en(b,on){b.disabled=!on;b.style.opacity=on?1:.5}
+// Étape 1
+let last="",html="";
+SVC.forEach((s,i)=>{if(s.c!==last){html+=`<div class="cat">${s.c}</div>`;last=s.c}
+ html+=`<button class="svc" data-i="${i}"><span>${s.n}<em>⏱ ${s.d} min</em></span><b>${s.p}</b></button>`});
+$("svcList").innerHTML=html;
+$("svcList").onclick=e=>{const b=e.target.closest(".svc");if(!b)return;
+ document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.s=SVC[b.dataset.i];en($("n1"),1)};
+$("n1").onclick=()=>{buildDays();go(2)};
+document.querySelectorAll(".back").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+// Étape 2
+function buildDays(){const now=new Date();let h="";
+ for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+  h+=`<button class="day" data-t="${d.getTime()}">${i===0?"Auj.":i===1?"Dem.":JN[d.getDay()]}<b>${d.getDate()}</b>${MO[d.getMonth()]}</button>`}
+ $("days").innerHTML=h;const first=$("days").firstElementChild;pickDay(first)}
+$("days").onclick=e=>{const b=e.target.closest(".day");if(b)pickDay(b)};
+function pickDay(b){document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+ st.day=new Date(+b.dataset.t);st.slot=null;en($("n2"),0);buildSlots()}
+function buildSlots(){const d=st.day,now=new Date(),today=d.toDateString()===now.toDateString();
+ const nowM=now.getHours()*60+now.getMinutes();let h="",free=0;
+ H[d.getDay()].forEach(([a,b])=>{for(let m=a;m+st.s.d<=b;m+=30){
+  const seed=(d.getDate()*7+m*13)%10,taken=seed<3,past=today&&m<nowM+30;
+  if(!taken&&!past)free++;
+  h+=`<button class="slot" data-m="${m}" ${taken||past?"disabled":""}>${fmt(m)}</button>`}});
+ $("slots").innerHTML=h||"";
+ $("slotHint").textContent=free?`${free} créneaux libres · créneaux barrés = déjà réservés`:"Plus de créneau ce jour-là, choisissez un autre jour 👉";
+ if(!free&&today){const nx=$("days").children[1];if(nx)setTimeout(()=>pickDay(nx),0)}}
+$("slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;
+ document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.slot=+b.dataset.m;en($("n2"),1)};
+const dLabel=()=>`${JL[st.day.getDay()]} ${st.day.getDate()} ${MO[st.day.getMonth()]} à ${fmt(st.slot)}`;
+$("n2").onclick=()=>{$("recap").innerHTML=`✂️ <b>${st.s.n}</b> · ${st.s.d} min · ${st.s.p}<br>📅 ${dLabel()}`;go(3);$("fn").focus()};
+// Étape 3
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("form").onsubmit=e=>{e.preventDefault();const fn=esc($("fn").value.trim()),ph=esc($("ph").value.trim());
+ const t=new Date(),hh=fmt(t.getHours()*60+t.getMinutes());
+ const veille=new Date(st.day.getTime()-864e5);
+ $("doneTxt").innerHTML=`Merci ${fn} ! RDV <b>${st.s.n}</b> le <b>${dLabel()}</b> chez MH Barber, 16 rue du Dr Francis Joly.`;
+ go(4);
+ $("feed").innerHTML=`
+ <div class="bub">🔔 <b>Nouveau RDV en ligne</b>
+👤 ${fn} · 📱 ${ph}
+✂️ ${st.s.n} (${st.s.d} min · ${st.s.p})
+📅 ${dLabel()}
+✅ Ajouté à votre agenda — créneau bloqué<small>${hh}</small></div>
+ <button class="confirm" id="cf">✔ Confirmer en 1 clic</button>
+ <div class="bub me" style="opacity:.75">⏰ <b>Rappel auto programmé J-1</b> (${JL[veille.getDay()]} 18:00)
+« Bonjour ${fn}, rappel de votre RDV demain à ${fmt(st.slot)} chez MH Barber 💈 Répondez 1 pour confirmer, 2 pour annuler. »<small>programmé</small></div>
+ <div class="bub me" style="opacity:.6">⭐ <b>Après la séance :</b> demande d’avis Google envoyée automatiquement<small>programmé</small></div>`;
+ $("cf").onclick=function(){this.textContent="✅ Confirmé — "+fn+" a reçu sa confirmation";this.classList.add("okd");this.disabled=true};
+ if(innerWidth<900)setTimeout(()=>$("gerant").scrollIntoView({behavior:"smooth"}),600)};
+function reset(){st={s:null,day:null,slot:null};document.querySelectorAll(".svc").forEach(x=>x.classList.remove("sel"));en($("n1"),0);$("form").reset();go(1);$("rdv").scrollIntoView({behavior:"smooth"})}
+// Assistant
+const QA=[
+ ["💈 Tarifs & durées","Coupe 18 € (25 min) · Coupe + Barbe 25 € (30 min) · Forfait VIP 35 € (40 min) · Barbe 10 € · Coupe enfant 12 € · Coupe jeune 15 à 18 €."],
+ ["🕙 Horaires & adresse","16 rue du Dr Francis Joly, 35000 Rennes.<br>Lun 10h–13h / 14h30–20h · Mar→Sam 10h–20h · Dim 14h–20h."],
+ ["📅 Prendre RDV","Le plus rapide : le module en ligne, dispo 24h/24 👉 <a href='#rdv' onclick='toggleChat()'><b>Réserver maintenant</b></a>"],
+ ["📞 Contacter le gérant","<a href='https://wa.me/33659815488' target='_blank' rel='noopener'><b>💬 WhatsApp</b></a> ou <a href='tel:+33659815488'><b>📞 06 59 81 54 88</b></a>"]];
+$("qs").innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("qs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const q=QA[b.dataset.i];
+ $("msgs").insertAdjacentHTML("beforeend",`<div class="m u">${q[0]}</div><div class="m">${q[1]}</div>`);$("msgs").scrollTop=1e5};
+function toggleChat(){$("chat").classList.toggle("open")}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/mh-coiffeur-barber-892d';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
