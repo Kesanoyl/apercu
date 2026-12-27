@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon barbier — Barbier à Bordeaux | Prise de RDV en ligne 24h/24</title>
+<meta name="description" content="Mon barbier, 28 Cours de la Marne à Bordeaux. Coupe, barbe, rasage : réservez votre créneau en ligne 24h/24.">
+<style>
+:root{--bg:#0f0d0b;--card:#1a1714;--card2:#221e1a;--gold:#c9a24b;--gold2:#e6c77a;--txt:#f3ede4;--mut:#a89f93;--line:#2f2a24;--ok:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1208}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn-wa{background:var(--ok);color:#06280f}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* bandeau */
+#promo{background:#1d1810;border-bottom:1px solid #3a2f1a;font-size:13px;color:#e9dcc0;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 44px 10px 18px}
+#promo b{color:var(--gold2)}
+#promo .pill{background:var(--gold);color:#1a1208;padding:5px 12px;border-radius:999px;font-weight:700;text-decoration:none;font-size:12px}
+#promo .rep{color:var(--mut);font-size:12px}
+#promo .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#e9dcc0;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(15,13,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-family:Georgia,serif;font-size:20px;font-weight:700}
+.logo small{display:block;font-family:system-ui;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600}
+header .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,11,.3),var(--bg) 95%)}
+.hero .wrap{position:relative;z-index:2;padding-top:50px;padding-bottom:50px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.05;margin-bottom:14px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{color:#d6cdbf;max-width:540px;font-size:17px;margin-bottom:24px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.bens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;max-width:680px}
+.bens div{background:rgba(26,23,20,.85);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:#e2d9cc}
+.bens b{display:block;color:var(--gold2);font-size:14px;margin-bottom:2px}
+section{padding:64px 0}
+.sec-t{text-align:center;margin-bottom:30px}
+.sec-t h2{font-size:clamp(26px,5vw,38px);margin-bottom:6px}
+.sec-t p{color:var(--mut)}
+/* booking */
+#rdv{background:linear-gradient(180deg,var(--bg),#14110e)}
+.book{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line);font-style:normal}
+.steps i.on{background:var(--gold)}
+.step{display:none}.step.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step h3{font-size:20px;margin-bottom:4px}
+.step .hint{color:var(--mut);font-size:13px;margin-bottom:14px}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;color:var(--txt);cursor:pointer;font-size:15px}
+.svc small{display:block;color:var(--mut);font-size:12px}
+.svc .p{color:var(--gold2);font-weight:700;white-space:nowrap}
+.svc.sel,.day.sel,.slot.sel{border-color:var(--gold);background:#2a2216}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 62px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;color:var(--txt);cursor:pointer}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{font-size:19px}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);cursor:pointer;font-size:14px}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:var(--card2);border:1px dashed #4a3f2c;border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+.recap div{display:flex;justify-content:space-between;padding:3px 0}
+.recap span{color:var(--mut)}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:64px;height:64px;border-radius:50%;background:#16351f;color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+/* gerant */
+.gerant h3{font-size:18px;margin-bottom:4px}
+.gerant .hint{color:var(--mut);font-size:13px;margin-bottom:14px}
+.phone{background:#0b1410;border:1px solid #1f3a2b;border-radius:18px;padding:14px;position:relative}
+.phone .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#8fb9a0;margin-bottom:10px}
+.phone .top b{background:var(--ok);color:#06280f;border-radius:6px;padding:2px 6px;font-size:11px}
+.bubble{background:#1d2b23;border-radius:4px 14px 14px 14px;padding:12px;font-size:13.5px;line-height:1.55;color:#e6f2ea;margin-bottom:10px}
+.bubble.rem{background:#202a33;color:#dbe7f3}
+.bubble .t{display:block;text-align:right;font-size:10.5px;color:#86a596;margin-top:4px}
+.empty{color:#6f8f7d;font-size:13px;text-align:center;padding:30px 10px;border:1px dashed #1f3a2b;border-radius:12px}
+.confirmed{background:#16351f;color:#8ff0b0;border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px;text-align:center}
+.pulse{animation:p 1.2s 2}
+@keyframes p{50%{box-shadow:0 0 0 6px rgba(201,162,75,.35)}}
+/* prestations */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--card) center/60% no-repeat;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Georgia,serif;font-size:17px}
+/* roi */
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.roi .ic{font-size:28px}
+.roi h3{font-size:19px;margin:8px 0 6px;color:var(--gold2)}
+.roi p{color:var(--mut);font-size:14.5px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact .panel p{margin-bottom:10px;color:#d6cdbf}
+.contact iframe{width:100%;height:100%;min-height:260px;border:0;border-radius:18px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;text-align:center;color:var(--mut);font-size:13px}
+/* widget */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--card);border:1px solid var(--gold);color:var(--txt);border-radius:999px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot{position:fixed;right:16px;bottom:72px;z-index:50;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:none;overflow:hidden}
+#bot.on{display:block;animation:f .25s}
+#bot .hd{background:#2a2216;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .hd button{background:none;border:0;color:var(--txt);font-size:20px;cursor:pointer}
+#bot .bd{padding:12px;max-height:340px;overflow-y:auto;font-size:14px}
+.m{background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.m.u{background:#3a2f1a;margin-left:30px;text-align:right}
+.q{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:9px 11px;margin-bottom:6px;cursor:pointer;font-size:13.5px}
+@media(max-width:820px){.book,.contact{grid-template-columns:1fr}.roi,.gal{grid-template-columns:1fr}.gal figure{aspect-ratio:16/10}.bens{grid-template-columns:1fr}header .btn span{display:none}}
+@media(max-width:380px){.slots{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>✨ <b>Aperçu personnalisé conçu pour Mon barbier</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant</span>
+  <a href="#rdv" class="pill">Tester la prise de RDV ↓</a>
+  <a href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Mon%20barbier" class="rep">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#promo').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" class="logo" aria-label="Mon barbier">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c77a"/><stop offset="1" stop-color="#a8812f"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="30" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="25" fill="#1a1714"/>
+      <g stroke="url(#g)" stroke-width="2.6" fill="none" stroke-linecap="round">
+        <circle cx="22" cy="42" r="5"/><circle cx="42" cy="42" r="5"/>
+        <path d="M25.5 38.5 L42 16 M38.5 38.5 L22 16"/>
+      </g>
+      <text x="32" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#e6c77a">MB</text>
+    </svg>
+    <div><span>Mon barbier</span><small>Bordeaux</small></div>
+  </a>
+  <a href="#rdv" class="btn btn-gold">📅 <span>Prendre </span>RDV</a>
+</div></header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" alt="Barbier au travail" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Barbier · Cours de la Marne · Bordeaux</span>
+    <h1>Votre coupe & votre barbe,<br><em>réservées en 30 secondes.</em></h1>
+    <p>Mon barbier vous accueille au 28 Cours de la Marne. Choisissez votre prestation, votre créneau, c’est réservé — même à 23h, même le dimanche.</p>
+    <div class="cta">
+      <a href="#rdv" class="btn btn-gold">📅 Réserver mon créneau</a>
+      <a href="https://wa.me/33659829715?text=Bonjour%20Mon%20barbier%2C%20je%20souhaite%20prendre%20RDV" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+    </div>
+    <div class="bens">
+      <div><b>🌙 24h/24</b>RDV pris même hors ouverture</div>
+      <div><b>📵 Moins d’appels</b>Et moins de lapins grâce au rappel J-1</div>
+      <div><b>⚡ 1 clic</b>Fiche complète reçue côté gérant</div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <div class="sec-t"><h2>Prendre rendez-vous</h2><p>Testez comme un client — et voyez à droite ce que le gérant reçoit.</p></div>
+    <div class="book">
+      <div class="panel">
+        <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+        <div class="step on" data-s="1">
+          <h3>1. Votre prestation</h3>
+          <p class="hint">Tarifs indicatifs pour la démo — remplacés par vos vrais prix à la livraison.</p>
+          <div id="svcs"></div>
+        </div>
+
+        <div class="step" data-s="2">
+          <h3>2. Jour & créneau</h3>
+          <p class="hint" id="h2">Créneaux libres en temps réel</p>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+        </div>
+
+        <div class="step" data-s="3">
+          <h3>3. Vos coordonnées</h3>
+          <p class="hint">Pour recevoir la confirmation et le rappel la veille.</p>
+          <label for="nm">Prénom & nom</label><input id="nm" placeholder="Ex : Karim D." autocomplete="name">
+          <label for="tl">Téléphone mobile</label><input id="tl" type="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+          <label for="ms">Précision (optionnel)</label><input id="ms" placeholder="Ex : dégradé bas, barbe courte">
+          <div class="recap" id="recap"></div>
+        </div>
+
+        <div class="step" data-s="4">
+          <div class="done">
+            <div class="ck">✓</div>
+            <h3>C’est réservé !</h3>
+            <p class="hint" id="doneTxt" style="margin-top:6px"></p>
+            <button class="btn btn-ghost" onclick="resetB()">Faire une autre réservation</button>
+          </div>
+        </div>
+
+        <div class="nav" id="nav">
+          <button class="btn btn-ghost" id="prev" onclick="go(-1)">← Retour</button>
+          <button class="btn btn-gold" id="next" onclick="go(1)" disabled>Continuer →</button>
+        </div>
+      </div>
+
+      <div class="panel gerant" id="gerant">
+        <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="hint">Sur votre WhatsApp (06 59 82 97 15), dès que le client valide.</p>
+        <div class="phone">
+          <div class="top"><b>WhatsApp</b> Mon barbier · Réservations</div>
+          <div id="feed"><div class="empty">Faites une réservation de test à gauche :<br>la fiche client apparaîtra ici en direct.</div></div>
+        </div>
+        <p class="note">+ relance automatique pour un avis Google après la séance (option).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-t"><h2>Le savoir-faire du barbier</h2><p>Coupe, barbe, rasage — au 28 Cours de la Marne.</p></div>
+    <div class="gal">
+      <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=70" alt="Coupe homme dégradé" loading="lazy" onerror="this.remove()"><figcaption>Coupe & dégradé</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=70" alt="Taille de barbe" loading="lazy" onerror="this.remove()"><figcaption>Taille de barbe</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=70" alt="Rasage traditionnel" loading="lazy" onerror="this.remove()"><figcaption>Rasage traditionnel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-t"><h2>Ce que ça change concrètement pour Mon barbier</h2></div>
+    <div class="roi">
+      <div><div class="ic">⏱️</div><h3>Moins d’interruptions</h3><p>Plus besoin de lâcher la tondeuse pour décrocher : les clients réservent seuls, vous recevez la fiche prête.</p></div>
+      <div><div class="ic">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Ceux qui cherchent « barbier Bordeaux » sur Google le soir réservent directement au lieu d’aller chez le voisin.</p></div>
+      <div><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prend un pourcentage : site + prise de RDV livrés en 48h, pour 190 € une seule fois.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-t"><h2>Nous trouver</h2></div>
+    <div class="contact">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">Mon barbier</h3>
+        <p>📍 28 Cours de la Marne<br>33800 Bordeaux</p>
+        <p>📞 <a href="tel:+33659829715">06 59 82 97 15</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <a class="btn btn-wa" href="https://wa.me/33659829715?text=Bonjour%20Mon%20barbier%2C%20je%20souhaite%20prendre%20RDV" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+33659829715">📞 Appeler</a>
+          <a class="btn btn-gold" href="#rdv">📅 RDV en ligne</a>
+        </div>
+      </div>
+      <iframe title="Carte Mon barbier" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5745%2C44.8295%2C-0.5625%2C44.8355&amp;layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>© Mon barbier — 28 Cours de la Marne, 33800 Bordeaux · <a href="tel:+33659829715">06 59 82 97 15</a><br><small>Démo personnalisée — contenus et tarifs indicatifs, ajustés avec vous avant mise en ligne.</small></footer>
+
+<button id="bot-btn" onclick="tb()">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="hd">💬 Assistant Mon barbier <button onclick="tb()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="bd">
+    <div class="m">Bonjour 👋 Je réponds à vos questions, même quand le salon est fermé.</div>
+    <div id="qs"></div>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:"Coupe homme",d:30,p:20,i:"✂️"},
+ {n:"Coupe + barbe",d:45,p:30,i:"🧔"},
+ {n:"Taille de barbe",d:20,p:15,i:"🪒"},
+ {n:"Rasage traditionnel serviette chaude",d:30,p:25,i:"♨️"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:15,i:"👦"}
+];
+const B={s:null,d:null,t:null};let step=1;
+const $=id=>document.getElementById(id);
+const J=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+$('svcs').innerHTML=S.map((s,i)=>`<button class="svc" data-i="${i}"><span>${s.i} ${s.n}<small>${s.d} min</small></span><span class="p">${s.p} €</span></button>`).join('');
+document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');B.s=S[b.dataset.i];upd();});
+function days(){const t=new Date();let h='';for(let k=0;k<14;k++){const d=new Date(t);d.setDate(t.getDate()+k);const off=d.getDay()===1;h+=`<button class="day" data-k="${k}" ${off?'disabled title="Fermé (exemple)"':''}><small>${k===0?'Auj.':J[d.getDay()]}</small><b>${d.getDate()}</b><small>${M[d.getMonth()]}</small></button>`;}
+ $('days').innerHTML=h;document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const d=new Date();d.setDate(d.getDate()+ +b.dataset.k);B.d=d;B.t=null;slots();upd();});}
+function slots(){const all=[];for(let h=9;h<19;h++){if(h===12)continue;all.push(h+':00',h+':30');}
+ const now=new Date(),today=B.d.toDateString()===now.toDateString(),seed=B.d.getDate();
+ $('slots').innerHTML=all.map((t,i)=>{const [hh,mm]=t.split(':').map(Number);const past=today&&(hh*60+mm)<=now.getHours()*60+now.getMinutes()+30;const busy=((i*7+seed*3)%5===0);return `<button class="slot" ${past||busy?'disabled':''}>${t.replace(':','h')}</button>`;}).join('');
+ document.querySelectorAll('.slot:not([disabled])').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');B.t=b.textContent;upd();});
+ if(!document.querySelector('.slot:not([disabled])'))$('slots').innerHTML='<p class="hint" style="grid-column:1/-1">Plus de créneau ce jour-là, choisissez un autre jour.</p>';}
+const fd=d=>`${J[d.getDay()].toLowerCase()}. ${d.getDate()} ${M[d.getMonth()]}`;
+function valid(){const nm=$('nm').value.trim(),tl=$('tl').value.replace(/\D/g,'');return nm.length>1&&tl.length>=9;}
+function upd(){const ok=step===1?!!B.s:step===2?!!(B.d&&B.t):step===3?valid():true;$('next').disabled=!ok;$('prev').style.visibility=step>1?'visible':'hidden';$('next').textContent=step===3?'✅ Confirmer le RDV':'Continuer →';
+ if(step===2&&B.s)$('h2').textContent=`${B.s.n} · ${B.s.d} min · ${B.s.p} €`;
+ if(step===3)$('recap').innerHTML=`<div><span>Prestation</span>${B.s.n}</div><div><span>Date</span>${fd(B.d)} à ${B.t}</div><div><span>Durée · Prix</span>${B.s.d} min · ${B.s.p} € (payé au salon)</div>`;}
+['nm','tl'].forEach(id=>$(id).addEventListener('input',upd));
+function show(){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<step));$('nav').style.display=step===4?'none':'flex';upd();}
+function go(n){if(n>0&&$('next').disabled)return;if(step===3&&n>0){finish();}step=Math.max(1,Math.min(4,step+n));show();if(window.innerWidth<820)$('rdv').scrollIntoView({behavior:'smooth'});}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function finish(){const nm=esc($('nm').value.trim()),tl=esc($('tl').value.trim()),ms=esc($('ms').value.trim());const now=new Date(),hm=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+ const j1=new Date(B.d);j1.setDate(j1.getDate()-1);
+ $('doneTxt').innerHTML=`${B.s.n} — ${fd(B.d)} à ${B.t}.<br>Confirmation envoyée au ${tl}. Rappel automatique la veille.`;
+ $('feed').innerHTML=`<div class="bubble">🔔 <b>Nouveau RDV — Mon barbier</b><br>👤 ${nm}<br>📱 ${tl}<br>✂️ ${B.s.n} (${B.s.d} min · ${B.s.p} €)<br>📅 ${fd(B.d)} à ${B.t}${ms?`<br>📝 « ${ms} »`:''}<br>🌐 Réservé via votre site<span class="t">${hm} ✓✓</span></div>
+ <div class="bubble rem">⏰ <b>Rappel auto programmé — ${fd(j1)} à 18h</b><br>« Bonjour ${nm.split(' ')[0]}, rappel de votre RDV demain à ${B.t} chez Mon barbier, 28 Cours de la Marne. Répondez 1 pour confirmer, 2 pour décaler. »<span class="t">anti-lapin ✓</span></div>
+ <div id="cf"><button class="btn btn-wa" style="width:100%" onclick="cf()">✅ Confirmer en 1 clic</button></div>`;
+ const g=$('gerant');g.classList.remove('pulse');void g.offsetWidth;g.classList.add('pulse');if(window.innerWidth<820)setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),900);}
+function cf(){$('cf').innerHTML='<div class="confirmed">✓ RDV confirmé — le client a reçu son SMS/WhatsApp de confirmation, ajouté à votre agenda.</div>';}
+function resetB(){B.s=B.d=B.t=null;step=1;document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('slots').innerHTML='';['nm','tl','ms'].forEach(i=>$(i).value='');show();}
+days();show();
+/* bot */
+const Q=[
+ ["💈 Tarifs & durées ?",()=>"Exemples de tarifs :<br>"+S.map(s=>`• ${s.n} — ${s.d} min — <b>${s.p} €</b>`).join('<br>')+"<br><small>(indicatifs dans cette démo)</small>"],
+ ["📍 Horaires & adresse ?",()=>"📍 28 Cours de la Marne, 33800 Bordeaux.<br>🕘 Les horaires d’ouverture seront affichés ici. Les créneaux libres sont visibles en temps réel dans la prise de RDV — réservable 24h/24."],
+ ["📅 Prendre rendez-vous",()=>{setTimeout(()=>{tb();$('rdv').scrollIntoView({behavior:'smooth'});},900);return "Je vous emmène au module de réservation : prestation → jour → créneau, c’est fait en 30 secondes ✂️";}],
+ ["📞 Contacter le barbier",()=>`Par WhatsApp ou téléphone :<br><a class="btn btn-wa" style="margin-top:8px;padding:9px 14px" target="_blank" rel="noopener" href="https://wa.me/33659829715?text=Bonjour%20Mon%20barbier">💬 WhatsApp</a> <a class="btn btn-ghost" style="margin-top:8px;padding:9px 14px" href="tel:+33659829715">📞 06 59 82 97 15</a>`]
+];
+function qs(){$('qs').innerHTML=Q.map((q,i)=>`<button class="q" onclick="ask(${i})">${q[0]}</button>`).join('');}
+function ask(i){const bd=$('bd');$('qs').remove();bd.insertAdjacentHTML('beforeend',`<div class="m u">${Q[i][0]}</div><div class="m">${Q[i][1]()}</div><div id="qs"></div>`);qs();bd.scrollTop=bd.scrollHeight;}
+function tb(){$('bot').classList.toggle('on');}
+qs();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/mon-barbier-5489';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
