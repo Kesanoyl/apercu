@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Madison - Brunch & Burger · Click & Collect Bruxelles</title>
+<meta name="description" content="Commandez vos smash burgers et brunchs Madison en Click & Collect à Bruxelles (1020). Retrait 15-20 min, paiement au comptoir.">
+<meta name="theme-color" content="#1a1410">
+<style>
+:root{--bg:#fbf6ef;--ink:#1a1410;--mut:#6f6358;--card:#fff;--acc:#e8572a;--acc2:#f5b335;--ok:#1f9d55;--line:#eadfd2;--r:16px;--sh:0 8px 28px rgba(26,20,16,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+#topbar{background:var(--ink);color:#f6ede2;font-size:13px;position:relative}
+#topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 16px}
+#topbar b{color:var(--acc2)}
+#topbar .pill{background:var(--acc);color:#fff;border-radius:99px;padding:5px 12px;font-weight:700;text-decoration:none;font-size:12.5px}
+#topbar .lnk{opacity:.8;font-size:12.5px}
+#topbar .x{position:absolute;right:10px;top:8px;font-size:20px;width:28px;height:28px;color:#f6ede2;opacity:.7}
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:19px;letter-spacing:.5px;font-weight:900}
+.brand small{display:block;font-size:10.5px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;margin-top:-3px}
+.kbtn{background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;text-decoration:none}
+.badge{background:var(--acc);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11.5px;display:inline-grid;place-items:center;padding:0 5px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1c12,#5a2a14 60%,#e8572a);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .wrap{position:relative;padding:54px 16px 46px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:12.5px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,8vw,54px);line-height:1.05;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero p{max-width:540px;margin:14px 0 22px;opacity:.92}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(232,87,42,.4);margin:0 6px 8px 0}
+.cta.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:rgba(0,0,0,.28);padding:6px 11px;border-radius:10px;font-size:13px}
+section{padding:44px 0}
+h2{font-size:clamp(24px,5.5vw,34px);font-weight:900;line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:none;position:sticky;top:62px;background:var(--bg);z-index:5}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;gap:22px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 360px;align-items:start}#cart{position:sticky;top:80px}}
+.items{display:grid;gap:12px}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border-radius:var(--r);padding:14px;display:flex;gap:12px;box-shadow:var(--sh);border:1px solid var(--line);animation:pop .3s ease}
+.item .ico{width:62px;height:62px;flex:none;border-radius:14px;background:linear-gradient(135deg,#fff3e0,#ffe0c7);display:grid;place-items:center;font-size:32px}
+.item h3{font-size:15.5px;line-height:1.25}
+.item p{font-size:13px;color:var(--mut);margin:3px 0 8px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:900;font-size:16px}
+.add{background:var(--acc);color:#fff;font-weight:800;padding:7px 13px;border-radius:99px;font-size:13.5px;transition:transform .15s}
+.add:active{transform:scale(.93)}
+.tagp{font-size:10.5px;background:#fff1d6;color:#8a5a00;padding:2px 7px;border-radius:6px;font-weight:700;margin-left:4px;vertical-align:2px}
+#cart{background:#fff;border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px;scroll-margin-top:80px}
+#cart h3{font-size:18px;display:flex;justify-content:space-between}
+.cl{list-style:none;margin:12px 0;max-height:260px;overflow:auto}
+.cl li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl li .n{flex:1}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;background:#f3ebe1;font-weight:900}
+.empty{color:var(--mut);font-size:14px;padding:16px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:8px 0 14px}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdfa;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc2);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label.s{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);font-size:13.5px;cursor:pointer;text-align:center}
+.slots input{display:none}
+.slots label.s.on{border-color:var(--acc);background:#fff3ec}
+.go{width:100%;margin-top:14px;background:var(--acc);color:#fff;font-weight:900;padding:15px;border-radius:14px;font-size:16px}
+.go:disabled{opacity:.45}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+#mgr{display:none;margin-top:22px;background:#0f1a14;color:#e9f5ee;border-radius:20px;padding:18px;animation:pop .35s ease}
+#mgr h4{font-size:15px;color:#9be7b9;margin-bottom:10px}
+.wa{background:#e7ffdb;color:#111;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.wa .hd{font-weight:800;color:#075e54;margin-bottom:4px;font-size:12.5px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mrow button,.mrow a,.mrow .done{flex:1;min-width:140px;text-align:center;padding:12px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none}
+.b-ok{background:#25d366;color:#06301a}
+.b-kit{background:#ffffff1a;color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#kitchen{background:#141110;color:#f2eae0;scroll-margin-top:62px}
+#kitchen .sub{color:#b3a596}
+.kh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:#ffffff12;border-radius:10px;padding:6px 11px;font-size:13px}
+.stats b{color:var(--acc2)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.orders{display:grid;gap:12px}
+@media(min-width:700px){.orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.ord{background:#201b18;border-radius:16px;padding:14px;border-left:5px solid var(--acc2);animation:pop .4s ease}
+.ord.prep{border-color:var(--acc)}.ord.ready{border-color:var(--ok);opacity:.88}
+.ord .t{display:flex;justify-content:space-between;align-items:center}
+.ord .t b{font-size:17px}
+.st{font-size:11.5px;padding:3px 9px;border-radius:99px;font-weight:800;background:#f5b33533;color:var(--acc2)}
+.prep .st{background:#e8572a33;color:#ff8a63}.ready .st{background:#1f9d5533;color:#5ee09a}
+.ord ul{list-style:none;margin:10px 0;font-size:14.5px}
+.ord li{padding:3px 0;border-bottom:1px solid #ffffff0d}
+.meta{font-size:13px;color:#b3a596}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ord .acts button,.ord .acts a{flex:1;min-width:90px;padding:10px 6px;border-radius:10px;font-size:12.5px;font-weight:800;text-align:center;text-decoration:none;background:#ffffff14;color:#fff}
+.ord .acts .a1{background:#f5b335;color:#2a1a00}.ord .acts .a2{background:var(--acc)}.ord .acts .a3{background:#25d366;color:#06301a}
+.prod{margin-top:16px;font-size:13px;background:#ffffff0c;border:1px dashed #ffffff30;border-radius:12px;padding:12px;color:#d9ccbd}
+.kempty{text-align:center;padding:30px;color:#8f8275;border:1px dashed #ffffff25;border-radius:16px}
+.clr{font-size:12px;color:#8f8275;text-decoration:underline;margin-top:10px}
+.roi{display:grid;gap:12px}
+@media(min-width:700px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi div{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line);box-shadow:var(--sh)}
+.roi .big{font-size:30px;font-weight:900;color:var(--acc)}
+.roi h3{font-size:16px;margin:4px 0}
+.roi p{font-size:14px;color:var(--mut)}
+.contact{display:grid;gap:12px}
+@media(min-width:700px){.contact{grid-template-columns:1fr 1fr}}
+.cbox{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.cbox a.btn{display:flex;gap:10px;align-items:center;justify-content:center;padding:13px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:10px}
+.wa-b{background:#25d366;color:#06301a}.tel-b{background:var(--ink);color:#fff}.fb-b{background:#1877f2;color:#fff}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 16px}
+#mbar{position:fixed;left:12px;right:84px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:none;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-decoration:none}
+#mbar span:last-child{background:var(--acc);padding:6px 10px;border-radius:10px;white-space:nowrap}
+@media(min-width:900px){#mbar{display:none!important}}
+#bot{position:fixed;right:12px;bottom:12px;z-index:60}
+#botb{width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;box-shadow:0 10px 26px rgba(232,87,42,.45);position:relative}
+#botb small{position:absolute;right:-4px;top:-6px;background:var(--ink);font-size:9.5px;padding:2px 6px;border-radius:99px;font-weight:800}
+#botp{display:none;position:absolute;right:0;bottom:72px;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);overflow:hidden;animation:pop .25s}
+#botp .h{background:var(--ink);color:#fff;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between}
+#botp .h button{color:#fff;font-size:20px;line-height:1}
+#botp .msgs{padding:12px;max-height:300px;overflow:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%}
+.m.b{background:#f3ebe1}.m.u{background:var(--acc);color:#fff;align-self:flex-end}
+#botp .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#botp .q button{border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:12.5px;background:#fffaf4}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;z-index:99;box-shadow:var(--sh);animation:pop .3s;width:max-content;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="topbar"><div class="wrap">
+  <span>✨ <b>Aperçu personnalisé conçu pour Madison - Brunch & Burger</b> — Click & Collect direct (0 % commission UberEats/Deliveroo) • Vraie carte + panier mobile en 30 secondes • Commandes reçues en direct sur écran cuisine / WhatsApp</span>
+  <a class="pill" href="#carte">Tester la commande ↓</a>
+  <a class="lnk" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Click%20%26%20Collect%20Madison">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.closest('#topbar').remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#1a1410"/>
+      <path d="M11 22c0-7 6-11 13-11s13 4 13 11z" fill="#f5b335"/>
+      <circle cx="17" cy="16" r="1" fill="#fff"/><circle cx="31" cy="16" r="1" fill="#fff"/>
+      <rect x="10" y="24" width="28" height="4" rx="2" fill="#e8572a"/>
+      <path d="M10 30h28l-2 3H12z" fill="#7bc96f"/>
+      <path d="M11 34h26c0 3-3 4-6 4H17c-3 0-6-1-6-4z" fill="#f5b335"/>
+      <text x="24" y="21.5" text-anchor="middle" font-size="8" font-weight="900" fill="#1a1410" font-family="system-ui,Arial">M</text>
+    </svg>
+    <span><strong>MADISON</strong><small>Brunch & Burger</small></span>
+  </a>
+  <a class="kbtn" href="#kitchen">📟 Cuisine <span class="badge" id="kcount">0</span></a>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Laeken · 1020 Bruxelles — Click & Collect</span>
+    <h1>Smash burgers & brunch,<br><em>prêts en 15 min.</em></h1>
+    <p>Commandez en 30 secondes depuis votre téléphone, passez récupérer, payez au comptoir. Sans appli, sans commission, sans attente.</p>
+    <a class="cta" href="#carte">🍔 Commander maintenant</a><a class="cta ghost" href="#kitchen">📟 Voir l’écran Cuisine / Commandes reçues</a>
+    <div class="chips"><span>⏱️ Retrait 15-20 min</span><span>💳 Paiement au comptoir</span><span>🥓 Brunch & Smash</span></div>
+  </div>
+</div>
+
+<section id="carte"><div class="wrap">
+  <h2>La carte — commandez en direct</h2>
+  <p class="sub">Carte d’exemple : produits & prix remplacés par votre vraie carte en quelques minutes.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+    <div class="items" id="items"></div>
+    <aside id="cart">
+      <h3>🛍️ Votre commande <span class="badge" id="ccount">0</span></h3>
+      <ul class="cl" id="cl"></ul>
+      <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+      <form id="form" autocomplete="on">
+        <label>Retrait</label>
+        <div class="slots">
+          <label class="s on"><input type="radio" name="slot" value="asap" checked>⚡ Dès que possible<br><small>15-20 min</small></label>
+          <label class="s"><input type="radio" name="slot" value="time">🕐 Horaire précis<br><small>au choix</small></label>
+        </div>
+        <select id="time" style="display:none;margin-top:8px" aria-label="Heure de retrait"></select>
+        <label for="nm">Prénom / Nom</label><input id="nm" required placeholder="ex : Sarah" autocomplete="name">
+        <label for="ph">Téléphone</label><input id="ph" type="tel" required placeholder="+32 4xx xx xx xx" pattern="[0-9 +().\-]{8,}" autocomplete="tel">
+        <label for="rm">Remarque (cuisson, allergie, sans oignon…)</label><textarea id="rm" rows="2" placeholder="ex : sans cornichons"></textarea>
+        <button class="go" id="go" disabled>Valider ma commande</button>
+        <p class="note">💳 Paiement sur place au comptoir · Aucun compte à créer</p>
+      </form>
+      <div id="mgr"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="kh">
+    <div><h2>📟 Espace Cuisine / Commandes reçues</h2><p class="sub" style="margin:0"><span class="live"></span>En direct — ce que votre équipe voit sur la tablette cuisine.</p></div>
+    <div class="stats"><span>⏳ En attente <b id="s1">0</b></span><span>🔥 En préparation <b id="s2">0</b></span><span>✅ Prêtes <b id="s3">0</b></span></div>
+  </div>
+  <div class="orders" id="orders"></div>
+  <div class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec une sonnerie, même en plein rush.</div>
+  <button class="clr" onclick="if(confirm('Vider les commandes de démo ?')){orders=[];save();renderK()}">Réinitialiser la démo</button>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour Madison</h2>
+  <p class="sub">Simple, rentable, et vos clients restent les vôtres.</p>
+  <div class="roi">
+    <div><div class="big">0 %</div><h3>de commission, zéro abonnement</h3><p>Sur un burger à 13,90 €, les plateformes prennent jusqu’à 4 €. Ici, 100 % du ticket reste chez vous.</p></div>
+    <div><div class="big">−70 %</div><h3>d’appels pendant le rush</h3><p>Fini le téléphone qui sonne en plein service : la commande arrive écrite, claire, avec l’heure de retrait. Du temps gagné en cuisine.</p></div>
+    <div><div class="big">+15 %</div><h3>de panier moyen & clients du soir</h3><p>Frites, sauces, milkshakes ajoutés en 1 clic. Et les commandes du soir & du week-end tombent même quand personne ne décroche.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <div class="contact">
+    <div class="cbox">
+      <strong>Madison - Brunch & Burger</strong>
+      <p style="color:var(--mut);font-size:14px;margin-top:4px">📍 198A Rue Marie-Christine - Maria-Christinastraat<br>1020 Bruxelles - Brussel</p>
+      <a class="btn tel-b" href="https://www.google.com/maps/search/?api=1&query=198A+Rue+Marie-Christine+1020+Bruxelles" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+    </div>
+    <div class="cbox">
+      <strong>Une question ?</strong>
+      <a class="btn wa-b" href="https://wa.me/32494134848?text=Bonjour%20Madison%20!" target="_blank" rel="noopener">💬 WhatsApp +32 494 13 48 48</a>
+      <a class="btn tel-b" href="tel:+32494134848">📞 Appeler</a>
+      <a class="btn fb-b" href="https://www.facebook.com/Madisonbrussels/" target="_blank" rel="noopener">Facebook · Madison Brussels</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© Madison - Brunch & Burger · Bruxelles — Démo Click & Collect réalisée par <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<a id="mbar" href="#cart"><span id="mbt">🛍️ 0 article</span><span>Commander →</span></a>
+
+<div id="bot">
+  <div id="botp">
+    <div class="h">💬 Assistant Madison 24/7 <button onclick="tb()" aria-label="Fermer">×</button></div>
+    <div class="msgs" id="msgs"><div class="m b">Bonjour 👋 Je réponds tout de suite. Que voulez-vous savoir ?</div></div>
+    <div class="q" id="qs"></div>
+  </div>
+  <button id="botb" onclick="tb()" aria-label="Assistant 24/7">💬<small>24/7</small></button>
+</div>
+
+<script>
+const MENU=[
+ {c:"Smash Burgers",i:"🍔",items:[
+  ["Classic Smash","Double steak smashé, cheddar, oignons, pickles, sauce Madison",12.5,"Best"],
+  ["Bacon Cheese Smash","Double steak, double cheddar, bacon croustillant, sauce BBQ",13.9],
+  ["Truffle Smash","Steak smashé, emmental, crème de truffe, roquette",14.9],
+  ["Crispy Chicken","Poulet pané croustillant, coleslaw, sauce épicée",12.9],
+  ["Veggie Smash","Galette végétale, cheddar, tomate, sauce yaourt-herbes",12.5,"Veggie"]]},
+ {c:"Brunch",i:"🥞",items:[
+  ["Madison Brunch","Œufs brouillés, bacon, avocado toast, pancakes, jus d’orange",18.5,"Best"],
+  ["Pancakes sirop d’érable","3 pancakes moelleux, fruits frais, sirop d’érable",9.5],
+  ["Avocado Toast","Pain au levain, avocat, œuf poché, graines, feta",11.5],
+  ["Eggs Benedict","Muffin anglais, jambon, œufs pochés, sauce hollandaise",13.5]]},
+ {c:"Sides",i:"🍟",items:[
+  ["Frites maison","Frites fraîches, sel de Guérande",4],
+  ["Cheesy Fries","Frites, sauce cheddar, oignons frits",6],
+  ["Chicken Tenders x5","Tenders croustillants + sauce au choix",7.5],
+  ["Sauce maison","Madison, andalouse, BBQ, samouraï",0.8]]},
+ {c:"Boissons",i:"🥤",items:[
+  ["Milkshake","Vanille, chocolat, Oreo ou fraise",6.5],
+  ["Jus d’orange pressé","Frais, pressé minute",4.5],
+  ["Soft 33cl","Coca-Cola, Fanta, Sprite, Ice Tea",2.8],
+  ["Cappuccino","Café d’origine, lait mousseux",3.5]]},
+ {c:"Desserts",i:"🍪",items:[
+  ["Cookie géant","Pépites de chocolat, cœur fondant",3.9],
+  ["Cheesecake","New York style, coulis fruits rouges",5.5]]}
+];
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let cat=0,cart=load("mad_cart",{}),orders=load("mad_orders",[]);
+const ALL={};MENU.forEach((m,ci)=>m.items.forEach((it,ii)=>ALL[ci+"-"+ii]={n:it[0],p:it[2],i:m.i}));
+function save(){try{localStorage.setItem("mad_cart",JSON.stringify(cart));localStorage.setItem("mad_orders",JSON.stringify(orders))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=d=>d.toTimeString().slice(0,5);
+
+function renderCats(){$("cats").innerHTML=MENU.map((m,i)=>`<button class="${i==cat?'on':''}" onclick="cat=${i};renderCats();renderItems()">${m.i} ${m.c}</button>`).join("")}
+function renderItems(){const m=MENU[cat];$("items").innerHTML=m.items.map((it,ii)=>`<div class="item"><div class="ico">${m.i}</div><div style="flex:1"><h3>${it[0]}${it[3]?`<span class="tagp">${it[3]}</span>`:""}</h3><p>${it[1]}</p><div class="row"><span class="price">${eur(it[2])}</span><button class="add" onclick="add('${cat}-${ii}',this)">+ Ajouter</button></div></div></div>`).join("")}
+function add(k,b){cart[k]=(cart[k]||0)+1;save();renderCart();if(b){b.textContent="✓ Ajouté";setTimeout(()=>b.textContent="+ Ajouter",800)}}
+function chg(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];save();renderCart()}
+function totals(){let n=0,t=0;for(const k in cart){if(!ALL[k]){delete cart[k];continue}n+=cart[k];t+=cart[k]*ALL[k].p}return{n,t}}
+function renderCart(){const{n,t}=totals();const ks=Object.keys(cart);
+ $("cl").innerHTML=ks.length?ks.map(k=>`<li><span>${ALL[k].i}</span><span class="n">${ALL[k].n}<br><small style="color:var(--mut)">${eur(ALL[k].p*cart[k])}</small></span><span class="qty"><button type="button" onclick="chg('${k}',-1)" aria-label="Retirer">−</button><b>${cart[k]}</b><button type="button" onclick="chg('${k}',1)" aria-label="Ajouter">+</button></span></li>`).join(""):`<li class="empty" style="border:0;display:block">Votre panier est vide.<br>Ajoutez un Smash 🍔</li>`;
+ $("total").textContent=eur(t);$("ccount").textContent=n;$("go").disabled=!n;
+ $("mbt").textContent=`🛍️ ${n} article${n>1?"s":""} · ${eur(t)}`;$("mbar").style.display=n&&innerWidth<900?"flex":"none"}
+
+function fillTimes(){const d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);let h="";for(let i=0;i<12;i++)h+=`<option>${hm(new Date(d.getTime()+i*9e5))}</option>`;$("time").innerHTML=h}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.addEventListener("change",()=>{
+ document.querySelectorAll('.slots label.s').forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
+ $("time").style.display=document.querySelector('input[name=slot]:checked').value=="time"?"block":"none"}));
+
+$("form").addEventListener("submit",e=>{e.preventDefault();const{t}=totals();if(!t)return;
+ const asap=document.querySelector('input[name=slot]:checked').value=="asap";
+ const pick=asap?hm(new Date(Date.now()+18*6e4)):$("time").value;
+ const num=orders.reduce((m,o)=>Math.max(m,o.num+1),101);
+ const o={num,id:"#CMD-"+num,items:Object.keys(cart).map(k=>({q:cart[k],n:ALL[k].n})),total:t,pick,asap,name:$("nm").value.trim(),phone:$("ph").value.trim(),rem:$("rm").value.trim(),st:0,at:hm(new Date())};
+ orders.unshift(o);cart={};save();renderCart();renderK();showMgr(o);
+ $("rm").value="";toast(`✅ Commande ${o.id} envoyée à Madison !`)});
+
+function recap(o){return `🍔 NOUVELLE COMMANDE ${o.id}\n👤 ${o.name} · ${o.phone}\n⏰ Retrait : ${o.asap?"Dès que possible (~"+o.pick+")":o.pick}\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join("\n")}\n💶 Total : ${eur(o.total)} (paiement au comptoir)${o.rem?"\n📝 "+o.rem:""}`}
+function showMgr(o){const m=$("mgr");m.style.display="block";
+ m.innerHTML=`<h4>👨‍🍳 Aperçu côté gérant : ce que VOUS recevez instantanément</h4><div class="wa"><div class="hd">WhatsApp · Madison Click & Collect · à l’instant</div>${esc(recap(o))}</div>
+ <div class="mrow"><button class="b-ok" id="cf">✅ Confirmer en 1 clic</button><a class="b-kit" href="#kitchen">📟 Voir en cuisine</a></div>`;
+ $("cf").onclick=()=>{setSt(o.num,1);const x=orders.find(z=>z.num==o.num);$("cf").outerHTML=`<div class="done b-ok">✔️ Confirmée — ${esc(o.name)} est prévenu·e : prête vers ${x?x.pick:o.pick} 📲</div>`};
+ setTimeout(()=>m.scrollIntoView({behavior:"smooth",block:"center"}),60)}
+function setSt(num,s){const o=orders.find(x=>x.num==num);if(!o)return;if(s==1&&o.st==0&&o.asap)o.pick=hm(new Date(Date.now()+15*6e4));o.st=Math.max(o.st,s);save();renderK()}
+function waLink(o){const msg=o.st==2?`Bonjour ${o.name}, votre commande ${o.id} chez Madison est PRÊTE 🍔 À tout de suite au 198A Rue Marie-Christine !`:`Bonjour ${o.name}, votre commande ${o.id} chez Madison est confirmée ✅ Retrait vers ${o.pick}. Total ${eur(o.total)} à régler au comptoir.`;
+ let p=o.phone.replace(/[^0-9]/g,"");if(p.startsWith("00"))p=p.slice(2);else if(p.startsWith("0"))p="32"+p.slice(1);
+ return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`}
+const ST=["⏳ En attente","🔥 En préparation","✅ Prête"],CL=["","prep","ready"];
+function renderK(){const c=[0,0,0];orders.forEach(o=>c[o.st]++);$("s1").textContent=c[0];$("s2").textContent=c[1];$("s3").textContent=c[2];
+ $("kcount").textContent=c[0]+c[1];
+ $("orders").innerHTML=orders.length?orders.map(o=>`<div class="ord ${CL[o.st]}"><div class="t"><b>${o.id}</b><span class="st">${ST[o.st]}</span></div>
+ <div class="meta">👤 ${esc(o.name)} · reçue ${o.at} · <b style="color:#fff">⏰ retrait ${o.pick}</b></div>
+ <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join("")}</ul>
+ ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:""}<div class="meta">💶 ${eur(o.total)} · paiement comptoir</div>
+ <div class="acts">${o.st==0?`<button class="a1" onclick="setSt(${o.num},1)">✅ Accepter 15 min</button>`:""}${o.st<2?`<button class="a2" onclick="setSt(${o.num},2)">🔥 Prête</button>`:""}<a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a></div></div>`).join("")
+ :`<div class="kempty">Aucune commande pour l’instant.<br>Passez une commande test dans la carte ci-dessus 👆 — elle apparaîtra ici instantanément.</div>`}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+addEventListener("storage",e=>{if(e.key=="mad_orders"){orders=load("mad_orders",[]);renderK()}});
+addEventListener("resize",renderCart);
+
+const FAQ=[
+ ["🕐 Horaires & adresse","Nous sommes au 198A Rue Marie-Christine, 1020 Bruxelles (Laeken). Pour les horaires du jour, le plus rapide : un message WhatsApp au +32 494 13 48 48 ou notre page Facebook 😉"],
+ ["🍔 Carte & allergènes","Smash burgers, brunch, sides, milkshakes & desserts. Une allergie (gluten, lactose, sésame…) ? Indiquez-la dans la remarque : la cuisine la voit en gros sur l’écran."],
+ ["⏱️ Délai de retrait","En moyenne 15-20 min après validation, ou à l’heure précise de votre choix. Paiement directement au comptoir."],
+ ["👨‍🍳 Parler au gérant",`Bien sûr ! <a href="https://wa.me/32494134848?text=Bonjour%20Madison%2C%20j%27ai%20une%20question" target="_blank" rel="noopener" style="color:var(--acc);font-weight:800">💬 Écrire sur WhatsApp</a> ou <a href="tel:+32494134848" style="color:var(--acc);font-weight:800">📞 appeler</a>.`]];
+$("qs").innerHTML=FAQ.map((f,i)=>`<button onclick="ask(${i})">${f[0]}</button>`).join("");
+function ask(i){const m=$("msgs");m.insertAdjacentHTML("beforeend",`<div class="m u">${FAQ[i][0]}</div>`);m.scrollTop=m.scrollHeight;setTimeout(()=>{m.insertAdjacentHTML("beforeend",`<div class="m b">${FAQ[i][1]}</div>`);m.scrollTop=m.scrollHeight},350)}
+function tb(){const p=$("botp");p.style.display=p.style.display=="block"?"none":"block"}
+
+renderCats();renderItems();renderCart();renderK();fillTimes();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/madison-124a';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
