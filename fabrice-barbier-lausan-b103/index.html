@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabrice Barbier Lausanne — Réservez votre coupe 24h/24</title>
+<meta name="description" content="Fabrice Barbier Lausanne, 1 Escaliers du Grand-Pont. Coupe, barbe, rasage : réservez en ligne 24h/24.">
+<style>
+:root{--bg:#0f0e0d;--card:#1a1816;--line:#2c2925;--gold:#c9a25c;--gold2:#e3c385;--txt:#f3eee6;--mut:#a59d91;--ok:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--gold);color:#1a1410;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.wa{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#2a2116,#1a1612);border-bottom:1px solid #3a2f20;font-size:13px;color:#e9dcc4;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 40px 10px 18px}
+#promo b{color:var(--gold2)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:#ffffff10;border-radius:999px;padding:2px 9px}
+#promo a.go{color:var(--gold2);font-weight:700;text-decoration:none}
+#promo a.rep{color:var(--mut);text-decoration:none}
+#promo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:#e9dcc4;font-size:22px;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#0f0e0de6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img,.brand svg{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
+.brand strong{font-family:Georgia,serif;font-size:18px;letter-spacing:.5px;display:block;line-height:1.1}
+.brand small{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase}
+header .btn{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:64px 0 54px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70") center/cover;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f0e0d55,#0f0e0d 92%)}
+.hero .wrap{position:relative;z-index:1}
+.kick{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.08;margin:10px 0 14px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{color:#d8d0c4;max-width:560px;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{border:1px solid var(--line);background:#00000055;border-radius:10px;padding:7px 11px;font-size:13px}
+section{padding:54px 0}
+.sec-t{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
+.sec-s{color:var(--mut);margin-bottom:26px}
+/* booking */
+.book{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.book{grid-template-columns:1.25fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps div.on{background:var(--gold)}
+.st-t{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#13110f;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15px}
+.svc button small{display:block;color:var(--mut);font-size:12.5px}
+.svc button b{color:var(--gold2);white-space:nowrap}
+.svc button.sel,.days button.sel,.slots button.sel{border-color:var(--gold);background:#2a2216}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days button{flex:0 0 64px;background:#13110f;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 0;cursor:pointer;text-align:center}
+.days button small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase}
+.days button b{font-size:19px}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slots button{background:#13110f;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 0;cursor:pointer;font-size:14px}
+.slots button.taken{text-decoration:line-through;opacity:.3;cursor:not-allowed}
+.f{display:grid;gap:10px}
+.f input{width:100%;background:#13110f;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:13px;font-size:16px}
+.f input:focus{outline:none;border-color:var(--gold)}
+.f label{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#13110f;border:1px dashed #4a3e2c;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.recap b{color:var(--gold2)}
+.done{text-align:center;padding:20px 6px}
+.done .ic{font-size:44px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* gérant */
+.mgr h3{font-size:19px;margin-bottom:4px}
+.mgr .empty{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.phone{background:#0b141a;border-radius:16px;padding:12px;border:1px solid #1f2c33;margin-top:12px}
+.phone .top{display:flex;align-items:center;gap:8px;color:#e9edef;font-size:13px;margin-bottom:10px}
+.phone .top i{width:28px;height:28px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-style:normal}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;animation:pop .35s ease}
+.bub.gray{background:#202c33}
+.bub .t{display:block;text-align:right;font-size:10.5px;opacity:.7;margin-top:4px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.mgr .btn{width:100%;margin-top:8px}
+.okstate{background:#123a26;border:1px solid #25d36655;color:#bff5d3;border-radius:12px;padding:11px;font-size:14px;margin-top:8px;text-align:center}
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .n{font-family:Georgia,serif;font-size:30px;color:var(--gold2)}
+.card h3{font-size:18px;margin:4px 0 6px}
+.card p{color:var(--mut);font-size:14.5px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.gal img{width:100%;height:180px;object-fit:cover;border-radius:14px;background:var(--card)}
+/* contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.contact .card a{color:var(--gold2)}
+iframe{width:100%;height:260px;border:0;border-radius:16px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--mut);font-size:13px;text-align:center}
+/* widget */
+#bot-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--gold);color:#1a1410;border:0;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 10px 30px #0008;cursor:pointer}
+#bot{position:fixed;right:16px;bottom:76px;z-index:50;width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px #000a;display:none;overflow:hidden}
+#bot.open{display:block}
+#bot .hd{background:#2a2216;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .hd button{background:none;border:0;color:var(--txt);font-size:20px;cursor:pointer}
+#bot .bd{padding:12px;max-height:330px;overflow-y:auto;font-size:14px}
+#bot .m{background:#13110f;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+#bot .m.u{background:#3a2f20;margin-left:40px;text-align:right}
+#bot .q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+#bot .q button{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="promo"><div class="wrap">
+  <span>Aperçu personnalisé conçu pour <b>Fabrice Barbier Lausanne</b> —</span>
+  <span class="chips"><span>✂️ Prise de RDV 24h/24 même hors ouverture</span><span>📵 Moins d’appels manqués et de lapins</span><span>📲 Fiche complète reçue en 1 clic côté gérant</span></span>
+  <a class="go" href="#rdv">Tester la réservation ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20Fabrice%20Barbier%20Lausanne">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <img src="https://static.wixstatic.com/media/d28b6a_cfbeb05e31ab42d083729098dd75f342%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/d28b6a_cfbeb05e31ab42d083729098dd75f342%7Emv2.png" alt="Logo Fabrice Barbier Lausanne" onerror="this.outerHTML=document.getElementById('logo-svg').innerHTML">
+    <span><strong>Fabrice Barbier</strong><small>Lausanne</small></span>
+  </a>
+  <a class="btn" href="#rdv">Réserver</a>
+</div></header>
+<template id="logo-svg"><svg viewBox="0 0 48 48" aria-label="FB"><circle cx="24" cy="24" r="24" fill="#1a1816"/><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a25c" stroke-width="1.5"/><text x="24" y="29" text-anchor="middle" font-family="Georgia" font-size="16" fill="#e3c385">FB</text><path d="M14 36l20-4M14 32l20 4" stroke="#c9a25c" stroke-width="1.3"/></svg></template>
+
+<section class="hero"><div class="wrap">
+  <div class="kick">Barbier · Escaliers du Grand-Pont · Lausanne</div>
+  <h1>Votre coupe & barbe,<br><em>réservée en 30 secondes.</em></h1>
+  <p>Choisissez votre prestation, votre jour et votre heure — même à 23h ou le dimanche. Confirmation immédiate et rappel la veille sur WhatsApp.</p>
+  <div class="cta">
+    <a class="btn" href="#rdv">✂️ Prendre rendez-vous</a>
+    <a class="btn wa" href="https://wa.me/41788323203?text=Bonjour%20Fabrice%2C%20je%20souhaite%20un%20rendez-vous." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="badges"><span>🕐 Réservation 24h/24</span><span>🔔 Rappel J-1 automatique</span><span>📍 Centre de Lausanne</span></div>
+</div></section>
+
+<section id="rdv"><div class="wrap">
+  <h2 class="sec-t">Réserver chez Fabrice</h2>
+  <p class="sec-s">Testez le parcours client complet — puis regardez à droite ce que vous, gérant, recevez.</p>
+  <div class="book">
+    <div class="panel" id="flow">
+      <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+      <div id="stepBox"></div>
+    </div>
+    <div class="panel mgr" id="mgr">
+      <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="note" style="margin:0 0 12px">Notification WhatsApp sur votre mobile +41 78 832 32 03</p>
+      <div class="empty" id="mgrEmpty">👈 Complétez une réservation test : la fiche client s’affichera ici en direct.</div>
+      <div id="mgrLive"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2 class="sec-t">Ce que ça change concrètement pour Fabrice Barbier Lausanne</h2>
+  <p class="sec-s">Moins de téléphone pendant la coupe, plus de fauteuils remplis.</p>
+  <div class="cards">
+    <div class="card"><div class="n">⏱ ~5 h</div><h3>gagnées par mois</h3><p>Plus besoin de lâcher la tondeuse pour décrocher : les clients réservent seuls, vous recevez la fiche prête.</p></div>
+    <div class="card"><div class="n">🌙 Soir & week-end</div><h3>clients captés</h3><p>Une grosse part des réservations se fait hors ouverture. Elles arrivent chez vous au lieu d’aller chez le voisin.</p></div>
+    <div class="card"><div class="n">0 CHF</div><h3>abonnement ni commission</h3><p>Pas de plateforme qui prend une part sur chaque coupe. L’outil vous appartient, rappels anti-lapin inclus.</p></div>
+  </div>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=70" alt="Taille de barbe" loading="lazy" onerror="this.style.visibility='hidden'">
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=70" alt="Coupe homme" loading="lazy" onerror="this.style.visibility='hidden'">
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <h2 class="sec-t">Nous trouver</h2>
+  <p class="sec-s">En plein centre, au pied du Grand-Pont.</p>
+  <div class="contact">
+    <div class="card">
+      <h3>Fabrice Barbier Lausanne</h3>
+      <p>📍 1 Escaliers du Grand-Pont, 1003 Lausanne</p>
+      <p>📞 <a href="tel:+41788323203">+41 78 832 32 03</a></p>
+      <p>💬 <a href="https://wa.me/41788323203" target="_blank" rel="noopener">WhatsApp direct</a></p>
+      <p>👍 <a href="https://www.facebook.com/fabricebarbierlausanne/" target="_blank" rel="noopener">Facebook</a></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#rdv">Réserver</a><a class="btn ghost" href="tel:+41788323203">Appeler</a></div>
+    </div>
+    <iframe loading="lazy" title="Carte" src="https://www.openstreetmap.org/export/embed.html?bbox=6.627%2C46.5195%2C6.637%2C46.5245&layer=mapnik&marker=46.522%2C6.632"></iframe>
+  </div>
+</div></section>
+
+<footer>© Fabrice Barbier Lausanne · 1 Escaliers du Grand-Pont, 1003 Lausanne<br>Aperçu de démonstration — tarifs, durées et horaires indicatifs, à ajuster avec vous.</footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+  <div class="hd"><b>Assistant Fabrice Barbier</b><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="botBd"><div class="m">Bonjour 👋 Je réponds 24h/24. Que puis-je faire pour vous ?</div></div>
+  <div class="q">
+    <button onclick="ask(0)">💈 Tarifs & durées</button>
+    <button onclick="ask(1)">📍 Horaires & adresse</button>
+    <button onclick="ask(2)">✂️ Prendre RDV</button>
+    <button onclick="ask(3)">📞 Contacter Fabrice</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Coupe homme",d:30,p:35,i:"Shampoing, coupe, coiffage"},
+ {n:"Taille de barbe",d:20,p:25,i:"Contours, dégradé, soin"},
+ {n:"Coupe + barbe",d:50,p:55,i:"La formule complète"},
+ {n:"Rasage traditionnel",d:30,p:35,i:"Serviette chaude, coupe-chou"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:25,i:"Coupe simple"}
+];
+const S={step:0,svc:null,day:null,slot:null,name:"",tel:""};
+const DAYS=[],JF=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MF=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);DAYS.push(d)}
+const fmtD=d=>JF[d.getDay()]+" "+d.getDate()+" "+MF[d.getMonth()];
+const $=id=>document.getElementById(id);
+function seed(d,h){return((d.getDate()*7+h.charCodeAt(0)*3+h.charCodeAt(3))%5)===0}
+function slotsFor(d){const out=[];const end=d.getDay()===6?16:19;for(let h=9;h<end;h++)for(const m of["00","30"]){if(h===12)continue;out.push(String(h).padStart(2,"0")+":"+m)}
+ const now=new Date();return out.map(s=>{let t=seed(d,s);if(d.toDateString()===now.toDateString()){const[hh,mm]=s.split(":");if(+hh*60+ +mm<=now.getHours()*60+now.getMinutes()+30)t=true}return{s,t}})}
+function render(){
+ document.querySelectorAll(".steps div").forEach((e,i)=>e.classList.toggle("on",i<=S.step));
+ const b=$("stepBox");let h="";
+ if(S.step===0){h='<div class="st-t">1 · Votre prestation</div><div class="svc">'+SVC.map((s,i)=>`<button class="${S.svc===i?"sel":""}" onclick="pick('svc',${i})"><span>${s.n}<small>${s.i} · ${s.d} min</small></span><b>${s.p} CHF</b></button>`).join("")+'</div><p class="note">Tarifs indicatifs pour la démo — remplacés par votre vraie carte.</p>'}
+ if(S.step===1){h='<div class="st-t">2 · Jour & heure</div><div class="days">'+DAYS.map((d,i)=>`<button ${d.getDay()===0||d.getDay()===1?"disabled":""} class="${S.day===i?"sel":""}" onclick="pick('day',${i})"><small>${JF[d.getDay()]}</small><b>${d.getDate()}</b><small>${MF[d.getMonth()]}</small></button>`).join("")+'</div>';
+  if(S.day!==null){const sl=slotsFor(DAYS[S.day]);h+='<div class="slots">'+sl.map(o=>`<button ${o.t?'class="taken" disabled':`class="${S.slot===o.s?"sel":""}" onclick="pick('slot','${o.s}')"`}>${o.s}</button>`).join("")+'</div>'}else h+='<p class="note">Choisissez un jour pour voir les créneaux libres.</p>'}
+ if(S.step===2){const s=SVC[S.svc];h=`<div class="st-t">3 · Vos coordonnées</div><div class="recap">✂️ <b>${s.n}</b> · ${s.d} min · ${s.p} CHF<br>📅 ${fmtD(DAYS[S.day])} à <b>${S.slot}</b></div><div class="f"><input id="fn" placeholder="Prénom et nom" value="${S.name}" autocomplete="name"><input id="ft" type="tel" placeholder="Mobile (ex : 079 123 45 67)" value="${S.tel}" autocomplete="tel"><label><input type="checkbox" checked style="width:auto"> Recevoir la confirmation & le rappel par WhatsApp/SMS</label></div>`}
+ if(S.step===3){const s=SVC[S.svc];h=`<div class="done"><div class="ic">✅</div><h3>C’est réservé, ${esc(S.name.split(" ")[0])} !</h3><p style="color:var(--mut);margin:8px 0 14px">${s.n} — ${fmtD(DAYS[S.day])} à ${S.slot}<br>1 Escaliers du Grand-Pont, Lausanne</p><p class="note">📲 Confirmation envoyée · 🔔 rappel automatique la veille à 18h</p><button class="btn ghost" style="margin-top:14px" onclick="reset()">Faire un autre test</button></div>`}
+ if(S.step<3){const can=(S.step===0&&S.svc!==null)||(S.step===1&&S.slot)||S.step===2;h+=`<div class="nav">${S.step>0?'<button class="btn ghost" onclick="go(-1)">← Retour</button>':'<span></span>'}<button class="btn" ${can?"":"disabled"} onclick="go(1)">${S.step===2?"Confirmer le RDV":"Continuer →"}</button></div>`}
+ b.innerHTML=h;
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pick(k,v){S[k]=v;if(k==="day")S.slot=null;render();if(k==="svc")setTimeout(()=>go(1),180)}
+function go(n){
+ if(S.step===2&&n>0){S.name=$("fn").value.trim();S.tel=$("ft").value.trim();
+  if(S.name.length<2){$("fn").focus();$("fn").style.borderColor="#e0565b";return}
+  if(S.tel.replace(/\D/g,"").length<9){$("ft").focus();$("ft").style.borderColor="#e0565b";return}
+  S.step=3;render();showMgr();return}
+ S.step=Math.max(0,Math.min(3,S.step+n));render();
+}
+function reset(){Object.assign(S,{step:0,svc:null,day:null,slot:null});render()}
+function now(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function showMgr(){
+ const s=SVC[S.svc],d=DAYS[S.day],j1=new Date(d);j1.setDate(j1.getDate()-1);
+ $("mgrEmpty").style.display="none";
+ $("mgrLive").innerHTML=`<div class="phone"><div class="top"><i>✂</i><b>Réservations Fabrice Barbier</b></div>
+ <div class="bub">🆕 <b>Nouveau RDV</b><br>👤 ${esc(S.name)}<br>📞 ${esc(S.tel)}<br>✂️ ${s.n} (${s.d} min · ${s.p} CHF)<br>📅 ${fmtD(d)} à ${S.slot}<br>✅ Ajouté à votre agenda<span class="t">${now()} ✓✓</span></div>
+ <div class="bub gray">🔔 <b>Rappel anti-lapin programmé</b><br>Envoi auto au client le ${fmtD(j1)} à 18:00 :<br><i>« Bonjour ${esc(S.name.split(" ")[0])}, petit rappel : RDV demain ${S.slot} chez Fabrice Barbier. Répondez 1 pour confirmer, 2 pour décaler. »</i><span class="t">programmé</span></div>
+ <div class="bub gray">⭐ <b>Après la séance</b> : demande d’avis Google envoyée automatiquement 2 h après.<span class="t">programmé</span></div></div>
+ <div id="cf"><button class="btn wa" onclick="confirmRdv()">Confirmer en 1 clic</button></div>
+ <p class="note">Démo simulée — en production, ce message arrive sur votre WhatsApp au moment même où le client valide.</p>`;
+ if(innerWidth<900)setTimeout(()=>$("mgr").scrollIntoView({behavior:"smooth",block:"start"}),700);
+}
+function confirmRdv(){$("cf").innerHTML=`<div class="okstate">✅ RDV confirmé · ${esc(S.name)} a reçu sa confirmation WhatsApp à ${now()}<br><small>Créneau bloqué dans votre agenda · rappel J-1 actif</small></div>`}
+/* bot */
+const A=[
+ ()=>"💈 Nos prestations :<br>"+SVC.map(s=>`• ${s.n} — ${s.d} min · ${s.p} CHF`).join("<br>")+"<br><small>(tarifs indicatifs de démo)</small>",
+ ()=>"📍 1 Escaliers du Grand-Pont, 1003 Lausanne (centre-ville).<br>🕐 Horaires affichés lors de la réservation — les créneaux libres sont visibles en temps réel.",
+ ()=>{setTimeout(()=>{toggleBot();location.hash="";document.getElementById("rdv").scrollIntoView({behavior:"smooth"})},900);return"✂️ Je vous emmène au module de réservation : 3 clics et c’est fait !"},
+ ()=>'📞 Fabrice : <a href="tel:+41788323203" style="color:#e3c385">+41 78 832 32 03</a><br>💬 <a href="https://wa.me/41788323203?text=Bonjour%20Fabrice" target="_blank" rel="noopener" style="color:#25d366">Écrire sur WhatsApp</a>'
+];
+const Q=["Tarifs & durées ?","Horaires & adresse ?","Je veux prendre RDV","Contacter Fabrice"];
+function toggleBot(){$("bot").classList.toggle("open")}
+function ask(i){const bd=$("botBd");bd.insertAdjacentHTML("beforeend",`<div class="m u">${Q[i]}</div>`);setTimeout(()=>{bd.insertAdjacentHTML("beforeend",`<div class="m">${A[i]()}</div>`);bd.scrollTop=bd.scrollHeight},350);bd.scrollTop=bd.scrollHeight}
+render();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/fabrice-barbier-lausan-b103';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
