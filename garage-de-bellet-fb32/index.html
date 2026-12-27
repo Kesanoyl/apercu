@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage de Bellet — Estimation express entretien & réparation auto à Nice</title>
+<meta name="description" content="Garage de Bellet, 502 Route de Bellet, Nice. Estimez en 30 secondes votre vidange, freins, amortisseurs, pré-contrôle technique.">
+<style>
+:root{--blue:#2563eb;--blue-d:#1d4ed8;--ink:#111827;--ink2:#1f2937;--grey:#abb8c3;--bg:#f4f6fa;--ok:#16a34a;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* Bandeau démo */
+#demoBar{background:linear-gradient(90deg,#0b1220,#1e3a8a);color:#e5edff;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#demoBar b{color:#fff}
+#demoBar .bens{display:inline-block;margin:0 6px;opacity:.9}
+#demoBar .go{display:inline-block;background:#fff;color:var(--blue-d);border-radius:20px;padding:3px 12px;font-weight:700;text-decoration:none;margin:4px 6px 0}
+#demoBar .rep{color:#c7d6ff;font-size:12px;text-decoration:underline;margin-left:4px}
+#demoBar .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* Header */
+header{background:var(--ink);position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{height:42px;width:auto;background:#fff;border-radius:8px;padding:3px 6px}
+.brand .nm{font-weight:800;font-size:17px;letter-spacing:.2px;line-height:1.1}
+.brand .nm small{display:block;font-weight:500;font-size:11px;color:var(--grey)}
+.callBtn{background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px;white-space:nowrap}
+/* Hero */
+.hero{background:radial-gradient(circle at 80% 0,#1e40af 0,transparent 55%),linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;padding:46px 0 60px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1400&q=60") center/cover;opacity:.12}
+.hero .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(37,99,235,.25);border:1px solid rgba(147,177,255,.4);color:#cfe0ff;padding:4px 12px;border-radius:20px;font-size:12.5px;font-weight:600}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.12;margin:14px 0 12px;font-weight:800}
+.hero h1 span{color:#7aa2ff}
+.hero p{color:#cbd5e1;max-width:620px;font-size:16.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.45)}
+.btn-wa{background:var(--wa);color:#063;}
+.btn-g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;color:#cbd5e1;font-size:13.5px}
+.trust b{color:#fff}
+/* Section */
+section{padding:52px 0}
+h2{font-size:clamp(23px,4.5vw,32px);line-height:1.2;margin-bottom:8px}
+.sub{color:#4b5563;margin-bottom:24px}
+/* Calculateur */
+#devis{padding-top:40px}
+.grid2{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr .95fr}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 28px rgba(17,24,39,.08);padding:22px}
+.step{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 8px}
+.step:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.chips.c3{grid-template-columns:repeat(3,1fr)}}
+.chip{border:2px solid #e5e7eb;background:#fff;border-radius:12px;padding:11px 8px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;color:var(--ink2);transition:.15s}
+.chip small{display:block;font-weight:500;color:#6b7280;font-size:11.5px}
+.chip.on{border-color:var(--blue);background:#eff4ff;color:var(--blue-d)}
+input,select{width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:0;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.price{margin-top:18px;background:linear-gradient(135deg,#0b1220,#1e3a8a);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.price .lbl{font-size:12.5px;color:#c7d6ff}
+.price .val{font-size:32px;font-weight:800;margin:2px 0}
+.price .note{font-size:11.5px;color:#a5b4fc}
+#sendBtn{width:100%;justify-content:center;margin-top:14px}
+.err{color:#dc2626;font-size:13px;margin-top:6px;display:none}
+/* Aperçu gérant */
+.mgr{background:#0b141a;color:#e9edef;border-radius:var(--r);padding:0;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.3);position:sticky;top:80px}
+.mgr .hd{background:#1f2c34;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.mgr .hd .av{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:800}
+.mgr .hd b{font-size:14.5px}.mgr .hd small{display:block;color:#8696a0;font-size:12px}
+.mgr .ttl{background:#facc15;color:#111;font-weight:800;font-size:12.5px;padding:7px 14px;text-align:center}
+.chat{padding:16px;min-height:300px;background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23182229'/%3E%3C/svg%3E")}
+.bub{background:#005c4b;border-radius:10px 10px 10px 2px;padding:12px 14px;font-size:14px;max-width:100%;animation:pop .35s ease}
+.bub .l{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.12);padding:4px 0}
+.bub .l span:first-child{color:#9fd8c9}
+.bub .l span:last-child{text-align:right;font-weight:600}
+.bub .tm{text-align:right;font-size:11px;color:#9fd8c9;margin-top:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:800}
+.hot{background:#ef4444;color:#fff}.warm{background:#f59e0b;color:#111}.cool{background:#3b82f6;color:#fff}
+.empty{color:#8696a0;text-align:center;padding:60px 10px;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button,.acts a{border:0;border-radius:10px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;text-decoration:none}
+#confirmBtn{background:var(--wa);color:#063;grid-column:1/-1;font-size:15.5px}
+#confirmBtn.done{background:#16a34a;color:#fff}
+.acts .sec{background:#202c33;color:#e9edef}
+.auto{margin-top:12px;font-size:12px;color:#8696a0;border-top:1px solid #1f2c34;padding-top:10px}
+.auto div{margin:3px 0}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+/* Services */
+.svc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc .card{padding:0;overflow:hidden}
+.svc img{width:100%;height:150px;object-fit:cover;display:block;background:#1f2937}
+.svc .in{padding:16px}
+.svc h3{font-size:17px;margin-bottom:4px}
+.svc p{font-size:14px;color:#4b5563}
+/* ROI */
+.roi{background:var(--ink);color:#fff}
+.roi .sub{color:#94a3b8}
+.cards3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.roi .c{background:var(--ink2);border:1px solid #334155;border-radius:var(--r);padding:22px}
+.roi .c .ic{font-size:30px}
+.roi .c .big{font-size:28px;font-weight:800;color:#7aa2ff;margin:6px 0 2px}
+.roi .c p{color:#cbd5e1;font-size:14.5px}
+.guar{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.guar span{background:rgba(37,99,235,.15);border:1px solid rgba(122,162,255,.3);color:#dbe6ff;padding:7px 12px;border-radius:20px;font-size:13px}
+/* Contact */
+.contact .card{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:800px){.contact .card{grid-template-columns:1fr 1fr}}
+.contact iframe{width:100%;height:260px;border:0;border-radius:12px}
+.contact .it{display:flex;gap:10px;margin:10px 0;font-size:15px}
+footer{background:#0b1220;color:#94a3b8;text-align:center;padding:26px 16px 90px;font-size:13px}
+/* Sticky mobile */
+.mbar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;background:rgba(17,24,39,.96);z-index:50}
+.mbar a{text-align:center;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;font-size:14.5px}
+@media(min-width:900px){.mbar{display:none}footer{padding-bottom:26px}}
+/* Assistant */
+#bot{position:fixed;right:14px;bottom:76px;z-index:60}
+@media(min-width:900px){#bot{bottom:20px}}
+#botBtn{background:#fff;color:var(--ink);border:1px solid #e5e7eb;border-radius:30px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+#botBox{display:none;position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25);overflow:hidden}
+#botBox.open{display:block;animation:pop .25s}
+#botBox .h{background:var(--blue);color:#fff;padding:12px 14px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between}
+#botBox .h button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#botMsgs{padding:12px;max-height:280px;overflow:auto;font-size:14px}
+.bm{background:#f1f5f9;border-radius:12px;padding:9px 12px;margin:6px 0}
+.um{background:var(--blue);color:#fff;border-radius:12px;padding:8px 12px;margin:6px 0 6px auto;width:fit-content;max-width:85%}
+#botQ{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+#botQ button{border:1px solid #c7d6ff;background:#eff4ff;color:var(--blue-d);border-radius:10px;padding:8px 10px;font-size:13px;text-align:left;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="demoBar">
+  <b>Aperçu personnalisé conçu pour Garage de Bellet</b> —
+  <span class="bens">✅ Devis déjà qualifiés avant de rappeler</span>•
+  <span class="bens">⏱️ Gain de temps énorme au téléphone à l’atelier</span>•
+  <span class="bens">📱 Clients locaux captés 24h/24 sur mobile</span>
+  <a href="#devis" class="go">Tester le calculateur ↓</a>
+  <a href="mailto:yliesmess@gmail.com?subject=Démo%20Garage%20de%20Bellet" class="rep">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <img src="https://www.garagedebellet-06.fr/wp-content/uploads/2024/03/31be830e7566-IMG_1087-sans-fond-1024x503.png" alt="Garage de Bellet" onerror="this.outerHTML=document.getElementById('logoSvg').innerHTML">
+      <span class="nm">Garage de Bellet<small>Entretien & réparation · Nice</small></span>
+    </a>
+    <a class="callBtn" href="tel:+33669416000">📞 Appeler</a>
+  </div>
+</header>
+<template id="logoSvg"><svg width="46" height="46" viewBox="0 0 48 48" aria-label="GB"><rect width="48" height="48" rx="11" fill="#2563eb"/><path d="M10 30l3-8c.6-1.5 1.8-2.5 3.5-2.5h15c1.7 0 2.9 1 3.5 2.5l3 8v6h-4v-3H14v3h-4z" fill="#fff"/><circle cx="16" cy="30" r="2.3" fill="#2563eb"/><circle cx="32" cy="30" r="2.3" fill="#2563eb"/><text x="24" y="16" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="#fff">GB</text></svg></template>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">🔧 Depuis 2012 · Toutes marques · Route de Bellet</span>
+    <h1>Votre voiture entre de bonnes mains.<br><span>Votre estimation en 30 secondes.</span></h1>
+    <p>Vidange, freins, amortisseurs, direction, pré-contrôle technique… Choisissez l’intervention, obtenez une fourchette de prix immédiate et réservez votre créneau — même le soir ou le dimanche.</p>
+    <div class="cta">
+      <a href="#devis" class="btn btn-p">⚡ Estimer mon intervention</a>
+      <a href="https://wa.me/33669416000?text=Bonjour%20Garage%20de%20Bellet%2C%20j%27ai%20besoin%20d%27un%20rendez-vous" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+      <a href="tel:+33669416000" class="btn btn-g">🚨 Panne ? 06 69 41 60 00</a>
+    </div>
+    <div class="trust"><span>⭐ <b>Accueil personnalisé</b></span><span>🛠️ <b>Équipement à la pointe</b></span><span>⛽ <b>Station-service</b> sur place</span></div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Estimation express — entretien & réparation</h2>
+    <p class="sub">3 choix, un prix indicatif instantané. Le garage vous rappelle avec un devis précis.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="step">1 · Type d’intervention</div>
+        <div class="chips c3" id="cType">
+          <button class="chip on" data-v="Vidange + filtres" data-min="89" data-max="149">🛢️ Vidange<small>+ filtres</small></button>
+          <button class="chip" data-v="Plaquettes de frein AV" data-min="110" data-max="190">🛑 Plaquettes<small>freins avant</small></button>
+          <button class="chip" data-v="Disques + plaquettes AV" data-min="220" data-max="380">💿 Disques<small>+ plaquettes</small></button>
+          <button class="chip" data-v="Amortisseurs (paire)" data-min="280" data-max="520">🚙 Amortisseurs<small>la paire</small></button>
+          <button class="chip" data-v="Pré-contrôle technique" data-min="39" data-max="69">📋 Pré-contrôle<small>technique</small></button>
+          <button class="chip" data-v="Diagnostic panne / voyant" data-min="49" data-max="89">⚠️ Diagnostic<small>voyant / panne</small></button>
+          <button class="chip" data-v="Réparation direction" data-min="180" data-max="650">🎯 Direction<small>réparation</small></button>
+          <button class="chip" data-v="Révision complète" data-min="160" data-max="290">🔧 Révision<small>complète</small></button>
+          <button class="chip" data-v="Autre / je ne sais pas" data-min="0" data-max="0">❓ Autre<small>à décrire</small></button>
+        </div>
+        <div class="step">2 · Votre véhicule</div>
+        <div class="chips c3" id="cVeh">
+          <button class="chip on" data-v="Citadine" data-k="1">🚗 Citadine</button>
+          <button class="chip" data-v="Berline / SUV" data-k="1.2">🚙 Berline/SUV</button>
+          <button class="chip" data-v="Utilitaire" data-k="1.35">🚐 Utilitaire</button>
+        </div>
+        <div class="row">
+          <input id="modele" placeholder="Marque / modèle (ex : Clio 4)">
+          <input id="km" inputmode="numeric" placeholder="Kilométrage">
+        </div>
+        <div class="step">3 · Urgence</div>
+        <div class="chips c3" id="cUrg">
+          <button class="chip" data-v="Urgent — véhicule immobilisé" data-c="hot">🚨 Urgent<small>immobilisé</small></button>
+          <button class="chip on" data-v="Cette semaine" data-c="warm">📅 Cette semaine</button>
+          <button class="chip" data-v="Pas pressé" data-c="cool">🕐 Pas pressé</button>
+        </div>
+        <div class="price">
+          <div class="lbl">Fourchette estimative (pièces + main d’œuvre)</div>
+          <div class="val" id="pVal">89 € – 149 €</div>
+          <div class="note">Prix indicatif · confirmé par le garage après diagnostic</div>
+        </div>
+        <div class="step">4 · Être rappelé avec un devis précis</div>
+        <div class="row"><input id="nom" placeholder="Votre prénom" autocomplete="given-name"><input id="tel" type="tel" inputmode="tel" placeholder="Votre téléphone" autocomplete="tel"></div>
+        <div class="err" id="err">Merci d’indiquer votre prénom et un téléphone valide.</div>
+        <button class="btn btn-p" id="sendBtn">📩 Envoyer ma demande au garage</button>
+      </div>
+
+      <div class="mgr" id="mgr">
+        <div class="ttl">👀 Aperçu côté gérant : ce que VOUS recevez instantanément</div>
+        <div class="hd"><div class="av">GB</div><div><b>Garage de Bellet · Demandes</b><small>WhatsApp pro · 06 69 41 60 00</small></div></div>
+        <div class="chat" id="chat"><div class="empty">📲 Remplissez le calculateur à gauche puis cliquez sur « Envoyer »…<br><br>La fiche client complète et qualifiée apparaîtra ici en moins de 10 secondes, sur votre téléphone, même quand vous êtes sous une voiture.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Nos prestations</h2>
+    <p class="sub">Véhicules toutes marques et tous modèles, à Nice depuis 2012.</p>
+    <div class="svc">
+      <div class="card"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=60" alt="Entretien automobile" onerror="this.style.display='none'"><div class="in"><h3>🔧 Entretien & réparation</h3><p>Entretien régulier ou réparations mécaniques complexes, pour la longévité et la fiabilité de votre voiture.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=60" alt="Mécanique" onerror="this.style.display='none'"><div class="in"><h3>🛑 Mécanique</h3><p>Contrôle et vidange des fluides, freins, amortisseurs, direction et composants essentiels.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6da05?w=600&q=60" alt="Contrôle technique" onerror="this.style.display='none'"><div class="in"><h3>📋 Pré-contrôle technique</h3><p>Freinage, éclairage, signalisation, niveaux : on vérifie tout avant votre passage au contrôle.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1545262810-77515befe149?w=600&q=60" alt="Station-service" onerror="this.style.display='none'"><div class="in"><h3>⛽ Station-service</h3><p>Une gamme complète de carburants de qualité, sur place, Route de Bellet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Garage de Bellet</h2>
+    <p class="sub">Un outil qui travaille pendant que vous êtes à l’atelier.</p>
+    <div class="cards3">
+      <div class="c"><div class="ic">⏱️</div><div class="big">≈ 1 h / jour</div><p>en moins au téléphone : chaque demande arrive avec véhicule, intervention, urgence et budget. Vous rappelez seulement pour confirmer.</p></div>
+      <div class="c"><div class="ic">🌙</div><div class="big">Soir & week-end</div><p>Les automobilistes niçois cherchent un garage le soir sur leur mobile. Ils obtiennent un prix tout de suite… au lieu d’appeler un concurrent demain.</p></div>
+      <div class="c"><div class="ic">💶</div><div class="big">0 € / mois</div><p>Zéro abonnement, zéro commission sur vos réparations. Vos clients restent les vôtres, les demandes arrivent sur votre WhatsApp et votre email.</p></div>
+    </div>
+    <div class="guar">
+      <span>✅ Devis confirmé avant toute intervention</span><span>🔩 Toutes marques & modèles</span><span>📍 Nice Ouest · Bellet · Saint-Isidore · Saint-Roman · Lingostière · Colomars · Saint-Laurent-du-Var</span><span>🤝 Engagement local depuis 2012</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <div class="card">
+      <div>
+        <div class="it">📍 <span><b>502 Route de Bellet</b><br>06200 Nice</span></div>
+        <div class="it">📞 <a href="tel:+33669416000"><b>06 69 41 60 00</b></a></div>
+        <div class="it">✉️ <a href="mailto:garagedebellet@bbox.fr">garagedebellet@bbox.fr</a></div>
+        <div class="cta">
+          <a href="tel:+33669416000" class="btn btn-p">🚨 Appel d’urgence</a>
+          <a href="https://wa.me/33669416000" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="mailto:garagedebellet@bbox.fr?subject=Demande%20de%20rendez-vous" class="btn" style="background:#eef2ff;color:#1d4ed8">✉️ Email</a>
+        </div>
+      </div>
+      <iframe loading="lazy" title="Plan Garage de Bellet" src="https://www.openstreetmap.org/export/embed.html?bbox=7.205%2C43.718%2C7.235%2C43.735&layer=mapnik&marker=43.7265%2C7.2200"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>© Garage de Bellet · 502 Route de Bellet, 06200 Nice · Démo personnalisée — estimations indicatives</footer>
+
+<div class="mbar">
+  <a href="tel:+33669416000" style="background:var(--blue);color:#fff">📞 Appeler</a>
+  <a href="https://wa.me/33669416000" target="_blank" rel="noopener" style="background:var(--wa);color:#063">💬 WhatsApp</a>
+</div>
+
+<div id="bot">
+  <div id="botBox">
+    <div class="h">🤖 Assistant Garage de Bellet <button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+    <div id="botMsgs"><div class="bm">Bonjour 👋 Je réponds 24h/24. Une question sur votre voiture ?</div></div>
+    <div id="botQ"></div>
+  </div>
+  <button id="botBtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const sel={type:null,veh:null,urg:null};
+function group(id,key){const g=$(id);sel[key]=g.querySelector('.on');g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');sel[key]=b;calc();});}
+group('#cType','type');group('#cVeh','veh');group('#cUrg','urg');
+const r5=n=>Math.round(n/5)*5;
+function range(){const t=sel.type.dataset,k=+sel.veh.dataset.k;if(+t.max===0)return null;return [r5(t.min*k),r5(t.max*k)];}
+function calc(){const r=range();$('#pVal').textContent=r?`${r[0]} € – ${r[1]} €`:'Sur diagnostic';}
+calc();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#sendBtn').addEventListener('click',()=>{
+  const nom=$('#nom').value.trim(),tel=$('#tel').value.trim();
+  if(!nom||tel.replace(/\D/g,'').length<9){$('#err').style.display='block';return;}
+  $('#err').style.display='none';
+  const r=range(),u=sel.urg.dataset,now=new Date(),h=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const lbl={hot:'🔥 URGENT',warm:'🟠 Chaud',cool:'🔵 À planifier'}[u.c];
+  const mod=esc($('#modele').value.trim()||'Non précisé'),km=esc($('#km').value.trim()||'—');
+  const telC=tel.replace(/\D/g,'').replace(/^0/,'33');
+  const msg=`Bonjour ${nom}, ici le Garage de Bellet 👋 Nous avons bien reçu votre demande (${sel.type.dataset.v}). Nous pouvons vous recevoir — quel créneau vous arrange ?`;
+  $('#chat').innerHTML=`<div class="bub">
+    <div style="font-weight:800;margin-bottom:6px">🔔 Nouvelle demande d’estimation <span class="badge ${u.c}">${lbl}</span></div>
+    <div class="l"><span>👤 Client</span><span>${esc(nom)}</span></div>
+    <div class="l"><span>📞 Téléphone</span><span>${esc(tel)}</span></div>
+    <div class="l"><span>🔧 Intervention</span><span>${sel.type.dataset.v}</span></div>
+    <div class="l"><span>🚗 Véhicule</span><span>${sel.veh.dataset.v} · ${mod}</span></div>
+    <div class="l"><span>📏 Kilométrage</span><span>${km}</span></div>
+    <div class="l"><span>⏰ Urgence</span><span>${u.v}</span></div>
+    <div class="l"><span>💶 Estimation affichée</span><span>${r?r[0]+' – '+r[1]+' €':'Sur diagnostic'}</span></div>
+    <div class="l"><span>📍 Source</span><span>Site web · mobile</span></div>
+    <div class="tm">${h} ✓✓</div>
+  </div>
+  <div class="acts">
+    <button id="confirmBtn">✅ Confirmer en 1 clic</button>
+    <a class="sec" href="tel:${esc(tel)}">📞 Rappeler</a>
+    <a class="sec" target="_blank" rel="noopener" href="https://wa.me/${telC}?text=${encodeURIComponent(msg)}">💬 Répondre</a>
+  </div>
+  <div class="auto"><div>📧 Copie envoyée à garagedebellet@bbox.fr</div><div>🔁 Relance auto du client si pas de réponse sous 48 h</div><div>⭐ Demande d’avis Google envoyée après l’intervention</div></div>`;
+  $('#confirmBtn').onclick=function(){this.classList.add('done');this.textContent='✔️ Confirmé — SMS envoyé à '+nom+' : « RDV confirmé, on vous attend au 502 Route de Bellet »';this.disabled=true;};
+  if(innerWidth<900)$('#mgr').scrollIntoView({behavior:'smooth',block:'start'});
+});
+/* Assistant */
+const faq=[
+ ['Combien coûte une vidange ?','Une vidange + filtres est estimée entre 89 € et 149 € selon le véhicule. Utilisez le calculateur pour une fourchette adaptée à votre voiture 👆'],
+ ['Ma voiture est en panne, que faire ?','Appelez directement le 06 69 41 60 00 📞 ou choisissez « Urgent » dans le calculateur : votre demande arrive en priorité chez le garagiste.'],
+ ['Faites-vous le pré-contrôle technique ?','Oui ✅ Freinage, éclairage, signalisation, niveaux… on vérifie tout avant votre passage au contrôle technique pour éviter la contre-visite.'],
+ ['Vous prenez toutes les marques ?','Oui, toutes marques et tous modèles, depuis 2012 au 502 Route de Bellet à Nice. Station-service sur place ⛽']
+];
+const q=$('#botQ');faq.forEach(([a,b])=>{const x=document.createElement('button');x.textContent=a;x.onclick=()=>{const m=$('#botMsgs');m.insertAdjacentHTML('beforeend',`<div class="um">${a}</div><div class="bm">${b}</div>`);m.scrollTop=m.scrollHeight;};q.appendChild(x);});
+function toggleBot(){$('#botBox').classList.toggle('open');}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/garage-de-bellet-fb32';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
