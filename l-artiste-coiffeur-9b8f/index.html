@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'artiste coiffeur — Coiffeur à Marseille 13013 | Prise de RDV en ligne</title>
+<meta name="description" content="L'artiste coiffeur, Avenue de La Rose 13013 Marseille. Réservez votre coupe en ligne 24h/24.">
+<style>
+:root{--ink:#16130f;--ink2:#2a241d;--gold:#c9a46a;--gold2:#e6c98f;--cream:#f7f2ea;--muted:#8b8173;--ok:#25a35a;--wa:#25D366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:#eee;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold2)}
+#topbar .go{display:inline-block;margin:6px 6px 0;background:var(--gold);color:var(--ink);padding:4px 12px;border-radius:20px;text-decoration:none;font-weight:700}
+#topbar .rep{color:var(--gold2);font-size:12px}
+#topbar .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#aaa;font-size:22px;cursor:pointer}
+/* header */
+header{background:var(--ink2);position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0004}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo strong{font-family:Georgia,serif;font-size:19px;letter-spacing:.5px}
+.logo small{display:block;font-size:10px;color:var(--gold2);letter-spacing:3px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--ink);border:0;padding:12px 20px;border-radius:40px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* hero */
+.hero{position:relative;color:#fff;min-height:78vh;display:flex;align-items:center;overflow:hidden;background:#1d1812}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .wrap{position:relative;padding:60px 18px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,58px);line-height:1.1;margin:10px 0 14px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{max-width:540px;font-size:17px;color:#e9e2d6}
+.tag{display:inline-block;background:#0007;border:1px solid var(--gold);color:var(--gold2);padding:5px 12px;border-radius:20px;font-size:12px;letter-spacing:1px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px}
+.pills span{background:#fff1;padding:6px 12px;border-radius:20px;backdrop-filter:blur(4px)}
+section{padding:60px 0}
+h2{font-family:Georgia,serif;font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+/* booking */
+#rdv{background:#fff}
+.book{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.book{grid-template-columns:1.15fr .85fr}}
+.panel{background:var(--cream);border-radius:var(--r);padding:20px;border:1px solid #eadfcd}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:4px;background:#e5dac7}
+.steps i.on{background:var(--gold)}
+.stepT{font-weight:700;margin-bottom:12px;font-size:17px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fff;border:1.5px solid #e5dac7;border-radius:12px;padding:13px 14px;cursor:pointer;font:inherit;transition:.15s}
+.svc button:hover,.svc button.sel{border-color:var(--gold);box-shadow:0 0 0 3px #c9a46a33}
+.svc small{color:var(--muted);display:block}
+.svc b{color:var(--ink);white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days button{flex:0 0 64px;background:#fff;border:1.5px solid #e5dac7;border-radius:12px;padding:8px 0;cursor:pointer;font:inherit;text-align:center}
+.days button small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}
+.days button b{font-size:20px}
+.days button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button.sel small{color:var(--gold2)}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slots button{background:#fff;border:1.5px solid #e5dac7;border-radius:10px;padding:10px 0;cursor:pointer;font:inherit;font-weight:600}
+.slots button.sel{background:var(--gold);border-color:var(--gold)}
+.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:1.5px solid #e5dac7;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:0;border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.recap{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;border-left:4px solid var(--gold);margin-top:14px}
+.err{color:#c0392b;font-size:13px;margin-top:6px;min-height:18px}
+.done{text-align:center;padding:10px}
+.done .ic{font-size:44px}
+/* gerant */
+.owner{background:var(--ink);color:#eee;border-radius:var(--r);padding:20px;position:relative}
+.owner h3{font-size:16px;color:var(--gold2);margin-bottom:4px}
+.owner .hint{font-size:13px;color:#aaa;margin-bottom:14px}
+.phone{background:#0b141a;border-radius:20px;padding:14px;border:6px solid #222}
+.wahead{display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc;padding-bottom:10px;border-bottom:1px solid #223}
+.wahead .av{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-weight:700}
+.bubble{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-top:10px;white-space:pre-line;animation:pop .4s}
+.bubble.rem{background:#202c33}
+.bubble time{display:block;text-align:right;font-size:11px;color:#9ab;margin-top:4px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.empty{color:#778;font-size:13px;text-align:center;padding:26px 8px}
+.confirmBtn{margin-top:12px;width:100%}
+.confirmed{background:var(--ok)!important;color:#fff!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;font-size:12px;text-align:center}
+.stats div{background:#fff1;border-radius:10px;padding:8px 4px}
+.stats b{display:block;color:var(--gold2);font-size:17px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#ddd}
+/* cards */
+.cards{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:var(--r);padding:22px;border:1px solid #eadfcd}
+.card .n{font-size:30px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{color:#5f574c;font-size:14.5px}
+/* contact */
+#contact{background:var(--ink2);color:#eee}
+#contact h2{color:#fff}
+.cgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.cbox{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:var(--r);padding:18px}
+.cbox small{color:var(--gold2);text-transform:uppercase;letter-spacing:2px;font-size:11px}
+.cbox p{margin:6px 0 12px}
+footer{background:var(--ink);color:#887;font-size:12.5px;text-align:center;padding:22px 18px 90px}
+footer a{color:var(--gold2)}
+/* chat widget */
+#chatBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border:1.5px solid var(--gold);border-radius:30px;padding:11px 16px;font:600 14px system-ui;cursor:pointer;box-shadow:0 6px 20px #0005}
+#chat{position:fixed;right:14px;bottom:70px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 12px 40px #0004;overflow:hidden;display:none;flex-direction:column;max-height:70vh}
+#chat.open{display:flex}
+#chat .h{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#chat .h small{display:block;color:var(--gold2);font-size:11px}
+#chat .h button{background:none;border:0;color:#aaa;font-size:20px;cursor:pointer}
+#chat .b{padding:12px;overflow-y:auto;flex:1;font-size:14px}
+.m{background:var(--cream);padding:9px 12px;border-radius:12px;margin-bottom:8px;max-width:90%}
+.m.u{background:var(--gold);margin-left:auto}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.qs button{background:#fff;border:1.5px solid var(--gold);border-radius:20px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>L'artiste coiffeur</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <br><a class="go" href="#rdv">Tester la prise de RDV ↓</a> <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20L'artiste%20coiffeur">Me répondre →</a>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c9a46a" stroke-width="2"/>
+      <text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-style="italic" fill="#e6c98f">Ac</text>
+      <g stroke="#c9a46a" stroke-width="1.6" fill="none"><circle cx="24" cy="52" r="3"/><circle cx="40" cy="52" r="3"/><path d="M26 50 L38 44 M38 50 L26 44"/></g>
+    </svg>
+    <span><strong>L'artiste coiffeur</strong><small>Marseille 13013</small></span>
+  </a>
+  <a class="btn sm" href="#rdv">Prendre RDV</a>
+</div></header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80" alt="Salon de coiffure" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">✂ COIFFEUR · MARSEILLE 13013</span>
+    <h1>Votre coupe, signée <em>L'artiste coiffeur</em></h1>
+    <p>Coupe, dégradé, barbe, couleur… Réservez votre créneau en 30 secondes, même à 23h ou le dimanche. Avenue de La Rose, 13013 Marseille.</p>
+    <div class="cta">
+      <a class="btn" href="#rdv">📅 Réserver en ligne</a>
+      <a class="btn ghost" href="https://wa.me/33620380838?text=Bonjour%20L'artiste%20coiffeur%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div class="pills"><span>🕐 RDV 24h/24</span><span>⚡ Confirmation immédiate</span><span>🔔 Rappel la veille</span></div>
+  </div>
+</section>
+
+<section id="rdv"><div class="wrap">
+  <h2>Prendre rendez-vous</h2>
+  <p class="sub">Choisissez votre prestation, votre jour et votre heure — c'est réservé. <em style="font-size:12px">(Tarifs indicatifs pour la démo, ajustés selon votre grille réelle.)</em></p>
+  <div class="book">
+    <div class="panel">
+      <div class="steps"><i></i><i></i><i></i><i></i></div>
+      <div id="stepBox"></div>
+      <div class="err" id="err"></div>
+      <div class="nav" id="nav">
+        <button class="btn ghost sm" id="prev" style="color:var(--ink)">← Retour</button>
+        <button class="btn" id="next">Continuer →</button>
+      </div>
+    </div>
+
+    <div class="owner" id="owner">
+      <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="hint">Faites une réservation à gauche : la fiche arrive ici, sur le WhatsApp du salon.</p>
+      <div class="phone">
+        <div class="wahead"><span class="av">Ac</span><div><b style="color:#fff">L'artiste coiffeur · Réservations</b><br><small>WhatsApp pro · +33 6 20 38 08 38</small></div></div>
+        <div id="feed"><div class="empty">📭 En attente d'une réservation…<br>Testez le module pour voir la notification.</div></div>
+      </div>
+      <div id="ownerAct"></div>
+      <div class="stats"><div><b id="stRdv">0</b>RDV reçus</div><div><b>0</b>appel manqué</div><div><b>-70%</b>de lapins*</div></div>
+      <p style="font-size:11px;color:#776;margin-top:8px">*grâce au rappel automatique J-1 (moyenne constatée en salon).</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0;background:#fff"><div class="wrap">
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=75" alt="Coupe homme" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3Crect fill=%22%232a241d%22 width=%221%22 height=%221%22/%3E%3C/svg%3E'">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=75" alt="Salon de coiffure" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3Crect fill=%22%23c9a46a%22 width=%221%22 height=%221%22/%3E%3C/svg%3E'">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=75" alt="Taille de barbe" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3Crect fill=%22%232a241d%22 width=%221%22 height=%221%22/%3E%3C/svg%3E'">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que ça change concrètement pour L'artiste coiffeur</h2>
+  <p class="sub">Pas de théorie : du temps et des clients en plus, chaque semaine.</p>
+  <div class="cards">
+    <div class="card"><div class="n">⏱️</div><h3>~3 h gagnées / semaine</h3><p>Plus besoin de lâcher les ciseaux pour décrocher. Les clients réservent seuls, vous recevez la fiche complète (prestation, heure, téléphone) sur WhatsApp.</p></div>
+    <div class="card"><div class="n">🌙</div><h3>Clients captés le soir & le week-end</h3><p>Ceux qui cherchent « coiffeur Marseille 13013 » sur Google à 22h tombent sur votre page et réservent directement — au lieu d'aller chez le salon d'à côté.</p></div>
+    <div class="card"><div class="n">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Site + prise de RDV livrés en 48h pour 190 € une fois. Pas de % prélevé sur vos coupes comme sur les plateformes. Rappel J-1 anti-lapin inclus.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Nous trouver</h2>
+  <p class="sub" style="color:#aaa">L'artiste coiffeur — votre salon dans le 13e.</p>
+  <div class="cgrid">
+    <div class="cbox"><small>Adresse</small><p>Avenue de La Rose<br>13013 Marseille</p><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenue+de+La+Rose+13013+Marseille">📍 Itinéraire</a></div>
+    <div class="cbox"><small>Téléphone</small><p>+33 6 20 38 08 38</p><a class="btn sm" href="tel:+33620380838">📞 Appeler</a></div>
+    <div class="cbox"><small>WhatsApp</small><p>Réponse rapide par message</p><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/33620380838?text=Bonjour%20L'artiste%20coiffeur%2C%20je%20souhaite%20un%20rendez-vous.">💬 Écrire sur WhatsApp</a></div>
+  </div>
+</div></section>
+
+<footer>© 2026 L'artiste coiffeur · Avenue de La Rose, 13013 Marseille<br>Démo réalisée pour L'artiste coiffeur — <a href="mailto:yliesmess@gmail.com">yliesmess@gmail.com</a></footer>
+
+<button id="chatBtn">💬 Assistant 24/7</button>
+<div id="chat">
+  <div class="h"><div><b>Assistant L'artiste coiffeur</b><small>● En ligne 24h/24</small></div><button onclick="toggleChat()">×</button></div>
+  <div class="b" id="chatBody"><div class="m">Bonjour 👋 Je réponds à vos questions sur le salon, même quand il est fermé. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Coupe homme",d:30,p:20,i:"✂️"},
+ {n:"Coupe + dégradé",d:40,p:25,i:"💈"},
+ {n:"Coupe + barbe",d:45,p:30,i:"🧔"},
+ {n:"Taille de barbe",d:20,p:12,i:"🪒"},
+ {n:"Coupe enfant (-12 ans)",d:25,p:15,i:"👦"},
+ {n:"Coupe femme + brushing",d:60,p:40,i:"💇‍♀️"}
+];
+const SLOTS=["09:00","09:30","10:00","10:30","11:00","11:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30"];
+const DN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MN=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+let st={step:0,svc:null,day:null,slot:null,name:"",tel:"",note:""};
+const $=id=>document.getElementById(id);
+const days=[...Array(14)].map((_,k)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k);return d});
+const fmt=d=>DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()];
+function busy(d,s){const h=(d.getDate()*7+s.charCodeAt(0)+s.charCodeAt(3)*3)%5;return h===0}
+function past(d,s){const n=new Date();if(d.toDateString()!==n.toDateString())return false;const[h,m]=s.split(":");return +h*60+ +m<=n.getHours()*60+n.getMinutes()+30}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+  document.querySelectorAll(".steps i").forEach((e,i)=>e.classList.toggle("on",i<=st.step));
+  $("err").textContent="";
+  const b=$("stepBox");$("nav").style.display="flex";
+  $("prev").style.visibility=st.step?"visible":"hidden";
+  $("next").textContent=st.step===3?"✅ Confirmer mon RDV":"Continuer →";
+  if(st.step===0){
+    b.innerHTML='<div class="stepT">1. Choisissez votre prestation</div><div class="svc">'+SVC.map((s,i)=>`<button data-i="${i}" class="${st.svc===i?'sel':''}"><span>${s.i} <strong>${s.n}</strong><small>⏱ ${s.d} min</small></span><b>${s.p} €</b></button>`).join("")+'</div>';
+    b.querySelectorAll(".svc button").forEach(x=>x.onclick=()=>{st.svc=+x.dataset.i;st.step=1;render()});
+  }else if(st.step===1){
+    b.innerHTML='<div class="stepT">2. Choisissez le jour et l\'heure</div><div class="days">'+days.map((d,i)=>`<button data-i="${i}" ${d.getDay()===0||d.getDay()===1?'disabled title="Fermé"':''} class="${st.day===i?'sel':''}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("")+'</div><div id="slotBox"></div><p style="font-size:11.5px;color:var(--muted);margin-top:8px">Jours/horaires d\'ouverture paramétrables selon votre planning réel.</p>';
+    b.querySelectorAll(".days button").forEach(x=>x.onclick=()=>{st.day=+x.dataset.i;st.slot=null;render()});
+    if(st.day!==null){const d=days[st.day];
+      const sb=$("slotBox");sb.innerHTML='<div class="slots">'+SLOTS.map(s=>`<button data-s="${s}" ${busy(d,s)||past(d,s)?'disabled':''} class="${st.slot===s?'sel':''}">${s}</button>`).join("")+'</div>';
+      sb.querySelectorAll("button").forEach(x=>x.onclick=()=>{st.slot=x.dataset.s;st.step=2;render()});
+    }
+  }else if(st.step===2){
+    b.innerHTML=`<div class="stepT">3. Vos coordonnées</div>
+    <label for="fn">Prénom & nom</label><input id="fn" autocomplete="name" placeholder="Ex : Karim B." value="${esc(st.name)}">
+    <label for="ft">Téléphone mobile (pour le rappel)</label><input id="ft" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" value="${esc(st.tel)}">
+    <label for="fo">Précision (facultatif)</label><textarea id="fo" rows="2" placeholder="Ex : dégradé bas, première visite…">${esc(st.note)}</textarea>`;
+  }else if(st.step===3){
+    const s=SVC[st.svc];
+    b.innerHTML=`<div class="stepT">4. Vérifiez et confirmez</div><div class="recap">${s.i} <b>${s.n}</b> — ${s.d} min — <b>${s.p} €</b><br>📅 ${fmt(days[st.day])} à <b>${st.slot}</b><br>👤 ${esc(st.name)} · ${esc(st.tel)}${st.note?'<br>📝 '+esc(st.note):''}<br>📍 L'artiste coiffeur, Avenue de La Rose 13013 Marseille</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Paiement au salon. Vous recevrez un rappel la veille.</p>`;
+  }else{
+    const s=SVC[st.svc];
+    $("nav").style.display="none";
+    b.innerHTML=`<div class="done"><div class="ic">🎉</div><div class="stepT">C'est réservé, ${esc(st.name.split(" ")[0])} !</div><p>${s.n} le <b>${fmt(days[st.day])} à ${st.slot}</b>.<br>Un rappel vous sera envoyé la veille.</p><br><button class="btn sm" onclick="reset()">Faire une autre réservation</button><p style="font-size:12px;color:var(--muted);margin-top:12px">👉 Regardez l'encart « côté gérant » : c'est ce que le salon reçoit.</p></div>`;
+  }
+}
+$("prev").onclick=()=>{if(st.step>0){st.step--;render()}};
+$("next").onclick=()=>{
+  if(st.step===0&&st.svc===null)return $("err").textContent="Choisissez une prestation.";
+  if(st.step===1&&(st.day===null||!st.slot))return $("err").textContent="Choisissez un jour puis un créneau.";
+  if(st.step===2){
+    st.name=$("fn").value.trim();st.tel=$("ft").value.trim();st.note=$("fo").value.trim();
+    if(st.name.length<2)return $("err").textContent="Indiquez votre nom.";
+    if(st.tel.replace(/\D/g,"").length<9)return $("err").textContent="Numéro de téléphone invalide.";
+  }
+  if(st.step===3){notifyOwner()}
+  st.step++;render();
+};
+function reset(){st={step:0,svc:null,day:null,slot:null,name:"",tel:"",note:""};render()}
+let nb=0;
+function notifyOwner(){
+  const s=SVC[st.svc],d=days[st.day],now=new Date(),t=now.toTimeString().slice(0,5);
+  const prev=new Date(d);prev.setDate(prev.getDate()-1);
+  nb++;$("stRdv").textContent=nb;
+  const f=$("feed");if(nb===1)f.innerHTML="";
+  f.insertAdjacentHTML("beforeend",`<div class="bubble">🔔 <b>NOUVEAU RDV #${nb}</b>
+✂️ ${s.n} (${s.d} min · ${s.p} €)
+📅 ${fmt(d)} à ${st.slot}
+👤 ${esc(st.name)}
+📞 ${esc(st.tel)}${st.note?'\n📝 '+esc(st.note):''}
+✅ Ajouté à votre agenda<time>${t} ✓✓</time></div>
+<div class="bubble rem">⏰ <b>Rappel auto J-1 programmé</b>
+Envoi au client le ${fmt(prev)} à 18:00 :
+« Bonjour ${esc(st.name.split(" ")[0])}, rappel de votre RDV demain à ${st.slot} chez L'artiste coiffeur. Répondez 1 pour confirmer, 2 pour décaler. »<time>${t}</time></div>`);
+  $("ownerAct").innerHTML=`<button class="btn confirmBtn" id="cf">✅ Confirmer en 1 clic</button>`;
+  $("cf").onclick=function(){this.textContent="✔ RDV confirmé — SMS de confirmation envoyé au client";this.classList.add("confirmed");this.disabled=false;this.onclick=null};
+  if(window.innerWidth<900)setTimeout(()=>$("owner").scrollIntoView({behavior:"smooth",block:"start"}),900);
+}
+render();
+
+/* chat */
+const QA=[
+ ["💶 Tarifs & durées",()=>"Voici nos prestations :<br>"+SVC.map(s=>`${s.i} ${s.n} — ${s.d} min — <b>${s.p} €</b>`).join("<br>")+"<br><small>(tarifs indicatifs de démo)</small>"],
+ ["📍 Horaires & adresse",()=>"📍 Avenue de La Rose, 13013 Marseille.<br>🕐 Horaires affichés selon le planning du salon (paramétrables).<br><a href='https://www.google.com/maps/search/?api=1&query=Avenue+de+La+Rose+13013+Marseille' target='_blank' rel='noopener'>Voir l'itinéraire →</a>"],
+ ["📅 Prendre RDV",()=>{setTimeout(()=>{toggleChat(false);location.hash="";$("rdv").scrollIntoView({behavior:"smooth"})},900);return "Je vous emmène au module de réservation : 3 étapes, 30 secondes ⏱"}],
+ ["📞 Contacter le coiffeur",()=>"Appelez le <a href='tel:+33620380838'><b>06 20 38 08 38</b></a> ou écrivez sur <a href='https://wa.me/33620380838' target='_blank' rel='noopener'><b>WhatsApp</b></a> 💬"]
+];
+$("qs").innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("qs").querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=QA[+b.dataset.i],cb=$("chatBody");
+  cb.insertAdjacentHTML("beforeend",`<div class="m u">${q[0]}</div>`);
+  setTimeout(()=>{cb.insertAdjacentHTML("beforeend",`<div class="m">${q[1]()}</div>`);cb.scrollTop=cb.scrollHeight},350);cb.scrollTop=cb.scrollHeight});
+function toggleChat(f){$("chat").classList.toggle("open",f)}
+$("chatBtn").onclick=()=>toggleChat();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/l-artiste-coiffeur-9b8f';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
