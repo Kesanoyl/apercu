@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrosserie JOAO — Carrossier à Bordeaux | Devis express en ligne</title>
+<meta name="description" content="Carrosserie JOAO, Avenue de la Garonne à Bordeaux : rayures, bosses, pare-chocs, peinture. Estimation de réparation instantanée et devis sur WhatsApp.">
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#262d38;--txt:#e9edf2;--mut:#9aa4b2;--acc:#e8462c;--acc2:#ff7a45;--ok:#25d366;--gold:#f3b33d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:76px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#demo{background:linear-gradient(90deg,#1d2430,#22180f);border-bottom:1px solid var(--line);font-size:.86rem;padding:10px 44px 10px 14px;position:relative}
+#demo b{color:var(--gold)}
+#demo .bn{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#demo .pill{color:var(--mut)}
+#demo .go{background:var(--acc);color:#fff;border:0;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer;text-decoration:none}
+#demo .rep{color:var(--mut);font-size:.8rem}
+#demo .x{position:absolute;right:8px;top:8px;background:none;border:0;color:var(--mut);font-size:1.4rem;cursor:pointer;line-height:1}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo strong{font-size:1.15rem;letter-spacing:.5px}
+.logo small{display:block;color:var(--mut);font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn-acc{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-wa{background:var(--ok);color:#06240f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.hcall{padding:9px 14px;font-size:.9rem}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#3a1a12,transparent 55%),#0e1116}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.hero .wrap{position:relative;padding:56px 18px 48px}
+.tag{display:inline-block;background:rgba(232,70,44,.15);color:var(--acc2);border:1px solid rgba(232,70,44,.4);border-radius:20px;padding:4px 12px;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1;margin:14px 0}
+h1 span{color:var(--acc2)}
+.hero p{color:#c9d1db;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--mut);font-size:.88rem}
+section{padding:54px 0}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:24px}
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:1.05rem;margin:8px 0 4px}
+.card p{color:var(--mut);font-size:.92rem}
+.ico{font-size:1.6rem}
+/* calculateur */
+#devis{background:linear-gradient(180deg,#121720,#0e1116)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr}}
+form label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{margin:0;background:#1d2430;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:500;font-size:.88rem}
+.chips input:checked+label{border-color:var(--acc);background:rgba(232,70,44,.16);color:#fff}
+input[type=text],input[type=tel],textarea,select{width:100%;background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font-size:1rem;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{background:#0f141b;border:1px dashed var(--acc);border-radius:14px;padding:16px;margin-top:18px;text-align:center}
+.est .p{font-size:2rem;font-weight:800;color:var(--acc2)}
+.est small{color:var(--mut)}
+.err{color:#ff8b7a;font-size:.85rem;margin-top:8px;display:none}
+/* gérant */
+.mgr{position:sticky;top:80px}
+.phone{background:#0b141a;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.ph-top{background:#1f2c34;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:.9rem}
+.ph-top .av{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
+.ph-body{padding:14px;min-height:300px;background:#0b141a}
+.bubble{background:#1f2c34;border-radius:0 12px 12px 12px;padding:12px;font-size:.88rem;white-space:pre-line}
+.bubble b{color:var(--gold)}
+.badge{display:inline-block;background:rgba(37,211,102,.15);color:var(--ok);border-radius:8px;padding:2px 8px;font-size:.75rem;font-weight:700;margin-bottom:6px}
+.placeholder{color:var(--mut);font-size:.9rem;text-align:center;padding:60px 10px}
+.mgr-actions{display:none;gap:8px;flex-direction:column;margin-top:12px}
+.confirmed{background:rgba(37,211,102,.12);border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:10px;font-weight:700;text-align:center;display:none;margin-top:10px}
+.note{color:var(--mut);font-size:.8rem;margin-top:10px}
+/* roi */
+.roi .card{border-top:3px solid var(--acc)}
+.roi .big{font-size:1.6rem;font-weight:800;color:var(--acc2)}
+.zone{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
+.photo{border-radius:16px;overflow:hidden;min-height:200px;background:linear-gradient(135deg,#2a1610,#161b22);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:200px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.88rem}
+/* barre mobile */
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:rgba(14,17,22,.96);border-top:1px solid var(--line)}
+.bar a{padding:12px 6px;font-size:.88rem;border-radius:10px}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:0}}
+@media(max-width:520px){.hcall span{display:none}}
+</style>
+</head>
+<body>
+
+<div id="demo">
+  <div class="bn">
+    <span>✨ <b>Aperçu personnalisé conçu pour Carrosserie JOAO</b></span>
+    <span class="pill">✔ Devis déjà qualifiés avant de rappeler</span>
+    <span class="pill">✔ Gain de temps énorme au téléphone à l'atelier</span>
+    <span class="pill">✔ Clients locaux captés 24h/24 sur mobile</span>
+    <a href="#devis" class="go">Tester le devis express ↓</a>
+    <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Carrosserie%20JOAO">Me répondre →</a>
+  </div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Carrosserie JOAO">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8462c"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs>
+        <path d="M24 2 44 12v14c0 11-8.5 18-20 20C12.5 44 4 37 4 26V12Z" fill="url(#lg)"/>
+        <path d="M11 29l3-6c.6-1.2 1.6-2 3-2h14c1.4 0 2.4.8 3 2l3 6v4h-26z" fill="#0e1116"/>
+        <circle cx="16.5" cy="33" r="2.6" fill="#fff"/><circle cx="31.5" cy="33" r="2.6" fill="#fff"/>
+        <text x="24" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#fff">J</text>
+      </svg>
+      <div><strong>JOAO</strong><small>Carrosserie · Bordeaux</small></div>
+    </a>
+    <a class="btn btn-acc hcall" href="tel:+33668789191">📞 <span>06 68 78 91 91</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">🔧 Carrossier à Bordeaux — Avenue de la Garonne</span>
+    <h1>Rayure, bosse, choc ?<br><span>Votre estimation en 30 secondes.</span></h1>
+    <p>Carrosserie JOAO remet votre véhicule en état : débosselage, pare-chocs, peinture, réparations après sinistre. Décrivez le dégât, obtenez une fourchette de prix et envoyez votre demande directement à l'atelier.</p>
+    <div class="cta">
+      <a href="#devis" class="btn btn-acc">Estimer ma réparation</a>
+      <a href="https://wa.me/33668789191?text=Bonjour%20Carrosserie%20JOAO%2C%20je%20souhaite%20un%20devis%20carrosserie." class="btn btn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="tel:+33668789191" class="btn btn-ghost">📞 Appeler</a>
+    </div>
+    <div class="trust"><span>📍 Bordeaux & alentours</span><span>📸 Devis sur photos</span><span>🧾 Prise en charge assurance possible*</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Nos interventions carrosserie</h2>
+    <p class="sub">Du petit accroc au choc plus important, un interlocuteur unique à Bordeaux.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🚗</div><h3>Débosselage</h3><p>Bosses de parking, portières, ailes : remise en forme soignée.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>Peinture & raccords</h3><p>Rayures, éclats, teinte au plus proche de l'origine.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Pare-chocs</h3><p>Réparation ou remplacement, avant et arrière.</p></div>
+      <div class="card"><div class="ico">📋</div><h3>Après sinistre</h3><p>Accompagnement dans vos démarches avec l'assurance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap">
+    <h2>Devis express carrosserie</h2>
+    <p class="sub">Fourchette indicative instantanée — l'atelier vous rappelle avec un prix précis.</p>
+    <div class="calc">
+      <form class="card" id="f" onsubmit="send(event)">
+        <label>1. Type d'intervention</label>
+        <div class="chips" id="type">
+          <input type="radio" name="t" id="t1" value="Rayure / éclat de peinture" data-min="90" data-max="250" checked><label for="t1">Rayure / éclat</label>
+          <input type="radio" name="t" id="t2" value="Bosse / débosselage" data-min="120" data-max="350"><label for="t2">Bosse</label>
+          <input type="radio" name="t" id="t3" value="Pare-choc abîmé" data-min="200" data-max="550"><label for="t3">Pare-choc</label>
+          <input type="radio" name="t" id="t4" value="Peinture élément complet" data-min="250" data-max="500"><label for="t4">Peinture élément</label>
+          <input type="radio" name="t" id="t5" value="Choc important / sinistre" data-min="600" data-max="2500"><label for="t5">Choc / sinistre</label>
+        </div>
+
+        <label>2. Véhicule</label>
+        <div class="chips" id="veh">
+          <input type="radio" name="v" id="v1" value="Citadine" data-k="1" checked><label for="v1">Citadine</label>
+          <input type="radio" name="v" id="v2" value="Berline / SUV" data-k="1.2"><label for="v2">Berline / SUV</label>
+          <input type="radio" name="v" id="v3" value="Utilitaire" data-k="1.35"><label for="v3">Utilitaire</label>
+        </div>
+
+        <label>3. Nombre d'éléments touchés : <b id="nb">1</b></label>
+        <input type="range" id="n" min="1" max="6" value="1">
+
+        <label>4. Délai souhaité</label>
+        <div class="chips" id="urg">
+          <input type="radio" name="u" id="u1" value="Pas pressé" data-k="1" checked><label for="u1">Pas pressé</label>
+          <input type="radio" name="u" id="u2" value="Sous 1 semaine" data-k="1.05"><label for="u2">Sous 1 semaine</label>
+          <input type="radio" name="u" id="u3" value="URGENT (48h)" data-k="1.15"><label for="u3">🚨 Urgent</label>
+        </div>
+
+        <label>5. Passage par l'assurance ?</label>
+        <div class="chips" id="ass">
+          <input type="radio" name="a" id="a1" value="Non" checked><label for="a1">Non</label>
+          <input type="radio" name="a" id="a2" value="Oui"><label for="a2">Oui</label>
+          <input type="radio" name="a" id="a3" value="Je ne sais pas"><label for="a3">Je ne sais pas</label>
+        </div>
+
+        <div class="est" aria-live="polite">
+          <small>Estimation indicative</small>
+          <div class="p" id="price">90 € – 250 €</div>
+          <small>Prix définitif après examen du véhicule à l'atelier.</small>
+        </div>
+
+        <div class="row2">
+          <div><label for="nom">Votre prénom</label><input type="text" id="nom" placeholder="Ex : Julien" autocomplete="given-name"></div>
+          <div><label for="tel">Téléphone</label><input type="tel" id="tel" placeholder="06 ..." autocomplete="tel"></div>
+        </div>
+        <div class="row2">
+          <div><label for="mod">Modèle</label><input type="text" id="mod" placeholder="Ex : Clio 4"></div>
+          <div><label for="imm">Immatriculation</label><input type="text" id="imm" placeholder="Facultatif"></div>
+        </div>
+        <label for="msg">Précisions (facultatif)</label>
+        <textarea id="msg" rows="2" placeholder="Ex : rayure portière arrière droite, environ 30 cm"></textarea>
+        <div class="err" id="err">Merci d'indiquer votre prénom et un téléphone valide.</div>
+        <button class="btn btn-acc" style="width:100%;margin-top:16px" type="submit">Envoyer ma demande à l'atelier →</button>
+        <p class="note">Démo : aucune donnée n'est envoyée sans votre clic final sur WhatsApp.</p>
+      </form>
+
+      <div class="mgr">
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0 0 10px">👁️ Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <div class="phone">
+            <div class="ph-top"><div class="av">J</div><div><b>Carrosserie JOAO</b><br><small style="color:var(--mut)">Nouvelle demande · WhatsApp</small></div></div>
+            <div class="ph-body" id="pv"><div class="placeholder">📲 Remplissez le formulaire : la fiche client qualifiée apparaît ici en direct, comme sur votre téléphone.</div></div>
+          </div>
+          <div class="mgr-actions" id="acts">
+            <button class="btn btn-acc" type="button" onclick="confirmIt()">✅ Confirmer en 1 clic</button>
+            <a class="btn btn-wa" id="walink" target="_blank" rel="noopener" href="#">💬 Envoyer pour de vrai sur WhatsApp</a>
+          </div>
+          <div class="confirmed" id="ok">✔ Demande confirmée — le client reçoit : « Bien reçu ! Carrosserie JOAO vous rappelle aujourd'hui pour fixer un passage à l'atelier. »</div>
+          <p class="note">⏱ Vous savez quoi, quel véhicule, quel budget et quelle urgence <b>avant même de rappeler</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roi">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour Carrosserie JOAO</h2>
+    <p class="sub">Moins d'appels pendant que vous avez les mains dans la carrosserie, plus de demandes sérieuses.</p>
+    <div class="grid">
+      <div class="card"><div class="big">⏱ Temps gagné</div><p>Fini les 10 minutes au téléphone pour comprendre le dégât : type, véhicule, urgence et assurance arrivent déjà triés.</p></div>
+      <div class="card"><div class="big">🌙 Soir & week-end</div><p>Les automobilistes bordelais cherchent un carrossier sur Google le soir : leur demande vous attend le matin.</p></div>
+      <div class="card"><div class="big">0 € commission</div><p>Pas d'abonnement à une plateforme, pas de commission par client : les demandes arrivent directement chez vous.</p></div>
+    </div>
+    <div class="zone">
+      <div class="card">
+        <h3>📍 Zone d'intervention</h3>
+        <p>Atelier : <b style="color:var(--txt)">Avenue de la Garonne, 33440 Bordeaux</b>.<br>Clients de Bordeaux et des communes alentour.</p>
+        <h3 style="margin-top:14px">🤝 Nos engagements</h3>
+        <p>✔ Devis clair avant toute intervention<br>✔ Estimation possible sur photos via WhatsApp<br>✔ Accompagnement des démarches d'assurance*</p>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=70" alt="Atelier de carrosserie" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="card" style="text-align:center;padding:28px 18px;border-color:var(--acc)">
+      <h2>Un choc ? Appelez directement l'atelier</h2>
+      <p class="sub">Carrosserie JOAO · Avenue de la Garonne, 33440 Bordeaux</p>
+      <div class="cta" style="justify-content:center">
+        <a href="tel:+33668789191" class="btn btn-acc">📞 06 68 78 91 91</a>
+        <a href="https://wa.me/33668789191?text=Bonjour%2C%20j%27ai%20un%20d%C3%A9g%C3%A2t%20carrosserie%20%C3%A0%20faire%20estimer." target="_blank" rel="noopener" class="btn btn-wa">💬 Envoyer des photos sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--txt)">Carrosserie JOAO</b> — Avenue de la Garonne, 33440 Bordeaux — <a href="tel:+33668789191">+33 6 68 78 91 91</a></p>
+    <p style="margin-top:6px">* Selon votre contrat d'assurance. Estimations indicatives, non contractuelles. — Démo réalisée pour Carrosserie JOAO · <a href="mailto:yliesmess@gmail.com">Me répondre</a></p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="tel:+33668789191" class="btn btn-acc">📞 Appeler</a>
+  <a href="https://wa.me/33668789191" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+  <a href="#devis" class="btn btn-ghost">🧮 Devis</a>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),sel=n=>document.querySelector('input[name="'+n+'"]:checked');
+let sent=false;
+function calc(){
+  const t=sel('t'),v=+sel('v').dataset.k,u=+sel('u').dataset.k,n=+$('#n').value;
+  $('#nb').textContent=n;
+  const extra=1+(n-1)*0.75,k=v*u*extra;
+  const r=x=>Math.round(x*k/10)*10;
+  const min=r(+t.dataset.min),max=r(+t.dataset.max);
+  $('#price').textContent=min.toLocaleString('fr-FR')+' € – '+max.toLocaleString('fr-FR')+' €';
+  return{type:t.value,veh:sel('v').value,urg:sel('u').value,ass:sel('a').value,n,min,max};
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function data(){
+  const d=calc();
+  d.nom=$('#nom').value.trim();d.tel=$('#tel').value.trim();d.mod=$('#mod').value.trim();d.imm=$('#imm').value.trim();d.msg=$('#msg').value.trim();
+  return d;
+}
+function render(final){
+  const d=data(),h=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const hot=d.urg.includes('URGENT')?'🔥 PRIORITÉ HAUTE':'🟢 Demande qualifiée';
+  $('#pv').innerHTML='<span class="badge">'+hot+'</span><div class="bubble">'+
+   '<b>🚗 NOUVELLE DEMANDE DE DEVIS</b>\n'+
+   '👤 Client : '+esc(d.nom||'—')+'\n📞 Tél : '+esc(d.tel||'—')+'\n'+
+   '🔧 Intervention : '+esc(d.type)+'\n🚙 Véhicule : '+esc(d.veh)+(d.mod?' · '+esc(d.mod):'')+(d.imm?' · '+esc(d.imm):'')+'\n'+
+   '🧩 Éléments touchés : '+d.n+'\n⏳ Délai : '+esc(d.urg)+'\n🧾 Assurance : '+esc(d.ass)+'\n'+
+   '💶 Estimation affichée : '+d.min+' € – '+d.max+' €'+(d.msg?'\n📝 « '+esc(d.msg)+' »':'')+
+   '\n<small style="color:#9aa4b2">'+(final?'Reçu à '+h+' ✓✓':'Aperçu en direct…')+'</small></div>';
+  return d;
+}
+function send(e){
+  e.preventDefault();
+  const d=data(),digits=d.tel.replace(/\D/g,'');
+  if(!d.nom||digits.length<9){$('#err').style.display='block';return}
+  $('#err').style.display='none';sent=true;
+  render(true);
+  const txt='Bonjour Carrosserie JOAO, demande de devis :\n- Nom : '+d.nom+'\n- Tél : '+d.tel+'\n- Intervention : '+d.type+'\n- Véhicule : '+d.veh+(d.mod?' ('+d.mod+')':'')+(d.imm?' - '+d.imm:'')+'\n- Éléments : '+d.n+'\n- Délai : '+d.urg+'\n- Assurance : '+d.ass+'\n- Estimation site : '+d.min+'-'+d.max+' €'+(d.msg?'\n- Précisions : '+d.msg:'');
+  $('#walink').href='https://wa.me/33668789191?text='+encodeURIComponent(txt);
+  $('#acts').style.display='flex';$('#ok').style.display='none';
+  if(innerWidth<900)$('.mgr').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function confirmIt(){$('#ok').style.display='block';$('#acts').firstElementChild.textContent='✔ Confirmé';$('#acts').firstElementChild.disabled=true}
+$('#f').addEventListener('input',()=>{calc();if(sent||$('#nom').value||$('#tel').value)render(false)});
+calc();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/carrosserie-joao-d27e';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
