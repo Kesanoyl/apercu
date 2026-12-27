@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Taozi pâtisserie — Click & Collect · Paris 15e</title>
+<meta name="description" content="Taozi pâtisserie, 161 bis Rue de la Convention, Paris 15e. Commandez vos pâtisseries et gâteaux en Click & Collect, retrait sans attente.">
+<meta name="theme-color" content="#3b2a2a">
+<style>
+:root{--peach:#f4a582;--peach2:#fbd3bd;--rose:#e8836b;--cream:#fff8f2;--ink:#3b2a2a;--muted:#8a7470;--leaf:#6f8f5e;--line:#f0e0d6;--ok:#2f9e64;--warn:#e0a028;--r:18px;--sh:0 10px 30px -12px rgba(59,42,42,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#promo{background:var(--ink);color:#fbe9de;font-size:13px;position:relative;padding:10px 42px 10px 16px}
+#promo .in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#promo b{color:var(--peach)}
+#promo .chips{display:flex;flex-wrap:wrap;gap:6px}
+#promo .chips span{background:rgba(255,255,255,.08);padding:2px 9px;border-radius:99px;white-space:nowrap}
+#promo a.go{background:var(--peach);color:var(--ink);padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:600}
+#promo a.rep{opacity:.75;font-size:12px}
+#promo .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;color:#fbe9de;font-size:18px}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .t{font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1}
+.brand .t small{display:block;font-family:system-ui;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:3px}
+.hbtn{background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none}
+/* Hero */
+.hero{padding:36px 0 26px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--peach2),transparent 70%);z-index:-1}
+.hero .grid{display:grid;gap:26px}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-size:13px;color:var(--muted)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 4px rgba(47,158,100,.15)}
+.hero h1{font-size:clamp(32px,8vw,54px);line-height:1.05;margin:14px 0 12px}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:600;text-decoration:none;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--rose);color:#fff;box-shadow:0 8px 20px -8px var(--rose)}
+.btn.s{background:#fff;border:1px solid var(--line)}
+.btn.wa{background:#25D366;color:#fff}
+.benef{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.benef div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12.5px;line-height:1.3}
+.benef b{display:block;font-size:20px;margin-bottom:4px}
+.heroimg{border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--peach2),var(--peach));box-shadow:var(--sh);position:relative}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg .fb{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;z-index:0}
+.heroimg img{position:relative;z-index:1}
+.heroimg .badge{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:600;z-index:2}
+/* Sections */
+section{padding:34px 0}
+.sh{margin-bottom:18px}
+.sh small{color:var(--rose);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.sh h2{font-size:clamp(26px,6vw,36px);line-height:1.1;margin-top:4px}
+.sh p{color:var(--muted);margin-top:6px}
+/* Tabs + produits */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cc{display:grid;gap:20px}
+.prods{display:grid;grid-template-columns:1fr;gap:10px;align-content:start}
+.prod{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;transition:box-shadow .2s}
+.prod:hover{box-shadow:var(--sh)}
+.prod .ic{width:62px;height:62px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:32px}
+.prod .info{flex:1;min-width:0}
+.prod h3{font-size:16px;font-family:system-ui;font-weight:650}
+.prod p{font-size:12.5px;color:var(--muted);line-height:1.35}
+.prod .pr{font-weight:700;margin-top:3px;font-size:14px}
+.pill{font-size:10.5px;background:var(--peach2);color:var(--ink);padding:1px 7px;border-radius:99px;margin-left:4px;font-weight:600;vertical-align:middle;font-family:system-ui}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;background:var(--cream);border:1px solid var(--line);font-size:18px;font-weight:700;display:grid;place-items:center}
+.qty button.add{background:var(--rose);color:#fff;border-color:var(--rose)}
+.qty span{min-width:16px;text-align:center;font-weight:700}
+/* Panier */
+.cart{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh);align-self:start;scroll-margin-top:80px}
+.cart h3{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.cart .empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:10px 0 4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);padding:4px;border-radius:12px;margin:12px 0}
+.mode button{padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600}
+.mode button.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--peach);border-color:transparent}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slots button{padding:7px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;background:#fff}
+.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.err{color:#c0392b;font-size:13px;margin-top:8px;min-height:1em}
+/* Aperçu gérant */
+#mgr{display:none;margin-top:22px;background:linear-gradient(160deg,#1f2c24,#13201a);color:#eaf3ee;border-radius:24px;padding:18px;box-shadow:var(--sh);animation:pop .4s ease;scroll-margin-top:80px}
+#mgr.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#mgr h3{font-size:18px;margin-bottom:4px}
+#mgr .sub{font-size:13px;opacity:.75;margin-bottom:14px}
+.notif{background:#fff;color:#111;border-radius:16px;overflow:hidden;max-width:440px}
+.notif .top{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
+.notif .top .av{width:32px;height:32px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-size:16px}
+.notif .body{background:#ECE5DD;padding:12px}
+.bubble{background:#DCF8C6;border-radius:10px;padding:10px 12px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble time{display:block;text-align:right;font-size:10.5px;color:#667;margin-top:4px}
+.mgr-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mgr-act .btn{padding:11px 16px;font-size:14px}
+.btn.conf{background:#25D366;color:#063}
+.btn.conf.done{background:#fff;color:var(--ok);cursor:default}
+.btn.ghost{border:1px solid rgba(255,255,255,.25);color:#eaf3ee}
+/* Ecran boutique */
+.screen{background:#1d1716;color:#f6ece6;border-radius:24px;padding:18px;box-shadow:var(--sh)}
+.screen .hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.screen h2{font-size:22px}
+.stats{display:flex;gap:6px;font-size:12px;align-items:center}
+.stats span{background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px}
+.orders{display:grid;gap:10px}
+.ord{background:#2a2220;border-radius:16px;padding:14px;border-left:5px solid var(--warn);animation:pop .35s ease}
+.ord.v{border-left-color:#5aa9e6}.ord.r{border-left-color:var(--ok)}.ord.d{opacity:.5}
+.ord .t1{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ord .st{font-size:11.5px;padding:2px 9px;border-radius:99px;background:rgba(224,160,40,.2);color:#f5c86a;white-space:nowrap;align-self:flex-start}
+.ord.v .st{background:rgba(90,169,230,.2);color:#9fd0f5}.ord.r .st{background:rgba(47,158,100,.25);color:#7ee0a9}
+.ord .meta{font-size:13px;opacity:.75;margin:4px 0 8px}
+.ord ul{list-style:none;font-size:14px;margin-bottom:10px}
+.ord li{padding:2px 0}
+.ord .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ord .acts button{padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.08)}
+.ord .acts button.g{background:var(--ok);color:#fff}
+.ord .acts button.b{background:#3b82c4;color:#fff}
+.ord .acts button:disabled{opacity:.35;cursor:default}
+.screen .empty{opacity:.6;text-align:center;padding:24px 8px;font-size:14px;border:1px dashed rgba(255,255,255,.15);border-radius:14px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi b{font-size:28px;display:block;color:var(--rose);font-family:Georgia,serif}
+.roi h3{font-size:17px;font-family:system-ui;font-weight:700;margin:4px 0}
+.roi p{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact{background:var(--ink);color:#fbe9de;border-radius:26px;padding:24px;display:grid;gap:18px}
+.contact h2{font-size:28px}
+.contact .it{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px}
+.contact .it a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.map{border-radius:18px;overflow:hidden;min-height:220px;background:#4a3838}
+.map iframe{width:100%;height:100%;min-height:220px;border:0;display:block}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 18px}
+/* Barre mobile */
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--ink);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar a{background:var(--rose);color:#fff;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(min-width:760px){
+ .hero .grid{grid-template-columns:1.1fr 1fr;align-items:center}
+ .prods{grid-template-columns:1fr 1fr}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr;padding:34px}
+}
+@media(min-width:1000px){
+ .cc{grid-template-columns:1.6fr 1fr}
+ .cart{position:sticky;top:80px}
+ .mbar{display:none}
+ body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div id="promo" role="region" aria-label="Aperçu personnalisé">
+ <div class="in">
+  <span>✨ Aperçu Click & Collect personnalisé conçu pour <b>Taozi pâtisserie</b> —</span>
+  <span class="chips"><span>🥐 Click & Collect pains, viennoiseries & pâtisseries sans attente</span><span>🎂 Gâteaux / plateaux préparés à l’avance</span><span>📲 Réception instantanée des commandes</span></span>
+  <a class="go" href="#carte">Tester la carte →</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Taozi%20p%C3%A2tisserie%20-%20site%20Click%20%26%20Collect">Me répondre →</a>
+ </div>
+ <button class="x" aria-label="Fermer" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Taozi pâtisserie">
+   <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="31" fill="#3b2a2a"/>
+    <path d="M32 50c-10 0-16-7-16-15 0-9 7-15 13-15 1.3 0 2.3.3 3 .8.7-.5 1.7-.8 3-.8 6 0 13 6 13 15 0 8-6 15-16 15z" fill="#f4a582"/>
+    <path d="M32 21c-1 8-1 18 0 28" stroke="#e8836b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M32 21c2-6 7-9 13-8-2 5-7 8-13 8z" fill="#6f8f5e"/>
+    <circle cx="24" cy="32" r="3" fill="#fff" opacity=".45"/>
+   </svg>
+   <span class="t">Taozi<small>pâtisserie · Paris 15</small></span>
+  </a>
+  <a class="hbtn" href="#carte">Commander</a>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <div class="wrap grid">
+   <div>
+    <span class="tag"><i></i> Click & Collect · Rue de la Convention</span>
+    <h1>Vos douceurs <em>Taozi</em>,<br>prêtes à votre passage.</h1>
+    <p class="lead">Choisissez vos pâtisseries du jour ou commandez votre gâteau pour une date précise. Vous passez, c’est prêt — zéro file d’attente.</p>
+    <div class="ctas">
+     <a class="btn p" href="#carte">🛍️ Commander en Click & Collect</a>
+     <a class="btn s" href="#carte" onclick="setTab('gateaux')">🎂 Gâteau sur commande</a>
+    </div>
+    <div class="benef">
+     <div><b>⏱️</b>Retrait sans attente</div>
+     <div><b>🎂</b>Gâteaux à date précise</div>
+     <div><b>📲</b>Commande reçue en direct</div>
+    </div>
+   </div>
+   <div class="heroimg">
+    <span class="fb" aria-hidden="true">🍑</span>
+    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1100&q=75" alt="Pâtisseries fines" loading="eager" onerror="this.remove()">
+    <span class="badge">🍑 Taozi · 161 bis Rue de la Convention</span>
+   </div>
+  </div>
+ </section>
+
+ <section id="carte">
+  <div class="wrap">
+   <div class="sh"><small>Carte Click & Collect</small><h2>Composez votre commande</h2><p>Sélection d’exemple — remplacée par vos vraies créations et vos prix en 48 h.</p></div>
+   <div class="tabs" id="tabs"></div>
+   <div class="cc">
+    <div class="prods" id="prods"></div>
+    <aside class="cart" id="cart">
+     <h3>🧺 Mon panier <span id="cnt" class="pill">0</span></h3>
+     <div id="lines"></div>
+     <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+     <div class="mode">
+      <button class="on" data-m="jour" onclick="setMode('jour')">🥐 Retrait du jour</button>
+      <button data-m="date" onclick="setMode('date')">🎂 À une date</button>
+     </div>
+     <div id="mJour">
+      <label>Créneau de retrait aujourd’hui</label>
+      <div class="slots" id="slots"></div>
+     </div>
+     <div id="mDate" hidden>
+      <div class="row2">
+       <div><label for="d">Date de retrait</label><input type="date" id="d"></div>
+       <div><label for="h">Heure</label><select id="h"><option>10:00</option><option>11:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select></div>
+      </div>
+      <label for="msg">Message sur le gâteau (optionnel)</label>
+      <input id="msg" maxlength="40" placeholder="Joyeux anniversaire Léa">
+     </div>
+     <div class="row2">
+      <div><label for="nm">Prénom</label><input id="nm" autocomplete="given-name" placeholder="Camille"></div>
+      <div><label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+     </div>
+     <p class="err" id="err"></p>
+     <button class="btn p" style="width:100%;margin-top:6px" onclick="submitOrder()">Valider ma commande</button>
+     <p class="note">💳 Paiement sur place au retrait · Confirmation par WhatsApp</p>
+    </aside>
+   </div>
+
+   <div id="mgr" aria-live="polite">
+    <h3>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+    <p class="sub">Dès qu’un client valide, Taozi reçoit ce message sur son WhatsApp — et la commande s’affiche sur l’écran boutique juste en dessous.</p>
+    <div class="notif">
+     <div class="top"><span class="av">🍑</span><div><b>Nouvelle commande · Taozi</b><br><small style="opacity:.8">via votre site Click & Collect</small></div></div>
+     <div class="body"><div class="bubble" id="bub"></div></div>
+    </div>
+    <div class="mgr-act">
+     <button class="btn conf" id="confBtn" onclick="confirmMgr()">✅ Confirmer en 1 clic</button>
+     <a class="btn ghost" id="waLink" href="https://wa.me/33652881899" target="_blank" rel="noopener">Ouvrir dans WhatsApp ↗</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="ecran">
+  <div class="wrap">
+   <div class="screen">
+    <div class="hd">
+     <h2>📟 Écran Boutique / Commandes reçues</h2>
+     <div class="stats"><span id="sP">0 en cours</span><span id="sR">0 prêtes</span><button onclick="clearOrders()" style="opacity:.6;font-size:12px">Vider</button></div>
+    </div>
+    <div class="orders" id="orders"></div>
+   </div>
+   <p class="note" style="text-align:center">Sur la tablette ou le téléphone de la boutique · données conservées sur cet appareil (démo)</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="sh"><small>Concrètement</small><h2>Ce que ça change concrètement pour Taozi pâtisserie</h2></div>
+   <div class="roi">
+    <div><b>−2 h / sem.</b><h3>Moins de téléphone</h3><p>Les commandes de gâteaux arrivent écrites, avec date, heure et message : plus d’appels pendant le rush ni d’erreurs de notes.</p></div>
+    <div><b>24/7</b><h3>Clients captés le soir & le week-end</h3><p>On commande son gâteau d’anniversaire à 22 h depuis son canapé, et on passe le récupérer le lendemain.</p></div>
+    <div><b>0 %</b><h3>Zéro commission, zéro abonnement</h3><p>Pas de plateforme qui prélève sur chaque vente : votre site, vos clients, 100 % de votre marge.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="wrap">
+   <div class="contact">
+    <div>
+     <h2>Taozi pâtisserie</h2>
+     <div class="it">📍<span>161 bis Rue de la Convention<br>75015 Paris</span></div>
+     <div class="it">📞<a href="tel:+33652881899">+33 6 52 88 18 99</a></div>
+     <div class="it">🛍️<span>Click & Collect · paiement sur place</span></div>
+     <div class="ctas">
+      <a class="btn wa" href="https://wa.me/33652881899?text=Bonjour%20Taozi%20!%20Je%20souhaite%20commander%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn s" style="color:var(--ink)" href="tel:+33652881899">📞 Appeler</a>
+     </div>
+    </div>
+    <div class="map"><iframe loading="lazy" title="Plan Taozi pâtisserie" src="https://www.openstreetmap.org/export/embed.html?bbox=2.2885%2C48.8375%2C2.2985%2C48.8425&layer=mapnik"></iframe></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>© <span id="yr"></span> Taozi pâtisserie · 161 bis Rue de la Convention, 75015 Paris<br>Aperçu de démonstration — <a href="mailto:yliesmess@gmail.com">contact</a></footer>
+
+<div class="mbar" id="mbar"><span><b id="mCnt">0 article</b> · <span id="mTot">0,00 €</span></span><a href="#cart">Voir le panier</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='33652881899';
+const CATS=[{id:'patis',n:'🍰 Pâtisseries'},{id:'vien',n:'🥐 Viennoiseries'},{id:'pains',n:'🥖 Pains'},{id:'gateaux',n:'🎂 Gâteaux & plateaux à commander'}];
+const P=[
+ {id:1,c:'patis',n:'Tartelette pêche & verveine',d:'Pêches rôties, crème légère verveine',p:6.5,e:'🍑',b:'#fde3d3',t:'Signature'},
+ {id:2,c:'patis',n:'Éclair au thé matcha',d:'Pâte à choux croustillante, crème matcha',p:5.2,e:'🍵',b:'#e3efd9'},
+ {id:3,c:'patis',n:'Fraisier',d:'Génoise, crème mousseline, fraises',p:5.9,e:'🍓',b:'#fbdde0'},
+ {id:4,c:'patis',n:'Paris-Brest',d:'Praliné noisette maison',p:5.5,e:'🌰',b:'#f1e4d3'},
+ {id:5,c:'patis',n:'Flan pâtissier',d:'Vanille, pâte feuilletée',p:4.2,e:'🍮',b:'#fbefc9'},
+ {id:6,c:'patis',n:'Moelleux sésame noir',d:'Cœur fondant, notes torréfiées',p:4.8,e:'🖤',b:'#e7e2e0',t:'Nouveau'},
+ {id:7,c:'vien',n:'Croissant pur beurre',d:'Feuilletage maison',p:1.4,e:'🥐',b:'#fbe9c9'},
+ {id:8,c:'vien',n:'Pain au chocolat',d:'Deux barres chocolat noir',p:1.6,e:'🍫',b:'#efe0d6'},
+ {id:9,c:'vien',n:'Brioche feuilletée',d:'Sucre perlé',p:2.8,e:'🧈',b:'#fdf0d6'},
+ {id:10,c:'pains',n:'Baguette tradition',d:'Cuisson du jour',p:1.35,e:'🥖',b:'#f5e4cc'},
+ {id:11,c:'pains',n:'Pain de campagne',d:'Au levain, 500 g',p:3.9,e:'🍞',b:'#efdcc4'},
+ {id:12,c:'gateaux',n:'Entremets pêche (6 pers.)',d:'Mousse pêche, biscuit amande',p:36,e:'🎂',b:'#fde3d3',t:'48 h',k:1},
+ {id:13,c:'gateaux',n:'Fraisier (8 pers.)',d:'Le classique des anniversaires',p:42,e:'🍓',b:'#fbdde0',t:'48 h',k:1},
+ {id:14,c:'gateaux',n:'Plateau 20 mignardises',d:'Assortiment pour réunions & fêtes',p:38,e:'🧁',b:'#f3e6f5',t:'24 h',k:1},
+ {id:15,c:'gateaux',n:'Plateau 12 mini-viennoiseries',d:'Mini croissants & pains au chocolat',p:16,e:'🥐',b:'#fbe9c9',t:'24 h',k:1}
+];
+let tab='patis',mode='jour',slot=null,cart={},lastId=null;
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="${c.id==tab?'on':''}" onclick="setTab('${c.id}')">${c.n}</button>`).join('')}
+function setTab(t){tab=t;renderTabs();renderProds();if(t==='gateaux')setMode('date')}
+function renderProds(){
+ $('prods').innerHTML=P.filter(p=>p.c==tab).map(p=>{const q=cart[p.id]||0;return `<div class="prod">
+  <div class="ic" style="background:${p.b}">${p.e}</div>
+  <div class="info"><h3>${p.n}${p.t?`<span class="pill">${p.t}</span>`:''}</h3><p>${p.d}</p><div class="pr">${eur(p.p)}</div></div>
+  <div class="qty">${q?`<button aria-label="Retirer" onclick="chg(${p.id},-1)">−</button><span>${q}</span>`:''}<button class="add" aria-label="Ajouter" onclick="chg(${p.id},1)">+</button></div></div>`}).join('')}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
+ if(d>0){const p=P.find(x=>x.id==id);toast('✓ '+p.n+' ajouté');if(p.k&&mode!=='date')setMode('date')}
+ renderProds();renderCart()}
+function items(){return Object.entries(cart).map(([id,q])=>({...P.find(p=>p.id==id),q}))}
+function renderCart(){
+ const it=items(),n=it.reduce((a,b)=>a+b.q,0),t=it.reduce((a,b)=>a+b.q*b.p,0);
+ $('lines').innerHTML=it.length?it.map(i=>`<div class="line"><span>${i.q} × ${i.n}</span><b>${eur(i.q*i.p)}</b></div>`).join(''):'<p class="empty">Votre panier est vide — ajoutez une douceur 🍑</p>';
+ $('tot').textContent=eur(t);$('cnt').textContent=n;
+ $('mCnt').textContent=n+' article'+(n>1?'s':'');$('mTot').textContent=eur(t);
+ $('mbar').classList.toggle('show',n>0);
+}
+function setMode(m){mode=m;document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('mJour').hidden=m!=='jour';$('mDate').hidden=m!=='date'}
+function fh(x){return String(Math.floor(x)).padStart(2,'0')+'h'+(x%1?'30':'00')}
+function renderSlots(){
+ const now=new Date(),h=now.getHours()+now.getMinutes()/60,arr=[];
+ for(let x=8;x<=19;x+=.5){if(x>h+.5)arr.push(x)}
+ if(!arr.length){$('slots').innerHTML='<p class="note">Boutique bientôt fermée — choisissez « À une date » pour demain 🙂</p>';return}
+ $('slots').innerHTML=arr.slice(0,10).map(x=>`<button class="${slot==fh(x)?'on':''}" onclick="pick('${fh(x)}')">${fh(x)}</button>`).join('');
+}
+function pick(s){slot=s;renderSlots()}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function initDate(){const t=new Date();t.setDate(t.getDate()+1);$('d').min=iso(t);t.setDate(t.getDate()+1);$('d').value=iso(t)}
+
+function submitOrder(){
+ const it=items(),nm=$('nm').value.trim(),tl=$('tl').value.trim();$('err').textContent='';
+ if(!it.length)return $('err').textContent='Ajoutez au moins un produit à votre panier.';
+ let when;
+ if(mode==='jour'){if(!slot)return $('err').textContent='Choisissez un créneau de retrait.';when='Aujourd’hui à '+slot}
+ else{const d=$('d').value;if(!d)return $('err').textContent='Choisissez une date de retrait.';
+  when=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+$('h').value.replace(':','h')}
+ if(!nm)return $('err').textContent='Indiquez votre prénom.';
+ if(tl.replace(/\D/g,'').length<9)return $('err').textContent='Indiquez un téléphone valide.';
+ const o={id:Date.now(),num:'T'+(Math.floor(Math.random()*900)+100),nm,tl,when,msg:mode==='date'?$('msg').value.trim():'',
+  it:it.map(i=>({n:i.n,q:i.q,p:i.p})),tot:it.reduce((a,b)=>a+b.q*b.p,0),st:'p',at:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ const L=load();L.unshift(o);save(L);lastId=o.id;
+ const txt=`🛍️ Commande ${o.num} — Click & Collect\n👤 ${o.nm} · ${o.tl}\n📅 Retrait : ${o.when}\n\n${o.it.map(i=>`• ${i.q} × ${i.n}`).join('\n')}${o.msg?`\n✍️ Message gâteau : « ${o.msg} »`:''}\n\n💶 Total : ${eur(o.tot)} (paiement sur place)`;
+ $('bub').innerHTML=esc(txt)+`<time>${o.at} ✓✓</time>`;
+ $('waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ const c=$('confBtn');c.classList.remove('done');c.textContent='✅ Confirmer en 1 clic';c.disabled=false;
+ $('mgr').classList.add('show');
+ cart={};slot=null;$('msg').value='';renderProds();renderCart();renderSlots();renderOrders();
+ toast('🎉 Commande '+o.num+' envoyée !');
+ setTimeout(()=>$('mgr').scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+function confirmMgr(){
+ const c=$('confBtn');c.classList.add('done');c.textContent='✔ Confirmée — le client reçoit « C’est noté, à tout à l’heure ! »';c.disabled=true;
+ if(lastId)setSt(lastId,'v');toast('Commande confirmée au client ✔');
+}
+/* Écran boutique (localStorage) */
+const KEY='taozi_orders_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function save(L){try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,30)))}catch(e){}}
+function setSt(id,st){const L=load(),o=L.find(x=>x.id==id);if(o){o.st=st;save(L);renderOrders()}}
+function clearOrders(){if(confirm('Vider l’écran des commandes de démo ?')){save([]);renderOrders()}}
+const LBL={p:'⏳ En attente',v:'👩‍🍳 Validée · en préparation',r:'🎁 Prête',d:'✔ Retirée'};
+function renderOrders(){
+ const L=load();
+ $('sP').textContent=L.filter(o=>o.st==='p'||o.st==='v').length+' en cours';
+ $('sR').textContent=L.filter(o=>o.st==='r').length+' prêtes';
+ $('orders').innerHTML=L.length?L.map(o=>`<div class="ord ${o.st}">
+  <div class="t1"><span>#${esc(o.num)} · ${esc(o.nm)}</span><span class="st">${LBL[o.st]}</span></div>
+  <div class="meta">📅 ${esc(o.when)} · 📞 ${esc(o.tl)} · reçue à ${esc(o.at)}</div>
+  <ul>${o.it.map(i=>`<li>${i.q} × ${esc(i.n)}</li>`).join('')}${o.msg?`<li>✍️ « ${esc(o.msg)} »</li>`:''}</ul>
+  <div class="acts">
+   <button class="b" ${o.st!=='p'?'disabled':''} onclick="setSt(${o.id},'v')">✅ Valider</button>
+   <button class="g" ${o.st==='r'||o.st==='d'?'disabled':''} onclick="setSt(${o.id},'r');toast('Client prévenu : commande prête 🎁')">🎁 Prête</button>
+   <button ${o.st!=='r'?'disabled':''} onclick="setSt(${o.id},'d')">Retirée</button>
+   <b style="margin-left:auto;align-self:center">${eur(o.tot)}</b>
+  </div></div>`).join(''):'<div class="empty">Aucune commande pour l’instant.<br>Passez une commande test ci-dessus : elle apparaît ici en temps réel 👆</div>';
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
+window.addEventListener('storage',e=>{if(e.key===KEY)renderOrders()});
+$('yr').textContent=new Date().getFullYear();
+renderTabs();renderProds();renderCart();renderSlots();initDate();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/taozi-patisserie-b284';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
