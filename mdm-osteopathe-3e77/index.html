@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDM Ostéopathe — Ostéopathe à Nîmes | Prise de RDV en ligne</title>
+<meta name="description" content="MDM Ostéopathe à Nîmes, rue Alphonse Daudet. Prenez rendez-vous en ligne 24h/24.">
+<style>
+:root{--teal:#1f6f6b;--teal2:#2b8a84;--sage:#e8f1ee;--sand:#f7f3ec;--ink:#1d2b2a;--mut:#5f706e;--gold:#c8a46a;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* Bandeau */
+#topbar{background:var(--ink);color:#e9f3f1;font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:var(--gold)}
+#topbar a.go{background:var(--gold);color:var(--ink);text-decoration:none;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:6px;white-space:nowrap;display:inline-block;margin-top:4px}
+#topbar a.rep{color:#bfe0db;margin-left:8px;font-size:12px}
+#topbar button{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+/* Header */
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 #e3ebe8}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:18px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.wa{background:var(--wa)}
+.btn.sm{padding:9px 15px;font-size:14px}
+/* Hero */
+.hero{padding:44px 0 30px;background:linear-gradient(160deg,var(--sage),var(--sand))}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:var(--mut);margin:14px 0 20px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{background:#fff;border:1px solid #d7e6e2;border-radius:999px;padding:6px 12px;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.heroart{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -20px #1f6f6b55}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+/* Sections */
+section{padding:46px 0}
+h2{font-size:clamp(23px,4.5vw,32px);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid3{display:grid;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 2px 10px -4px #0000001a}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:14.5px}
+/* Booking */
+#rdv{background:#fff}
+.booking{display:grid;gap:20px}
+@media(min-width:900px){.booking{grid-template-columns:1.15fr .85fr}}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps span{flex:1;height:5px;border-radius:5px;background:#dfe9e6}
+.steps span.on{background:var(--teal)}
+.panel{background:var(--sand);border-radius:20px;padding:20px}
+.panel h3{font-size:18px;margin-bottom:12px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid transparent;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.svc:hover,.svc.sel{border-color:var(--teal)}
+.svc b{display:block}
+.svc small{color:var(--mut)}
+.svc .pr{font-weight:700;color:var(--teal);white-space:nowrap}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{min-width:62px;text-align:center;background:#fff;border:2px solid transparent;border-radius:12px;padding:8px 4px;cursor:pointer}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{font-size:19px}
+.day.sel{border-color:var(--teal);background:var(--sage)}
+.day.off{opacity:.35;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.slot{background:#fff;border:1.5px solid #d7e6e2;border-radius:10px;padding:9px 0;text-align:center;cursor:pointer;font-weight:600;font-size:14px}
+.slot.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slot.full{text-decoration:line-through;opacity:.4;pointer-events:none}
+form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border:1.5px solid #d7e6e2;border-radius:10px;font:inherit;background:#fff}
+form input:focus,form textarea:focus{outline:2px solid var(--teal2);border-color:transparent}
+.recap{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:6px;border-left:4px solid var(--gold)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.hide{display:none!important}
+.ok{text-align:center;padding:10px}
+.ok .big{font-size:46px}
+/* Gérant */
+.owner{background:linear-gradient(160deg,#0f2f2d,#1f4d4a);color:#e8f4f2;border-radius:20px;padding:20px;position:relative}
+.owner h3{font-size:16px;color:var(--gold);margin-bottom:4px}
+.owner .lead{font-size:13px;color:#b8d6d1;margin-bottom:14px}
+.phone{background:#e5ddd5;border-radius:16px;padding:12px;color:#111}
+.phone .hd{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-12px -12px 10px;padding:10px 12px;border-radius:16px 16px 0 0;font-size:14px}
+.bub{background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;box-shadow:0 1px 1px #0002;max-width:95%}
+.bub.me{background:#dcf8c6;margin-left:auto}
+.bub .t{display:block;text-align:right;font-size:10px;color:#777}
+.owner .placeholder{opacity:.75;font-size:13.5px;text-align:center;padding:24px 10px;border:1.5px dashed #ffffff40;border-radius:14px}
+.confirmed{background:#25d36622;border:1px solid var(--wa);color:#b9f5cf;border-radius:10px;padding:10px;font-size:13.5px;margin-top:10px}
+.pulse{animation:p 1.2s ease 2}
+@keyframes p{50%{transform:scale(1.03);box-shadow:0 0 0 6px #c8a46a55}}
+/* Contact */
+.contact{display:grid;gap:14px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+.map{border-radius:var(--r);overflow:hidden;min-height:240px;background:var(--sage)}
+.map iframe{width:100%;height:100%;min-height:240px;border:0}
+footer{background:var(--ink);color:#bcd;font-size:13px;padding:24px 0 90px;text-align:center}
+/* Widget */
+#botbtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:600;box-shadow:0 8px 24px -6px #0006;cursor:pointer;font-size:14px}
+#bot{position:fixed;right:14px;bottom:70px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -10px #0005;overflow:hidden;display:none}
+#bot.open{display:block}
+#bot .bh{background:var(--teal);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#bot .bb{padding:12px;max-height:340px;overflow-y:auto;font-size:14px}
+#bot .msg{background:var(--sage);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+#bot .msg.u{background:var(--teal);color:#fff;margin-left:30px}
+#bot .qs{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+#bot .qs button{background:#fff;border:1.5px solid #d7e6e2;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;font-size:13.5px}
+#bot .qs button:hover{border-color:var(--teal)}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>MDM Ostéopathe</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <a class="go" href="#rdv">Tester la prise de RDV ↓</a>
+  <a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20site%20MDM%20Ostéopathe">Me répondre →</a>
+  <button aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#1f6f6b"/>
+        <path d="M24 9c-2 4 2 6 0 10s2 6 0 10 2 6 0 10" stroke="#c8a46a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M14 20c3-3 6-3 9 0M34 20c-3-3-6-3-9 0M15 30c3-2 5-2 8 0M33 30c-3-2-5-2-8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span><strong>MDM Ostéopathe</strong><small>Ostéopathie · Nîmes</small></span>
+    </a>
+    <a class="btn sm" href="#rdv">Prendre RDV</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Votre ostéopathe à Nîmes, <em>réservable en 30 secondes</em>.</h1>
+      <p>Douleurs de dos, cervicales, tensions, suivi sportif ou femme enceinte : choisissez votre consultation et votre créneau en ligne, à toute heure — même le soir et le week-end.</p>
+      <div class="chips">
+        <span class="chip">📍 Rue Alphonse Daudet, Nîmes</span>
+        <span class="chip">🕒 RDV en ligne 24h/24</span>
+        <span class="chip">🔔 Rappel automatique la veille</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#rdv">📅 Réserver ma consultation</a>
+        <a class="btn ghost" href="tel:+33635419108">📞 06 35 41 91 08</a>
+      </div>
+    </div>
+    <div class="heroart">
+      <svg viewBox="0 0 400 300" width="100%" role="img" aria-label="Illustration ostéopathie">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f1ee"/><stop offset="1" stop-color="#f7f3ec"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="300" cy="70" r="90" fill="#1f6f6b" opacity=".08"/>
+        <circle cx="80" cy="250" r="70" fill="#c8a46a" opacity=".12"/>
+        <rect x="60" y="190" width="280" height="18" rx="9" fill="#1f6f6b" opacity=".85"/>
+        <rect x="80" y="208" width="10" height="50" fill="#1f6f6b" opacity=".6"/><rect x="310" y="208" width="10" height="50" fill="#1f6f6b" opacity=".6"/>
+        <ellipse cx="120" cy="178" rx="22" ry="14" fill="#c8a46a"/>
+        <path d="M140 180 Q220 160 300 182 L300 190 L140 190Z" fill="#2b8a84"/>
+        <path d="M150 176 Q220 150 295 176" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+        <circle cx="230" cy="92" r="18" fill="#c8a46a"/>
+        <path d="M212 112 Q230 104 248 112 L256 160 L204 160Z" fill="#1f6f6b"/>
+        <path d="M206 130 Q190 150 200 168M254 130 Q262 150 248 168" stroke="#1f6f6b" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <text x="200" y="285" text-anchor="middle" font-size="13" fill="#5f706e" font-family="system-ui">Écoute · Mobilité · Équilibre</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Pour qui consulter ?</h2>
+    <p class="sub">Une approche manuelle douce et globale, adaptée à chaque âge.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">🧍</div><h3>Adultes</h3><p>Lombalgies, sciatiques, cervicalgies, maux de tête de tension, stress et troubles du sommeil.</p></div>
+      <div class="card"><div class="ic">🤰</div><h3>Femmes enceintes & bébés</h3><p>Accompagnement pendant la grossesse, après l’accouchement, et suivi du nourrisson.</p></div>
+      <div class="card"><div class="ic">🏃</div><h3>Sportifs</h3><p>Prévention, récupération et retour à l’activité après une blessure ou un effort intense.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rdv">
+  <div class="wrap">
+    <h2>Prendre rendez-vous en ligne</h2>
+    <p class="sub">4 étapes, moins d’une minute. Testez-le comme un vrai patient 👇</p>
+    <div class="booking">
+      <div class="panel">
+        <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+
+        <div id="s1">
+          <h3>1. Choisissez votre consultation</h3>
+          <div id="svcs"></div>
+          <p class="note">Tarifs et durées indicatifs pour la démo — ajustés à vos vrais tarifs à la mise en ligne.</p>
+        </div>
+
+        <div id="s2" class="hide">
+          <h3>2. Choisissez une date</h3>
+          <div class="days" id="days"></div>
+          <h3 style="margin-top:16px">3. Choisissez un créneau</h3>
+          <div class="slots" id="slots"><p class="note">Sélectionnez d’abord un jour.</p></div>
+        </div>
+
+        <div id="s3" class="hide">
+          <h3>4. Vos coordonnées</h3>
+          <div class="recap" id="recap"></div>
+          <form id="f" onsubmit="return submitRdv(event)">
+            <label for="nm">Nom et prénom *</label><input id="nm" required placeholder="Ex : Julie Martin">
+            <label for="tl">Téléphone mobile *</label><input id="tl" required type="tel" placeholder="06 12 34 56 78">
+            <label for="mf">Motif (facultatif)</label><input id="mf" placeholder="Ex : douleur bas du dos depuis 1 semaine">
+            <label for="fi">Première consultation ?</label>
+            <select id="fi"><option>Oui, première visite</option><option>Non, déjà patient(e)</option></select>
+            <button class="btn" style="width:100%;margin-top:16px;justify-content:center">✅ Confirmer mon rendez-vous</button>
+          </form>
+        </div>
+
+        <div id="s4" class="hide ok">
+          <div class="big">🎉</div>
+          <h3>Rendez-vous enregistré !</h3>
+          <p id="okTxt" class="sub" style="margin:8px 0 14px"></p>
+          <p class="note">Le patient reçoit une confirmation + un rappel automatique la veille.</p>
+          <button class="btn ghost sm" style="margin-top:14px" onclick="resetRdv()">Faire un autre test</button>
+        </div>
+
+        <div class="nav">
+          <button class="btn ghost sm hide" id="back" onclick="go(step-1)">← Retour</button>
+          <span></span>
+          <button class="btn sm hide" id="next" onclick="go(step+1)">Continuer →</button>
+        </div>
+      </div>
+
+      <aside class="owner" id="owner">
+        <h3>📲 Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+        <p class="lead">Dès qu’un patient réserve, la fiche complète arrive sur votre WhatsApp — sans décrocher pendant une séance.</p>
+        <div id="ownerBox"><div class="placeholder">Testez le module à gauche :<br>la notification apparaîtra ici en direct ⚡</div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour MDM Ostéopathe</h2>
+    <p class="sub">Un site qui travaille pendant que vous soignez.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">⏱️</div><h3>Moins d’appels en pleine séance</h3><p>Les patients réservent seuls. Plus besoin de décrocher entre deux manipulations ni de rappeler les messages vocaux le soir.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Patients captés le soir & le week-end</h3><p>Ceux qui cherchent « ostéopathe Nîmes » sur Google à 22h trouvent votre site et réservent directement, au lieu d’aller chez un confrère.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Zéro abonnement, zéro commission</h3><p>Un site à vous, sans plateforme qui prélève chaque mois. Rappel J-1 automatique pour réduire les rendez-vous non honorés.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff" id="contact">
+  <div class="wrap">
+    <h2>Contact & accès</h2>
+    <p class="sub">MDM Ostéopathe — Nîmes</p>
+    <div class="contact">
+      <div class="card">
+        <p style="margin-bottom:10px">📍 <b>Rue Alphonse Daudet, 30131 Nîmes</b></p>
+        <p style="margin-bottom:16px">📞 <a href="tel:+33635419108"><b>06 35 41 91 08</b></a></p>
+        <div class="cta">
+          <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/33635419108?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20chez%20MDM%20Ost%C3%A9opathe.">💬 WhatsApp</a>
+          <a class="btn ghost" href="tel:+33635419108">📞 Appeler</a>
+          <a class="btn" href="#rdv">📅 RDV en ligne</a>
+        </div>
+        <p class="note" style="margin-top:14px">Horaires communiqués lors de la prise de rendez-vous — la réservation en ligne reste ouverte 24h/24.</p>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=4.33%2C43.82%2C4.38%2C43.85&amp;layer=mapnik"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 MDM Ostéopathe · Rue Alphonse Daudet, 30131 Nîmes · <a href="tel:+33635419108">06 35 41 91 08</a><br><span style="opacity:.6">Démo personnalisée — non encore en ligne</span></div>
+</footer>
+
+<button id="botbtn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+  <div class="bh"><b>Assistant MDM Ostéopathe</b><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions à toute heure. Que souhaitez-vous savoir ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">💶 Tarifs et durée des séances ?</button>
+    <button onclick="ask(1)">📍 Adresse et horaires ?</button>
+    <button onclick="ask(2)">📅 Prendre rendez-vous</button>
+    <button onclick="ask(3)">📞 Contacter l’ostéopathe</button>
+  </div>
+</div>
+
+<script>
+const SVCS=[
+  {n:"Consultation adulte",d:"Bilan + traitement ostéopathique",t:45,p:60},
+  {n:"Femme enceinte / post-partum",d:"Séance douce adaptée",t:45,p:60},
+  {n:"Nourrisson & enfant",d:"Suivi du bébé et de l’enfant",t:30,p:50},
+  {n:"Sportif",d:"Prévention, récupération, blessure",t:45,p:60}
+];
+let step=1,sel={svc:null,day:null,slot:null};
+const $=id=>document.getElementById(id);
+const JOURS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+
+$("svcs").innerHTML=SVCS.map((s,i)=>`<div class="svc" onclick="pickSvc(${i},this)"><div><b>${s.n}</b><small>${s.d} · ${s.t} min</small></div><span class="pr">${s.p} €</span></div>`).join("");
+
+function pickSvc(i,el){document.querySelectorAll(".svc").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");sel.svc=SVCS[i];setTimeout(()=>go(2),220)}
+
+function buildDays(){
+  const box=$("days");box.innerHTML="";const now=new Date();
+  for(let i=0;i<14;i++){
+    const d=new Date(now);d.setDate(now.getDate()+i);
+    const off=d.getDay()===0;
+    const el=document.createElement("div");
+    el.className="day"+(off?" off":"");
+    el.innerHTML=`<small>${i===0?"Auj.":JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MOIS[d.getMonth()]}</small>`;
+    el.onclick=()=>{document.querySelectorAll(".day").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");sel.day=d;sel.slot=null;buildSlots(d,i===0);upd()};
+    box.appendChild(el);
+  }
+}
+function buildSlots(d,today){
+  const sat=d.getDay()===6;
+  const base=sat?["09:00","09:45","10:30","11:15","12:00"]:["09:00","09:45","10:30","11:15","14:00","14:45","15:30","16:15","17:00","17:45","18:30"];
+  const seed=d.getDate();const h=new Date().getHours();
+  $("slots").innerHTML=base.map((s,i)=>{
+    const full=((i*7+seed)%4===0)||(today&&parseInt(s)<=h);
+    return `<div class="slot${full?" full":""}" onclick="pickSlot(this,'${s}')">${s}</div>`}).join("");
+}
+function pickSlot(el,s){document.querySelectorAll(".slot").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");sel.slot=s;upd();setTimeout(()=>go(3),250)}
+
+function fmtDate(d){return `${["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`}
+
+function go(n){
+  if(n<1)n=1;
+  if(n===2&&!sel.svc)return;
+  if(n===3&&!(sel.day&&sel.slot))return;
+  step=n;
+  for(let i=1;i<=4;i++)$("s"+i).classList.toggle("hide",i!==n);
+  document.querySelectorAll(".steps span").forEach((e,i)=>e.classList.toggle("on",i<n));
+  if(n===2&&!$("days").children.length)buildDays();
+  if(n===3)$("recap").innerHTML=`<b>${sel.svc.n}</b> · ${sel.svc.t} min · ${sel.svc.p} €<br>📅 ${fmtDate(sel.day)} à <b>${sel.slot}</b><br>📍 Rue Alphonse Daudet, Nîmes`;
+  upd();
+}
+function upd(){
+  $("back").classList.toggle("hide",step===1||step===4);
+  $("next").classList.toggle("hide",!(step===2&&sel.day&&sel.slot));
+}
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function submitRdv(e){
+  e.preventDefault();
+  const nm=esc($("nm").value.trim()),tl=esc($("tl").value.trim()),mf=esc($("mf").value.trim()||"Non précisé"),fi=$("fi").value;
+  const now=new Date(),hh=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const veille=new Date(sel.day);veille.setDate(veille.getDate()-1);
+  const first=nm.split(" ")[0];
+  $("okTxt").innerHTML=`Merci ${first} ! Votre <b>${sel.svc.n.toLowerCase()}</b> est prévue le <b>${fmtDate(sel.day)} à ${sel.slot}</b>.`;
+  go(4);
+  $("ownerBox").innerHTML=`
+  <div class="phone pulse">
+    <div class="hd">🟢 <b>Nouveau RDV — Site MDM</b></div>
+    <div class="bub">🆕 <b>Nouvelle réservation en ligne</b><br>
+      👤 ${nm}<br>📞 ${tl}<br>🩺 ${sel.svc.n} (${sel.svc.t} min · ${sel.svc.p} €)<br>
+      📅 <b>${fmtDate(sel.day)} à ${sel.slot}</b><br>📝 Motif : ${mf}<br>⭐ ${fi}
+      <span class="t">${hh} ✓✓</span></div>
+    <div class="bub">⏰ <b>Rappel auto J-1 programmé</b><br>Envoi au patient le ${fmtDate(veille)} à 18:00 :<br><i>« Bonjour ${first}, petit rappel de votre RDV demain à ${sel.slot} chez MDM Ostéopathe, rue Alphonse Daudet. Répondez 1 pour confirmer, 2 pour décaler. »</i>
+      <span class="t">programmé</span></div>
+    <div id="cfArea"><button class="btn wa" style="width:100%;justify-content:center" onclick="confirmOwner('${first}')">✅ Confirmer en 1 clic</button></div>
+  </div>
+  <p class="note" style="color:#b8d6d1;margin-top:10px">Version réelle : reçu sur votre WhatsApp (06 35 41 91 08) + ajouté à votre agenda.</p>`;
+  if(window.innerWidth<900)setTimeout(()=>$("owner").scrollIntoView({behavior:"smooth",block:"start"}),600);
+  return false;
+}
+function confirmOwner(first){
+  $("cfArea").innerHTML=`<div class="bub me">✅ RDV confirmé ! SMS de confirmation envoyé à ${first}.<span class="t">à l’instant ✓✓</span></div>`;
+  const c=document.createElement("div");c.className="confirmed";
+  c.innerHTML="🟢 <b>Statut : confirmé</b> · Agenda mis à jour · Rappel J-1 actif · Demande d’avis Google envoyée automatiquement après la séance.";
+  $("ownerBox").appendChild(c);
+}
+function resetRdv(){
+  sel={svc:null,day:null,slot:null};$("f").reset();
+  document.querySelectorAll(".svc").forEach(e=>e.classList.remove("sel"));
+  $("days").innerHTML="";$("slots").innerHTML='<p class="note">Sélectionnez d’abord un jour.</p>';
+  go(1);
+}
+
+/* Assistant */
+function toggleBot(){$("bot").classList.toggle("open")}
+const QA=[
+  ["Tarifs et durée des séances ?",()=>"Consultation adulte, femme enceinte ou sportif : <b>45 min · 60 €</b>. Nourrisson & enfant : <b>30 min · 50 €</b>. <i>(Tarifs indicatifs de démo.)</i> Pensez à votre mutuelle : beaucoup remboursent l’ostéopathie."],
+  ["Adresse et horaires ?",()=>"📍 <b>Rue Alphonse Daudet, 30131 Nîmes</b>.<br>Les créneaux disponibles s’affichent en direct dans le module de réservation, et vous pouvez réserver 24h/24."],
+  ["Prendre rendez-vous",()=>{setTimeout(()=>{toggleBot();location.hash="";$("rdv").scrollIntoView({behavior:"smooth"})},900);return "Je vous emmène au module de réservation 📅 — choisissez votre consultation puis votre créneau."}],
+  ["Contacter l’ostéopathe",()=>"📞 <a href='tel:+33635419108'><b>06 35 41 91 08</b></a><br>💬 <a target='_blank' rel='noopener' href='https://wa.me/33635419108?text=Bonjour%2C%20j%27ai%20une%20question%20pour%20MDM%20Ost%C3%A9opathe.'><b>Écrire sur WhatsApp</b></a>"]
+];
+function ask(i){
+  const bb=$("bb");
+  bb.insertAdjacentHTML("beforeend",`<div class="msg u">${QA[i][0]}</div>`);
+  setTimeout(()=>{bb.insertAdjacentHTML("beforeend",`<div class="msg">${QA[i][1]()}</div>`);bb.scrollTop=bb.scrollHeight},350);
+  bb.scrollTop=bb.scrollHeight;
+}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/mdm-osteopathe-3e77';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
