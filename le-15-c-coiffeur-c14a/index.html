@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le 15 C Coiffeur — Salon de coiffure à Rennes · Prise de RDV en ligne 24h/24</title>
+<meta name="description" content="Le 15 C Coiffeur, 15 Rue de Vern à Rennes. Réservez votre coupe en ligne 24h/24.">
+<style>
+:root{--ink:#16130f;--ink2:#2a241d;--gold:#c9a46a;--gold2:#e7cf9f;--cream:#f8f4ed;--muted:#7b7166;--ok:#1f9d55;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#topbar{background:var(--ink);color:var(--gold2);font-size:13px;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#topbar b{color:#fff}
+#topbar .acts{margin-top:5px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#topbar .go{background:var(--gold);color:var(--ink);padding:4px 12px;border-radius:99px;font-weight:700;font-size:12px;text-decoration:none}
+#topbar .rep{color:#bbb;font-size:12px;align-self:center}
+#topbar .x{position:absolute;right:8px;top:8px;background:none;color:#aaa;font-size:20px;line-height:1;padding:4px 8px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(248,244,237,.93);backdrop-filter:blur(8px);border-bottom:1px solid #e8dfd0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .nm{font-family:Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.3px}
+.brand .nm small{display:block;font-family:system-ui;font-size:10px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;text-decoration:none;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-1px);background:var(--ink2)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.sm{padding:9px 15px;font-size:14px}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1d1813,#3a2e22)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding:70px 18px 60px}
+.hero .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.08;margin:16px 0 12px;max-width:640px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{max-width:520px;color:#e9e2d6;font-size:17px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:99px;font-size:13px}
+section{padding:56px 0}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:clamp(26px,5vw,36px);margin:6px 0 10px;line-height:1.15}
+.lead{color:var(--muted);max-width:620px}
+/* booking */
+#rdv{background:#fff}
+.bk-grid{display:grid;gap:22px;margin-top:26px}
+@media(min-width:900px){.bk-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:#fff;border:1px solid #ece3d4;border-radius:var(--r);box-shadow:0 10px 30px -18px rgba(40,30,15,.35)}
+.bk{padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:5px;border-radius:9px;background:#eee4d4;transition:.3s}
+.steps div.on{background:var(--gold)}
+.stp-t{font-size:13px;color:var(--muted);margin-bottom:4px}
+.bk h3{font-size:21px;margin-bottom:14px}
+.svc{display:grid;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--cream);border:1.5px solid transparent;border-radius:12px;padding:13px 14px;transition:.15s}
+.svc button:hover{border-color:var(--gold2)}
+.svc button.sel{border-color:var(--gold);background:#fbf3e4}
+.svc b{display:block;font-size:15px}
+.svc small{color:var(--muted)}
+.svc .pr{font-weight:800;font-size:16px;white-space:nowrap}
+.note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:0 0 62px;scroll-snap-align:start;background:var(--cream);border:1.5px solid transparent;border-radius:12px;padding:9px 4px;text-align:center}
+.days button span{display:block;font-size:11px;text-transform:uppercase;color:var(--muted)}
+.days button b{font-size:20px}
+.days button.sel{background:var(--ink);color:#fff}.days button.sel span{color:var(--gold2)}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.slots button{background:var(--cream);border:1.5px solid transparent;border-radius:10px;padding:10px 0;font-weight:700}
+.slots button.sel{background:var(--gold);color:var(--ink)}
+.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.fld{display:grid;gap:10px}
+.fld input,.fld textarea{width:100%;padding:13px;border:1.5px solid #e3d8c6;border-radius:11px;font:inherit;background:#fffdf9}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--gold)}
+.recap{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:6px}
+.done{text-align:center;padding:10px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e6f6ec;color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+/* gérant */
+.gr{padding:18px;background:linear-gradient(180deg,#1b1712,#2a231b);color:#eee;border:0}
+.gr h3{color:var(--gold2);font-size:18px}
+.gr .sub{font-size:12px;color:#b9ae9d;margin:2px 0 14px}
+.phone{background:#0b141a;border-radius:18px;padding:12px;border:6px solid #000}
+.wah{display:flex;align-items:center;gap:8px;font-size:13px;color:#d1d7db;border-bottom:1px solid #1f2c33;padding-bottom:8px;margin-bottom:10px}
+.wah i{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;color:#111;font-weight:800;font-size:12px}
+.bub{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;white-space:pre-line;animation:pop .35s ease}
+.bub.r{background:#202c33}
+.bub .t{display:block;text-align:right;font-size:10px;color:#9fb3ad;margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{color:#8a9aa2;font-size:13px;text-align:center;padding:26px 8px}
+.cf{width:100%;margin-top:6px;background:var(--wa);color:#fff;border-radius:10px;padding:12px;font-weight:800}
+.cf.okd{background:#2b3a33;color:#7ee2a8}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.mini span{background:rgba(255,255,255,.07);padding:5px 9px;border-radius:8px;color:#d8cfbf}
+/* roi */
+.roi{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.roi{grid-template-columns:repeat(3,1fr)}}
+.roi .card{padding:20px}
+.roi .n{font-size:30px;font-family:Georgia,serif;color:var(--gold);font-weight:700}
+.roi h3{font-size:18px;margin:4px 0 6px}
+.roi p{font-size:14px;color:var(--muted)}
+/* contact */
+.contact{background:var(--ink);color:#eee}
+.contact .grid{display:grid;gap:18px;margin-top:20px}
+@media(min-width:760px){.contact .grid{grid-template-columns:1fr 1fr}}
+.contact .box{background:#221d17;border-radius:var(--r);padding:20px}
+.contact .box p{margin:6px 0;color:#d6cdbf}
+.contact .box a{color:var(--gold2)}
+.contact iframe{width:100%;height:240px;border:0;border-radius:var(--r);filter:grayscale(.5)}
+footer{background:#0f0d0a;color:#8d8475;font-size:12px;text-align:center;padding:20px 14px 90px}
+/* widget */
+#bot-btn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;border-radius:99px;padding:13px 18px;font-weight:700;box-shadow:0 10px 25px -8px rgba(0,0,0,.5);border:2px solid var(--gold)}
+#bot{position:fixed;right:14px;bottom:76px;z-index:50;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);overflow:hidden;display:none}
+#bot.open{display:block;animation:pop .25s}
+#bot .hd{background:var(--ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+#bot .hd small{display:block;color:var(--gold2);font-size:11px}
+#bot .hd button{background:none;color:#fff;font-size:20px}
+#bot .bd{padding:12px;max-height:300px;overflow-y:auto;background:var(--cream)}
+#bot .m{background:#fff;border-radius:12px;padding:9px 11px;font-size:13.5px;margin-bottom:8px}
+#bot .m.u{background:var(--gold2);margin-left:30px}
+#bot .qs{display:grid;gap:6px;padding:10px 12px;border-top:1px solid #eee}
+#bot .qs button{background:var(--cream);border-radius:10px;padding:9px;text-align:left;font-size:13px}
+#bot .qs button:hover{background:#f1e6d2}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  Aperçu personnalisé conçu pour <b>Le 15 C Coiffeur</b> — Prise de RDV 24h/24 même hors ouverture • Moins d’appels manqués et de lapins • Fiche complète reçue en 1 clic côté gérant
+  <div class="acts"><a class="go" href="#rdv">Tester la prise de RDV ↓</a><a class="rep" href="mailto:yliesmess@gmail.com?subject=Démo%20Le%2015%20C%20Coiffeur">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-label="Logo Le 15 C Coiffeur">
+      <circle cx="32" cy="32" r="30" fill="#16130f"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c9a46a" stroke-width="1.5"/>
+      <text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#e7cf9f">15C</text>
+      <g stroke="#c9a46a" stroke-width="1.6" fill="none"><circle cx="25" cy="49" r="3"/><circle cx="39" cy="49" r="3"/><path d="M27 47l10-8M37 47l-10-8"/></g>
+    </svg>
+    <span class="nm">Le 15 C<small>Coiffeur · Rennes</small></span>
+  </a>
+  <a class="btn sm gold" href="#rdv">Réserver</a>
+</div></header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70" alt="Salon de coiffure" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Salon de coiffure · Rennes</span>
+    <h1>Votre coupe au <em>15 Rue de Vern</em>, réservée en 30 secondes.</h1>
+    <p>Choisissez votre prestation, votre jour et votre créneau — même à 23h ou le dimanche. Confirmation immédiate et rappel la veille.</p>
+    <div class="cta"><a class="btn gold" href="#rdv">📅 Prendre rendez-vous</a><a class="btn wa" href="https://wa.me/33781113770?text=Bonjour%20Le%2015%20C%20Coiffeur%2C%20je%20souhaite%20un%20rendez-vous." target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="chips"><span>🕐 RDV 24h/24</span><span>🔔 Rappel J-1 anti-oubli</span><span>📍 15 Rue de Vern, 35000 Rennes</span></div>
+  </div>
+</div>
+
+<section id="rdv"><div class="wrap">
+  <span class="kicker">Réservation en ligne</span>
+  <h2>Réservez votre rendez-vous</h2>
+  <p class="lead">Testez-le comme un client : à droite, vous voyez en direct ce que le salon reçoit sur son téléphone.</p>
+
+  <div class="bk-grid">
+    <div class="card bk">
+      <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+      <div id="stepBox"></div>
+      <div class="err" id="err"></div>
+      <div class="nav" id="nav">
+        <button class="btn ghost sm" id="prev" onclick="go(-1)" style="visibility:hidden">← Retour</button>
+        <button class="btn sm" id="next" onclick="go(1)">Continuer →</button>
+      </div>
+    </div>
+
+    <div class="card gr" id="gerant">
+      <h3>Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+      <p class="sub">Notification WhatsApp sur le téléphone du salon (+33 7 81 11 37 70) — aucun appel à décrocher.</p>
+      <div class="phone">
+        <div class="wah"><i>15C</i><div><b style="color:#fff">Réservations Le 15 C</b><br><small>en ligne · automatique</small></div></div>
+        <div id="feed"><div class="empty">📲 Faites une réservation de test à gauche :<br>la fiche RDV complète apparaîtra ici instantanément.</div></div>
+      </div>
+      <div class="mini"><span>✅ Fiche client complète</span><span>🔔 Rappel auto J-1</span><span>⭐ Relance avis Google après séance</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">Pour le salon</span>
+  <h2>Ce que ça change concrètement pour Le 15 C Coiffeur</h2>
+  <div class="roi">
+    <div class="card"><div class="n">−1 h/jour</div><h3>Moins de téléphone pendant les coupes</h3><p>Plus besoin de lâcher les ciseaux pour noter un RDV : le client réserve seul, la fiche arrive prête sur WhatsApp.</p></div>
+    <div class="card"><div class="n">24h/24</div><h3>Clients captés le soir & week-end</h3><p>Ceux qui pensent à leur coupe à 22h ou le dimanche réservent tout de suite au lieu d’aller ailleurs. Le rappel J-1 limite les lapins.</p></div>
+    <div class="card"><div class="n">0 %</div><h3>Zéro abonnement, zéro commission</h3><p>Pas de plateforme qui prélève sur chaque RDV : un site moderne à vous, mobile-first, avec la réservation intégrée.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="kicker">Nous trouver</span>
+  <h2>Le 15 C Coiffeur</h2>
+  <div class="grid">
+    <div class="box">
+      <p>📍 <b>15 Rue de Vern, 35000 Rennes</b></p>
+      <p>📞 <a href="tel:+33781113770">+33 7 81 11 37 70</a></p>
+      <p>💬 <a href="https://wa.me/33781113770" target="_blank" rel="noopener">Écrire sur WhatsApp</a></p>
+      <p style="font-size:13px;color:#9d9485">Horaires : à confirmer avec le salon (affichés ici une fois renseignés).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn gold sm" href="#rdv">📅 Réserver en ligne</a>
+        <a class="btn wa sm" href="https://wa.me/33781113770?text=Bonjour%2C%20je%20souhaite%20un%20rendez-vous." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn sm" style="background:#3a3127" href="tel:+33781113770">Appeler</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Plan" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.6855%2C48.0905%2C-1.6705%2C48.0985&layer=mapnik"></iframe>
+  </div>
+</div></section>
+
+<footer>© Le 15 C Coiffeur · 15 Rue de Vern, 35000 Rennes · Maquette de démonstration — prestations & tarifs indicatifs à remplacer par ceux du salon.</footer>
+
+<button id="bot-btn" onclick="toggleBot()">💬 Assistant 24/7</button>
+<div id="bot">
+  <div class="hd"><div><b>Assistant Le 15 C</b><small>Répond 24h/24</small></div><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+  <div class="bd" id="botBody"><div class="m">Bonjour 👋 Je suis l’assistant du salon Le 15 C Coiffeur. Que puis-je faire pour vous ?</div></div>
+  <div class="qs">
+    <button onclick="ask(0)">✂️ Tarifs et durées des prestations</button>
+    <button onclick="ask(1)">📍 Horaires et adresse</button>
+    <button onclick="ask(2)">📅 Prendre rendez-vous</button>
+    <button onclick="ask(3)">📞 Contacter le salon</button>
+  </div>
+</div>
+
+<script>
+const SVC=[
+ {n:"Coupe homme",d:30,p:22,i:"✂️"},
+ {n:"Coupe + barbe",d:45,p:32,i:"🧔"},
+ {n:"Coupe femme + brushing",d:60,p:42,i:"💇‍♀️"},
+ {n:"Couleur + brushing",d:90,p:65,i:"🎨"},
+ {n:"Coupe enfant (-12 ans)",d:20,p:15,i:"🧒"}
+];
+const S={step:0,svc:null,day:null,slot:null,name:"",tel:"",msg:""};
+const J=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const days=[];{const t=new Date();for(let i=0;i<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}}
+const fmt=d=>J[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()];
+function slotsFor(d){const out=[];const seed=d.getDate()*7+d.getMonth();
+ for(let h=9;h<19;h++)for(const m of[0,30]){if(h===12&&m===30||h===13&&m===0)continue;
+  const s=String(h).padStart(2,"0")+":"+(m?"30":"00");let taken=((h*3+m+seed)%5===0);
+  if(d.toDateString()===new Date().toDateString()&&h<=new Date().getHours())taken=true;out.push({s,taken})}
+ return out}
+const box=document.getElementById("stepBox"),err=document.getElementById("err");
+function render(){
+ document.querySelectorAll(".steps div").forEach((e,i)=>e.classList.toggle("on",i<=S.step));
+ document.getElementById("prev").style.visibility=S.step>0&&S.step<4?"visible":"hidden";
+ const nx=document.getElementById("next");nx.style.display=S.step<4?"":"none";
+ nx.textContent=S.step===3?"✅ Confirmer le rendez-vous":"Continuer →";err.textContent="";
+ if(S.step===0){box.innerHTML='<div class="stp-t">Étape 1/4</div><h3>Choisissez votre prestation</h3><div class="svc">'+
+  SVC.map((s,i)=>`<button class="${S.svc===i?'sel':''}" onclick="S.svc=${i};render()"><span>${s.i} <b style="display:inline">${s.n}</b><br><small>⏱ ${s.d} min</small></span><span class="pr">${s.p} €</span></button>`).join("")+
+  '</div><p class="note">Prestations & tarifs indicatifs pour la démo — remplacés par la vraie grille du salon.</p>'}
+ if(S.step===1){box.innerHTML='<div class="stp-t">Étape 2/4</div><h3>Choisissez votre jour</h3><div class="days">'+
+  days.map((d,i)=>`<button ${d.getDay()===0?'disabled':''} class="${S.day===i?'sel':''}" onclick="S.day=${i};S.slot=null;render()"><span>${J[d.getDay()]}</span><b>${d.getDate()}</b><span>${M[d.getMonth()]}</span></button>`).join("")+
+  '</div><p class="note">Glissez pour voir les 2 prochaines semaines. Jours fermés grisés (configurables).</p>'}
+ if(S.step===2){const d=days[S.day],sl=slotsFor(d);box.innerHTML=`<div class="stp-t">Étape 3/4</div><h3>Créneaux libres — ${fmt(d)}</h3><div class="slots">`+
+  sl.map(x=>`<button ${x.taken?'disabled':''} class="${S.slot===x.s?'sel':''}" onclick="S.slot='${x.s}';render()">${x.s}</button>`).join("")+
+  '</div><p class="note">Les créneaux barrés sont déjà réservés — l’agenda se met à jour en temps réel.</p>'}
+ if(S.step===3){const s=SVC[S.svc];box.innerHTML=`<div class="stp-t">Étape 4/4</div><h3>Vos coordonnées</h3>
+  <div class="recap">${s.i} <b>${s.n}</b> · ${s.d} min · ${s.p} €<br>📅 ${fmt(days[S.day])} à <b>${S.slot}</b> · 📍 15 Rue de Vern</div>
+  <div class="fld"><input id="fn" placeholder="Prénom et nom" value="${esc(S.name)}" autocomplete="name"><input id="ft" type="tel" placeholder="Téléphone mobile (pour le rappel)" value="${esc(S.tel)}" autocomplete="tel"><textarea id="fm" rows="2" placeholder="Précision (facultatif) : longueur, envie particulière…">${esc(S.msg)}</textarea></div>`}
+ if(S.step===4){const s=SVC[S.svc];box.innerHTML=`<div class="done"><div class="ic">✓</div><h3>Rendez-vous demandé, ${esc(S.name.split(" ")[0])} !</h3>
+  <p style="color:var(--muted);font-size:14px">${s.n} · ${fmt(days[S.day])} à ${S.slot}<br>Vous recevrez la confirmation par SMS/WhatsApp et un rappel la veille.</p>
+  <button class="btn ghost sm" style="margin-top:14px" onclick="reset()">↺ Refaire un test</button></div>`;
+  if(innerWidth<900)document.getElementById("gerant").scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function go(dir){
+ if(dir<0){S.step--;render();return}
+ if(S.step===0&&S.svc===null)return err.textContent="Choisissez une prestation.";
+ if(S.step===1&&S.day===null)return err.textContent="Choisissez un jour.";
+ if(S.step===2&&!S.slot)return err.textContent="Choisissez un créneau.";
+ if(S.step===3){S.name=document.getElementById("fn").value.trim();S.tel=document.getElementById("ft").value.trim();S.msg=document.getElementById("fm").value.trim();
+  if(S.name.length<2)return err.textContent="Indiquez votre nom.";
+  if(S.tel.replace(/\D/g,"").length<9)return err.textContent="Indiquez un numéro de téléphone valide.";
+  S.step=4;render();notify();return}
+ S.step++;render()}
+function now(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function notify(){const s=SVC[S.svc],d=days[S.day],f=document.getElementById("feed");
+ const veille=new Date(d);veille.setDate(d.getDate()-1);
+ f.innerHTML=`<div class="bub">🔔 <b>NOUVEAU RDV en ligne</b>
+👤 ${esc(S.name)}
+📞 ${esc(S.tel)}
+✂️ ${s.n} (${s.d} min · ${s.p} €)
+📅 ${fmt(d)} à ${S.slot}${S.msg?"\n📝 "+esc(S.msg):""}
+<span class="t">${now()} ✓✓</span></div>
+<button class="cf" id="cfb" onclick="confirmRdv()">✅ Confirmer en 1 clic</button>`;}
+function confirmRdv(){const b=document.getElementById("cfb");if(!b||b.disabled)return;
+ const s=SVC[S.svc],d=days[S.day],v=new Date(d);v.setDate(d.getDate()-1);
+ b.textContent="✔ RDV confirmé — client prévenu automatiquement";b.classList.add("okd");b.disabled=true;
+ const f=document.getElementById("feed");
+ setTimeout(()=>f.insertAdjacentHTML("beforeend",`<div class="bub r">📤 <b>Envoyé au client :</b>
+« Bonjour ${esc(S.name.split(" ")[0])}, votre RDV ${s.n} au 15 C Coiffeur est confirmé le ${fmt(d)} à ${S.slot}. 15 Rue de Vern, Rennes. À bientôt ! »<span class="t">${now()}</span></div>`),400);
+ setTimeout(()=>f.insertAdjacentHTML("beforeend",`<div class="bub r">⏰ <b>Rappel anti-lapin programmé</b> — ${fmt(v)} à 18:00
+« Petit rappel : RDV demain à ${S.slot} au 15 C. Un empêchement ? Répondez ANNULER pour libérer le créneau. »<span class="t">auto J-1</span></div>`),1100);
+ setTimeout(()=>f.insertAdjacentHTML("beforeend",`<div class="bub r">⭐ <b>Après la séance</b> : demande d’avis Google envoyée automatiquement.<span class="t">auto J+0</span></div>`),1800);}
+function reset(){Object.assign(S,{step:0,svc:null,day:null,slot:null,name:"",tel:"",msg:""});render();
+ document.getElementById("feed").innerHTML='<div class="empty">📲 Faites une réservation de test à gauche :<br>la fiche RDV complète apparaîtra ici instantanément.</div>';
+ document.getElementById("rdv").scrollIntoView({behavior:"smooth"})}
+render();
+/* assistant */
+function toggleBot(){document.getElementById("bot").classList.toggle("open")}
+const QA=[
+ ["Tarifs et durées ?",SVC.map(s=>`${s.i} ${s.n} — ${s.d} min — ${s.p} €`).join("<br>")+"<br><small><i>Tarifs indicatifs (démo).</i></small>"],
+ ["Horaires et adresse ?","📍 15 Rue de Vern, 35000 Rennes.<br>🕐 Horaires à confirmer avec le salon — mais la réservation en ligne, elle, est ouverte 24h/24 !"],
+ ["Prendre rendez-vous","Parfait ! Je vous emmène au module de réservation : 4 étapes, 30 secondes. 👇"],
+ ["Contacter le salon",'📞 <a href="tel:+33781113770">+33 7 81 11 37 70</a><br>💬 <a href="https://wa.me/33781113770" target="_blank" rel="noopener">Écrire sur WhatsApp</a>']
+];
+function ask(i){const b=document.getElementById("botBody");
+ b.insertAdjacentHTML("beforeend",`<div class="m u">${QA[i][0]}</div>`);
+ setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="m">${QA[i][1]}</div>`);b.scrollTop=b.scrollHeight;
+  if(i===2)setTimeout(()=>{toggleBot();document.getElementById("rdv").scrollIntoView({behavior:"smooth"})},900)},350);
+ b.scrollTop=b.scrollHeight}
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/le-15-c-coiffeur-c14a';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
