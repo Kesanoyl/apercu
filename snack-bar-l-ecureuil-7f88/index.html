@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack Bar L'Ecureuil — Click & Collect Grenoble</title>
+<meta name="description" content="Snack Bar L'Ecureuil, Place Clémentine Ginet à Grenoble : commandez en ligne et retirez au comptoir. Click & Collect direct, sans commission.">
+<meta name="theme-color" content="#1c1410">
+<style>
+:root{--bg:#1c1410;--bg2:#271c16;--card:#2f231c;--line:#43332a;--txt:#f7efe6;--mut:#c4b2a2;--or:#f28c28;--or2:#ffb347;--red:#e2502f;--ok:#3ccf7a;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:linear-gradient(90deg,#3a2414,#4a2a12);border-bottom:1px solid #6b3d18;font-size:13px;position:relative}
+#promo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 44px 10px 18px}
+#promo b{color:var(--or2)}
+#promo .pb{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut)}
+#promo .pb span:before{content:"✓ ";color:var(--ok)}
+#promo .pa{display:flex;gap:10px;align-items:center}
+#promo .pa button{background:var(--or);color:#1c1410;font-weight:700;padding:6px 12px;border-radius:99px;font-size:12px}
+#promo .pa a{font-size:12px;color:var(--or2)}
+#promo .x{position:absolute;right:8px;top:8px;background:none;color:var(--mut);font-size:20px;width:30px;height:30px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(28,20,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand strong{font-size:17px;letter-spacing:.2px;line-height:1.1}
+.brand small{display:block;color:var(--mut);font-size:11px;font-weight:500}
+.kbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+/* hero */
+.hero{padding:34px 0 26px;background:radial-gradient(ellipse at 80% 0%,rgba(242,140,40,.25),transparent 60%)}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+.tag{display:inline-block;background:rgba(242,140,40,.15);color:var(--or2);border:1px solid rgba(242,140,40,.35);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(28px,7vw,46px);line-height:1.1;margin:12px 0 10px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--or),var(--red));color:#fff;box-shadow:0 8px 24px rgba(226,80,47,.35)}
+.btn.g{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btn.w{background:var(--wa);color:#073b1d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px;color:var(--mut)}
+.chips span{background:var(--bg2);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.heroart{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#3b2618,#1c1410)}
+.heroart svg{display:block;width:100%;height:auto}
+/* menu */
+section{padding:34px 0}
+h2{font-size:clamp(22px,5.5vw,30px);margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:62px;z-index:30;background:var(--bg);padding-top:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--bg2);color:var(--mut);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.cats button.on{background:var(--or);color:#1c1410;border-color:var(--or)}
+.layout{display:grid;gap:22px}
+.items{display:grid;gap:12px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.item .ico{flex:none;width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#4a3020,#2a1c14);display:grid;place-items:center;font-size:30px}
+.item .in{flex:1;min-width:0}
+.item h3{font-size:15px}
+.item p{font-size:12.5px;color:var(--mut);line-height:1.35}
+.item .pr{font-weight:800;color:var(--or2);margin-top:2px;font-size:14px}
+.add{flex:none;background:var(--or);color:#1c1410;font-weight:800;padding:9px 12px;border-radius:10px;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-size:18px;font-weight:700}
+.qty b{min-width:16px;text-align:center}
+.note{font-size:12px;color:var(--mut);margin-top:10px;font-style:italic}
+/* panier */
+.cart{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px;align-self:start}
+.cart h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cl{list-style:none;display:grid;gap:8px;max-height:260px;overflow:auto}
+.cl li{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:center}
+.cl li span{color:var(--mut)}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.tot b{color:var(--or2)}
+form{display:grid;gap:10px;margin-top:14px}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+input,select,textarea{font:inherit;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:transparent}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots label{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);font-size:13px;cursor:pointer}
+.slots label:has(input:checked){border-color:var(--or);background:rgba(242,140,40,.1)}
+.slots input{width:auto;accent-color:var(--or)}
+.pay{font-size:12.5px;color:var(--mut);background:var(--bg);border-radius:10px;padding:9px 11px}
+.err{color:#ff8a70;font-size:13px;min-height:1px}
+/* gérant preview */
+#preview{display:none;margin-top:16px;border:2px solid var(--wa);border-radius:20px;padding:16px;background:#10241a;animation:pop .35s ease}
+#preview.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#preview h4{font-size:15px;margin-bottom:4px}
+#preview .lbl{font-size:12px;color:#9fd8b4;margin-bottom:12px}
+.wa-card{background:#0b141a;border-radius:14px;padding:12px;font-size:13.5px}
+.wa-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.wa-top i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal}
+.wa-top small{color:#8696a0;font-weight:400;margin-left:auto}
+.bubble{background:#005c4b;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-line;line-height:1.45}
+.confirm{width:100%;margin-top:12px;background:var(--wa);color:#073b1d;font-weight:800;padding:12px;border-radius:12px}
+.confirm.done{background:#1f4d33;color:#bdf5d3}
+.client-ok{margin-top:10px;font-size:13px;color:#bdf5d3}
+/* cuisine */
+#kitchen{background:#121212;border-top:3px solid var(--or)}
+.kh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.stats span{background:#1f1f1f;border:1px solid #333;padding:5px 10px;border-radius:99px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-size:13px;font-weight:700}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.prod{font-size:13px;color:var(--mut);background:#1b1b1b;border:1px dashed #3a3a3a;border-radius:12px;padding:10px 12px;margin:10px 0 16px}
+.orders{display:grid;gap:12px}
+.ord{background:#1d1d1d;border:1px solid #333;border-left:5px solid #f2c228;border-radius:14px;padding:14px;animation:pop .35s}
+.ord.prep{border-left-color:var(--or)}
+.ord.ready{border-left-color:var(--ok);opacity:.85}
+.ord .oh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.ord .num{font-weight:900;font-size:18px;letter-spacing:.5px}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#3d3410;color:#f2c228}
+.prep .st{background:#3d2610;color:var(--or2)}
+.ready .st{background:#103d22;color:var(--ok)}
+.ord ul{list-style:none;font-size:15px;margin:6px 0}
+.ord ul li b{color:var(--or2)}
+.meta{font-size:13px;color:#aaa}
+.meta em{color:#ffd28a;font-style:normal}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button,.acts a{flex:1 1 auto;padding:10px;border-radius:10px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;background:#2a2a2a;color:#eee;border:1px solid #3a3a3a}
+.acts .a1{background:#1f6f43;border-color:#1f6f43;color:#fff}
+.acts .a2{background:#a8471e;border-color:#a8471e;color:#fff}
+.acts .a3{background:#0f3d24;border-color:var(--wa);color:#bdf5d3}
+.acts button:disabled{opacity:.35;cursor:default}
+.kempty{color:#888;text-align:center;padding:26px;border:1px dashed #333;border-radius:14px}
+.reset{background:none;color:#888;font-size:12px;text-decoration:underline;margin-top:12px}
+/* ROI */
+.roi{display:grid;gap:12px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.roi .n{font-size:28px;font-weight:900;color:var(--or)}
+.roi h3{font-size:16px;margin:2px 0 4px}
+.roi p{font-size:13.5px;color:var(--mut)}
+/* contact */
+.contact{display:grid;gap:14px}
+.cbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.cbox p{color:var(--mut);font-size:14px;margin:4px 0}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:220px}
+.map iframe{width:100%;height:100%;min-height:220px;border:0;filter:grayscale(.3) contrast(1.05)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px 30px;border-top:1px solid var(--line)}
+footer a{color:var(--or2)}
+/* barre panier mobile */
+#mbar{position:fixed;left:12px;right:88px;bottom:14px;z-index:45;background:linear-gradient(135deg,var(--or),var(--red));color:#fff;border-radius:14px;padding:13px 16px;font-weight:800;display:none;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#mbar.show{display:flex}
+/* assistant */
+#botBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--txt);color:var(--bg);border-radius:99px;padding:0 14px;height:52px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:6px}
+#botBtn .t{display:none}
+#bot{position:fixed;right:14px;bottom:76px;z-index:51;width:min(340px,calc(100vw - 28px));background:#fff;color:#222;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;display:none;animation:pop .25s}
+#bot.show{display:block}
+.bh{background:linear-gradient(135deg,var(--or),var(--red));color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.bh button{background:none;color:#fff;font-size:20px}
+.bb{padding:12px;max-height:300px;overflow:auto;display:grid;gap:8px;font-size:14px}
+.msg{background:#f2ede8;border-radius:12px 12px 12px 3px;padding:9px 11px}
+.msg.me{background:#ffe4c7;justify-self:end;border-radius:12px 12px 3px 12px}
+.msg a{color:#c0451f;font-weight:700}
+.bq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.bq button{background:#fff3e6;border:1px solid #f5c79a;color:#8a3d10;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:600}
+@media(min-width:760px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr}
+ .layout{grid-template-columns:1fr 380px}
+ .cart{position:sticky;top:120px}
+ .items{grid-template-columns:1fr 1fr}
+ .roi{grid-template-columns:repeat(3,1fr)}
+ .contact{grid-template-columns:1fr 1fr}
+ .orders{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ #mbar{display:none!important}
+ #botBtn .t{display:inline}
+ body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div id="promo">
+ <div class="wrap">
+  <div><b>Aperçu Click & Collect personnalisé pour Snack Bar L'Ecureuil</b></div>
+  <div class="pb"><span>0 % commission UberEats/Deliveroo</span><span>Carte + panier mobile en 30 s</span><span>Commandes en direct cuisine / WhatsApp</span></div>
+  <div class="pa"><button onclick="go('carte')">Tester la commande ↓</button><a href="mailto:yliesmess@gmail.com?subject=Click%20%26%20Collect%20Snack%20Bar%20L'Ecureuil">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.parentNode.remove()">×</button>
+ </div>
+</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Snack Bar L'Ecureuil">
+   <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e2502f"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="#2f231c" stroke="url(#lg)" stroke-width="3"/>
+    <path d="M40 46c9-2 12-12 8-20-3-6-10-8-14-4 5 0 8 4 7 9-1 6-7 9-12 9" fill="url(#lg)"/>
+    <circle cx="27" cy="34" r="10" fill="url(#lg)"/>
+    <path d="M22 26l-2-7 6 5z" fill="#ffb347"/>
+    <circle cx="24" cy="32" r="1.8" fill="#1c1410"/>
+    <path d="M20 48h18" stroke="#ffb347" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+   <span><strong>L'Ecureuil</strong><small>Snack Bar · Grenoble</small></span>
+  </a>
+  <button class="kbtn" onclick="go('kitchen')">📟 <span>Cuisine</span> <span class="badge" id="kCount">0</span></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">🛍️ Click & Collect · Retrait au comptoir</span>
+   <h1>Commandez en 30 s,<br><em>récupérez chaud</em> à L'Ecureuil.</h1>
+   <p>Snack Bar L'Ecureuil, Place Clémentine Ginet à Grenoble. Choisissez sur la carte, indiquez votre heure de retrait, payez sur place. Zéro attente, zéro appel.</p>
+   <div class="cta">
+    <button class="btn p" onclick="go('carte')">🍔 Commander maintenant</button>
+    <button class="btn g" onclick="go('kitchen')">📟 Voir l’écran Cuisine / Commandes reçues</button>
+   </div>
+   <div class="chips"><span>⏱️ Prêt en 15-20 min</span><span>💶 Paiement au comptoir</span><span>📍 Grenoble</span></div>
+  </div>
+  <div class="heroart" aria-hidden="true">
+   <svg viewBox="0 0 400 280">
+    <defs><radialGradient id="gl" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#f28c28" stop-opacity=".45"/><stop offset="1" stop-color="#1c1410" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="280" fill="url(#gl)"/>
+    <ellipse cx="200" cy="236" rx="150" ry="18" fill="#000" opacity=".35"/>
+    <path d="M110 150a90 60 0 0 1 180 0z" fill="#e8a24a"/>
+    <g fill="#fff6dd" opacity=".85"><ellipse cx="160" cy="118" rx="5" ry="2.5"/><ellipse cx="200" cy="106" rx="5" ry="2.5"/><ellipse cx="238" cy="120" rx="5" ry="2.5"/><ellipse cx="185" cy="128" rx="5" ry="2.5"/><ellipse cx="222" cy="134" rx="5" ry="2.5"/></g>
+    <path d="M100 152h200l-8 12H108z" fill="#7cc04b"/>
+    <rect x="104" y="162" width="192" height="12" rx="4" fill="#d94a2a"/>
+    <path d="M104 174h192l-10 10H114z" fill="#ffcf3a"/>
+    <rect x="106" y="184" width="188" height="24" rx="10" fill="#6b3a1c"/>
+    <path d="M110 208h180a10 10 0 0 1-10 18H120a10 10 0 0 1-10-18z" fill="#e8a24a"/>
+    <g transform="translate(300 120) rotate(12)"><rect x="0" y="20" width="44" height="80" rx="6" fill="#e2502f"/><g fill="#ffcf3a"><rect x="6" y="0" width="7" height="30" rx="2"/><rect x="16" y="-6" width="7" height="34" rx="2"/><rect x="26" y="2" width="7" height="28" rx="2"/><rect x="34" y="-2" width="6" height="30" rx="2"/></g><text x="22" y="66" font-size="18" text-anchor="middle" fill="#fff" font-weight="900">É</text></g>
+    <g transform="translate(40 130)"><rect x="0" y="0" width="46" height="88" rx="8" fill="#f28c28"/><rect x="-3" y="-8" width="52" height="12" rx="4" fill="#fff6dd"/><rect x="26" y="-34" width="5" height="30" fill="#e2502f" transform="rotate(10 28 -20)"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="carte">
+ <div class="wrap">
+  <h2>La carte</h2>
+  <p class="sub">Ajoutez vos produits, le total se met à jour en direct.</p>
+  <div class="cats" id="cats"></div>
+  <div class="layout">
+   <div>
+    <div class="items" id="items"></div>
+    <p class="note">Carte de démonstration (produits snack typiques) — vos vrais produits, prix et photos sont intégrés en 10 min lors de la mise en ligne.</p>
+   </div>
+   <aside class="cart" id="panier">
+    <h3>🛒 Votre commande <span class="badge" id="cCount">0</span></h3>
+    <ul class="cl" id="cl"></ul>
+    <div class="tot"><span>Total</span><b id="total">0,00 €</b></div>
+    <form id="f" novalidate>
+     <div class="slots">
+      <label><input type="radio" name="slot" value="asap" checked> ⚡ Dès que possible<br>(15-20 min)</label>
+      <label><input type="radio" name="slot" value="time"> 🕐 Heure précise</label>
+     </div>
+     <label id="tWrap" hidden>Heure de retrait<select id="time"></select></label>
+     <label>Prénom / Nom<input id="name" autocomplete="name" placeholder="Ex : Sami" required></label>
+     <label>Téléphone<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+     <label>Remarque (sans oignon, sauce à part…)<textarea id="rem" rows="2" placeholder="Optionnel"></textarea></label>
+     <div class="pay">💶 Paiement au comptoir lors du retrait (espèces / CB). Aucune commission prélevée.</div>
+     <div class="err" id="err"></div>
+     <button class="btn p" type="submit">✅ Valider ma commande</button>
+    </form>
+    <div id="preview">
+     <h4>👀 Aperçu côté gérant : ce que VOUS recevez instantanément</h4>
+     <div class="lbl">Notification WhatsApp envoyée au +33 6 29 86 21 97 + affichage sur l’écran cuisine</div>
+     <div class="wa-card">
+      <div class="wa-top"><i>💬</i>Click & Collect L'Ecureuil<small id="pvTime"></small></div>
+      <div class="bubble" id="pvMsg"></div>
+     </div>
+     <button class="confirm" id="pvBtn">✅ Confirmer en 1 clic</button>
+     <div class="client-ok" id="pvOk"></div>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="kitchen">
+ <div class="wrap">
+  <div class="kh">
+   <h2>📟 Espace Cuisine / Commandes reçues</h2>
+   <span class="live">En direct</span>
+  </div>
+  <div class="stats"><span>🟡 En attente : <b id="sW">0</b></span><span>🟠 En préparation : <b id="sP">0</b></span><span>🟢 Prêtes : <b id="sR">0</b></span><span>💶 CA du jour : <b id="sCA">0 €</b></span></div>
+  <p class="prod">💡 En production, chaque commande arrive aussi directement sur votre WhatsApp/Email/tablette cuisine — avec un « ding » sonore. Passez une commande ci-dessus : elle apparaît ici instantanément.</p>
+  <div class="orders" id="orders"></div>
+  <button class="reset" onclick="resetOrders()">Réinitialiser la démo</button>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Ce que ça change concrètement pour Snack Bar L'Ecureuil</h2>
+  <p class="sub">Un outil à vous, pas une plateforme qui se sert sur chaque commande.</p>
+  <div class="roi">
+   <div><div class="n">0 %</div><h3>de commission, zéro abonnement</h3><p>Là où UberEats/Deliveroo prennent 25 à 30 % par commande, ici 100 % du ticket reste dans votre caisse.</p></div>
+   <div><div class="n">−70 %</div><h3>d’appels pendant le rush</h3><p>Plus besoin de décrocher en plein service : la commande arrive écrite, claire, avec l’heure de retrait.</p></div>
+   <div><div class="n">+15 %</div><h3>de panier moyen</h3><p>Le client voit toute la carte (boissons, desserts) et ajoute plus facilement. Commandes captées le soir & le week-end, même quand vous êtes débordés.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap contact">
+  <div class="cbox">
+   <h2>Nous trouver</h2>
+   <p>📍 <strong>Place Clémentine Ginet, 38580 Grenoble</strong></p>
+   <p>📞 <a href="tel:+33629862197">+33 6 29 86 21 97</a></p>
+   <p>🕐 Horaires : à confirmer avec le gérant</p>
+   <div class="cta">
+    <a class="btn w" href="https://wa.me/33629862197?text=Bonjour%20L'Ecureuil%2C%20je%20souhaite%20passer%20une%20commande" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn g" href="tel:+33629862197">📞 Appeler</a>
+   </div>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Carte Snack Bar L'Ecureuil" src="https://www.openstreetmap.org/export/embed.html?bbox=5.70%2C45.15%2C5.78%2C45.21&layer=mapnik&marker=45.18%2C5.74"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ © Snack Bar L'Ecureuil · Grenoble — Démo Click & Collect conçue sur mesure · <a href="mailto:yliesmess@gmail.com">Une question ? Me répondre</a>
+</footer>
+
+<button id="mbar" onclick="go('panier')"><span>🛒 <span id="mQ">0</span> article(s) · Voir le panier</span><span id="mT">0,00 €</span></button>
+
+<button id="botBtn" onclick="toggleBot()" aria-label="Assistant 24/7">💬 <span class="t">Assistant 24/7</span></button>
+<div id="bot" role="dialog" aria-label="Assistant">
+ <div class="bh"><b>💬 Assistant 24/7 · L'Ecureuil</b><button onclick="toggleBot()" aria-label="Fermer">×</button></div>
+ <div class="bb" id="bb"><div class="msg">Bonjour 👋 Je réponds à vos questions sur le Snack Bar L'Ecureuil. Que voulez-vous savoir ?</div></div>
+ <div class="bq" id="bq"></div>
+</div>
+
+<script>
+const PHONE='33629862197';
+const MENU=[
+ {c:'Burgers',i:'🍔',n:'Burger Classique',d:'Steak haché, cheddar, salade, tomate, sauce maison',p:7.5},
+ {c:'Burgers',i:'🍔',n:'Double Cheese',d:'2 steaks, double cheddar, oignons, cornichons',p:9.5},
+ {c:'Burgers',i:'🐔',n:'Chicken Crispy',d:'Filet de poulet pané, salade, sauce burger',p:8},
+ {c:'Sandwichs',i:'🥙',n:'Kebab',d:'Pain maison, viande grillée, crudités, sauce au choix',p:7},
+ {c:'Sandwichs',i:'🌯',n:'Tacos 1 viande',d:'Viande au choix, frites, sauce fromagère',p:7.5},
+ {c:'Sandwichs',i:'🌯',n:'Tacos 2 viandes',d:'2 viandes au choix, frites, sauce fromagère',p:9},
+ {c:'Sandwichs',i:'🥖',n:'Panini',d:'Jambon-fromage, poulet ou 3 fromages',p:5},
+ {c:'Menus',i:'🍟',n:'Menu Burger',d:'Burger Classique + frites + boisson 33 cl',p:10.5},
+ {c:'Menus',i:'🍟',n:'Menu Kebab',d:'Kebab + frites + boisson 33 cl',p:10},
+ {c:'Menus',i:'🧒',n:'Menu Enfant',d:'Nuggets x4 + frites + Capri-Sun + surprise',p:6.5},
+ {c:'Accompagnements',i:'🍟',n:'Frites',d:'Portion généreuse, croustillantes',p:3},
+ {c:'Accompagnements',i:'🍗',n:'Nuggets x6',d:'Avec sauce au choix',p:4.5},
+ {c:'Boissons',i:'🥤',n:'Canette 33 cl',d:'Coca, Fanta, Ice Tea, Oasis…',p:2},
+ {c:'Boissons',i:'💧',n:'Eau 50 cl',d:'Plate ou gazeuse',p:1.5},
+ {c:'Desserts',i:'🍫',n:'Tiramisu maison',d:'Classique ou spéculoos',p:3.5},
+ {c:'Desserts',i:'🍩',n:'Donut',d:'Chocolat ou sucre',p:2}
+];
+MENU.forEach((m,k)=>m.id=k);
+const cats=[...new Set(MENU.map(m=>m.c))];
+let cat=cats[0],cart={};
+const $=id=>document.getElementById(id);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function renderCats(){$('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderItems()">${c}</button>`).join('')}
+function renderItems(){
+ $('items').innerHTML=MENU.filter(m=>m.c===cat).map(m=>{const q=cart[m.id]||0;
+  return `<div class="item"><div class="ico">${m.i}</div><div class="in"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${eur(m.p)}</div></div>${q?`<div class="qty"><button onclick="chg(${m.id},-1)" aria-label="Retirer">−</button><b>${q}</b><button onclick="chg(${m.id},1)" aria-label="Ajouter">+</button></div>`:`<button class="add" onclick="chg(${m.id},1)">+ Ajouter</button>`}</div>`}).join('');
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderItems();renderCart()}
+function cartLines(){return Object.entries(cart).map(([id,q])=>({m:MENU[id],q}))}
+function cartTotal(){return cartLines().reduce((s,l)=>s+l.m.p*l.q,0)}
+function renderCart(){
+ const L=cartLines(),n=L.reduce((s,l)=>s+l.q,0),t=cartTotal();
+ $('cl').innerHTML=L.length?L.map(l=>`<li><div><b>${l.q}×</b> ${l.m.n}<br><span>${eur(l.m.p*l.q)}</span></div><div class="qty"><button onclick="chg(${l.m.id},-1)">−</button><button onclick="chg(${l.m.id},1)">+</button></div></li>`).join(''):'<li class="empty">Votre panier est vide — ajoutez un produit de la carte 👆</li>';
+ $('total').textContent=eur(t);$('cCount').textContent=n;$('mQ').textContent=n;$('mT').textContent=eur(t);
+ $('mbar').classList.toggle('show',n>0);
+}
+function fillTimes(){
+ const s=$('time'),d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+20)/15)*15,0,0);let o='';
+ for(let k=0;k<16;k++){const h=d.toTimeString().slice(0,5);o+=`<option>${h}</option>`;d.setMinutes(d.getMinutes()+15)}
+ s.innerHTML=o;
+}
+document.querySelectorAll('input[name=slot]').forEach(r=>r.onchange=()=>{$('tWrap').hidden=document.querySelector('input[name=slot]:checked').value!=='time'});
+
+/* commandes */
+const KEY='ecureuil_orders_v1';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(orders));
+function nextNum(){return orders.reduce((m,o)=>Math.max(m,o.num),100)+1}
+function asapTime(){const d=new Date(Date.now()+18*60000);return d.toTimeString().slice(0,5)}
+
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),tel=$('tel').value.trim(),err=$('err');
+ if(!cartLines().length){err.textContent='⚠️ Ajoutez au moins un produit à votre panier.';go('carte');return}
+ if(name.length<2){err.textContent='⚠️ Indiquez votre prénom.';$('name').focus();return}
+ if(tel.replace(/\D/g,'').length<10){err.textContent='⚠️ Numéro de téléphone invalide.';$('tel').focus();return}
+ err.textContent='';
+ const asap=document.querySelector('input[name=slot]:checked').value==='asap';
+ const o={num:nextNum(),name,tel,rem:$('rem').value.trim(),asap,pick:asap?asapTime():$('time').value,
+  items:cartLines().map(l=>({n:l.m.n,q:l.q,p:l.m.p})),total:cartTotal(),status:'wait',at:Date.now()};
+ orders.unshift(o);save();renderOrders();showPreview(o);
+ cart={};renderItems();renderCart();$('rem').value='';
+};
+function recap(o){
+ return `🛎️ NOUVELLE COMMANDE #CMD-${o.num}\n👤 ${o.name} · ${o.tel}\n⏱️ Retrait : ${o.asap?'Dès que possible (~'+o.pick+')':o.pick}\n\n${o.items.map(i=>`• ${i.q}× ${i.n}`).join('\n')}\n\n💶 Total : ${eur(o.total)} — paiement au comptoir${o.rem?'\n📝 '+o.rem:''}`;
+}
+function showPreview(o){
+ const p=$('preview');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
+ $('pvTime').textContent=new Date(o.at).toTimeString().slice(0,5);
+ $('pvMsg').textContent=recap(o);
+ const b=$('pvBtn');b.className='confirm';b.textContent='✅ Confirmer en 1 clic';$('pvOk').textContent='';
+ b.onclick=()=>{setStatus(o.num,'prep');b.className='confirm done';b.textContent='✔️ Commande confirmée — en préparation';
+  $('pvOk').textContent=`📲 SMS/WhatsApp auto envoyé à ${o.name} : « Votre commande #CMD-${o.num} est confirmée, prête vers ${o.pick}. À tout de suite chez L'Ecureuil ! »`};
+ setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+function setStatus(num,s){const o=orders.find(x=>x.num===num);if(!o)return;o.status=s;if(s==='prep'){const d=new Date(Date.now()+15*60000);if(o.asap)o.pick=d.toTimeString().slice(0,5)}save();renderOrders()}
+function waLink(o){
+ let d=o.tel.replace(/\D/g,'');if(d.startsWith('0'))d='33'+d.slice(1);
+ const t=o.status==='ready'?`Bonjour ${o.name}, votre commande #CMD-${o.num} est PRÊTE 🔥 Venez la récupérer au Snack Bar L'Ecureuil, Place Clémentine Ginet. Total : ${eur(o.total)}.`:`Bonjour ${o.name}, votre commande #CMD-${o.num} est bien reçue ✅ Retrait prévu vers ${o.pick}. Total : ${eur(o.total)} (paiement au comptoir). Snack Bar L'Ecureuil`;
+ return `https://wa.me/${d}?text=${encodeURIComponent(t)}`;
+}
+const LBL={wait:'🟡 En attente',prep:'🟠 En préparation',ready:'🟢 Prête'};
+function renderOrders(){
+ const c=s=>orders.filter(o=>o.status===s).length;
+ $('sW').textContent=c('wait');$('sP').textContent=c('prep');$('sR').textContent=c('ready');
+ $('sCA').textContent=eur(orders.reduce((s,o)=>s+o.total,0));
+ $('kCount').textContent=c('wait')+c('prep');
+ $('orders').innerHTML=orders.length?orders.map(o=>`<div class="ord ${o.status}">
+  <div class="oh"><span class="num">#CMD-${o.num}</span><span class="st">${LBL[o.status]}</span></div>
+  <div class="meta">👤 <b>${esc(o.name)}</b> · ${esc(o.tel)}<br>⏱️ Retrait : <em>${o.asap&&o.status==='wait'?'Dès que possible (~'+o.pick+')':o.pick}</em> · reçue à ${new Date(o.at).toTimeString().slice(0,5)}</div>
+  <ul>${o.items.map(i=>`<li><b>${i.q}×</b> ${esc(i.n)}</li>`).join('')}</ul>
+  ${o.rem?`<div class="meta">📝 ${esc(o.rem)}</div>`:''}
+  <div class="meta"><b style="color:#fff">${eur(o.total)}</b> · paiement au comptoir</div>
+  <div class="acts">
+   <button class="a1" onclick="setStatus(${o.num},'prep')" ${o.status!=='wait'?'disabled':''}>✅ Accepter 15 min</button>
+   <button class="a2" onclick="setStatus(${o.num},'ready')" ${o.status==='ready'?'disabled':''}>🔥 Prête</button>
+   <a class="a3" href="${waLink(o)}" target="_blank" rel="noopener">📲 Récap WhatsApp</a>
+  </div></div>`).join(''):'<div class="kempty">Aucune commande pour l’instant.<br>👉 <a href="#carte" style="color:var(--or2)">Passez une commande test</a> : elle s’affichera ici en direct.</div>';
+}
+function resetOrders(){if(confirm('Effacer toutes les commandes de démo ?')){orders=[];save();renderOrders()}}
+window.addEventListener('storage',e=>{if(e.key===KEY){orders=JSON.parse(e.newValue||'[]');renderOrders()}});
+
+/* assistant */
+const FAQ=[
+ {q:'📍 Horaires & adresse',a:"Nous sommes Place Clémentine Ginet, 38580 Grenoble. Pour les horaires du jour, le plus simple : <a href=\"https://wa.me/"+PHONE+"\" target=\"_blank\" rel=\"noopener\">un message WhatsApp</a> ou <a href=\"tel:+"+PHONE+"\">un appel</a>."},
+ {q:'🥗 Carte & allergènes',a:"Burgers, kebabs, tacos, paninis, menus, frites, boissons et desserts. Pour un allergène (gluten, lait, sésame…), précisez-le dans la remarque de commande : l’équipe vous confirme avant préparation."},
+ {q:'⏱️ Délai de retrait',a:"Comptez 15-20 min en « Dès que possible », ou choisissez une heure précise. Vous recevez une confirmation, puis un message quand c’est prêt. Paiement au comptoir."},
+ {q:'👨‍🍳 Parler au gérant',a:"Bien sûr ! <a href=\"https://wa.me/"+PHONE+"?text=Bonjour%2C%20j'ai%20une%20question\" target=\"_blank\" rel=\"noopener\">💬 Écrire sur WhatsApp</a> ou <a href=\"tel:+"+PHONE+"\">📞 +33 6 29 86 21 97</a>."}
+];
+$('bq').innerHTML=FAQ.map((f,k)=>`<button onclick="ask(${k})">${f.q}</button>`).join('');
+function ask(k){const b=$('bb');b.insertAdjacentHTML('beforeend',`<div class="msg me">${FAQ[k].q}</div>`);
+ setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg">${FAQ[k].a}</div>`);b.scrollTop=b.scrollHeight},350);b.scrollTop=b.scrollHeight}
+function toggleBot(){$('bot').classList.toggle('show')}
+
+renderCats();renderItems();renderCart();fillTimes();renderOrders();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/snack-bar-l-ecureuil-7f88';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
