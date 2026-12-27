@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Nautique de Liège — Restaurant | Réserver une table</title>
+<meta name="description" content="Réservez votre table au restaurant de l'Union Nautique de Liège, Parc de la Boverie. Réservation directe 24h/24, sans commission.">
+<style>
+:root{--blue:#0274be;--navy:#031f56;--grey:#69727d;--teal:#21759b;--bg:#f5f8fc;--ok:#1a9d5a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2633;background:var(--bg);line-height:1.5}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* bandeau */
+#promo{background:var(--navy);color:#fff;font-size:.85rem;padding:9px 40px 9px 14px;position:relative;text-align:center}
+#promo b{color:#7fc4ff}
+#promo .acts{margin-top:5px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#promo .acts a{color:#fff;font-weight:600}
+#promo .go{background:var(--blue);padding:3px 12px;border-radius:20px;text-decoration:none}
+#promo .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:1.4rem;line-height:1}
+/* header */
+header{background:#fff;box-shadow:0 1px 8px rgba(3,31,86,.08);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand img,.brand svg{width:42px;height:42px}
+.brand strong{display:block;font-size:1.02rem;line-height:1.1}
+.brand small{color:var(--grey);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:30px;padding:11px 20px;font-weight:700;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid #fff}
+.btn.sm{padding:8px 14px;font-size:.88rem}
+/* hero */
+.hero{position:relative;color:#fff;min-height:440px;display:flex;align-items:center;background:linear-gradient(135deg,var(--navy),var(--teal))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;padding-top:50px;padding-bottom:50px}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:8px 0 12px}
+.hero p{max-width:560px;opacity:.95}
+.tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:20px;font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:20px;font-size:.84rem}
+section{padding:56px 0}
+h2{color:var(--navy);font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
+.sub{color:var(--grey);margin-bottom:24px}
+/* reservation */
+.grid2{display:grid;gap:22px}
+@media(min-width:900px){.grid2{grid-template-columns:1.15fr .85fr}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(3,31,86,.08);padding:22px}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d6dfea;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;padding:10px;border:1.5px solid #d6dfea;background:#fff;border-radius:10px;font-weight:600;color:var(--navy)}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slots button{padding:9px 0;border:1.5px solid #d6dfea;background:#fff;border-radius:9px;font-weight:600;font-size:.9rem}
+.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#c0392b;font-size:.85rem;margin-top:10px;min-height:1.2em}
+.submit{width:100%;margin-top:16px;padding:14px;font-size:1.02rem}
+/* manager preview */
+#mgr{display:none;margin-top:18px;border:2px dashed var(--blue);border-radius:var(--r);padding:16px;background:#eef6fd}
+#mgr h3{font-size:1rem;color:var(--navy);margin-bottom:10px}
+.notif{background:#fff;border-radius:12px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.08);border-left:5px solid #25d366}
+.notif .top{display:flex;justify-content:space-between;font-size:.78rem;color:var(--grey);margin-bottom:6px}
+.notif pre{white-space:pre-wrap;font-family:inherit;font-size:.9rem}
+.confirmed{background:#e6f7ee;color:var(--ok);font-weight:700;padding:10px;border-radius:10px;margin-top:10px;display:none}
+.ok-btn{background:var(--ok)}
+.ok-btn:hover{background:#127443}
+.note{font-size:.78rem;color:var(--grey);margin-top:8px}
+/* panel */
+.panel h3{color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stats div{flex:1;background:var(--bg);border-radius:10px;padding:8px;text-align:center;font-size:.75rem;color:var(--grey)}
+.stats b{display:block;font-size:1.3rem;color:var(--navy)}
+.resa{border:1px solid #e3e9f1;border-radius:10px;padding:10px;margin-bottom:8px;font-size:.86rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.resa .st{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;background:#fff4dc;color:#a86b00}
+.resa .st.c{background:#e6f7ee;color:var(--ok)}
+.empty{color:var(--grey);font-size:.88rem;text-align:center;padding:16px}
+.link{background:none;border:0;color:var(--grey);font-size:.78rem;text-decoration:underline}
+/* roi */
+.cards3{display:grid;gap:16px}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .card .ico{font-size:1.8rem}
+.cards3 h3{color:var(--navy);margin:6px 0}
+.cards3 p{color:var(--grey);font-size:.93rem}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.photos img{width:100%;height:170px;object-fit:cover;border-radius:var(--r);background:linear-gradient(135deg,var(--blue),var(--navy))}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact a{color:#9fd3ff}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{background:#02163d;color:#a9b6cc;text-align:center;font-size:.8rem;padding:18px 18px 90px}
+/* bot */
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--navy);color:#fff;border:0;border-radius:30px;padding:12px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bot{position:fixed;right:16px;bottom:74px;z-index:50;width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;overflow:hidden}
+#bot .bh{background:var(--blue);color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bot .bh button{background:none;border:0;color:#fff;font-size:1.2rem}
+#msgs{max-height:300px;overflow:auto;padding:12px;font-size:.88rem}
+.m{padding:8px 11px;border-radius:12px;margin-bottom:8px;max-width:88%}
+.m.b{background:var(--bg)}
+.m.u{background:var(--blue);color:#fff;margin-left:auto}
+#faq{padding:0 12px 12px;display:flex;flex-wrap:wrap;gap:6px}
+#faq button{border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:20px;padding:6px 10px;font-size:.8rem;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="promo">
+  Aperçu personnalisé conçu pour <b>Restaurant | Union Nautique de Liège</b> — 0 % commission (réservation directe sans plateforme) • Tables réservées 24h/24 même pendant le service • Demandes reçues instantanément côté salle
+  <div class="acts"><a href="#reserver" class="go">Tester la réservation ↓</a><a href="mailto:yliesmess@gmail.com?subject=D%C3%A9mo%20r%C3%A9servation%20Union%20Nautique">Me répondre →</a></div>
+  <button class="x" aria-label="Fermer" onclick="this.parentNode.remove()">×</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="https://srunl.com/wp-content/uploads/2023/03/picto1.svg" alt="Union Nautique de Liège" onerror="this.replaceWith(document.getElementById('logoTpl').content.cloneNode(true))">
+      <span><strong>Union Nautique de Liège</strong><small>Restaurant · Boverie</small></span>
+    </a>
+    <a href="#reserver" class="btn sm">Réserver</a>
+  </div>
+</header>
+<template id="logoTpl"><svg viewBox="0 0 48 48" aria-label="Logo UNL"><circle cx="24" cy="24" r="23" fill="#031f56"/><path d="M10 31c4-3 7-3 10 0s7 3 10 0 7-3 8 0" stroke="#7fc4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 9v17M24 10l9 13h-9z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><text x="24" y="42" font-size="6.5" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">UNL</text></svg></template>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">📍 Parc de la Boverie · Liège</span>
+    <h1>Une table au bord de l'eau,<br>réservée en 30 secondes.</h1>
+    <p>Le restaurant de l'Union Nautique de Liège vous accueille au Parc de la Boverie. Choisissez votre service, votre créneau, salle ou terrasse — c'est réservé, sans attendre au téléphone.</p>
+    <div class="chips"><span>✅ 0 % commission</span><span>🌙 Réservable 24h/24</span><span>⚡ Reçu instantanément en salle</span></div>
+    <a href="#reserver" class="btn">📅 Réserver une table</a>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <h2>Réserver une table</h2>
+    <p class="sub">Réservation directe auprès du restaurant — aucune plateforme intermédiaire.</p>
+    <div class="grid2">
+      <div class="card">
+        <form id="form" novalidate>
+          <div class="row">
+            <div><label for="date">Date</label><input type="date" id="date" required></div>
+            <div><label for="pax">Couverts</label>
+              <select id="pax"></select></div>
+          </div>
+          <label>Service</label>
+          <div class="seg" id="service"><button type="button" data-v="midi" class="on">☀️ Midi</button><button type="button" data-v="soir">🌙 Soir</button></div>
+          <label>Créneau horaire</label>
+          <div class="slots" id="slots"></div>
+          <label>Préférence</label>
+          <div class="seg" id="zone"><button type="button" data-v="Salle" class="on">🏠 Salle</button><button type="button" data-v="Terrasse">🌿 Terrasse</button><button type="button" data-v="Peu importe">🤷 Peu importe</button></div>
+          <div class="row">
+            <div><label for="name">Nom</label><input id="name" autocomplete="name" placeholder="Votre nom" required></div>
+            <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="+32 4.. .. .. .." required></div>
+          </div>
+          <label for="mail">Email (confirmation)</label><input id="mail" type="email" autocomplete="email" placeholder="vous@email.be">
+          <label for="note">Remarque (allergies, anniversaire, chaise bébé…)</label><textarea id="note" rows="2"></textarea>
+          <div class="err" id="err"></div>
+          <button class="btn submit" type="submit">Envoyer ma demande de réservation</button>
+        </form>
+
+        <div id="mgr">
+          <h3>👁️ Aperçu côté gérant : ce que VOUS recevez instantanément</h3>
+          <div class="notif">
+            <div class="top"><span>🟢 WhatsApp · Réservations UNL</span><span id="nTime"></span></div>
+            <pre id="nText"></pre>
+          </div>
+          <button class="btn ok-btn submit" id="mgrOk">✅ Confirmer en 1 clic</button>
+          <div class="confirmed" id="mgrDone">✅ Réservation confirmée — le client reçoit automatiquement son SMS/email de confirmation + un rappel la veille.</div>
+          <p class="note">Simulation : notification envoyée sur votre WhatsApp pro et par email (secretariat@srunl.com). Connectable à votre WhatsApp pro en 2 min.</p>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>📟 Gestion réservations côté salle <button class="link" id="reset">Vider</button></h3>
+        <div class="stats"><div><b id="sTot">0</b>demandes</div><div><b id="sWait">0</b>à confirmer</div><div><b id="sPax">0</b>couverts</div></div>
+        <div id="list"></div>
+        <p class="note">Tableau visible par l'équipe sur téléphone ou tablette au comptoir. Données de démo stockées dans votre navigateur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Ce que ça change concrètement pour l'Union Nautique</h2>
+    <p class="sub">Un outil simple, à vous, branché sur votre site actuel srunl.com.</p>
+    <div class="cards3">
+      <div class="card"><div class="ico">⏱️</div><h3>Moins d'appels en plein service</h3><p>Les clients réservent seuls : l'équipe en salle n'a plus à décrocher pendant le coup de feu. Confirmation en 1 clic depuis le téléphone.</p></div>
+      <div class="card"><div class="ico">🌙</div><h3>Tables captées le soir et le week-end</h3><p>Les envies de sortie se décident souvent tard le soir. Le formulaire et l'assistant prennent les réservations quand le restaurant est fermé.</p></div>
+      <div class="card"><div class="ico">💶</div><h3>0 % commission, zéro abonnement</h3><p>Aucune plateforme qui prélève par couvert : les clients et leurs coordonnées restent les vôtres. Rappels WhatsApp automatiques pour limiter les no-shows.</p></div>
+    </div>
+    <div class="photos">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70" alt="Salle de restaurant" loading="lazy" onerror="this.removeAttribute('src');this.alt=''">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=70" alt="Assiette servie au restaurant" loading="lazy" onerror="this.removeAttribute('src');this.alt=''">
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Nous trouver</h2>
+    <p>📍 4/Z Parc de la Boverie, 4020 Liège (Belgique)<br>
+    📞 <a href="tel:+3243438031">+32 4 343 80 31</a><br>
+    ✉️ <a href="mailto:secretariat@srunl.com">secretariat@srunl.com</a><br>
+    🌐 <a href="https://srunl.com/" target="_blank" rel="noopener">srunl.com</a></p>
+    <div class="cbtns">
+      <a class="btn" href="#reserver">📅 Réserver une table</a>
+      <a class="btn ghost" href="tel:+3243438031">📞 Appeler</a>
+      <a class="btn ghost" href="mailto:secretariat@srunl.com">✉️ Email</a>
+      <a class="btn ghost" href="https://www.openstreetmap.org/node/616060286" target="_blank" rel="noopener">🗺️ Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Restaurant | Union Nautique de Liège · Démo de réservation directe — aperçu non contractuel</footer>
+
+<button id="botBtn">💬 Assistant 24/7</button>
+<div id="bot" role="dialog" aria-label="Assistant">
+  <div class="bh"><span>💬 Assistant Union Nautique</span><button id="botX" aria-label="Fermer">×</button></div>
+  <div id="msgs"><div class="m b">Bonjour 👋 Je réponds 24h/24. Que puis-je faire pour vous ?</div></div>
+  <div id="faq">
+    <button data-q="h">🕒 Horaires & adresse</button>
+    <button data-q="c">🍽️ Carte & allergies</button>
+    <button data-q="r">📅 Réserver une table</button>
+    <button data-q="g">👤 Parler au gérant</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const KEY='unl_resas_demo';
+const SLOTS={midi:['11:45','12:00','12:15','12:30','12:45','13:00','13:30','14:00'],soir:['18:30','19:00','19:15','19:30','19:45','20:00','20:30','21:00']};
+let service='midi',zone='Salle',slot=null,lastId=null;
+const pax=$('#pax');
+for(let i=1;i<=12;i++)pax.add(new Option(i+(i>1?' personnes':' personne'),i));
+pax.add(new Option('Groupe 13+ (nous contacter)',13));pax.value=2;
+const d=$('#date');const t=new Date();const iso=x=>x.toISOString().slice(0,10);
+d.min=iso(t);const tm=new Date(t);tm.setDate(t.getDate()+1);d.value=iso(tm);
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+if(!localStorage.getItem(KEY)){save([
+ {id:1,name:'Martin D.',date:iso(tm),service:'soir',slot:'19:30',pax:4,zone:'Terrasse',tel:'+32 4…',status:'attente'},
+ {id:2,name:'Sophie L.',date:iso(tm),service:'midi',slot:'12:30',pax:2,zone:'Salle',tel:'+32 4…',status:'confirmée'}
+]);}
+
+function taken(){return load().filter(r=>r.date===d.value&&r.service===service).map(r=>r.slot)}
+function renderSlots(){
+  const box=$('#slots');box.innerHTML='';const tk=taken();
+  const now=new Date();const today=d.value===iso(now);
+  SLOTS[service].forEach(s=>{
+    const b=document.createElement('button');b.type='button';b.textContent=s;
+    const [h,m]=s.split(':').map(Number);
+    const past=today&&(h*60+m)<=now.getHours()*60+now.getMinutes();
+    const full=tk.filter(x=>x===s).length>=3;
+    if(past||full){b.disabled=true;b.title=full?'Complet':'Passé'}
+    if(s===slot&&!b.disabled)b.classList.add('on');
+    b.onclick=()=>{slot=s;renderSlots()};box.appendChild(b);
+  });
+  if(slot&&!SLOTS[service].includes(slot))slot=null;
+}
+function seg(id,cb){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v)})}
+seg('#service',v=>{service=v;slot=null;renderSlots()});
+seg('#zone',v=>zone=v);
+d.onchange=()=>{slot=null;renderSlots()};
+
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderList(){
+  const a=load().sort((x,y)=>(x.date+x.slot).localeCompare(y.date+y.slot));
+  const L=$('#list');
+  $('#sTot').textContent=a.length;
+  $('#sWait').textContent=a.filter(r=>r.status!=='confirmée').length;
+  $('#sPax').textContent=a.reduce((s,r)=>s+Number(r.pax),0);
+  if(!a.length){L.innerHTML='<div class="empty">Aucune réservation pour le moment.</div>';return}
+  L.innerHTML=a.map(r=>`<div class="resa"><div><b>${esc(r.name)}</b> · ${r.pax} couv. · ${esc(r.zone)}<br><small>${fmt(r.date)} · ${r.service==='midi'?'☀️':'🌙'} ${r.slot}</small>${r.note?`<br><small>📝 ${esc(r.note)}</small>`:''}</div>
+  <div style="text-align:right">${r.status==='confirmée'?'<span class="st c">Confirmée</span>':`<span class="st">À confirmer</span><br><button class="btn ok-btn sm" style="margin-top:6px" data-ok="${r.id}">✅ Confirmer en 1 clic</button>`}</div></div>`).join('');
+}
+function confirm(id){const a=load();const r=a.find(x=>x.id==id);if(r){r.status='confirmée';save(a)}renderList();
+  if(id==lastId){$('#mgrOk').style.display='none';$('#mgrDone').style.display='block'}}
+$('#list').onclick=e=>{const b=e.target.closest('[data-ok]');if(b)confirm(b.dataset.ok)};
+$('#mgrOk').onclick=()=>lastId&&confirm(lastId);
+$('#reset').onclick=()=>{save([]);renderList();renderSlots()};
+
+$('#form').onsubmit=e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const name=$('#name').value.trim(),tel=$('#tel').value.trim(),mail=$('#mail').value.trim(),note=$('#note').value.trim();
+  if(!d.value||d.value<d.min)return err.textContent='Choisissez une date valide.';
+  if(!slot)return err.textContent='Choisissez un créneau horaire.';
+  if(name.length<2)return err.textContent='Indiquez votre nom.';
+  if(tel.replace(/\D/g,'').length<8)return err.textContent='Indiquez un numéro de téléphone valide.';
+  if(mail&&!/^\S+@\S+\.\S+$/.test(mail))return err.textContent='Email invalide.';
+  const r={id:Date.now(),name,tel,mail,note,date:d.value,service,slot,pax:pax.value,zone,status:'attente'};
+  const a=load();a.push(r);save(a);lastId=r.id;
+  $('#nTime').textContent=new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
+  $('#nText').textContent=`🔔 Nouvelle réservation — Union Nautique\n👤 ${name} · 📞 ${tel}${mail?'\n✉️ '+mail:''}\n📅 ${fmt(r.date)} · ${service==='midi'?'☀️ Midi':'🌙 Soir'} · ${slot}\n👥 ${pax.value>12?'Groupe 13+':pax.value+' couverts'} · ${zone}${note?'\n📝 '+note:''}\n\n➡️ Répondez ✅ pour confirmer au client.`;
+  $('#mgr').style.display='block';$('#mgrOk').style.display='block';$('#mgrDone').style.display='none';
+  renderList();slot=null;renderSlots();
+  $('#mgr').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+/* bot */
+const bot=$('#bot'),msgs=$('#msgs');
+$('#botBtn').onclick=()=>bot.style.display=bot.style.display==='block'?'none':'block';
+$('#botX').onclick=()=>bot.style.display='none';
+const A={
+ h:['Horaires & adresse','📍 4/Z Parc de la Boverie, 4020 Liège.<br>Les horaires d\'ouverture du jour sont indiqués sur <a href="https://srunl.com/" target="_blank" rel="noopener">srunl.com</a>. Les créneaux disponibles s\'affichent directement dans le formulaire de réservation.'],
+ c:['Carte & allergies','🍽️ La carte est présentée sur place et sur srunl.com. Une allergie ou un régime particulier ? Notez-le dans le champ « Remarque » de votre réservation : la cuisine le reçoit avant votre arrivée.'],
+ r:['Réserver une table','📅 Avec plaisir ! Choisissez date, service midi/soir, couverts et créneau : <a href="#reserver" onclick="document.getElementById(\'bot\').style.display=\'none\'">ouvrir la réservation →</a>'],
+ g:['Parler au gérant','👤 Vous pouvez joindre l\'équipe au <a href="tel:+3243438031">+32 4 343 80 31</a> ou par email à <a href="mailto:secretariat@srunl.com">secretariat@srunl.com</a>.']
+};
+$('#faq').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=A[b.dataset.q];
+  msgs.insertAdjacentHTML('beforeend',`<div class="m u">${q[0]}</div>`);
+  setTimeout(()=>{msgs.insertAdjacentHTML('beforeend',`<div class="m b">${q[1]}</div>`);msgs.scrollTop=msgs.scrollHeight},350);
+  msgs.scrollTop=msgs.scrollHeight;};
+
+renderSlots();renderList();
+})();
+</script>
+<script id="lr-view-tracker">(function(){try{var k='lr_nt';if(/[?&]nt=1/.test(location.search)){localStorage.setItem(k,'1');return;}if(localStorage.getItem(k))return;if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)||navigator.webdriver)return;var sent=false;function go(){if(sent||document.visibilityState!=='visible')return;sent=true;var u='https://apercu.217-145-72-112.sslip.io/v/restaurant-44e4';try{if(navigator.sendBeacon&&navigator.sendBeacon(u,''))return;}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true});}catch(e){}}setTimeout(go,4000);document.addEventListener('visibilitychange',function(){setTimeout(go,4000);});}catch(e){}})();</script>
+</body>
+</html>
